@@ -58,6 +58,16 @@ export const tint = {
   blueEdge: '#8cc8ff',
 } as const;
 
+// ─── The café drawing ────────────────────────────────────────────────────────
+// The tip section's croissant and coffee (owner's pick of the mockup, 2026-11-29)
+export const cafe = {
+  crust: '#e9a24b',
+  crustDark: '#9c551c',
+  crustLight: '#ffd08c',
+  ink: '#2a1533', // the faces' eyes and smile
+  coffee: '#6b3a22',
+} as const;
+
 // ─── Chart indicator colors ───────────────────────────────────────────────────
 // lightweight-charts renders to Canvas — it cannot read CSS variables.
 // All chart colors MUST be plain hex strings defined here.

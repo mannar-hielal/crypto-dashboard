@@ -4705,6 +4705,29 @@ The second lesson of chapter 2 (its own PR, owner 2026-11-19). `lesson-stablecoi
   SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. The map's chapter 2 lists it as a built lesson; three lessons and the checkpoint stay
   "coming soon" titles.
 
+### 2026-11-29 — The tip becomes a little café
+
+Owner, 2026-11-29, picked from four mockups. Replaces the look, words and place described in the 2026-11-28 entry
+below; what it says about PayPal, the legal pages and stored data still holds.
+
+- **About page:** the two sign-up buttons, the "Paper trading only…" line with "See how it works" and the "Ready to
+  trade?" newsletter block are gone, so the page ends with the tip. The page and its top bar now have no direct sign-up
+  link (visitors reach it through sign-in); the footer keeps the paper-trading line, and "nothing here is financial
+  advice" stays under "Honest limits".
+- **The café:** "The café is open.", three choices (Coffee 7 CHF, + Croissant 12 CHF, picked at first, and Surprise
+  me), a drawing that follows the choice, one button, and "A voluntary, one-time tip. Nothing is sold, and everything
+  here stays free." A choice only changes the PayPal.Me address (`/7CHF`, `/12CHF`, or none); the owner checked that
+  `/12CHF` opens with CHF 12.00.
+- **Footer:** "Support the app" became a pill with a cup, "Buy me a coffee", to the same `/about#tip`. It is on every
+  page that has the footer, sign-in, register, the legal pages and the blog included (owner, 2026-11-29); those keep
+  only the legal links beside it. The chart, the dashboard and the e-mail confirmation pages have no footer.
+- **Size:** the café drawing is at most 210 px high.
+- **Motion:** the steam rises for under five seconds and rests (it moves again on a new choice or under the pointer);
+  still with reduced motion.
+- **Removable as one piece:** `lib/tipContent.ts`, `components/TipSection.tsx` and `TipCafeArt.tsx` (+ CSS and test),
+  the line in `AboutPage`, the footer pill and `Footer.module.css`, the `about.tip` anchor, `cafe` in `tokens.ts` and
+  `index.css`, and the Terms and Privacy sentences. The sign-up blocks do not come back with that removal.
+
 ### 2026-11-28 — A voluntary tip through PayPal
 
 Owner, 2026-11-28: people who enjoy the app can leave a one-time tip. It unlocks nothing and the app stays free.

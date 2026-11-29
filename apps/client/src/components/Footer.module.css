@@ -1,0 +1,49 @@
+/* The footer's "Buy me a coffee" pill (owner 2026-11-29) */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--color-brand-grad-from) 60%, transparent);
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-brand-grad-from) 14%, transparent);
+  color: var(--color-brand-white);
+  font-size: 0.875rem; /* fontSize.xs, as the links beside it */
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pill:hover {
+  background: color-mix(in srgb, var(--color-brand-grad-from) 26%, transparent);
+}
+
+.pill:focus-visible {
+  outline: 2px solid var(--color-brand-purple-dark); /* focusRing */
+  outline-offset: 3px;
+}
+
+.cup {
+  overflow: visible;
+  color: var(--color-brand-amber);
+}
+
+/* lucide's Coffee draws the cup third; the other paths are its steam */
+.pill:hover .cup path:not(:nth-of-type(3)),
+.pill:focus-visible .cup path:not(:nth-of-type(3)) {
+  animation: puff 1.2s ease-in-out 3;
+}
+
+@keyframes puff {
+  50% {
+    transform: translateY(-2px);
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill:hover .cup path:not(:nth-of-type(3)),
+  .pill:focus-visible .cup path:not(:nth-of-type(3)) {
+    animation: none;
+  }
+}

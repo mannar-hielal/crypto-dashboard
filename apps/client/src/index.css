@@ -105,6 +105,12 @@
   --color-tint-violet-edge: #b9a8ff;
   --color-tint-blue-deep: #124f8a;
   --color-tint-blue-edge: #8cc8ff;
+  /* cafe (tokens.ts): the tip section's drawing */
+  --color-cafe-crust: #e9a24b;
+  --color-cafe-crust-dark: #9c551c;
+  --color-cafe-crust-light: #ffd08c;
+  --color-cafe-ink: #2a1533;
+  --color-cafe-coffee: #6b3a22;
   /* border.input (tokens.ts): a control's outline */
   --color-border-input: rgba(255, 255, 255, 0.1);
   /* border.divider, border.card and border.hover (tokens.ts): the public pages' lines and card edges */
