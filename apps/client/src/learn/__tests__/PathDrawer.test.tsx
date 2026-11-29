@@ -1,17 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 
 const getHabits = vi.fn();
 vi.mock('@crypto-dashboard/sdk', () => ({
   learnApi: { getHabits: (...a: unknown[]) => getHabits(...a) },
-}));
-vi.mock('@/store/authStore', () => ({
-  useAuthStore: Object.assign(
-    (selector: (s: { accessToken: string; user: null }) => unknown) =>
-      selector({ accessToken: 'tok', user: null }),
-    { getState: () => ({ accessToken: 'tok', user: null }) }
-  ),
 }));
 
 let wide = true;
@@ -41,6 +34,7 @@ import { guideSelector } from '@/lib/guideAnchors';
 import { CHAPTERS, type Chapter } from '@/learn/path';
 import { PathDrawer } from '@/learn/PathDrawer';
 import { usePathStore } from '@/learn/pathStore';
+import { useAuthStore } from '@/store/authStore';
 
 const renderDrawer = () =>
   render(
@@ -61,8 +55,12 @@ describe('PathDrawer', () => {
     useTourStore.getState().reset();
     useLessonStore.getState().reset();
     usePathStore.getState().reset();
+    useAuthStore.getState().setAuth('tok', { id: 'u1', email: 'ada@example.com', username: 'ada' });
   });
-  afterEach(() => cleanup());
+  afterEach(() => {
+    cleanup();
+    notOnPhones.clear();
+  });
 
   it('should render nothing until it is opened', () => {
     renderDrawer();
@@ -335,5 +333,199 @@ describe('PathDrawer', () => {
     expect(useTourStore.getState().panelOpen).toBe(true);
     fireEvent.mouseDown(drawer.parentElement!);
     expect(useTourStore.getState().panelOpen).toBe(false);
+  });
+
+  describe('without an account (owner 2026-11-28)', () => {
+    function Where() {
+      const location = useLocation();
+      const from = (location.state as { from?: string } | null)?.from;
+      return <p>{`at ${location.pathname} from ${String(from)}`}</p>;
+    }
+
+    /** What an account did, still in the stores after its session expired */
+    const leftBehind = () => {
+      useLessonStore.getState().setCompleted(['lesson-01', 'lesson-ownership', 'lesson-02']);
+      useLessonStore.getState().setReached({ 'lesson-04': 2 });
+      useTourStore.setState({ loaded: true, completed: { 'buy-first-coin': true } });
+      usePathStore.setState({ checkpoints: { 'checkpoint-ch1': true } });
+    };
+
+    const lockedContent = () =>
+      document.querySelector(guideSelector('path.progress'))!.closest('[inert]');
+
+    beforeEach(() => {
+      useAuthStore.getState().clearAuth();
+      useTourStore.setState({ panelOpen: true });
+    });
+
+    it('should open the map dimmed and inert, with the sign-in card over it', () => {
+      renderDrawer();
+      const content = lockedContent()!;
+      expect(content.getAttribute('aria-hidden')).toBe('true');
+      // Progress, tabs and the map are all inside it; the heading and the close button are not
+      expect(content.contains(document.querySelector(guideSelector('path.tab', 'path')))).toBe(
+        true
+      );
+      expect(content.contains(document.querySelector(guideSelector('path.legend')))).toBe(true);
+      expect(screen.getByLabelText('Close the learning path').closest('[inert]')).toBeNull();
+      const card = document.querySelector<HTMLElement>(guideSelector('lock.prompt'))!;
+      expect(card.closest('[inert]')).toBeNull();
+      expect(card.textContent).toContain('Learn to trade, step by step');
+      expect(card.textContent).toContain('Lessons need a free account, so your progress is saved.');
+      expect(screen.getByRole('button', { name: 'Sign in to start learning' })).toBeTruthy();
+      expect(screen.getByRole('link', { name: 'Create a free account' })).toBeTruthy();
+      expect(screen.queryByText('Sign in to trade')).toBeNull();
+    });
+
+    it('🔐 should show an untouched map, keeping what the stores hold for the account’s return', () => {
+      leftBehind();
+      renderDrawer();
+      expect(
+        document.querySelector(guideSelector('path.progress'))!.getAttribute('aria-valuenow')
+      ).toBe('0');
+      expect(
+        document
+          .querySelector(guideSelector('path.node', 'lesson:lesson-01'))!
+          .getAttribute('data-state')
+      ).toBe('current');
+      expect(document.querySelector('[data-progress]')).toBeNull();
+      expect(screen.queryByText('Continue')).toBeNull();
+      expect(Object.keys(useLessonStore.getState().completed)).toHaveLength(3);
+      expect(useTourStore.getState().completed).toEqual({ 'buy-first-coin': true });
+      expect(usePathStore.getState().checkpoints).toEqual({ 'checkpoint-ch1': true });
+    });
+
+    it('🔐 should start no lesson, tour or checkpoint, and skip nothing, even with the lock tampered with', () => {
+      // jsdom, like a script calling click(), isn't stopped by `inert`
+      notOnPhones.add('buy-first-coin');
+      wide = false;
+      renderDrawer();
+      fireEvent.click(nodeButton('lesson:lesson-01'));
+      fireEvent.click(document.querySelector(guideSelector('path.test-out'))!);
+      expect(useLessonStore.getState().activeId).toBeNull();
+      expect(usePathStore.getState().checkpointId).toBeNull();
+      expect(useTourStore.getState().activeId).toBeNull();
+      expect(navigate).not.toHaveBeenCalled();
+      // Nothing was started, so the map never closed either
+      expect(useTourStore.getState().panelOpen).toBe(true);
+    });
+
+    it('should call no account API', async () => {
+      useTourStore.setState({ loaded: true });
+      renderDrawer();
+      await act(async () => {});
+      expect(getHabits).not.toHaveBeenCalled();
+    });
+
+    it('should keep Tab between the close button and the card’s controls', () => {
+      renderDrawer();
+      const close = screen.getByLabelText('Close the learning path');
+      const register = screen.getByRole('link', { name: 'Create a free account' });
+      const drawer = document.querySelector<HTMLElement>(guideSelector('path.drawer'))!;
+      expect(document.activeElement).toBe(drawer);
+      fireEvent.keyDown(drawer, { key: 'Tab', shiftKey: true });
+      expect(document.activeElement).toBe(register);
+      fireEvent.keyDown(register, { key: 'Tab' });
+      expect(document.activeElement).toBe(close);
+      fireEvent.keyDown(close, { key: 'Tab', shiftKey: true });
+      expect(document.activeElement).toBe(register);
+    });
+
+    it('should close the map and go to sign in, to come back to it', () => {
+      renderDrawer();
+      fireEvent.click(screen.getByRole('button', { name: 'Sign in to start learning' }));
+      expect(useTourStore.getState().panelOpen).toBe(false);
+      expect(navigate).toHaveBeenCalledWith('/login', { state: { from: '/path' } });
+    });
+
+    it('should close the map and go to register, to come back to it', () => {
+      render(
+        <MemoryRouter initialEntries={['/chart']}>
+          <Routes>
+            <Route path="/chart" element={<PathDrawer />} />
+            <Route path="/register" element={<Where />} />
+          </Routes>
+        </MemoryRouter>
+      );
+      fireEvent.click(screen.getByRole('link', { name: 'Create a free account' }));
+      expect(useTourStore.getState().panelOpen).toBe(false);
+      expect(screen.getByText('at /register from /path')).toBeTruthy();
+    });
+
+    it.each([{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }])(
+      'should stay open when the register link opens elsewhere: %o',
+      (press) => {
+        renderDrawer();
+        fireEvent.click(screen.getByRole('link', { name: 'Create a free account' }), press);
+        expect(useTourStore.getState().panelOpen).toBe(true);
+      }
+    );
+
+    it('should hold the page behind still while open', () => {
+      renderDrawer();
+      expect(document.documentElement.style.overflow).toBe('hidden');
+      act(() => useTourStore.getState().closePanel());
+      expect(document.documentElement.style.overflow).toBe('');
+    });
+
+    it('should give the focus back to what opened it, or to the bar’s button if that is gone', () => {
+      useTourStore.setState({ panelOpen: false });
+      const opener = document.body.appendChild(document.createElement('button'));
+      const bar = document.body.appendChild(document.createElement('button'));
+      bar.dataset.guide = 'nav.learn';
+      renderDrawer();
+
+      opener.focus();
+      act(() => useTourStore.getState().openPanel());
+      expect(document.activeElement).not.toBe(opener);
+      act(() => useTourStore.getState().closePanel());
+      expect(document.activeElement).toBe(opener);
+
+      // A menu's link is removed with its menu
+      act(() => useTourStore.getState().openPanel());
+      opener.remove();
+      act(() => useTourStore.getState().closePanel());
+      expect(document.activeElement).toBe(bar);
+      bar.remove();
+    });
+
+    it('should close from its ✕ and from Esc', () => {
+      renderDrawer();
+      fireEvent.click(screen.getByLabelText('Close the learning path'));
+      expect(useTourStore.getState().panelOpen).toBe(false);
+      act(() => useTourStore.getState().openPanel());
+      fireEvent.keyDown(window, { key: 'Escape' });
+      expect(useTourStore.getState().panelOpen).toBe(false);
+    });
+
+    it('should dim the map with no card while the session is being restored', () => {
+      useAuthStore.setState({ isLoading: true });
+      renderDrawer();
+      expect(lockedContent()).not.toBeNull();
+      expect(document.querySelector(guideSelector('lock.prompt'))).toBeNull();
+    });
+
+    it('should lock the map if the session ends while it’s open, on the Path tab', async () => {
+      useAuthStore.getState().setAuth('tok', { id: 'u1', email: 'a@b.c', username: 'ada' });
+      leftBehind();
+      renderDrawer();
+      fireEvent.click(document.querySelector(guideSelector('path.tab', 'habits'))!);
+      await act(async () => useAuthStore.getState().clearAuth());
+      expect(lockedContent()).not.toBeNull();
+      expect(document.querySelector(guideSelector('path.legend'))).not.toBeNull();
+      expect(document.activeElement).toBe(document.querySelector(guideSelector('path.drawer')));
+    });
+
+    it('should unlock the account’s own map once signed in', () => {
+      leftBehind();
+      renderDrawer();
+      act(() =>
+        useAuthStore.getState().setAuth('tok', { id: 'u1', email: 'a@b.c', username: 'ada' })
+      );
+      expect(lockedContent()).toBeNull();
+      expect(
+        document.querySelector(guideSelector('path.progress'))!.getAttribute('aria-valuenow')
+      ).not.toBe('0');
+    });
   });
 });

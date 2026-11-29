@@ -1,9 +1,10 @@
 /**
- * The top bar's signed-out action: the dashboard / /chart offer "Sign in" back to the market on screen;
+ * The top bar's signed-out actions: the dashboard / /chart offer "Sign in" back to the market on screen;
  * the marketing pages (Landing, How it works) offer the Live Chart link instead and no "Sign in" at all.
+ * Both give a visitor the learning path button, with no dot; the marketing bar draws the map itself.
  */
 
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { TopBar } from '../TopBar';
@@ -60,6 +61,110 @@ describe('TopBar signed out', () => {
     renderAt('/chart', false);
     fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
     expect(screen.getByText('login from /dashboard/usdt/ETHUSDT')).toBeTruthy();
+  });
+});
+
+describe('TopBar’s learning path button for a visitor (owner 2026-11-28)', () => {
+  // The bar loads the map lazily: transformed once here, so no test waits on that
+  beforeAll(async () => {
+    await import('@/learn/PathDrawer');
+  }, 30_000);
+  beforeEach(() => {
+    useTourStore.getState().reset();
+    useLessonStore.getState().reset();
+    window.localStorage.clear();
+  });
+
+  const routeButton = () => document.querySelector<HTMLButtonElement>(guideSelector('nav.learn'));
+
+  it('should sit left of Sign in on /chart and open the map', () => {
+    renderAt('/chart', false);
+    const signIn = screen.getByRole('button', { name: 'Sign in' });
+    expect(routeButton()!.nextElementSibling).toBe(signIn);
+    fireEvent.click(routeButton()!);
+    expect(useTourStore.getState().panelOpen).toBe(true);
+    // The dashboard draws the map itself (DashboardInner), never the bar too
+    expect(document.querySelector(guideSelector('path.drawer'))).toBeNull();
+  });
+
+  it('should sit left of the marketing CTA and open the locked map over the page', async () => {
+    renderAt('/blog', true);
+    const cta = screen.getByRole('link', { name: 'Live Chart' });
+    expect(routeButton()!.nextElementSibling).toBe(cta);
+    expect(document.querySelector(guideSelector('path.drawer'))).toBeNull();
+    fireEvent.click(routeButton()!);
+    // Loaded when first opened
+    expect(await screen.findByRole('dialog', { name: 'Crypto trading path' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Sign in to start learning' })).toBeTruthy();
+  });
+
+  it('should never carry the dot, nor mark anything as seen', () => {
+    // A session that expired leaves its progress loaded in the stores
+    useTourStore.setState({ loaded: true });
+    useLessonStore.getState().setCompleted(['lesson-01']);
+    renderAt('/chart', false);
+    expect(routeButton()!.getAttribute('aria-label')).toBe('Learning path');
+    expect(routeButton()!.querySelector('span')).toBeNull();
+    fireEvent.click(routeButton()!);
+    expect(window.localStorage.getItem('cpt-path-seen')).toBeNull();
+  });
+
+  it.each([false, true])(
+    'should wait for the session to be restored (marketing: %s)',
+    (marketing) => {
+      useAuthStore.setState({ isLoading: true });
+      renderAt('/chart', marketing);
+      expect(routeButton()).toBeNull();
+    }
+  );
+
+  it.each([
+    [false, { awaitingNetwork: true }],
+    [false, { reconnectStalled: true }],
+    [true, { awaitingNetwork: true }],
+    [true, { reconnectStalled: true }],
+  ])(
+    'should offer no visitor’s button while a session waits for the server (marketing: %s, %o)',
+    (marketing, waiting) => {
+      useAuthStore.setState(waiting);
+      renderAt('/chart', marketing);
+      expect(routeButton()).toBeNull();
+    }
+  );
+
+  it('should leave a signed-in visitor’s marketing bar as it was: the Dashboard link alone', () => {
+    useAuthStore.getState().setAuth('tok', { id: 'u1', email: 'a@b.c', username: 'ada' });
+    useTourStore.setState({ panelOpen: true });
+    renderAt('/', true);
+    expect(routeButton()).toBeNull();
+    expect(document.querySelector(guideSelector('path.drawer'))).toBeNull();
+    expect(screen.getByRole('link', { name: 'Dashboard' })).toBeTruthy();
+  });
+});
+
+describe('TopBar and a map left open', () => {
+  beforeEach(() => useTourStore.getState().reset());
+
+  it('should not carry one opened elsewhere onto a public page', () => {
+    useTourStore.setState({ panelOpen: true });
+    renderAt('/blog', true);
+    expect(useTourStore.getState().panelOpen).toBe(false);
+    expect(document.querySelector(guideSelector('path.drawer'))).toBeNull();
+  });
+
+  it('should close it when the public page is left', () => {
+    renderAt('/blog', true);
+    act(() => useTourStore.getState().openPanel());
+    cleanup();
+    expect(useTourStore.getState().panelOpen).toBe(false);
+  });
+
+  it('should leave the dashboard’s own map alone', () => {
+    useTourStore.setState({ panelOpen: true });
+    renderAt('/chart', false);
+    expect(useTourStore.getState().panelOpen).toBe(true);
+    cleanup();
+    expect(useTourStore.getState().panelOpen).toBe(true);
   });
 });
 

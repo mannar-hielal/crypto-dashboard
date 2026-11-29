@@ -225,6 +225,30 @@ Preconditions: signed out (a private window).
 5. Phone width → Expect [trade.mobile.buy] / [trade.mobile.sell] dimmed and not tappable, with the account panel's
    one-row **Sign in to trade** just above them.
 
+### 14.1.16–14.1.19, 14.1.21 — A visitor and the learning path: the map behind a sign-in card
+
+**UI reproduction** — start `http://localhost:5173/chart`, signed out (a private window).
+
+1. Look left of **Sign in** → Expect the learning path button [nav.learn], with no dot. _Explain: "Anyone can see
+   what the lessons cover."_
+2. [nav.learn] → Expect the drawer "Crypto trading path", the map dimmed under a card [lock.prompt]: "Learn to trade,
+   step by step", "Lessons need a free account, so your progress is saved.", **Sign in to start learning** and
+   **Create a free account**. A click on the map does nothing; Tab goes round ✕ and the card's two controls; Esc or a
+   click beside the drawer closes it.
+3. Network tab → Expect no `/api/learn` request and no 401. Remove `inert` or the overlay in DevTools → the lock
+   comes back. _(testers only)_
+4. Open `/blog` → [nav.learn] sits left of **Live Chart** and opens the same drawer over the page; so does
+   [nav.product] → **Crypto path** (a phone: [nav.menu] → Product → Crypto path). The address doesn't change. The page
+   behind doesn't scroll, Esc returns the focus to the bar's button, and the browser's Back closes the map.
+5. [lock.sign-in] in the drawer → sign in → Expect the dashboard with the map open, unlocked. Signed out again:
+   [lock.secondary] → `/register`; its **Sign in** link → sign in → the same.
+6. Signed in on `/chart` (14.1.20) → Expect the map to show the account's own progress, and the welcome card on a new
+   account.
+
+**Manual check (M).** At 375, 412, 768, 820 and 1440 px, and a phone held sideways: the public header's links stay on
+one line beside the button, the card is whole in the drawer and no page scrolls sideways. Frequency: per release
+touching `components/dashboard/SignInLock*`, `learn/PathDrawer*` or the public header.
+
 ### Learning path — Lessons 1, 2 and 3, and the Blog (no Part B rows yet)
 
 **UI reproduction** — a new account on `http://localhost:5173/dashboard/spot/BTC/USDT` (local dev; the history
@@ -610,7 +634,8 @@ sideways scroll at any width:
      those questions are in "Quick answers" (live); before launch that section is titled "Check yourself" and holds only them.
    - The page ends on the e-mail sign-up (also when live). No candle, three-words or flows sections.
      **Crypto path (a check):** Product ▾ → Crypto path signed in opens the dashboard with the learning map open at the side (a full
-     screen sheet on a phone); signed out it goes to the login page and, after signing in, lands on the same place.
+     screen sheet on a phone); signed out it opens the locked map over the page (14.1.17), and signing in from its card lands on
+     the dashboard with the map open.
      **Path walk (a check, on `/`, live):** "Short lessons, then practice, then a checkpoint" starts when it scrolls into view: Pulin and
      Berwyn walk the open stops in order, each stop turns into a check and its title goes from dim to full, a chapter's title flashes
      with a check at its last stop, and the road runs on as fading dots under "More chapters on the way". Pause / Play under the
@@ -628,18 +653,32 @@ a frontend developer, and I live and work in Switzerland.…". `/support` says "
 the bubble, Pulin and a progress ring never clipped. The Buy and Sell lessons' bubbles at 375 and 1440 px: each ring on its row or column, never under the
 bubble (2026-11-17). Frequency: per release touching `learn/Path*`, `learn/CheckpointSheet.tsx` or `guide/tours.ts`.
 
-### The voluntary tip (2026-11-28)
+### The promises on the About page (2026-11-29)
 
-**Manual check (M).** On `/`, `/how-it-works` and `/about` the footer has **Support the app**; sign-in, register and the
-legal pages don't. At 375, 412, 820 and 1440 px:
+**Manual check (M).** On `/about` at 375, 412, 820 and 1440 px, "Four promises I keep" shows four tilted post-it notes
+with tape: one across on a phone, two on a tablet, four on a desktop; nothing clipped, no sideways scroll. Each is
+written as it scrolls into view (heading, then two ticks), once, and stays written. Pointing at a note straightens it.
+With reduced motion the notes are written from the start. Frequency: per release touching `PromiseNotes` or
+`aboutContent`.
 
-1. Click it from the bottom of `/`: `/about` opens with "Enjoying the app?" just below the top bar. Scroll away and
-   click it again: the page returns there.
-2. The section sits between your introduction and "Create free account": the heading, "You can leave a one-time tip
-   through PayPal…" and the outline button [about.tip], centred, nothing clipped, no sideways scroll.
-3. The button opens `paypal.me/mannarhielal` in a new tab (check the name shown is the owner's; send nothing).
-4. `/terms` reads version 1.2 and `/privacy` 1.8, each with its sentences about tips. Frequency: per release touching
-   `TipSection`, `Footer`, `TermsPage` or `PrivacyPage`.
+### The voluntary tip (2026-11-28; the café since 2026-11-29)
+
+**Manual check (M).** Every page with a footer has a **Buy me a coffee** pill with a cup in it (the cup steams on
+hover): check `/`, `/about`, `/blog`, `/login`, `/register` and `/terms`. `/chart` and the dashboard have no footer.
+At 375, 412, 820 and 1440 px:
+
+1. Click it from the bottom of `/`: `/about` opens with the café card just below the top bar. Scroll away and click it
+   again: the page returns there.
+2. The card ends the page, after your introduction: no sign-up buttons or newsletter below it. It has the awning and
+   mug drawing, "The café is open.", Coffee 7 CHF, + Croissant 12 CHF (picked) and Surprise me, the button [about.tip]
+   and "A voluntary, one-time tip…". Side by side from 768 px, stacked below; nothing clipped, no sideways scroll.
+3. Pick each choice, by click and with the arrow keys: the drawing shows the mug alone, mug and croissant, then mug and
+   heart, and the button reads "Tip 7 CHF with PayPal", "Tip 12 CHF with PayPal" and "Choose the amount on PayPal".
+4. The button opens `paypal.me/mannarhielal` in a new tab, with CHF 7.00, CHF 12.00 or no amount (check the name shown
+   is the owner's; send nothing).
+5. The steam stops after about five seconds; with reduced motion it never moves.
+6. `/terms` reads version 1.2 and `/privacy` 1.8, each with its sentences about tips. Frequency: per release touching
+   `TipSection`, `TipCafeArt`, `Footer`, `TermsPage` or `PrivacyPage`.
 
 ### Report a bug (2026-11-25)
 

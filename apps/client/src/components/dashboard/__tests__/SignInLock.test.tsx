@@ -108,6 +108,86 @@ describe('SignInLock', () => {
     expect(content().hasAttribute('inert')).toBe(true);
   });
 
+  describe('its own words and the card variant (the learning drawer, owner 2026-11-28)', () => {
+    let signedInClicks = 0;
+    let secondaryClicks = 0;
+    const renderCard = () =>
+      render(
+        <MemoryRouter initialEntries={['/chart']}>
+          <Routes>
+            <Route
+              path="/chart"
+              element={
+                <SignInLock
+                  card={{ title: 'Card title' }}
+                  message="Card words"
+                  label="Card button"
+                  onSignIn={() => (signedInClicks += 1)}
+                  secondary={{
+                    label: 'Card link',
+                    to: '/register',
+                    state: { from: '/path' },
+                    onClick: () => (secondaryClicks += 1),
+                  }}
+                >
+                  <button type="button">Buy / Long</button>
+                </SignInLock>
+              }
+            />
+            <Route path="/register" element={<LoginProbe />} />
+          </Routes>
+        </MemoryRouter>
+      );
+
+    beforeEach(() => {
+      signedInClicks = 0;
+      secondaryClicks = 0;
+    });
+
+    it('should put its title, words, button and link in a card over the inert content', () => {
+      renderCard();
+      const card = document.querySelector(guideSelector('lock.prompt'))!;
+      expect(screen.getByRole('heading', { name: 'Card title' })).toBeTruthy();
+      expect(card.textContent).toContain('Card words');
+      expect(screen.queryByText('Paper trading needs a free account.')).toBeNull();
+      expect(content().hasAttribute('inert')).toBe(true);
+    });
+
+    it('should send the button where it was told to, not to the market on screen', () => {
+      renderCard();
+      fireEvent.click(screen.getByRole('button', { name: 'Card button' }));
+      expect(signedInClicks).toBe(1);
+      expect(screen.queryByText(/login from/)).toBeNull();
+    });
+
+    it('should follow the second link with its router state', () => {
+      renderCard();
+      fireEvent.click(screen.getByRole('link', { name: 'Card link' }));
+      expect(secondaryClicks).toBe(1);
+      expect(screen.getByText('login from /path')).toBeTruthy();
+    });
+
+    it('should show no card while the session is being restored', () => {
+      useAuthStore.setState({ isLoading: true, accessToken: null, user: null });
+      renderCard();
+      expect(document.querySelector(guideSelector('lock.prompt'))).toBeNull();
+      expect(content().hasAttribute('inert')).toBe(true);
+    });
+
+    it('should render its content untouched when signed in', () => {
+      useAuthStore.getState().setAuth('token', USER);
+      renderCard();
+      expect(overlay()).toBeNull();
+      expect(content().hasAttribute('inert')).toBe(false);
+    });
+  });
+
+  it('should keep the trading lock as it was: no card, no second link', () => {
+    renderLock();
+    expect(document.querySelector(guideSelector('lock.prompt'))).toBeNull();
+    expect(screen.queryByRole('link')).toBeNull();
+  });
+
   describe('🔐 DevTools tampering', () => {
     it('should restore the overlay when it is removed', async () => {
       renderLock();

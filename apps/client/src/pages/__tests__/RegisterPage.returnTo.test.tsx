@@ -44,6 +44,7 @@ function renderRegister(from: unknown) {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/login" element={<LoginProbe />} />
         <Route path="/dashboard" element={<p>default dashboard</p>} />
+        <Route path="/path" element={<p>the learning path</p>} />
         <Route path="/dashboard/usdt/:symbol" element={<p>ETH perpetual</p>} />
       </Routes>
     </MemoryRouter>
@@ -81,6 +82,18 @@ describe('RegisterPage return path', () => {
       await waitFor(() => expect(screen.getByText('default dashboard')).toBeTruthy());
     }
   );
+
+  it('should return to the learning path from the map’s register link', async () => {
+    renderRegister('/path');
+    await register();
+    await waitFor(() => expect(screen.getByText('the learning path')).toBeTruthy());
+  });
+
+  it('should keep the learning path when switching to sign in', () => {
+    renderRegister('/path');
+    fireEvent.click(screen.getByRole('link', { name: 'Sign in' }));
+    expect(screen.getByText('login from /path')).toBeTruthy();
+  });
 
   it('should keep the market when switching to sign in', () => {
     renderRegister('/dashboard/usdt/ETHUSDT');

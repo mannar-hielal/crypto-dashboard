@@ -268,17 +268,18 @@ export const GUIDE_ANCHORS = [
   // The beginner FAQ's "Start here" buttons (key: the item's id, e.g. 'where-to-start'), and the
   // How it works page's two hero buttons and its own FAQ's (key: the item's id)
   'landing.faq.start',
-  'about.register',
-  'about.chart',
   'about.tip',
   'how.hero.chart',
   'how.hero.register',
   'how.faq.start',
   // footer
   'footer.chart-credit',
-  // lock (signed-out visitors on /chart)
+  // lock (signed-out visitors: the trading panels on /chart, the learning map with its card and its
+  // register link)
   'lock.overlay',
+  'lock.prompt',
   'lock.sign-in',
+  'lock.secondary',
   'lock.close',
   // tour (the guided-tour bubble)
   'tour.bubble',

@@ -5,6 +5,9 @@
  * screen on phones. Chapters scroll by under a sticky band; each is a zig-zag of stops walked in
  * order (`learn/path.ts` holds the rules). A second tab keeps the habit badges (the Library's
  * articles moved to the public Blog, owner 2026-11-18).
+ *
+ * Without an account (owner 2026-11-28) the same drawer opens on an untouched map, dimmed and inert
+ * under a sign-in card. 🔐 Nothing starts or is skipped then, and no account API is called.
  */
 
 import { RichText } from './RichText';
@@ -14,15 +17,24 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { BookText, Flame, X } from 'lucide-react';
 import { useNavigate } from 'react-router';
-import { guide } from '@/lib/guideAnchors';
+import { guide, guideSelector } from '@/lib/guideAnchors';
 import { bg, color } from '@/lib/tokens';
 import { getLesson } from '@/guide/lessons';
 import { startLesson, startTour } from '@/guide/afterNote';
 import { useTourStore } from '@/guide/tourStore';
 import { trapFocus } from '@/lib/trapFocus';
 import { useAuthStore } from '@/store/authStore';
+import { useAuthStatus, useSignInToLearn } from '@/hooks/useSignIn';
+import { SignInLock } from '@/components/dashboard/SignInLock';
 import { HabitsTab } from './HabitsTab';
-import { nodeOffset, onChart, type ChapterView, type NodeKind, type NodeView } from './path';
+import {
+  nodeOffset,
+  onChart,
+  pathState,
+  type ChapterView,
+  type NodeKind,
+  type NodeView,
+} from './path';
 import { NodeIcon, PathNode } from './PathNode';
 import { usePathStore } from './pathStore';
 import { usePathView } from './usePathView';
@@ -35,6 +47,13 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'path', label: 'Path' },
   { id: 'habits', label: 'Habits' },
 ];
+
+/**
+ * The map of someone who has done nothing: what a visitor sees behind the sign-in card. The stores
+ * may still hold an account's progress (a session that expired), which is kept for its return and
+ * never shown here
+ */
+const UNTOUCHED = pathState({ lessons: {}, tours: {}, skippedTours: {}, checkpoints: {} });
 
 // ─── A chapter ───────────────────────────────────────────────────────────────
 
@@ -280,14 +299,18 @@ export function PathDrawer() {
   const open = useTourStore((s) => s.panelOpen);
   const wide = useTourWide();
   const accessToken = useAuthStore((s) => s.accessToken);
-  const view = usePathView();
-  const [tab, setTab] = useState<Tab>('path');
+  const signedIn = useAuthStatus() === 'user';
+  const { signIn, register } = useSignInToLearn();
+  const accountView = usePathView();
+  const view = signedIn ? accountView : UNTOUCHED;
+  const [chosenTab, setTab] = useState<Tab>('path');
+  const tab = signedIn ? chosenTab : 'path';
   const drawerRef = useRef<HTMLElement>(null);
 
   // How much is done on the map (the Continue bubble). The habits are read while the map is open,
   // and again when useHabits' own done count moves
   const finished = view.chapters.reduce((n, c) => n + c.done, 0);
-  const { habits, failed: habitsError } = useHabits(open ? accessToken : null);
+  const { habits, failed: habitsError } = useHabits(open && signedIn ? accessToken : null);
 
   // Esc closes
   useEffect(() => {
@@ -299,7 +322,26 @@ export function PathDrawer() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  // The drawer takes the focus, and the next step scrolls into view
+  // While it's open the page behind stays put. Closing it gives the focus back to what opened it, or
+  // to the bar's button when that is gone (a menu's link). Before the effect that takes the focus
+  useEffect(() => {
+    if (!open) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const root = document.documentElement;
+    const overflow = root.style.overflow;
+    root.style.overflow = 'hidden';
+    return () => {
+      root.style.overflow = overflow;
+      const back =
+        opener && opener !== document.body && opener.isConnected
+          ? opener
+          : document.querySelector<HTMLElement>(guideSelector('nav.learn'));
+      back?.focus({ preventScroll: true });
+    };
+  }, [open]);
+
+  // The drawer takes the focus (again if the session ends while it's open, which redraws what was
+  // focused), and the next step scrolls into view
   useEffect(() => {
     if (!open) return;
     const drawer = drawerRef.current;
@@ -307,7 +349,7 @@ export function PathDrawer() {
     if (tab === 'path') {
       drawer?.querySelector('[data-state="current"]')?.scrollIntoView?.({ block: 'center' });
     }
-  }, [open, tab]);
+  }, [open, tab, signedIn]);
 
   if (!open) return null;
 
@@ -317,6 +359,8 @@ export function PathDrawer() {
     finished > 0 || view.chapters.some((c) => c.nodes.some((n) => n.fraction !== null));
 
   const start = ({ node }: NodeView) => {
+    // 🔐 The lock keeps a visitor off the map; this holds if it's tampered with
+    if (!signedIn) return;
     close();
     switch (node.kind) {
       // As an article's links (`afterNote.ts`): the journal line first, one lesson or tour on screen
@@ -332,7 +376,7 @@ export function PathDrawer() {
   };
 
   const skipTour = ({ node }: NodeView) => {
-    if (node.kind === 'tour') usePathStore.getState().skipTour(node.id);
+    if (signedIn && node.kind === 'tour') usePathStore.getState().skipTour(node.id);
   };
 
   return createPortal(
@@ -379,73 +423,81 @@ export function PathDrawer() {
             <X size={18} />
           </button>
         </div>
-        <div className={styles.progressRow}>
-          <div
-            className={styles.progress}
-            role="progressbar"
-            aria-label="Path progress"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={view.percent}
-            {...guide('path.progress')}
-          >
-            <div className={styles.progressFill} style={{ width: `${view.percent}%` }} />
-          </div>
-          <span className={styles.percent}>{view.percent}%</span>
-        </div>
-
-        <div className={styles.tabs} role="tablist" aria-label="Learning">
-          {TABS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              id={`path-tab-${t.id}`}
-              aria-selected={tab === t.id}
-              aria-controls="path-tabpanel"
-              className={`${styles.tab}${tab === t.id ? ` ${styles.tabOn}` : ''}`}
-              onClick={() => setTab(t.id)}
-              {...guide('path.tab', t.id)}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-
-        <div
-          id="path-tabpanel"
-          className={styles.body}
-          role="tabpanel"
-          aria-labelledby={`path-tab-${tab}`}
+        <SignInLock
+          card={{ title: 'Learn to trade, step by step' }}
+          message="Lessons need a free account, so your progress is saved."
+          label="Sign in to start learning"
+          onSignIn={signIn}
+          secondary={{ label: 'Create a free account', ...register }}
         >
-          {tab === 'path' ? (
-            <>
-              <p className={styles.intro}>
-                Short lessons, then practice on the real screen. Nothing here uses real money.
-              </p>
-              <ul className={styles.legend} aria-label="Kinds of stop" {...guide('path.legend')}>
-                <li>
-                  <NodeIcon kind="lesson" size={14} /> Lesson
-                </li>
-                <li>
-                  <NodeIcon kind="tour" size={14} /> Practice on the real chart
-                </li>
-              </ul>
-              {view.chapters.map((c) => (
-                <ChapterSection
-                  key={c.chapter.id}
-                  view={c}
-                  wide={wide}
-                  started={started}
-                  onStart={start}
-                  onSkipTour={skipTour}
-                />
-              ))}
-            </>
-          ) : (
-            <HabitsTab habits={habits} habitsError={habitsError} />
-          )}
-        </div>
+          <div className={styles.progressRow}>
+            <div
+              className={styles.progress}
+              role="progressbar"
+              aria-label="Path progress"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={view.percent}
+              {...guide('path.progress')}
+            >
+              <div className={styles.progressFill} style={{ width: `${view.percent}%` }} />
+            </div>
+            <span className={styles.percent}>{view.percent}%</span>
+          </div>
+
+          <div className={styles.tabs} role="tablist" aria-label="Learning">
+            {TABS.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                id={`path-tab-${t.id}`}
+                aria-selected={tab === t.id}
+                aria-controls="path-tabpanel"
+                className={`${styles.tab}${tab === t.id ? ` ${styles.tabOn}` : ''}`}
+                onClick={() => setTab(t.id)}
+                {...guide('path.tab', t.id)}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          <div
+            id="path-tabpanel"
+            className={styles.body}
+            role="tabpanel"
+            aria-labelledby={`path-tab-${tab}`}
+          >
+            {tab === 'path' ? (
+              <>
+                <p className={styles.intro}>
+                  Short lessons, then practice on the real screen. Nothing here uses real money.
+                </p>
+                <ul className={styles.legend} aria-label="Kinds of stop" {...guide('path.legend')}>
+                  <li>
+                    <NodeIcon kind="lesson" size={14} /> Lesson
+                  </li>
+                  <li>
+                    <NodeIcon kind="tour" size={14} /> Practice on the real chart
+                  </li>
+                </ul>
+                {view.chapters.map((c) => (
+                  <ChapterSection
+                    key={c.chapter.id}
+                    view={c}
+                    wide={wide}
+                    started={started}
+                    onStart={start}
+                    onSkipTour={skipTour}
+                  />
+                ))}
+              </>
+            ) : (
+              <HabitsTab habits={habits} habitsError={habitsError} />
+            )}
+          </div>
+        </SignInLock>
       </aside>
     </div>,
     document.body

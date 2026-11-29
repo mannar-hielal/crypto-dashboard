@@ -26,6 +26,7 @@ function renderLogin(from: unknown) {
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/dashboard" element={<p>default dashboard</p>} />
+        <Route path="/path" element={<p>the learning path</p>} />
         <Route path="/dashboard/usdt/:symbol" element={<p>ETH perpetual</p>} />
       </Routes>
     </MemoryRouter>
@@ -45,6 +46,12 @@ describe('LoginPage return path', () => {
     renderLogin('/dashboard/usdt/ETHUSDT');
     await signIn();
     await waitFor(() => expect(screen.getByText('ETH perpetual')).toBeTruthy());
+  });
+
+  it('returns to the learning path from the map’s sign-in card', async () => {
+    renderLogin('/path');
+    await signIn();
+    await waitFor(() => expect(screen.getByText('the learning path')).toBeTruthy());
   });
 
   it.each(['https://evil.example/dashboard/usdt/ETHUSDT', '//evil.example', '/admin/newsletter'])(

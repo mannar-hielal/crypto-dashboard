@@ -12,7 +12,10 @@ import { SYMBOLS } from '@/lib/markets';
 
 export const DASHBOARD_PATH = '/dashboard';
 
-/** The menu's Crypto path link: signed in it opens the dashboard with the path map open */
+/**
+ * The menu's Crypto path link: signed in it opens the dashboard with the path map open. Also where a
+ * sign-in from the map's card comes back to
+ */
 export const PATH_ENTRY = '/path';
 
 export interface Market {
