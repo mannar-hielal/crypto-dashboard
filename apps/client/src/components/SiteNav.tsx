@@ -3,17 +3,30 @@
  * `TopBar`: Product ▾ (Chart, Crypto path), How it works, Blog, About and Support. From md up they are text links
  * with a dropdown panel; below it one menu button opens a full-width sheet (rows of 44 px). Esc and a
  * click outside close what is open, and a link closes it too. The dashboard's bar has no nav.
+ * For a visitor, Crypto path opens the learning map over the page, behind its sign-in card, instead
+ * of going to `/path` (owner 2026-11-28; the marketing `TopBar` draws the map).
  */
 
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent as ReactMouseEvent,
+  type RefObject,
+} from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
+import { useAuthStatus } from '@/hooks/useSignIn';
+import { useTourStore } from '@/guide/tourStore';
+import { useAuthStore } from '@/store/authStore';
 import { guide } from '@/lib/guideAnchors';
+import { isPlainClick } from '@/lib/isPlainClick';
+import { PATH_ENTRY } from '@/lib/marketRoutes';
 import styles from './SiteNav.module.css';
 
 const PRODUCT = [
   { to: '/chart', key: 'chart', name: 'Chart', text: 'Live candles and indicators' },
-  { to: '/path', key: 'path', name: 'Crypto path', text: 'Your lessons, step by step' },
+  { to: PATH_ENTRY, key: 'path', name: 'Crypto path', text: 'Your lessons, step by step' },
 ] as const;
 
 const LINKS = [
@@ -51,6 +64,10 @@ function useDismiss(
 
 export function SiteNav() {
   const { pathname } = useLocation();
+  const status = useAuthStatus();
+  // A session still waiting for the server isn't a visitor's: /path shows it Reconnecting or Try again
+  const reconnecting = useAuthStore((s) => s.awaitingNetwork || s.reconnectStalled);
+  const guest = status === 'guest' && !reconnecting;
   const [productOpen, setProductOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [phoneProduct, setPhoneProduct] = useState(false);
@@ -62,6 +79,12 @@ export function SiteNav() {
   const closeMenu = () => setMenuOpen(false);
   useDismiss(productOpen, closeProduct, productRef, triggerRef);
   useDismiss(menuOpen, closeMenu, navRef, menuButtonRef);
+
+  const openMapForGuest = (to: string, e: ReactMouseEvent) => {
+    if (to !== PATH_ENTRY || !guest || !isPlainClick(e)) return;
+    e.preventDefault(); // the link stays put: the map opens over this page
+    useTourStore.getState().openPanel();
+  };
 
   const inProduct = PRODUCT.some((p) => pathname === p.to);
   const isCurrent = (to: string) => pathname === to || pathname.startsWith(`${to}/`);
@@ -94,7 +117,10 @@ export function SiteNav() {
                   <Link
                     to={p.to}
                     className={styles.item}
-                    onClick={closeProduct}
+                    onClick={(e) => {
+                      closeProduct();
+                      openMapForGuest(p.to, e);
+                    }}
                     {...guide('nav.product.item', p.key)}
                   >
                     <span className={styles.itemName}>{p.name}</span>
@@ -158,7 +184,10 @@ export function SiteNav() {
                 key={p.to}
                 to={p.to}
                 className={`${styles.row} ${styles.sub}`}
-                onClick={closeMenu}
+                onClick={(e) => {
+                  closeMenu();
+                  openMapForGuest(p.to, e);
+                }}
                 {...guide('nav.product.item', p.key)}
               >
                 {p.name}

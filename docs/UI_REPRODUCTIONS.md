@@ -225,10 +225,29 @@ Preconditions: signed out (a private window).
 5. Phone width → Expect [trade.mobile.buy] / [trade.mobile.sell] dimmed and not tappable, with the account panel's
    one-row **Sign in to trade** just above them.
 
-### 14.1.20 — Lesson progress on `/chart`
+### 14.1.16–14.1.19, 14.1.21 — A visitor and the learning path: the map behind a sign-in card
 
-**UI reproduction** — signed in, open `http://localhost:5173/chart` → Expect the learning path [nav.learn] to show the
-account's own progress, and the welcome card on a new account.
+**UI reproduction** — start `http://localhost:5173/chart`, signed out (a private window).
+
+1. Look left of **Sign in** → Expect the learning path button [nav.learn], with no dot. _Explain: "Anyone can see
+   what the lessons cover."_
+2. [nav.learn] → Expect the drawer "Crypto trading path", the map dimmed under a card [lock.prompt]: "Learn to trade,
+   step by step", "Lessons need a free account, so your progress is saved.", **Sign in to start learning** and
+   **Create a free account**. A click on the map does nothing; Tab goes round ✕ and the card's two controls; Esc or a
+   click beside the drawer closes it.
+3. Network tab → Expect no `/api/learn` request and no 401. Remove `inert` or the overlay in DevTools → the lock
+   comes back. _(testers only)_
+4. Open `/blog` → [nav.learn] sits left of **Live Chart** and opens the same drawer over the page; so does
+   [nav.product] → **Crypto path** (a phone: [nav.menu] → Product → Crypto path). The address doesn't change. The page
+   behind doesn't scroll, Esc returns the focus to the bar's button, and the browser's Back closes the map.
+5. [lock.sign-in] in the drawer → sign in → Expect the dashboard with the map open, unlocked. Signed out again:
+   [lock.secondary] → `/register`; its **Sign in** link → sign in → the same.
+6. Signed in on `/chart` (14.1.20) → Expect the map to show the account's own progress, and the welcome card on a new
+   account.
+
+**Manual check (M).** At 375, 412, 768, 820 and 1440 px, and a phone held sideways: the public header's links stay on
+one line beside the button, the card is whole in the drawer and no page scrolls sideways. Frequency: per release
+touching `components/dashboard/SignInLock*`, `learn/PathDrawer*` or the public header.
 
 ### Learning path — Lessons 1, 2 and 3, and the Blog (no Part B rows yet)
 
@@ -615,7 +634,8 @@ sideways scroll at any width:
      those questions are in "Quick answers" (live); before launch that section is titled "Check yourself" and holds only them.
    - The page ends on the e-mail sign-up (also when live). No candle, three-words or flows sections.
      **Crypto path (a check):** Product ▾ → Crypto path signed in opens the dashboard with the learning map open at the side (a full
-     screen sheet on a phone); signed out it goes to the login page and, after signing in, lands on the same place.
+     screen sheet on a phone); signed out it opens the locked map over the page (14.1.17), and signing in from its card lands on
+     the dashboard with the map open.
      **Path walk (a check, on `/`, live):** "Short lessons, then practice, then a checkpoint" starts when it scrolls into view: Pulin and
      Berwyn walk the open stops in order, each stop turns into a check and its title goes from dim to full, a chapter's title flashes
      with a check at its last stop, and the road runs on as fading dots under "More chapters on the way". Pause / Play under the

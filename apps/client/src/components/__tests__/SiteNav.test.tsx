@@ -1,8 +1,10 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { SiteNav } from '@/components/SiteNav';
+import { useTourStore } from '@/guide/tourStore';
 import { guideSelector } from '@/lib/guideAnchors';
+import { useAuthStore } from '@/store/authStore';
 
 afterEach(cleanup);
 
@@ -24,6 +26,12 @@ const el = <T extends HTMLElement>(anchor: Parameters<typeof guideSelector>[0], 
   document.querySelector<T>(guideSelector(anchor, key))!;
 
 describe('SiteNav (the public pages’ header links)', () => {
+  beforeEach(() => {
+    // The session still being restored, as on a fresh load
+    useAuthStore.setState({ accessToken: null, user: null, isLoading: true });
+    useTourStore.getState().reset();
+  });
+
   it('should link Blog, About and Support to their pages (owner 2026-11-18)', () => {
     renderNav();
     expect(el('nav.how').getAttribute('href')).toBe('/how-it-works');
@@ -99,5 +107,69 @@ describe('SiteNav (the public pages’ header links)', () => {
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(el('nav.menu.sheet')).toBeNull();
     expect(document.activeElement).toBe(button);
+  });
+
+  describe('Crypto path for a visitor (owner 2026-11-28)', () => {
+    beforeEach(() => useAuthStore.getState().clearAuth());
+
+    it('should open the learning map over the page instead of going to /path', () => {
+      renderNav('/blog');
+      fireEvent.click(el('nav.product'));
+      fireEvent.click(el('nav.product.item', 'path'));
+      expect(useTourStore.getState().panelOpen).toBe(true);
+      expect(screen.getByTestId('where').textContent).toBe('/blog');
+      expect(document.querySelector('#site-nav-product')).toBeNull();
+    });
+
+    it('should do the same from the phone sheet, closing it', () => {
+      renderNav('/about');
+      fireEvent.click(el('nav.menu'));
+      const sheet = el('nav.menu.sheet');
+      fireEvent.click(sheet.querySelector(guideSelector('nav.product'))!);
+      fireEvent.click(sheet.querySelector(guideSelector('nav.product.item', 'path'))!);
+      expect(useTourStore.getState().panelOpen).toBe(true);
+      expect(el('nav.menu.sheet')).toBeNull();
+      expect(screen.getByTestId('where').textContent).toBe('/about');
+    });
+
+    it('should still go to the chart from Chart', () => {
+      renderNav('/');
+      fireEvent.click(el('nav.product'));
+      fireEvent.click(el('nav.product.item', 'chart'));
+      expect(screen.getByTestId('where').textContent).toBe('/chart');
+      expect(useTourStore.getState().panelOpen).toBe(false);
+    });
+
+    it.each([{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }, { button: 1 }])(
+      'should leave a press that opens a new tab or window to the browser: %o',
+      (press) => {
+        renderNav('/');
+        fireEvent.click(el('nav.product'));
+        fireEvent.click(el('nav.product.item', 'path'), press);
+        expect(useTourStore.getState().panelOpen).toBe(false);
+        expect(screen.getByTestId('where').textContent).toBe('/');
+      }
+    );
+
+    it.each([{ awaitingNetwork: true }, { reconnectStalled: true }])(
+      'should go to /path while a session waits for the server: %o',
+      (waiting) => {
+        useAuthStore.setState(waiting);
+        renderNav('/about');
+        fireEvent.click(el('nav.product'));
+        fireEvent.click(el('nav.product.item', 'path'));
+        expect(screen.getByTestId('where').textContent).toBe('/path');
+        expect(useTourStore.getState().panelOpen).toBe(false);
+      }
+    );
+
+    it('should follow the link to /path when signed in', () => {
+      useAuthStore.getState().setAuth('tok', { id: 'u1', email: 'a@b.c', username: 'ada' });
+      renderNav('/');
+      fireEvent.click(el('nav.product'));
+      fireEvent.click(el('nav.product.item', 'path'));
+      expect(screen.getByTestId('where').textContent).toBe('/path');
+      expect(useTourStore.getState().panelOpen).toBe(false);
+    });
   });
 });

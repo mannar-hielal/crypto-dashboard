@@ -4721,6 +4721,10 @@ Owner requests, with his answers in the visual Q&A (the picture of a layered "fu
 
 Owner requests (visual Q&A answers: "rebuild as a real React page", "remove Features from the menu and completely, How it works serves the features page's purpose", "dashboard with the path drawer open"). **Page** `/how-it-works` (`HowItWorksPage`, copy in `lib/howItWorksContent.ts`), built from his tour page `CPT-how-it-works.html`: nine sections (why; one picture; a day in the life; behind the scenes with the restaurant picture, the words in pictures, the candle and three words; four flows step by step; what you can do on the chart, with the desk, the account and the phone; the learning path; what it is not; remember 5 things with the word list and the eight self-check questions) plus the FAQ accordion with FAQPage data (live only). It keeps what the Features page had (chart cards with screenshots, `PretendMoney`, the desk, account and phone cards, the coin ribbon) and drops the tour page's pause-animation and animated dot (nothing moves). Indexable only when live (`noIndex` and a "launching soon" line before). **Removed with it:** the `/features` route, `FeaturesPage` and its test, the footer and landing links, the sitemap and robots entries, the `features.*` guide anchors (now `how.*`) and `LEARN_TOPICS` (the chapter list replaced it). An old `/features` link falls to the catch-all, the landing page. **Menu:** Product ▾ is Chart, then Crypto path; "How it works" sits between Product and Blog (`nav.how`). **Crypto path** (`/path`, `OpenPathPage`, behind the sign-in guard): signed in it opens the learning map (`useTourStore.openPanel()`) and goes to the dashboard; signed out it goes to `/login` remembering `/path`, and `safeReturnPath` allows exactly `/path` (no query, no sub-path), so after sign-in the visitor lands on the dashboard with the map open. `/path` is `Disallow`ed in robots. **Screenshots** ("See it for real"): the Crypto path open at the side of the chart (desktop, 1100 px) and on a phone (390 px wide capture, shown narrow in a phone frame), real captures of a throwaway account (no name shown). Delete-account button label fixed in the same PR (white on the red button, `SettingsModal`). Tests: `HowItWorksPage`, `OpenPathPage` (signed in and out), `howItWorksContent` (counts and lessons pinned to the app), `SiteNav`, `Footer`, `marketRoutes`, `landingParts`, `SettingsModalDelete`. Review items kept from the draft below.
 
+> **Superseded 2026-11-28** ("The learning path for visitors"): a signed-out visitor is no longer sent from the menu's
+> **Crypto path** to `/login`; the link opens the learning map over the page, behind a sign-in card. `/path` opened itself
+> still goes to `/login`.
+
 #### Earlier the same day: Features page extras (now part of How it works)
 
 Owner requests, visual Q&A answers "faded background on the right" and "the five chart cards". **Learn steps** (`StepFlow`): four boxes in one row from 768 px with an arrow between each; two rows of two on a phone, with an arrow after the first box of a row and a bend where row one ends (arrows are `aria-hidden`; the ordered list and numbers carry the sequence). **Chart cards:** `Feature.shot` puts a cropped real capture (Playwright, signed in, 720 px WebP, 11–19 KB, sized, lazy, `alt=""`) behind the card's right side at low opacity fading toward the text; on a phone it sits behind the lower half. **Practice desk** (`PretendMoney`): a coin stamped PRETEND, the Order & Account panel crop with a "Your $10,000 of pretend money" callout (a narrower crop on a phone via `<picture>`), and the Account Settings dialog crop with the two-step Reset account. The dialog capture's account name was replaced with "trader" in the image (the field is read-only). Tests: `landingParts.test.tsx`.
@@ -5961,3 +5965,37 @@ Lesson 9 and the checkpoint. Its own PR.
 
 `useTourProgress()` was called only by `DashboardPage`, so a signed-in learner on `/chart` had no progress loaded or
 saved. `ChartPage` calls it too (`ChartPage.progress.test`; row 14.1.20).
+
+### 2026-11-28 — The learning path for visitors: the button, and the map behind a sign-in card
+
+**Context:** owner, 2026-11-28: a visitor should see that there is a learning path, and what is on it, before having an
+account. Visual Q&A answers, built as given. **Replaces** the 2026-11-22 "Crypto path sends a visitor to log in".
+
+- **Where:** the learning path button (`nav.learn`) shows to visitors on `/chart`, left of **Sign in**, and in the public
+  pages' top bar, left of **Live Chart**. A plain icon, no dot. Not while the session is being restored. The public bar
+  draws the drawer itself (`TopBar marketing`); the dashboard's is `DashboardInner`'s, as before.
+- **Menu:** **Product ▾ → Crypto path** opens the same drawer over the page for a visitor (a plain click; a new-tab press
+  stays a link to `/path`). Signed in it still goes to `/path`.
+- **The drawer without an account:** an untouched map (0%, Lesson 1 next, no habits), dimmed (`bg.page` 50%, 1.5 px
+  blur) and inert under a solid card: "Learn to trade, step by step", "Lessons need a free account, so your progress is
+  saved.", **Sign in to start learning** (solid `color.purpleDark`; white on the brand gradient fails AA) and **Create a
+  free account**. The heading and ✕ stay live, Tab goes round ✕ and the card, Esc and the backdrop close. It is
+  `SignInLock`, extended with its words, destination, second link and a `card` variant; the trading locks are unchanged.
+- **Way back:** both card controls close the map and pass `state.from: '/path'` (`useSignInToLearn`), which
+  `safeReturnPath` already allows: after signing in, the dashboard with the map open. A new account verifies its e-mail
+  first, as everywhere.
+- 🔐 **No lesson without an account:** the drawer's start and skip actions do nothing for a visitor (also with the lock
+  tampered with), and the dashboard draws no tour, lesson, checkpoint, welcome card, e-mail offer or practice swap for
+  one. A session that expired keeps its progress in the stores for the account's return; the visitor's map is drawn
+  empty without resetting them. No account API is called.
+- **Public header, 768–899 px:** tighter link padding and no wrapping, so the row still fits beside the button.
+- **While open:** the page behind doesn't scroll; closing it returns the focus to what opened it (else the bar's button).
+  A map opened over a public page closes when that page is left, Back included. If the map's code can't be fetched on a
+  public page, the page stays and, when online, reloads (`MapLoadBoundary`). A session still waiting for the server
+  follows Crypto path to `/path` (Reconnecting / Try again) rather than seeing a visitor's map.
+- **Tests:** rows 14.1.16–14.1.21.
+- **Choices made without a question to the owner** (listed for review; released as built on the owner's instruction of
+  2026-11-29): the button sits left of **Live Chart** on the public pages (they have no Sign in); signed-in visitors of
+  those pages get no button, as before; the card is at most 300 px wide with 20 px padding and 12 px gaps, its words
+  centred, the link semibold and underlined as on the sign-in pages; `/path` opened itself still goes to `/login`; the
+  tighter header above.

@@ -275,9 +275,12 @@ export const GUIDE_ANCHORS = [
   'how.faq.start',
   // footer
   'footer.chart-credit',
-  // lock (signed-out visitors on /chart)
+  // lock (signed-out visitors: the trading panels on /chart, the learning map with its card and its
+  // register link)
   'lock.overlay',
+  'lock.prompt',
   'lock.sign-in',
+  'lock.secondary',
   'lock.close',
   // tour (the guided-tour bubble)
   'tour.bubble',
