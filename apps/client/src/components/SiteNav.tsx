@@ -16,9 +16,8 @@ import {
 } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
-import { useAuthStatus } from '@/hooks/useSignIn';
+import { useIsVisitor } from '@/hooks/useSignIn';
 import { useTourStore } from '@/guide/tourStore';
-import { useAuthStore } from '@/store/authStore';
 import { guide } from '@/lib/guideAnchors';
 import { isPlainClick } from '@/lib/isPlainClick';
 import { PATH_ENTRY } from '@/lib/marketRoutes';
@@ -64,10 +63,8 @@ function useDismiss(
 
 export function SiteNav() {
   const { pathname } = useLocation();
-  const status = useAuthStatus();
-  // A session still waiting for the server isn't a visitor's: /path shows it Reconnecting or Try again
-  const reconnecting = useAuthStore((s) => s.awaitingNetwork || s.reconnectStalled);
-  const guest = status === 'guest' && !reconnecting;
+  // A session still waiting for the server follows the link: /path shows it Reconnecting or Try again
+  const visitor = useIsVisitor();
   const [productOpen, setProductOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [phoneProduct, setPhoneProduct] = useState(false);
@@ -81,7 +78,7 @@ export function SiteNav() {
   useDismiss(menuOpen, closeMenu, navRef, menuButtonRef);
 
   const openMapForGuest = (to: string, e: ReactMouseEvent) => {
-    if (to !== PATH_ENTRY || !guest || !isPlainClick(e)) return;
+    if (to !== PATH_ENTRY || !visitor || !isPlainClick(e)) return;
     e.preventDefault(); // the link stays put: the map opens over this page
     useTourStore.getState().openPanel();
   };

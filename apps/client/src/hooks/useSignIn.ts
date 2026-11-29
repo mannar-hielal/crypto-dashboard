@@ -26,6 +26,17 @@ export function useAuthStatus(): AuthStatus {
 }
 
 /**
+ * Someone the public pages treat as without an account: signed out, and not a session still waiting
+ * for the server (offline, or its retries ran out), which may be a learner's. The learning path
+ * button and the menu's Crypto path share this
+ */
+export function useIsVisitor(): boolean {
+  const status = useAuthStatus();
+  const waiting = useAuthStore((s) => s.awaitingNetwork || s.reconnectStalled);
+  return status === 'guest' && !waiting;
+}
+
+/**
  * Opens /login, remembering the market on screen: after signing in (or registering) the user lands
  * on their dashboard on that market. 🔐 LoginPage / RegisterPage only accept an allow-listed market
  * URL back (`safeReturnPath`), never the raw state.

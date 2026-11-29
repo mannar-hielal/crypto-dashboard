@@ -6044,9 +6044,9 @@ account. Visual Q&A answers, built as given. **Replaces** the 2026-11-22 "Crypto
   empty without resetting them. No account API is called.
 - **Public header, 768–899 px:** tighter link padding and no wrapping, so the row still fits beside the button.
 - **While open:** the page behind doesn't scroll; closing it returns the focus to what opened it (else the bar's button).
-  A map opened over a public page closes when that page is left, Back included. If the map's code can't be fetched on a
-  public page, the page stays and, when online, reloads (`MapLoadBoundary`). A session still waiting for the server
-  follows Crypto path to `/path` (Reconnecting / Try again) rather than seeing a visitor's map.
+  A map opened over a public page closes when that page is left, Back included. If the map fails on a public
+  page, the page stays; when its code couldn't be fetched, it also reloads if online (`MapLoadBoundary`). A session still waiting for the server
+  gets no visitor's button, and follows Crypto path to `/path` (Reconnecting / Try again).
 - **Tests:** rows 14.1.16–14.1.21.
 - **Choices made without a question to the owner** (listed for review; released as built on the owner's instruction of
   2026-11-29): the button sits left of **Live Chart** on the public pages (they have no Sign in); signed-in visitors of

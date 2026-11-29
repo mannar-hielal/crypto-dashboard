@@ -7,7 +7,7 @@ import { ReportBugButton } from '@/components/report/ReportBugButton';
 import { LogOut, ChevronDown, Settings, ShieldCheck, BarChart3, Route } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuthStore } from '@/store/authStore';
-import { useAuthStatus, useSignInToTrade } from '@/hooks/useSignIn';
+import { useAuthStatus, useIsVisitor, useSignInToTrade } from '@/hooks/useSignIn';
 import { useTourStore } from '@/guide/tourStore';
 import { openKeys } from '@/learn/path';
 import { usePathSeen } from '@/learn/pathSeen';
@@ -115,8 +115,9 @@ export function TopBar({ marketing = false }: TopBarProps) {
   const navigate = useNavigate();
   const signIn = useSignInToTrade();
   const status = useAuthStatus();
-  // Not while the session is being restored: a returning learner's bar never flashes a visitor's
-  const guest = status === 'guest';
+  // Not while the session is being restored or waiting for the server: a returning learner's bar
+  // never shows a visitor's button
+  const visitor = useIsVisitor();
   const [menuOpen, setMenuOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const { pathname } = useLocation();
@@ -176,7 +177,7 @@ export function TopBar({ marketing = false }: TopBarProps) {
       <div className="relative">
         {marketing ? (
           <div className="flex items-center gap-1 sm:gap-2">
-            {guest && <PathButton />}
+            {visitor && <PathButton />}
             <Link
               to={accessToken ? '/dashboard' : '/chart'}
               className="flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-xs font-bold transition-colors"
@@ -321,7 +322,7 @@ export function TopBar({ marketing = false }: TopBarProps) {
           </div>
         ) : (
           <div className="flex items-center gap-1 sm:gap-2">
-            {guest && <PathButton />}
+            {visitor && <PathButton />}
             <motion.button
               // Back to this market after signing in. Dashboard / /chart only: the marketing pages
               // (`marketing`) take the Live Chart link branch above and never render this button

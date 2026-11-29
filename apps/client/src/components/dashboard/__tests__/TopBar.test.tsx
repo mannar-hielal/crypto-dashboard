@@ -118,6 +118,20 @@ describe('TopBar’s learning path button for a visitor (owner 2026-11-28)', () 
     }
   );
 
+  it.each([
+    [false, { awaitingNetwork: true }],
+    [false, { reconnectStalled: true }],
+    [true, { awaitingNetwork: true }],
+    [true, { reconnectStalled: true }],
+  ])(
+    'should offer no visitor’s button while a session waits for the server (marketing: %s, %o)',
+    (marketing, waiting) => {
+      useAuthStore.setState(waiting);
+      renderAt('/chart', marketing);
+      expect(routeButton()).toBeNull();
+    }
+  );
+
   it('should leave a signed-in visitor’s marketing bar as it was: the Dashboard link alone', () => {
     useAuthStore.getState().setAuth('tok', { id: 'u1', email: 'a@b.c', username: 'ada' });
     useTourStore.setState({ panelOpen: true });
