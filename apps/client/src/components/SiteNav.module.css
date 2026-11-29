@@ -25,6 +25,7 @@
   font-size: 14px; /* fontSize.xs */
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   transition: color 0.15s;
 }
@@ -169,5 +170,18 @@
   .menuButton,
   .sheet {
     display: none;
+  }
+}
+
+/* The narrow tablets: tighter links, so the row still fits beside the learning path button */
+@media (min-width: 768px) and (max-width: 899px) {
+  .nav {
+    margin-left: 0;
+  }
+
+  .link,
+  .trigger {
+    padding-right: 4px;
+    padding-left: 4px;
   }
 }

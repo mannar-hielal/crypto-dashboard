@@ -91,6 +91,7 @@
   --color-brand-red: #ff6b7c; /* = color.red: ≥4.7:1 on every panel (WCAG AA) */
   --color-brand-purple: #a555e2;
   --color-brand-purple-dark: #695bec;
+  --color-brand-purple-light: #a99cff; /* color.purpleLight: links on dark panels */
   --color-brand-purple-deep: #4e3287;
   --color-brand-glow: #6662a9;
   --color-brand-amber: #e7ab33;

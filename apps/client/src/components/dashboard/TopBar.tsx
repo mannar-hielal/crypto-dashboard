@@ -1,13 +1,13 @@
 import { signOutLocally } from '@/lib/signOutLocally';
 import { signOutOnServer } from '@/lib/session';
 import { guide } from '@/lib/guideAnchors';
-import { useEffect, useState } from 'react';
-import { useNavigate, Link } from 'react-router';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { useNavigate, useLocation, Link } from 'react-router';
 import { ReportBugButton } from '@/components/report/ReportBugButton';
 import { LogOut, ChevronDown, Settings, ShieldCheck, BarChart3, Route } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuthStore } from '@/store/authStore';
-import { useSignInToTrade } from '@/hooks/useSignIn';
+import { useAuthStatus, useIsVisitor, useSignInToTrade } from '@/hooks/useSignIn';
 import { useTourStore } from '@/guide/tourStore';
 import { openKeys } from '@/learn/path';
 import { usePathSeen } from '@/learn/pathSeen';
@@ -15,8 +15,15 @@ import { usePathView } from '@/learn/usePathView';
 import { isAdminEmail } from '@/lib/adminEmail';
 import { bg, color, fontSize, gradient, radius, zIndex } from '@/lib/tokens';
 import { SiteNav } from '@/components/SiteNav';
+import { MapLoadBoundary } from './MapLoadBoundary';
 import { SettingsModal } from './SettingsModal';
 import { TradeMenu } from './TradeMenu';
+
+// The map, for a visitor of a public page: loaded when first opened, so it adds nothing to those
+// pages' own load (the dashboard imports it with its page)
+const PathDrawer = lazy(() =>
+  import('@/learn/PathDrawer').then((m) => ({ default: m.PathDrawer }))
+);
 
 interface TopBarProps {
   /**
@@ -31,23 +38,11 @@ interface TopBarProps {
 
 /**
  * Opens the learning map (owner's visual Q&A 2026-10-24: its own button beside the avatar; the user
- * menu keeps settings and auth). The amber dot: a step has opened since the map was last looked at.
+ * menu keeps settings and auth). A visitor has it too, beside Sign in or the marketing pages' CTA,
+ * with no dot (owner 2026-11-28).
  */
-function LearningPathButton() {
+function PathButton({ dot = false }: { dot?: boolean }) {
   const panelOpen = useTourStore((s) => s.panelOpen);
-  const loaded = useTourStore((s) => s.loaded);
-  const open = openKeys(usePathView());
-  const { fresh, markSeen } = usePathSeen(open);
-  const openSignature = open.join(',');
-
-  // Looking at the map marks what's open there as seen (however it was opened)
-  useEffect(() => {
-    if (panelOpen && loaded) markSeen();
-    // markSeen changes with `open`; the signature is the same thing as a stable value
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [panelOpen, loaded, openSignature]);
-
-  const dot = loaded && fresh && !panelOpen;
   return (
     <motion.button
       type="button"
@@ -72,6 +67,36 @@ function LearningPathButton() {
   );
 }
 
+/** A learner's button. The amber dot: a step has opened since the map was last looked at */
+function LearningPathButton() {
+  const panelOpen = useTourStore((s) => s.panelOpen);
+  const loaded = useTourStore((s) => s.loaded);
+  const open = openKeys(usePathView());
+  const { fresh, markSeen } = usePathSeen(open);
+  const openSignature = open.join(',');
+
+  // Looking at the map marks what's open there as seen (however it was opened)
+  useEffect(() => {
+    if (panelOpen && loaded) markSeen();
+    // markSeen changes with `open`; the signature is the same thing as a stable value
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [panelOpen, loaded, openSignature]);
+
+  return <PathButton dot={loaded && fresh && !panelOpen} />;
+}
+
+function VisitorPathDrawer() {
+  const open = useTourStore((s) => s.panelOpen);
+  if (!open) return null;
+  return (
+    <MapLoadBoundary>
+      <Suspense fallback={null}>
+        <PathDrawer />
+      </Suspense>
+    </MapLoadBoundary>
+  );
+}
+
 /**
  * TopBar — App-level header (row 1)
  *
@@ -79,6 +104,8 @@ function LearningPathButton() {
  *   • Logo + app name + Beta badge + Trade market menu (left; no menu on marketing pages)
  *   • User avatar + logout dropdown (right) — or, in `marketing` mode, a
  *     single Live Chart / Dashboard CTA
+ *   • The learning path button: a learner's on the dashboard and /chart, and a visitor's there and
+ *     on the marketing pages, which draw the map themselves
  *
  * All trading-specific content (symbol, price, timeframes) lives in SymbolBar.
  */
@@ -87,8 +114,22 @@ export function TopBar({ marketing = false }: TopBarProps) {
   const user = useAuthStore((s) => s.user);
   const navigate = useNavigate();
   const signIn = useSignInToTrade();
+  const status = useAuthStatus();
+  // Not while the session is being restored or waiting for the server: a returning learner's bar
+  // never shows a visitor's button
+  const visitor = useIsVisitor();
   const [menuOpen, setMenuOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  // A map opened over a public page belongs to that page: leaving it (Back included) closes the map,
+  // and one left open elsewhere (a session that expired on the dashboard) doesn't follow along
+  useEffect(() => {
+    if (!marketing) return;
+    const { closePanel } = useTourStore.getState();
+    closePanel();
+    return closePanel;
+  }, [marketing, pathname]);
 
   return (
     <header
@@ -135,17 +176,20 @@ export function TopBar({ marketing = false }: TopBarProps) {
       {/* ── Right: User menu, or a single CTA on marketing pages ─────────── */}
       <div className="relative">
         {marketing ? (
-          <Link
-            to={accessToken ? '/dashboard' : '/chart'}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold transition-colors"
-            style={{
-              color: color.white,
-              background: gradient.brand,
-              borderRadius: radius.button,
-            }}
-          >
-            {accessToken ? 'Dashboard' : 'Live Chart'}
-          </Link>
+          <div className="flex items-center gap-1 sm:gap-2">
+            {visitor && <PathButton />}
+            <Link
+              to={accessToken ? '/dashboard' : '/chart'}
+              className="flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-xs font-bold transition-colors"
+              style={{
+                color: color.white,
+                background: gradient.brand,
+                borderRadius: radius.button,
+              }}
+            >
+              {accessToken ? 'Dashboard' : 'Live Chart'}
+            </Link>
+          </div>
         ) : user ? (
           <div className="flex items-center gap-1 sm:gap-2">
             <LearningPathButton />
@@ -277,24 +321,29 @@ export function TopBar({ marketing = false }: TopBarProps) {
             </AnimatePresence>
           </div>
         ) : (
-          <motion.button
-            // Back to this market after signing in. Dashboard / /chart only: the marketing pages
-            // (`marketing`) take the Live Chart link branch above and never render this button
-            onClick={signIn}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold transition-colors"
-            style={{
-              color: color.white,
-              background: gradient.brand,
-              borderRadius: radius.button,
-            }}
-          >
-            Sign in
-          </motion.button>
+          <div className="flex items-center gap-1 sm:gap-2">
+            {visitor && <PathButton />}
+            <motion.button
+              // Back to this market after signing in. Dashboard / /chart only: the marketing pages
+              // (`marketing`) take the Live Chart link branch above and never render this button
+              onClick={signIn}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold transition-colors"
+              style={{
+                color: color.white,
+                background: gradient.brand,
+                borderRadius: radius.button,
+              }}
+            >
+              Sign in
+            </motion.button>
+          </div>
         )}
       </div>
 
+      {/* The dashboard draws the map itself; on the marketing pages only a visitor opens it here */}
+      {marketing && status !== 'user' && <VisitorPathDrawer />}
       <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </header>
   );

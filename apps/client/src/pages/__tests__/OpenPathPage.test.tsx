@@ -49,7 +49,7 @@ describe('the Crypto path link (/path, owner 2026-11-22)', () => {
     expect(useTourStore.getState().panelOpen).toBe(true);
   });
 
-  it('should send a signed-out visitor to log in, remembering /path, with the map still closed', () => {
+  it('should send a signed-out visitor who opens /path itself to log in, remembering it, with the map still closed', () => {
     renderAtPath();
     expect(screen.getByText('login from /path')).toBeTruthy();
     expect(useTourStore.getState().panelOpen).toBe(false);

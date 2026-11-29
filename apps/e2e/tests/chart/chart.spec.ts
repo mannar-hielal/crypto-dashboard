@@ -1,8 +1,11 @@
 /**
  * The chart pages and panels (SC-14.1-3, SC-15.6-2, SC-4-5): the public `/chart` page switching
- * market, the mark price line toggle, and maximizing the account panel. Read-only: no prices moved.
+ * market, the mark price line toggle, maximizing the account panel, and what a signed-out visitor
+ * gets there and on the public pages (the trading lock, the learning map behind its sign-in card).
+ * Read-only: no prices moved.
  */
 
+import { type Page } from '@playwright/test';
 import { expect, test } from '../../fixtures';
 import { at, signInAs } from '../../helpers';
 
@@ -125,4 +128,206 @@ test('[14.1.13] phone, signed out: the Buy / Sell bar shows dimmed and inert und
   await expect(page.locator('[inert] [data-guide="trade.mobile.sell"]')).toHaveCount(1);
   // The account panel's (the order sheet, off screen, has its own)
   await expect(at(page, 'lock.sign-in').first()).toBeInViewport();
+});
+
+// ─── Signed-out visitor: the learning map behind its sign-in card ──────────
+
+/** Every request to an API that needs an account, and every 401 (the boot's /refresh answers 204) */
+function watchAccountCalls(page: Page): string[] {
+  const calls: string[] = [];
+  page.on('request', (req) => {
+    const { pathname } = new URL(req.url());
+    if (/^\/api\/(learn|paper|notifications|reports)(\/|$)/.test(pathname)) calls.push(pathname);
+  });
+  page.on('response', (res) => {
+    if (res.status() === 401) calls.push(`401 ${new URL(res.url()).pathname}`);
+  });
+  return calls;
+}
+
+/** The drawer open on an untouched map, dimmed and inert, under the card */
+async function expectLockedMap(page: Page) {
+  const drawer = at(page, 'path.drawer');
+  await expect(drawer).toBeVisible();
+  await expect(at(page, 'lock.prompt')).toContainText('Learn to trade, step by step');
+  await expect(at(page, 'lock.prompt')).toContainText(
+    'Lessons need a free account, so your progress is saved.'
+  );
+  await expect(drawer.locator('[inert] [data-guide="path.node"]').first()).toBeAttached();
+  await expect(drawer.locator('[inert] [data-guide="path.tab"]')).toHaveCount(2);
+  await expect(at(page, 'path.progress')).toHaveAttribute('aria-valuenow', '0');
+}
+
+/** The account's own map, open on the dashboard */
+async function expectOwnMap(page: Page) {
+  await expect(page).toHaveURL(/\/dashboard\/spot\/BTC\/USDT$/);
+  await expect(at(page, 'path.drawer')).toBeVisible();
+  await expect(at(page, 'lock.prompt')).toHaveCount(0);
+  await expect(page.locator('[inert] [data-guide="path.node"]')).toHaveCount(0);
+}
+
+async function fillSignIn(page: Page, user: { email: string; password: string }) {
+  await at(page, 'auth.login.email').fill(user.email);
+  await at(page, 'auth.login.password').fill(user.password);
+  await at(page, 'auth.login.submit').click();
+}
+
+test("[14.1.16] signed out, /chart's learning path button opens the map locked under a sign-in card; 🔐 nothing starts and no account API is called @full", async ({
+  page,
+  browserName,
+}) => {
+  const accountCalls = watchAccountCalls(page);
+  await page.goto('/chart');
+  // Left of Sign in, with no dot
+  await expect(at(page, 'nav.learn')).toHaveAttribute('aria-label', 'Learning path');
+  const button = await at(page, 'nav.learn').boundingBox();
+  const signIn = await page.getByRole('button', { name: 'Sign in', exact: true }).boundingBox();
+  expect(button!.x + button!.width).toBeLessThanOrEqual(signIn!.x);
+
+  await at(page, 'nav.learn').click();
+  await expectLockedMap(page);
+
+  // A press where the first stop is lands on the lock
+  const node = await at(page, 'path.node', 'lesson:lesson-01').boundingBox();
+  await page.mouse.click(node!.x + node!.width / 2, node!.y + 20);
+  await expect(at(page, 'lesson.sheet')).toHaveCount(0);
+
+  // Tab goes round the close button and the card's two controls (Safari tabs to buttons and links
+  // with Option held)
+  const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
+  const close = at(page, 'path.close');
+  const primary = at(page, 'path.drawer').locator('[data-guide="lock.sign-in"]');
+  const register = at(page, 'lock.secondary');
+  await close.focus();
+  await page.keyboard.press(tab);
+  await expect(primary).toBeFocused();
+  await page.keyboard.press(`Shift+${tab}`);
+  await expect(close).toBeFocused();
+  await page.keyboard.press(`Shift+${tab}`);
+  await expect(register).toBeFocused();
+  await page.keyboard.press(tab);
+  await expect(close).toBeFocused();
+
+  // Esc closes, and so does a press on the dimmed page beside the drawer
+  await page.keyboard.press('Escape');
+  await expect(at(page, 'path.drawer')).toHaveCount(0);
+  await at(page, 'nav.learn').click();
+  await page.mouse.click(40, 450);
+  await expect(at(page, 'path.drawer')).toHaveCount(0);
+
+  expect(accountCalls).toEqual([]);
+});
+
+test("[14.1.17] signed out, a public page's button and Product ▾ → Crypto path open the locked map over the page @full", async ({
+  page,
+}) => {
+  const accountCalls = watchAccountCalls(page);
+  await page.goto('/blog');
+  await at(page, 'nav.learn').click();
+  await expectLockedMap(page);
+  await at(page, 'path.close').click();
+  await expect(at(page, 'path.drawer')).toHaveCount(0);
+
+  await at(page, 'nav.product').click();
+  await at(page, 'nav.product.item', 'path').click();
+  await expectLockedMap(page);
+  await expect(page).toHaveURL(/\/blog$/);
+  await at(page, 'path.close').click();
+
+  // Back, with the map open, leaves the page and its map behind
+  await at(page, 'nav.about').click();
+  await at(page, 'nav.learn').click();
+  await expectLockedMap(page);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/blog$/);
+  await expect(at(page, 'path.drawer')).toHaveCount(0);
+
+  expect(accountCalls).toEqual([]);
+});
+
+test('[14.1.18] signed out, signing in from the map\'s card, or by way of "Create a free account", lands on the dashboard with the map open @full', async ({
+  page,
+  seededUser,
+}) => {
+  await page.goto('/chart');
+  await at(page, 'nav.learn').click();
+  await at(page, 'path.drawer').locator('[data-guide="lock.sign-in"]').click();
+  await expect(page).toHaveURL(/\/login$/);
+  await fillSignIn(page, seededUser);
+  await expectOwnMap(page);
+
+  // The register link carries the way back too (a new account verifies its e-mail first, as ever;
+  // its "Sign in" link keeps the way back)
+  await at(page, 'path.close').click();
+  await at(page, 'nav.user-menu').click();
+  await at(page, 'nav.sign-out').click();
+  await page.goto('/about');
+  await at(page, 'nav.learn').click();
+  await at(page, 'lock.secondary').click();
+  await expect(page).toHaveURL(/\/register$/);
+  await page.getByRole('link', { name: 'Sign in', exact: true }).click();
+  await expect(page).toHaveURL(/\/login$/);
+  await fillSignIn(page, seededUser);
+  await expectOwnMap(page);
+
+  // Signed in, a public page's Crypto path goes there too
+  await at(page, 'path.close').click();
+  await page.goto('/about');
+  await at(page, 'nav.product').click();
+  await at(page, 'nav.product.item', 'path').click();
+  await expectOwnMap(page);
+});
+
+test("[14.1.19] phone, signed out: the button opens the locked map full screen, from /chart and from a public page's menu @mobile", async ({
+  page,
+}) => {
+  test.skip((page.viewportSize()?.width ?? 0) >= 640, 'phones only');
+  const accountCalls = watchAccountCalls(page);
+  const width = page.viewportSize()!.width;
+  const noSidewaysScroll = async () =>
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width
+    );
+
+  await page.goto('/chart');
+  await at(page, 'nav.learn').tap();
+  await expectLockedMap(page);
+  expect((await at(page, 'path.drawer').boundingBox())!.width).toBe(width);
+  await expect(at(page, 'lock.prompt')).toBeInViewport({ ratio: 1 });
+  await noSidewaysScroll();
+  await at(page, 'path.close').tap();
+
+  await page.goto('/');
+  await expect(at(page, 'nav.learn')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('link', { name: 'Live Chart' }).first()).toBeInViewport({ ratio: 1 });
+  await noSidewaysScroll();
+  await at(page, 'nav.menu').tap();
+  const sheet = at(page, 'nav.menu.sheet');
+  await sheet.locator('[data-guide="nav.product"]').tap();
+  await sheet.locator('[data-guide="nav.product.item"][data-guide-key="path"]').tap();
+  await expectLockedMap(page);
+  await expect(sheet).toHaveCount(0);
+  await at(page, 'path.drawer').locator('[data-guide="lock.sign-in"]').tap();
+  await expect(page).toHaveURL(/\/login$/);
+
+  expect(accountCalls).toEqual([]);
+});
+
+test("[14.1.20] signed in, /chart reads the account's lesson progress and shows its own map @full", async ({
+  page,
+  seededUser,
+}) => {
+  await signInAs(page, seededUser.email, seededUser.password);
+  const read = page.waitForResponse(
+    (res) =>
+      new URL(res.url()).pathname === '/api/learn/progress' && res.request().method() === 'GET'
+  );
+  // A full load: the session is restored from its cookie, then /chart reads the progress
+  await page.goto('/chart');
+  expect((await read).status()).toBe(200);
+  // The welcome card waits for the read: it shows once the progress is in
+  await expect(at(page, 'learn.card')).toBeVisible();
+  await at(page, 'nav.learn').click();
+  await expect(at(page, 'path.drawer')).toBeVisible();
+  await expect(at(page, 'lock.prompt')).toHaveCount(0);
 });

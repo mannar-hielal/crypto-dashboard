@@ -31,6 +31,7 @@ import { MobileTradeBar } from '@/components/dashboard/MobileTradeBar';
 import { useOrderPrefillStore } from '@/store/orderPrefillStore';
 import type { OrderTab } from '@/components/dashboard/TradingPanel';
 import { SignInLock } from '@/components/dashboard/SignInLock';
+import { useAuthStatus } from '@/hooks/useSignIn';
 import { PositionEditPanel } from '@/components/dashboard/PositionEditPanel';
 import { PendingOrderEditPanel } from '@/components/dashboard/PendingOrderEditPanel';
 import { bg, color, fontSize, rangeBar, sidePanel } from '@/lib/tokens';
@@ -204,8 +205,11 @@ export function DashboardInner() {
   const [isMaximized, setIsMaximized] = useState(false);
   /** When set, an edit panel replaces the TradingPanel in the right column */
   const [editTarget, setEditTarget] = useState<EditTarget>(null);
+  // 🔐 Lessons and guides need an account. A visitor sees none of them, also when the stores still
+  // hold one that was running as a session expired (kept for the learner's return)
+  const learner = useAuthStatus() === 'user';
   // The practice swap takes the order form's place while its guide runs (owner 2026-11-28)
-  const swapOpen = useTourStore((s) => isSwapTour(s.activeId));
+  const swapOpen = useTourStore((s) => isSwapTour(s.activeId)) && learner;
   const isTradingPanelVisible = !editTarget && tradingPanelOpen && !swapOpen;
 
   // Below lg the form isn't docked: a prefill (Assets → Sell) must also open it, on its side, or the
@@ -376,10 +380,10 @@ export function DashboardInner() {
       style={{ background: bg.page }}
     >
       <TopBar />
-      <GuideOverlay />
-      <LessonSheet />
+      {learner && <GuideOverlay />}
+      {learner && <LessonSheet />}
       <PathDrawer />
-      <CheckpointSheet />
+      {learner && <CheckpointSheet />}
 
       {/* ⚠️ Deletion Pending Banner */}
       <AnimatePresence>
@@ -468,8 +472,8 @@ export function DashboardInner() {
                 onToolChange={drawing.selectTool}
               />
             </ErrorBoundary>
-            <LearnCard />
-            <FillEmailOffer />
+            {learner && <LearnCard />}
+            {learner && <FillEmailOffer />}
           </motion.div>
 
           {/* ── Time-range preset bar ──────────────────────────────────────────── */}
@@ -591,7 +595,7 @@ export function DashboardInner() {
         </AnimatePresence>
 
         {/* The practice wallet and swap, docked here while its guide runs */}
-        <SwapDock narrow={isMobile} />
+        {learner && <SwapDock narrow={isMobile} />}
 
         {/* TradingPanel — always mounted so form state (amount, price, TP/SL) survives
             close/reopen. Width is animated to 0 when hidden.
