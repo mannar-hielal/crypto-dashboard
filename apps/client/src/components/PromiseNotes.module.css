@@ -1,0 +1,199 @@
+/* The promises as post-it notes (owner 2026-11-29). Colours and the two handwriting fonts from
+   tokens.ts (postIt.*, font.marker, font.hand) via the @theme mirror in index.css. */
+
+.notes {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr;
+  gap: 28px 22px;
+  margin: 0;
+  padding: 14px 14px 8px; /* room for the tape and the tilted corners */
+  list-style: none;
+}
+
+.note {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 34px 18px 28px;
+  border-radius: 2px 2px 28px 3px / 2px 2px 8px 3px; /* a corner that lifts */
+  background:
+    linear-gradient(180deg, color-mix(in srgb, black 6%, transparent), transparent 18%),
+    var(--paper);
+  box-shadow:
+    0 2px 3px color-mix(in srgb, black 35%, transparent),
+    0 18px 28px -12px color-mix(in srgb, black 75%, transparent);
+  color: var(--color-postit-ink);
+  text-align: center;
+  transform: rotate(var(--tilt));
+  transition: transform 0.2s ease;
+}
+
+.note:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+/* The strip of tape */
+.note::before {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 88px;
+  height: 28px;
+  background: color-mix(in srgb, white 45%, transparent);
+  box-shadow: 0 1px 2px color-mix(in srgb, black 20%, transparent);
+  content: '';
+  transform: translateX(-50%) rotate(var(--tape-tilt));
+}
+
+.note:nth-child(1) {
+  --paper: var(--color-postit-yellow);
+  --tilt: -2.2deg;
+  --tape-tilt: 3deg;
+}
+
+.note:nth-child(2) {
+  --paper: var(--color-postit-pink);
+  --tilt: 1.6deg;
+  --tape-tilt: -4deg;
+}
+
+.note:nth-child(3) {
+  --paper: var(--color-postit-mint);
+  --tilt: -1deg;
+  --tape-tilt: -2deg;
+}
+
+.note:nth-child(4) {
+  --paper: var(--color-postit-blue);
+  --tilt: 2deg;
+  --tape-tilt: 4deg;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-marker);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: var(--font-hand);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.tick {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin-top: 1px;
+  fill: none;
+  stroke: var(--color-postit-tick);
+  stroke-width: 3.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 560px) {
+  .notes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .note {
+    min-height: 15rem;
+  }
+}
+
+@media (min-width: 1040px) {
+  .notes {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* The marker writes each note once: all four are done within five seconds (WCAG 2.2.2). With
+   reduced motion, and on paper, they are simply written */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .note[data-ink='waiting'] .title {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .note[data-ink='waiting'] .tick path {
+    opacity: 0;
+  }
+
+  .note[data-ink]:not([data-ink='waiting']) .title {
+    animation: write 0.7s steps(18) var(--delay, 0s) backwards;
+  }
+
+  .note[data-ink]:not([data-ink='waiting']) .tick path {
+    stroke-dasharray: 1;
+    animation: draw 0.35s ease-out calc(var(--delay, 0s) + 0.5s) backwards;
+  }
+
+  .note[data-ink]:not([data-ink='waiting']) .line + .line .tick path {
+    animation-delay: calc(var(--delay, 0s) + 0.75s);
+  }
+
+  .note[data-ink='1'] {
+    --delay: 0.9s;
+  }
+
+  .note[data-ink='2'] {
+    --delay: 1.8s;
+  }
+
+  .note[data-ink='3'] {
+    --delay: 2.7s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note {
+    transition: none;
+  }
+
+  .note:hover {
+    transform: rotate(var(--tilt));
+  }
+}
+
+@keyframes write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 -4% 0 0);
+  }
+}
+
+@keyframes draw {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  1% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

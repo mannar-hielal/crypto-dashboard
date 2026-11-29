@@ -35,6 +35,15 @@ describe('Footer', () => {
     expect(container.querySelector('a[href="/how-it-works"]')).not.toBeNull();
   });
 
+  it('should link the tip section of the About page, before launch too (owner 2026-11-28)', async () => {
+    vi.stubEnv('VITE_IS_LIVE', 'false');
+    const { container } = await renderFooter();
+    const tip = container.querySelector('a[href="/about#tip"]');
+    expect(tip?.textContent).toBe('Buy me a coffee');
+    // The little cup beside the words is decoration (owner 2026-11-29)
+    expect(tip?.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+  });
+
   it('should keep the plain footer on sign-in, register and the legal pages (review 2026-11-22)', async () => {
     vi.stubEnv('VITE_IS_LIVE', 'true');
     const { container } = await renderFooter(false);
@@ -42,5 +51,10 @@ describe('Footer', () => {
       expect(container.querySelector(`a[href="${href}"]`), href).toBeNull();
     }
     expect(container.querySelector('a[href="/terms"]')).not.toBeNull();
+  });
+
+  it('should offer the coffee on the plain footer too (owner 2026-11-29)', async () => {
+    const { container } = await renderFooter(false);
+    expect(container.querySelector('a[href="/about#tip"]')?.textContent).toBe('Buy me a coffee');
   });
 });

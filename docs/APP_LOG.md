@@ -4705,6 +4705,60 @@ The second lesson of chapter 2 (its own PR, owner 2026-11-19). `lesson-stablecoi
   SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. The map's chapter 2 lists it as a built lesson; three lessons and the checkpoint stay
   "coming soon" titles.
 
+### 2026-11-29 — About page: the four promises as post-it notes
+
+Owner, 2026-11-29, picked "two ticked lines" from two mockups "because it doesn't require much reading".
+
+- **Notes:** four taped, slightly tilted post-its (yellow, pink, mint, blue), the promise in a bold marker, two short
+  ticked lines in handwriting. Four across from 1040 px, two from 560 px, then one. The earlier sentences are gone, so
+  "It does not prove you would do well with real money" is now "Practice is not proof of real results."
+- **Writing:** each note is written once when 40 % of it is on screen, in turn for those that arrive together, all
+  within five seconds. With reduced motion, or without `IntersectionObserver`, the notes are simply written.
+- **New dependencies** (owner approved): `@fontsource/permanent-marker` (Apache-2.0) and `@fontsource/kalam` (OFL-1.1),
+  the Latin subset only, served by the site itself and loaded with the About page's code.
+- **Code:** `components/PromiseNotes.tsx` (+ CSS and test), `ABOUT.beliefs[].lines`, `postIt` and `font.marker` /
+  `font.hand` in `tokens.ts`.
+
+### 2026-11-29 — The tip becomes a little café
+
+Owner, 2026-11-29, picked from four mockups. Replaces the look, words and place described in the 2026-11-28 entry
+below; what it says about PayPal, the legal pages and stored data still holds.
+
+- **About page:** the two sign-up buttons, the "Paper trading only…" line with "See how it works" and the "Ready to
+  trade?" newsletter block are gone, so the page ends with the tip. The page and its top bar now have no direct sign-up
+  link (visitors reach it through sign-in); the footer keeps the paper-trading line, and "nothing here is financial
+  advice" stays under "Honest limits".
+- **The café:** "The café is open.", three choices (Coffee 7 CHF, + Croissant 12 CHF, picked at first, and Surprise
+  me), a drawing that follows the choice, one button, and "A voluntary, one-time tip. Nothing is sold, and everything
+  here stays free." A choice only changes the PayPal.Me address (`/7CHF`, `/12CHF`, or none); the owner checked that
+  `/12CHF` opens with CHF 12.00.
+- **Footer:** "Support the app" became a pill with a cup, "Buy me a coffee", to the same `/about#tip`. It is on every
+  page that has the footer, sign-in, register, the legal pages and the blog included (owner, 2026-11-29); those keep
+  only the legal links beside it. The chart, the dashboard and the e-mail confirmation pages have no footer.
+- **Sizes:** from 1024 px the photo is 17rem (was 168 px) and the row 56rem wide, so the words keep their line
+  length; from 768 px photo and words are 48 px apart (was 24). The café drawing is at most 210 px high.
+- **Motion:** the steam rises for under five seconds and rests (it moves again on a new choice or under the pointer);
+  still with reduced motion.
+- **Removable as one piece:** `lib/tipContent.ts`, `components/TipSection.tsx` and `TipCafeArt.tsx` (+ CSS and test),
+  the line in `AboutPage`, the footer pill and `Footer.module.css`, the `about.tip` anchor, `cafe` in `tokens.ts` and
+  `index.css`, and the Terms and Privacy sentences. The sign-up blocks do not come back with that removal.
+
+### 2026-11-28 — A voluntary tip through PayPal
+
+Owner, 2026-11-28: people who enjoy the app can leave a one-time tip. It unlocks nothing and the app stays free.
+
+- **Where:** a section on `/about`, between "Who is behind it" and the sign-up buttons ("Enjoying the app?", one
+  sentence, the outline button "Leave a tip with PayPal"), and "Support the app" in the public pages' footer
+  (landing, How it works, About), which jumps to it (`/about#tip`). Sign-in, register and the legal pages keep their
+  footer.
+- **How:** a plain link to the owner's PayPal.Me page in a new tab (`rel="noopener noreferrer"`). No script, widget or
+  request to PayPal, so the security headers are unchanged. No money passes through the app and nothing about a tip is
+  stored in it.
+- **Legal pages:** Terms 1.2 (a tip buys nothing; PayPal listed) and Privacy 1.8 (what happens when you tip, the legal
+  basis, and the "payment information" line of Section 4).
+- **Removable as one piece:** `lib/tipContent.ts`, `components/TipSection.tsx` (+ CSS and test), the line in
+  `AboutPage`, the footer link, the `about.tip` anchor, and those Terms and Privacy sentences.
+
 ### 2026-11-22 — About us page (first person, with the photo and the contact line)
 
 Owner: "use I", the name Mannar Hielal, the contact info@cryptopapertrade.com, the LinkedIn photo (`assets/landing/about-photo.webp`, 480 px square crop, 14 KB, sized, lazy, round on the page). `AboutPage` replaces the "coming soon" placeholder (`ComingSoonPage` is Support only now); copy in `lib/aboutContent.ts` states only what the project itself says (no personal history invented; no ads, no push to real money, independent of Bybit). Sections: why I built it, four promises, who is behind it, sign-up and chart links. **`noindex` and out of the sitemap** until the owner says otherwise. Anchors `about.register`, `about.chart`. Tests: `AboutPage.test` (one h1, first person and no "we", the mailto, photo size and alt, noindex, links), `BlogPages.test` (Support only).

@@ -1,22 +1,18 @@
-import { Link } from 'react-router';
-
 import { SeoHead } from '@/components/SeoHead';
 import { AuthLayout } from '@/components/AuthLayout';
-import { CtaSection } from '@/components/CtaSection';
+import { PromiseNotes } from '@/components/PromiseNotes';
+import { TipSection } from '@/components/TipSection';
 import { TopBar } from '@/components/dashboard/TopBar';
 import { SectionHead } from '@/components/landing/SectionHead';
-import { StartLink } from '@/components/landing/StartLink';
-import { CTA_CHART, CTA_REGISTER } from '@/lib/landingContent';
 import { ABOUT } from '@/lib/aboutContent';
 import aboutPhoto from '@/assets/landing/about-photo.webp';
 import shared from '@/components/landing/landing.module.css';
 import styles from './AboutPage.module.css';
 
-const isLive = import.meta.env.VITE_IS_LIVE === 'true';
-
 /**
  * The About page (owner 2026-11-22; the words are in `lib/aboutContent.ts`, in the first person):
  * what the site is, why it was built, what it stands for, who is behind it and how to write to them.
+ * It ends with the voluntary tip (`TipSection`); no sign-up buttons or newsletter (owner 2026-11-29).
  * Kept out of search results until the owner says otherwise, and out of the sitemap.
  */
 export function AboutPage() {
@@ -42,14 +38,7 @@ export function AboutPage() {
               eyebrow="What I believe"
               title={ABOUT.believeTitle}
             />
-            <ul className={styles.beliefs}>
-              {ABOUT.beliefs.map((b) => (
-                <li key={b.title} className={styles.belief}>
-                  <h3 className={styles.beliefTitle}>{b.title}</h3>
-                  <p className={styles.beliefText}>{b.text}</p>
-                </li>
-              ))}
-            </ul>
+            <PromiseNotes />
           </section>
 
           <section className={shared.section} aria-labelledby="about-who-title">
@@ -83,22 +72,7 @@ export function AboutPage() {
             </div>
           </section>
 
-          <section className={shared.section} aria-label="Get started">
-            <div className={styles.actions}>
-              <StartLink cta={CTA_REGISTER} live={isLive} anchor="about.register" />
-              {isLive && <StartLink cta={CTA_CHART} live variant="ghost" anchor="about.chart" />}
-            </div>
-            <p className={styles.legal}>
-              Paper trading only: no real money is involved, and nothing here is financial advice.{' '}
-              <Link to="/how-it-works" className={shared.ctaText}>
-                See how it works
-              </Link>
-            </p>
-          </section>
-
-          <section className={`${shared.section} ${styles.cta}`} aria-label="Newsletter">
-            <CtaSection />
-          </section>
+          <TipSection />
         </div>
       </AuthLayout>
     </>

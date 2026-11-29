@@ -653,6 +653,33 @@ a frontend developer, and I live and work in Switzerland.…". `/support` says "
 the bubble, Pulin and a progress ring never clipped. The Buy and Sell lessons' bubbles at 375 and 1440 px: each ring on its row or column, never under the
 bubble (2026-11-17). Frequency: per release touching `learn/Path*`, `learn/CheckpointSheet.tsx` or `guide/tours.ts`.
 
+### The promises on the About page (2026-11-29)
+
+**Manual check (M).** On `/about` at 375, 412, 820 and 1440 px, "Four promises I keep" shows four tilted post-it notes
+with tape: one across on a phone, two on a tablet, four on a desktop; nothing clipped, no sideways scroll. Each is
+written as it scrolls into view (heading, then two ticks), once, and stays written. Pointing at a note straightens it.
+With reduced motion the notes are written from the start. Frequency: per release touching `PromiseNotes` or
+`aboutContent`.
+
+### The voluntary tip (2026-11-28; the café since 2026-11-29)
+
+**Manual check (M).** Every page with a footer has a **Buy me a coffee** pill with a cup in it (the cup steams on
+hover): check `/`, `/about`, `/blog`, `/login`, `/register` and `/terms`. `/chart` and the dashboard have no footer.
+At 375, 412, 820 and 1440 px:
+
+1. Click it from the bottom of `/`: `/about` opens with the café card just below the top bar. Scroll away and click it
+   again: the page returns there.
+2. The card ends the page, after your introduction: no sign-up buttons or newsletter below it. It has the awning and
+   mug drawing, "The café is open.", Coffee 7 CHF, + Croissant 12 CHF (picked) and Surprise me, the button [about.tip]
+   and "A voluntary, one-time tip…". Side by side from 768 px, stacked below; nothing clipped, no sideways scroll.
+3. Pick each choice, by click and with the arrow keys: the drawing shows the mug alone, mug and croissant, then mug and
+   heart, and the button reads "Tip 7 CHF with PayPal", "Tip 12 CHF with PayPal" and "Choose the amount on PayPal".
+4. The button opens `paypal.me/mannarhielal` in a new tab, with CHF 7.00, CHF 12.00 or no amount (check the name shown
+   is the owner's; send nothing).
+5. The steam stops after about five seconds; with reduced motion it never moves.
+6. `/terms` reads version 1.2 and `/privacy` 1.8, each with its sentences about tips. Frequency: per release touching
+   `TipSection`, `TipCafeArt`, `Footer`, `TermsPage` or `PrivacyPage`.
+
 ### Report a bug (2026-11-25)
 
 **Manual check (M).** Signed in, on `/chart` or `/dashboard`: a bug icon [nav.report] sits in the top bar beside the learning-path icon

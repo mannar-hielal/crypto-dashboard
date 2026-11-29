@@ -1,0 +1,147 @@
+/* The café card (owner 2026-11-29). The heading and button looks come from the shared landing styles
+   (components/landing/landing.module.css); colours from tokens.ts via the @theme mirror. */
+
+.card {
+  display: grid;
+  width: 100%;
+  max-width: 62rem;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 24px;
+  scroll-margin-top: 80px; /* below the sticky top bar when the footer link jumps here */
+  padding: 24px 16px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-card); /* border.card */
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      ellipse at 25% 50%,
+      color-mix(in srgb, var(--color-brand-grad-from) 17%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(135deg, var(--color-bg-panel), var(--color-bg-page) 75%);
+}
+
+.words {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.title:focus-visible {
+  outline: 2px solid var(--color-brand-purple-dark); /* focusRing */
+  outline-offset: 3px;
+}
+
+.menu {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.chip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px; /* all three choices fit one row on a 375 px phone */
+  border: 1px solid var(--color-border-hover); /* border.hover */
+  border-radius: var(--radius-card);
+  background: var(--color-border-divider);
+  cursor: pointer;
+  text-align: left;
+}
+
+.chip:has(.radio:checked) {
+  border-color: var(--color-brand-grad-from);
+  background: color-mix(in srgb, var(--color-brand-grad-from) 16%, transparent);
+  box-shadow: 0 0 0 1px var(--color-brand-grad-from);
+}
+
+.chip:has(.radio:focus-visible),
+.menu[data-keys] .chip:has(.radio:focus) {
+  outline: 2px solid var(--color-brand-purple-dark); /* focusRing */
+  outline-offset: 3px;
+}
+
+/* High-contrast modes drop the tint and the shadow: the pick gets a thick system-colour border */
+@media (forced-colors: active) {
+  .chip:has(.radio:checked) {
+    border-width: 4px;
+    border-color: Highlight;
+  }
+}
+
+/* The chip is the control; the radio stays for the keyboard and screen readers */
+.radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.name {
+  color: var(--color-brand-white);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.price {
+  color: var(--color-brand-muted);
+  font-size: 0.8125rem; /* fontSize.xs11 */
+  font-variant-numeric: tabular-nums;
+}
+
+.card .link {
+  gap: 8px;
+  padding-inline: 20px; /* the longest label stays on one line on a 375 px phone */
+}
+
+.note {
+  max-width: 28rem;
+  margin: 0;
+  color: var(--color-brand-muted);
+  font-size: 0.8125rem; /* fontSize.xs11 */
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .card {
+    grid-template-columns: 1fr 1fr;
+    padding: 32px;
+  }
+
+  .words {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .menu {
+    justify-content: flex-start;
+  }
+}
+
+/* The roomier chips need a wider column than a tablet's half card */
+@media (min-width: 1024px) {
+  .chip {
+    min-width: 6.5rem;
+    padding: 10px 16px;
+  }
+}
