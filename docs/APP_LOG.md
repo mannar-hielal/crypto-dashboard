@@ -4725,9 +4725,9 @@ Owner, 2026-11-29, picked from four mockups. Replaces the look, words and place 
 below; what it says about PayPal, the legal pages and stored data still holds.
 
 - **About page:** the two sign-up buttons, the "Paper trading only…" line with "See how it works" and the "Ready to
-  trade?" newsletter block are gone, so the page ends with the tip. The page and its top bar now have no direct sign-up
-  link (visitors reach it through sign-in); the footer keeps the paper-trading line, and "nothing here is financial
-  advice" stays under "Honest limits".
+  trade?" newsletter block are gone, so the page ends with the tip. The page has no sign-up link of its own: a visitor
+  reaches it from the learning path's card (the top bar's button, same release) or through sign-in. The footer keeps the
+  paper-trading line, and "nothing here is financial advice" stays under "Honest limits".
 - **The café:** "The café is open.", three choices (Coffee 7 CHF, + Croissant 12 CHF, picked at first, and Surprise
   me), a drawing that follows the choice, one button, and "A voluntary, one-time tip. Nothing is sold, and everything
   here stays free." A choice only changes the PayPal.Me address (`/7CHF`, `/12CHF`, or none); the owner checked that
