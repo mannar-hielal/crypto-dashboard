@@ -126,5 +126,18 @@
   .who {
     flex-direction: row;
     align-items: flex-start;
+    gap: 48px;
+  }
+}
+
+/* Desktop: a larger photo, and a wider row so the words keep their line length (owner 2026-11-29) */
+@media (min-width: 1024px) {
+  .who {
+    max-width: 56rem;
+  }
+
+  .photo {
+    width: 17rem;
+    height: 17rem;
   }
 }

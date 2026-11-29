@@ -4721,7 +4721,8 @@ below; what it says about PayPal, the legal pages and stored data still holds.
 - **Footer:** "Support the app" became a pill with a cup, "Buy me a coffee", to the same `/about#tip`. It is on every
   page that has the footer, sign-in, register, the legal pages and the blog included (owner, 2026-11-29); those keep
   only the legal links beside it. The chart, the dashboard and the e-mail confirmation pages have no footer.
-- **Size:** the café drawing is at most 210 px high.
+- **Sizes:** from 1024 px the photo is 17rem (was 168 px) and the row 56rem wide, so the words keep their line
+  length; from 768 px photo and words are 48 px apart (was 24). The café drawing is at most 210 px high.
 - **Motion:** the steam rises for under five seconds and rests (it moves again on a new choice or under the pointer);
   still with reduced motion.
 - **Removable as one piece:** `lib/tipContent.ts`, `components/TipSection.tsx` and `TipCafeArt.tsx` (+ CSS and test),
