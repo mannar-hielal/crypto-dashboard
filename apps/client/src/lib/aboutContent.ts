@@ -14,22 +14,23 @@ export const ABOUT = {
   whyTitle: 'Most people learn trading with real money on the line. That is a bad way to learn.',
   why: 'I wanted a place where a beginner can make a mistake, see what it costs and understand why, before any real money is near. So every lesson ends on the real chart, because seeing an idea work beats reading about it.',
   believeTitle: 'Four promises I keep',
+  /** Two short confirmations for each promise (owner 2026-11-29: "not much reading") */
   beliefs: [
     {
       title: 'Learn first, risk nothing',
-      text: 'The $10,000 is pretend money. It cannot become real money, and nothing here asks you to deposit any.',
+      lines: ['The $10,000 is pretend money.', 'Nothing here asks you to deposit.'],
     },
     {
       title: 'Plain words',
-      text: 'Every new word is explained the first time you meet it, with an everyday picture.',
+      lines: ['Every new word is explained.', 'With an everyday picture.'],
     },
     {
       title: 'Honest limits',
-      text: 'Practising helps you learn the buttons and the words. It does not prove you would do well with real money, and nothing here is financial advice.',
+      lines: ['Practice is not proof of real results.', 'Nothing here is financial advice.'],
     },
     {
       title: 'Small on purpose',
-      text: 'A modest balance and leverage that stops at 10x, so you practise with the account you would really have.',
+      lines: ['A modest, realistic balance.', 'Leverage stops at 10x.'],
     },
   ],
   whoTitle: 'Hi, I am Mannar Hielal.',

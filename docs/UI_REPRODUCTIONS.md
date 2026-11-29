@@ -628,6 +628,14 @@ a frontend developer, and I live and work in Switzerland.…". `/support` says "
 the bubble, Pulin and a progress ring never clipped. The Buy and Sell lessons' bubbles at 375 and 1440 px: each ring on its row or column, never under the
 bubble (2026-11-17). Frequency: per release touching `learn/Path*`, `learn/CheckpointSheet.tsx` or `guide/tours.ts`.
 
+### The promises on the About page (2026-11-29)
+
+**Manual check (M).** On `/about` at 375, 412, 820 and 1440 px, "Four promises I keep" shows four tilted post-it notes
+with tape: one across on a phone, two on a tablet, four on a desktop; nothing clipped, no sideways scroll. Each is
+written as it scrolls into view (heading, then two ticks), once, and stays written. Pointing at a note straightens it.
+With reduced motion the notes are written from the start. Frequency: per release touching `PromiseNotes` or
+`aboutContent`.
+
 ### The voluntary tip (2026-11-28; the café since 2026-11-29)
 
 **Manual check (M).** Every page with a footer has a **Buy me a coffee** pill with a cup in it (the cup steams on

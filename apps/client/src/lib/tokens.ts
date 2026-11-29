@@ -68,6 +68,17 @@ export const cafe = {
   coffee: '#6b3a22',
 } as const;
 
+// ─── Post-it notes ───────────────────────────────────────────────────────────
+// The About page's four promises (owner's pick of the mockup, 2026-11-29)
+export const postIt = {
+  yellow: '#ffe56b',
+  pink: '#ffabd5',
+  mint: '#a5f0c6',
+  blue: '#abd6ff',
+  ink: '#1c1230', // the marker's writing, ≥ 10:1 on all four
+  tick: '#c4156b',
+} as const;
+
 // ─── Chart indicator colors ───────────────────────────────────────────────────
 // lightweight-charts renders to Canvas — it cannot read CSS variables.
 // All chart colors MUST be plain hex strings defined here.
@@ -113,6 +124,9 @@ export const chart = {
 export const font = {
   sans: "'Geist Variable', ui-sans-serif, sans-serif",
   mono: "ui-monospace, 'Geist Mono', monospace",
+  // The About page's post-it notes only (owner 2026-11-29): a bold marker and a handwriting
+  marker: "'Permanent Marker', 'Marker Felt', cursive",
+  hand: "'Kalam', 'Bradley Hand', cursive",
 } as const;
 
 export const fontSize = {

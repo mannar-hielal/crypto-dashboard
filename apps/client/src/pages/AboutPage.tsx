@@ -1,5 +1,6 @@
 import { SeoHead } from '@/components/SeoHead';
 import { AuthLayout } from '@/components/AuthLayout';
+import { PromiseNotes } from '@/components/PromiseNotes';
 import { TipSection } from '@/components/TipSection';
 import { TopBar } from '@/components/dashboard/TopBar';
 import { SectionHead } from '@/components/landing/SectionHead';
@@ -37,14 +38,7 @@ export function AboutPage() {
               eyebrow="What I believe"
               title={ABOUT.believeTitle}
             />
-            <ul className={styles.beliefs}>
-              {ABOUT.beliefs.map((b) => (
-                <li key={b.title} className={styles.belief}>
-                  <h3 className={styles.beliefTitle}>{b.title}</h3>
-                  <p className={styles.beliefText}>{b.text}</p>
-                </li>
-              ))}
-            </ul>
+            <PromiseNotes />
           </section>
 
           <section className={shared.section} aria-labelledby="about-who-title">

@@ -4705,6 +4705,20 @@ The second lesson of chapter 2 (its own PR, owner 2026-11-19). `lesson-stablecoi
   SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. The map's chapter 2 lists it as a built lesson; three lessons and the checkpoint stay
   "coming soon" titles.
 
+### 2026-11-29 — About page: the four promises as post-it notes
+
+Owner, 2026-11-29, picked "two ticked lines" from two mockups "because it doesn't require much reading".
+
+- **Notes:** four taped, slightly tilted post-its (yellow, pink, mint, blue), the promise in a bold marker, two short
+  ticked lines in handwriting. Four across from 1040 px, two from 560 px, then one. The earlier sentences are gone, so
+  "It does not prove you would do well with real money" is now "Practice is not proof of real results."
+- **Writing:** each note is written once when 40 % of it is on screen, in turn for those that arrive together, all
+  within five seconds. With reduced motion, or without `IntersectionObserver`, the notes are simply written.
+- **New dependencies** (owner approved): `@fontsource/permanent-marker` (Apache-2.0) and `@fontsource/kalam` (OFL-1.1),
+  the Latin subset only, served by the site itself and loaded with the About page's code.
+- **Code:** `components/PromiseNotes.tsx` (+ CSS and test), `ABOUT.beliefs[].lines`, `postIt` and `font.marker` /
+  `font.hand` in `tokens.ts`.
+
 ### 2026-11-29 — The tip becomes a little café
 
 Owner, 2026-11-29, picked from four mockups. Replaces the look, words and place described in the 2026-11-28 entry
