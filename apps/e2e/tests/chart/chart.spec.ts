@@ -126,3 +126,21 @@ test('[14.1.13] phone, signed out: the Buy / Sell bar shows dimmed and inert und
   // The account panel's (the order sheet, off screen, has its own)
   await expect(at(page, 'lock.sign-in').first()).toBeInViewport();
 });
+
+test("[14.1.20] signed in, /chart reads the account's lesson progress and shows its own map @full", async ({
+  page,
+  seededUser,
+}) => {
+  await signInAs(page, seededUser.email, seededUser.password);
+  const read = page.waitForResponse(
+    (res) =>
+      new URL(res.url()).pathname === '/api/learn/progress' && res.request().method() === 'GET'
+  );
+  // A full load: the session is restored from its cookie, then /chart reads the progress
+  await page.goto('/chart');
+  expect((await read).status()).toBe(200);
+  // The welcome card waits for the read: it shows once the progress is in
+  await expect(at(page, 'learn.card')).toBeVisible();
+  await at(page, 'nav.learn').click();
+  await expect(at(page, 'path.drawer')).toBeVisible();
+});

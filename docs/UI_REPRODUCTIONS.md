@@ -225,6 +225,11 @@ Preconditions: signed out (a private window).
 5. Phone width → Expect [trade.mobile.buy] / [trade.mobile.sell] dimmed and not tappable, with the account panel's
    one-row **Sign in to trade** just above them.
 
+### 14.1.20 — Lesson progress on `/chart`
+
+**UI reproduction** — signed in, open `http://localhost:5173/chart` → Expect the learning path [nav.learn] to show the
+account's own progress, and the welcome card on a new account.
+
 ### Learning path — Lessons 1, 2 and 3, and the Blog (no Part B rows yet)
 
 **UI reproduction** — a new account on `http://localhost:5173/dashboard/spot/BTC/USDT` (local dev; the history

@@ -5956,3 +5956,8 @@ Lesson 9 and the checkpoint. Its own PR.
   800 px), and "More chapters on the way" sits further left, clear of the guides, who now end the walk beside it.
 - **Rollback:** the web app alone may be rolled back. The API alone may not: an older API refuses `try-a-swap` (400) and a tour's
   finish is not queued. Roll back both, or the web app only.
+
+### 2026-11-28 — Fix: lesson progress on `/chart`
+
+`useTourProgress()` was called only by `DashboardPage`, so a signed-in learner on `/chart` had no progress loaded or
+saved. `ChartPage` calls it too (`ChartPage.progress.test`; row 14.1.20).
