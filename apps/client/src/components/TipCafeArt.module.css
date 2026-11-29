@@ -1,0 +1,115 @@
+/* The café drawing's colours (cafe.* and the brand colours, tokens.ts via the @theme mirror) */
+
+.art {
+  display: block;
+  width: 100%;
+  max-height: 210px;
+}
+
+.gradFrom {
+  stop-color: var(--color-brand-grad-from);
+}
+
+.gradTo {
+  stop-color: var(--color-brand-grad-to);
+}
+
+.white {
+  fill: var(--color-brand-white);
+}
+
+.counter {
+  fill: var(--color-bg-surface);
+}
+
+.coffee {
+  fill: var(--color-cafe-coffee);
+}
+
+.blush {
+  fill: var(--color-tint-pink-edge);
+  opacity: 0.8;
+}
+
+.handle {
+  fill: none;
+  stroke-width: 12px;
+  stroke-linecap: round;
+}
+
+.mugSmile {
+  fill: none;
+  stroke: var(--color-brand-white);
+  stroke-width: 4px;
+  stroke-linecap: round;
+}
+
+.croissant {
+  fill: var(--color-cafe-crust);
+  stroke: var(--color-cafe-crust-dark);
+  stroke-width: 2.5px;
+}
+
+.shine {
+  fill: none;
+  stroke: var(--color-cafe-crust-light);
+  stroke-width: 5px;
+  stroke-linecap: round;
+}
+
+.eye {
+  fill: var(--color-cafe-ink);
+  stroke: none;
+}
+
+.smile {
+  fill: none;
+  stroke: var(--color-cafe-ink);
+  stroke-width: 3px;
+  stroke-linecap: round;
+}
+
+.heart {
+  fill: var(--color-brand-grad-from);
+}
+
+/* Two rises, under five seconds in all, then the steam rests: motion that starts by itself must
+   stop (WCAG 2.2.2). Pointing at the picture sets it going again */
+.steam {
+  fill: none;
+  stroke: var(--color-brand-muted);
+  stroke-width: 5px;
+  stroke-linecap: round;
+  opacity: 0.55;
+  animation: rise 2.2s ease-in-out 2;
+}
+
+.steam + .steam {
+  animation-delay: 0.4s;
+}
+
+.art:hover .steam {
+  animation-iteration-count: infinite;
+}
+
+@keyframes rise {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  30% {
+    transform: translateY(4px);
+    opacity: 0.25;
+  }
+  70% {
+    transform: translateY(-6px);
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steam {
+    animation: none;
+  }
+}
