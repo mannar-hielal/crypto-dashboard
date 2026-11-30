@@ -7,7 +7,7 @@
  */
 
 export type WalkKind = 'lesson' | 'practice' | 'checkpoint';
-export type WalkTone = 'purple' | 'green';
+export type WalkTone = 'purple' | 'green' | 'amber';
 
 export interface WalkStop {
   kind: WalkKind;
@@ -58,6 +58,20 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 3,
+    title: 'From your money to your order',
+    tone: 'amber',
+    stops: [{ kind: 'lesson', title: 'Your first buy, from cash to coin' }],
+    soon: [
+      { kind: 'lesson', title: 'BTC/USDT: what the slash tells you' },
+      { kind: 'lesson', title: 'Two queues and a price' },
+      { kind: 'lesson', title: 'Now, or at your price?' },
+      { kind: 'practice', title: 'Name your price' },
+      { kind: 'lesson', title: 'The price you saw, the price you got' },
+      { kind: 'checkpoint', title: 'Checkpoint: pairs, orders and prices' },
+    ],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────
@@ -77,7 +91,7 @@ export const CARD_W = 270;
 export const CARD_TILT = 10;
 const CARD_CHAR = 7.9; // a 15 px bold character, about
 export const CARD_LINE = 19;
-/** Below this width the path is one column, above it two rows */
+/** Below this width the path is one column, above it one row a chapter */
 export const WIDE_FROM = 760;
 const STEP_COLUMN = 116;
 /** Half the width of the "More chapters" caption, about, with a little air */
@@ -161,14 +175,22 @@ function cardFor(
   };
 }
 
+/** Where the lowest label of a chapter's row ends: under its stop, 18 px a line */
+export const rowLabelsBottom = (nodes: readonly WalkNode[], chapter: number): number =>
+  Math.max(
+    ...nodes
+      .filter((n) => n.chapter === chapter)
+      .map((n) => n.y + STOP_R + 30 + (wrapText(n.title, n.maxChars).length - 1) * 18 + 8)
+  );
+
 const allStops = (c: WalkChapter): { stop: WalkStop; soon: boolean }[] => [
   ...c.stops.map((stop) => ({ stop, soon: false })),
   ...c.soon.map((stop) => ({ stop, soon: true })),
 ];
 
 /**
- * Two rows on a wide screen: chapter 1 left to right, chapter 2 back right to left under it (a
- * snake, so the road never jumps), each under its header card. One column on a phone.
+ * One row a chapter on a wide screen, snaking so the road never jumps: odd chapter numbers run left
+ * to right, even ones back right to left, each under its header card. One column on a phone.
  */
 export function layoutWalk(
   width: number,
@@ -222,30 +244,29 @@ export function layoutWalk(
           maxChars: Math.max(8, Math.floor((step - 16) / 6.8)),
         });
       });
-      y = rowY + R + 30 + 36 + 28;
+      // The next card starts under the row's lowest label: a narrow screen wraps a long title to
+      // five lines or more (review 2026-11-30: at 820 px it ran into the third chapter's card)
+      y = Math.max(rowY + R + 30 + 36 + 28, rowLabelsBottom(nodes, ci) + 8);
     });
     const last = nodes[nodes.length - 1];
-    for (const [back, r, opacity] of [
+    // The dots carry on the way the last row runs: right after a left-to-right row, left after the other
+    const onward = (chapters.length - 1) % 2 === 0 ? 1 : -1;
+    for (const [along, r, opacity] of [
       [0.42, 6, 0.85],
       [0.72, 5, 0.55],
       [1, 4, 0.28],
     ] as const) {
-      dots.push({ x: last.x - step * back, y: last.y, r, opacity });
+      dots.push({ x: last.x + onward * step * along, y: last.y, r, opacity });
     }
     caption = {
-      // Well left of the last stop: with every stop open the guides end there, beside the dots
-      x: Math.max(CAPTION_HALF, last.x - step * 1.15),
+      // Well past the last stop, clear of the guides when they end there
+      x: Math.min(width - CAPTION_HALF, Math.max(CAPTION_HALF, last.x + onward * step * 1.15)),
       y: last.y - R - 22,
       lines: ['More chapters', 'on the way'],
       anchor: 'middle',
     };
     // The last row's labels can run to several lines: leave room for the tallest one
-    const labelsBottom = Math.max(
-      ...nodes
-        .filter((n) => n.chapter === chapters.length - 1)
-        .map((n) => n.y + R + 30 + (wrapText(n.title, n.maxChars).length - 1) * 18 + 8)
-    );
-    height = Math.max(last.y + R + 70, labelsBottom);
+    height = Math.max(last.y + R + 70, rowLabelsBottom(nodes, chapters.length - 1));
   } else {
     const centerX = width / 2;
     const colW = Math.min(width - 8, 320);
@@ -496,7 +517,10 @@ export class PathRun {
   }
 }
 
-/** Stop index -> chapter index, for the last open stop of each chapter */
+/**
+ * Stop index -> chapter index, for the last stop of each finished chapter: one with stops still to
+ * write never flashes as passed
+ */
 export function chapterEnds(
   chapters: readonly WalkChapter[] = PATH_WALK_CHAPTERS
 ): Record<number, number> {
@@ -504,7 +528,7 @@ export function chapterEnds(
   let n = 0;
   chapters.forEach((c, ci) => {
     n += c.stops.length;
-    ends[n - 1] = ci;
+    if (c.soon.length === 0) ends[n - 1] = ci;
   });
   return ends;
 }

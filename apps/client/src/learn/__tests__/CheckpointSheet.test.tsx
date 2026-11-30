@@ -249,8 +249,8 @@ describe('chapter 2’s checkpoint (owner 2026-11-28)', () => {
     renderSheet();
     answerTwo(2);
     expect(screen.getByText('8 of 10 right')).toBeTruthy();
-    // No chapter after it yet
-    expect(screen.getByText(/to revisit\. More chapters are on the way\./)).toBeTruthy();
+    // Chapter 3 opens (2026-11-30)
+    expect(screen.getByText(/to revisit, and the next chapter is open\./)).toBeTruthy();
     expect(usePathStore.getState().checkpoints).toEqual({ 'checkpoint-ch2': true });
   });
 

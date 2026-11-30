@@ -10,6 +10,7 @@
 
 import { useLayoutEffect, useRef, useState, type JSX } from 'react';
 import {
+  ArrowUUpLeft,
   ArrowsLeftRight,
   Bank,
   Browser,
@@ -23,6 +24,7 @@ import {
   Code,
   Coins,
   Compass,
+  CreditCard,
   Cube,
   Detective,
   DeviceMobile,
@@ -2513,6 +2515,185 @@ function ApproveAsk() {
   );
 }
 
+// ─── Chapter 3, Lesson 10: your first buy ───
+// The same flat style (owner's visual Q&A 2026-11-30). No exchange, bank or card brand is drawn, and
+// the order summary's figures are the math card's own.
+
+/** The route's five stops in a row, numbered, one icon and one word each */
+function BuyRoute() {
+  const stops: readonly { Icon: PeekIcon; word: string }[] = [
+    { Icon: Key, word: 'key' },
+    { Icon: Bank, word: 'place' },
+    { Icon: IdentificationCard, word: 'ID' },
+    { Icon: Money, word: 'money' },
+    { Icon: ListChecks, word: 'order' },
+  ];
+  return (
+    <>
+      <line
+        x1="100"
+        x2="292"
+        y1="66"
+        y2="66"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      {stops.map(({ Icon, word }, i) => {
+        const cx = 100 + i * 48;
+        return (
+          <g key={word}>
+            <circle cx={cx} cy="66" r="19" className={styles.panel} />
+            <Icon weight={DUO} x={cx - 11} y={55} size={22} className={styles.white} />
+            <circle cx={cx - 14} cy="48" r="8" className={styles.badge} />
+            <text x={cx - 14} y="52" textAnchor="middle" className={styles.badgeText}>
+              {i + 1}
+            </text>
+            <text x={cx} y="104" textAnchor="middle" className={`${styles.small} ${styles.white}`}>
+              {word}
+            </text>
+          </g>
+        );
+      })}
+      <Say x={196} y={140} tone="muted">
+        from cash to coin
+      </Say>
+    </>
+  );
+}
+
+/** An ID document and a selfie, and where they may be sent */
+function IdCheck() {
+  return (
+    <>
+      <rect x="92" y="30" width="116" height="76" rx="10" className={styles.panel} />
+      <IdentificationCard weight={DUO} x={126} y={38} size={48} className={styles.white} />
+      <Say x={150} y={98}>
+        ID document
+      </Say>
+      <rect
+        x="224"
+        y="30"
+        width="76"
+        height="76"
+        rx="10"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <User weight={DUO} x={240} y={38} size={44} className={styles.white} />
+      <Say x={262} y={98}>
+        selfie
+      </Say>
+      <Say x={196} y={128}>
+        name, birth date, address, photo
+      </Say>
+      <Say x={196} y={146} tone="amber">
+        only in the real app or site
+      </Say>
+    </>
+  );
+}
+
+/** Two ways to put money in, leading to the Buy button */
+function PayIn() {
+  return (
+    <>
+      <Bank weight={DUO} x={96} y={22} size={42} className={styles.white} />
+      <Say x={117} y={78}>
+        bank
+      </Say>
+      <CreditCard weight={DUO} x={96} y={86} size={42} className={styles.white} />
+      <Say x={117} y={142}>
+        card
+      </Say>
+      <PathArrow
+        points={[
+          [146, 46],
+          [196, 70],
+        ]}
+        className={styles.muted}
+      />
+      <PathArrow
+        points={[
+          [146, 104],
+          [196, 84],
+        ]}
+        className={styles.muted}
+      />
+      <rect x="206" y="60" width="86" height="34" rx="17" className={styles.amberFill} />
+      <text x="249" y="82" textAnchor="middle" className={styles.tagText}>
+        Buy
+      </text>
+      <Say x={249} y={122}>
+        check price
+      </Say>
+      <Say x={249} y={138}>
+        and fees first
+      </Say>
+    </>
+  );
+}
+
+/** The last screen before confirming: the math card's own figures */
+function LastScreen() {
+  const rows = [
+    { y: 50, name: 'You pay', value: '$200', tone: styles.white },
+    { y: 70, name: 'Card fee', value: '$6', tone: styles.amber },
+    { y: 90, name: 'Trading fee', value: '≈ $0.19', tone: styles.amber },
+    { y: 114, name: 'You get', value: '≈ 0.00323 BTC', tone: styles.up },
+  ];
+  return (
+    <>
+      <rect x="92" y="14" width="216" height="114" rx="8" className={styles.panel} />
+      <text x="106" y="32" className={`${styles.chipText} ${styles.white}`}>
+        BTC at $60,000
+      </text>
+      {rows.map(({ y, name, value, tone }) => (
+        <g key={name}>
+          <text x="106" y={y} className={`${styles.small} ${styles.white}`}>
+            {name}
+          </text>
+          <text x="294" y={y} textAnchor="end" className={`${styles.small} ${tone}`}>
+            {value}
+          </text>
+        </g>
+      ))}
+      <Say x={200} y={148}>
+        read it before you confirm
+      </Say>
+    </>
+  );
+}
+
+/** The way back: to an exchange, sell there, then withdraw to your bank */
+function CashOut() {
+  return (
+    <Chain
+      steps={[
+        { label: 'exchange', Icon: ArrowsLeftRight },
+        { label: 'sell', Icon: Coins },
+        { label: 'bank', Icon: Bank },
+      ]}
+      caption="sell there, then withdraw"
+    />
+  );
+}
+
+/** A pushy message with a countdown. No advice in the picture: Your call shows it too, and the
+ * answer is the learner's to find */
+function HurryTrap() {
+  return (
+    <>
+      <rect x="92" y="46" width="164" height="68" rx="12" className={styles.brokenPanel} />
+      <text x="106" y="72" className={`${styles.chipText} ${styles.white}`}>
+        Only 10 minutes left!
+      </text>
+      <text x="106" y="94" className={`${styles.small} ${styles.white}`}>
+        Tap here now
+      </text>
+      <Clock weight={DUO} x={266} y={42} size={38} className={styles.amber} />
+      <Warning weight={DUO} x={266} y={86} size={38} className={styles.amber} />
+    </>
+  );
+}
+
 // ─── The sneak peek's own graphic (owner 2026-11-22) ───
 // Each lesson's "What you will learn" card carries its own picture, derived from the lesson's topics:
 // a numbered path through three or four stops, one icon and a two-line label each, in the order of the
@@ -2615,6 +2796,13 @@ const PeekDapps = peek([
   { Icon: ShieldCheck, line1: 'Stay', line2: 'safe' },
 ]);
 
+const PeekFirstBuy = peek([
+  { Icon: Money, line1: 'Cash to', line2: 'coin' },
+  { Icon: MagnifyingGlass, line1: 'Check', line2: 'first' },
+  { Icon: ArrowUUpLeft, line1: 'The way', line2: 'back' },
+  { Icon: Clock, line1: 'No', line2: 'hurry' },
+]);
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -2700,6 +2888,13 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   peekWallets: PeekWallets,
   peekFees: PeekFees,
   peekDapps: PeekDapps,
+  buyRoute: BuyRoute,
+  idCheck: IdCheck,
+  payIn: PayIn,
+  lastScreen: LastScreen,
+  cashOut: CashOut,
+  hurryTrap: HurryTrap,
+  peekFirstBuy: PeekFirstBuy,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

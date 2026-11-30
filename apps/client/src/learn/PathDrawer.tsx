@@ -123,7 +123,7 @@ function ChapterSection({ view, wide, started, onStart, onSkipTour }: ChapterSec
   // The chapter's colour, and dark ink on a light one (white on green is ~2:1)
   const toneStyle = {
     '--tone': color[chapter.tone],
-    '--tone-ink': chapter.tone === 'green' ? bg.page : color.white,
+    '--tone-ink': chapter.tone === 'purpleDark' ? color.white : bg.page,
   } as CSSProperties;
   const checkpoint = view.nodes.find((n) => n.node.kind === 'checkpoint');
   const firstLocked = view.nodes.findIndex((n) => n.state === 'locked');

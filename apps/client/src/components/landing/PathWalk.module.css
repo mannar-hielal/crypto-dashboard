@@ -54,6 +54,12 @@
   --card-ink: var(--color-bg-page); /* dark text on green: white is ~2:1 on it */
 }
 
+.cardAmber {
+  --card-top: var(--color-brand-amber);
+  --card-edge: color-mix(in srgb, var(--color-brand-amber) 70%, black);
+  --card-ink: var(--color-bg-page); /* dark text on amber, as on green */
+}
+
 .cardEdge {
   fill: var(--card-edge);
 }

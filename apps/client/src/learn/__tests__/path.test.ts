@@ -48,7 +48,7 @@ describe('pathState', () => {
       'open',
     ]);
     expect(view.chapters[0].done).toBe(1);
-    expect(view.percent).toBe(7);
+    expect(view.percent).toBe(6);
   });
 
   it('should let a tour skipped on a phone stop blocking the path, without counting it as done', () => {
@@ -67,7 +67,7 @@ describe('pathState', () => {
       'current',
       'open',
     ]);
-    expect(view.percent).toBe(20);
+    expect(view.percent).toBe(19);
   });
 
   it('should keep Sell locked until Buy is done, then make it the next step (owner 2026-11-17)', () => {
@@ -124,7 +124,7 @@ describe('pathState', () => {
     expect(view.chapters[0].done).toBe(1);
     // Passing the checkpoint opens chapter 2: its first lesson is the next step (owner 2026-11-19)
     expect(view.current).toBe('lesson:lesson-coins');
-    expect(view.percent).toBe(7);
+    expect(view.percent).toBe(6);
   });
 
   it('should keep a chapter that is coming soon inert', () => {
@@ -165,6 +165,30 @@ describe('pathState', () => {
     // Passing chapter 1 opens it, and its checkpoint with it, to test out
     const opened = pathState({ ...empty(), checkpoints: { 'checkpoint-ch1': true } }).chapters[1];
     expect(opened.nodes.at(-1)).toMatchObject({ key: 'checkpoint:checkpoint-ch2', state: 'open' });
+  });
+
+  it('should open chapter 3 on chapter 2’s checkpoint, its unwritten stops coming soon (2026-11-30)', () => {
+    const locked = pathState({ ...empty(), checkpoints: { 'checkpoint-ch1': true } }).chapters[2];
+    expect(locked.locked).toBe(true);
+    const view = pathState({
+      ...empty(),
+      checkpoints: { 'checkpoint-ch1': true, 'checkpoint-ch2': true },
+    });
+    const three = view.chapters[2];
+    expect(three.chapter).toMatchObject({
+      title: 'From your money to your order',
+      tone: 'amber',
+    });
+    expect(three.nodes.map((n) => n.key)).toEqual(['lesson:lesson-first-buy']);
+    expect(three.locked).toBe(false);
+    expect((three.chapter as Chapter & { status: 'open' }).soon?.map((n) => n.title)).toEqual([
+      'BTC/USDT: what the slash tells you',
+      'Two queues and a price',
+      'Now, or at your price?',
+      'Name your price',
+      'The price you saw, the price you got',
+      'Checkpoint: pairs, orders and prices',
+    ]);
   });
 
   it('should count a chapter’s unwritten stops after its built ones, for the zig-zag', () => {

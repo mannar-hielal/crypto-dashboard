@@ -90,6 +90,13 @@ const ARTS: LessonArtId[] = [
   'peekWallets',
   'peekFees',
   'peekDapps',
+  'buyRoute',
+  'idCheck',
+  'payIn',
+  'lastScreen',
+  'cashOut',
+  'hurryTrap',
+  'peekFirstBuy',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -162,6 +169,13 @@ const TELLING: LessonArtId[] = [
   'peekWallets',
   'peekFees',
   'peekDapps',
+  'buyRoute',
+  'idCheck',
+  'payIn',
+  'lastScreen',
+  'cashOut',
+  'hurryTrap',
+  'peekFirstBuy',
 ];
 
 describe('the guides', () => {
@@ -320,6 +334,22 @@ describe('LessonArt', () => {
     // Made-up addresses on the reserved .example ending, one letter apart, never colour alone
     expect(words('siteCheck')).toMatch(/swapdesk\.example.*✓.*swapdesc\.example.*✕/);
     expect(words('approveAsk')).toMatch(/Approve USDC\?.*no limit.*Reject.*Sign/);
+    // Chapter 3, Lesson 10: the route from cash to coin and back
+    expect(words('buyRoute')).toMatch(/1.*key.*2.*place.*3.*ID.*4.*money.*5.*order/);
+    expect(words('idCheck')).toMatch(
+      /ID document.*selfie.*birth date.*only in the real app or site/
+    );
+    expect(words('payIn')).toMatch(/bank.*card.*Buy.*check price.*fees first/);
+    // The math card's own figures
+    expect(words('lastScreen')).toMatch(
+      /BTC at \$60,000.*\$200.*Card fee.*\$6.*≈ \$0\.19.*≈ 0\.00323 BTC/
+    );
+    expect(words('cashOut')).toMatch(/exchange.*sell.*bank.*sell there, then withdraw/);
+    // No advice drawn: Your call shows the same picture
+    expect(words('hurryTrap')).toBe('Only 10 minutes left!Tap here now');
+    expect(words('peekFirstBuy')).toMatch(
+      /1.*Cash to.*coin.*2.*Check.*first.*3.*The way.*back.*4.*No.*hurry/
+    );
     // The sneak peek graphics: a numbered path, one stop per line of the card below it
     expect(words('peekCoins')).toMatch(
       /in this lesson.*1.*Coin or.*token.*2.*Token.*kinds.*3.*Altcoin.*swings.*4.*Check fast.*gains/
@@ -332,6 +362,7 @@ describe('LessonArt', () => {
       'peekWallets',
       'peekFees',
       'peekDapps',
+      'peekFirstBuy',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
