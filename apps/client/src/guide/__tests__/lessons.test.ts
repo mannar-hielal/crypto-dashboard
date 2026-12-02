@@ -228,7 +228,8 @@ describe('lessons', () => {
           lesson.id === 'lesson-wallets' ||
           lesson.id === 'lesson-fees' ||
           lesson.id === 'lesson-dapps' ||
-          lesson.id === 'lesson-first-buy'
+          lesson.id === 'lesson-first-buy' ||
+          lesson.id === 'lesson-pairs'
         ) {
           expect([lesson.tour, lesson.tryWidget, lesson.tryIntro]).toEqual([
             undefined,
@@ -324,6 +325,7 @@ describe('lessons', () => {
       ['lesson-fees', 8, 'Why sending crypto costs a fee'],
       ['lesson-dapps', 9, 'Trading without a middleman: DApps and pools'],
       ['lesson-first-buy', 10, 'Your first buy, from cash to coin'],
+      ['lesson-pairs', 11, 'BTC/USDT: what the slash tells you'],
     ]);
   });
 
@@ -433,6 +435,8 @@ describe('lessons', () => {
       'Is it worth it?',
       'Scoop a token, move the price',
       'Read the last screen',
+      'Two trades, two fees',
+      'How much is that?',
     ]);
   });
 

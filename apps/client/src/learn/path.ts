@@ -100,9 +100,11 @@ export const CHAPTERS: readonly Chapter[] = [
     tone: 'amber',
     access: FREE,
     status: 'open',
-    nodes: [{ kind: 'lesson', id: 'lesson-first-buy', access: FREE }],
+    nodes: [
+      { kind: 'lesson', id: 'lesson-first-buy', access: FREE },
+      { kind: 'lesson', id: 'lesson-pairs', access: FREE },
+    ],
     soon: [
-      { kind: 'lesson', title: 'BTC/USDT: what the slash tells you' },
       { kind: 'lesson', title: 'Two queues and a price' },
       { kind: 'lesson', title: 'Now, or at your price?' },
       { kind: 'tour', title: 'Name your price' },

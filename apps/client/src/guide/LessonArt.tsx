@@ -2694,6 +2694,231 @@ function HurryTrap() {
   );
 }
 
+// ─── Lesson 10's neighbour, Lesson 11: reading a trading pair (owner's visual Q&A 2026-11-30) ───
+
+/** One big pair tag: the first name is the base, the second the quote */
+function PairParts() {
+  return (
+    <>
+      <rect x="96" y="44" width="206" height="56" rx="28" className={styles.panel} />
+      <CoinLogo symbol="BTC" x={108} y={58} size={28} />
+      <text x="160" y="78" textAnchor="middle" className={styles.bigNumber}>
+        BTC
+      </text>
+      <text x="198" y="78" textAnchor="middle" className={`${styles.bigNumber} ${styles.muted}`}>
+        /
+      </text>
+      <rect x="212" y="50" width="84" height="44" rx="22" className={styles.badge} />
+      <CoinLogo symbol="USDT" x={218} y={58} size={28} />
+      <text x="268" y="77" textAnchor="middle" className={styles.badgeText}>
+        USDT
+      </text>
+      <Say x={146} y={36} tone="amber">
+        base
+      </Say>
+      <Say x={254} y={36} tone="up">
+        quote
+      </Say>
+      <Say x={146} y={122}>
+        what you trade
+      </Say>
+      <Say x={254} y={122}>
+        what pays
+      </Say>
+    </>
+  );
+}
+
+/** Buy gives the quote and gets the base; Sell does the reverse (spot) */
+function PairArrows() {
+  const rows = [
+    { y: 16, tag: 'Buy', from: 'USDT', to: 'BTC' },
+    { y: 82, tag: 'Sell', from: 'BTC', to: 'USDT' },
+  ] as const;
+  return (
+    <>
+      {rows.map(({ y, tag, from, to }) => (
+        <g key={tag}>
+          <rect x="92" y={y + 6} width="52" height="24" rx="12" className={styles.amberFill} />
+          <text x="118" y={y + 23} textAnchor="middle" className={styles.tagText}>
+            {tag}
+          </text>
+          <CoinLogo symbol={from} x={160} y={y} size={36} />
+          <PathArrow
+            points={[
+              [208, y + 18],
+              [244, y + 18],
+            ]}
+            className={styles.amber}
+          />
+          <CoinLogo symbol={to} x={256} y={y} size={36} />
+          <Say x={178} y={y + 52}>
+            you give
+          </Say>
+          <Say x={274} y={y + 52}>
+            you get
+          </Say>
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** Four pairs with their quote lit: the quote can be a stablecoin, a coin or ordinary money */
+function QuoteCoins() {
+  const tags = [
+    { x: 92, y: 24, base: 'BTC', quote: 'USDT' },
+    { x: 204, y: 24, base: 'BTC', quote: 'USDC' },
+    { x: 92, y: 74, base: 'ETH', quote: 'BTC' },
+    { x: 204, y: 74, base: 'BTC', quote: 'EUR' },
+  ];
+  return (
+    <>
+      {tags.map(({ x, y, base, quote }) => (
+        <g key={`${base}/${quote}`}>
+          <rect x={x} y={y} width="104" height="38" rx="19" className={styles.panel} />
+          <text x={x + 12} y={y + 24} className={`${styles.chipText} ${styles.white}`}>
+            {base}
+          </text>
+          <text x={x + 42} y={y + 24} className={`${styles.chipText} ${styles.muted}`}>
+            /
+          </text>
+          <rect x={x + 52} y={y + 6} width="46" height="26" rx="13" className={styles.badge} />
+          <text x={x + 75} y={y + 24} textAnchor="middle" className={styles.badgeText}>
+            {quote}
+          </text>
+        </g>
+      ))}
+      <Say x={198} y={140} tone="muted">
+        the lit name is the quote
+      </Say>
+    </>
+  );
+}
+
+/** USDC/USDT: two coins that both aim at $1, so the price hugs 1 (a drawn example, not real data) */
+function SteadyPair() {
+  const wiggle: readonly Point[] = [
+    [168, 66],
+    [186, 70],
+    [204, 64],
+    [222, 69],
+    [240, 65],
+    [258, 70],
+    [276, 66],
+    [292, 68],
+  ];
+  const d = wiggle.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+  return (
+    <>
+      <CoinLogo symbol="USDC" x={94} y={30} size={36} />
+      <CoinLogo symbol="USDT" x={94} y={78} size={36} />
+      <rect x="146" y="26" width="158" height="92" rx="8" className={styles.panel} />
+      <line
+        x1="160"
+        x2="296"
+        y1="68"
+        y2="68"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      <text x="156" y="42" className={`${styles.small} ${styles.muted}`}>
+        USDC/USDT
+      </text>
+      <path d={d} className={`${styles.stroke} ${styles.up}`} />
+      <text x="156" y="108" className={`${styles.small} ${styles.white}`}>
+        close to 1
+      </text>
+      <Say x={225} y={140} tone="muted">
+        a goal, not a promise
+      </Say>
+    </>
+  );
+}
+
+/** No direct pair: ADA to USDT, then USDT to LINK, a fee on each hop */
+function TwoHops() {
+  const coins = [
+    { x: 92, symbol: 'ADA', name: 'ADA' },
+    { x: 170, symbol: 'USDT', name: 'USDT' },
+    { x: 248, symbol: 'LINK', name: 'LINK' },
+  ] as const;
+  return (
+    <>
+      {coins.map(({ x, symbol, name }) => (
+        <g key={name}>
+          <CoinLogo symbol={symbol} x={x} y={40} size={44} />
+          <Say x={x + 22} y={104}>
+            {name}
+          </Say>
+        </g>
+      ))}
+      {[136, 214].map((x, i) => (
+        <g key={x}>
+          <PathArrow
+            points={[
+              [x, 62],
+              [x + 30, 62],
+            ]}
+            className={styles.muted}
+          />
+          <Say x={x + 15} y={46} tone="amber">
+            fee
+          </Say>
+          <Say x={x + 15} y={80}>
+            {i === 0 ? 'sell' : 'buy'}
+          </Say>
+        </g>
+      ))}
+      <Say x={198} y={134} tone="amber">
+        two trades, two fees
+      </Say>
+    </>
+  );
+}
+
+/** An exchange's market list, grouped by quote: the BTC tab lit */
+function QuoteTabs() {
+  const tabs = [
+    { x: 102, name: 'USDT', on: false },
+    { x: 166, name: 'USDC', on: false },
+    { x: 230, name: 'BTC', on: true },
+  ];
+  const rows = ['ETH/BTC', 'SOL/BTC', 'LINK/BTC'];
+  return (
+    <>
+      <rect x="92" y="14" width="216" height="118" rx="8" className={styles.panel} />
+      {tabs.map(({ x, name, on }) => (
+        <g key={name}>
+          <rect
+            x={x}
+            y="22"
+            width="58"
+            height="24"
+            rx="12"
+            className={on ? styles.amberFill : styles.badge}
+          />
+          <text
+            x={x + 29}
+            y="38"
+            textAnchor="middle"
+            className={on ? styles.tagText : styles.badgeText}
+          >
+            {name}
+          </text>
+        </g>
+      ))}
+      {rows.map((row, i) => (
+        <text key={row} x="108" y={72 + i * 22} className={`${styles.chipText} ${styles.white}`}>
+          {row}
+        </text>
+      ))}
+      <Say x={200} y={150} tone="muted">
+        grouped by the quote
+      </Say>
+    </>
+  );
+}
+
 // ─── The sneak peek's own graphic (owner 2026-11-22) ───
 // Each lesson's "What you will learn" card carries its own picture, derived from the lesson's topics:
 // a numbered path through three or four stops, one icon and a two-line label each, in the order of the
@@ -2796,6 +3021,13 @@ const PeekDapps = peek([
   { Icon: ShieldCheck, line1: 'Stay', line2: 'safe' },
 ]);
 
+const PeekPairs = peek([
+  { Icon: Coins, line1: 'Two', line2: 'names' },
+  { Icon: ArrowsLeftRight, line1: 'Give and', line2: 'get' },
+  { Icon: Swap, line1: 'Coin to', line2: 'coin' },
+  { Icon: ChartLineUp, line1: 'The', line2: 'price' },
+]);
+
 const PeekFirstBuy = peek([
   { Icon: Money, line1: 'Cash to', line2: 'coin' },
   { Icon: MagnifyingGlass, line1: 'Check', line2: 'first' },
@@ -2895,6 +3127,13 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   cashOut: CashOut,
   hurryTrap: HurryTrap,
   peekFirstBuy: PeekFirstBuy,
+  pairParts: PairParts,
+  pairArrows: PairArrows,
+  quoteCoins: QuoteCoins,
+  steadyPair: SteadyPair,
+  twoHops: TwoHops,
+  quoteTabs: QuoteTabs,
+  peekPairs: PeekPairs,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */
