@@ -563,7 +563,7 @@ wallet, chain or paper account is touched. At 390, 820 and 1280 px. Since 2026-1
 2026-11-30.
 
 1. Open the map → Expect chapter 3 **From your money to your order** in amber with dark text, "0 of 7 done", Lesson 10 open
-   and six stops "coming soon" after it. [learn.card.start] it → Expect screen 1 of 16, **What you will learn**: a numbered
+   and six stops "coming soon" after it (with Lesson 11 built, Lesson 11 follows it and five are "coming soon"). [learn.card.start] it → Expect screen 1 of 16, **What you will learn**: a numbered
    path of four stops (Cash to coin, Check first, The way back, No hurry), Berwyn pointing, and four numbered lines.
 2. **Five stops from cash to coin** (key, place, ID, money, order), **Stop 1** (_custody_ tappable), **Stop 2** (_centralized
    exchange_ tappable), **Stop 3** (an ID document and a selfie), **Stops 4 and 5** (bank and card to a Buy button), **Two
@@ -575,7 +575,26 @@ wallet, chain or paper account is touched. At 390, 820 and 1280 px. Since 2026-1
    amount), the summary, the journal line and the rating.
 5. Phone (390 px): no sideways scroll; the pictures sit inside the picture box.
 6. Signed out, the landing page's path walk → Expect a third row under chapter 2 running left to right, its amber card
-   "Chapter 3 · 1 of 7 done" with no check, five locked stops, and "More chapters on the way" after them.
+   "Chapter 3 · 2 of 7 done" with no check, five locked stops, and "More chapters on the way" after them.
+
+### Learning path — Chapter 3, Lesson 11 "BTC/USDT: what the slash tells you" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapter 2's checkpoint passed and Lesson 10 finished. No practice trade. Since
+2026-12-02.
+
+1. Open the map → Expect chapter 3 with Lesson 11 open after Lesson 10 and five stops "coming soon". [learn.card.start]
+   it → Expect screen 1 of 18, **What you will learn**: a path of four stops (Two names, Give and get, Coin to coin, The
+   price), Pulin pointing, four numbered lines.
+2. **Two names, one market** (_trading pair_ and _base currency_ tappable; Berwyn's stall-sign analogy), **One price, read
+   it right** (_quote currency_), **What moves on Buy and Sell** (Buy: USDT to BTC; Sell: BTC to USDT), **Which way does
+   it go?** → **USDT**.
+3. **Zoe's SOL plan** (real SOL/USDT candles up to 24 Sep 2024 under a dashed line at 150) → **Buy**; the chart plays on to
+   7 Oct. **What a pair is priced in** (_stablecoin_), **Two steady coins**, **Every coin has its own story**.
+4. **No direct pair**, **Two trades, two fees** (Pulin's four steps ending 199.80 − 0.20 = 199.60), **From ADA to LINK**
+   (Drag and drop, four steps), **How much is that?** (the chart with 152.72 marked; 381.80 and 0.655).
+5. **Finding a market**, **Where would you find it?** (Match boxes: ETH/BTC to BTC, SOL/USDC to USDC, BTC/EUR to EUR,
+   ADA/USDT to USDT), **Your call** → **Compare how much LINK each route would give you**, the summary, the journal line.
+6. Phone (390 px): no sideways scroll; the pictures sit inside the picture box.
 
 ### Learning path — the learning map (no Part B rows yet)
 

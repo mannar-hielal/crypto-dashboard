@@ -56,6 +56,10 @@ export const CONCEPT_IDS = [
   'dapp',
   'liquidity-pool',
   'liquidity-provider',
+  // Chapter 3, Lesson 11 (2026-11-30)
+  'trading-pair',
+  'base-currency',
+  'quote-currency',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -337,6 +341,27 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Liquidity provider',
     peek: 'Someone who puts tokens into a pool and earns a share of its fees, and can also lose value.',
     think: 'the person who fills the jars and gets a small share of the fee on each scoop.',
+    access: FREE,
+  },
+  {
+    id: 'trading-pair',
+    term: 'Trading pair',
+    peek: 'A market where two assets are traded for each other, written like BTC/USDT.',
+    think: 'a sign saying what is on offer and what pays for it.',
+    access: FREE,
+  },
+  {
+    id: 'base-currency',
+    term: 'Base currency',
+    peek: 'The first name in a pair: the thing you buy or sell.',
+    think: 'the goods on the stall.',
+    access: FREE,
+  },
+  {
+    id: 'quote-currency',
+    term: 'Quote currency',
+    peek: 'The second name in a pair: what the price is counted in, and what you pay or receive.',
+    think: 'the money on the price tag.',
     access: FREE,
   },
 ];

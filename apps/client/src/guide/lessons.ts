@@ -31,6 +31,7 @@ export const LESSON_IDS = [
   'lesson-fees',
   'lesson-dapps',
   'lesson-first-buy',
+  'lesson-pairs',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -140,6 +141,13 @@ export type LessonArtId =
   | 'lastScreen'
   | 'cashOut'
   | 'hurryTrap'
+  // Chapter 3, Lesson 11 (owner's visual Q&A 2026-11-30): what the two names in a pair mean
+  | 'pairParts'
+  | 'pairArrows'
+  | 'quoteCoins'
+  | 'steadyPair'
+  | 'twoHops'
+  | 'quoteTabs'
   // The sneak peek's own graphic, one per lesson (owner 2026-11-22)
   | 'peekOwnership'
   | 'peekSwings'
@@ -149,7 +157,8 @@ export type LessonArtId =
   | 'peekWallets'
   | 'peekFees'
   | 'peekDapps'
-  | 'peekFirstBuy';
+  | 'peekFirstBuy'
+  | 'peekPairs';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -276,6 +285,15 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'Three stops in a row: an exchange, where you sell the coin, then your bank, where you withdraw the money.',
   hurryTrap:
     'A message saying only 10 minutes left, tap here now, beside a clock and a warning sign.',
+  pairParts:
+    'The pair BTC / USDT: BTC, the base, is what you trade; USDT, the quote, is what pays.',
+  pairArrows: 'Buy: you give USDT and get BTC. Sell: you give BTC and get USDT.',
+  quoteCoins: 'Four pairs with the quote lit: BTC/USDT, BTC/USDC, ETH/BTC and BTC/EUR.',
+  steadyPair:
+    'USDC and USDT beside a nearly flat line close to 1: a price that stays close to one, as a goal and not a promise.',
+  twoHops: 'ADA to USDT, then USDT to LINK: two trades, a fee on each.',
+  quoteTabs:
+    'An exchange’s market list with USDT, USDC and BTC tabs; the BTC tab is lit and shows ETH/BTC, SOL/BTC and LINK/BTC.',
   peekOwnership:
     'The lesson’s four topics as a numbered path: why Bitcoin exists, one ledger copied, nodes and blocks, no one in charge.',
   peekSwings:
@@ -294,6 +312,8 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'The lesson’s four topics as a numbered path: using an exchange, DApps and swaps, pools set prices, stay safe.',
   peekFirstBuy:
     'The lesson’s four topics as a numbered path: cash to coin, check first, the way back, no hurry.',
+  peekPairs:
+    'The lesson’s four topics as a numbered path: two names, give and get, coin to coin, the price.',
 };
 
 export type Speaker = 'tick' | 'tock';
@@ -3146,6 +3166,236 @@ const lessonFirstBuy: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 11 — BTC/USDT: what the slash tells you ─────────────────────────
+// Chapter 3's second stop. Text approved by the owner 2026-12-02 after the technical-writer fact check
+// (git-ignored notes, files 38 to 40). Our own examples: Zoe's SOL plan on real spot candles, ADA to LINK
+// by way of USDT with a 0.1% fee on each trade (the practice Spot rate), SOL/USDT at its 24 September
+// 2024 close for the conversion sums. No practice trade: chapter 1 has the Buy stop.
+// Spot SOL/USDT (the default candles are the perpetual, which closed 152.70): no close above 150 from 8
+// to 23 Sep 2024 (highest 149.43 on 21 Sep); 24 Sep closed 152.72; 25 Sep 147.96; 26 Sep 155.54;
+// 29 Sep 158.46; 1 Oct 145.13; 7 Oct 143.97.
+const ZOE_PLAN_2024: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2024-10-07',
+  bars: 30,
+  markers: [],
+  freezeAt: '2024-09-24',
+  planLine: { price: 150, label: 'Her plan' },
+  label:
+    'Solana daily candles on the spot market from early September to 24 September 2024, under a dashed line at 150 USDT; once answered, on to 7 October.',
+  fallback: 'swings',
+};
+
+const SOL_CLOSE_2024: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2024-10-07',
+  bars: 30,
+  markers: [{ date: '2024-09-24', text: '152.72', position: 'above' }],
+  label:
+    'Solana daily candles on the spot market from 8 September to 7 October 2024, with the 24 September close of 152.72 USDT marked.',
+  fallback: 'swings',
+};
+
+const lessonPairs: Lesson = {
+  id: 'lesson-pairs',
+  number: 11,
+  title: 'BTC/USDT: what the slash tells you',
+  stage: 'From money to order',
+  minutes: 8,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  // Your call follows "Where would you find it?" (index 14)
+  momentAfter: 14,
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekPairs',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What the two names in a pair mean',
+        'What you give and what you get',
+        'How to get from one coin to another',
+        'How to read a pair’s price',
+      ],
+    },
+    {
+      title: 'Two names, one market',
+      art: 'pairParts',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A [[trading pair|trading-pair]] is one market where you swap two assets, written like BTC/USDT. The first name is the [[base currency|base-currency]]: the thing being bought or sold. The second name is what pays for it when you buy.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a stall sign, “apples / dollars”: apples are on offer, dollars change hands. Where it stops matching: on an exchange, you can either buy the apples or sell them.',
+      },
+    },
+    {
+      title: 'One price, read it right',
+      art: 'usdtPair',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'The second name is the [[quote currency|quote-currency]]. A pair’s price says how much of the quote one unit of the base costs. If BTC/USDT shows 60,000, one bitcoin costs 60,000 USDT. If it shows 61,000 later, bitcoin costs more USDT than before. Change the quote and the number can change a lot: bitcoin priced in euros shows a different number from bitcoin priced in USDT.',
+    },
+    {
+      title: 'What moves on Buy and Sell',
+      art: 'pairArrows',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      text: 'On a spot market, where you trade the coins themselves, Buy and Sell talk about the base. **Buy** BTC/USDT: you give USDT and get BTC. **Sell** BTC/USDT: you give BTC and get USDT. One market, two directions. A fee usually comes out of what you get, so you receive a little less. Before you press the button, say it: “I give this, I get that.”',
+    },
+    {
+      title: 'Which way does it go?',
+      quiz: {
+        question: 'Berwyn sells 2 LINK on the spot LINK/USDT market. What does Berwyn get?',
+        options: ['More LINK', 'Money in a bank account', 'USDT'],
+        correct: 2,
+        explain:
+          'Selling gives the base, LINK, and gets the quote, USDT. USDT is still crypto: for money in a bank, you sell it for ordinary money, then withdraw, as in Lesson 10.',
+      },
+    },
+    {
+      title: 'Zoe’s SOL plan',
+      quiz: {
+        format: 'buy-sell',
+        plan: 'Zoe holds USDT. Her plan: buy SOL on spot if a day closes above 150 USDT. On 24 September 2024, SOL/USDT closed at 152.72.',
+        question: 'What does her plan say to do?',
+        options: ['Buy', 'Sell'],
+        correct: 0,
+        explain:
+          'The close was above 150, so her rule says buy: she gives USDT and gets SOL. After that the price went both ways: back under 150 the next day, above it again later. A plan tells you what to do, not what happens next.',
+        chart: ZOE_PLAN_2024,
+      },
+    },
+    {
+      title: 'What a pair is priced in',
+      art: 'quoteCoins',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'The quote is often a [[stablecoin]], such as USDT or USDC, from Lesson 6. It can be another coin too: ETH/BTC is priced in bitcoin. Say it shows 0.05: one ether costs 0.05 bitcoin. Many exchanges also price pairs in ordinary money, such as BTC/EUR. In this app, every market is priced in USDT.',
+    },
+    {
+      title: 'Two steady coins',
+      art: 'steadyPair',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'USDC/USDT pairs two coins that both aim at $1. So its price usually sits very close to 1, such as 0.9998 or 1.0003. It compares the two coins with each other, not with the dollar. People use it to change one into the other, and a trade can still cost a fee. “Steady” is a goal, not a promise: Lesson 6 showed USDC fall to about 87 cents in March 2023.',
+    },
+    {
+      title: 'Every coin has its own story',
+      art: 'tickerBadges',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Lesson 5 showed that coins differ. SOL runs on its own network. LINK is a token that lives on networks others built, such as Ethereum. Some assets, the stablecoins, aim to stay steady. People get crypto for different reasons: to use a network, to hold for later, or, as in Lesson 4, to trade price moves. Before you buy, know what the base is.',
+    },
+    {
+      title: 'No direct pair',
+      art: 'twoHops',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Say you hold ADA and want LINK, but your exchange has no ADA/LINK pair. You can go through a middle asset: sell ADA for USDT, then buy LINK with that USDT. That is two trades, so two fees. Some apps offer a one-tap swap, often called “convert”. It is handy, but its price may include a cost, so check how much you will receive.',
+    },
+    {
+      title: 'Two trades, two fees',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Your ADA is worth 200 USDT, and each trade costs 0.1%. The fee is our example. To keep it simple, prices stay still.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'First fee', sum: '200 × 0.001 = 0.20' },
+          { label: 'USDT after it', sum: '200 − 0.20 = 199.80' },
+          { label: 'Second fee', sum: '199.80 × 0.001 ≈ 0.20' },
+          { label: 'Worth of LINK', sum: '199.80 − 0.20 = 199.60' },
+        ],
+        answer:
+          'You end with LINK worth about **199.60 USDT**, so about **0.40** went on fees. A gap between buy and sell prices adds to your cost. A price move can change the result, up or down.',
+      },
+    },
+    {
+      title: 'From ADA to LINK',
+      quiz: {
+        format: 'order',
+        question: 'No pair joins your ADA to LINK. Put the steps in order.',
+        steps: [
+          'Open the ADA/USDT pair',
+          'Sell your ADA for USDT',
+          'Open the LINK/USDT pair',
+          'Buy LINK with that USDT',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Each pair does one swap. USDT is the asset in the middle, and each trade has its own fee.',
+      },
+    },
+    {
+      title: 'How much is that?',
+      chart: SOL_CLOSE_2024,
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'To turn a base amount into quote, multiply by the price. To go the other way, divide. Use SOL/USDT at 152.72, the close from Zoe’s plan.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Cost of 2.5 SOL', sum: '2.5 × 152.72 = 381.80' },
+          { label: 'SOL for 100 USDT', sum: '100 ÷ 152.72 ≈ 0.655' },
+        ],
+        answer:
+          '**2.5 SOL** cost **381.80 USDT**, and **100 USDT** buys about **0.655 SOL**, before fees.',
+      },
+    },
+    {
+      title: 'Finding a market',
+      art: 'quoteTabs',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'A large exchange can list hundreds of pairs. Many group them by the quote: a USDT tab, a USDC tab, a BTC tab, sometimes a EUR tab. So ETH/BTC sits under BTC. A search box helps too. Read both names before you trade, and watch for look-alike coin names. Our practice market has one short list, all priced in USDT.',
+    },
+    {
+      title: 'Where would you find it?',
+      quiz: {
+        format: 'match',
+        question: 'An exchange groups pairs by quote. Match each pair to its group.',
+        pairs: [
+          { term: 'ETH/BTC', meaning: 'BTC group' },
+          { term: 'SOL/USDC', meaning: 'USDC group' },
+          { term: 'BTC/EUR', meaning: 'EUR group' },
+          { term: 'ADA/USDT', meaning: 'USDT group' },
+        ],
+        options: [],
+        correct: 0,
+        explain: 'Read the second name. That is the quote, and it names the group.',
+      },
+    },
+  ],
+  // Your call, after the match: the one-tap swap that says "no fee"
+  moment: {
+    art: 'pairArrows',
+    context:
+      'A swap screen says: “ADA to LINK in one tap. No fee!” You have not checked any prices yet.',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Compare how much LINK each route would give you',
+      'Tap it, because no fee means no cost',
+      'Send all your ADA through before the offer changes',
+    ],
+    correct: 0,
+    explain:
+      '“No fee” can still hide a cost inside the price. Check how much you will receive. Compare it with the two-trade route, fees included, then choose.',
+  },
+  checks: [],
+  notePrompt:
+    'Pick any pair. In your own words, what do you give and what do you get when you press Buy on a spot market?',
+  canDo: [],
+  recap: {
+    title: 'Reading a pair',
+    points: [
+      { text: 'The first name is the base. The second is the quote: what you pay or receive.' },
+      {
+        text: 'On spot, when you buy, you give the quote and get the base. Selling does the reverse.',
+      },
+      { text: 'With no direct pair, you may need two trades and two fees.' },
+      { text: 'A pair’s price is how much quote one unit of base costs.' },
+    ],
+    highlight: {
+      text: 'You can now read a pair and say what you give and what you get. Next up: the two queues of offers behind a price.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -3157,6 +3407,7 @@ export const LESSONS: readonly Lesson[] = [
   lessonFees,
   lessonDapps,
   lessonFirstBuy,
+  lessonPairs,
 ];
 
 export function getLesson(id: LessonId): Lesson {

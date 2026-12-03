@@ -6089,3 +6089,29 @@ slippage are taught in full here; stop orders stay for a later chapter. This ent
   message; the cash-out picture shows the exchange before the sale; the order summary names its price; the warning picture
   carries no advice, as Your call shows it too; one exclamation mark on the warning card; and on the landing walk, a
   card starts under the row above's lowest label (at 820 px a long title ran into the third card).
+
+### 2026-12-02 — Chapter 3, Lesson 11 "BTC/USDT: what the slash tells you"
+
+Second stop of chapter 3 (owner: "start with lesson 11 all the way to PR to develop"; text and pictures approved
+2026-12-02 after a technical-writer fact check).
+
+- **Lesson:** `lesson-pairs`, 8 min, 18 screens, step base 60; first step 61. The sneak peek; two names, one market (a
+  stall-sign analogy); one price, read it right; what moves on Buy and Sell (said to be spot: on the perpetual no coins
+  change hands); multiple choice (selling LINK/USDT gets USDT); **Choose buy or sell** (Zoe's plan on real SOL/USDT
+  spot candles, close 152.72 on 24 Sep 2024); what a pair is priced in; two steady coins; every coin has its own story;
+  no direct pair; **Do the math** (ADA to LINK by USDT: two 0.1% fees, about 0.40 in all); **Drag and drop** (four
+  steps); **Do the math** (2.5 × 152.72 = 381.80; 100 ÷ 152.72 ≈ 0.655); finding a market; **Match boxes** (pair to
+  quote group); **Your call** (the one-tap "no fee" swap); summary and close. No practice trade.
+- **Chart:** SOL/USDT on the spot market (the default candles are the perpetual, which closed 152.70), 8 Sep to 7 Oct
+  2024, frozen at 24 Sep with a plan line at 150. Verified closes: none above 150 from 8 to 23 Sep; 25 Sep 147.96; 26 Sep
+  155.54; 7 Oct 143.97. Its Why says the price went both ways.
+- **Concepts:** `trading-pair`, `base-currency`, `quote-currency`.
+- **Pictures:** six new flat drawings (`pairParts`, `pairArrows`, `quoteCoins`, `steadyPair`, `twoHops`, `quoteTabs`)
+  and the opening graphic `peekPairs`, with real coin logos; `usdtPair` and `tickerBadges` reused.
+- **Map and landing:** a second stop in chapter 3 ("1 of 7" becomes "2 of 7" on the walk's card); the FAQ says "Eleven
+  lessons in three chapters".
+- **Ids:** `lesson-pairs` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and
+  `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not (an older API refuses the
+  new lesson's saves with a 400; a finish is kept on the device and sent again once the API is back).

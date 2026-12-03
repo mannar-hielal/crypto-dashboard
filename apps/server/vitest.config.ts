@@ -3,6 +3,8 @@ import { configDefaults, defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     environment: 'node',
+    // ws 8.23 refuses injectWS's numeric Sec-WebSocket-Version: see the file
+    setupFiles: ['src/__tests__/setup/wsVersion.ts'],
     // Integration tests need Postgres: they run with `pnpm test:int` (vitest.int.config.ts), not here
     // Stryker's sandbox (.stryker-tmp) is a copy of src — its tests must not run a second time
     exclude: [...configDefaults.exclude, 'src/**/*.int.test.ts', '.stryker-tmp/**'],

@@ -123,6 +123,7 @@ export const LEARN_ITEM_IDS = [
   'lesson-fees',
   'lesson-dapps',
   'lesson-first-buy',
+  'lesson-pairs',
   // A chapter's checkpoint on the learning path: passed, it opens the next chapter
   'checkpoint-ch1',
   'checkpoint-ch2',
@@ -166,6 +167,7 @@ export const LESSON_FIRST_STEPS = {
   'lesson-fees': 61,
   'lesson-dapps': 61,
   'lesson-first-buy': 61,
+  'lesson-pairs': 61,
 } as const;
 
 /**

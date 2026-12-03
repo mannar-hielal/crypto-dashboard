@@ -97,6 +97,13 @@ const ARTS: LessonArtId[] = [
   'cashOut',
   'hurryTrap',
   'peekFirstBuy',
+  'pairParts',
+  'pairArrows',
+  'quoteCoins',
+  'steadyPair',
+  'twoHops',
+  'quoteTabs',
+  'peekPairs',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -176,6 +183,13 @@ const TELLING: LessonArtId[] = [
   'cashOut',
   'hurryTrap',
   'peekFirstBuy',
+  'pairParts',
+  'pairArrows',
+  'quoteCoins',
+  'steadyPair',
+  'twoHops',
+  'quoteTabs',
+  'peekPairs',
 ];
 
 describe('the guides', () => {
@@ -363,9 +377,17 @@ describe('LessonArt', () => {
       'peekFees',
       'peekDapps',
       'peekFirstBuy',
+      'peekPairs',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
+    // Lesson 11: the pair, what moves, the quotes, the steady pair, two hops, the tabs
+    expect(words('pairParts')).toMatch(/BTC.*USDT.*base.*quote.*what you trade.*what pays/);
+    expect(words('pairArrows')).toMatch(/Buy.*you give.*you get.*Sell.*you give.*you get/);
+    expect(words('quoteCoins')).toMatch(/BTC.*USDT.*BTC.*USDC.*ETH.*BTC.*BTC.*EUR.*the quote/);
+    expect(words('steadyPair')).toMatch(/USDC\/USDT.*close to 1.*a goal, not a promise/);
+    expect(words('twoHops')).toMatch(/ADA.*USDT.*LINK.*fee.*sell.*fee.*buy.*two trades, two fees/);
+    expect(words('quoteTabs')).toMatch(/USDT.*USDC.*BTC.*ETH\/BTC.*SOL\/BTC.*LINK\/BTC/);
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it

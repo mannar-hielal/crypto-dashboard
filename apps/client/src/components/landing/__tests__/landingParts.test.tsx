@@ -222,7 +222,19 @@ describe('the lesson and chapter facts on the pages', () => {
     const { FEATURES_FAQ } = await import('@/lib/landingContent');
     const built = CHAPTERS.filter((c) => c.status === 'open').length;
     const answer = FEATURES_FAQ.find((q) => q.id === 'lessons')!.answer;
-    const words = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+    const words = [
+      'One',
+      'Two',
+      'Three',
+      'Four',
+      'Five',
+      'Six',
+      'Seven',
+      'Eight',
+      'Nine',
+      'Ten',
+      'Eleven',
+    ];
     expect(answer).toContain(
       `${words[LESSONS.length - 1]} lessons in ${words[built - 1].toLowerCase()} chapters`
     );

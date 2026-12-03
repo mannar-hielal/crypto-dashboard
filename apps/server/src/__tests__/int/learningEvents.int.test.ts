@@ -153,6 +153,7 @@ describe('LearningEvent (Postgres)', () => {
       'lesson-fees',
       'lesson-dapps',
       'lesson-first-buy',
+      'lesson-pairs',
       'primer',
       'buy-first-coin',
       'sell-and-review',
