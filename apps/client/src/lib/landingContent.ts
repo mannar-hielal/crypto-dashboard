@@ -449,7 +449,7 @@ export const FEATURES_FAQ: readonly FaqItem[] = [
     id: 'lessons',
     question: 'Which lessons are there today?',
     answer:
-      'Nine lessons in two chapters: buy and sell with long and short, how money without a bank works, why prices swing and how to spot a trap, trader or investor, coins and tokens, stablecoins, wallets and keys, fees, and DApps and swap pools. Each chapter ends with a checkpoint. More lessons are on the way.',
+      'Ten lessons in three chapters: buy and sell with long and short, how money without a bank works, why prices swing and how to spot a trap, trader or investor, coins and tokens, stablecoins, wallets and keys, fees, DApps and swap pools, and the route to a first buy. The first two chapters each end with a checkpoint; chapter 3 is being written, with more lessons on the way.',
     cta: {
       to: '/register',
       label: 'Start here: open lesson 1',

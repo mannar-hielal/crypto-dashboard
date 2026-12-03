@@ -30,6 +30,7 @@ export const LESSON_IDS = [
   'lesson-wallets',
   'lesson-fees',
   'lesson-dapps',
+  'lesson-first-buy',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -132,6 +133,13 @@ export type LessonArtId =
   | 'otherChains'
   | 'siteCheck'
   | 'approveAsk'
+  // Chapter 3, Lesson 10 (owner's visual Q&A 2026-11-30): the route from cash to coin and back
+  | 'buyRoute'
+  | 'idCheck'
+  | 'payIn'
+  | 'lastScreen'
+  | 'cashOut'
+  | 'hurryTrap'
   // The sneak peek's own graphic, one per lesson (owner 2026-11-22)
   | 'peekOwnership'
   | 'peekSwings'
@@ -140,7 +148,8 @@ export type LessonArtId =
   | 'peekStable'
   | 'peekWallets'
   | 'peekFees'
-  | 'peekDapps';
+  | 'peekDapps'
+  | 'peekFirstBuy';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -257,6 +266,16 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
   siteCheck: 'Two web addresses one letter apart: the official one ticked, the copy crossed out.',
   approveAsk:
     'A wallet asks to approve USDC with no limit, with Reject and Sign: read it before you sign.',
+  buyRoute: 'Five stops in a row: your key, a place, your ID, money, then the order.',
+  idCheck:
+    'An ID card beside a selfie in a frame: name, birth date, address and photo, sent only through the real app or website.',
+  payIn: 'A bank transfer or a card leads to a Buy button: check the price and fees first.',
+  lastScreen:
+    'An order summary at $60,000 a bitcoin: you pay $200, a card fee of $6, a trading fee of about $0.19, and you get about 0.00323 BTC.',
+  cashOut:
+    'Three stops in a row: an exchange, where you sell the coin, then your bank, where you withdraw the money.',
+  hurryTrap:
+    'A message saying only 10 minutes left, tap here now, beside a clock and a warning sign.',
   peekOwnership:
     'The lesson’s four topics as a numbered path: why Bitcoin exists, one ledger copied, nodes and blocks, no one in charge.',
   peekSwings:
@@ -273,6 +292,8 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'The lesson’s four topics as a numbered path: send to confirmed, why fees move, a real fee spike, check the fee.',
   peekDapps:
     'The lesson’s four topics as a numbered path: using an exchange, DApps and swaps, pools set prices, stay safe.',
+  peekFirstBuy:
+    'The lesson’s four topics as a numbered path: cash to coin, check first, the way back, no hurry.',
 };
 
 export type Speaker = 'tick' | 'tock';
@@ -2944,6 +2965,187 @@ const lessonDapps: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 10 — Your first buy, from cash to coin ──────────────────────────
+// Chapter 3's first stop, one PR a stop. Text approved by the owner 2026-11-30 after the technical-writer
+// fact check (git-ignored notes, files 35 to 37). Every price, fee and person is our own example: $200 by
+// card at an example price of $60,000 a bitcoin, a 3% card fee and a 0.1% trading fee (the practice Spot
+// rate): 200 × 0.03 = 6; 200 − 6 = 194; 194 × 0.001 = 0.194; 194 − 0.19 = 193.81; 193.81 ÷ 60,000 =
+// 0.0032302. No practice trade on a card: chapter 1's Buy stop covers it.
+const lessonFirstBuy: Lesson = {
+  id: 'lesson-first-buy',
+  number: 10,
+  title: 'Your first buy, from cash to coin',
+  stage: 'From money to order',
+  minutes: 7,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  // Your call follows "Hurry is the trick" (index 11)
+  momentAfter: 11,
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekFirstBuy',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'The steps from cash to your first coin',
+        'What to check before you confirm',
+        'How to turn crypto back into money',
+        'Why hurry is a warning sign',
+      ],
+    },
+    {
+      title: 'Five stops from cash to coin',
+      art: 'buyRoute',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'A first crypto buy often follows a short route: decide who will hold your key, pick a place to buy, show who you are, add money, then check and order. We will walk it stop by stop. Real crypto can lose value, even all of it. In this lesson you do not need to spend any real money.',
+    },
+    {
+      title: 'Stop 1: who holds the key?',
+      art: 'walletJobs',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Remember Lesson 7. With a custodial account, a company holds your key: that is [[custody|custody]]. It can usually reset a lost password. With your own wallet, you hold the key. If you lose your device, you need your recovery phrase or another backup to get back in. Easier is not the same as safer: in a custodial account, your coins depend on that company. Many people buy on an exchange first, then move coins to their wallet, for a fee.',
+    },
+    {
+      title: 'Stop 2: pick a place',
+      art: 'cexMiddle',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'A common place to start is a [[centralized exchange|exchange]], the company in the middle from Lesson 9. Before you sign up, check four things. Is it licensed or registered where you live? Are its fees easy to find? Does it offer two-step (two-factor) login? How has it handled trouble before? Registered does not always mean your money is protected. We do not rank or recommend any exchange.',
+    },
+    {
+      title: 'Stop 3: show who you are',
+      art: 'idCheck',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A regulated exchange usually asks for your name, birth date, address and a photo of an ID document, sometimes a selfie too. The rules differ by country and company, and the check can take minutes or days. Send documents only through the real app or website, never through a chat message. Turn on two-step login while you are there.',
+    },
+    {
+      title: 'Stops 4 and 5: pay, then order',
+      art: 'payIn',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Add money first, for example by bank transfer, or pay by card as you buy. Pick the coin and the amount, check the price and fees, and press Buy. When the order fills, the coin shows in your account. You do not need a whole coin: you can buy a small slice, if it meets the minimum.',
+    },
+    {
+      title: 'Two ways to pay',
+      quiz: {
+        question:
+          'Zoe is paying $200 and is in no rush. The screen offers a card, with a 3% fee, ready at once, or a bank transfer, with a $1 fee, ready tomorrow. Which has the lower fee?',
+        options: [
+          'The card, because it is faster',
+          'The bank transfer: $1 instead of $6',
+          'Both cost the same',
+        ],
+        correct: 1,
+        explain:
+          '3% of $200 is $6, so the bank transfer saves her $5 in fees. The price may move while she waits. A card company may add its own fee too. These fees are our example: read the real ones each time.',
+      },
+    },
+    {
+      title: 'The other door: a swap app',
+      art: 'swapSteps',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'On a DEX, the swap [[DApp|dapp]] from Lesson 9, you trade one token for another. So your wallet first needs a token to give, and usually the network’s coin for the fee. Many people buy these on an exchange and send them over on the right network; some apps sell them through a partner. Then: open the real site, connect, choose, check the fees and the minimum you will get, approve only what you understand, and sign.',
+    },
+    {
+      title: 'Read the last screen',
+      art: 'lastScreen',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Say you pay $200 by card for bitcoin at $60,000 a coin. The card fee is 3% and the trading fee 0.1%. Before you confirm, follow the money. The price and fees are our example. A real app may show a short timer while it holds a price. If it ends, check the new price.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Card fee', sum: '200 × 0.03 = 6' },
+          { label: 'Money left', sum: '200 − 6 = 194' },
+          { label: 'Trading fee', sum: '194 × 0.001 ≈ 0.19' },
+          { label: 'Spent on bitcoin', sum: '194 − 0.19 = 193.81' },
+          { label: 'Bitcoin you get', sum: '193.81 ÷ 60,000 ≈ 0.00323' },
+        ],
+        answer:
+          'You get about **0.00323 BTC**, and fees take about **$6.19**. Some apps also build their cut into the price, so compare the price too.',
+      },
+    },
+    {
+      title: 'The way back',
+      art: 'cashOut',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'To get money for crypto, you usually sell it on an exchange, then withdraw to your bank. From your own wallet, you first send it to an exchange or cash-out service: check the address, network and fee, as a mistake can lose it. Swapping into a [[stablecoin]], as in Lesson 6, steps away from big price swings, but it is still crypto and can lose its peg. Selling or swapping may be taxed.',
+    },
+    {
+      title: 'Zoe cashes out',
+      quiz: {
+        format: 'order',
+        question:
+          'Zoe needs money for a bill. Her bitcoin is on an exchange. Put the steps in order.',
+        steps: [
+          'She chooses how much bitcoin to sell',
+          'She checks the price and fee, then sells',
+          'The money shows in her exchange balance',
+          'She withdraws it to her bank account',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Sell first, withdraw second. A bank withdrawal can take minutes or several days, so she starts early.',
+      },
+    },
+    {
+      title: 'Hurry is the trick',
+      art: 'hurryTrap',
+      // A warning: pressure messages and copied sites are how scams work
+      presenter: { who: 'tock', mood: 'worried', pose: 'point' },
+      text: 'Warning: scams love hurry. “Only 10 minutes left!” “Your account is locked, act now.” Hurry stops you from checking. Adverts and messages can also lead to a copied site. Slow down, do not tap their links, and open the official app or web address yourself. Real support will never ask for your password, login code or recovery phrase.',
+    },
+    {
+      title: 'Before you press confirm',
+      quiz: {
+        format: 'pick',
+        question: 'Which should you check before you confirm a buy? Pick three.',
+        tiles: [
+          { label: 'That the app or web address is the real one', icon: 'link', right: true },
+          { label: 'The total, with every fee', icon: 'coins', right: true },
+          { label: 'The coin and the amount you will get', icon: 'eye', right: true },
+          { label: 'How much time the countdown shows', icon: 'calendar', right: false },
+          { label: 'How many people cheer in the chat', icon: 'people', right: false },
+          { label: 'A stranger’s guess about the price', icon: 'note', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The address, the cost and what you get are facts you can check. Cheering, guesses and a countdown in a message only push you. A real app’s price timer is different: if it runs out, check the new price.',
+      },
+    },
+  ],
+  // Your call, after the warning: leaving the countdown alone is the praised answer
+  moment: {
+    art: 'hurryTrap',
+    context:
+      'Someone in a group chat posts a link to a new coin: “It doubles tonight. Buy in the next 10 minutes!” A timer is counting down.',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Buy a little right now, just in case',
+      'Leave it, and check calmly, ignoring the timer',
+      'Ask for the timer to be extended',
+    ],
+    correct: 1,
+    explain:
+      'A big promise with a countdown is a pressure trick. If you do not buy, you cannot lose money on it. A real chance can be checked calmly, with sources you find yourself.',
+  },
+  checks: [],
+  notePrompt: 'If you ever buy with real money, what will you check before you press confirm?',
+  canDo: [],
+  recap: {
+    title: 'Your first buy',
+    points: [
+      { text: 'Choose who holds the key, pick a place, show ID, pay, then order.' },
+      { text: 'Check the real address, every fee and the amount you will get.' },
+      { text: 'To turn crypto into money, sell it, then withdraw to your bank.' },
+      { text: 'A countdown or a pushy message means stop and check.' },
+    ],
+    highlight: {
+      text: 'You can now follow the route from cash to coin and back, and spot common pressure tricks. Next up: what the two names in a trading pair mean.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -2954,6 +3156,7 @@ export const LESSONS: readonly Lesson[] = [
   lessonWallets,
   lessonFees,
   lessonDapps,
+  lessonFirstBuy,
 ];
 
 export function getLesson(id: LessonId): Lesson {

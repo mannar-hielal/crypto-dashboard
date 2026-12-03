@@ -6053,3 +6053,39 @@ account. Visual Q&A answers, built as given. **Replaces** the 2026-11-22 "Crypto
   those pages get no button, as before; the card is at most 300 px wide with 20 px padding and 12 px gaps, its words
   centred, the link semibold and underlined as on the sign-in pages; `/path` opened itself still goes to `/login`; the
   tighter header above.
+
+### 2026-11-30 — Chapter 3 opens: Lesson 10 "Your first buy, from cash to coin"
+
+Owner, 2026-11-30: chapter 3, "From your money to your order", follows the topic order; one PR a stop. Planned: five
+lessons (a first buy, trading pairs, the order book, market and limit orders, slippage), a limit-order practical stop moved
+by dragging its chart line, and a checkpoint. Order book, spread, depth, market and limit orders, partial fills, costs and
+slippage are taught in full here; stop orders stay for a later chapter. This entry is the first stop.
+
+- **Lesson:** `lesson-first-buy`, 7 min, 16 screens, step base 60; first step 61. Cards: the sneak peek; five stops from
+  cash to coin (key, place, ID, money, order); who holds the key; picking an exchange (none recommended); the ID check;
+  paying and ordering; multiple choice (two ways to pay); the swap app route; **Do the math** ($200 by card at an example
+  $60,000: a $6 card fee, about $0.19 trading fee, about 0.00323 BTC); the way back; **Drag and drop** (Zoe cashes out); a
+  warning on hurry and copied sites; **Your call** (a countdown: leave it); **Pick the right ones**; summary and close.
+  No practice trade: chapter 1's Buy stop covers it.
+- **Title:** changed from the planned "Zoe's first buy", as Lessons 4 and 7 already show Zoe trading every week.
+- **Text:** approved by the owner after a technical-writer fact check: a loss warning; coins are often bought and then moved
+  to a wallet; registration is not protection; send from a wallet to an exchange before cashing out; selling or swapping
+  may be taxed; approve only what you understand.
+- **Chapter on the map:** amber with dark ink (owner's visual Q&A). The five lessons and stops still to write show as
+  "coming soon". It opens on chapter 2's checkpoint, whose result now says the next chapter is open.
+- **Landing walk:** a third row, left to right, with the "more chapters" dots after its last stop (they now follow the
+  last row's direction). A chapter with stops still to write counts them on its card ("1 of 7 done") and is never ticked
+  or flashed as passed.
+- **FAQ:** "Ten lessons in three chapters"; the first two chapters end with a checkpoint, chapter 3 is being written.
+- **Pictures:** six new flat drawings and the sneak peek's graphic (`LessonArt.tsx`); `walletJobs`, `cexMiddle` and
+  `swapSteps` reused. No new concept.
+- **Ids:** `lesson-first-buy` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and
+  `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** the web app alone may be rolled back. The API alone may not: an older API refuses the new lesson's saves
+  (400). A finish is kept on the device and sent again once the API is back; part-way progress can be lost on a reload.
+- **Review:** the built text was fact checked again, and `/code-review high` run. Applied: a second backup besides the
+  recovery phrase; send coins over on the right network; a real app's price timer told apart from a countdown in a
+  message; the cash-out picture shows the exchange before the sale; the order summary names its price; the warning picture
+  carries no advice, as Your call shows it too; one exclamation mark on the warning card; and on the landing walk, a
+  card starts under the row above's lowest label (at 820 px a long title ran into the third card).

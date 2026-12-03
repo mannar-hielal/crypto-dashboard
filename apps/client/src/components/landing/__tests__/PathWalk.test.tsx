@@ -5,6 +5,7 @@ import React from 'react';
 import { PATH_WALK_CHAPTERS } from '@/lib/pathWalk';
 
 const OPEN = PATH_WALK_CHAPTERS.reduce((n, c) => n + c.stops.length, 0);
+const SOON = PATH_WALK_CHAPTERS.reduce((n, c) => n + c.soon.length, 0);
 
 async function renderWalk() {
   const { PathWalk } = await import('../PathWalk');
@@ -25,18 +26,21 @@ describe('PathWalk, drawn finished (no observer: a still browser, or reduced mot
     vi.unstubAllGlobals();
   });
 
-  it('should show every stop done: nothing on the path is still to write', async () => {
+  it('should show every open stop done, and the unwritten ones locked', async () => {
     const { container } = await renderWalk();
-    expect(stops(container)).toHaveLength(OPEN);
+    expect(stops(container)).toHaveLength(OPEN + SOON);
     expect(done(container)).toHaveLength(OPEN);
-    expect(container.querySelectorAll('[class*="locked"]')).toHaveLength(0);
+    expect(container.querySelectorAll('[class*="locked"]').length).toBeGreaterThanOrEqual(SOON);
   });
 
-  it('should count each chapter as complete on its card', async () => {
+  it('should count each chapter on its card, unwritten stops included', async () => {
     const { container } = await renderWalk();
     const text = container.querySelector('svg')?.textContent ?? '';
     expect(text).toContain('Chapter 1 · 7 of 7 done');
     expect(text).toContain('Chapter 2 · 8 of 8 done');
+    expect(text).toContain('Chapter 3 · 1 of 7 done');
+    // Only the two finished chapters carry the check
+    expect(container.querySelectorAll('[class*="cardCheck"] circle')).toHaveLength(2);
   });
 
   it('should draw both guides, Pulin and Berwyn', async () => {
@@ -58,7 +62,7 @@ describe('PathWalk, drawn finished (no observer: a still browser, or reduced mot
       expect(screen.getByText(`Chapter ${c.number}: ${c.title}`, { exact: false })).not.toBeNull();
       for (const s of c.stops) expect(screen.getAllByText(s.title).length).toBeGreaterThan(0);
     }
-    expect(screen.queryByText(/\(coming soon\)/)).toBeNull();
+    expect(screen.queryAllByText(/\(coming soon\)/)).toHaveLength(SOON);
   });
 
   it('should offer no controls when there was nothing to play', async () => {

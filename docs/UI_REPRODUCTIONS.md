@@ -554,8 +554,28 @@ wallet, chain or paper account is touched. At 390, 820 and 1280 px. Since 2026-1
 3. Answer three wrong, seven right → [checkpoint.result] "Not yet", "7 of 10 right", a **Review Lesson N →** button for each
    lesson missed (Lessons 5 to 9; a second miss from the same lesson says "Taught in Lesson N"). [checkpoint.retry] starts again.
 4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right"; [checkpoint.done] → the map with the crown ticked and the
-   rest of chapter 2 open but not ticked; the result says "More chapters are on the way." Reload → still ticked (version 1 saved).
+   rest of chapter 2 open but not ticked; the result says "…and the next chapter is open." (2026-11-30). Reload → still ticked (version 1 saved).
 5. Phone (390 px): no sideways scroll.
+
+### Learning path — Chapter 3, Lesson 10 "Your first buy, from cash to coin" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapter 1's and chapter 2's checkpoints passed. No practice trade. Since
+2026-11-30.
+
+1. Open the map → Expect chapter 3 **From your money to your order** in amber with dark text, "0 of 7 done", Lesson 10 open
+   and six stops "coming soon" after it. [learn.card.start] it → Expect screen 1 of 16, **What you will learn**: a numbered
+   path of four stops (Cash to coin, Check first, The way back, No hurry), Berwyn pointing, and four numbered lines.
+2. **Five stops from cash to coin** (key, place, ID, money, order), **Stop 1** (_custody_ tappable), **Stop 2** (_centralized
+   exchange_ tappable), **Stop 3** (an ID document and a selfie), **Stops 4 and 5** (bank and card to a Buy button), **Two
+   ways to pay** → **The bank transfer: $1 instead of $6**.
+3. **The other door: a swap app** (_DApp_ tappable), **Read the last screen** (the order summary; Pulin's five steps ending
+   193.81 ÷ 60,000 ≈ 0.00323), **The way back** (_stablecoin_ tappable), **Zoe cashes out** (Drag and drop, four steps).
+4. **Hurry is the trick** (the guide looks worried), then **Your call** (the same picture, with no advice in it) → **Leave it, and check calmly, ignoring the timer**,
+   **Before you press confirm** (Pick, six tiles, pick three: the real address, the total with every fee, the coin and
+   amount), the summary, the journal line and the rating.
+5. Phone (390 px): no sideways scroll; the pictures sit inside the picture box.
+6. Signed out, the landing page's path walk → Expect a third row under chapter 2 running left to right, its amber card
+   "Chapter 3 · 1 of 7 done" with no check, five locked stops, and "More chapters on the way" after them.
 
 ### Learning path — the learning map (no Part B rows yet)
 
@@ -637,11 +657,11 @@ sideways scroll at any width:
      screen sheet on a phone); signed out it opens the locked map over the page (14.1.17), and signing in from its card lands on
      the dashboard with the map open.
      **Path walk (a check, on `/`, live):** "Short lessons, then practice, then a checkpoint" starts when it scrolls into view: Pulin and
-     Berwyn walk the open stops in order, each stop turns into a check and its title goes from dim to full, a chapter's title flashes
-     with a check at its last stop, and the road runs on as fading dots under "More chapters on the way". Pause / Play under the
-     picture (Replay at the end). With reduced motion it is drawn finished and has no button. From 760 px: two rows, the chapter cards
-     tilted 10 degrees (the second the other way); below that one column with upright cards. At 375, 412, 820 and 1440 px: no sideways
-     scroll and nothing cut off (the caption under the dots included).
+     Berwyn walk the open stops in order, each stop turns into a check and its title goes from dim to full, a finished chapter's title
+     flashes with a check at its last stop (one with stops still to write never does), and the road runs on as fading dots under "More chapters on the way". Pause / Play under the
+     picture (Replay at the end). With reduced motion it is drawn finished and has no button. From 760 px: one row a chapter (three, 2026-11-30), snaking,
+     the cards tilted 10 degrees (every second one the other way) and no label on the next card; below that one column with
+     upright cards. At 375, 412, 820 and 1440 px: no sideways scroll and nothing cut off (the dots and their caption included).
 6. With `VITE_IS_LIVE=false` the landing page is the Launching Soon hero, the coin ribbon and the newsletter form: no sign-up, chart,
    questions or table.
 
