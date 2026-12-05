@@ -1203,8 +1203,10 @@ function QueueColumn({
       {last !== undefined && (
         <span className={styles.tileText}>
           Average {usd(avg, 3)} · worst {usd(last)} ·{' '}
-          <span className={last < 100 ? styles.minus : undefined}>
-            slippage −{usd(((100 - last) / 100) * 100, 2)}%
+          <span className={avg < 100 ? styles.minus : undefined}>
+            {((100 - avg) / 100) * 100 >= 0.005
+              ? `slippage −${usd(((100 - avg) / 100) * 100, 2)}%`
+              : 'slippage 0.00%'}
           </span>
         </span>
       )}

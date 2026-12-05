@@ -226,8 +226,8 @@ describe('Lesson 3’s article widgets (2026-11-12)', () => {
     expect(status()).toBe(
       'Thin queue: your 6 coins sold at 100, 99, 97, 97, 94, 94. The price on everyone’s screen is now 94.'
     );
-    expect(document.body.textContent).toContain('slippage −6.00%');
-    expect(document.body.textContent).toContain('slippage −0.01%'); // the busy queue barely moves
+    expect(document.body.textContent).toContain('slippage −3.17%');
+    expect(document.body.textContent).toContain('slippage 0.00%'); // the busy queue barely moves (the average, not the worst deal)
     const range = document.querySelector<HTMLInputElement>(guideSelector('article.queue.size'))!;
     fireEvent.change(range, { target: { value: '10' } });
     expect(range.getAttribute('aria-valuetext')).toBe('Sell 10 coins');
