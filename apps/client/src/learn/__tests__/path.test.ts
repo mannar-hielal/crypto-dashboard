@@ -67,7 +67,7 @@ describe('pathState', () => {
       'current',
       'open',
     ]);
-    expect(view.percent).toBe(18);
+    expect(view.percent).toBe(17);
   });
 
   it('should keep Sell locked until Buy is done, then make it the next step (owner 2026-11-17)', () => {
@@ -182,10 +182,10 @@ describe('pathState', () => {
     expect(three.nodes.map((n) => n.key)).toEqual([
       'lesson:lesson-first-buy',
       'lesson:lesson-pairs',
+      'lesson:lesson-order-book',
     ]);
     expect(three.locked).toBe(false);
     expect((three.chapter as Chapter & { status: 'open' }).soon?.map((n) => n.title)).toEqual([
-      'Two queues and a price',
       'Now, or at your price?',
       'Name your price',
       'The price you saw, the price you got',

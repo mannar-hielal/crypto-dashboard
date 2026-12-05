@@ -103,9 +103,9 @@ export const CHAPTERS: readonly Chapter[] = [
     nodes: [
       { kind: 'lesson', id: 'lesson-first-buy', access: FREE },
       { kind: 'lesson', id: 'lesson-pairs', access: FREE },
+      { kind: 'lesson', id: 'lesson-order-book', access: FREE },
     ],
     soon: [
-      { kind: 'lesson', title: 'Two queues and a price' },
       { kind: 'lesson', title: 'Now, or at your price?' },
       { kind: 'tour', title: 'Name your price' },
       { kind: 'lesson', title: 'The price you saw, the price you got' },
