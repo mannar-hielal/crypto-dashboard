@@ -38,6 +38,7 @@ const isWidgetId = (id: string) =>
     'block-chain',
     'gossip',
     'node-jobs',
+    'eat-the-queue',
   ].includes(id);
 
 /** Hype the education reports rule out (reports/: "trust is the product") */
@@ -326,6 +327,7 @@ describe('lessons', () => {
       ['lesson-dapps', 9, 'Trading without a middleman: DApps and pools'],
       ['lesson-first-buy', 10, 'Your first buy, from cash to coin'],
       ['lesson-pairs', 11, 'BTC/USDT: what the slash tells you'],
+      ['lesson-order-book', 12, 'Two queues and a price'],
     ]);
   });
 
@@ -437,6 +439,8 @@ describe('lessons', () => {
       'Read the last screen',
       'Two trades, two fees',
       'How much is that?',
+      'The spread',
+      'Walking the book',
     ]);
   });
 

@@ -60,6 +60,11 @@ export const CONCEPT_IDS = [
   'trading-pair',
   'base-currency',
   'quote-currency',
+  // Chapter 3, Lesson 12 (2026-12-03)
+  'bid',
+  'ask',
+  'market-depth',
+  'price-discovery',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -362,6 +367,34 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Quote currency',
     peek: 'The second name in a pair: what the price is counted in, and what you pay or receive.',
     think: 'the money on the price tag.',
+    access: FREE,
+  },
+  {
+    id: 'bid',
+    term: 'Bid',
+    peek: 'An offer to buy at a price: the most one buyer will pay.',
+    think: 'a buyer’s raised hand with a number on it.',
+    access: FREE,
+  },
+  {
+    id: 'ask',
+    term: 'Ask',
+    peek: 'An offer to sell at a price: the least one seller will take.',
+    think: 'a seller’s price tag.',
+    access: FREE,
+  },
+  {
+    id: 'market-depth',
+    term: 'Market depth',
+    peek: 'How much is on offer near the price, on both sides of the book.',
+    think: 'the crowd standing behind the front of each queue.',
+    access: FREE,
+  },
+  {
+    id: 'price-discovery',
+    term: 'Price discovery',
+    peek: 'How buyers and sellers find a price by trading with each other.',
+    think: 'the haggling that ends in a handshake.',
     access: FREE,
   },
 ];

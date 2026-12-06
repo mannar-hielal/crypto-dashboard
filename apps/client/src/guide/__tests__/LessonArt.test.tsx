@@ -104,6 +104,14 @@ const ARTS: LessonArtId[] = [
   'twoHops',
   'quoteTabs',
   'peekPairs',
+  'bookSides',
+  'bidAsk',
+  'spreadGap',
+  'matchMeet',
+  'lastDeal',
+  'bookWalk',
+  'twoBooks',
+  'peekBook',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -190,6 +198,14 @@ const TELLING: LessonArtId[] = [
   'twoHops',
   'quoteTabs',
   'peekPairs',
+  'bookSides',
+  'bidAsk',
+  'spreadGap',
+  'matchMeet',
+  'lastDeal',
+  'bookWalk',
+  'twoBooks',
+  'peekBook',
 ];
 
 describe('the guides', () => {
@@ -378,6 +394,7 @@ describe('LessonArt', () => {
       'peekDapps',
       'peekFirstBuy',
       'peekPairs',
+      'peekBook',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -388,6 +405,14 @@ describe('LessonArt', () => {
     expect(words('steadyPair')).toMatch(/USDC\/USDT.*close to 1.*a goal, not a promise/);
     expect(words('twoHops')).toMatch(/ADA.*USDT.*LINK.*fee.*sell.*fee.*buy.*two trades, two fees/);
     expect(words('quoteTabs')).toMatch(/USDT.*USDC.*BTC.*ETH\/BTC.*SOL\/BTC.*LINK\/BTC/);
+    // Lesson 12: the book, its best prices, the spread, the match, the last deal, the walk
+    expect(words('bookSides')).toMatch(/Bids.*Asks.*14\.98.*15\.00/);
+    expect(words('bidAsk')).toMatch(/Bids.*Asks.*best bid.*best ask/);
+    expect(words('spreadGap')).toMatch(/14\.98.*15\.00.*0\.02.*best bid.*best ask.*spread/);
+    expect(words('matchMeet')).toMatch(/Buy.*ask 15\.00.*a deal at 15\.00/);
+    expect(words('lastDeal')).toMatch(/15\.00.*15\.02.*15\.01.*last deal.*price on the chart/);
+    expect(words('bookWalk')).toMatch(/Bids.*Asks.*buy 12.*three prices used/);
+    expect(words('twoBooks')).toMatch(/Exchange A.*Exchange B.*different book/);
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it

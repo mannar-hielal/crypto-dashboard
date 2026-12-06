@@ -6115,3 +6115,32 @@ Second stop of chapter 3 (owner: "start with lesson 11 all the way to PR to deve
 - **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
 - **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not (an older API refuses the
   new lesson's saves with a 400; a finish is kept on the device and sent again once the API is back).
+
+### 2026-12-03 — Chapter 3, Lesson 12 "Two queues and a price"
+
+Third stop of chapter 3 (owner: "start lesson 12"; outline and text approved 2026-12-03 after a technical-writer
+fact check; visual Q&A: side-by-side bid and ask columns, green bids and red asks, the slider widget).
+
+- **Lesson:** `lesson-order-book`, 9 min, 21 screens, step base 60; first step 61. The sneak peek; someone in the
+  middle (the exchange is the venue, not the other side); the order book (two queues, analogy); bids and asks;
+  multiple choice (an ask at 15.10 waits among the asks); **Do the math** (spread 15.00 − 14.98 = 0.02, about 0.13%);
+  the first cost of a trade; multiple choice (spread of 59,990 / 60,010 = 20); when two offers meet; the last deal is
+  the price; best price first; **Drag and drop** (the asks in the order a buyer meets them); how deep is the queue;
+  **Do the math** (buying 12 LINK walks three prices: 180.22, average about 15.018); depth is one part of liquidity;
+  same coin, different queues (says our practice market fills in full at the best price and has no depth panel);
+  **Your call** (3,000 USDT into a thin book); **Pick three** (signs of a thin market); **Try it** (the existing
+  `eat-the-queue` widget); summary and close. No practice trade.
+- **The book:** one made-up LINK/USDT book on every card: bids 14.98 × 5, 14.96 × 8, 14.92 × 12; asks 15.00 × 4,
+  15.02 × 6, 15.05 × 10.
+- **Widget change:** `eat-the-queue`'s slippage figure now measures the average price against the start, not the worst
+  deal (the Blog's definition: the gap between the price you expected and the price you got). Its test and numbers
+  moved (thin queue, 6 coins: −3.17%, was −6.00%).
+- **Concepts:** `bid`, `ask`, `market-depth`, `price-discovery`.
+- **Pictures:** seven new flat drawings (`bookSides`, `bidAsk`, `spreadGap`, `matchMeet`, `lastDeal`, `bookWalk`,
+  `twoBooks`) and the opening graphic `peekBook`; `deepThin` and `cexMiddle` reused.
+- **Map and landing:** a third stop in chapter 3 ("2 of 7" becomes "3 of 7" on the walk's card, four stops "coming
+  soon"); the FAQ says "Twelve lessons in three chapters".
+- **Ids:** `lesson-order-book` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and
+  `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.

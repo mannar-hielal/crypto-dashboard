@@ -32,6 +32,7 @@ export const LESSON_IDS = [
   'lesson-dapps',
   'lesson-first-buy',
   'lesson-pairs',
+  'lesson-order-book',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -148,6 +149,14 @@ export type LessonArtId =
   | 'steadyPair'
   | 'twoHops'
   | 'quoteTabs'
+  // Chapter 3, Lesson 12 (owner's visual Q&A 2026-12-03): the order book
+  | 'bookSides'
+  | 'bidAsk'
+  | 'spreadGap'
+  | 'matchMeet'
+  | 'lastDeal'
+  | 'bookWalk'
+  | 'twoBooks'
   // The sneak peek's own graphic, one per lesson (owner 2026-11-22)
   | 'peekOwnership'
   | 'peekSwings'
@@ -158,7 +167,8 @@ export type LessonArtId =
   | 'peekFees'
   | 'peekDapps'
   | 'peekFirstBuy'
-  | 'peekPairs';
+  | 'peekPairs'
+  | 'peekBook';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -294,6 +304,18 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
   twoHops: 'ADA to USDT, then USDT to LINK: two trades, a fee on each.',
   quoteTabs:
     'An exchange’s market list with USDT, USDC and BTC tabs; the BTC tab is lit and shows ETH/BTC, SOL/BTC and LINK/BTC.',
+  bookSides:
+    'An order book as two columns: green bids to buy on the left, red asks to sell on the right, the best price on top.',
+  bidAsk: 'The same book with the best bid, 14.98, and the best ask, 15.00, ringed.',
+  spreadGap:
+    'A best bid of 14.98 and a best ask of 15.00 with an arrow between them: the 0.02 gap is the spread.',
+  matchMeet: 'A new Buy order meets the best ask at 15.00: they meet, and that is a deal.',
+  lastDeal:
+    'Three deals in a row at 15.00, 15.02 and 15.01: the last one is the price on the chart.',
+  bookWalk: 'A buy of 12 uses up the 15.00 asks, then the 15.02 asks, then part of the 15.05 asks.',
+  twoBooks: 'Two exchanges, each with its own book: the same coin has a different queue on each.',
+  peekBook:
+    'The lesson’s four topics as a numbered path: what the book shows, the spread, offers meet, big orders cost more.',
   peekOwnership:
     'The lesson’s four topics as a numbered path: why Bitcoin exists, one ledger copied, nodes and blocks, no one in charge.',
   peekSwings:
@@ -3396,6 +3418,220 @@ const lessonPairs: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 12 — Two queues and a price (chapter 3, 2026-12-03) ──────────────
+
+const lessonOrderBook: Lesson = {
+  id: 'lesson-order-book',
+  number: 12,
+  title: 'Two queues and a price',
+  stage: 'From money to order',
+  minutes: 9,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  // Try it: sell into a busy queue and a thin one (the order book widget from Lesson 3's article)
+  tryWidget: 'eat-the-queue',
+  tryIntro:
+    'Your turn: slide the size of a sell order and watch it eat the offers to buy, best price first. Then compare a busy queue with a thin one.',
+  // Your call follows "Same coin, different queues" (index 15)
+  momentAfter: 15,
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekBook',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'What an order book shows',
+        'How to work out the spread',
+        'How two offers become a price',
+        'Why a big order can pay more',
+      ],
+    },
+    {
+      title: 'Someone in the middle',
+      art: 'cexMiddle',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'On an exchange, buyers and sellers rarely meet face to face. Each posts an offer, usually a price and an amount. The exchange is the venue: it keeps every open offer in two sorted lists and matches them, but it is not the other side of your trade. Those lists are the order book. This lesson reads one, using a made-up book for LINK/USDT.',
+    },
+    {
+      title: 'The order book',
+      art: 'bookSides',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'An order book is a live list of open offers to buy and to sell, sorted by price. Buyers wait on one side, sellers on the other, with a gap between them.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as two queues at a market stall: one of people who want to buy, one of people who want to sell, each naming a price. Where it stops matching: these queues change all the time, as people join, trade or leave.',
+      },
+    },
+    {
+      title: 'Bids and asks',
+      art: 'bidAsk',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'A [[bid|bid]] is an offer to buy: the most one buyer will pay. An [[ask|ask]] is an offer to sell: the least one seller will take. The best bid is the highest bid, and the best ask is the lowest ask. Here the best bid is 14.98 for 5 LINK, and the best ask is 15.00 for 4 LINK. A buy offer at or above the best ask trades at once, up to the amount on offer.',
+    },
+    {
+      title: 'Which side is Berwyn on?',
+      quiz: {
+        question:
+          'Berwyn wants to sell 3 LINK, but only at 15.10 or more. Where does that offer wait in the book?',
+        options: [
+          'Among the bids',
+          'Among the asks',
+          'Nowhere: the book lists only trades already made',
+        ],
+        correct: 1,
+        explain:
+          'An offer to sell is an ask. At 15.10 it would join as a new level above 15.05, behind the cheaper sellers. Nothing matches it until buyers reach that price.',
+      },
+    },
+    {
+      title: 'The spread',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'The gap between the best bid and the best ask is the spread. Use our book.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Spread', sum: '15.00 − 14.98 = 0.02' },
+          { label: 'Share of the price', sum: '0.02 ÷ 15.00 ≈ 0.00133' },
+          { label: 'As a percent', sum: '0.00133 × 100 ≈ 0.13' },
+        ],
+        answer: 'The spread is **0.02 USDT** per LINK, about **0.13%** of the price.',
+      },
+    },
+    {
+      title: 'The first cost of a trade',
+      art: 'spreadGap',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Buy a small amount right now and you pay the best ask, 15.00. Sell it straight back and you get the best bid, 14.98, if the book has not moved. You lose the spread, before any fee. A tight spread means a cheap round trip. A wide one means you start the trade a little behind.',
+    },
+    {
+      title: 'Work out the gap',
+      quiz: {
+        question:
+          'Another book shows a best bid of 59,990 and a best ask of 60,010 USDT for one bitcoin. What is the spread?',
+        options: ['20 USDT', '60,000 USDT', '10 USDT'],
+        correct: 0,
+        explain:
+          'The spread is the best ask minus the best bid: 60,010 − 59,990 = 20. The middle, 60,000, is only a halfway point, and 10 is just half the gap.',
+      },
+    },
+    {
+      title: 'When two offers meet',
+      art: 'matchMeet',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      text: 'A trade happens when a buyer and a seller agree on a price. A new buy order that reaches the best ask is matched with that seller at once, at the seller’s price. A new offer that does not reach the other side joins its queue and waits. So the book changes all the time: offers arrive, match or are cancelled.',
+    },
+    {
+      title: 'The last deal is the price',
+      art: 'lastDeal',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'The price on your chart is usually the price of the **last** trade. It is not a fixed number: each match sets a new one. When buyers keep paying more, the last price climbs. When sellers accept less, it falls. Buyers and sellers finding it, deal by deal, is [[price discovery|price-discovery]]. The last price is not a price you can count on getting.',
+    },
+    {
+      title: 'Best price first',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      art: 'bookWalk',
+      text: 'The book fills the best prices first. A buyer meets the lowest ask first, a seller meets the highest bid first. At the same price, the offer that arrived first usually goes first. If a buyer wants more than the best ask holds, the rest moves on to the next price up.',
+    },
+    {
+      title: 'Which offer goes first?',
+      quiz: {
+        format: 'order',
+        question: 'Bob buys 12 LINK with a market order. Put the asks in the order he meets them.',
+        steps: ['15.00 for 4 LINK', '15.02 for 6 LINK', '15.05 for 10 LINK'],
+        options: [],
+        correct: 0,
+        explain:
+          'A buyer starts at the lowest ask and works upward. Each price level is used up before the next one is used.',
+      },
+    },
+    {
+      title: 'How deep is the queue?',
+      art: 'deepThin',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: '[[Market depth|market-depth]] is how much is on offer near the price. A deep book has plenty of coins at each price, so a big order, a buy or a sell, barely moves it. A thin book has few. In our book only 20 LINK are for sale near the price. A buy of 50 LINK would use up every offer shown and go on up.',
+    },
+    {
+      title: 'Walking the book',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'You buy 12 LINK with a market order. Walk up the asks.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'First 4 LINK', sum: '4 × 15.00 = 60.00' },
+          { label: 'Next 6 LINK', sum: '6 × 15.02 = 90.12' },
+          { label: 'Last 2 LINK', sum: '2 × 15.05 = 30.10' },
+          { label: 'First two sums', sum: '60.00 + 90.12 = 150.12' },
+          { label: 'Total cost', sum: '150.12 + 30.10 = 180.22' },
+          { label: 'Average price', sum: '180.22 ÷ 12 ≈ 15.018' },
+        ],
+        answer:
+          'You pay **180.22 USDT**, an average of about **15.018**, a little above the best ask of 15.00. A bigger order walks further and pays a higher average price per coin. Fees are extra.',
+      },
+    },
+    {
+      title: 'Depth is one part of liquidity',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Liquidity is how easily you can trade without moving the price. Depth is one part: how much is waiting near the price. Others are a tight spread and steady trading. A liquid market usually has all three. A quiet one may show a price but have little behind it.',
+    },
+    {
+      title: 'Same coin, different queues',
+      art: 'twoBooks',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Each exchange keeps its own order book, so the same coin can be deeper on one and thinner on another. Our practice market is simpler. It fills a market order in full at the best price, as long as you have the money or coins, and our trading screen has no depth panel. The walk you just did is how a real exchange behaves.',
+    },
+    {
+      title: 'Signs of a thin market',
+      quiz: {
+        format: 'pick',
+        question: 'Which three signs suggest a thin market? Pick three.',
+        tiles: [
+          { label: 'A wide spread', icon: 'eye', right: true },
+          { label: 'Few coins for sale near the price', icon: 'coins', right: true },
+          { label: 'Big jumps between one price level and the next', icon: 'link', right: true },
+          { label: 'Many people cheering for the coin online', icon: 'people', right: false },
+          { label: 'A bright, colourful chart', icon: 'image', right: false },
+          { label: 'Many people sharing the coin on social media', icon: 'mail', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A wide spread, few offers near the price and big gaps between levels are things you can read in the book itself. Cheering, colours and shares say nothing about how much is on offer.',
+      },
+    },
+  ],
+  // Your call, after the same-coin card: a big buy into a thin book
+  moment: {
+    context:
+      'You want to buy 3,000 USDT of a small coin. The book shows only about 400 USDT for sale near the price, and the spread is wide.',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Press market buy: the price on screen is what you pay',
+      'Look at the depth first, then use a smaller order or a limit price',
+      'Wait until the spread closes, then buy it all',
+    ],
+    correct: 1,
+    explain:
+      'A market order would walk far up a thin book and pay much more than the screen price. Checking the depth first, and splitting the order or naming your own price, keeps the cost in your hands. A tight spread does not add depth. A limit price comes in the next lesson.',
+  },
+  checks: [],
+  notePrompt:
+    'Pick one coin. In your own words, what would a thin order book look like, and what would you change about your order?',
+  canDo: [],
+  recap: {
+    title: 'Reading an order book',
+    points: [
+      { text: 'An order book lists open offers to buy (bids) and to sell (asks).' },
+      { text: 'The spread is the gap between the best bid and the best ask.' },
+      { text: 'Trades match at the best prices first, and the last deal sets the price.' },
+      { text: 'A big order can walk past the best price, so check the depth.' },
+    ],
+    highlight: {
+      text: 'You can now read an order book and see why a big order can pay more. Next up: market orders and limit orders.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -3408,6 +3644,7 @@ export const LESSONS: readonly Lesson[] = [
   lessonDapps,
   lessonFirstBuy,
   lessonPairs,
+  lessonOrderBook,
 ];
 
 export function getLesson(id: LessonId): Lesson {

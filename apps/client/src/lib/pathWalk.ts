@@ -65,9 +65,9 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     stops: [
       { kind: 'lesson', title: 'Your first buy, from cash to coin' },
       { kind: 'lesson', title: 'BTC/USDT: what the slash tells you' },
+      { kind: 'lesson', title: 'Two queues and a price' },
     ],
     soon: [
-      { kind: 'lesson', title: 'Two queues and a price' },
       { kind: 'lesson', title: 'Now, or at your price?' },
       { kind: 'practice', title: 'Name your price' },
       { kind: 'lesson', title: 'The price you saw, the price you got' },

@@ -2919,6 +2919,339 @@ function QuoteTabs() {
   );
 }
 
+// ─── Chapter 3, Lesson 12: the order book (owner's visual Q&A 2026-12-03: side-by-side columns) ───
+
+/** The made-up LINK/USDT book every card of the lesson uses: best price first */
+const BOOK_BIDS = [
+  { price: '14.98', size: 5 },
+  { price: '14.96', size: 8 },
+  { price: '14.92', size: 12 },
+] as const;
+const BOOK_ASKS = [
+  { price: '15.00', size: 4 },
+  { price: '15.02', size: 6 },
+  { price: '15.05', size: 10 },
+] as const;
+const BAR_UNIT = 5;
+const ROW_Y = [40, 66, 92] as const;
+
+/**
+ * Bids in a green column on the left, asks in a red one on the right, prices between. `litBids` and `litAsks` rows
+ * ring the best price; `eaten` greys out that many coins of the asks, best price first.
+ */
+function BookCols({
+  litBids = [],
+  litAsks = [],
+  eaten = 0,
+}: {
+  litBids?: readonly number[];
+  litAsks?: readonly number[];
+  eaten?: number;
+}) {
+  // Coins taken at each ask level, best price first
+  const goneAt = BOOK_ASKS.map((_, i) => {
+    const before = BOOK_ASKS.slice(0, i).reduce((n, l) => n + l.size, 0);
+    return Math.max(0, Math.min(BOOK_ASKS[i].size, eaten - before));
+  });
+  return (
+    <>
+      <Say x={122} y={24} tone="up">
+        Bids (buy)
+      </Say>
+      <Say x={282} y={24} tone="down">
+        Asks (sell)
+      </Say>
+      {BOOK_BIDS.map(({ price, size }, i) => (
+        <g key={`b${price}`}>
+          <g className={styles.up}>
+            <rect
+              x={152 - size * BAR_UNIT}
+              y={ROW_Y[i]}
+              width={size * BAR_UNIT}
+              height="12"
+              rx="3"
+              fill="currentColor"
+            />
+          </g>
+          <text
+            x="196"
+            y={ROW_Y[i] + 10}
+            textAnchor="end"
+            className={`${styles.small} ${styles.white}`}
+          >
+            {price}
+          </text>
+          {litBids.includes(i) && (
+            <rect
+              x="90"
+              y={ROW_Y[i] - 4}
+              width="110"
+              height="20"
+              rx="6"
+              className={`${styles.stroke} ${styles.amber}`}
+            />
+          )}
+        </g>
+      ))}
+      {BOOK_ASKS.map(({ price, size }, i) => {
+        const gone = goneAt[i];
+        return (
+          <g key={`a${price}`}>
+            <text x="208" y={ROW_Y[i] + 10} className={`${styles.small} ${styles.white}`}>
+              {price}
+            </text>
+            <g className={styles.down}>
+              <rect
+                x="252"
+                y={ROW_Y[i]}
+                width={(size - gone) * BAR_UNIT}
+                height="12"
+                rx="3"
+                fill="currentColor"
+              />
+            </g>
+            {gone > 0 && (
+              <rect
+                x={252 + (size - gone) * BAR_UNIT}
+                y={ROW_Y[i]}
+                width={gone * BAR_UNIT}
+                height="12"
+                rx="3"
+                className={styles.eaten}
+              />
+            )}
+            {litAsks.includes(i) && (
+              <rect
+                x="204"
+                y={ROW_Y[i] - 4}
+                width="108"
+                height="20"
+                rx="6"
+                className={`${styles.stroke} ${styles.amber}`}
+              />
+            )}
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+/** The two sides of a book: buyers' bids on one side, sellers' asks on the other */
+function BookSides() {
+  return (
+    <>
+      <BookCols />
+      <Say x={202} y={130} tone="muted">
+        open offers, best price on top
+      </Say>
+    </>
+  );
+}
+
+/** The best bid and the best ask are the top row of each side */
+function BidAsk() {
+  return (
+    <>
+      <BookCols litBids={[0]} litAsks={[0]} />
+      <Say x={146} y={130} tone="amber">
+        best bid
+      </Say>
+      <Say x={258} y={130} tone="amber">
+        best ask
+      </Say>
+    </>
+  );
+}
+
+/** The spread: the gap between the best bid and the best ask */
+function SpreadGap() {
+  return (
+    <>
+      <rect x="96" y="40" width="80" height="40" rx="20" className={styles.panel} />
+      <g className={styles.up}>
+        <text x="136" y="66" textAnchor="middle" className={styles.chipText} fill="currentColor">
+          14.98
+        </text>
+      </g>
+      <rect x="232" y="40" width="80" height="40" rx="20" className={styles.panel} />
+      <g className={styles.down}>
+        <text x="272" y="66" textAnchor="middle" className={styles.chipText} fill="currentColor">
+          15.00
+        </text>
+      </g>
+      <PathArrow
+        points={[
+          [182, 60],
+          [226, 60],
+        ]}
+        className={styles.amber}
+      />
+      <Say x={204} y={52} tone="amber">
+        0.02
+      </Say>
+      <Say x={136} y={102}>
+        best bid
+      </Say>
+      <Say x={272} y={102}>
+        best ask
+      </Say>
+      <Say x={204} y={130} tone="muted">
+        the spread: the gap between them
+      </Say>
+    </>
+  );
+}
+
+/** A buy order reaches the best ask: the two meet, and that is a deal */
+function MatchMeet() {
+  return (
+    <>
+      <rect x="92" y="48" width="64" height="30" rx="15" className={styles.amberFill} />
+      <text x="124" y="68" textAnchor="middle" className={styles.tagText}>
+        Buy
+      </text>
+      <PathArrow
+        points={[
+          [162, 63],
+          [206, 63],
+        ]}
+        className={styles.amber}
+      />
+      <rect x="212" y="46" width="100" height="34" rx="17" className={styles.panel} />
+      <g className={styles.down}>
+        <text x="262" y="68" textAnchor="middle" className={styles.chipText} fill="currentColor">
+          ask 15.00
+        </text>
+      </g>
+      <Say x={124} y={96} tone="muted">
+        a new order
+      </Say>
+      <Say x={262} y={96} tone="muted">
+        the best seller
+      </Say>
+      <Say x={202} y={130} tone="amber">
+        they meet: a deal at 15.00
+      </Say>
+    </>
+  );
+}
+
+/** Each deal sets a new price; the last one is the price on the chart */
+function LastDeal() {
+  const deals = [
+    { x: 96, price: '15.00' },
+    { x: 176, price: '15.02' },
+    { x: 256, price: '15.01' },
+  ];
+  return (
+    <>
+      {deals.map(({ x, price }, i) => (
+        <g key={price}>
+          <rect
+            x={x}
+            y="46"
+            width="60"
+            height="34"
+            rx="17"
+            className={i === 2 ? styles.amberFill : styles.panel}
+          />
+          <text
+            x={x + 30}
+            y="68"
+            textAnchor="middle"
+            className={i === 2 ? styles.tagText : `${styles.chipText} ${styles.white}`}
+          >
+            {price}
+          </text>
+          {i < 2 && (
+            <PathArrow
+              points={[
+                [x + 64, 63],
+                [x + 76, 63],
+              ]}
+              className={styles.muted}
+            />
+          )}
+        </g>
+      ))}
+      <Say x={126} y={96} tone="muted">
+        deal
+      </Say>
+      <Say x={206} y={96} tone="muted">
+        deal
+      </Say>
+      <Say x={286} y={96} tone="amber">
+        last deal
+      </Say>
+      <Say x={202} y={130} tone="muted">
+        the last deal is the price on the chart
+      </Say>
+    </>
+  );
+}
+
+/** A buy of 12 uses up the cheapest asks, then the next, then part of the third */
+function BookWalk() {
+  return (
+    <>
+      <BookCols eaten={12} />
+      <Say x={202} y={130} tone="amber">
+        buy 12: three prices used
+      </Say>
+    </>
+  );
+}
+
+/** Two exchanges, two books: the same coin, a different queue on each */
+function TwoBooks() {
+  const books = [
+    { x: 96, name: 'Exchange A', bids: [16, 22], asks: [14, 20] },
+    { x: 208, name: 'Exchange B', bids: [6, 8], asks: [5, 9] },
+  ];
+  return (
+    <>
+      {books.map(({ x, name, bids, asks }) => (
+        <g key={name}>
+          <rect x={x - 4} y="30" width="108" height="84" rx="10" className={styles.panel} />
+          <Say x={x + 50} y={46} tone="white">
+            {name}
+          </Say>
+          <g className={styles.up}>
+            {bids.map((w, i) => (
+              <rect
+                key={`bid-${w}`}
+                x={x + 46 - w}
+                y={58 + i * 22}
+                width={w}
+                height="12"
+                rx="3"
+                fill="currentColor"
+              />
+            ))}
+          </g>
+          <g className={styles.down}>
+            {asks.map((w, i) => (
+              <rect
+                key={`ask-${w}`}
+                x={x + 54}
+                y={58 + i * 22}
+                width={w}
+                height="12"
+                rx="3"
+                fill="currentColor"
+              />
+            ))}
+          </g>
+        </g>
+      ))}
+      <Say x={202} y={140} tone="muted">
+        the same coin, a different book
+      </Say>
+    </>
+  );
+}
+
 // ─── The sneak peek's own graphic (owner 2026-11-22) ───
 // Each lesson's "What you will learn" card carries its own picture, derived from the lesson's topics:
 // a numbered path through three or four stops, one icon and a two-line label each, in the order of the
@@ -3028,6 +3361,13 @@ const PeekPairs = peek([
   { Icon: ChartLineUp, line1: 'The', line2: 'price' },
 ]);
 
+const PeekBook = peek([
+  { Icon: Stack, line1: 'The book', line2: 'shows' },
+  { Icon: ArrowsLeftRight, line1: 'Work out', line2: 'the spread' },
+  { Icon: Swap, line1: 'Offers', line2: 'meet' },
+  { Icon: Coins, line1: 'Big orders', line2: 'cost more' },
+]);
+
 const PeekFirstBuy = peek([
   { Icon: Money, line1: 'Cash to', line2: 'coin' },
   { Icon: MagnifyingGlass, line1: 'Check', line2: 'first' },
@@ -3134,6 +3474,14 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   twoHops: TwoHops,
   quoteTabs: QuoteTabs,
   peekPairs: PeekPairs,
+  bookSides: BookSides,
+  bidAsk: BidAsk,
+  spreadGap: SpreadGap,
+  matchMeet: MatchMeet,
+  lastDeal: LastDeal,
+  bookWalk: BookWalk,
+  twoBooks: TwoBooks,
+  peekBook: PeekBook,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */
