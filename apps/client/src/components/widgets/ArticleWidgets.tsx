@@ -1141,6 +1141,8 @@ const THIN_BIDS: readonly Level[] = [
   { price: 90, size: 4 },
 ];
 const QUEUE_LIMIT = 97;
+/** Below this the figure rounds to 0.00%: no minus sign and no red */
+const SLIP_SHOWN = 0.005;
 
 /** Each coin's sale price, best bid first, never below `limit` (the rest waits unsold) */
 function sellInto(queue: readonly Level[], coins: number, limit?: number): number[] {
@@ -1171,6 +1173,8 @@ function QueueColumn({
   });
   const avg = fills.length ? fills.reduce((a, b) => a + b, 0) / fills.length : 0;
   const last = fills.at(-1);
+  // Slippage: how far the average sits under the start price of 100, in percent
+  const slip = ((100 - avg) / 100) * 100;
   return (
     <li className={styles.tile}>
       <strong className={styles.tileName}>{name}</strong>
@@ -1203,10 +1207,8 @@ function QueueColumn({
       {last !== undefined && (
         <span className={styles.tileText}>
           Average {usd(avg, 3)} · worst {usd(last)} ·{' '}
-          <span className={avg < 100 ? styles.minus : undefined}>
-            {((100 - avg) / 100) * 100 >= 0.005
-              ? `slippage −${usd(((100 - avg) / 100) * 100, 2)}%`
-              : 'slippage 0.00%'}
+          <span className={slip >= SLIP_SHOWN ? styles.minus : undefined}>
+            {slip >= SLIP_SHOWN ? `slippage −${usd(slip, 2)}%` : 'slippage 0.00%'}
           </span>
         </span>
       )}
