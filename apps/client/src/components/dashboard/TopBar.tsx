@@ -133,7 +133,9 @@ export function TopBar({ marketing = false }: TopBarProps) {
 
   return (
     <header
-      className={`flex h-12 w-full shrink-0 items-center justify-between border-b border-white/6 px-3 sm:px-4${marketing ? ' sticky top-0' : ''}`}
+      // Marketing pages sit at the very top of an installed phone app, under the status bar: the bar
+      // takes the top inset itself (its height grows by it, so the buttons keep their 3 rem row)
+      className={`flex ${marketing ? 'h-[calc(3rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] sticky top-0' : 'h-12'} w-full shrink-0 items-center justify-between border-b border-white/6 px-3 sm:px-4`}
       // Marketing: above a page's own sticky bar (the How it works page's anchor nav is at 50), so the
       // Product dropdown opens over it, and below tooltips and dialogs
       style={{ background: bg.panel, zIndex: marketing ? zIndex.dropdown + 10 : 20 }}
