@@ -16,6 +16,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch3',
   'checkpoint-ch4',
   'checkpoint-ch5',
+  'checkpoint-ch6',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -732,12 +733,148 @@ const checkpointCh5: Checkpoint = {
   ],
 };
 
+// Chapter 6's checkpoint (owner 2026-12-19, note 110 of the topic notes, fact checked): ten
+// multiple-choice questions across Lessons 21 and 22; pass at eight, as the others. Each question
+// stands alone.
+const checkpointCh6: Checkpoint = {
+  id: 'checkpoint-ch6',
+  title: 'Checkpoint: orders and plans',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question: 'A coin trades at 70.00. You set a stop sell at 60.00. What does the 60.00 mean?',
+      options: [
+        'The price you are promised for the sale',
+        'The price at which the order wakes up and goes to the market',
+        'The lowest price the coin can reach',
+        'The fee the exchange will charge',
+      ],
+      correct: 1,
+      explain:
+        'A stop price is a trigger, not the price you get. When the last price reaches it, the order starts and trades at what is on offer.',
+      taughtIn: { kind: 'lesson', id: 'lesson-stop-orders' },
+    },
+    {
+      question:
+        'You hold coins and want them sold for you if the price falls to a level below today’s. Which order does that job?',
+      options: [
+        'A limit buy below the price',
+        'A stop buy above the price',
+        'A market order',
+        'A stop sell below the price, a stop-loss',
+      ],
+      correct: 3,
+      explain:
+        'A stop-loss protects coins you hold, so it sells, and it waits below the price. A stop buy waits above it, and a market order acts at once.',
+      taughtIn: { kind: 'lesson', id: 'lesson-stop-orders' },
+    },
+    {
+      question:
+        'The last price reaches the stop price of a plain stop order. What does the order become?',
+      options: [
+        'A market order',
+        'A limit order at the stop price',
+        'A cancelled order',
+        'A waiting order that holds out for a better price',
+      ],
+      correct: 0,
+      explain:
+        'A plain stop turns into a market order, as in Lesson 13: it trades at once at the best price on offer, usually near the stop and often a little below.',
+      taughtIn: { kind: 'lesson', id: 'lesson-stop-orders' },
+    },
+    {
+      question:
+        'Which situation most likely makes a woken stop sell fill well under its stop price?',
+      options: [
+        'A calm market with many buyers near the stop',
+        'A slow drift down through the stop',
+        'A fast fall, where few buyers wait at the stop price',
+        'The exchange taking its fee out of the price',
+      ],
+      correct: 2,
+      explain:
+        'A woken stop is a market order, so a fast fall can meet only lower bids. Fees are a separate charge, not a change to the fill price. Never treat a stop as a guaranteed price.',
+      taughtIn: { kind: 'lesson', id: 'lesson-stop-orders' },
+    },
+    {
+      question: 'In our practice market, which one has a Stop tab?',
+      options: ['Spot only', 'USDT Perpetual only', 'Both Spot and USDT Perpetual', 'Neither'],
+      correct: 1,
+      explain:
+        'The Stop tab is on USDT Perpetual only. On Spot you set a stop sell with the Stop loss field under Exits on a buy, or with TP/SL in Assets for coins you hold.',
+      taughtIn: { kind: 'lesson', id: 'lesson-stop-orders' },
+    },
+    {
+      question: 'Before you click buy, which three decisions make up a plan?',
+      options: [
+        'Where you get in, which news you read, how long you watch',
+        'Where you get in, where the price will peak, where it will bottom',
+        'How you pay the fee, how you log in, how you get out',
+        'How you get in, where you take a gain, where you accept a loss',
+      ],
+      correct: 3,
+      explain:
+        'A plan is the way in, the way out upward and the way out downward, written before the trade. A forecast of the peak or the bottom is a hope, not a decision.',
+      taughtIn: { kind: 'lesson', id: 'lesson-order-plan' },
+    },
+    {
+      question:
+        'A pair of exits waits on your spot coins: a take-profit and a stop-loss. The stop-loss sells the coins. What happens to the take-profit?',
+      options: [
+        'It is cancelled, because the pair shares one set of coins',
+        'It keeps waiting at its price',
+        'It sells too',
+        'It moves down to the stop price',
+      ],
+      correct: 0,
+      explain:
+        'Linked exits (OCO) share one lock on the coins. Once one fires there is nothing left to sell, so the other is cancelled. A pair never sells the same coins twice.',
+      taughtIn: { kind: 'lesson', id: 'lesson-order-plan' },
+    },
+    {
+      question:
+        'A plan has an entry at 50.00, a stop at 45.00 and a target at 65.00. About how many times as far from the entry is the target as the stop? Fees left out.',
+      options: ['About 1.5 times', 'About 2 times', 'About 3 times', 'About 5 times'],
+      correct: 2,
+      explain:
+        'The stop is 5.00 away and the target 15.00 away: 15.00 ÷ 5.00 = 3. It says how big the gain hoped for is against the loss accepted, not how likely the target is.',
+      taughtIn: { kind: 'lesson', id: 'lesson-order-plan' },
+    },
+    {
+      question:
+        'You accept a loss of 12.00. Your entry is 50.00 and your stop 46.00. How many coins does that size allow? Fees left out.',
+      options: ['2 coins', '3 coins', '4 coins', '12 coins'],
+      correct: 1,
+      explain:
+        'Size is the loss you accept divided by the stop distance: 12.00 ÷ 4.00 = 3 coins. A fast jump can fill the stop lower, so the real loss can be a little more.',
+      taughtIn: { kind: 'lesson', id: 'lesson-order-plan' },
+    },
+    {
+      question:
+        'You no longer want a pair of exits waiting on your spot coins. What frees the coins?',
+      options: [
+        'Selling them by hand',
+        'Cancelling only the stop-loss',
+        'Waiting, because the pair expires',
+        'Cancelling both waiting sells in the Orders tab',
+      ],
+      correct: 3,
+      explain:
+        'A waiting order stays until it fills or you cancel it. Locked coins cannot be sold by hand, and one leg left behind keeps the lock, so cancel both.',
+      taughtIn: { kind: 'lesson', id: 'lesson-order-plan' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
   checkpointCh3,
   checkpointCh4,
   checkpointCh5,
+  checkpointCh6,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

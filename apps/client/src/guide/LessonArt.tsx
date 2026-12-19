@@ -11,6 +11,7 @@
 import { useLayoutEffect, useRef, useState, type JSX } from 'react';
 import {
   ArrowUUpLeft,
+  BellRinging,
   ArrowsLeftRight,
   Bank,
   Browser,
@@ -48,6 +49,7 @@ import {
   MagnifyingGlass,
   Mailbox,
   Megaphone,
+  Moon,
   Money,
   Newspaper,
   Note,
@@ -2639,7 +2641,7 @@ function PayIn() {
 /** The last screen before confirming: the math card's own figures */
 function LastScreen() {
   const rows = [
-    { y: 50, name: 'You pay', value: '$200', tone: styles.white },
+    { y: 50, name: 'You pay', value: '$200', tone: 'white' as const },
     { y: 70, name: 'Card fee', value: '$6', tone: styles.amber },
     { y: 90, name: 'Trading fee', value: '≈ $0.19', tone: styles.amber },
     { y: 114, name: 'You get', value: '≈ 0.00323 BTC', tone: styles.up },
@@ -4744,6 +4746,607 @@ const PeekChain = peek([
   { Icon: ShieldCheck, line1: 'Your', line2: 'limits' },
 ]);
 
+// ─── Chapter 6, Lesson 21: a trigger, not a price (2026-12-19, UX role) ───
+// The same flat style. One made-up coin, SunCoin at 80.00. Amber marks the stop line and what the card
+// points at; red is a sale or a fall. Fact check note 84. The one real figure set is the 8 Nov 2022
+// hour of Bybit's BTCUSDT perpetual, drawn (the lesson charts read daily candles only).
+
+/** Overnight: the price slides while the holder sleeps */
+function StopNight() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        overnight
+      </Say>
+      <Moon weight={DUO} x={96} y={24} size={28} className={styles.amber} />
+      <PathArrow
+        points={[
+          [146, 42],
+          [190, 54],
+          [234, 82],
+          [292, 114],
+        ]}
+        className={styles.down}
+      />
+      <Say x={240} y={132} tone="down">
+        the price slides
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        no one is watching the screen
+      </Say>
+    </>
+  );
+}
+
+/** The price falls to the stop line and the order wakes: a trigger */
+function StopTrigger() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        SunCoin, the last price
+      </Say>
+      <g className={styles.amber}>
+        <line x1="96" x2="304" y1="98" y2="98" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <g className={styles.white}>
+        <path d="M100 40 L140 46 L180 62 L214 84 L236 98" className={styles.stroke} />
+      </g>
+      <Say x={126} y={34} tone="white">
+        now 80.00
+      </Say>
+      <BellRinging weight={DUO} x={246} y={70} size={24} className={styles.amber} />
+      <Say x={254} y={116} tone="amber">
+        stop 76.00
+      </Say>
+      <Say x={202} y={136} tone="muted">
+        nothing happens until the price reaches it
+      </Say>
+      <Say x={202} y={152} tone="amber">
+        it wakes at a price
+      </Say>
+    </>
+  );
+}
+
+/** A woken stop becomes a market order: it trades at the best bid, not at a set price */
+function StopToMarket() {
+  const boxes = [
+    { x: 96, a: 'Stop sell', b: 'waits' },
+    { x: 170, a: 'Price hits', b: '76.00' },
+    { x: 244, a: 'Market', b: 'sale' },
+  ];
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        a plain stop order
+      </Say>
+      {boxes.map((b) => (
+        <g key={b.a}>
+          <rect x={b.x} y="32" width="60" height="44" rx="6" className={styles.panel} />
+          <Say x={b.x + 30} y={52} tone="white">
+            {b.a}
+          </Say>
+          <Say x={b.x + 30} y={67} tone="white">
+            {b.b}
+          </Say>
+        </g>
+      ))}
+      <PathArrow
+        points={[
+          [158, 54],
+          [168, 54],
+        ]}
+        className={styles.amber}
+      />
+      <PathArrow
+        points={[
+          [232, 54],
+          [242, 54],
+        ]}
+        className={styles.amber}
+      />
+      <Say x={202} y={104} tone="white">
+        it trades at once, at the best bid
+      </Say>
+      <Say x={202} y={124} tone="muted">
+        usually near 76.00, often a little below
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        a trigger, not a price
+      </Say>
+    </>
+  );
+}
+
+/** A stop-loss line 4.00 (5%) under the price: a sell that waits below */
+function StopLossLine() {
+  return (
+    <>
+      <g className={styles.white}>
+        <line x1="96" x2="296" y1="48" y2="48" className={styles.priceLine} />
+      </g>
+      <Say x={146} y={40} tone="white">
+        SunCoin 80.00
+      </Say>
+      <g className={styles.amber}>
+        <line x1="96" x2="296" y1="98" y2="98" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={150} y={116} tone="amber">
+        stop-loss sell 76.00
+      </Say>
+      <PathArrow
+        points={[
+          [262, 54],
+          [262, 94],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={282} y={76} tone="muted">
+        5%
+      </Say>
+      <Say x={202} y={136} tone="muted">
+        a sell that waits below the price
+      </Say>
+      <Say x={202} y={152} tone="amber">
+        it limits a loss, it does not remove one
+      </Say>
+    </>
+  );
+}
+
+/** Where the stop lives in the app: the Spot Exits fields and the Perpetual Stop tab */
+function StopWhere() {
+  return (
+    <>
+      <rect x="96" y="26" width="104" height="78" rx="6" className={styles.panel} />
+      <Say x={148} y={44} tone="white">
+        Spot
+      </Say>
+      <Say x={148} y={62} tone="white">
+        Exits: Stop loss
+      </Say>
+      <Say x={148} y={78} tone="muted">
+        TP/SL on your coins
+      </Say>
+      <Say x={148} y={94} tone="muted">
+        no Stop tab
+      </Say>
+      <rect x="208" y="26" width="104" height="78" rx="6" className={styles.panel} />
+      <Say x={260} y={44} tone="white">
+        USDT Perpetual
+      </Say>
+      <Say x={260} y={62} tone="white">
+        the Stop tab
+      </Say>
+      <Say x={260} y={78} tone="muted">
+        stop sell below
+      </Say>
+      <Say x={260} y={94} tone="muted">
+        stop buy above
+      </Say>
+      <Say x={202} y={128} tone="muted">
+        on Spot the coins are locked while it waits
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        two places, one idea
+      </Say>
+    </>
+  );
+}
+
+/** A limit waits for a better price, a stop for a worse one */
+function LimitVsStop() {
+  return (
+    <>
+      <Say x={148} y={20} tone="white">
+        Limit sell
+      </Say>
+      <Say x={256} y={20} tone="white">
+        Stop sell
+      </Say>
+      {[96, 206].map((x) => (
+        <g key={x} className={styles.white}>
+          <line x1={x} x2={x + 104} y1="76" y2="76" className={styles.priceLine} />
+        </g>
+      ))}
+      <Say x={148} y={92} tone="muted">
+        price now
+      </Say>
+      <Say x={256} y={68} tone="muted">
+        price now
+      </Say>
+      <g className={styles.amber}>
+        <line x1="96" x2="200" y1="48" y2="48" className={`${styles.stroke} ${styles.dashed}`} />
+        <line x1="206" x2="310" y1="104" y2="104" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={148} y={40} tone="amber">
+        waits above
+      </Say>
+      <Say x={256} y={122} tone="amber">
+        waits below
+      </Say>
+      <Say x={148} y={122} tone="white">
+        a better price
+      </Say>
+      <Say x={256} y={138} tone="white">
+        a worse price
+      </Say>
+      <Say x={202} y={154} tone="amber">
+        a limit: the price · a stop: the moment
+      </Say>
+    </>
+  );
+}
+
+/** A fast fall: the stop wakes at 76.00 and the sale lands lower (made-up numbers) */
+function StopGap() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        a fast fall, made-up numbers
+      </Say>
+      <g className={styles.amber}>
+        <line x1="96" x2="304" y1="62" y2="62" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={268} y={54} tone="amber">
+        stop 76.00
+      </Say>
+      <g className={styles.white}>
+        <path d="M104 34 L150 38 L196 58 L214 104" className={styles.stroke} />
+      </g>
+      <g className={styles.down}>
+        <circle cx="214" cy="104" r="5" fill="currentColor" />
+      </g>
+      <Say x={268} y={108} tone="down">
+        sold at 75.60
+      </Say>
+      <Say x={202} y={132} tone="white">
+        after it wakes, it takes what is on offer
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        a stop is not a promised price
+      </Say>
+    </>
+  );
+}
+
+/** The one hour of 8 Nov 2022 (Bybit's BTCUSDT perpetual): open 18,591.5, high 18,712.5, low 16,800, close 18,250.5 */
+function GapCandle() {
+  return (
+    <>
+      <Say x={202} y={14} tone="muted">
+        perpetual, 8 Nov 2022, 19:00 UTC
+      </Say>
+      <g className={styles.amber}>
+        <line x1="96" x2="310" y1="61" y2="61" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <g className={styles.down}>
+        <line x1="202" x2="202" y1="30" y2="112" className={styles.stroke} />
+        <rect x="190" y="35" width="24" height="15" rx="2" fill="currentColor" />
+      </g>
+      <Say x={140} y={40} tone="white">
+        open 18,591.5
+      </Say>
+      <Say x={268} y={32} tone="white">
+        high 18,712.5
+      </Say>
+      <Say x={268} y={48} tone="white">
+        close 18,250.5
+      </Say>
+      <Say x={140} y={76} tone="amber">
+        a stop at 18,000
+      </Say>
+      <Say x={202} y={126} tone="down">
+        low 16,800
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        about 9.6% under the open, in one hour
+      </Say>
+    </>
+  );
+}
+
+/** A trigger forks: a stop-market order fills at once, a stop-limit may never fill */
+function StopLimitFork() {
+  return (
+    <>
+      <rect x="96" y="46" width="52" height="34" rx="6" className={styles.panel} />
+      <Say x={122} y={67} tone="white">
+        trigger
+      </Say>
+      <PathArrow
+        points={[
+          [150, 56],
+          [178, 44],
+        ]}
+        className={styles.amber}
+      />
+      <PathArrow
+        points={[
+          [150, 70],
+          [178, 94],
+        ]}
+        className={styles.amber}
+      />
+      <rect x="182" y="24" width="130" height="40" rx="6" className={styles.panel} />
+      <Say x={247} y={41} tone="white">
+        Stop (market)
+      </Say>
+      <Say x={247} y={56} tone="muted">
+        fills, price not fixed
+      </Say>
+      <rect x="182" y="76" width="130" height="40" rx="6" className={styles.panel} />
+      <Say x={247} y={93} tone="white">
+        Stop-limit
+      </Say>
+      <Say x={247} y={108} tone="muted">
+        your price or no fill
+      </Say>
+      <Say x={202} y={140} tone="amber">
+        not available here
+      </Say>
+    </>
+  );
+}
+
+const PeekStops = peek([
+  { Icon: Clock, line1: 'Trigger', line2: 'not price' },
+  { Icon: ShieldCheck, line1: 'Stop', line2: 'loss' },
+  { Icon: Warning, line1: 'Jump', line2: 'past it' },
+  { Icon: MagnifyingGlass, line1: 'Where to', line2: 'find it' },
+]);
+
+// ─── Chapter 6, Lesson 22: in, out with a gain, out with a loss (2026-12-19, UX role) ───
+// The same flat style and the same made-up SunCoin at 80.00. Amber marks the exit lines and what the
+// card points at; green is a gain, red a loss. Fact check note 85. No real chart: no market data.
+
+/** Zoe's note: three decisions before she clicks */
+function PlanThree() {
+  const boxes = [
+    { x: 96, a: 'In', b: 'buy 80.00', tone: 'white' as const },
+    { x: 170, a: 'Out up', b: 'sell 88.00', tone: 'up' as const },
+    { x: 244, a: 'Out down', b: 'sell 76.00', tone: 'down' as const },
+  ];
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        Zoe’s note, before she clicks
+      </Say>
+      {boxes.map((b) => (
+        <g key={b.a}>
+          <rect x={b.x} y="30" width="68" height="50" rx="6" className={styles.panel} />
+          <Say x={b.x + 34} y={52} tone={b.tone}>
+            {b.a}
+          </Say>
+          <Say x={b.x + 34} y={69} tone="white">
+            {b.b}
+          </Say>
+        </g>
+      ))}
+      <Say x={202} y={112} tone="white">
+        three decisions, made before the click
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        a note with one line is not yet a plan
+      </Say>
+    </>
+  );
+}
+
+/** A take-profit line 8.00 above the price: a sell that waits above */
+function TakeProfitLine() {
+  return (
+    <>
+      <g className={styles.amber}>
+        <line x1="96" x2="296" y1="38" y2="38" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={150} y={30} tone="amber">
+        take-profit sell 88.00
+      </Say>
+      <g className={styles.white}>
+        <line x1="96" x2="296" y1="92" y2="92" className={styles.priceLine} />
+      </g>
+      <Say x={150} y={110} tone="white">
+        bought at 80.00
+      </Say>
+      <PathArrow
+        points={[
+          [262, 86],
+          [262, 44],
+        ]}
+        className={styles.up}
+      />
+      <Say x={284} y={68} tone="up">
+        10%
+      </Say>
+      <Say x={202} y={136} tone="muted">
+        a sell that waits above the price
+      </Say>
+      <Say x={202} y={152} tone="amber">
+        a gain chosen in advance
+      </Say>
+    </>
+  );
+}
+
+/** The size comes from the loss you accept and the stop distance (Lesson 17); picture only */
+function SizeFromRisk() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        from Lesson 17
+      </Say>
+      <rect x="96" y="30" width="84" height="44" rx="6" className={styles.panel} />
+      <Say x={138} y={49} tone="white">
+        the loss
+      </Say>
+      <Say x={138} y={64} tone="white">
+        you accept
+      </Say>
+      <Say x={202} y={57} tone="amber">
+        ÷
+      </Say>
+      <rect x="224" y="30" width="88" height="44" rx="6" className={styles.panel} />
+      <Say x={268} y={49} tone="white">
+        the stop
+      </Say>
+      <Say x={268} y={64} tone="white">
+        distance
+      </Say>
+      <PathArrow
+        points={[
+          [202, 80],
+          [202, 98],
+        ]}
+        className={styles.amber}
+      />
+      <Say x={202} y={116} tone="white">
+        = how much to buy
+      </Say>
+      <Say x={202} y={136} tone="muted">
+        a wider stop means a smaller size
+      </Say>
+      <Say x={202} y={152} tone="amber">
+        the form shows an estimate under each exit
+      </Say>
+    </>
+  );
+}
+
+/** Reward against risk: 8.00 up to the target against 4.00 down to the stop */
+function RewardRisk() {
+  return (
+    <>
+      <g className={styles.amber}>
+        <line x1="96" x2="240" y1="32" y2="32" className={`${styles.stroke} ${styles.dashed}`} />
+        <line x1="96" x2="240" y1="104" y2="104" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <g className={styles.white}>
+        <line x1="96" x2="240" y1="80" y2="80" className={styles.priceLine} />
+      </g>
+      <Say x={148} y={24} tone="amber">
+        target 88.00
+      </Say>
+      <Say x={148} y={72} tone="white">
+        entry 80.00
+      </Say>
+      <Say x={148} y={120} tone="amber">
+        stop 76.00
+      </Say>
+      <PathArrow
+        points={[
+          [262, 76],
+          [262, 36],
+        ]}
+        className={styles.up}
+      />
+      <Say x={290} y={54} tone="up">
+        8.00
+      </Say>
+      <PathArrow
+        points={[
+          [262, 84],
+          [262, 100],
+        ]}
+        className={styles.down}
+      />
+      <Say x={290} y={96} tone="down">
+        4.00
+      </Say>
+      <Say x={202} y={140} tone="muted">
+        the gain you hope for against the loss you accept
+      </Say>
+      <Say x={202} y={156} tone="amber">
+        2 to 1
+      </Say>
+    </>
+  );
+}
+
+/** One parcel, two doors: a take-profit and a stop-loss on the same coins; one cancels the other */
+function ExitPair() {
+  return (
+    <>
+      <rect x="96" y="22" width="84" height="40" rx="6" className={styles.panel} />
+      <Say x={138} y={39} tone="up">
+        Take-profit
+      </Say>
+      <Say x={138} y={54} tone="white">
+        sell at 88.00
+      </Say>
+      <rect x="224" y="22" width="88" height="40" rx="6" className={styles.panel} />
+      <Say x={268} y={39} tone="down">
+        Stop-loss
+      </Say>
+      <Say x={268} y={54} tone="white">
+        sell at 76.00
+      </Say>
+      <Say x={202} y={46} tone="amber">
+        or
+      </Say>
+      <PathArrow
+        points={[
+          [138, 66],
+          [166, 88],
+        ]}
+        className={styles.muted}
+      />
+      <PathArrow
+        points={[
+          [268, 66],
+          [238, 88],
+        ]}
+        className={styles.muted}
+      />
+      <rect x="146" y="92" width="112" height="30" rx="6" className={styles.panel} />
+      <Say x={202} y={106} tone="white">
+        2.5 SunCoin
+      </Say>
+      <Say x={202} y={118} tone="muted">
+        locked, one lock
+      </Say>
+      <Say x={202} y={146} tone="amber">
+        one fires, the other is cancelled
+      </Say>
+    </>
+  );
+}
+
+/** Weeks later: the pair still waits, the coins still locked */
+function StaleOrder() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        weeks later
+      </Say>
+      <Clock weight={DUO} x={96} y={34} size={36} className={styles.amber} />
+      <rect x="146" y="30" width="166" height="62" rx="6" className={styles.panel} />
+      <Say x={229} y={50} tone="white">
+        Orders: 2 waiting sells
+      </Say>
+      <Say x={229} y={67} tone="muted">
+        the same prices as before
+      </Say>
+      <Say x={229} y={83} tone="muted">
+        the coins still locked
+      </Say>
+      <Say x={202} y={120} tone="white">
+        a plan you dropped can still be waiting
+      </Say>
+      <Say x={202} y={148} tone="amber">
+        open the Orders tab now and then
+      </Say>
+    </>
+  );
+}
+
+const PeekOrderPlan = peek([
+  { Icon: ListChecks, line1: 'Three', line2: 'parts' },
+  { Icon: Target, line1: 'Worth', line2: 'the risk?' },
+  { Icon: ArrowsLeftRight, line1: 'Exits', line2: 'together' },
+  { Icon: CursorClick, line1: 'Plan', line2: 'and buy' },
+]);
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -4895,6 +5498,23 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   cascadeLoop: CascadeLoop,
   twoLeverageSizes: TwoLeverageSizes,
   peekChain: PeekChain,
+  stopNight: StopNight,
+  stopTrigger: StopTrigger,
+  stopToMarket: StopToMarket,
+  stopLossLine: StopLossLine,
+  stopWhere: StopWhere,
+  limitVsStop: LimitVsStop,
+  stopGap: StopGap,
+  gapCandle: GapCandle,
+  stopLimitFork: StopLimitFork,
+  peekStops: PeekStops,
+  planThree: PlanThree,
+  takeProfitLine: TakeProfitLine,
+  sizeFromRisk: SizeFromRisk,
+  rewardRisk: RewardRisk,
+  exitPair: ExitPair,
+  staleOrder: StaleOrder,
+  peekOrderPlan: PeekOrderPlan,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

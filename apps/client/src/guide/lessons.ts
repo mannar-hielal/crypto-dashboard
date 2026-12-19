@@ -41,6 +41,8 @@ export const LESSON_IDS = [
   'lesson-bigger-picture',
   'lesson-quiet-hours',
   'lesson-chain-reaction',
+  'lesson-stop-orders',
+  'lesson-order-plan',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -229,7 +231,26 @@ export type LessonArtId =
   | 'forcedSell'
   | 'cascadeLoop'
   | 'twoLeverageSizes'
-  | 'peekChain';
+  | 'peekChain'
+  /** Lesson 21 (2026-12-19): a stop is a trigger; the one real hour (8 Nov 2022) is drawn, the lesson charts read daily candles only */
+  | 'stopNight'
+  | 'stopTrigger'
+  | 'stopToMarket'
+  | 'stopLossLine'
+  | 'stopWhere'
+  | 'limitVsStop'
+  | 'stopGap'
+  | 'gapCandle'
+  | 'stopLimitFork'
+  | 'peekStops'
+  /** Lesson 22 (2026-12-19): the plan, take-profit, reward against risk, the linked pair (SunCoin at 80.00, made up) */
+  | 'planThree'
+  | 'takeProfitLine'
+  | 'sizeFromRisk'
+  | 'rewardRisk'
+  | 'exitPair'
+  | 'staleOrder'
+  | 'peekOrderPlan';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -457,6 +478,40 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'Two bars for the same 6% fall on $100 of margin each: a 2x position of $200 loses $12, a 10x position of $1,000 loses $60, which is 60% of the margin.',
   peekChain:
     'The lesson’s four topics as a numbered path: a big size on a small margin, a forced close, a chain reaction, your limits.',
+  peekStops:
+    'The lesson’s four topics as a numbered path: a trigger, not a price; a stop-loss; a jump past the stop; where to find it.',
+  stopNight:
+    'A price line sliding down in the night under a moon: overnight the price slides, and no one is watching the screen.',
+  stopTrigger:
+    'A price line falling from 80.00 to a dashed stop line at 76.00, where a bell rings: nothing happens until the price reaches the stop, and it wakes at a price.',
+  stopToMarket:
+    'Three boxes in a row: a stop sell waits, the price hits 76.00, a market sale follows at once at the best bid, usually near 76.00 and often a little below.',
+  stopLossLine:
+    'SunCoin at 80.00 as a solid line and a dashed stop-loss sell at 76.00 under it, 5% below: a sell that waits below the price, which limits a loss and does not remove one.',
+  stopWhere:
+    'Two panels: on Spot, the Exits section with a Stop loss field and TP/SL on your coins, with no Stop tab; on USDT Perpetual, the Stop tab with a stop sell below and a stop buy above.',
+  limitVsStop:
+    'Two small charts: a limit sell waits above the price, for a better price; a stop sell waits below it, for a worse price. A limit is about the price, a stop is about the moment.',
+  stopGap:
+    'A price falling fast through a dashed stop line at 76.00 and landing at 75.60, in made-up numbers: after a stop wakes it takes what is on offer, so a stop is not a promised price.',
+  gapCandle:
+    'One hourly candle of Bybit’s Bitcoin perpetual, 8 November 2022, 19:00 UTC: open 18,591.5, high 18,712.5, close 18,250.5 and a low of 16,800, about 9.6% under the open, with a dashed line for a stop at 18,000.',
+  peekOrderPlan:
+    'The lesson’s four topics as a numbered path: the three parts of a plan, is the trade worth the risk, exits together, placing a plan and buying.',
+  planThree:
+    'Zoe’s note with three boxes: In, buy 80.00; Out up, sell 88.00; Out down, sell 76.00. Three decisions made before the click, and a note with one line is not yet a plan.',
+  takeProfitLine:
+    'SunCoin bought at 80.00 as a solid line and a dashed take-profit sell at 88.00 above it, 10% higher: a sell that waits above the price, a gain chosen in advance.',
+  sizeFromRisk:
+    'The loss you accept divided by the stop distance gives how much to buy, from Lesson 17: a wider stop means a smaller size, and the order form shows an estimate under each exit.',
+  rewardRisk:
+    'A price line at the entry 80.00 with a dashed target at 88.00, 8.00 above, and a dashed stop at 76.00, 4.00 below: the gain you hope for against the loss you accept is 2 to 1.',
+  exitPair:
+    'A take-profit sell at 88.00 and a stop-loss sell at 76.00 joined by or, both on the same 2.5 SunCoin under one lock: when one fires, the other is cancelled.',
+  staleOrder:
+    'A clock and a panel, weeks later: two waiting sells still in Orders at the same prices with the coins still locked. A plan you dropped can still be waiting, so open the Orders tab now and then.',
+  stopLimitFork:
+    'A trigger forking in two: a plain stop fills at once with no fixed price, and a stop-limit places a limit order, which gives your price or no fill. A stop-limit is not available here.',
   peekSize:
     'The lesson’s four topics as a numbered path: position size, the same move on two sizes, risk per trade, working out the size from the exit.',
   peekFocus:
@@ -5675,6 +5730,427 @@ const lessonChainReaction: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 21 — A trigger, not a price (chapter 6, 2026-12-19) ──────────────
+// Fact-checked text note 84 (outline notes 59 with the changes of note 62). Owns the stop order, its
+// trigger and "a stop is not a promise". One made-up coin, SunCoin at 80.00; the one real figure set
+// is Bybit's BTCUSDT perpetual hour of 8 Nov 2022, 19:00 UTC (open 18,591.5, high 18,712.5, low 16,800,
+// close 18,250.5; v5 kline, fetched 2026-12-19), drawn as `gapCandle` because the lesson charts read
+// daily candles only. No practice offer yet: the draft's `practice-stop-loss` tour is not built, so
+// card 19 (Try it) is left out and the lesson is complete without it. Stop-limit is named once (card
+// 17) and is never a choice; no trailing stop, partial fill or time in force.
+
+const lessonStopOrders: Lesson = {
+  id: 'lesson-stop-orders',
+  number: 21,
+  title: 'A trigger, not a price',
+  stage: 'Order types',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekStops',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What a stop price is',
+        'How a stop-loss limits a loss',
+        'Why the price you get can differ from the stop',
+        'Where to find a stop-loss here',
+      ],
+    },
+    {
+      title: 'A plan for when you are away',
+      art: 'stopNight',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Zoe, from Lesson 17, holds a coin and goes to sleep. Overnight the price slides, and she is not there to sell. Nobody can watch a screen all night. So traders use an order that waits for them and acts when the price reaches a level they chose in advance. That order is the subject of this lesson, and it comes with one big catch.',
+    },
+    {
+      title: 'The stop price is a trigger',
+      art: 'stopTrigger',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A [[stop order|stop-order]] waits until the last price reaches a level you pick, its [[trigger price|trigger-price]]. Until then, nothing happens. Then it wakes and goes to the market. The stop price is not the price you get. It only says when the order starts.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as an alarm clock for your order. It rings only at the time you set. Where it stops matching: an alarm rings at a time. A stop wakes at a price.',
+      },
+    },
+    {
+      title: 'A stop turns into a market order',
+      art: 'stopToMarket',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'A plain stop order, when it wakes, becomes a market order, as in Lesson 13: it trades at once, at the best price on offer then. So a stop has no price of its own to give you, only a trigger. A stop sell at 76.00 wakes when the price falls to 76.00. It then sells at the best bid, usually near 76.00, often a little below.',
+    },
+    {
+      title: 'Does it wake up?',
+      quiz: {
+        question:
+          'SunCoin trades at 80.00. You set a stop sell at 76.00. The last price falls to 76.50. What happens?',
+        options: [
+          'It has already sold, because 76.50 is close to 76.00',
+          'Nothing yet: the price has not reached 76.00',
+          'It sells at 76.50, the last price',
+          'It cancels itself, because the price moved',
+        ],
+        correct: 1,
+        explain:
+          'A stop wakes only when the last price reaches its trigger. 76.50 is above 76.00, so it still waits. It does not sell early because the price is close, and it does not cancel when the price moves.',
+      },
+    },
+    {
+      title: 'Stop-loss: the one you will use most',
+      art: 'stopLossLine',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Lesson 17 met the [[stop-loss|stop-loss]]. It is a stop order that sells for you when the price falls to a level below today’s price. You hold a coin, you fear a fall, so you set a sell lower down. If the price never falls to it, the stop never acts, and the coin stays yours. It limits a loss. It does not remove one.',
+    },
+    {
+      title: 'Where to find it here',
+      art: 'stopWhere',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'On Spot, a buy has an Exits section: switch on Enable stop loss and type a price. For coins you already hold, the TP/SL button (Take profit / Stop loss) in your Assets list opens a Stop loss, price field. While the stop waits, those coins are locked, and a sell of them is refused (“Not enough BTC available…”, with the coin you hold). The Stop tab is on USDT Perpetual only.',
+    },
+    {
+      title: 'Math: where a 5% stop sits',
+      art: 'stopLossLine',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Let us place a stop 5% under SunCoin at 80.00.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: '5% as a number', sum: '5 ÷ 100 = 0.05' },
+          { label: 'Drop in price', sum: '80.00 × 0.05 = 4.00' },
+          { label: 'Stop price', sum: '80.00 − 4.00 = 76.00' },
+        ],
+        answer: 'The stop sell sits at **76.00**, which is **4.00** under the price.',
+      },
+    },
+    {
+      title: 'Which side of the price?',
+      quiz: {
+        context:
+          'You bought SunCoin at 80.00 and want to limit a fall. Your stop-loss waits at 76.00.',
+        question: 'Does the stop buy or sell?',
+        options: ['Buy', 'Sell'],
+        correct: 1,
+        explain:
+          'A stop-loss protects a coin you hold, so it sells. It waits below the price and wakes when the price falls to it. A stop buy waits above the price. That is a different job, and here it lives on Perpetual only.',
+      },
+    },
+    {
+      title: 'Limit against stop',
+      art: 'limitVsStop',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'A limit order, from Lesson 13, waits for a better price: a buy below the price, a sell above it. A stop order waits for a worse one: a stop sell below the price. A limit is about the price you get. A stop is about the moment you act. A stop buy waits above the price and buys if it rises to it (Perpetual only). A limit may never fill; a woken stop trades at once.',
+    },
+    {
+      title: 'Match: the order for the job',
+      quiz: {
+        format: 'match',
+        question: 'Match each wish to the order that fits it.',
+        pairs: [
+          { term: 'Buy SunCoin now, whatever the price', meaning: 'Market order' },
+          { term: 'Buy only if SunCoin is 78.00 or lower', meaning: 'Limit order' },
+          { term: 'Sell if SunCoin falls to 76.00', meaning: 'Stop sell' },
+          { term: 'Buy if SunCoin rises to 84.00', meaning: 'Stop buy (Perpetual only)' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A market order wants speed. A limit order wants a price. A stop sell waits for a fall, and a stop buy waits for a rise. On Spot you set a stop sell with the Stop loss field. A stop buy needs the Perpetual Stop tab.',
+      },
+    },
+    {
+      title: 'A stop is not a promise',
+      art: 'stopGap',
+      presenter: { who: 'tock', mood: 'worried', pose: 'point' },
+      text: 'A stop sets when your order wakes, not the price you get. After it wakes, it is a market order, and a market order takes what is on offer. Usually that is near the stop. In a fast move it can be further away. That is slippage, from Lesson 14, and a stop meets it most when prices move fast. Never think of a stop as a promised price.',
+    },
+    {
+      title: 'What our practice market does',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'When the last price reaches your stop, our practice market sells at the live bid, so the fill is usually a little below the stop. The spread from Lesson 12 is part of that gap. If the price jumps, the bid jumps too, so it can land well below.',
+    },
+    {
+      title: 'Why can the fill be lower?',
+      quiz: {
+        question:
+          'A stop sell at 76.00 on a real exchange fills at 75.60. What is the most likely reason?',
+        options: [
+          'The stop price moved down while the order waited',
+          'Fees were taken out of the price',
+          'The price fell fast, so the sale met only lower bids',
+        ],
+        correct: 2,
+        explain:
+          'A woken stop is a market order. If the price falls fast, there may be few buyers at 76.00, so the sale uses lower bids. A thin book or a delay can do the same. Fees are a separate charge, not a change to the fill price.',
+      },
+    },
+    {
+      title: 'Math: a real-exchange case',
+      art: 'stopGap',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'A made-up case on a real exchange in a fast fall. You hold 2.5 SunCoin, worth 200 at 80.00. Your stop sell is at 76.00, but the price drops so fast that it fills at 75.60. Fees left out to keep it clear.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Planned sale', sum: '2.5 × 76.00 = 190.00' },
+          { label: 'Actual sale', sum: '2.5 × 75.60 = 189.00' },
+          { label: 'Gap', sum: '190.00 − 189.00 = 1.00' },
+        ],
+        answer:
+          'The stop gave **1.00** less than planned (0.40 a coin), before fees. Plan for that, not only for the stop price.',
+      },
+    },
+    {
+      title: 'A jump past the stop',
+      art: 'gapCandle',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'In one hour, Bitcoin’s price on Bybit’s perpetual chart fell almost 10%. It was 19:00 UTC on 8 November 2022, the day FTX, a large exchange, stopped processing withdrawals. The hour opened at 18,591.5, fell as low as 16,800 and closed at 18,250.5. A stop sell at 18,000 would have woken in that hour, and a market sale in a fall this quick could land well under it.',
+    },
+    {
+      title: 'The other kind: stop-limit',
+      art: 'stopLimitFork',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Real exchanges also offer a [[stop-limit|stop-limit]] order. When its trigger is reached, it places a limit order instead of a market one. You get your price or better, but if the price jumps past it, the order may never fill, and you stay in the trade. It is a trade-off, not a fix. You cannot place a stop-limit here.',
+    },
+  ],
+  // Your call, after the last card: the night ahead
+  moment: {
+    context:
+      'Your plan says: every trade gets an exit before you buy, and you risk at most $10. Your plan puts the exit 5% under your entry. You hold SunCoin and will sleep eight hours.',
+    question: 'What do you do?',
+    presenter: { who: 'tick', mood: 'thinking' },
+    options: [
+      'Set a stop-loss at the level your plan gave you',
+      'Sell part of it and set no exit on the rest',
+      'Set a stop just a few cents under the price, so it cannot lose much',
+    ],
+    correct: 0,
+    explain:
+      'The plan asks for an exit, and a stop-loss is an exit that works while you sleep. It can fill a little worse than its price, so the plan leaves room for that. Selling part cuts the risk but leaves the rest with no exit. A stop only cents away wakes on the smallest dip, and it is not the level your plan gave you.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of a coin you might hold overnight. Where would your stop sit, and how much worse could it fill?',
+  canDo: [],
+  recap: {
+    title: 'A trigger, not a price',
+    points: [
+      { text: 'A stop price is a trigger, not the price you get.' },
+      { text: 'A stop-loss is a waiting sell below the price.' },
+      { text: 'The fill can differ from the stop, most in a fast fall.' },
+      { text: 'The Stop tab is on Perpetual. Spot uses the Stop loss field.' },
+    ],
+    highlight: {
+      text: 'You can now place a stop-loss and say what it does and does not promise. Next up: Lesson 22.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 22 — In, out with a gain, out with a loss (chapter 6, 2026-12-19) ───
+// Fact-checked text note 85 (outline notes 59 with the changes of note 62). Owns the three order
+// decisions, take-profit, reward against risk, the linked pair (OCO) and stale orders. Sizing is
+// Lesson 17's: one callback card, no sum. One made-up coin, SunCoin at 80.00 (Lessons 21 and 23).
+// No practice offer yet: the draft's `practice-plan` tour is not built, so card 17 (Try it) is left
+// out and the lesson is complete without it. No real candles, so no market data.
+
+const lessonOrderPlan: Lesson = {
+  id: 'lesson-order-plan',
+  number: 22,
+  title: 'In, out with a gain, out with a loss',
+  stage: 'Order types',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekOrderPlan',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'The three decisions of a plan',
+        'Is the trade worth the risk',
+        'How take-profit and stop-loss work together',
+        'Placing a plan in one go',
+      ],
+    },
+    {
+      title: 'Three decisions before you click',
+      art: 'planThree',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Zoe wants to buy 2.5 SunCoin at a made-up price of 80.00. Before she clicks, she writes a note with three decisions. In: how she gets in, with a market order or with a lower limit order from Lesson 13, which may never fill. Out up: where she sells if the price rises. Out down: where she sells if it falls. A note with only the first line is not yet a plan.',
+    },
+    {
+      title: 'The way out up: take-profit',
+      art: 'takeProfitLine',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'The second decision is the way out upward. A [[take-profit|take-profit]] is an order that sells your coins when the price rises to a level you pick. Zoe sets hers at 88.00, above her 80.00 entry. It turns a hoped-for gain into a choice made in advance. Here it sells at the live bid once the price reaches the level, so the fill can differ a little from 88.00.',
+    },
+    {
+      title: 'The way out down: stop-loss',
+      art: 'stopLossLine',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'The third decision is the way out downward. From Lesson 21, and Lesson 17 before it: a [[stop-loss|stop-loss]] is a waiting sell below the price, a kind of [[stop order|stop-order]]. Its price is a trigger, not a promised fill. Zoe sets hers at 76.00, 4.00 under her entry. It is the loss she decided to accept, written down before the trade.',
+    },
+    {
+      title: 'How much to buy',
+      art: 'sizeFromRisk',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'How much does Zoe buy? Lesson 17 gave the rule: size is the loss you accept divided by the stop distance. Zoe accepts 10, and her stop is 4 under, so 10 ÷ 4 = 2.5 coins. A wider stop means a smaller size. Type an amount and both exit prices, and the order form shows an estimated result under each exit, so you can check the size against the loss you accept. Those estimates leave fees out.',
+    },
+    {
+      title: 'Put the plan in order',
+      quiz: {
+        format: 'order',
+        question: 'Zoe builds her plan. Drag the steps into the order she does them.',
+        steps: [
+          'Pick the way in',
+          'Set the stop-loss',
+          'Work out the amount',
+          'Set the take-profit, read the estimates',
+          'Place the order',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The way in comes first, because the stop is measured from the entry. The stop comes before the amount, because size is the loss you accept divided by the stop distance (Lesson 17). The estimates need an amount, so the target is set after it and read against it. The order button is the last step: nothing is placed until every part is set.',
+      },
+    },
+    {
+      title: 'Reward against risk',
+      art: 'rewardRisk',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'A plan with both exits can still be a poor trade. Compare the gap from entry to target with the gap from entry to stop: the gain you hope for against the loss you accept. That is [[reward against risk|risk-reward]]. Twice as far is “2 to 1”; closer is “1 to 2”. Sites write it both ways; here the reward comes first. A 1 to 2 plan must win more often than it loses to break even.',
+    },
+    {
+      title: 'Math: 2 to 1',
+      art: 'rewardRisk',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Let us measure Zoe’s plan: entry 80.00, stop 76.00, target 88.00. Fees left out.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Gap to the stop', sum: '80.00 − 76.00 = 4.00' },
+          { label: 'Gap to the target', sum: '88.00 − 80.00 = 8.00' },
+          { label: 'Reward per 1 of risk', sum: '8.00 ÷ 4.00 = 2' },
+          { label: 'Risk on 2.5 coins', sum: '4.00 × 2.5 = 10.00' },
+          { label: 'Gain on 2.5 coins', sum: '8.00 × 2.5 = 20.00' },
+        ],
+        answer:
+          'The plan is **2 to 1**: it aims to gain **$20** for each **$10** it risks, before fees.',
+      },
+    },
+    {
+      title: 'Is it worth it?',
+      quiz: {
+        question: 'A plan risks 4.00 a coin and aims to gain 2.00 a coin. What does that tell you?',
+        options: [
+          'It pays 2 for every 1 it risks',
+          'It aims for half of what it risks, so it must win more often than it loses to break even',
+          'It is safe, because the target is close',
+          'It does not need a stop-loss',
+        ],
+        correct: 1,
+        explain:
+          'The target is 2.00 away and the stop is 4.00 away, so the plan is 1 to 2: 2.00 ÷ 4.00 = 0.5. A plan like that has to win more often than it loses to break even: two times in three, before fees. A close target is not a safe one, and every plan needs its stop. A farther target (Zoe’s 2 to 1) needs fewer wins to pay, but it still loses money if the price rarely gets there.',
+      },
+    },
+    {
+      title: 'Two exits, one coin',
+      art: 'exitPair',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Zoe’s two exits are placed together as [[linked exits|oco-pair]], called OCO: one cancels the other. If the target sells her coins, the stop is cancelled. If the stop sells them, the target is cancelled. Only one can ever fire.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as one parcel and two doors. The first door to open gets the parcel, and the other is bolted. Where it stops matching: a courier picks the door, here the price does.',
+      },
+    },
+    {
+      title: 'Our exits attach to the buy',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'On our Spot form, open Exits on a buy. It has a Take profit and a Stop loss field. When the buy fills, they become two waiting sells that share one lock on the bought coins. Orders lists them as two rows, and Assets shows the coins as locked. A limit buy with exits attaches them when it fills. Many large exchanges attach exits to the entry too, some only to a limit order. Not all do.',
+    },
+    {
+      title: 'Which exit fired?',
+      quiz: {
+        question:
+          'Zoe’s pair is waiting: a target at 88.00 and a stop at 76.00. The price rises to 88.00 and the target sells her coins. What happens to the stop?',
+        options: [
+          'It is cancelled, because the pair is linked and the coins are gone',
+          'It keeps waiting at 76.00',
+          'It sells too, so she loses as well',
+          'It moves up to 88.00',
+        ],
+        correct: 0,
+        explain:
+          'The two exits share one set of coins. Once one sells them, the other has nothing to sell, so it is cancelled. The same holds the other way: if the stop fires, the target is cancelled. A pair never sells the same coins twice.',
+      },
+    },
+    {
+      title: 'Exits cover all the coins they lock',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A pair sells every coin it locks, never part of them. On a buy, the Exits fields cover the whole purchase, so half at 88.00 is not offered there. On coins you hold, TP/SL in Assets asks for an amount, so a pair can cover only part. The locked coins are kept for the exits, so you cannot sell them by hand until the pair fires or you cancel both orders.',
+    },
+    {
+      title: 'A waiting order does not retire',
+      art: 'staleOrder',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A waiting order stays until it fills or you cancel it, as Lesson 13 said. A pair of exits does the same. Weeks later the market may have moved: a target far out of reach, a stop far below the price, coins tied up for a plan you dropped. Open the Orders tab now and then. Keep the plan, or cancel both waiting sells to free the coins.',
+    },
+    {
+      title: 'Pick three: the note has',
+      quiz: {
+        format: 'pick',
+        question: 'Which three decisions belong on Zoe’s note before she clicks? Pick three.',
+        tiles: [
+          { label: 'You are sure the price will go up', icon: 'lightning', right: false },
+          { label: 'You know how you get in, market or limit', icon: 'pin', right: true },
+          { label: 'You have a price where you take the gain', icon: 'coins', right: true },
+          { label: 'You will pick the exit after you see how it goes', icon: 'calm', right: false },
+          { label: 'You will watch the screen all day', icon: 'eye', right: false },
+          { label: 'You have a price where you accept the loss', icon: 'note', right: true },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The note holds three decisions made before the click: the way in, the way out upward and the way out downward. Being sure, picking later and watching all day are hopes, not decisions. The amount follows from the stop (Lesson 17).',
+      },
+    },
+  ],
+  // Your call, after the stale-order card: the report is in 20 minutes
+  moment: {
+    context:
+      'Zoe holds her 2.5 SunCoin with the pair set: stop 76.00, target 88.00. A made-up report is due in 20 minutes, and the price may jump either way. She feels she should do something.',
+    question: 'What does she do?',
+    presenter: { who: 'tick', mood: 'thinking' },
+    options: [
+      'Move the stop far lower, so the report cannot reach it',
+      'Cancel both exits and watch the screen',
+      'Keep the plan as set',
+    ],
+    correct: 2,
+    explain:
+      'Waiting is a plan too. She set the exits when she was calm, for a moment like this, and her size came from the loss she accepts. Moving the stop lower raises that loss. Cancelling leaves her with no exit if the price falls. A fast jump can still fill the stop below 76.00 (Lesson 21), and her size already allows for that. Selling now would be a new plan, and the report is a bad time to make one.',
+  },
+  momentAfter: 13,
+  checks: [],
+  notePrompt:
+    'Think of a coin you might buy. Where do you get in, where do you take the gain, where do you accept the loss, and how far is the target compared with the stop?',
+  canDo: [],
+  recap: {
+    title: 'In, out with a gain, out with a loss',
+    points: [
+      { text: 'A plan has three decisions: in, out up, out down.' },
+      { text: 'Weigh the gap to the target against the gap to the stop.' },
+      { text: 'When one exit fires, the other is cancelled.' },
+      { text: 'Review a waiting order, do not forget it.' },
+    ],
+    highlight: {
+      text: 'You can now write a trade as a plan and place it in one go. Next up: the chapter 6 checkpoint.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -5696,6 +6172,8 @@ export const LESSONS: readonly Lesson[] = [
   lessonBiggerPicture,
   lessonQuietHours,
   lessonChainReaction,
+  lessonStopOrders,
+  lessonOrderPlan,
 ];
 
 export function getLesson(id: LessonId): Lesson {

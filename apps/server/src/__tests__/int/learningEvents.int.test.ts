@@ -163,6 +163,8 @@ describe('LearningEvent (Postgres)', () => {
       'lesson-bigger-picture',
       'lesson-quiet-hours',
       'lesson-chain-reaction',
+      'lesson-stop-orders',
+      'lesson-order-plan',
       'primer',
       'buy-first-coin',
       'sell-and-review',

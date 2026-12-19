@@ -65,12 +65,15 @@ export const LEARN_ITEM_IDS = [
   'lesson-bigger-picture',
   'lesson-quiet-hours',
   'lesson-chain-reaction',
+  'lesson-stop-orders',
+  'lesson-order-plan',
   // A chapter's checkpoint on the learning path: passed, it opens the next chapter
   'checkpoint-ch1',
   'checkpoint-ch2',
   'checkpoint-ch3',
   'checkpoint-ch4',
   'checkpoint-ch5',
+  'checkpoint-ch6',
 ] as const;
 
 /** The guided tours (the offers have no steps) */
@@ -111,6 +114,8 @@ export const LEARN_LESSON_IDS = [
   'lesson-bigger-picture',
   'lesson-quiet-hours',
   'lesson-chain-reaction',
+  'lesson-stop-orders',
+  'lesson-order-plan',
 ] as const;
 
 /**
@@ -153,6 +158,8 @@ export const LESSON_FIRST_STEP: Record<(typeof LEARN_LESSON_IDS)[number], number
   'lesson-bigger-picture': 61,
   'lesson-quiet-hours': 61,
   'lesson-chain-reaction': 61,
+  'lesson-stop-orders': 61,
+  'lesson-order-plan': 61,
 };
 
 /** The learning path's chapter checkpoints: progress only, never events */
@@ -162,6 +169,7 @@ export const LEARN_CHECKPOINT_IDS = [
   'checkpoint-ch3',
   'checkpoint-ch4',
   'checkpoint-ch5',
+  'checkpoint-ch6',
 ] as const;
 
 /**
@@ -175,6 +183,7 @@ export const CHECKPOINT_VERSION: Record<(typeof LEARN_CHECKPOINT_IDS)[number], n
   'checkpoint-ch3': 1,
   'checkpoint-ch4': 1,
   'checkpoint-ch5': 1,
+  'checkpoint-ch6': 1,
 };
 
 /** Events are only accepted for these: a lesson reports its screens like a tour reports its steps */

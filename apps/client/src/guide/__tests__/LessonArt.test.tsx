@@ -156,6 +156,23 @@ const ARTS: LessonArtId[] = [
   'cascadeLoop',
   'twoLeverageSizes',
   'peekChain',
+  'stopNight',
+  'stopTrigger',
+  'stopToMarket',
+  'stopLossLine',
+  'stopWhere',
+  'limitVsStop',
+  'stopGap',
+  'gapCandle',
+  'stopLimitFork',
+  'peekStops',
+  'planThree',
+  'takeProfitLine',
+  'sizeFromRisk',
+  'rewardRisk',
+  'exitPair',
+  'staleOrder',
+  'peekOrderPlan',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -294,6 +311,23 @@ const TELLING: LessonArtId[] = [
   'cascadeLoop',
   'twoLeverageSizes',
   'peekChain',
+  'stopNight',
+  'stopTrigger',
+  'stopToMarket',
+  'stopLossLine',
+  'stopWhere',
+  'limitVsStop',
+  'stopGap',
+  'gapCandle',
+  'stopLimitFork',
+  'peekStops',
+  'planThree',
+  'takeProfitLine',
+  'sizeFromRisk',
+  'rewardRisk',
+  'exitPair',
+  'staleOrder',
+  'peekOrderPlan',
 ];
 
 describe('the guides', () => {
@@ -491,6 +525,8 @@ describe('LessonArt', () => {
       'peekPicture',
       'peekQuiet',
       'peekChain',
+      'peekStops',
+      'peekOrderPlan',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -569,6 +605,51 @@ describe('LessonArt', () => {
       /price falls.*liquidations.*forced sells.*price slips.*round again/
     );
     expect(words('twoLeverageSizes')).toMatch(/6% fall.*\$12.*2x.*\$60.*10x.*60% of the margin/);
+    // Lesson 21: the night, the trigger, the market sale, the stop-loss, where, limit and stop, the gap, the real hour, the fork
+    expect(words('stopNight')).toMatch(/overnight.*the price slides.*no one is watching/);
+    expect(words('stopTrigger')).toMatch(
+      /now 80\.00.*stop 76\.00.*nothing happens.*it wakes at a price/
+    );
+    expect(words('stopToMarket')).toMatch(
+      /Stop sell.*waits.*Price hits.*76\.00.*Market.*sale.*at once, at the best bid.*a trigger, not a price/
+    );
+    expect(words('stopLossLine')).toMatch(
+      /SunCoin 80\.00.*stop-loss sell 76\.00.*5%.*limits a loss, it does not remove one/
+    );
+    expect(words('stopWhere')).toMatch(
+      /Spot.*Exits: Stop loss.*TP\/SL.*no Stop tab.*USDT Perpetual.*the Stop tab.*stop sell below.*stop buy above/
+    );
+    expect(words('limitVsStop')).toMatch(
+      /Limit sell.*Stop sell.*waits above.*waits below.*a better price.*a worse price/
+    );
+    expect(words('stopGap')).toMatch(
+      /made-up numbers.*stop 76\.00.*sold at 75\.60.*not a promised price/
+    );
+    expect(words('gapCandle')).toMatch(
+      /8 Nov 2022.*19:00 UTC.*open 18,591\.5.*high 18,712\.5.*close 18,250\.5.*a stop at 18,000.*low 16,800.*9\.6% under the open/
+    );
+    expect(words('stopLimitFork')).toMatch(
+      /trigger.*Stop \(market\).*price not fixed.*Stop-limit.*your price or no fill.*not available here/
+    );
+    // Lesson 22: the note, the take-profit, the size, reward against risk, the pair, the stale pair
+    expect(words('planThree')).toMatch(
+      /Zoe’s note.*In.*buy 80\.00.*Out up.*sell 88\.00.*Out down.*sell 76\.00.*not yet a plan/
+    );
+    expect(words('takeProfitLine')).toMatch(
+      /take-profit sell 88\.00.*bought at 80\.00.*10%.*waits above.*a gain chosen in advance/
+    );
+    expect(words('sizeFromRisk')).toMatch(
+      /Lesson 17.*the loss.*you accept.*the stop.*distance.*how much to buy.*smaller size.*estimate under each exit/
+    );
+    expect(words('rewardRisk')).toMatch(
+      /target 88\.00.*entry 80\.00.*stop 76\.00.*8\.00.*4\.00.*2 to 1/
+    );
+    expect(words('exitPair')).toMatch(
+      /Take-profit.*sell at 88\.00.*Stop-loss.*sell at 76\.00.*or.*2\.5 SunCoin.*one lock.*other is cancelled/
+    );
+    expect(words('staleOrder')).toMatch(
+      /weeks later.*2 waiting sells.*still locked.*Orders tab now and then/
+    );
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it

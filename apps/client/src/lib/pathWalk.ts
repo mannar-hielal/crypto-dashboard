@@ -97,6 +97,17 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 6,
+    title: 'Order types',
+    tone: 'amber',
+    stops: [
+      { kind: 'lesson', title: 'A trigger, not a price' },
+      { kind: 'lesson', title: 'In, out with a gain, out with a loss' },
+      { kind: 'checkpoint', title: 'Checkpoint: orders and plans' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────
