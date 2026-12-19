@@ -43,6 +43,9 @@ export const LESSON_IDS = [
   'lesson-chain-reaction',
   'lesson-stop-orders',
   'lesson-order-plan',
+  'lesson-total-exposure',
+  'lesson-volatility-sizing',
+  'lesson-spread-risk',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -250,7 +253,23 @@ export type LessonArtId =
   | 'rewardRisk'
   | 'exitPair'
   | 'staleOrder'
-  | 'peekOrderPlan';
+  | 'peekOrderPlan'
+  /** Lesson 23 (2026-12-19): three trades on one account, and a stop against the liquidation price (SunCoin at 80.00, made up) */
+  | 'threeTrades'
+  | 'liqBeyondStop'
+  | 'peekExposure'
+  /** Lesson 24 (2026-12-19): two made-up coins at 100, a stop past the usual swing, the sizes, and Bitcoin's real ranges */
+  | 'rangeBand'
+  | 'stopNoise'
+  | 'twoCoinSizes'
+  | 'quietThenWild'
+  | 'peekWildCoins'
+  /** Lesson 25 (2026-12-19): nine coins in one red week (real closes), two ways to move, the 50/30/20 mix, and the drifted mix; reuses `threeTrades` */
+  | 'sameWeek'
+  | 'togetherApart'
+  | 'mixBars'
+  | 'driftPie'
+  | 'peekSpreadRisk';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -510,6 +529,32 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'A take-profit sell at 88.00 and a stop-loss sell at 76.00 joined by or, both on the same 2.5 SunCoin under one lock: when one fires, the other is cancelled.',
   staleOrder:
     'A clock and a panel, weeks later: two waiting sells still in Orders at the same prices with the coins still locked. A plan you dropped can still be waiting, so open the Orders tab now and then.',
+  peekExposure:
+    'The lesson’s four topics as a numbered path: how open trades add up, how much of the account is at risk at once, where the stop sits against the liquidation price, what to do when it is too much.',
+  threeTrades:
+    'Zoe’s account of $2,000 with three open trades, each risking $20: together $60 is at risk, 3% of the account, and the account feels all three at once.',
+  liqBeyondStop:
+    'SunCoin at 80.00 on a 10x long, with a dashed stop at 76.00 and a dashed liquidation line at about 72.00 below it: a stop at 70.00 comes too late, so the stop must sit before the liquidation.',
+  rangeBand:
+    'Two weeks of daily bands for two made-up coins, both at 100: CalmCoin’s bands are short, about 3 a day, and StormCoin’s are tall, about 9 a day.',
+  stopNoise:
+    'StormCoin entered at 100 with a usual day about 9 wide shown as a shaded band: a stop at 95 sits inside it, so an ordinary day hits it, and a stop at 88 sits past it.',
+  twoCoinSizes:
+    'The same $20 at risk on two coins at 100: CalmCoin with a gap of 4 buys 5 coins, StormCoin with a gap of 12 buys 1.67 coins, so the wilder coin gets the smaller size.',
+  quietThenWild:
+    'Bitcoin’s daily range on Bybit spot as a share of the close: 11 to 13 December about 3.2%, 14 to 18 December about 5.9%, drawn to scale.',
+  peekWildCoins:
+    'The lesson’s four topics as a numbered path: how coins swing differently, a stop past the usual swing, why a wilder coin gets a smaller size, and measuring again.',
+  peekSpreadRisk:
+    'The lesson’s four topics as a numbered path: whether coins fall alone, how spreading risk really works, what a stablecoin share does, and limits for a bad week.',
+  sameWeek:
+    'Nine bars, one for each of our markets, all pointing down: the change from 29 July to 5 August 2024 was Bitcoin −19.1%, BNB −19.1%, XRP −18.8%, Cardano −22.6%, Dogecoin −26.5%, Ether −27.1%, Avalanche −27.6%, Solana −28.9% and Chainlink −29.9%.',
+  togetherApart:
+    'Two pairs of lines: on the left two coins rise and fall together, like boats tied to one rope; on the right two coins move apart, one rising as the other falls.',
+  mixBars:
+    'Zoe’s $1,000 as one bar: 50% a large coin, 30% a smaller coin, 20% a stablecoin. On a bad day they fall 10%, 20% and 0%, and the mix loses 11%, which is $110.',
+  driftPie:
+    'Two bars of Zoe’s mix: before, $500, $300 and $200 of $1,000, which is 50%, 30% and 20%; after the smaller coin doubled, $500, $600 and $200 of $1,300, so the smaller coin is about 46% of the money.',
   stopLimitFork:
     'A trigger forking in two: a plain stop fills at once with no fixed price, and a stop-limit places a limit order, which gives your price or no fill. A stop-limit is not available here.',
   peekSize:
@@ -6151,6 +6196,642 @@ const lessonOrderPlan: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 23 — Several trades, one account (chapter 7, 2026-12-19) ─────────
+// Fact-checked text note 92 (outline notes 60 with the changes of note 62; the outline renamed the old
+// `lesson-risk-per-trade` to `lesson-total-exposure`). Owns total exposure, the ceiling, and leverage
+// against the stop. Sizing is Lesson 17's (callback only). One made-up coin, SunCoin at 80.00, and
+// Zoe's $2,000 practice account (Lesson 4), as in Lessons 21 and 22. No real candle, so no chart. No
+// practice offer: no perpetual stop practice is built. Cards 10 and 11 say "isolated margin": our
+// practice account starts in cross margin (Lesson 20), where the line sits further out, so a stop
+// before the isolated line is before the cross line too. Card 10 says where the form shows the line.
+
+const lessonTotalExposure: Lesson = {
+  id: 'lesson-total-exposure',
+  number: 23,
+  title: 'Several trades, one account',
+  stage: 'Risk and your account',
+  minutes: 8,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekExposure',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'How open trades add up',
+        'How much of the account is at risk at once',
+        'Where leverage meets the stop',
+        'What to do when it is too much',
+      ],
+    },
+    {
+      title: 'Three trades, one account',
+      art: 'threeTrades',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Zoe has $2,000 in her practice account. By her 1% habit from Lesson 17, each trade risks $20 if its stop is hit. Today she has three trades open, one in each of three coins. Each one is small and follows her habit. Yet the account does not feel each trade alone. It feels all three at once. So one question matters now: how much can she lose if all three go wrong?',
+    },
+    {
+      title: 'Add the risks',
+      art: 'threeTrades',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Your [[total exposure|total-exposure]] is the loss you would take if every open trade hit its stop: the sum of what each trade risks. Some places use “exposure” for the full value of the positions. Here it means the loss at stake.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a bag you fill: each trade drops in a stone, and the bag has a weight limit. Where it stops matching: a stone is the loss a trade could cost, not what you put in.',
+      },
+    },
+    {
+      title: 'Math: total at risk',
+      art: 'threeTrades',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Zoe has three trades open, $20 at risk in each, on a $2,000 account. Fees left out.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Total at risk', sum: '3 × 20 = 60' },
+          { label: 'Share of the account', sum: '60 ÷ 2,000 = 0.03' },
+        ],
+        answer:
+          'Her total risk is **$60**, which is **3%** of the account, three times what any one trade risks.',
+      },
+    },
+    {
+      title: 'What is your total risk?',
+      quiz: {
+        question:
+          'Four trades are open on a $1,500 account. Each risks $15. What is the total at risk?',
+        options: [
+          '$15, which is 1% of the account',
+          '$1,500, the whole account',
+          '$60, which is 4% of the account',
+          '$60, which is 40% of the account',
+        ],
+        correct: 2,
+        explain:
+          'Add the four risks: 4 × 15 = 60. Then compare it with the account: 60 ÷ 1,500 = 0.04, so 4%. Each trade is only 1%, but all four together are four times that. The whole account is not at risk, only the loss the four stops allow.',
+      },
+    },
+    {
+      title: 'When they lose together',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Zoe’s three coins are not three separate bets. Coins often move together, as Lesson 4 said, and spreading over many coins does not help when the whole market falls (Lesson 16). So one rough day can hit all three stops. Then the $60 is not a worst case she can ignore: it is what that day costs. Lesson 25 shows how to see such trades as one bet. For now, add them up.',
+    },
+    {
+      title: 'A ceiling for the account',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Many traders pick a ceiling for their total at risk: the most they allow across all open trades at once. A few percent of the account is a common choice, often 3% to 6%. It is a rule of thumb, not advice. The right number is the loss you could take without changing how you trade. Zoe picks 5%, $100: room for two more trades like hers. If the total goes over, cut a trade or lower a size.',
+    },
+    {
+      title: 'Put the steps in order',
+      quiz: {
+        format: 'order',
+        question: 'Zoe checks her account. Drag the steps into the order she does them.',
+        steps: [
+          'List your open trades',
+          'Add up what each one risks',
+          'Compare the total with your ceiling',
+          'If it is over, cut a trade or its size',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'You need the list before you can add. You need the total before you can compare it. And the cut comes last, because you only cut when the total is over the ceiling.',
+      },
+    },
+    {
+      title: 'Leverage does not set your risk',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Lesson 20 showed that leverage sets how much cash a position locks, the margin. It does not set the loss. The stop and the size do, as Lesson 17 said. Take Zoe’s $20 risk and a stop 5% below the entry: her size is $20 ÷ 5% = $400. At 10x it locks about $40 of margin. At 2x it locks about $200. If the stop is hit, both lose about $20, fees aside.',
+    },
+    {
+      title: 'The stop must come first',
+      art: 'liqBeyondStop',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'The stop must sit between your entry and the [[liquidation price|liquidation]] (Lesson 20). Leverage moves that price: at 10x, a fall of about 10% uses up the margin. A stop below that line never gets to act, because the exchange closes the position first. The order form shows this line as Est. liq. price; in cross margin, our default, it is an account-wide estimate that usually sits further out. A stop is not a promise (Lesson 21), so leave room.',
+    },
+    {
+      title: 'Math: is the liquidation past the stop?',
+      art: 'liqBeyondStop',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Zoe goes long SunCoin at 80.00 with 10x, in isolated margin. Where does the exchange close her, about? Fees left out.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Fall to use the margin', sum: '1 ÷ 10 = 0.1' },
+          { label: 'Fall in price', sum: '80.00 × 0.1 = 8.00' },
+          { label: 'Liquidation price, about', sum: '80.00 − 8.00 = 72.00' },
+        ],
+        answer:
+          'At 10x the liquidation price is about **72.00**, and the real line is a little closer to 80.00, because the exchange keeps a small safety margin. A stop at **76.00** sits before it. A stop at **70.00** sits after it: the position would be closed first.',
+      },
+    },
+    {
+      title: 'Which stop is safe at 10x?',
+      quiz: {
+        question:
+          'Zoe’s 10x long on SunCoin is at 80.00, liquidation about 72.00. Which stop sits on the safe side?',
+        options: ['76.00', '72.00', '70.00', '65.00'],
+        correct: 0,
+        explain:
+          'A stop only helps if the price reaches it before the liquidation price. 76.00 is above 72.00, so a fall hits the stop first. 72.00 sits right on the line, and the real line is a little above it, so the position is closed first. 70.00 and 65.00 are further below: the position is closed before they matter.',
+      },
+    },
+    {
+      title: 'Match: four words',
+      quiz: {
+        format: 'match',
+        question: 'Match each word with its meaning.',
+        pairs: [
+          {
+            term: 'Total exposure',
+            meaning: 'The loss at stake if all open trades hit their stops',
+          },
+          { term: 'Ceiling', meaning: 'The most total risk you allow yourself' },
+          { term: 'Stop', meaning: 'An order that closes the trade at a level you pick' },
+          {
+            term: 'Liquidation price',
+            meaning: 'The level where the exchange closes a leveraged position',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Total exposure is the sum of the risks. The ceiling is the limit you set for that sum. The stop is the exit you choose; the liquidation price is the exit the exchange forces on you if yours comes too late.',
+      },
+    },
+  ],
+  // Your call, after the last card: a trade idea that feels very sure
+  moment: {
+    context:
+      'Zoe has three trades open: $60 at risk, 3%. Her ceiling is 5%, $100. She sees a trade idea that feels very sure and thinks of risking 10% of the account, $200, on it “just this once”. (A made-up coin, no real signal.)',
+    question: 'What does she do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Risk 10% on it, because the feeling is strong',
+      'Take it at 1% by her habit: the total becomes $80, under her ceiling',
+      'Take it with no stop, so a dip cannot hit it',
+    ],
+    correct: 1,
+    explain:
+      'A strong feeling is not a plan. At 10% the total would be $260, 13% of the account, far over her 5% ceiling. At 1% the total is $80, 4%. And with no stop, nothing ends the trade except her own watching or the liquidation price. Her 1% habit from Lesson 17 exists for the moment she feels sure.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of the trades you might hold at once. What would each risk, what is your ceiling for the total, and does each stop sit before its liquidation price?',
+  canDo: [],
+  recap: {
+    title: 'Several trades, one account',
+    points: [
+      { text: 'Open trades add up: total at risk is the sum of each risk.' },
+      { text: 'Keep the total under a ceiling you set.' },
+      { text: 'Leverage sets the margin, not the loss: the stop and the size do.' },
+      { text: 'The stop must sit before the liquidation price.' },
+    ],
+    highlight: {
+      text: 'You can now count the risk of your whole account, not one trade. Next up: Lesson 24.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 24 — Wild coins, smaller bets (chapter 7, 2026-12-19) ────────────
+// Fact-checked text note 93 (outline notes 60 with the changes of note 62). Starts from Lesson 19's
+// daily range and teaches only the new step: average it, put the stop past it, size from the gap
+// (Lesson 17's rule, a callback). Two made-up coins at 100 (CalmCoin, StormCoin); Bitcoin's real daily
+// ranges on Bybit spot (14 full UTC days, 5 to 18 December 2026, re-read from the public API on
+// 2026-12-19: mean 6.2% of the close, 2.8% to 11.8%; 11 to 13 December mean 3.2%, 14 to 18 December
+// mean 5.9%) are drawn pictures, not a chart. No practice offer: no tour fits (practice tour pending).
+
+const lessonVolatilitySizing: Lesson = {
+  id: 'lesson-volatility-sizing',
+  number: 24,
+  title: 'Wild coins, smaller bets',
+  stage: 'Risk and your account',
+  minutes: 9,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekWildCoins',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'How much a coin usually swings',
+        'Where a sensible stop goes',
+        'Why a wild coin gets a smaller size',
+        'How to re-check as the swing changes',
+      ],
+    },
+    {
+      title: 'Two weeks, two coins',
+      art: 'rangeBand',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'In Lesson 19 you measured one day: the high minus the low. Now stretch it over two weeks. Here are two made-up coins, both at 100. CalmCoin’s daily ranges are short, about 3 from low to high. StormCoin’s are tall, about 9. Same price, same days, different swing. A range does not say which way a coin went, only how far it moved.',
+    },
+    {
+      title: 'The usual swing',
+      art: 'rangeBand',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Add up the last 14 daily ranges and divide by 14. That is the [[average range|average-range]]: how far a coin usually moves in a day. It is built from the [[daily range|daily-range]] of Lesson 19. It is a usual swing, not a limit. For Bitcoin over two weeks in December 2026, the daily range averaged about 6% of the price, yet single days ran from about 3% to about 12%.',
+    },
+    {
+      title: 'Which coin swings more?',
+      quiz: {
+        question:
+          'Two made-up coins both trade at 100. Over two weeks, A’s daily ranges are mostly between 2 and 4. B’s are mostly between 7 and 11. Which coin usually swings more?',
+        options: [
+          'Coin B',
+          'Coin A, because its price is lower',
+          'Neither, because both trade at 100',
+          'It cannot be told without knowing which way each went',
+        ],
+        correct: 0,
+        explain:
+          'The range is the high minus the low, so a taller band means a wider swing. B’s ranges are about three times A’s. The price being the same does not make the swings equal, and the range ignores direction on purpose.',
+      },
+    },
+    {
+      title: 'A stop beyond the usual swing',
+      art: 'stopNoise',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 17, a [[stop-loss|stop-loss]] sits below your entry. Put it past the coin’s usual swing, so an ordinary day does not reach it. CalmCoin averages about 3, so a stop 4 away is a start. StormCoin averages about 9, so it needs one about 12 away.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a sandcastle built above the tide mark. Build inside the usual tide and the first wave takes it. Where it stops matching: tides keep a timetable, prices do not.',
+      },
+    },
+    {
+      title: 'Too tight, too wide',
+      art: 'stopNoise',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Too tight: a stop inside the usual swing is hit by an ordinary day. You leave on a normal day and pay costs each time (Lesson 19). Too wide: every coin risks more, so your size has to shrink. Past the swing is no guarantee: a wider day can still reach it, and a quick move can fill below your stop (Lesson 21). With leverage, the stop must still sit before the liquidation price (Lesson 23).',
+    },
+    {
+      title: 'Which stop fits this coin?',
+      quiz: {
+        question:
+          'You plan to buy StormCoin at 100. Its average daily range is about 9. Where does a sensible stop go?',
+        options: ['97, 3 below', '95, 5 below', '88, 12 below', '40, 60 below'],
+        correct: 2,
+        explain:
+          'A stop at 97 or 95 sits inside a usual day of 9, so ordinary movement is likely to hit it. 88 is past the usual swing. 40 is so far that a stop hit would cost 60 a coin, and Lesson 17’s rule would leave you almost no coins. Past the usual swing, but not absurdly far.',
+      },
+    },
+    {
+      title: 'Same risk, different size',
+      art: 'twoCoinSizes',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Lesson 17’s rule: size is the loss you accept divided by the stop distance. Here the gap is in dollars a coin, so the answer is coins. Take $20 of risk on each coin, both at 100. CalmCoin’s stop is 4 away, StormCoin’s 12. The wider gap splits the same $20 into fewer coins. The wilder coin gets the smaller position, and a stop hit costs about $20 on either, before fees and any fill below the stop.',
+    },
+    {
+      title: 'Math: the two sizes',
+      art: 'twoCoinSizes',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Both coins are bought at 100 with a stop below, risking $20. Fees left out.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'CalmCoin gap', sum: '100 − 96 = 4' },
+          { label: 'CalmCoin coins', sum: '20 ÷ 4 = 5' },
+          { label: 'CalmCoin money put in', sum: '5 × 100 = 500' },
+          { label: 'StormCoin gap', sum: '100 − 88 = 12' },
+          { label: 'StormCoin coins', sum: '20 ÷ 12 ≈ 1.67' },
+          { label: 'StormCoin money put in', sum: '1.67 × 100 ≈ 167' },
+        ],
+        answer:
+          'CalmCoin: **5 coins**, about **$500**. StormCoin: about **1.67 coins**, about **$167**. The same $20 is at risk, with about a third of the size.',
+      },
+    },
+    {
+      title: 'Put the steps in order',
+      quiz: {
+        format: 'order',
+        question: 'Drag the steps into the order you do them.',
+        steps: [
+          'Average the daily range over about two weeks',
+          'Put the stop past that average',
+          'Find the gap from entry to stop',
+          'Divide your dollar risk by the gap',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The stop is placed against the usual swing, so the average comes first. The gap cannot be read before the stop exists, and the size is the last step because it is the dollar risk divided by that gap (Lesson 17).',
+      },
+    },
+    {
+      title: 'The range changes',
+      art: 'quietThenWild',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A coin’s swing changes, and so does its average. Bitcoin, 11 to 13 December 2026 (a Friday and a weekend, often quieter): ranges of 3.9%, 2.9% and 2.8% of the price, about 3.2% on average. From Monday 14 to Friday 18: 6.5%, 5.7%, 6.2%, 5.9% and 5.3%, about 5.9%. A stop sized for the quiet days would sit inside the new swing. Measure again now and then, for example every week, or after a few unusually calm or wild days.',
+    },
+    {
+      title: 'Match: coin type, what you do',
+      quiz: {
+        format: 'match',
+        question: 'Match each coin to what you do.',
+        pairs: [
+          {
+            term: 'Quiet for weeks, then wild',
+            meaning: 'Measure again and resize',
+          },
+          {
+            term: 'Calm coin, short daily ranges',
+            meaning: 'A closer stop, so a larger size for the same $20',
+          },
+          {
+            term: 'Climbing day after day',
+            meaning: 'Measure the range, not the direction',
+          },
+          {
+            term: 'Wild coin, tall daily ranges',
+            meaning: 'A farther stop, so a smaller size',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The stop follows the usual swing, and the size follows the stop (Lesson 17). A coin whose swing changes needs a new measure. A steady climb says nothing about the swing: the range still counts, and the direction does not set the stop.',
+      },
+    },
+    {
+      title: 'A tight stop with a big size',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'A tempting pair: a tight stop, because it risks little a coin, and a big size to make it count. Say StormCoin at 100, stop 98, $20 risk: that allows 10 coins, a $1,000 position. But the usual day there is about 9, so the stop is inside the usual swing and gets hit often. Ten hits cost $200, plus about $2 in fees each time.',
+    },
+    {
+      title: 'Widen it, then what?',
+      quiz: {
+        question:
+          'A trader risks $20 with a stop 4 away and 5 coins. The stop keeps being hit, so she moves it to 10 away. How many coins keep her loss at $20?',
+        options: [
+          '5 coins, the same as before',
+          '2 coins',
+          '10 coins, to make up for the wider stop',
+          '1 coin',
+        ],
+        correct: 1,
+        explain:
+          'Size is the dollar risk divided by the gap: 20 ÷ 10 = 2 coins. Keeping 5 coins with a 10 gap would risk 50, two and a half times her plan. 10 coins would risk 100. One coin would risk only 10, safe but not her plan. Change the stop and the size together.',
+      },
+    },
+  ],
+  // Your call, after the last card: the stop that keeps hitting
+  moment: {
+    context:
+      'Mia buys StormCoin at 100 with a stop at 95 and 4 coins, risking about $20. Three days running the price dips past 95, her stop sells, and the price then climbs again. (Made-up coin and days.)',
+    question: 'What does she do?',
+    presenter: { who: 'tick', mood: 'thinking' },
+    options: [
+      'Take the stop off, so nothing sells',
+      'Move the stop to 88 and keep 4 coins',
+      'Move the stop to 88 and cut the size so the loss stays about $20',
+    ],
+    correct: 2,
+    explain:
+      'The dips fit a coin whose usual day is wide, so 95 was inside the usual swing. A farther stop is the fix, but with 4 coins at 88 she would risk 48, not 20. Cutting the size to match is Lesson 17’s rule. No stop leaves the loss open. Skipping the coin is the other honest choice: if the smaller size feels too small, the coin may not suit her plan. Three stops in a row also cost about $60 before fees.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of a coin you might trade. How far does it usually travel in a day, where would your stop go past that, and how many coins does your dollar risk allow?',
+  canDo: [],
+  recap: {
+    title: 'Wild coins, smaller bets',
+    points: [
+      { text: 'Coins swing by different amounts.' },
+      { text: 'Put the stop past the usual swing.' },
+      { text: 'A wilder coin gets a smaller size for the same dollar risk.' },
+      { text: 'Measure again as the swing changes.' },
+    ],
+    highlight: {
+      text: 'You can now size a trade for how wild the coin is. Next up: Lesson 25.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 25 — Many bets, one storm (chapter 7, 2026-12-19) ────────────────
+// Fact-checked text note 94 (outline notes 60 with the changes of note 62). Owns correlation, what a
+// stablecoin share does and does not do, correlated trades counting as one (Lesson 23's total), the
+// drift of a mix, and the brakes for a bad day and week. Sizing is Lesson 17's (callback only). The 50 / 30 /
+// 20 mix is made up (Zoe, $1,000); the red week is real: all nine of our markets, Bybit spot daily
+// closes, 29 July to 5 August 2024 (BTC −19.1% to LINK −29.9%), drawn to scale, not a chart. No practice
+// offer: no tour fits (practice tour pending). The two limits (2% a day, 4% a week) are "an example, not
+// advice": no source was found for them.
+
+const lessonSpreadRisk: Lesson = {
+  id: 'lesson-spread-risk',
+  number: 25,
+  title: 'Many bets, one storm',
+  stage: 'Risk and your account',
+  minutes: 9,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekSpreadRisk',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'Why coins often fall at the same time',
+        'How spreading risk really works',
+        'What a stablecoin share does for you',
+        'Limits for a bad week',
+      ],
+    },
+    {
+      title: 'One red week, nine coins',
+      art: 'sameWeek',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Look back at the week to 5 August 2024. In Lesson 1, Bitcoin fell about 19% and Solana about 29%. The picture shows all nine of our markets. Every one fell, from about 19% to about 30%. They did not fall by the same amount, but they fell the same way. Holding many coins that week still meant a loss on every one of them.',
+    },
+    {
+      title: 'Moving together',
+      art: 'togetherApart',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Two coins that tend to rise and fall at the same time are [[correlated|correlation]]. Lesson 16’s eggs in two baskets help when one basket breaks. Coins that move together break together.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as two boats tied to one rope. When one boat is pulled, the other is pulled too. Where it stops matching: a rope pulls both equally, while coins follow each other only roughly.',
+      },
+    },
+    {
+      title: 'Storms pull coins together',
+      art: 'sameWeek',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'On a calm day, coins often move for their own reasons. In a sell-off (many people selling at once, whatever they hold), coins that moved apart often move closer. Reports on past crypto falls found prices moving closer together. Often is not always, and the size of the effect changes with the period, so we give no figure.',
+    },
+    {
+      title: 'A stablecoin cushion',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A share in a [[stablecoin]] such as USDC lowers the swing of the whole mix, because it aims to stay at $1, its peg. It has its own risks (Lesson 6): USDC fell to about 87 cents for a weekend in March 2023. In our app the cushion also pays no interest. A bigger share means a smaller fall and a smaller gain. There is no right size.',
+    },
+    {
+      title: 'Which holding really spreads it?',
+      quiz: {
+        question:
+          'A storm hits the whole market. Zoe holds $1,000. Which mix gives her the most cushion?',
+        options: [
+          'Five different coins, $200 each',
+          'Ten different coins, $100 each',
+          'Five coins, each bought in a different week',
+          'Half in five coins, half in a stablecoin',
+        ],
+        correct: 3,
+        explain:
+          'A storm tends to pull many coins down together, so more coins alone do not remove the fall: the first three mixes can all drop at once. A share in a stablecoin is built to hold its price, so it should not take part in the fall, as long as it holds its peg (Lesson 6). A cushion is not a guarantee: it cuts the loss, it does not stop it.',
+      },
+    },
+    {
+      title: 'Match: kind of holding, how it behaves',
+      quiz: {
+        format: 'match',
+        question: 'Match each kind of holding with how it behaves.',
+        pairs: [
+          { term: 'A smaller coin', meaning: 'Often swings harder, up and down' },
+          { term: 'A stablecoin', meaning: 'Aims to hold about $1, and has its own risks' },
+          { term: 'A large coin', meaning: 'Swings, and usually falls in a market fall' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Smaller coins often swing more than larger ones (Lesson 1), and a large coin still usually falls in a market fall (Lesson 4). A stablecoin aims to stay at one dollar, and Lesson 6 showed it can slip off its peg.',
+      },
+    },
+    {
+      title: 'Math: a bad day for the mix',
+      art: 'mixBars',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Zoe’s $1,000 is 50% a large coin, 30% a smaller coin, 20% a stablecoin. On a bad day they fall 10%, 20% and 0%. Fees left out.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Large coin part', sum: '0.50 × 0.10 = 0.05' },
+          { label: 'Smaller coin part', sum: '0.30 × 0.20 = 0.06' },
+          { label: 'Stablecoin part', sum: '0.20 × 0 = 0' },
+          { label: 'Add the parts', sum: '0.05 + 0.06 + 0 = 0.11' },
+          { label: 'Loss in dollars', sum: '1,000 × 0.11 = 110' },
+        ],
+        answer:
+          'The mix lost **11%**, which is **$110**. Each coin counts by its share, so the plain average of the three moves (10%) is not the answer.',
+      },
+    },
+    {
+      title: 'What did the portfolio lose?',
+      quiz: {
+        question:
+          'Same mix, a different bad day. The large coin (50%) falls 10%, the smaller coin (30%) falls 30%, the stablecoin (20%) stays flat. What did the $1,000 lose?',
+        options: [
+          '13.3%, the plain average of 10%, 30% and 0%',
+          '14%, which is $140',
+          '30%, because the worst coin fell 30%',
+          '40%, the sum of 10% and 30%',
+        ],
+        correct: 1,
+        explain:
+          'Each move counts by its share: 0.50 × 0.10 = 0.05 and 0.30 × 0.30 = 0.09, so 0.05 + 0.09 + 0 = 0.14, or $140. The plain average ignores that the coins are held in different amounts. The worst coin is only 30% of the money, and the sum of the moves ignores the shares too.',
+      },
+    },
+    {
+      title: 'Moving together is one bet',
+      art: 'threeTrades',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Lesson 23 added up the risk of open trades. Say Zoe has three, each risking $20 (Lesson 17). If the coins move apart, one stop may be hit: $20 lost. If they fall together, all three can be hit in a day: $60, or a little more (Lesson 21). Lesson 23’s sum already counts all three. What this adds: coins that move together are one bet, not three small ones. Keep that $60 inside your ceiling.',
+    },
+    {
+      title: 'Pick the two that lower risk',
+      quiz: {
+        format: 'pick',
+        question: 'Which two choices cut what a market-wide fall can cost you? Pick two.',
+        tiles: [
+          {
+            label: 'Add a second coin that has risen with the first for weeks',
+            icon: 'link',
+            right: false,
+          },
+          { label: 'Keep part of the money in a stablecoin', icon: 'safe', right: true },
+          {
+            label: 'Keep each trade’s risk small',
+            icon: 'calm',
+            right: true,
+          },
+          {
+            label: 'Buy more of the coin that fell, so the average price drops',
+            icon: 'repeat',
+            right: false,
+          },
+          {
+            label: 'Put a bigger share in the smallest coin, since it swings most',
+            icon: 'lightning',
+            right: false,
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A stablecoin share holds back part of the money from the fall, and small risks keep one storm from taking more than you planned. A second coin that moves with the first adds a second bet on the same storm, buying more of what fell adds to the loss if the fall continues, and a bigger share in the smallest coin makes the swings bigger.',
+      },
+    },
+    {
+      title: 'The mix drifts',
+      art: 'driftPie',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Say the smaller coin doubles: $300 becomes $600. Zoe now holds $500, $600 and $200: $1,300. The smaller coin is about 46% of the money, not 30%, so one storm can hurt more. [[Rebalancing|rebalancing]] means selling some of what grew to bring the shares back. To bring it back to 30% of the $1,300, she sells $210 and keeps the cash. Our spot fee of 0.1% costs $0.21 on that sale. Selling a part is called trimming.',
+    },
+    {
+      title: 'Trim or hold?',
+      quiz: {
+        question: 'The smaller coin has doubled and is now about 46% of Zoe’s money. What is true?',
+        options: [
+          'Trimming costs a small fee on each trade, and holding leaves a bigger share at risk, so each is a choice',
+          'Trimming removes all her risk',
+          'She should hold, because the coin is winning',
+          'She should trim, because the app asks her to',
+        ],
+        correct: 0,
+        explain:
+          'Trading on spot costs the 0.1% fee, which is small but real, and a larger share in one coin means a bigger hit from its storm. Neither choice is a rule: the plan Zoe wrote decides, such as “I check the shares every month and trim past 40%”. Our app never closes a spot holding because a share grew.',
+      },
+    },
+    {
+      title: 'Brakes for a bad week',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A stop-loss limits one trade. A bad week needs its own limits: a loss for the day and for the week, written before you start. For example, 2% a day and 4% a week: an example, not advice. At the limit, stop and review. Our app will not stop you: the brake is your rule. Lesson 15 showed that a loss and the gain to repair it differ in size.',
+    },
+  ],
+  // Your call, after the last card: the urge to double up
+  moment: {
+    context:
+      'Lena, made up, lost 6% of her account this week on trades in coins that moved together. She feels the quickest way back is to double her size tomorrow.',
+    question: 'What does she do?',
+    presenter: { who: 'tick', mood: 'thinking' },
+    options: [
+      'Double her size, so one good day repairs the week',
+      'Switch to a wilder coin, so the gain comes faster',
+      'Stop trading, review the trades, and keep her size',
+      'Remove her stops so the trades have room',
+    ],
+    correct: 2,
+    explain:
+      'A bigger size makes the next loss bigger too, and a wilder coin or no stops does the same. A loss and the gain to repair it are not the same size (Lesson 15): after a 20% loss you need 25%. Hurry is when mistakes grow. Stopping to review is a plan, not a defeat. The risk per trade she set with Lesson 17 does not change because she is behind.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of the coins you hold or plan to trade. Which of them would fall together in a storm, and what limit for a bad day and a bad week will you write down?',
+  canDo: [],
+  recap: {
+    title: 'Many bets, one storm',
+    points: [
+      { text: 'Coins often fall together, most in a storm.' },
+      { text: 'A stablecoin share cushions, with its own risks.' },
+      { text: 'Coins that move together are one bet, not several.' },
+      { text: 'A bad week gets a brake, never a bigger bet.' },
+    ],
+    highlight: {
+      text: 'You can now tell how much spreading really protects, and write limits for a bad day and a bad week. Next up: the chapter check.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -6174,6 +6855,9 @@ export const LESSONS: readonly Lesson[] = [
   lessonChainReaction,
   lessonStopOrders,
   lessonOrderPlan,
+  lessonTotalExposure,
+  lessonVolatilitySizing,
+  lessonSpreadRisk,
 ];
 
 export function getLesson(id: LessonId): Lesson {

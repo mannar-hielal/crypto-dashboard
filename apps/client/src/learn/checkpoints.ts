@@ -17,6 +17,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch4',
   'checkpoint-ch5',
   'checkpoint-ch6',
+  'checkpoint-ch7',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -868,6 +869,148 @@ const checkpointCh6: Checkpoint = {
   ],
 };
 
+// Chapter 7's checkpoint (owner 2026-12-19, note 113 of the topic notes, fact checked): ten
+// multiple-choice questions across Lessons 23 to 25; pass at eight, as the others. Each question
+// stands alone.
+const checkpointCh7: Checkpoint = {
+  id: 'checkpoint-ch7',
+  title: 'Checkpoint: risk and your account',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'Two trades are open on a $4,000 account. One risks $30 and the other $50. What is the total at risk?',
+      options: [
+        '$30, which is 0.75% of the account',
+        '$50, which is 1.25% of the account',
+        '$80, which is 2% of the account',
+        '$80, which is 20% of the account',
+      ],
+      correct: 2,
+      explain:
+        'Add the risks: 30 + 50 = 80. Then compare with the account: 80 ÷ 4,000 = 0.02, so 2%. Only the loss the stops allow is at risk, not the whole account.',
+      taughtIn: { kind: 'lesson', id: 'lesson-total-exposure' },
+    },
+    {
+      question:
+        'A $3,000 account has a ceiling of 5% for total risk, and $90 is at risk already. How much more risk fits under the ceiling?',
+      options: ['$60', '$90', '$150', '$240'],
+      correct: 0,
+      explain:
+        'The ceiling is 5% of 3,000 = $150. Take away what is at risk: 150 − 90 = $60. A ceiling is a rule of thumb you set, not a law.',
+      taughtIn: { kind: 'lesson', id: 'lesson-total-exposure' },
+    },
+    {
+      question:
+        'Two traders open the same size with the stop at the same price, one at 2x and one at 10x. Fees aside, what is true?',
+      options: [
+        'The 10x trade loses five times as much at the stop',
+        'Both lose about the same at the stop, and the 10x trade locks less cash',
+        'The 2x trade loses more, because it locks more cash',
+        'Leverage changes nothing, not even the liquidation price',
+      ],
+      correct: 1,
+      explain:
+        'Leverage sets the margin, the cash locked. The stop and the size set the loss. Leverage does move the liquidation price, which is why the stop has to be checked against it.',
+      taughtIn: { kind: 'lesson', id: 'lesson-total-exposure' },
+    },
+    {
+      question:
+        'A perpetual long has its stop below the estimated liquidation price. What is the risk?',
+      options: [
+        'Nothing: the stop always acts first',
+        'The stop turns into a limit order at the entry',
+        'The order form will not accept the order',
+        'The exchange may close the position at the liquidation price before the price reaches the stop',
+      ],
+      correct: 3,
+      explain:
+        'The stop must sit between the entry and the liquidation price. A stop on the far side never gets the chance to act. The order form shows an Est. liq. price to check against, in either margin mode.',
+      taughtIn: { kind: 'lesson', id: 'lesson-total-exposure' },
+    },
+    {
+      question: 'A coin’s average range is 6. What does that number tell you?',
+      options: [
+        'Which way the coin will move next',
+        'The most the coin can move in a day',
+        'How far the coin usually travels in a day, from low to high',
+        'The price where a stop belongs',
+      ],
+      correct: 2,
+      explain:
+        'The average range is the daily high minus low, averaged over about two weeks. It is a usual swing, not a limit and not a direction, so a wider day can still come.',
+      taughtIn: { kind: 'lesson', id: 'lesson-volatility-sizing' },
+    },
+    {
+      question:
+        'You plan to buy a coin at 50 whose average daily range is about 6. Which stop gives an ordinary day room?',
+      options: [
+        '42, which is 8 below',
+        '48, which is 2 below',
+        '46, which is 4 below',
+        '20, which is 30 below',
+      ],
+      correct: 0,
+      explain:
+        'A stop inside the usual swing is hit by an ordinary day. 42 is past it. 20 is so far that a hit would cost 30 a coin, and the size would shrink to almost nothing.',
+      taughtIn: { kind: 'lesson', id: 'lesson-volatility-sizing' },
+    },
+    {
+      question:
+        'You risk $30 on each of two coins. The calm coin has a stop 3 away, so 10 coins. The wilder coin needs a stop 15 away. How many coins?',
+      options: ['5 coins', '10 coins', '15 coins', '2 coins'],
+      correct: 3,
+      explain:
+        'Size is the dollar risk divided by the gap: 30 ÷ 15 = 2 coins. The wilder coin gets the smaller size for the same $30 at risk.',
+      taughtIn: { kind: 'lesson', id: 'lesson-volatility-sizing' },
+    },
+    {
+      question:
+        'A trader holds ten different coins, and a sell-off hits the whole market. Why can all ten still fall?',
+      options: [
+        'Exchanges sell every coin together at a set time',
+        'In a storm, coins tend to move closer together, so many coins is not much cushion',
+        'Stops stop working in a storm',
+        'Ten coins is too few to count as spread',
+      ],
+      correct: 1,
+      explain:
+        'Correlated coins tend to rise and fall together, most in a storm. Spreading helps less than it seems, and a share held in a stablecoin is the part that aims to stay out of the fall.',
+      taughtIn: { kind: 'lesson', id: 'lesson-spread-risk' },
+    },
+    {
+      question:
+        'A $2,000 mix holds $500 in a stablecoin that stays flat and $1,500 in coins that fall 20% on a bad day. What does it lose?',
+      options: [
+        '$400, which is 20% of the mix',
+        '$500, the stablecoin share',
+        '$300, which is 15% of the mix',
+        '$100, which is 5% of the mix',
+      ],
+      correct: 2,
+      explain:
+        'Each part counts by its share: 1,500 × 0.20 = 300, and 300 ÷ 2,000 = 0.15. The loss is not 20%, because a quarter of the money did not fall, as long as the stablecoin holds its peg.',
+      taughtIn: { kind: 'lesson', id: 'lesson-spread-risk' },
+    },
+    {
+      question:
+        'Your written limit is 2% of the account for a day, and you hit it by lunch. What does the plan say?',
+      options: [
+        'Stop for the day and review the trades',
+        'Double the size, to be back at zero by the evening',
+        'Move to a wilder coin that can recover faster',
+        'Take off the stops so the trades have room',
+      ],
+      correct: 0,
+      explain:
+        'A brake is a rule written before you start. A bigger size, a wilder coin or no stops all make the next loss bigger. Stopping to review is a plan, not a defeat.',
+      taughtIn: { kind: 'lesson', id: 'lesson-spread-risk' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -875,6 +1018,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh4,
   checkpointCh5,
   checkpointCh6,
+  checkpointCh7,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

@@ -5347,6 +5347,434 @@ const PeekOrderPlan = peek([
   { Icon: CursorClick, line1: 'Plan', line2: 'and buy' },
 ]);
 
+// ─── Chapter 7, Lesson 23: several trades, one account (2026-12-19, UX role) ───
+// Zoe's three trades at $20 each on $2,000, and SunCoin at 80.00 (made up) with its stop and its
+// liquidation line. Flat shapes in the Lesson 21 style; amber marks the stop and what the card points at.
+
+/** Three open trades of $20 each: the account feels all three at once */
+function ThreeTrades() {
+  const boxes = [96, 170, 244];
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        Zoe’s account: $2,000
+      </Say>
+      {boxes.map((x, i) => (
+        <g key={x}>
+          <rect x={x} y="28" width="68" height="46" rx="6" className={styles.panel} />
+          <Say x={x + 34} y={48} tone="white">
+            {`Trade ${i + 1}`}
+          </Say>
+          <Say x={x + 34} y={65} tone="amber">
+            risks $20
+          </Say>
+        </g>
+      ))}
+      <Say x={202} y={100} tone="white">
+        3 × $20 = $60 at risk
+      </Say>
+      <Say x={202} y={118} tone="muted">
+        3% of the account
+      </Say>
+      <Say x={202} y={146} tone="amber">
+        the account feels all three at once
+      </Say>
+    </>
+  );
+}
+
+/** Entry 80.00, a stop at 76.00 and the liquidation line near 72.00: the stop must sit first */
+function LiqBeyondStop() {
+  return (
+    <>
+      <g className={styles.white}>
+        <line x1="96" x2="296" y1="38" y2="38" className={styles.priceLine} />
+      </g>
+      <Say x={160} y={30} tone="white">
+        SunCoin 80.00, 10x long
+      </Say>
+      <g className={styles.amber}>
+        <line x1="96" x2="296" y1="72" y2="72" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={148} y={64} tone="amber">
+        stop 76.00
+      </Say>
+      <g className={styles.down}>
+        <line x1="96" x2="296" y1="106" y2="106" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={176} y={98} tone="down">
+        liquidation about 72.00
+      </Say>
+      <Say x={202} y={130} tone="muted">
+        a stop at 70.00 comes too late
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        the stop must sit before the liquidation
+      </Say>
+    </>
+  );
+}
+
+const PeekExposure = peek([
+  { Icon: Stack, line1: 'Trades', line2: 'add up' },
+  { Icon: Target, line1: 'Total', line2: 'at risk' },
+  { Icon: Warning, line1: 'Stop vs', line2: 'liq. price' },
+  { Icon: ListChecks, line1: 'Cut', line2: 'back' },
+]);
+
+// ─── Chapter 7, Lesson 24: wild coins, smaller bets (2026-12-19, UX role) ───
+// Two made-up coins at 100 (CalmCoin, StormCoin) and Bitcoin's real daily ranges from Bybit spot (14
+// full UTC days, 5 to 18 December 2026, drawn to scale). Flat shapes in the Lesson 23 style; amber marks
+// the stop and what the card points at.
+
+/** Two weeks of daily bands for two made-up coins at 100: about 3 tall against about 9 tall */
+function RangeBand() {
+  const calm = [12, 14, 10, 14, 12];
+  const storm = [34, 38, 30, 40, 34];
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        two weeks of daily bands, both coins at 100
+      </Say>
+      {calm.map((h, i) => (
+        <rect
+          key={`c${i}`}
+          x={120 + i * 16}
+          y={80 - h / 2}
+          width="8"
+          height={h}
+          rx="2"
+          className={styles.panel}
+        />
+      ))}
+      {storm.map((h, i) => (
+        <rect
+          key={`s${i}`}
+          x={224 + i * 16}
+          y={80 - h / 2}
+          width="8"
+          height={h}
+          rx="2"
+          className={styles.amberFill}
+        />
+      ))}
+      <Say x={148} y={126} tone="white">
+        CalmCoin
+      </Say>
+      <Say x={148} y={142} tone="muted">
+        about 3 a day
+      </Say>
+      <Say x={252} y={126} tone="white">
+        StormCoin
+      </Say>
+      <Say x={252} y={142} tone="muted">
+        about 9 a day
+      </Say>
+    </>
+  );
+}
+
+/** A stop at 95 sits inside StormCoin's usual 9-wide day; a stop at 88 sits past it */
+function StopNoise() {
+  return (
+    <>
+      <Say x={202} y={14} tone="muted">
+        StormCoin, a usual day about 9
+      </Say>
+      <rect x="110" y="30" width="180" height="36" rx="4" className={styles.panel} />
+      <g className={styles.white}>
+        <line x1="110" x2="290" y1="30" y2="30" className={styles.priceLine} />
+      </g>
+      <Say x={142} y={24} tone="white">
+        entry 100
+      </Say>
+      <g className={styles.down}>
+        <line x1="110" x2="290" y1="52" y2="52" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={202} y={47} tone="down">
+        stop 95: inside the noise
+      </Say>
+      <g className={styles.amber}>
+        <line x1="110" x2="290" y1="78" y2="78" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={202} y={93} tone="amber">
+        stop 88: past the noise
+      </Say>
+      <Say x={202} y={122} tone="muted">
+        the shaded band is a usual day
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        an ordinary day should not reach the stop
+      </Say>
+    </>
+  );
+}
+
+/** The same $20 at risk on each coin: 5 coins ($500) at a gap of 4, 1.67 coins ($167) at a gap of 12 */
+function TwoCoinSizes() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        the same $20 at risk, both coins at 100
+      </Say>
+      <rect x="122" y="40" width="56" height="76" rx="4" className={styles.panel} />
+      <Say x={150} y={34} tone="white">
+        5 coins
+      </Say>
+      <Say x={150} y={130} tone="white">
+        CalmCoin: gap 4
+      </Say>
+      <rect x="226" y="93" width="56" height="23" rx="4" className={styles.amberFill} />
+      <Say x={254} y={87} tone="white">
+        1.67 coins
+      </Say>
+      <Say x={254} y={130} tone="white">
+        StormCoin: gap 12
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        the wilder coin gets the smaller size
+      </Say>
+    </>
+  );
+}
+
+/** Bitcoin's real daily ranges on Bybit spot, a quiet stretch then a wilder week, drawn to scale */
+function QuietThenWild() {
+  const quiet = [3.9, 2.9, 2.8];
+  const wild = [6.5, 5.7, 6.2, 5.9, 5.3];
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        Bitcoin daily range, share of the close
+      </Say>
+      {quiet.map((p, i) => (
+        <rect
+          key={`q${i}`}
+          x={100 + i * 18}
+          y={112 - p * 8}
+          width="12"
+          height={p * 8}
+          rx="2"
+          className={styles.panel}
+        />
+      ))}
+      {wild.map((p, i) => (
+        <rect
+          key={`w${i}`}
+          x={176 + i * 18}
+          y={112 - p * 8}
+          width="12"
+          height={p * 8}
+          rx="2"
+          className={styles.amberFill}
+        />
+      ))}
+      <Say x={124} y={130} tone="white">
+        11 to 13 Dec
+      </Say>
+      <Say x={124} y={146} tone="muted">
+        about 3.2%
+      </Say>
+      <Say x={218} y={130} tone="white">
+        14 to 18 Dec
+      </Say>
+      <Say x={218} y={146} tone="amber">
+        about 5.9%
+      </Say>
+    </>
+  );
+}
+
+const PeekWildCoins = peek([
+  { Icon: Waves, line1: 'Swings', line2: 'differ' },
+  { Icon: ShieldCheck, line1: 'Stop past', line2: 'the noise' },
+  { Icon: Coins, line1: 'Wilder,', line2: 'smaller' },
+  { Icon: Eye, line1: 'Re-check', line2: 'it' },
+]);
+
+// ─── Chapter 7, Lesson 25: many bets, one storm (2026-12-19, UX role) ───
+// The red week of 29 July to 5 August 2024 (all nine of our markets, Bybit spot daily closes, drawn to
+// scale), two ways two coins can move, Zoe's 50 / 30 / 20 mix (made up) and the same mix after one coin
+// doubled. Flat shapes in the Lesson 24 style; amber marks what the card points at.
+
+/** Nine bars, one per market, every one down: the change from 29 July to 5 August 2024 */
+function SameWeek() {
+  const rows: readonly [string, number][] = [
+    ['BTC', 19.1],
+    ['BNB', 19.1],
+    ['XRP', 18.8],
+    ['ADA', 22.6],
+    ['DOGE', 26.5],
+    ['ETH', 27.1],
+    ['AVAX', 27.6],
+    ['SOL', 28.9],
+    ['LINK', 29.9],
+  ];
+  return (
+    <>
+      <Say x={202} y={12} tone="muted">
+        change from 29 July to 5 August 2024
+      </Say>
+      {rows.map(([name, pct], i) => {
+        const y = 22 + i * 15;
+        return (
+          <g key={name}>
+            <text x="124" y={y + 9} textAnchor="end" className={`${styles.small} ${styles.white}`}>
+              {name}
+            </text>
+            <rect
+              x="130"
+              y={y}
+              width={pct * 4}
+              height="10"
+              rx="2"
+              className={`${styles.down} ${styles.body}`}
+            />
+            <text
+              x={134 + pct * 4}
+              y={y + 9}
+              textAnchor="start"
+              className={`${styles.small} ${styles.muted}`}
+            >
+              {`−${pct}%`}
+            </text>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+/** Two coins that move together (left) and two that move apart (right) */
+function TogetherApart() {
+  return (
+    <>
+      <Say x={146} y={22} tone="amber">
+        together
+      </Say>
+      <g className={styles.white}>
+        <path d="M100 70 L124 50 L148 76 L172 56" className={styles.stroke} />
+      </g>
+      <g className={styles.amber}>
+        <path d="M100 84 L124 64 L148 90 L172 70" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={146} y={116} tone="muted">
+        two boats, one rope
+      </Say>
+      <Say x={262} y={22} tone="muted">
+        apart
+      </Say>
+      <g className={styles.white}>
+        <path d="M216 76 L240 56 L264 70 L288 50" className={styles.stroke} />
+      </g>
+      <g className={styles.amber}>
+        <path d="M216 56 L240 76 L264 60 L288 82" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={202} y={146} tone="amber">
+        many coins can still be one bet
+      </Say>
+    </>
+  );
+}
+
+/** Zoe's $1,000 as one bar of 50 / 30 / 20, a bad day's falls under each part, and the loss */
+function MixBars() {
+  return (
+    <>
+      <Say x={146} y={22} tone="white">
+        large coin
+      </Say>
+      <Say x={226} y={22} tone="white">
+        smaller
+      </Say>
+      <Say x={276} y={22} tone="white">
+        stable
+      </Say>
+      <rect x="96" y="30" width="100" height="26" rx="4" className={styles.panel} />
+      <rect x="196" y="30" width="60" height="26" rx="4" className={styles.amberFill} />
+      <rect x="256" y="30" width="40" height="26" rx="4" className={styles.coolFill} />
+      <Say x={146} y={48} tone="white">
+        50%
+      </Say>
+      <text x="226" y="48" textAnchor="middle" className={styles.chipText}>
+        30%
+      </text>
+      <Say x={276} y={48} tone="white">
+        20%
+      </Say>
+      <Say x={202} y={78} tone="muted">
+        a bad day
+      </Say>
+      <Say x={146} y={96} tone="down">
+        −10%
+      </Say>
+      <Say x={226} y={96} tone="down">
+        −20%
+      </Say>
+      <Say x={276} y={96} tone="muted">
+        0%
+      </Say>
+      <Say x={202} y={126} tone="white">
+        the mix loses 11%
+      </Say>
+      <Say x={202} y={146} tone="amber">
+        $1,000 × 0.11 = $110
+      </Say>
+    </>
+  );
+}
+
+/** The same mix before and after the smaller coin doubled: 50 / 30 / 20 of $1,000, then about 38 / 46 / 15 of $1,300 */
+function DriftPie() {
+  return (
+    <>
+      <Say x={202} y={14} tone="muted">
+        the smaller coin doubles
+      </Say>
+      <Say x={202} y={32} tone="white">
+        before: $1,000
+      </Say>
+      <rect x="96" y="38" width="100" height="22" rx="4" className={styles.panel} />
+      <rect x="196" y="38" width="60" height="22" rx="4" className={styles.amberFill} />
+      <rect x="256" y="38" width="40" height="22" rx="4" className={styles.coolFill} />
+      <Say x={146} y={54} tone="white">
+        50%
+      </Say>
+      <text x="226" y="54" textAnchor="middle" className={styles.chipText}>
+        30%
+      </text>
+      <Say x={276} y={54} tone="white">
+        20%
+      </Say>
+      <Say x={202} y={84} tone="white">
+        after: $1,300
+      </Say>
+      <rect x="96" y="90" width="77" height="22" rx="4" className={styles.panel} />
+      <rect x="173" y="90" width="92" height="22" rx="4" className={styles.amberFill} />
+      <rect x="265" y="90" width="31" height="22" rx="4" className={styles.coolFill} />
+      <Say x={134} y={106} tone="white">
+        $500
+      </Say>
+      <text x="219" y="106" textAnchor="middle" className={styles.chipText}>
+        $600
+      </text>
+      <Say x={280} y={106} tone="white">
+        $200
+      </Say>
+      <Say x={202} y={140} tone="amber">
+        the smaller coin is now about 46%
+      </Say>
+    </>
+  );
+}
+
+const PeekSpreadRisk = peek([
+  { Icon: Waves, line1: 'Coins fall', line2: 'alone?' },
+  { Icon: ChartPieSlice, line1: 'Spread', line2: 'your risk' },
+  { Icon: ShieldCheck, line1: 'Stable', line2: 'cushion' },
+  { Icon: HandPalm, line1: 'Brakes', line2: 'for a week' },
+]);
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -5515,6 +5943,19 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   exitPair: ExitPair,
   staleOrder: StaleOrder,
   peekOrderPlan: PeekOrderPlan,
+  threeTrades: ThreeTrades,
+  liqBeyondStop: LiqBeyondStop,
+  peekExposure: PeekExposure,
+  rangeBand: RangeBand,
+  stopNoise: StopNoise,
+  twoCoinSizes: TwoCoinSizes,
+  quietThenWild: QuietThenWild,
+  peekWildCoins: PeekWildCoins,
+  sameWeek: SameWeek,
+  togetherApart: TogetherApart,
+  mixBars: MixBars,
+  driftPie: DriftPie,
+  peekSpreadRisk: PeekSpreadRisk,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

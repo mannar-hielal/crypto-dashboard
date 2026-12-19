@@ -240,7 +240,10 @@ describe('lessons', () => {
           lesson.id === 'lesson-quiet-hours' ||
           lesson.id === 'lesson-chain-reaction' ||
           lesson.id === 'lesson-stop-orders' ||
-          lesson.id === 'lesson-order-plan'
+          lesson.id === 'lesson-order-plan' ||
+          lesson.id === 'lesson-total-exposure' ||
+          lesson.id === 'lesson-volatility-sizing' ||
+          lesson.id === 'lesson-spread-risk'
         ) {
           expect([lesson.tour, lesson.tryWidget, lesson.tryIntro]).toEqual([
             undefined,
@@ -349,6 +352,9 @@ describe('lessons', () => {
       ['lesson-chain-reaction', 20, 'When selling feeds selling'],
       ['lesson-stop-orders', 21, 'A trigger, not a price'],
       ['lesson-order-plan', 22, 'In, out with a gain, out with a loss'],
+      ['lesson-total-exposure', 23, 'Several trades, one account'],
+      ['lesson-volatility-sizing', 24, 'Wild coins, smaller bets'],
+      ['lesson-spread-risk', 25, 'Many bets, one storm'],
     ]);
   });
 
@@ -480,6 +486,10 @@ describe('lessons', () => {
       'Math: where a 5% stop sits',
       'Math: a real-exchange case',
       'Math: 2 to 1',
+      'Math: total at risk',
+      'Math: is the liquidation past the stop?',
+      'Math: the two sizes',
+      'Math: a bad day for the mix',
     ]);
   });
 

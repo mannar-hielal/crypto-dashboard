@@ -96,6 +96,13 @@ export const CONCEPT_IDS = [
   'take-profit',
   'risk-reward',
   'oco-pair',
+  // Chapter 7, Lesson 23 (2026-12-19)
+  'total-exposure',
+  // Chapter 7, Lesson 24 (2026-12-19)
+  'average-range',
+  // Chapter 7, Lesson 25 (2026-12-19)
+  'correlation',
+  'rebalancing',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -577,6 +584,37 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Linked exits (OCO)',
     peek: 'A take-profit and a stop-loss placed together on the same coins: when one fires, the other is cancelled.',
     think: 'one parcel and two doors.',
+    access: FREE,
+  },
+  {
+    id: 'total-exposure',
+    term: 'Total exposure',
+    peek: 'The loss you would take if every open trade hit its stop: the sum of what each trade risks. Some places use the word for the full value of the positions; here it means the loss at stake.',
+    think:
+      'a bag you fill during the day: each trade drops a stone in, and the bag has a weight limit.',
+    access: FREE,
+  },
+  {
+    id: 'average-range',
+    term: 'Average range',
+    peek: 'How far a coin usually travels in a day: the daily ranges of about two weeks, added and divided. It is a usual swing, not a limit.',
+    think: 'a walker’s usual stride: some days longer, but about this far.',
+    access: FREE,
+  },
+  {
+    id: 'correlation',
+    term: 'Correlation',
+    peek: 'How closely two prices move together. Coins that rise and fall at the same time are correlated.',
+    think:
+      'two boats tied to one rope. When the tide pulls one, it pulls the other. Where it stops matching: a rope pulls both equally, while coins follow each other only roughly.',
+    access: FREE,
+  },
+  {
+    id: 'rebalancing',
+    term: 'Rebalancing',
+    peek: 'Selling some of what grew and buying what shrank, to bring a mix back to the shares you chose. On spot each trade pays a fee.',
+    think:
+      'trimming a hedge that grew unevenly. Where it stops matching: a hedge grows back for free, while a trim costs a fee.',
     access: FREE,
   },
 ];
