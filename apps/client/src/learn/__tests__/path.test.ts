@@ -48,7 +48,7 @@ describe('pathState', () => {
       'open',
     ]);
     expect(view.chapters[0].done).toBe(1);
-    expect(view.percent).toBe(6);
+    expect(view.percent).toBe(5);
   });
 
   it('should let a tour skipped on a phone stop blocking the path, without counting it as done', () => {
@@ -67,7 +67,7 @@ describe('pathState', () => {
       'current',
       'open',
     ]);
-    expect(view.percent).toBe(17);
+    expect(view.percent).toBe(14);
   });
 
   it('should keep Sell locked until Buy is done, then make it the next step (owner 2026-11-17)', () => {
@@ -124,7 +124,7 @@ describe('pathState', () => {
     expect(view.chapters[0].done).toBe(1);
     // Passing the checkpoint opens chapter 2: its first lesson is the next step (owner 2026-11-19)
     expect(view.current).toBe('lesson:lesson-coins');
-    expect(view.percent).toBe(6);
+    expect(view.percent).toBe(5);
   });
 
   it('should keep a chapter that is coming soon inert', () => {
@@ -167,7 +167,7 @@ describe('pathState', () => {
     expect(opened.nodes.at(-1)).toMatchObject({ key: 'checkpoint:checkpoint-ch2', state: 'open' });
   });
 
-  it('should open chapter 3 on chapter 2’s checkpoint, its unwritten stops coming soon (2026-11-30)', () => {
+  it('should open chapter 3 on chapter 2’s checkpoint, with “Name your price” after Lesson 13 (2026-12-19)', () => {
     const locked = pathState({ ...empty(), checkpoints: { 'checkpoint-ch1': true } }).chapters[2];
     expect(locked.locked).toBe(true);
     const view = pathState({
@@ -183,14 +183,14 @@ describe('pathState', () => {
       'lesson:lesson-first-buy',
       'lesson:lesson-pairs',
       'lesson:lesson-order-book',
+      'lesson:lesson-orders',
+      'tour:name-your-price',
+      'lesson:lesson-slippage',
+      'checkpoint:checkpoint-ch3',
     ]);
     expect(three.locked).toBe(false);
-    expect((three.chapter as Chapter & { status: 'open' }).soon?.map((n) => n.title)).toEqual([
-      'Now, or at your price?',
-      'Name your price',
-      'The price you saw, the price you got',
-      'Checkpoint: pairs, orders and prices',
-    ]);
+    // Nothing in it is still to write
+    expect((three.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
   });
 
   it('should count a chapter’s unwritten stops after its built ones, for the zig-zag', () => {
@@ -262,8 +262,9 @@ describe('the map', () => {
     for (const c of CHAPTERS) {
       if (c.status !== 'open') continue;
       // A chapter built lesson by lesson ends on its checkpoint among the titles still to write
+      // (chapter 3 has its checkpoint built while its practice stop is still a title to write)
       const stops: { kind: string }[] = [...c.nodes, ...(c.soon ?? [])];
-      expect(stops.at(-1)?.kind).toBe('checkpoint');
+      expect(c.nodes.at(-1)?.kind).toBe('checkpoint');
       expect(stops.filter((n) => n.kind === 'checkpoint')).toHaveLength(1);
     }
   });

@@ -147,11 +147,42 @@ export function buildTradeLines(input: TradeLinesInput): TradeLineSpec[] {
   return lines;
 }
 
+/**
+ * How close (px) a pointer must be to grab a line, by what is pointing (UX spec 2026-12-19): a
+ * finger covers the line and is far less exact than a mouse
+ */
+export const HIT_TOLERANCE = { mouse: 6, pen: 12, touch: 22 } as const;
+
+/** The tolerance for a `PointerEvent.pointerType` (anything unknown is treated as a mouse) */
+export function toleranceFor(pointerType: string): number {
+  if (pointerType === 'touch') return HIT_TOLERANCE.touch;
+  if (pointerType === 'pen') return HIT_TOLERANCE.pen;
+  return HIT_TOLERANCE.mouse;
+}
+
+/**
+ * `tolerance`, cut to half the gap to the nearest *other* draggable line, so two lines close
+ * together never steal each other's touches. Never below the mouse tolerance
+ */
+export function effectiveTolerance(
+  lines: { spec: TradeLineSpec; y: number | null }[],
+  y: number,
+  tolerance: number
+): number {
+  const ys = lines.filter((l) => l.spec.drag && l.y !== null).map((l) => l.y as number);
+  if (ys.length < 2) return tolerance;
+  // The line nearest to the pointer is the candidate; its neighbour's distance bounds the reach
+  const sorted = [...ys].sort((a, b) => Math.abs(a - y) - Math.abs(b - y));
+  const gap = Math.abs(sorted[0] - sorted[1]);
+  if (gap === 0) return Math.min(tolerance, HIT_TOLERANCE.mouse);
+  return Math.max(Math.min(tolerance, gap / 2), Math.min(tolerance, HIT_TOLERANCE.mouse));
+}
+
 /** The draggable line nearest to `y` (px), within `tolerance` px — or null. */
 export function hitTestTradeLine(
   lines: { spec: TradeLineSpec; y: number | null }[],
   y: number,
-  tolerance = 5
+  tolerance: number = HIT_TOLERANCE.mouse
 ): TradeLineSpec | null {
   let best: TradeLineSpec | null = null;
   let bestDist = tolerance + 1;

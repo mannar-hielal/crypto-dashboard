@@ -10,7 +10,7 @@ import { FREE, type Entitlement } from './access';
 import type { LessonId, LessonQuestion } from '@/guide/lessons';
 import type { TourId } from '@/guide/tours';
 
-export const CHECKPOINT_IDS = ['checkpoint-ch1', 'checkpoint-ch2'] as const;
+export const CHECKPOINT_IDS = ['checkpoint-ch1', 'checkpoint-ch2', 'checkpoint-ch3'] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
 export function isCheckpointId(value: string): value is CheckpointId {
@@ -304,7 +304,149 @@ const checkpointCh2: Checkpoint = {
   ],
 };
 
-export const CHECKPOINTS: readonly Checkpoint[] = [checkpointCh1, checkpointCh2];
+// Chapter 3's checkpoint (owner 2026-12-19, note 69 of the topic notes, fact checked): ten
+// multiple-choice questions across Lessons 10 to 14, our own situations (Mia, Zoe, LINK, ETH/USDT);
+// pass at eight, as the others. Each question stands alone, a few say "on a real exchange" or "on our
+// practice market" where the two differ.
+const checkpointCh3: Checkpoint = {
+  id: 'checkpoint-ch3',
+  title: 'Checkpoint: pairs, orders and prices',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question: 'Which of these should you check before you confirm a buy?',
+      options: [
+        'How many people cheer in the chat',
+        'A stranger’s guess about the price',
+        'The total, with every fee',
+        'The countdown in a message that told you to hurry',
+      ],
+      correct: 2,
+      explain:
+        'The total is a fact on your screen. Cheering, guesses and a countdown in a message only push you.',
+      taughtIn: { kind: 'lesson', id: 'lesson-first-buy' },
+    },
+    {
+      question:
+        'A message says: “Your account is locked, act in 10 minutes.” What is the safe move?',
+      options: [
+        'Do not tap its link: open the official app or web address yourself',
+        'Tap the link, but log in fast',
+        'Send your login code to the sender, to prove it is you',
+        'Wait for the timer to run out',
+      ],
+      correct: 0,
+      explain:
+        'Hurry stops you from checking, and messages can lead to a copied site. Real support will never ask for your password, login code or recovery phrase.',
+      taughtIn: { kind: 'lesson', id: 'lesson-first-buy' },
+    },
+    {
+      question: 'You press Sell on the spot market ETH/USDT. What do you give and what do you get?',
+      options: [
+        'You give USDT and get ETH',
+        'You give ETH and get money in your bank account',
+        'You give USDT and get a fee back',
+        'You give ETH and get USDT',
+      ],
+      correct: 3,
+      explain:
+        'Buy and Sell talk about the base. Selling gives the base, ETH, and gets the quote, USDT. Money in a bank takes one more step: sell the USDT for ordinary money, then withdraw.',
+      taughtIn: { kind: 'lesson', id: 'lesson-pairs' },
+    },
+    {
+      question:
+        'You hold ADA worth 500 USDT. There is no ADA/LINK pair, so you sell the ADA for USDT, then buy LINK with that USDT. Each trade costs 0.1%, and prices stay still. About how much LINK, in USDT, is left?',
+      options: ['About 500.00 USDT', 'About 499.00 USDT', 'About 499.50 USDT', 'About 495.00 USDT'],
+      correct: 1,
+      explain:
+        'Two trades, two fees: 500 × 0.999 × 0.999 ≈ 499.00, so about 1 USDT went on fees. One fee alone would leave 499.50.',
+      taughtIn: { kind: 'lesson', id: 'lesson-pairs' },
+    },
+    {
+      question:
+        'A book shows a best bid of 2,998 and a best ask of 3,003 USDT. What is the spread?',
+      options: ['5 USDT', '3,000.5 USDT', '2.5 USDT', '6,001 USDT'],
+      correct: 0,
+      explain:
+        'The spread is the best ask minus the best bid: 3,003 − 2,998 = 5. The middle, 3,000.5, is only halfway, and 2.5 is half the gap.',
+      taughtIn: { kind: 'lesson', id: 'lesson-order-book' },
+    },
+    {
+      question:
+        'On a real exchange, a LINK book offers asks of 4 at 15.00, 6 at 15.02 and 10 at 15.05. You buy 8 LINK with a market order. What does it cost (fees left out)?',
+      options: [
+        '120.00 USDT, 8 × 15.00',
+        '119.84 USDT, 8 × 14.98',
+        '120.08 USDT',
+        '120.16 USDT, 8 × 15.02',
+      ],
+      correct: 2,
+      explain:
+        'You meet the lowest ask first and the rest moves up: 4 × 15.00 + 4 × 15.02 = 60.00 + 60.08 = 120.08, an average of 15.01, a little above the best ask. The 15.05 level is not reached.',
+      taughtIn: { kind: 'lesson', id: 'lesson-order-book' },
+    },
+    {
+      question:
+        'On our practice market, LINK trades at 15.00. You place a limit buy at 14.50, and the price climbs to 16 and never comes back. What happens to your order?',
+      options: [
+        'It trades at once at 15.00',
+        'It stays waiting, unfilled, until you cancel it',
+        'It trades at 14.50 once the price is above it',
+        'It is cancelled for you when the price moves away',
+      ],
+      correct: 1,
+      explain:
+        'A limit order is sure about the price, not about the trade. Buys below the market fill only if the price falls to them. Here a waiting order stays open until it fills or you cancel it, and its money stays reserved.',
+      taughtIn: { kind: 'lesson', id: 'lesson-orders' },
+    },
+    {
+      question:
+        'On a real exchange, only 4 LINK are offered at 15.00. You place an ordinary limit buy for 10 LINK at 15.00, one that stays open until you cancel it. What can happen?',
+      options: [
+        'All 10 trade at once, the last 6 at higher prices',
+        'Nothing trades, because the order cannot fill in full',
+        'The order is refused for being too big',
+        '4 trade now, and the other 6 wait as a buy order',
+      ],
+      correct: 3,
+      explain:
+        'A limit buy never pays more than its price, so the part that cannot trade at 15.00 waits. That is a partial fill. (Some exchanges offer special instructions, such as all-or-nothing; this is the ordinary order.) Our practice market fills a waiting order all at once instead.',
+      taughtIn: { kind: 'lesson', id: 'lesson-orders' },
+    },
+    {
+      question:
+        'Mia looks at a swap quote, then signs. In those few seconds another trader’s swap arrives first, and she gets less than the quote. Which cause is it?',
+      options: [
+        'Size: her order was too big for the best price',
+        'Time: the price moved before her swap ran',
+        'A fee: slippage is another word for the fee',
+        'Tolerance: her setting made the price drop',
+      ],
+      correct: 1,
+      explain:
+        'Time is the world moving on before your order runs, and a swap that arrives first moves the price while you wait. Slippage is a gap in price, not a fee. Tolerance only limits how big a gap you accept.',
+      taughtIn: { kind: 'lesson', id: 'lesson-slippage' },
+    },
+    {
+      question:
+        'Zoe’s swap quotes 0.5 ETH, and her tolerance is 1%. Just before it runs, other swaps leave her only 0.49 ETH. What happens?',
+      options: [
+        'The swap is refused: 0.49 is below her least, 0.495 ETH',
+        'It is completed with 0.49 ETH',
+        'It is completed with 0.495 ETH, her least',
+        'It is completed with the quote of 0.5 ETH',
+      ],
+      correct: 0,
+      explain:
+        'Tolerance sets a floor: 0.5 × 0.99 = 0.495. Below it the swap is refused and she keeps her coins (a real chain usually still charges the network fee). At or above it, she would get what the pool gives.',
+      taughtIn: { kind: 'lesson', id: 'lesson-slippage' },
+    },
+  ],
+};
+
+export const CHECKPOINTS: readonly Checkpoint[] = [checkpointCh1, checkpointCh2, checkpointCh3];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {
   const checkpoint = CHECKPOINTS.find((c) => c.id === id);

@@ -14,6 +14,10 @@ import {
   tourSteps,
   backIndex,
   isSwapTour,
+  ORDER_KEY,
+  stepKey,
+  stepSkipped,
+  firstShownFrom,
 } from '@/guide/tours';
 
 describe('tours', () => {
@@ -366,5 +370,123 @@ describe('tours', () => {
     // The trade's last step says a look comes next, not that the lesson carries on
     for (const t of PRACTICE_TOURS)
       expect(t.steps.at(-1)!.text, t.id).toMatch(/Next, a quick look/);
+  });
+
+  describe('Name your price (UX spec 2026-12-19)', () => {
+    const CHAIN = [
+      'name-your-price',
+      'name-your-price-see',
+      'name-your-price-move',
+      'name-your-price-cancel',
+    ] as const;
+
+    it('should be a saved path tour, chained to three chapters that are never saved or reported', () => {
+      expect(TOUR_IDS).toContain('name-your-price');
+      for (const id of CHAIN.slice(1)) {
+        expect(PATH_REVIEW_IDS).toContain(id);
+        expect((TOUR_IDS as readonly string[]).includes(id)).toBe(false);
+      }
+      CHAIN.slice(0, 3).forEach((id, i) => expect(getTour(id).next).toBe(CHAIN[i + 1]));
+      expect(getTour('name-your-price-cancel').next).toBeUndefined();
+    });
+
+    it('should keep every step to 40 words, every chapter to five steps, phones from id 51', () => {
+      for (const id of CHAIN) {
+        const tour = getTour(id);
+        expect(tour.phoneReady).toBe(true);
+        for (const wide of [true, false]) {
+          const steps = tourSteps(tour, wide);
+          expect(steps.length).toBeLessThanOrEqual(5);
+          for (const st of steps) {
+            for (const text of [st.text, st.touchText, st.alt?.text].filter(Boolean) as string[]) {
+              expect(text.split(/\s+/).length, st.id).toBeLessThanOrEqual(40);
+            }
+          }
+        }
+        for (const st of tour.steps) {
+          const n = Number(st.id.split('.')[1]);
+          expect(st.screen === 'phone' ? n > 50 : n <= 50).toBe(true);
+        }
+      }
+    });
+
+    it('should use registered anchors only, and the order sentinel only on the order’s own controls', () => {
+      for (const id of CHAIN) {
+        for (const st of getTour(id).steps) {
+          const anchors = [
+            st.anchor,
+            st.clickAnchor,
+            st.doneWhenVisible,
+            st.doneWhenEmpty,
+            ...(st.alt?.anchors.map((a) => a.anchor) ?? []),
+          ].filter(Boolean) as string[];
+          for (const a of anchors) expect(isGuideAnchor(a), `${st.id}: ${a}`).toBe(true);
+          const keys = [st.key, ...(st.alt?.anchors.map((a) => a.key) ?? [])];
+          if (keys.includes(ORDER_KEY)) {
+            expect(
+              anchors.some((a) => a === 'chart.order-line' || a.startsWith('orders.row'))
+            ).toBe(true);
+          }
+        }
+      }
+    });
+
+    it('should open the form from the bar on a phone and from Buy on a desktop, then Limit, price, amount, Place', () => {
+      const phone = tourSteps(getTour('name-your-price'), false).map((st) => st.anchor);
+      const desktop = tourSteps(getTour('name-your-price'), true).map((st) => st.anchor);
+      expect(phone).toEqual([
+        'trade.mobile.buy',
+        'trade.type.limit',
+        'trade.price',
+        'trade.amount',
+        'trade.submit',
+      ]);
+      expect(desktop).toEqual([
+        'trade.side.buy',
+        'trade.type.limit',
+        'trade.price',
+        'trade.amount',
+        'trade.submit',
+      ]);
+      const place = getTour('name-your-price').steps.at(-1)!;
+      expect(place).toMatchObject({ doneWhenEmpty: 'trade.amount', placesOrder: true });
+    });
+
+    it('should have a drag step with the pencil route always offered, and a Confirm step that waits on the price', () => {
+      const [drag, confirm] = getTour('name-your-price-move').steps;
+      expect(drag).toMatchObject({ kind: 'drag', anchor: 'chart.order-line', key: ORDER_KEY });
+      expect(drag.doneWhenVisible).toBe('chart.amend');
+      expect(drag.doneWhenOrderMoved).toBe(true);
+      expect(drag.touchText).toMatch(/hold/);
+      expect(drag.alt?.label).toBe('Use the pencil instead');
+      expect(confirm).toMatchObject({
+        clickAnchor: 'chart.amend.confirm',
+        doneWhenOrderMoved: true,
+      });
+    });
+
+    it('should never claim the $100 stays set aside after a move, and end on waiting being normal', () => {
+      for (const st of getTour('name-your-price-move').steps) expect(st.text).not.toMatch(/\$100/);
+      expect(getTour('name-your-price-cancel').steps.at(-1)!.text).toMatch(/Waiting is normal/);
+    });
+
+    it('should resolve the order sentinel in one place, and skip the time menu on 1d', () => {
+      expect(stepKey({ key: ORDER_KEY }, 'o9')).toBe('o9');
+      expect(stepKey({ key: ORDER_KEY }, null)).toBe('');
+      expect(stepKey({ key: 'assets' }, 'o9')).toBe('assets');
+      const see = tourSteps(getTour('name-your-price-see'), true);
+      expect(stepSkipped(see[0], { interval: '1d' })).toBe(true);
+      expect(stepSkipped(see[0], { interval: '1m' })).toBe(false);
+      expect(firstShownFrom(see, 0, { interval: '1d' })).toBe(2);
+      expect(firstShownFrom(see, 0, { interval: '5m' })).toBe(0);
+      // Never past the last step
+      expect(firstShownFrom([see[0]], 0, { interval: '1d' })).toBe(0);
+    });
+
+    it('should never let Back land on a step the run jumped over', () => {
+      const see = tourSteps(getTour('name-your-price-see'), true);
+      expect(backIndex(see, 2, [], (st) => stepSkipped(st, { interval: '1d' }))).toBeNull();
+      expect(backIndex(see, 3, [], (st) => stepSkipped(st, { interval: '1d' }))).toBe(2);
+    });
   });
 });

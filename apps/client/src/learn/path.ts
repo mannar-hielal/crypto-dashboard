@@ -92,8 +92,8 @@ export const CHAPTERS: readonly Chapter[] = [
     ],
   },
   {
-    // Chapter 3 (owner 2026-11-30): our own title and lesson titles, amber. Built stop by stop; the
-    // stops still to write show as locked "coming soon" titles
+    // Chapter 3 (owner 2026-11-30): our own title and lesson titles, amber. Built stop by stop; a stop
+    // still to write shows as a locked "coming soon" title (`soon`; none today)
     id: 'ch3',
     number: 3,
     title: 'From your money to your order',
@@ -104,12 +104,12 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'lesson', id: 'lesson-first-buy', access: FREE },
       { kind: 'lesson', id: 'lesson-pairs', access: FREE },
       { kind: 'lesson', id: 'lesson-order-book', access: FREE },
-    ],
-    soon: [
-      { kind: 'lesson', title: 'Now, or at your price?' },
-      { kind: 'tour', title: 'Name your price' },
-      { kind: 'lesson', title: 'The price you saw, the price you got' },
-      { kind: 'checkpoint', title: 'Checkpoint: pairs, orders and prices' },
+      { kind: 'lesson', id: 'lesson-orders', access: FREE },
+      // The practical stop after market and limit orders (owner 2026-11-30, UX spec 2026-12-19): place a
+      // limit order, see it wait, move it, cancel it. Open once Lesson 13 is done by the path's own order
+      { kind: 'tour', id: 'name-your-price', access: FREE },
+      { kind: 'lesson', id: 'lesson-slippage', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch3', access: FREE },
     ],
   },
 ];

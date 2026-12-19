@@ -155,11 +155,14 @@ describe('LearningEvent (Postgres)', () => {
       'lesson-first-buy',
       'lesson-pairs',
       'lesson-order-book',
+      'lesson-orders',
+      'lesson-slippage',
       'primer',
       'buy-first-coin',
       'sell-and-review',
       'find-the-fee',
       'try-a-swap',
+      'name-your-price',
     ]);
   });
 

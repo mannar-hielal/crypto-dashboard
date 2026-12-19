@@ -778,6 +778,39 @@ partial fills, ADL, insurance fund · VIP tiers, fee coupons, USDC / inverse con
 
 ---
 
+## 🎓 Guided learning path — progress tracker
+
+The one place to see what is done, pending and not yet built. **Update it in the same change** whenever a lesson,
+stop or checkpoint moves a stage. Last updated 2026-12-19.
+
+**Stages:** Planned → Outlined → Drafted → Fact-checked → Owner OK → Built → Reviewed (`/code-review`, second fact check,
+coverage) → PR → Released. The per-lesson detail (what was built, the owner's decisions) is in the dated entries
+further down this file, and the working notes are in the git-ignored `guided-learning-topics/notes/`.
+
+| Chapter | Stop                                               | id                                  | Status                                                                                                                                 |
+| ------- | -------------------------------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 1       | Lessons 1–4 and `checkpoint-ch1`                   | `lesson-01` … `lesson-04`           | Released                                                                                                                               |
+| 2       | Lessons 5–9, two practical stops, `checkpoint-ch2` | `lesson-coins` … `lesson-dapps`     | Released                                                                                                                               |
+| 3       | L10 "Your first buy, from cash to coin"            | `lesson-first-buy`                  | Released 2026-12-19 (PR #353, release #357)                                                                                            |
+| 3       | L11 "BTC/USDT: what the slash tells you"           | `lesson-pairs`                      | Released 2026-12-19 (PR #355, release #357)                                                                                            |
+| 3       | L12 "Two queues and a price"                       | `lesson-order-book`                 | Released 2026-12-19 (PR #356, release #357)                                                                                            |
+| 3       | L13 "Now, or at your price?"                       | `lesson-orders`                     | **Built** 2026-12-19 (19 screens, fact-checked text). Reviewed (code review, second fact check, lesson-review); on branch, PR with ch3 |
+| 3       | Practical stop "Name your price" (drag a limit)    | tour `name-your-price` + 3 chapters | **Built** 2026-12-19 (UX spec note 68, owner questions at the spec's defaults). Reviewed and PR next; on branch with ch3               |
+| 3       | L14 "The price you saw, the price you got"         | `lesson-slippage`                   | **Built** 2026-12-19 (19 screens, fact-checked text, rewrites the `slippage` concept). Review and PR next                              |
+| 3       | Checkpoint: pairs, orders and prices               | `checkpoint-ch3`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 69). Review and PR next                                              |
+| 4–27    | The rest of the path (about 80 lessons)            | not assigned yet                    | **Planned.** Schedule in the sprint plan (`notes/44-year-end-sprint-plan.md`); ids and titles are set at each outline                  |
+
+- **Sprint (owner, 2026-12-19, until 31 Dec):** standing go-ahead to commit, push, merge to `develop` and release for
+  lesson work (`.claude/rules/git.md`; "Who decides what" in `lesson-authoring`). Gates and review threads still apply.
+- **Open questions for the owner** (L13 outline, defaults in brackets): build partial fills into the paper engine later
+  [no, not this sprint]; keep the 0.1% maker fee or add a maker discount [keep].
+- **Reference captures:** the benchmark course's chapters 1–26 are captured as screenshots (coverage reference only,
+  git-ignored, never committed); chapter 27 is in progress. Some drag-to-order screens are missing from them.
+- **Not built, listed so nobody assumes it exists:** every chapter from 4 on. The landing page's path walk shows chapters 1
+  to 3 in full and nothing after them but the "More chapters" dots.
+
+---
+
 ## 🗺️ Phase Roadmap
 
 ### ✅ Completed
@@ -6144,3 +6177,178 @@ fact check; visual Q&A: side-by-side bid and ask columns, green bids and red ask
   `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
 - **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
 - **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-19 — A learning review for written lessons
+
+- **New skill** `.claude/skills/lesson-review` (owner 2026-12-19): five checks on a written lesson (concept breakdown,
+  sequence of delivery, engagement, language and terms, and a blind beginner simulation run by a separate agent). It
+  reports only, into the git-ignored `guided-learning-topics/notes/`; fixes go through `lesson-authoring`.
+- **lesson-authoring:** a concept and sequence review of the outline (step 2), and a new step 8, the learning review of
+  the built lesson, before the coverage check (now step 9).
+- **Honest limit:** the simulated beginner is an AI, so its findings count most when checks 1–4 agree; the learn funnel
+  and real beginners are the real test.
+
+### 2026-12-19 — Chapter 3, Lesson 13 "Now, or at your price?"
+
+Fourth stop of chapter 3 (sprint day 1, "Who decides what" in `lesson-authoring`: outline notes 45, fact-checked text
+notes 53, built from that text).
+
+- **Lesson:** `lesson-orders`, 9 min, 19 screens, step base 60; first step 61. The sneak peek; **market order: now**
+  (offers the existing `practice-buy` tour, 100 USDT, "Try it on the chart"); our practice market is simpler (a market
+  order fills whole at the best ask or bid); **limit order: your price** (Berwyn's note-at-a-shop analogy); below to buy,
+  above to sell; multiple choice (a limit buy at 14.90 waits); it may never fill; part now, part later (partial fills
+  are not simulated, the card says so); it stays until you cancel; **Match boxes** (market order, limit buy, limit
+  sell); maker and taker (0.1% both ways here, like Bybit's standard spot rate); **Do the math** (200 USDT there and
+  back: 0.27 spread plus 0.40 fees, 0.67 in all); a big order, a short queue (points to Lesson 14 for slippage);
+  multiple choice (a market buy of 3 LINK fills at 15.00); where it sits on screen (no order-book panel; a waiting
+  order is a labelled line on the chart and a Working row in the Orders tab); **Your call** (the price runs away from a
+  limit buy at 14.92: leave it waiting); **Drag and drop** (the order panel from the Limit tab to Buy); summary and
+  close. No Try it screen.
+- **Same book as Lesson 12:** LINK/USDT bids 14.98 × 5, 14.96 × 8, 14.92 × 12; asks 15.00 × 4, 15.02 × 6, 15.05 × 10.
+- **Concepts:** `market-order`, `limit-order`, `partial-fill`, `maker-taker`, all free.
+- **Pictures** (the UX role's decisions, in place of the owner's visual Q&A): six new flat drawings in the Lesson 12
+  style, always on top of the text, 320 × 160, guide corner left free: `peekOrders` (the opening path), `marketNow`
+  (Buy now arrowing to the best ask), `limitLine` (a candle chart with a white line for the price now and a dashed
+  amber line at 14.90), `waitingOrder` (the price climbing away from that line: never reached), `roundTrip` (buy 15.00,
+  sell 14.98, 0.27 + 0.40 = 0.67), `chartOrders` (the chart with the labelled Limit line beside the panel's Market and
+  Limit tabs, the Limit tab lit). The candles and lines are the real chart's look, not a stand-in; the colours are the
+  tokens, green and red only where they mean a bid and an ask. The book card on the "which price" quiz reuses
+  `bidAsk`. The outline's `waitingLine` is `waitingOrder`, because Lesson 8 already owns `waitingLine`.
+- **Delegated decisions** (category, role, answer, why): (1) the math's seven steps became six, because the skill caps a
+  sum at six: the two fees are one step, "Both fees, same size, 0.20 × 2 = 0.40", and the answer notes that the sell fee
+  (0.1% of 199.73) rounds to 0.20 too; content, `lesson-review` role. (2) Picture layout, tabs and colours as above; UX
+  role. (3) Partial fills stay unbuilt and 0.1% both ways stays, as the draft's defaults; open for the owner. (4) No
+  commit, push or PR from this build; workflow role.
+- **Map and landing:** a fourth stop in chapter 3 ("3 of 7" becomes "4 of 7" on the walk's card, three stops "coming
+  soon"); the FAQ says "Thirteen lessons in three chapters".
+- **Ids:** `lesson-orders` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and
+  `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-19 — Chapter 3, Lesson 14 "The price you saw, the price you got"
+
+Fifth stop of chapter 3 (sprint day 1, "Who decides what" in `lesson-authoring`: outline notes 47, fact-checked text
+notes 55, built from that text).
+
+- **Lesson:** `lesson-slippage`, 10 min, 19 screens, step base 60; first step 61. The sneak peek; back to the two jars
+  (Lesson 9; Berwyn's photo-of-a-price-tag analogy); expected, then received (`slippage` defined: a gap in price, not a
+  fee, and it can help you); two causes, time and size; **Match boxes** (which cause: time, size, time); **Do the math**
+  on the Lesson 12 book (buy 12 LINK: 180.22, not 180.00, about 0.12% as 0.22 ÷ 180.00); a limit caps it, with a catch (a partial fill);
+  on a swap, in the quote or after it; the tolerance setting (Pulin's taxi-driver analogy); **Do the math** (200 USDC in
+  the 10 ETH and 20,000 USDC pool: quote 0.09901 ETH, 1% floor 0.09802); multiple choice (a floor is a minimum, not a
+  target), asked before the reveal (review 2026-12-19, so a response breaks the run of cards); someone swaps first
+  (50 USDC: completed at 0.09852; 500 USDC: refused at 0.09426); too tight, too loose (a
+  sandwich bot); choosing a number (about 0.1% to 5%); here, in practice (no depth in the practice market; the practice
+  swap has a fixed 0.5% floor, "Minimum you get", no setting); **Your call** ("set it to 49%": keep a small number);
+  **Pick three** (what makes slippage bigger); summary and close. No Try it screen and no practice trade.
+- **Concepts:** `slippage` rewritten (time and size, the price-tag-at-the-till thought); `slippage-tolerance` new, free.
+- **Pictures** (the UX role's decisions, in place of the owner's visual Q&A): eight flat drawings in the Lesson 12
+  style, always on top of the text, 320 × 160, guide corner left free: `peekSlippage` (the opening path),
+  `twoJarsAgain` (the Lesson 9 jars with 10 ETH and 20,000 USDC), `quoteVsGot` (15.00 beside 15.02 and an amber "the
+  gap: slippage" pill), `twoCauses` (Time and Size panels), `bookLink` (the Lesson 12 book, a buy of 12), `quoteThenSwap`
+  (quote, others, yours), `toleranceBar` (a number line: the floor 0.09802 under the quote 0.09901, "refused" on the
+  muted side, "goes through" in amber), `jarsMoved` (the pool before and after a 500 USDC swap, 9.76 ETH and 20,500
+  USDC). Amber marks the gap and the floor, white the quote; green and red stay with bids and asks (the book).
+  Coin symbols are text or the existing coin logos, no brand.
+- **Delegated decisions** (category, role, answer, why): (1) the match boxes need one meaning per story, so the draft's
+  Time / Time / Size became "Time: the price moved", "Size: it used the next prices", "Time: someone swapped first";
+  content, `lesson-review` role. (2) Card 13's "Worried" mood became "thinking": the lesson test keeps worried for a
+  scam or a stop, and the sandwich warning has neither word. (3) "Set 100%" became "Set the maximum": the no-hype test
+  rejects a three-digit percent. (4) "Lesson 1" and "Lesson 13" were added where the cards reuse a term an earlier
+  lesson taught (`slippage`, `market-order`); the test requires it. (5) The close says "Next up: the chapter 3
+  checkpoint" (the draft's placeholder). (6) No commit, push or PR from this build; workflow role.
+- **Map and landing:** a fifth stop in chapter 3 ("4 of 7" becomes "5 of 7" on the walk's card, two stops "coming
+  soon"); the FAQ says "Fourteen lessons in three chapters".
+- **Ids:** `lesson-slippage` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and
+  `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-19 — Chapter 3's checkpoint "Checkpoint: pairs, orders and prices"
+
+`checkpoint-ch3`: ten multiple-choice questions across Lessons 10 to 14 (two each), pass at eight, question-set **version 1**,
+built from the fact-checked note 69. Four options a question (chapters 1 and 2 use three), which the sheet already handles.
+
+- **Questions** (`learn/checkpoints.ts`), our own situations: what to check before a buy and a "hurry" message (10), what
+  Sell gives and gets, and the cost of two trades ADA to LINK (11), the spread and a market buy walking the book (12), a
+  limit buy that never fills and a partial fill (13), which cause of slippage and a swap under its tolerance's floor (14).
+  Each stands alone. Where a real exchange and our practice market differ the stem says which ("On a real exchange",
+  "On our practice market"); the partial-fill question says "ordinary limit buy", as an exchange also offers fill-or-kill
+  and immediate-or-cancel. Right answers by position: 0 x3, 1 x3, 2 x2, 3 x2.
+- **Ids:** `checkpoint-ch3` in the client's `CHECKPOINT_IDS`, the map, the landing walk, the server's `LEARN_ITEM_IDS`,
+  `LEARN_CHECKPOINT_IDS` and `CHECKPOINT_VERSION`, and the SDK's `LEARN_ITEM_IDS` and `CHECKPOINT_VERSIONS`. No migration.
+- **The map and the pages:** the checkpoint is a built stop of chapter 3. The "Name your price" tour is still a "coming
+  soon" title, so it shows after the checkpoint until the tour is built and moved into `nodes` ahead of it
+  (`path.test.ts` holds the checkpoint last among the built stops). Passing it opens no chapter (none is written after
+  it). The FAQ now says each chapter ends with a checkpoint.
+- **Rollback:** the web app alone may be rolled back. The API alone may not: an older API refuses the new checkpoint's pass
+  (400), which the app keeps on the device and sends again once the API is back.
+
+### 2026-12-19 — Chapter 3's practical stop "Name your price" (drag a limit order)
+
+Built to the UX spec (`guided-learning-topics/notes/68-name-your-price-spec.md`, role: senior UX designer, which replaces the
+owner's visual Q&A for lesson work). One saved, reported stop, `name-your-price`, that chains three more chapters never
+started alone: `name-your-price-see`, `-move`, `-cancel` (`PATH_REVIEW_IDS`, as `review-swap`). Spot BTC/USDT, phones too.
+Place a limit buy of $100 about 3% under the price, see it wait as a line on the chart and as Locked USDT, move it, cancel
+it, and end on "waiting is normal". It sits between Lesson 13 and Lesson 14 on the map, minutes 4.
+
+- **The tour** (`guide/tours.ts`): a new step kind `drag` and the fields `valid`, `placesOrder`, `skipIf`, `doneWhenVisible`,
+  `doneWhenOrderMoved`, `doneWhenOrderGone`, `touchText`, `alt`; the `ORDER_KEY` sentinel (`'@order'`), resolved by `stepKey`
+  only. The guide changes nothing in the app. **Place** takes the resting order ids first, then keys only the order made in
+  this run (`guide/tourOrder.ts`): an older resting order stays an ordinary line, never ringed. `tourOrder` is in memory,
+  cleared by start, close and the end of the stop.
+- **The line's marker** (`lib/orderLineMarker.ts`, `hooks/useTradeLines.ts`): the order's line is a canvas price line, so an
+  invisible `chart.order-line` box (key = the order id, `pointer-events: none`, `aria-hidden`) sits on the last 140 px of it,
+  by plain DOM writes (no React render), at most 5, one animation-frame loop only while one exists, cleared on cleanup
+  (StrictMode safe). It hides when the line is off the visible range: the step then shows its hint.
+- **Touch, and a bug fixed first:** `pointercancel` used to run `pointerup`, so a browser takeover (a scroll) opened a Confirm
+  box at a random price; it now drops the drag and puts the line back. Grab tolerance by pointer: mouse 6, pen 12, touch 22 px,
+  cut to half the gap to a neighbouring draggable line. The chart container gets `touch-action: none` while any draggable line
+  exists (an order price or a TP/SL; it must be set before a touch starts, so it cannot wait for the hit; the trade-off is no page
+  scroll by swiping on the chart then, and a chart with none still scrolls). The amend box's buttons are 36 px tall on a coarse
+  pointer; the Orders pencil and cross show on touch (`pointer-coarse`) and are bigger.
+- **Price guard** (`guide/priceGuard.ts`): Next waits until the limit price is 1% to 10% under the last price (the form's
+  prefilled bid is never accepted) and the amount step has USDT pressed and 100. The suggestion (about 3% under, to the tick) is
+  shown as digits to type, never filled in; the price field takes no thousands separators. `trade.warning` now sits on the
+  form's amber box.
+- **Edge cases:** order refused (the step stays, its note says what to do); filled at once (the stop counts as done and a card
+  offers Start again); an edit refused (Confirm does not advance on the click, only when the price changed); filled mid-tour
+  (a card: "Your order filled…", Done); gone another way (a card, or in the last chapter the cancel step passes); restart with
+  an older order (`start()` forgets the old one; only the new order is keyed); closed or reloaded mid-chain (the order stays
+  waiting, the learner cancels it by hand).
+- **Always a second route:** the drag step always shows "Use the pencil instead" (the chart line is a canvas, so a keyboard or a
+  screen reader cannot reach it): the ring goes to the edit panel, else the pencil, else the Orders tab. "Order moved." is
+  announced politely.
+- **Time frame:** a short time frame can hide the line, so chapter 2 opens the time menu and picks 1d (skipped when already on
+  1d). The tour found there is **no pane header in a single-chart layout** (the spec's `pane.header.interval*` anchors exist
+  only with two or more panes), so the symbol bar's dropdown got `symbolbar.interval-picker` and `symbolbar.interval` (key = 1d).
+- **Review fixes (2026-12-19):** the marker cap keeps the tour's order (`pickMarkerIds`: it first, then newest first); the move
+  chapter's baseline price is taken when its drag step mounts (a pencil move in "see" no longer finishes it); the filled-at-once
+  card says "Choose Start again" and closes on Escape; `symbolNow` is a selector, not a `getState()` read in render.
+- **Ids:** `name-your-price` in the client's `TOUR_IDS`, the server's `LEARN_ITEM_IDS` and `LEARN_TOUR_IDS`, and the SDK's
+  `LEARN_ITEM_IDS`; the chapters in `PATH_REVIEW_IDS` only. `ALL_TOURS_BADGE_IDS` unchanged. No migration. New anchors:
+  `chart.order-line`, `chart.amend`, `.confirm`, `.cancel`, `tour.alt`, `tour.moved`, `symbolbar.interval-picker`,
+  `symbolbar.interval`; `orders.row.edit` and `orders.row.cancel` are keyed by the order id.
+- **Map and landing:** the stop is a built node of chapter 3 after Lesson 13 (the path's own order holds it until Lesson 13 is
+  done; `NEEDS_DONE` is tour-to-tour only, so no extra lock); chapter 3 has no "coming soon" stop now, so the landing walk
+  shows 7 of 7 and all three chapters flash a check; the FAQ says chapter 3 has a practice stop where you place a limit order,
+  move it and cancel it.
+- **Owner questions, answered with the spec's defaults (UX role):** Q1 does not count toward the "all tours" or "whole path"
+  badge (`ALL_TOURS_BADGE_IDS` unchanged). Q2 band 1% to 10% under the last price, suggestion 3%. Q3 a learner whose order filled
+  mid-tour counts as finished (completed is set at the end of chapter 1; the card says it worked). Q4 "Use the pencil instead"
+  is always shown. Q5 the line is not offset above the finger on touch (decide after the M-7 check). Q6 the stop is locked
+  until Lesson 13 by its place on the path, no separate rule. Q7 chapter 4 says nothing about an older order.
+- **Tests:** Vitest for the tolerance helpers, marker, hook (touch, cancel, marker lifecycle), guard, order tracking, tours,
+  store (skip, order, interrupt), the overlay (drag, pencil route, guard, cards, cancel) and the map and landing counts; the
+  scenario `spot-limit-name-your-price` with a new `drag` step action in the Playwright runner covers rows 14.6.11 to 14.6.13
+  (the run places at 49,900, since the fake feed's daily candles span only about 49,880 to 50,120, so a line 3% under is off
+  its chart). 14.6.14 (a feed-driven fill) and 14.6.17 (a real phone) stay ⬜: the card is unit-tested, the phone is by hand.
+- **Deviations from the spec:** the interval anchors above; the cancel step is done by the order leaving the waiting list, not
+  the click; the Confirm step is done by the price changing, not the click; a fill of the tour's order is told apart by the
+  engine's `o-<order id>` history row.
+- **Risks:** a real-phone drag (browser takeover, a finger over the line) is settled only by the manual checks in
+  `UI_REPRODUCTIONS.md`; on the real feed a line 3% under on 1d is expected on the chart but has not been seen there; the
+  suggestion falls back to 2% if not.
+- **Rollback:** the web app alone may be rolled back; the API alone may not (an older API refuses the new tour id's progress, 400,
+  which the app keeps and sends again once the API is back).

@@ -111,6 +111,7 @@ export const LEARN_ITEM_IDS = [
   'sell-and-review',
   'find-the-fee',
   'try-a-swap',
+  'name-your-price',
   'welcome-card',
   'fill-email-offer',
   'lesson-01',
@@ -125,9 +126,12 @@ export const LEARN_ITEM_IDS = [
   'lesson-first-buy',
   'lesson-pairs',
   'lesson-order-book',
+  'lesson-orders',
+  'lesson-slippage',
   // A chapter's checkpoint on the learning path: passed, it opens the next chapter
   'checkpoint-ch1',
   'checkpoint-ch2',
+  'checkpoint-ch3',
 ] as const;
 export type LearnItemId = (typeof LEARN_ITEM_IDS)[number];
 
@@ -141,6 +145,7 @@ export type LearnItemId = (typeof LEARN_ITEM_IDS)[number];
 export const CHECKPOINT_VERSIONS = {
   'checkpoint-ch1': 3,
   'checkpoint-ch2': 1,
+  'checkpoint-ch3': 1,
 } as const;
 
 /**
@@ -170,6 +175,8 @@ export const LESSON_FIRST_STEPS = {
   'lesson-first-buy': 61,
   'lesson-pairs': 61,
   'lesson-order-book': 61,
+  'lesson-orders': 61,
+  'lesson-slippage': 61,
 } as const;
 
 /**

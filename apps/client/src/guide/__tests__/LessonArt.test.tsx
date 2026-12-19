@@ -112,6 +112,20 @@ const ARTS: LessonArtId[] = [
   'bookWalk',
   'twoBooks',
   'peekBook',
+  'marketNow',
+  'limitLine',
+  'waitingOrder',
+  'roundTrip',
+  'chartOrders',
+  'peekOrders',
+  'twoJarsAgain',
+  'quoteVsGot',
+  'twoCauses',
+  'bookLink',
+  'quoteThenSwap',
+  'toleranceBar',
+  'jarsMoved',
+  'peekSlippage',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -206,6 +220,20 @@ const TELLING: LessonArtId[] = [
   'bookWalk',
   'twoBooks',
   'peekBook',
+  'marketNow',
+  'limitLine',
+  'waitingOrder',
+  'roundTrip',
+  'chartOrders',
+  'peekOrders',
+  'twoJarsAgain',
+  'quoteVsGot',
+  'twoCauses',
+  'bookLink',
+  'quoteThenSwap',
+  'toleranceBar',
+  'jarsMoved',
+  'peekSlippage',
 ];
 
 describe('the guides', () => {
@@ -395,6 +423,8 @@ describe('LessonArt', () => {
       'peekFirstBuy',
       'peekPairs',
       'peekBook',
+      'peekOrders',
+      'peekSlippage',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -413,6 +443,22 @@ describe('LessonArt', () => {
     expect(words('lastDeal')).toMatch(/15\.00.*15\.02.*15\.01.*last deal.*price on the chart/);
     expect(words('bookWalk')).toMatch(/Bids.*Asks.*buy 12.*three prices used/);
     expect(words('twoBooks')).toMatch(/Exchange A.*Exchange B.*different book/);
+    // Lesson 13: a market order, a waiting limit order, the round trip, the screen
+    expect(words('marketNow')).toMatch(/Buy now.*ask 15\.00.*market order.*best price on offer/);
+    expect(words('limitLine')).toMatch(/now 15\.00.*Limit buy.*14\.90.*waits below the price/);
+    expect(words('waitingOrder')).toMatch(/Limit buy.*14\.90.*moves away: no trade/);
+    expect(words('roundTrip')).toMatch(/buy 15\.00.*sell 14\.98.*0\.27.*0\.40.*0\.67 USDT/);
+    expect(words('chartOrders')).toMatch(/Limit 14\.90.*Market.*Limit.*Buy.*line on the chart/);
+    // Lesson 14: the gap, its two causes, the book sum, the quote's moments, the floor, the moved pool
+    expect(words('twoJarsAgain')).toMatch(/every swap moves the coins.*snapshot/);
+    expect(words('quoteVsGot')).toMatch(/15\.00.*15\.02.*price you saw.*price you got.*slippage/);
+    expect(words('twoCauses')).toMatch(/Time.*while you wait.*Size.*big order.*different price/);
+    expect(words('bookLink')).toMatch(/Bids.*Asks.*buy 12.*180\.22.*180\.00/);
+    expect(words('quoteThenSwap')).toMatch(/quote.*others.*yours.*one moment/);
+    expect(words('toleranceBar')).toMatch(
+      /floor.*0\.09802.*quote.*0\.09901.*refused.*goes through/
+    );
+    expect(words('jarsMoved')).toMatch(/before.*10.*20,000.*500 USDC.*9\.76.*20,500.*refused/);
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it

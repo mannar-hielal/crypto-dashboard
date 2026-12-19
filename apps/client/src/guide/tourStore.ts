@@ -5,8 +5,11 @@
 
 import { create } from 'zustand';
 import { useSwapStore } from '@/practice/swapStore';
+import { useLayoutStore } from '@/store/layoutStore';
+import type { TourOrder } from './tourOrder';
 import {
   backIndex,
+  firstShownFrom,
   getTour,
   isTourId,
   isWideScreen,
@@ -14,7 +17,25 @@ import {
   tourSteps,
   type TourId,
   type PathTourId,
+  type TourStep,
 } from './tours';
+
+/** How "Name your price" ended early, when a card replaces the step (UX spec 2026-12-19, task 9) */
+export type TourInterrupt = 'filled' | 'gone' | 'filled-at-once';
+
+/** What the app shows that decides which steps are jumped over: pane 1's time frame */
+export function skipContext(): { interval: string } {
+  const { panes, activePane } = useLayoutStore.getState();
+  return { interval: panes[activePane]?.interval ?? '' };
+}
+
+/** Where a tour opens: its first step this run shows */
+function firstIndex(id: TourId, wide: boolean): number {
+  return firstShownFrom(tourSteps(getTour(id), wide), 0, skipContext());
+}
+
+const stepSkippedNow = (step: TourStep) =>
+  step.skipIf === 'interval-1d' && skipContext().interval === '1d';
 
 interface TourState {
   activeId: TourId | null;
@@ -33,6 +54,18 @@ interface TourState {
   closedForSize: boolean;
   /** The option chosen on a quiz step, or null */
   quizAnswer: number | null;
+  /**
+   * "Name your price": the order this run placed (the only one the guide keys, rings or cancels).
+   * In memory, set on accept, cleared by `start()`, `close()` and the end of the stop
+   */
+  tourOrder: TourOrder | null;
+  /** A card that replaces the current step: the order filled, left, or filled at once */
+  interrupt: TourInterrupt | null;
+  setTourOrder: (order: TourOrder | null) => void;
+  /** The order filled or left mid-tour: the card says so */
+  setInterrupt: (interrupt: TourInterrupt | null) => void;
+  /** Place hit a fill, not a resting order: the stop counts as done, and a card says what happened */
+  finishWith: (interrupt: TourInterrupt) => void;
   /** Tours finished, from the server and this session */
   completed: Partial<Record<PathTourId, true>>;
   /** Counts every finish this session, a replay included: what the funnel reports as completed */
@@ -75,6 +108,8 @@ const initial = {
   passed: [],
   closedForSize: false,
   quizAnswer: null,
+  tourOrder: null,
+  interrupt: null,
   completed: {},
   finishes: 0,
   loaded: false,
@@ -93,13 +128,31 @@ export const useTourStore = create<TourState>()((set, get) => ({
     const wide = isWideScreen();
     set({
       activeId: id,
-      stepIndex: 0,
+      stepIndex: firstIndex(id, wide),
       quizAnswer: null,
       wide,
       passed: [],
       closedForSize: false,
+      // An older run's order is never this run's: only the one placed now is keyed
+      tourOrder: null,
+      interrupt: null,
     });
   },
+
+  setTourOrder: (order) => set({ tourOrder: order }),
+
+  setInterrupt: (interrupt) => set({ interrupt }),
+
+  finishWith: (interrupt) =>
+    set((s) => {
+      const id = s.activeId;
+      const counted = id !== null && isTourId(id);
+      return {
+        interrupt,
+        completed: counted && id ? { ...s.completed, [id]: true } : s.completed,
+        finishes: counted ? s.finishes + 1 : s.finishes,
+      };
+    }),
 
   next: () => {
     const { activeId, stepIndex, wide } = get();
@@ -108,7 +161,7 @@ export const useTourStore = create<TourState>()((set, get) => ({
     const steps = tourSteps(tour, wide);
     if (stepIndex < steps.length - 1) {
       set((s) => ({
-        stepIndex: stepIndex + 1,
+        stepIndex: firstShownFrom(steps, stepIndex + 1, skipContext()),
         quizAnswer: null,
         passed: s.passed.includes(steps[stepIndex].id)
           ? s.passed
@@ -126,10 +179,12 @@ export const useTourStore = create<TourState>()((set, get) => ({
       completed: counted ? { ...s.completed, [activeId]: true } : s.completed,
       finishes: counted ? s.finishes + 1 : s.finishes,
       activeId: following,
-      stepIndex: 0,
+      stepIndex: following ? firstIndex(following, isWideScreen()) : 0,
       quizAnswer: null,
       wide: following ? isWideScreen() : s.wide,
       passed: [],
+      // The stop is over with its last chapter: its order is forgotten (it stays waiting, or was cancelled)
+      tourOrder: following ? s.tourOrder : null,
     }));
   },
 
@@ -195,11 +250,12 @@ export const useTourStore = create<TourState>()((set, get) => ({
   back: () => {
     const { activeId, stepIndex, wide, passed } = get();
     if (!activeId) return;
-    const to = backIndex(tourSteps(getTour(activeId), wide), stepIndex, passed);
+    const to = backIndex(tourSteps(getTour(activeId), wide), stepIndex, passed, stepSkippedNow);
     if (to !== null) set({ stepIndex: to, quizAnswer: null });
   },
 
-  close: () => set({ activeId: null, stepIndex: 0, quizAnswer: null }),
+  close: () =>
+    set({ activeId: null, stepIndex: 0, quizAnswer: null, tourOrder: null, interrupt: null }),
 
   answerQuiz: (index) => set({ quizAnswer: index }),
 

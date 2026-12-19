@@ -65,6 +65,13 @@ export const CONCEPT_IDS = [
   'ask',
   'market-depth',
   'price-discovery',
+  // Chapter 3, Lesson 13 (2026-12-19)
+  'market-order',
+  'limit-order',
+  'partial-fill',
+  'maker-taker',
+  // Chapter 3, Lesson 14 (2026-12-19)
+  'slippage-tolerance',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -210,8 +217,8 @@ export const CONCEPTS: readonly Concept[] = [
   {
     id: 'slippage',
     term: 'Slippage',
-    peek: 'The gap between the price you expected and the price you got, because your order ate into the queue.',
-    think: 'arriving late at a sale: the cheap ones are gone, so the rest cost more.',
+    peek: 'The gap between the price you expected and the price you got. It comes from time, because the price moves before your order runs, and from size, because a big order uses more than the best price.',
+    think: 'the difference between the price tag you saw and the one at the till.',
     access: FREE,
   },
   {
@@ -395,6 +402,41 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Price discovery',
     peek: 'How buyers and sellers find a price by trading with each other.',
     think: 'the haggling that ends in a handshake.',
+    access: FREE,
+  },
+  {
+    id: 'market-order',
+    term: 'Market order',
+    peek: 'An order to trade right now at the best price on offer.',
+    think: 'buying at the counter: you pay whatever the tag says today.',
+    access: FREE,
+  },
+  {
+    id: 'limit-order',
+    term: 'Limit order',
+    peek: 'An order to trade only at your price or better. It waits until the price reaches it.',
+    think: 'leaving a note: call me when it costs this much.',
+    access: FREE,
+  },
+  {
+    id: 'partial-fill',
+    term: 'Partial fill',
+    peek: 'When only part of an order trades and the rest keeps waiting.',
+    think: 'a full cart paid for in two trips.',
+    access: FREE,
+  },
+  {
+    id: 'maker-taker',
+    term: 'Maker and taker',
+    peek: 'A maker adds an order that waits. A taker accepts an order already waiting.',
+    think: 'the baker who puts bread out, and the shopper who picks it up.',
+    access: FREE,
+  },
+  {
+    id: 'slippage-tolerance',
+    term: 'Slippage tolerance',
+    peek: 'The biggest drop in what you receive that you accept on a swap, as a percent of the quote. Below it, the swap is refused.',
+    think: 'telling the driver: let me out if the fare goes above this.',
     access: FREE,
   },
 ];

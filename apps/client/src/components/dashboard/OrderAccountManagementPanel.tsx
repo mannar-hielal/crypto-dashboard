@@ -1902,8 +1902,8 @@ export function OrderAccountManagementPanel({
                                             <button
                                               onClick={() => onEditPendingOrder(rowId)}
                                               title="Edit order"
-                                              {...guide('orders.row.edit')}
-                                              className="opacity-0 transition-opacity group-hover:opacity-100 hover:text-white"
+                                              {...guide('orders.row.edit', rowId)}
+                                              className="opacity-0 transition-opacity group-hover:opacity-100 hover:text-white pointer-coarse:p-2.5 pointer-coarse:opacity-100"
                                               style={{ color: color.muted }}
                                             >
                                               <Pencil className="h-2.5 w-2.5" />
@@ -2132,8 +2132,8 @@ export function OrderAccountManagementPanel({
                                             whileHover={{ scale: 1.2 }}
                                             whileTap={{ scale: 0.9 }}
                                             title="Cancel pending order (balance refunded)"
-                                            {...guide('orders.row.cancel')}
-                                            className="mx-auto flex h-5 w-5 items-center justify-center rounded transition-colors hover:text-brand-red"
+                                            {...guide('orders.row.cancel', rowId)}
+                                            className="mx-auto flex h-5 w-5 pointer-coarse:h-8 pointer-coarse:w-8 items-center justify-center rounded transition-colors hover:text-brand-red"
                                             style={{ color: color.muted }}
                                           >
                                             <X className="h-3 w-3" />

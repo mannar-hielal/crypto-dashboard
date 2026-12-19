@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { useLayoutStore } from '@/store/layoutStore';
 import { useTourStore } from '@/guide/tourStore';
 import { getTour, tourSteps } from '@/guide/tours';
 
@@ -282,5 +283,82 @@ describe('tourStore', () => {
     useTourStore.setState({ stepIndex: quizAt, quizAnswer: 1 });
     s().setWide(false);
     expect(s().quizAnswer).toBe(1);
+  });
+
+  describe('Name your price (UX spec 2026-12-19)', () => {
+    const setInterval = (interval: string) =>
+      useLayoutStore.setState((st) => ({
+        panes: st.panes.map((p, i) => (i === st.activePane ? { ...p, interval } : p)) as never,
+      }));
+
+    it('should keep the tour’s order in memory only, and forget it on start and on close', () => {
+      s().start('name-your-price');
+      s().setTourOrder({ id: 'o1', price: 61_200 });
+      expect(s().tourOrder).toEqual({ id: 'o1', price: 61_200 });
+      s().start('name-your-price');
+      expect(s().tourOrder).toBeNull();
+      s().setTourOrder({ id: 'o2', price: 1 });
+      s().close();
+      expect(s().tourOrder).toBeNull();
+    });
+
+    it('should chain the four chapters, keep the order across them and forget it at the end', () => {
+      setInterval('1m');
+      s().start('name-your-price');
+      s().setTourOrder({ id: 'o1', price: 61_200 });
+      const run = (id: Parameters<typeof getTour>[0]) => {
+        for (let i = 0; i < tourSteps(getTour(id), true).length; i++) s().next();
+      };
+      run('name-your-price');
+      expect(s().activeId).toBe('name-your-price-see');
+      expect(s().completed['name-your-price']).toBe(true);
+      expect(s().tourOrder?.id).toBe('o1');
+      run('name-your-price-see');
+      run('name-your-price-move');
+      expect(s().activeId).toBe('name-your-price-cancel');
+      run('name-your-price-cancel');
+      expect(s().activeId).toBeNull();
+      expect(s().tourOrder).toBeNull();
+      // Only the first chapter is saved and counted
+      expect(s().completed).toEqual({ 'name-your-price': true });
+      expect(s().finishes).toBe(1);
+    });
+
+    it('should skip the time menu steps when the chart is already on 1d, and not otherwise', () => {
+      setInterval('1d');
+      s().start('name-your-price-see');
+      expect(s().stepIndex).toBe(2);
+      setInterval('1h');
+      s().start('name-your-price-see');
+      expect(s().stepIndex).toBe(0);
+      s().next();
+      expect(s().stepIndex).toBe(1);
+      // The skip also applies when handed over from chapter 1
+      setInterval('1d');
+      s().start('name-your-price');
+      for (let i = 0; i < tourSteps(getTour('name-your-price'), true).length; i++) s().next();
+      expect(s().activeId).toBe('name-your-price-see');
+      expect(s().stepIndex).toBe(2);
+      // Back never lands on a skipped step
+      s().back();
+      expect(s().stepIndex).toBe(2);
+    });
+
+    it('should show a card for an order that filled, left, or filled at once', () => {
+      s().start('name-your-price-move');
+      s().setInterrupt('filled');
+      expect(s().interrupt).toBe('filled');
+      s().close();
+      expect(s().interrupt).toBeNull();
+      s().start('name-your-price');
+      s().finishWith('filled-at-once');
+      // The order was placed, so the stop counts as done, and the card shows
+      expect(s().interrupt).toBe('filled-at-once');
+      expect(s().completed['name-your-price']).toBe(true);
+      expect(s().finishes).toBe(1);
+      // Start again clears the card
+      s().start('name-your-price');
+      expect(s().interrupt).toBeNull();
+    });
   });
 });

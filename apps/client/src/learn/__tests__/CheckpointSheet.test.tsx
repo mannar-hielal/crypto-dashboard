@@ -265,3 +265,73 @@ describe('chapter 2’s checkpoint (owner 2026-11-28)', () => {
       expect(document.querySelector(guideSelector('checkpoint.review', id)), id).not.toBeNull();
   });
 });
+
+describe('chapter 3’s checkpoint (owner 2026-12-19)', () => {
+  const three = getCheckpoint('checkpoint-ch3');
+
+  beforeEach(() => {
+    usePathStore.getState().reset();
+    useTourStore.getState().reset();
+    useLessonStore.getState().reset();
+  });
+  afterEach(() => cleanup());
+
+  const answerThree = (wrong: number) => {
+    three.questions.forEach((q, i) => {
+      const pick = i < wrong ? (q.correct + 1) % q.options.length : q.correct;
+      fireEvent.click(document.querySelector(guideSelector('lesson.option', String(pick)))!);
+      fireEvent.click(document.querySelector(guideSelector('checkpoint.next'))!);
+    });
+  };
+
+  it('should ask ten questions, pass at eight, two from each of Lessons 10 to 14, in version 1', () => {
+    expect(three.title).toBe('Checkpoint: pairs, orders and prices');
+    expect([three.questions.length, three.pass, three.version]).toEqual([10, 8, 1]);
+    const taught = three.questions.map((q) => q.taughtIn.id);
+    for (const id of [
+      'lesson-first-buy',
+      'lesson-pairs',
+      'lesson-order-book',
+      'lesson-orders',
+      'lesson-slippage',
+    ])
+      expect(
+        taught.filter((t) => t === id),
+        id
+      ).toHaveLength(2);
+  });
+
+  it('should give each question four different options, a why, and no position over three', () => {
+    for (const q of three.questions) {
+      expect(q.options, q.question).toHaveLength(4);
+      expect(new Set(q.options).size, q.question).toBe(4);
+      expect(q.explain.trim().length, q.question).toBeGreaterThan(0);
+      expect(q.context, q.question).toBeUndefined();
+    }
+    for (const at of [0, 1, 2, 3])
+      expect(three.questions.filter((q) => q.correct === at).length).toBeLessThanOrEqual(3);
+    const asked = LESSONS.flatMap((l) => [
+      l.moment,
+      ...l.checks,
+      ...l.cards.flatMap((c) => (c.quiz ? [c.quiz] : [])),
+    ]).map((q) => q.question);
+    for (const q of three.questions) expect(asked).not.toContain(q.question);
+  });
+
+  it('should pass at eight right, with no further chapter to open', () => {
+    usePathStore.getState().startCheckpoint('checkpoint-ch3');
+    renderSheet();
+    answerThree(2);
+    expect(screen.getByText('8 of 10 right')).toBeTruthy();
+    expect(screen.queryByText(/the next chapter is open\./)).toBeNull();
+    expect(usePathStore.getState().checkpoints).toEqual({ 'checkpoint-ch3': true });
+  });
+
+  it('should not pass at seven', () => {
+    usePathStore.getState().startCheckpoint('checkpoint-ch3');
+    renderSheet();
+    answerThree(3);
+    expect(screen.getByText('Not yet')).toBeTruthy();
+    expect(usePathStore.getState().checkpoints).toEqual({});
+  });
+});
