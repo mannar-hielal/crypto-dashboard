@@ -65,6 +65,11 @@ export const CONCEPT_IDS = [
   'ask',
   'market-depth',
   'price-discovery',
+  // Chapter 3, Lesson 13 (2026-12-19)
+  'market-order',
+  'limit-order',
+  'partial-fill',
+  'maker-taker',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -395,6 +400,34 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Price discovery',
     peek: 'How buyers and sellers find a price by trading with each other.',
     think: 'the haggling that ends in a handshake.',
+    access: FREE,
+  },
+  {
+    id: 'market-order',
+    term: 'Market order',
+    peek: 'An order to trade right now at the best price on offer.',
+    think: 'buying at the counter: you pay whatever the tag says today.',
+    access: FREE,
+  },
+  {
+    id: 'limit-order',
+    term: 'Limit order',
+    peek: 'An order to trade only at your price or better. It waits until the price reaches it.',
+    think: 'leaving a note: call me when it costs this much.',
+    access: FREE,
+  },
+  {
+    id: 'partial-fill',
+    term: 'Partial fill',
+    peek: 'When only part of an order trades and the rest keeps waiting.',
+    think: 'a full cart paid for in two trips.',
+    access: FREE,
+  },
+  {
+    id: 'maker-taker',
+    term: 'Maker and taker',
+    peek: 'A maker adds an order that waits. A taker accepts an order already waiting.',
+    think: 'the baker who puts bread out, and the shopper who picks it up.',
     access: FREE,
   },
 ];

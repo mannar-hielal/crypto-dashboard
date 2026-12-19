@@ -25,6 +25,7 @@ import {
   Coins,
   Compass,
   CreditCard,
+  CursorClick,
   Cube,
   Detective,
   DeviceMobile,
@@ -40,6 +41,7 @@ import {
   Jar,
   Key,
   Leaf,
+  Lightning,
   ListChecks,
   Lock,
   LockKey,
@@ -53,11 +55,13 @@ import {
   PencilSimple,
   PlugsConnected,
   Prohibit,
+  Receipt,
   RoadHorizon,
   ShieldCheck,
   Stack,
   Storefront,
   Swap,
+  Target,
   Ticket,
   Tray,
   Usb,
@@ -3368,6 +3372,266 @@ const PeekBook = peek([
   { Icon: Coins, line1: 'Big orders', line2: 'cost more' },
 ]);
 
+// ─── Chapter 3, Lesson 13: market and limit orders (2026-12-19, UX role) ───
+// Flat shapes in the Lesson 12 style: the same LINK/USDT book numbers, a real-looking price chart
+// (candles, a white line for the price now, a dashed amber line for a waiting order) and the order
+// panel's own tabs. Buy is green and sell red only where they mean a bid and an ask.
+
+/** A price-box scale for the mini charts: bars are [open, close, high, low] in LINK prices */
+const MINI = { x: 88, y: 14, width: 148, height: 88 };
+type MiniBar = readonly [number, number, number, number];
+
+function MiniChart({ bars, hi, lo }: { bars: readonly MiniBar[]; hi: number; lo: number }) {
+  const sy = (v: number) => MINI.y + ((hi - v) / (hi - lo)) * MINI.height;
+  const step = MINI.width / bars.length;
+  return (
+    <>
+      <rect
+        x={MINI.x - 4}
+        y={MINI.y - 6}
+        width={MINI.width + 8}
+        height={MINI.height + 12}
+        rx="6"
+        className={styles.panel}
+      />
+      {bars.map(([open, close, high, low], i) => {
+        const cx = MINI.x + step * i + step / 2;
+        const top = sy(Math.max(open, close));
+        const bottom = sy(Math.min(open, close));
+        return (
+          <g key={`${open}-${close}-${i}`} className={close >= open ? styles.up : styles.down}>
+            <line x1={cx} x2={cx} y1={sy(high)} y2={sy(low)} className={styles.wick} />
+            <rect
+              x={cx - step * 0.3}
+              y={top}
+              width={step * 0.6}
+              height={Math.max(bottom - top, 1.5)}
+              rx="1"
+              className={styles.body}
+            />
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+/** A horizontal rule across the mini chart at a price, dashed amber for a waiting order */
+function MiniLine({
+  price,
+  hi,
+  lo,
+  waiting,
+}: {
+  price: number;
+  hi: number;
+  lo: number;
+  waiting: boolean;
+}) {
+  const y = MINI.y + ((hi - price) / (hi - lo)) * MINI.height;
+  return waiting ? (
+    <g className={styles.amber}>
+      <line
+        x1={MINI.x - 4}
+        x2={MINI.x + MINI.width + 4}
+        y1={y}
+        y2={y}
+        className={`${styles.stroke} ${styles.dashed}`}
+      />
+    </g>
+  ) : (
+    <line x1={MINI.x - 4} x2={MINI.x + MINI.width + 4} y1={y} y2={y} className={styles.priceLine} />
+  );
+}
+
+const LIMIT_BARS: readonly MiniBar[] = [
+  [15.08, 15.12, 15.16, 15.04],
+  [15.12, 15.05, 15.15, 15.02],
+  [15.05, 15.1, 15.12, 15.03],
+  [15.1, 15.02, 15.14, 14.98],
+  [15.02, 15.07, 15.09, 14.99],
+  [15.07, 14.99, 15.1, 14.96],
+  [14.99, 15.04, 15.06, 14.96],
+  [15.04, 15.0, 15.08, 14.97],
+];
+const LIMIT_HI = 15.2;
+const LIMIT_LO = 14.8;
+
+/** A market order: press buy and you meet the best ask at once */
+function MarketNow() {
+  return (
+    <>
+      <rect x="92" y="48" width="72" height="30" rx="15" className={styles.amberFill} />
+      <text x="128" y="68" textAnchor="middle" className={styles.tagText}>
+        Buy now
+      </text>
+      <PathArrow
+        points={[
+          [170, 63],
+          [206, 63],
+        ]}
+        className={styles.amber}
+      />
+      <rect x="212" y="46" width="100" height="34" rx="17" className={styles.panel} />
+      <g className={styles.down}>
+        <text x="262" y="68" textAnchor="middle" className={styles.chipText} fill="currentColor">
+          ask 15.00
+        </text>
+      </g>
+      <Say x={128} y={96} tone="muted">
+        market order
+      </Say>
+      <Say x={262} y={96} tone="muted">
+        the best seller
+      </Say>
+      <Say x={202} y={130} tone="amber">
+        right now, at the best price on offer
+      </Say>
+    </>
+  );
+}
+
+/** A limit buy: a dashed line below the price now, where the order waits */
+function LimitLine() {
+  return (
+    <>
+      <MiniChart bars={LIMIT_BARS} hi={LIMIT_HI} lo={LIMIT_LO} />
+      <MiniLine price={15} hi={LIMIT_HI} lo={LIMIT_LO} waiting={false} />
+      <MiniLine price={14.9} hi={LIMIT_HI} lo={LIMIT_LO} waiting />
+      <text x="246" y="42" className={`${styles.small} ${styles.white}`}>
+        now 15.00
+      </text>
+      <g className={styles.amber}>
+        <text x="246" y="90" className={styles.small} fill="currentColor">
+          Limit buy
+        </text>
+        <text x="246" y="104" className={styles.small} fill="currentColor">
+          14.90
+        </text>
+      </g>
+      <Say x={202} y={134} tone="muted">
+        a buy waits below the price
+      </Say>
+    </>
+  );
+}
+
+const AWAY_BARS: readonly MiniBar[] = [
+  [15.0, 15.04, 15.07, 14.98],
+  [15.04, 15.1, 15.12, 15.02],
+  [15.1, 15.08, 15.14, 15.05],
+  [15.08, 15.16, 15.18, 15.06],
+  [15.16, 15.22, 15.25, 15.14],
+  [15.22, 15.3, 15.32, 15.2],
+  [15.3, 15.36, 15.4, 15.28],
+  [15.36, 15.44, 15.47, 15.34],
+];
+
+/** A waiting buy the price runs away from: it never trades */
+function WaitingOrder() {
+  return (
+    <>
+      <MiniChart bars={AWAY_BARS} hi={15.5} lo={14.8} />
+      <MiniLine price={14.9} hi={15.5} lo={14.8} waiting />
+      <g className={styles.amber}>
+        <text x="246" y="94" className={styles.small} fill="currentColor">
+          Limit buy
+        </text>
+        <text x="246" y="108" className={styles.small} fill="currentColor">
+          14.90
+        </text>
+      </g>
+      <Say x={202} y={134} tone="muted">
+        the price moves away: no trade
+      </Say>
+    </>
+  );
+}
+
+/** A quick round trip at the best prices: the spread and a fee each way */
+function RoundTrip() {
+  return (
+    <>
+      <rect x="92" y="22" width="88" height="34" rx="17" className={styles.panel} />
+      <g className={styles.down}>
+        <text x="136" y="44" textAnchor="middle" className={styles.chipText} fill="currentColor">
+          buy 15.00
+        </text>
+      </g>
+      <PathArrow
+        points={[
+          [186, 39],
+          [226, 39],
+        ]}
+        className={styles.muted}
+      />
+      <rect x="232" y="22" width="88" height="34" rx="17" className={styles.panel} />
+      <g className={styles.up}>
+        <text x="276" y="44" textAnchor="middle" className={styles.chipText} fill="currentColor">
+          sell 14.98
+        </text>
+      </g>
+      <Say x={136} y={72} tone="muted">
+        200 USDT in
+      </Say>
+      <Say x={276} y={72} tone="muted">
+        199.73 back
+      </Say>
+      <Say x={202} y={98} tone="white">
+        spread 0.27 + two fees 0.40
+      </Say>
+      <rect x="130" y="110" width="144" height="30" rx="15" className={styles.amberFill} />
+      <text x="202" y="130" textAnchor="middle" className={styles.tagText}>
+        costs 0.67 USDT
+      </text>
+    </>
+  );
+}
+
+/** The trading screen: a waiting order's labelled line on the chart, the panel's Market and Limit tabs */
+function ChartOrders() {
+  return (
+    <>
+      <MiniChart bars={LIMIT_BARS} hi={LIMIT_HI} lo={LIMIT_LO} />
+      <MiniLine price={14.9} hi={LIMIT_HI} lo={LIMIT_LO} waiting />
+      <rect x="168" y="76" width="64" height="16" rx="8" className={styles.amberFill} />
+      <text x="200" y="88" textAnchor="middle" className={styles.tagText}>
+        Limit 14.90
+      </text>
+      <rect x="244" y="14" width="72" height="88" rx="8" className={styles.panel} />
+      <rect x="250" y="19" width="60" height="13" rx="4" className={styles.coolFill} />
+      <text x="280" y="29" textAnchor="middle" className={styles.badgeText}>
+        Market
+      </text>
+      <rect x="250" y="35" width="60" height="13" rx="4" className={styles.amberFill} />
+      <text x="280" y="45" textAnchor="middle" className={styles.tagText}>
+        Limit
+      </text>
+      <rect x="250" y="52" width="60" height="12" rx="4" className={styles.note} />
+      <text x="255" y="62" className={`${styles.small} ${styles.white}`}>
+        14.90
+      </text>
+      <rect x="250" y="67" width="60" height="12" rx="4" className={styles.note} />
+      <g className={styles.up}>
+        <rect x="250" y="84" width="60" height="14" rx="7" fill="currentColor" />
+      </g>
+      <text x="280" y="94.5" textAnchor="middle" className={styles.tagText}>
+        Buy
+      </text>
+      <Say x={202} y={134} tone="muted">
+        a waiting order is a line on the chart
+      </Say>
+    </>
+  );
+}
+
+const PeekOrders = peek([
+  { Icon: Lightning, line1: 'Market', line2: 'now' },
+  { Icon: Target, line1: 'Limit', line2: 'your price' },
+  { Icon: Receipt, line1: 'Costs', line2: 'on a trade' },
+  { Icon: CursorClick, line1: 'Try it', line2: 'on chart' },
+]);
+
 const PeekFirstBuy = peek([
   { Icon: Money, line1: 'Cash to', line2: 'coin' },
   { Icon: MagnifyingGlass, line1: 'Check', line2: 'first' },
@@ -3482,6 +3746,12 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   bookWalk: BookWalk,
   twoBooks: TwoBooks,
   peekBook: PeekBook,
+  marketNow: MarketNow,
+  limitLine: LimitLine,
+  waitingOrder: WaitingOrder,
+  roundTrip: RoundTrip,
+  chartOrders: ChartOrders,
+  peekOrders: PeekOrders,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

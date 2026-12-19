@@ -112,6 +112,12 @@ const ARTS: LessonArtId[] = [
   'bookWalk',
   'twoBooks',
   'peekBook',
+  'marketNow',
+  'limitLine',
+  'waitingOrder',
+  'roundTrip',
+  'chartOrders',
+  'peekOrders',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -206,6 +212,12 @@ const TELLING: LessonArtId[] = [
   'bookWalk',
   'twoBooks',
   'peekBook',
+  'marketNow',
+  'limitLine',
+  'waitingOrder',
+  'roundTrip',
+  'chartOrders',
+  'peekOrders',
 ];
 
 describe('the guides', () => {
@@ -395,6 +407,7 @@ describe('LessonArt', () => {
       'peekFirstBuy',
       'peekPairs',
       'peekBook',
+      'peekOrders',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -413,6 +426,12 @@ describe('LessonArt', () => {
     expect(words('lastDeal')).toMatch(/15\.00.*15\.02.*15\.01.*last deal.*price on the chart/);
     expect(words('bookWalk')).toMatch(/Bids.*Asks.*buy 12.*three prices used/);
     expect(words('twoBooks')).toMatch(/Exchange A.*Exchange B.*different book/);
+    // Lesson 13: a market order, a waiting limit order, the round trip, the screen
+    expect(words('marketNow')).toMatch(/Buy now.*ask 15\.00.*market order.*best price on offer/);
+    expect(words('limitLine')).toMatch(/now 15\.00.*Limit buy.*14\.90.*waits below the price/);
+    expect(words('waitingOrder')).toMatch(/Limit buy.*14\.90.*moves away: no trade/);
+    expect(words('roundTrip')).toMatch(/buy 15\.00.*sell 14\.98.*0\.27.*0\.40.*0\.67 USDT/);
+    expect(words('chartOrders')).toMatch(/Limit 14\.90.*Market.*Limit.*Buy.*line on the chart/);
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it

@@ -48,7 +48,7 @@ describe('pathState', () => {
       'open',
     ]);
     expect(view.chapters[0].done).toBe(1);
-    expect(view.percent).toBe(6);
+    expect(view.percent).toBe(5);
   });
 
   it('should let a tour skipped on a phone stop blocking the path, without counting it as done', () => {
@@ -67,7 +67,7 @@ describe('pathState', () => {
       'current',
       'open',
     ]);
-    expect(view.percent).toBe(17);
+    expect(view.percent).toBe(16);
   });
 
   it('should keep Sell locked until Buy is done, then make it the next step (owner 2026-11-17)', () => {
@@ -124,7 +124,7 @@ describe('pathState', () => {
     expect(view.chapters[0].done).toBe(1);
     // Passing the checkpoint opens chapter 2: its first lesson is the next step (owner 2026-11-19)
     expect(view.current).toBe('lesson:lesson-coins');
-    expect(view.percent).toBe(6);
+    expect(view.percent).toBe(5);
   });
 
   it('should keep a chapter that is coming soon inert', () => {
@@ -183,10 +183,10 @@ describe('pathState', () => {
       'lesson:lesson-first-buy',
       'lesson:lesson-pairs',
       'lesson:lesson-order-book',
+      'lesson:lesson-orders',
     ]);
     expect(three.locked).toBe(false);
     expect((three.chapter as Chapter & { status: 'open' }).soon?.map((n) => n.title)).toEqual([
-      'Now, or at your price?',
       'Name your price',
       'The price you saw, the price you got',
       'Checkpoint: pairs, orders and prices',

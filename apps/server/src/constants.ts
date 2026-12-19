@@ -56,6 +56,7 @@ export const LEARN_ITEM_IDS = [
   'lesson-first-buy',
   'lesson-pairs',
   'lesson-order-book',
+  'lesson-orders',
   // A chapter's checkpoint on the learning path: passed, it opens the next chapter
   'checkpoint-ch1',
   'checkpoint-ch2',
@@ -90,6 +91,7 @@ export const LEARN_LESSON_IDS = [
   'lesson-first-buy',
   'lesson-pairs',
   'lesson-order-book',
+  'lesson-orders',
 ] as const;
 
 /**
@@ -124,6 +126,7 @@ export const LESSON_FIRST_STEP: Record<(typeof LEARN_LESSON_IDS)[number], number
   'lesson-first-buy': 61,
   'lesson-pairs': 61,
   'lesson-order-book': 61,
+  'lesson-orders': 61,
 };
 
 /** The learning path's chapter checkpoints: progress only, never events */

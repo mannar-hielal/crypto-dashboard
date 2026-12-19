@@ -33,6 +33,7 @@ export const LESSON_IDS = [
   'lesson-first-buy',
   'lesson-pairs',
   'lesson-order-book',
+  'lesson-orders',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -157,6 +158,12 @@ export type LessonArtId =
   | 'lastDeal'
   | 'bookWalk'
   | 'twoBooks'
+  // Chapter 3, Lesson 13 (visual Q&A answered by the UX role 2026-12-19): market and limit orders
+  | 'marketNow'
+  | 'limitLine'
+  | 'waitingOrder'
+  | 'roundTrip'
+  | 'chartOrders'
   // The sneak peek's own graphic, one per lesson (owner 2026-11-22)
   | 'peekOwnership'
   | 'peekSwings'
@@ -168,7 +175,8 @@ export type LessonArtId =
   | 'peekDapps'
   | 'peekFirstBuy'
   | 'peekPairs'
-  | 'peekBook';
+  | 'peekBook'
+  | 'peekOrders';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -314,8 +322,20 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'Three deals in a row at 15.00, 15.02 and 15.01: the last one is the price on the chart.',
   bookWalk: 'A buy of 12 uses up the 15.00 asks, then the 15.02 asks, then part of the 15.05 asks.',
   twoBooks: 'Two exchanges, each with its own book: the same coin has a different queue on each.',
+  marketNow:
+    'A Buy now button points at the best ask, 15.00: the order trades right away at that price.',
+  limitLine:
+    'A price chart with a dashed line at 14.90, below the price now, 15.00: a limit buy waits at that line.',
+  waitingOrder:
+    'A price chart that climbs away from a dashed line at 14.90: the waiting buy is never reached, so it does not trade.',
+  roundTrip:
+    'Buy at 15.00, sell at 14.98 with the price unchanged: the spread costs 0.27, the two fees 0.40, in all 0.67.',
+  chartOrders:
+    'The trading screen: a chart with a labelled line for a waiting limit order, and an order panel with Market and Limit tabs.',
   peekBook:
     'The lesson’s four topics as a numbered path: what the book shows, the spread, offers meet, big orders cost more.',
+  peekOrders:
+    'The lesson’s four topics as a numbered path: market orders, limit orders, the costs of a trade, a waiting order on the chart.',
   peekOwnership:
     'The lesson’s four topics as a numbered path: why Bitcoin exists, one ledger copied, nodes and blocks, no one in charge.',
   peekSwings:
@@ -3632,6 +3652,211 @@ const lessonOrderBook: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 13 — Now, or at your price? (chapter 3, 2026-12-19) ──────────────
+// Fact-checked text (guided-learning-topics notes 53, 2026-12-19). One made-up LINK/USDT book, the
+// Lesson 12 one (bids 14.98 × 5, 14.96 × 8, 14.92 × 12; asks 15.00 × 4, 15.02 × 6, 15.05 × 10). The
+// practice engine fills a market order whole at the best price and a waiting limit order whole, with
+// no partial fills; spot fees are 0.1% both ways. No Try it screen: the practice buy sits on card 2.
+
+const lessonOrders: Lesson = {
+  id: 'lesson-orders',
+  number: 13,
+  title: 'Now, or at your price?',
+  stage: 'From money to order',
+  minutes: 9,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  // Your call follows "Where it sits on screen" (index 14)
+  momentAfter: 14,
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekOrders',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What a market order gets you',
+        'How a limit order waits for your price',
+        'Maker, taker and the costs of a trade',
+        'What a waiting order looks like here',
+      ],
+    },
+    {
+      title: 'Market order: now',
+      art: 'marketNow',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'A [[market order|market-order]] says: buy or sell right now, at the best price on offer. It is the fastest way in. Press buy on any pair and you meet the best ask, the lowest price a seller will take. The catch: you know the price on screen, not the exact price you will get. Want to feel it? Place a small practice buy, 100 USDT, on the chart. Its price is the live one, not our made-up LINK book.',
+      practice: { tour: 'practice-buy', label: 'Try it on the chart' },
+    },
+    {
+      title: 'Our practice market is simpler',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A real exchange fills a market order from the book, level by level. Our practice market is simpler. It fills a market order in full at the best price: the best ask when you buy, the best bid when you sell. The size of your order does not move the price here. Real prices can change just before your order arrives, so the price you get can differ a little from the price you saw.',
+    },
+    {
+      title: 'Limit order: your price',
+      art: 'limitLine',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'A [[limit order|limit-order]] says: trade only at this price or better. For a buy, better means lower. For a sell, better means higher. You choose the price, so you give up speed. Your order waits in the order book until the price reaches your number, and you may never get a trade at all.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a note at a shop: call me at this price. Unlike the shop, nobody promises to call.',
+      },
+    },
+    {
+      title: 'Below to buy, above to sell',
+      art: 'limitLine',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'A waiting buy sits below the current price. A waiting sell sits above it. Say LINK trades at 15.00. A limit buy at 14.90 waits for the price to fall to it. A limit buy at 15.10 is different: a seller already offers 15.00, so it trades at once, at 15.00. A limit buy never costs you more than your price.',
+    },
+    {
+      title: 'Does it fill?',
+      quiz: {
+        question:
+          'LINK last traded at 15.00, and the best ask is 15.00. You place a limit buy for 14.90. What happens?',
+        options: [
+          'It trades at once at 14.90',
+          'It trades at once at 15.00',
+          'It waits, and trades only if the price falls to 14.90 or lower',
+        ],
+        correct: 2,
+        explain:
+          '14.90 is below the best ask, so no seller offers it yet. Your order waits. It trades if the price falls to 14.90, at your price. A price that only drifts close is not enough, and it may never get there.',
+      },
+    },
+    {
+      title: 'It may never fill',
+      art: 'waitingOrder',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'If the price falls to 14.90, your buy trades. If LINK climbs and never comes back, it never trades, and you stay out while the price moves on. That is the price of choosing your price. A market order trades at once, at a price you cannot know in advance. A limit order is sure about the price, not about the trade.',
+    },
+    {
+      title: 'Part now, part later',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'On a real exchange an order can fill in pieces. On a real exchange, with a book like ours, a limit buy for 10 LINK at 15.00 meets only 4 are offered at 15.00, so you get 4 now, and the other 6 wait as a buy order. That is a [[partial fill|partial-fill]]. Our practice market does not do this: a waiting order fills all at once, when the price reaches it.',
+    },
+    {
+      title: 'It stays until you cancel',
+      art: 'waitingOrder',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'On our practice market a waiting order stays open until it fills or you cancel it. Days later it can still trade, even when you forgot about it, or your view of the coin has changed. So a waiting order needs a look now and then. Cancel one you no longer want: it costs nothing. Until then that money is reserved: you cannot spend it elsewhere.',
+    },
+    {
+      title: 'Order for the job',
+      quiz: {
+        format: 'match',
+        question: 'Match each wish to the order that fits it.',
+        pairs: [
+          { term: '“I want in now, at the best price on offer”', meaning: 'Market order' },
+          { term: '“I will buy only at 14.90 or lower”', meaning: 'Limit buy' },
+          { term: '“I will sell only at 15.20 or more”', meaning: 'Limit sell' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A market order buys speed and gives up certainty about the price. A limit order buys certainty about the price and gives up speed. Buy limits wait below the price, sell limits wait above it.',
+      },
+    },
+    {
+      title: 'Maker and taker',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Add an order that waits in the book for others to take and you are the [[maker|maker-taker]]. Take an order that is already there and you are the taker. A market order is always a taker. A limit order is a maker while it waits, a taker if it trades at once. On our practice market both pay 0.1%, like the standard spot rate on the exchange Bybit. Other exchanges differ: some charge makers less.',
+    },
+    {
+      title: 'Math: there and back',
+      art: 'roundTrip',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Spend 200 USDT on LINK with a market order and sell it straight back. The price does not move. Use our book.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Buy at the best ask', sum: '200 ÷ 15.00 ≈ 13.333 LINK' },
+          { label: 'Sell at the best bid', sum: '13.333 × 14.98 ≈ 199.73' },
+          { label: 'Lost to the spread', sum: '200 − 199.73 = 0.27' },
+          { label: 'Fee on the buy', sum: '200 × 0.001 = 0.20' },
+          { label: 'Both fees, 0.20 each', sum: '0.20 × 2 = 0.40' },
+          { label: 'Total cost', sum: '0.27 + 0.40 = 0.67' },
+        ],
+        answer:
+          'A quick round trip costs about **0.67 USDT**, with the price unchanged: the spread plus a fee each way. (The sell fee rounds to 0.20 too. Fees are rounded to the cent.)',
+      },
+    },
+    {
+      title: 'A big order, a short queue',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Our book holds only 4 LINK at 15.00. On a real exchange, a big market buy would use up that level, then the next, and pay more as it goes. The gap between the price you saw and the price you got is [[slippage|slippage]], the subject of Lesson 14. Our practice market skips this and fills at the best price. The [[order book|order-book]] from Lesson 12 shows why it matters.',
+    },
+    {
+      title: 'Which price would I get?',
+      quiz: {
+        art: 'bidAsk',
+        question:
+          'Look at the LINK book. You buy 3 LINK with a market order on our practice market. Which price does it fill at?',
+        options: ['15.00, the best ask', '14.98, the best bid', '15.05, the last ask in the list'],
+        correct: 0,
+        explain:
+          'A buyer meets the sellers, so the price is the best ask, 15.00. Three coins fit inside the 4 on offer at that price, so a real book would give the same. The book tells you the price you will meet. It does not tell you which way the price will go next.',
+      },
+    },
+    {
+      title: 'Where it sits on screen',
+      art: 'chartOrders',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Our dashboard has a chart and an order panel, but no order-book panel. The panel shows the best bid, the best ask and the spread. From the top it has the Market and Limit tabs, the price, the amount, then the Buy button. A waiting limit order draws a labelled line on the chart, at its price. It also shows in the Orders tab as Working (it is waiting), with a Cancel button, until it fills or you cancel.',
+    },
+    {
+      title: 'Place a waiting order',
+      quiz: {
+        format: 'order',
+        question:
+          'Put the steps in the order of the order panel, top to bottom, to place a waiting buy.',
+        steps: [
+          'Pick Buy, then the Limit tab',
+          'Type your price, below the market price',
+          'Enter the amount',
+          'Press Buy',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The panel runs from the order type, to the price, to the amount, to the button. Pressing Buy comes last, once every box is right: it sends the order.',
+      },
+    },
+  ],
+  // Your call, after the screen card: the price runs away from a waiting buy
+  moment: {
+    context:
+      'Your plan says: buy LINK at 14.92 or not at all. You place a limit buy there. The price rises to 15.30 and keeps going. Your order has not filled.',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Cancel it and buy at market now, so you do not miss out',
+      'Leave it waiting: the plan said this price or not at all',
+      'Move the limit above the market so it trades at once',
+    ],
+    correct: 1,
+    explain:
+      'Your plan named a price, and the price moved away from it. Chasing means paying more than the price you chose, usually because of a feeling. Leaving the order waiting keeps the plan in charge. If you no longer want it, you can cancel it for free. Nobody can say what the price does next.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of a coin you might buy. Would you use a market order or a limit order, and what price would you name?',
+  canDo: [],
+  recap: {
+    title: 'Now, or at your price?',
+    points: [
+      {
+        text: 'A market order trades now at the best price, but you do not know the exact price in advance.',
+      },
+      { text: 'A limit order trades only at your price or better, and it may never fill.' },
+      { text: 'Makers wait in the book, takers take what is there, and each trade has costs.' },
+      { text: 'A waiting order stays until it fills or you cancel it.' },
+    ],
+    highlight: {
+      text: 'You can now choose between speed and your own price. Next up: place a waiting order on the chart.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -3645,6 +3870,7 @@ export const LESSONS: readonly Lesson[] = [
   lessonFirstBuy,
   lessonPairs,
   lessonOrderBook,
+  lessonOrders,
 ];
 
 export function getLesson(id: LessonId): Lesson {
