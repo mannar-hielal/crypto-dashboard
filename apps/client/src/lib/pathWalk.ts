@@ -7,7 +7,7 @@
  */
 
 export type WalkKind = 'lesson' | 'practice' | 'checkpoint';
-export type WalkTone = 'purple' | 'green' | 'amber';
+export type WalkTone = 'purple' | 'green' | 'amber' | 'violet';
 
 export interface WalkStop {
   kind: WalkKind;
@@ -66,13 +66,71 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
       { kind: 'lesson', title: 'Your first buy, from cash to coin' },
       { kind: 'lesson', title: 'BTC/USDT: what the slash tells you' },
       { kind: 'lesson', title: 'Two queues and a price' },
-    ],
-    soon: [
       { kind: 'lesson', title: 'Now, or at your price?' },
       { kind: 'practice', title: 'Name your price' },
       { kind: 'lesson', title: 'The price you saw, the price you got' },
       { kind: 'checkpoint', title: 'Checkpoint: pairs, orders and prices' },
     ],
+    soon: [],
+  },
+  {
+    number: 4,
+    title: 'Avoiding beginner traps',
+    tone: 'violet',
+    stops: [
+      { kind: 'lesson', title: 'The coin everyone is talking about' },
+      { kind: 'lesson', title: 'Ten coins, no plan' },
+      { kind: 'lesson', title: 'How much to put in' },
+      { kind: 'lesson', title: 'One chart is not the whole story' },
+      { kind: 'checkpoint', title: 'Checkpoint: beginner traps' },
+    ],
+    soon: [],
+  },
+  {
+    number: 5,
+    title: 'Market mechanics',
+    tone: 'green',
+    stops: [
+      { kind: 'lesson', title: 'When the crowd goes home' },
+      { kind: 'lesson', title: 'When selling feeds selling' },
+      { kind: 'checkpoint', title: 'Checkpoint: quiet hours and chain reactions' },
+    ],
+    soon: [],
+  },
+  {
+    number: 6,
+    title: 'Order types',
+    tone: 'amber',
+    stops: [
+      { kind: 'lesson', title: 'A trigger, not a price' },
+      { kind: 'lesson', title: 'In, out with a gain, out with a loss' },
+      { kind: 'checkpoint', title: 'Checkpoint: orders and plans' },
+    ],
+    soon: [],
+  },
+  {
+    number: 7,
+    title: 'Risk and your account',
+    tone: 'violet',
+    stops: [
+      { kind: 'lesson', title: 'Several trades, one account' },
+      { kind: 'lesson', title: 'Wild coins, smaller bets' },
+      { kind: 'lesson', title: 'Many bets, one storm' },
+      { kind: 'checkpoint', title: 'Checkpoint: risk and your account' },
+    ],
+    soon: [],
+  },
+  {
+    number: 8,
+    title: 'Trading styles and planning',
+    tone: 'green',
+    stops: [
+      { kind: 'lesson', title: 'Four speeds of trading' },
+      { kind: 'lesson', title: 'Which speed fits your life?' },
+      { kind: 'lesson', title: 'Plan the trade, then trade the plan' },
+      { kind: 'checkpoint', title: 'Checkpoint: trading styles and planning' },
+    ],
+    soon: [],
   },
 ];
 

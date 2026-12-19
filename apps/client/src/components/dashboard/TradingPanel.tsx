@@ -1327,6 +1327,7 @@ export function TradingPanel({
               transition={{ duration: 0.2 }}
               className="overflow-hidden rounded-md border px-2.5 py-2"
               style={{ borderColor: `${color.warning}55`, background: `${color.warning}0d` }}
+              {...guide('trade.warning')}
             >
               <div className="flex items-start gap-1.5">
                 <AlertTriangle

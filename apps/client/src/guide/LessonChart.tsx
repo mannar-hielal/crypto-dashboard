@@ -73,7 +73,58 @@ interface LessonChartProps {
   fallback: ReactNode;
 }
 
-export function LessonChart({ scene, revealed, fallback, tall, onReady }: LessonChartProps) {
+/** The coin's name under a pair's chart (Lesson 18's two charts, 2026-12-19) */
+const COIN_NAMES: Record<ChartScene['symbol'], string> = {
+  BTCUSDT: 'Bitcoin',
+  SOLUSDT: 'Solana',
+  LINKUSDT: 'Chainlink',
+};
+
+/**
+ * A scene with a `beside` shows two charts side by side, each with its coin's name (Lesson 18, owner's
+ * visual Q&A answered by the UX role 2026-12-19). If either history can't load, the card keeps its
+ * drawn picture, as with one chart.
+ */
+export function LessonChart(props: LessonChartProps) {
+  const { scene, fallback } = props;
+  const beside = scene.beside;
+  // The pair that failed: a different scene or beside is a new try, so the flag resets itself
+  const [failedPair, setFailedPair] = useState<[ChartScene, ChartScene] | null>(null);
+  // A stable left scene: a new object each render would reload its chart every time
+  const left = useMemo<ChartScene>(() => ({ ...scene, beside: undefined }), [scene]);
+  useEffect(() => {
+    if (!beside) return;
+    let cancelled = false;
+    // One request each, shared with the two charts below through the loader's cache
+    Promise.all([loadScene(scene), loadScene(beside)]).catch(() => {
+      if (!cancelled) setFailedPair([scene, beside]);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [scene, beside]);
+  if (!beside) return <SingleChart {...props} />;
+  if (failedPair && failedPair[0] === scene && failedPair[1] === beside) return <>{fallback}</>;
+  return (
+    <div className={styles.pair} role="group" aria-label={scene.label}>
+      {[left, beside].map((s) => (
+        <figure key={s.symbol} className={styles.pairItem}>
+          <SingleChart scene={s} revealed={props.revealed} fallback={null} half />
+          <figcaption className={styles.pairName}>{COIN_NAMES[s.symbol]}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+function SingleChart({
+  scene,
+  revealed,
+  fallback,
+  tall,
+  half,
+  onReady,
+}: LessonChartProps & { half?: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const seriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null);
@@ -230,9 +281,15 @@ export function LessonChart({ scene, revealed, fallback, tall, onReady }: Lesson
   return (
     <div
       ref={containerRef}
-      className={tall ? `${styles.chart} ${styles.tall}` : styles.chart}
+      className={
+        tall
+          ? `${styles.chart} ${styles.tall}`
+          : half
+            ? `${styles.chart} ${styles.half}`
+            : styles.chart
+      }
       role="img"
-      aria-label={scene.label}
+      aria-label={half ? `${COIN_NAMES[scene.symbol]} daily candles` : scene.label}
       {...guide('lesson.chart')}
     />
   );

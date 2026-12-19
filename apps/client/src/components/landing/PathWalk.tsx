@@ -25,6 +25,7 @@ const CARD_CLASS: Record<WalkTone, string> = {
   purple: styles.cardPurple,
   green: styles.cardGreen,
   amber: styles.cardAmber,
+  violet: styles.cardViolet,
 };
 const SCALE = 0.62; // the guides' 64 × 92 figure, scaled
 const GUIDE_W = 64 * SCALE;

@@ -11,6 +11,7 @@
 import { useLayoutEffect, useRef, useState, type JSX } from 'react';
 import {
   ArrowUUpLeft,
+  BellRinging,
   ArrowsLeftRight,
   Bank,
   Browser,
@@ -25,6 +26,7 @@ import {
   Coins,
   Compass,
   CreditCard,
+  CursorClick,
   Cube,
   Detective,
   DeviceMobile,
@@ -40,11 +42,14 @@ import {
   Jar,
   Key,
   Leaf,
+  Lightning,
   ListChecks,
   Lock,
   LockKey,
   MagnifyingGlass,
   Mailbox,
+  Megaphone,
+  Moon,
   Money,
   Newspaper,
   Note,
@@ -53,11 +58,13 @@ import {
   PencilSimple,
   PlugsConnected,
   Prohibit,
+  Receipt,
   RoadHorizon,
   ShieldCheck,
   Stack,
   Storefront,
   Swap,
+  Target,
   Ticket,
   Tray,
   Usb,
@@ -2042,15 +2049,17 @@ function Say({
   x,
   y,
   tone = 'white',
+  anchor = 'middle',
   children,
 }: {
   x: number;
   y: number;
   tone?: 'white' | 'muted' | 'amber' | 'up' | 'down';
+  anchor?: 'start' | 'middle';
   children: string;
 }) {
   return (
-    <text x={x} y={y} textAnchor="middle" className={`${styles.small} ${styles[tone]}`}>
+    <text x={x} y={y} textAnchor={anchor} className={`${styles.small} ${styles[tone]}`}>
       {children}
     </text>
   );
@@ -2634,7 +2643,7 @@ function PayIn() {
 /** The last screen before confirming: the math card's own figures */
 function LastScreen() {
   const rows = [
-    { y: 50, name: 'You pay', value: '$200', tone: styles.white },
+    { y: 50, name: 'You pay', value: '$200', tone: 'white' as const },
     { y: 70, name: 'Card fee', value: '$6', tone: styles.amber },
     { y: 90, name: 'Trading fee', value: '≈ $0.19', tone: styles.amber },
     { y: 114, name: 'You get', value: '≈ 0.00323 BTC', tone: styles.up },
@@ -3368,11 +3377,2878 @@ const PeekBook = peek([
   { Icon: Coins, line1: 'Big orders', line2: 'cost more' },
 ]);
 
+// ─── Chapter 3, Lesson 13: market and limit orders (2026-12-19, UX role) ───
+// Flat shapes in the Lesson 12 style: the same LINK/USDT book numbers, a real-looking price chart
+// (candles, a white line for the price now, a dashed amber line for a waiting order) and the order
+// panel's own tabs. Buy is green and sell red only where they mean a bid and an ask.
+
+/** A price-box scale for the mini charts: bars are [open, close, high, low] in LINK prices */
+const MINI = { x: 88, y: 14, width: 148, height: 88 };
+type MiniBar = readonly [number, number, number, number];
+
+function MiniChart({ bars, hi, lo }: { bars: readonly MiniBar[]; hi: number; lo: number }) {
+  const sy = (v: number) => MINI.y + ((hi - v) / (hi - lo)) * MINI.height;
+  const step = MINI.width / bars.length;
+  return (
+    <>
+      <rect
+        x={MINI.x - 4}
+        y={MINI.y - 6}
+        width={MINI.width + 8}
+        height={MINI.height + 12}
+        rx="6"
+        className={styles.panel}
+      />
+      {bars.map(([open, close, high, low], i) => {
+        const cx = MINI.x + step * i + step / 2;
+        const top = sy(Math.max(open, close));
+        const bottom = sy(Math.min(open, close));
+        return (
+          <g key={`${open}-${close}-${i}`} className={close >= open ? styles.up : styles.down}>
+            <line x1={cx} x2={cx} y1={sy(high)} y2={sy(low)} className={styles.wick} />
+            <rect
+              x={cx - step * 0.3}
+              y={top}
+              width={step * 0.6}
+              height={Math.max(bottom - top, 1.5)}
+              rx="1"
+              className={styles.body}
+            />
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+/** A horizontal rule across the mini chart at a price, dashed amber for a waiting order */
+function MiniLine({
+  price,
+  hi,
+  lo,
+  waiting,
+}: {
+  price: number;
+  hi: number;
+  lo: number;
+  waiting: boolean;
+}) {
+  const y = MINI.y + ((hi - price) / (hi - lo)) * MINI.height;
+  return waiting ? (
+    <g className={styles.amber}>
+      <line
+        x1={MINI.x - 4}
+        x2={MINI.x + MINI.width + 4}
+        y1={y}
+        y2={y}
+        className={`${styles.stroke} ${styles.dashed}`}
+      />
+    </g>
+  ) : (
+    <line x1={MINI.x - 4} x2={MINI.x + MINI.width + 4} y1={y} y2={y} className={styles.priceLine} />
+  );
+}
+
+const LIMIT_BARS: readonly MiniBar[] = [
+  [15.08, 15.12, 15.16, 15.04],
+  [15.12, 15.05, 15.15, 15.02],
+  [15.05, 15.1, 15.12, 15.03],
+  [15.1, 15.02, 15.14, 14.98],
+  [15.02, 15.07, 15.09, 14.99],
+  [15.07, 14.99, 15.1, 14.96],
+  [14.99, 15.04, 15.06, 14.96],
+  [15.04, 15.0, 15.08, 14.97],
+];
+const LIMIT_HI = 15.2;
+const LIMIT_LO = 14.8;
+
+/** A market order: press buy and you meet the best ask at once */
+function MarketNow() {
+  return (
+    <>
+      <rect x="92" y="48" width="72" height="30" rx="15" className={styles.amberFill} />
+      <text x="128" y="68" textAnchor="middle" className={styles.tagText}>
+        Buy now
+      </text>
+      <PathArrow
+        points={[
+          [170, 63],
+          [206, 63],
+        ]}
+        className={styles.amber}
+      />
+      <rect x="212" y="46" width="100" height="34" rx="17" className={styles.panel} />
+      <g className={styles.down}>
+        <text x="262" y="68" textAnchor="middle" className={styles.chipText} fill="currentColor">
+          ask 15.00
+        </text>
+      </g>
+      <Say x={128} y={96} tone="muted">
+        market order
+      </Say>
+      <Say x={262} y={96} tone="muted">
+        the best seller
+      </Say>
+      <Say x={202} y={130} tone="amber">
+        right now, at the best price on offer
+      </Say>
+    </>
+  );
+}
+
+/** A limit buy: a dashed line below the price now, where the order waits */
+function LimitLine() {
+  return (
+    <>
+      <MiniChart bars={LIMIT_BARS} hi={LIMIT_HI} lo={LIMIT_LO} />
+      <MiniLine price={15} hi={LIMIT_HI} lo={LIMIT_LO} waiting={false} />
+      <MiniLine price={14.9} hi={LIMIT_HI} lo={LIMIT_LO} waiting />
+      <text x="246" y="42" className={`${styles.small} ${styles.white}`}>
+        now 15.00
+      </text>
+      <g className={styles.amber}>
+        <text x="246" y="90" className={styles.small} fill="currentColor">
+          Limit buy
+        </text>
+        <text x="246" y="104" className={styles.small} fill="currentColor">
+          14.90
+        </text>
+      </g>
+      <Say x={202} y={134} tone="muted">
+        a buy waits below the price
+      </Say>
+    </>
+  );
+}
+
+const AWAY_BARS: readonly MiniBar[] = [
+  [15.0, 15.04, 15.07, 14.98],
+  [15.04, 15.1, 15.12, 15.02],
+  [15.1, 15.08, 15.14, 15.05],
+  [15.08, 15.16, 15.18, 15.06],
+  [15.16, 15.22, 15.25, 15.14],
+  [15.22, 15.3, 15.32, 15.2],
+  [15.3, 15.36, 15.4, 15.28],
+  [15.36, 15.44, 15.47, 15.34],
+];
+
+/** A waiting buy the price runs away from: it never trades */
+function WaitingOrder() {
+  return (
+    <>
+      <MiniChart bars={AWAY_BARS} hi={15.5} lo={14.8} />
+      <MiniLine price={14.9} hi={15.5} lo={14.8} waiting />
+      <g className={styles.amber}>
+        <text x="246" y="94" className={styles.small} fill="currentColor">
+          Limit buy
+        </text>
+        <text x="246" y="108" className={styles.small} fill="currentColor">
+          14.90
+        </text>
+      </g>
+      <Say x={202} y={134} tone="muted">
+        the price moves away: no trade
+      </Say>
+    </>
+  );
+}
+
+/** A quick round trip at the best prices: the spread and a fee each way */
+function RoundTrip() {
+  return (
+    <>
+      <rect x="92" y="22" width="88" height="34" rx="17" className={styles.panel} />
+      <g className={styles.down}>
+        <text x="136" y="44" textAnchor="middle" className={styles.chipText} fill="currentColor">
+          buy 15.00
+        </text>
+      </g>
+      <PathArrow
+        points={[
+          [186, 39],
+          [226, 39],
+        ]}
+        className={styles.muted}
+      />
+      <rect x="232" y="22" width="88" height="34" rx="17" className={styles.panel} />
+      <g className={styles.up}>
+        <text x="276" y="44" textAnchor="middle" className={styles.chipText} fill="currentColor">
+          sell 14.98
+        </text>
+      </g>
+      <Say x={136} y={72} tone="muted">
+        200 USDT in
+      </Say>
+      <Say x={276} y={72} tone="muted">
+        199.73 back
+      </Say>
+      <Say x={202} y={98} tone="white">
+        spread 0.27 + two fees 0.40
+      </Say>
+      <rect x="130" y="110" width="144" height="30" rx="15" className={styles.amberFill} />
+      <text x="202" y="130" textAnchor="middle" className={styles.tagText}>
+        costs 0.67 USDT
+      </text>
+    </>
+  );
+}
+
+/** The trading screen: a waiting order's labelled line on the chart, the panel's Market and Limit tabs */
+function ChartOrders() {
+  return (
+    <>
+      <MiniChart bars={LIMIT_BARS} hi={LIMIT_HI} lo={LIMIT_LO} />
+      <MiniLine price={14.9} hi={LIMIT_HI} lo={LIMIT_LO} waiting />
+      <rect x="168" y="76" width="64" height="16" rx="8" className={styles.amberFill} />
+      <text x="200" y="88" textAnchor="middle" className={styles.tagText}>
+        Limit 14.90
+      </text>
+      <rect x="244" y="14" width="72" height="88" rx="8" className={styles.panel} />
+      <rect x="250" y="19" width="60" height="13" rx="4" className={styles.coolFill} />
+      <text x="280" y="29" textAnchor="middle" className={styles.badgeText}>
+        Market
+      </text>
+      <rect x="250" y="35" width="60" height="13" rx="4" className={styles.amberFill} />
+      <text x="280" y="45" textAnchor="middle" className={styles.tagText}>
+        Limit
+      </text>
+      <rect x="250" y="52" width="60" height="12" rx="4" className={styles.note} />
+      <text x="255" y="62" className={`${styles.small} ${styles.white}`}>
+        14.90
+      </text>
+      <rect x="250" y="67" width="60" height="12" rx="4" className={styles.note} />
+      <g className={styles.up}>
+        <rect x="250" y="84" width="60" height="14" rx="7" fill="currentColor" />
+      </g>
+      <text x="280" y="94.5" textAnchor="middle" className={styles.tagText}>
+        Buy
+      </text>
+      <Say x={202} y={134} tone="muted">
+        a waiting order is a line on the chart
+      </Say>
+    </>
+  );
+}
+
+const PeekOrders = peek([
+  { Icon: Lightning, line1: 'Market', line2: 'now' },
+  { Icon: Target, line1: 'Limit', line2: 'your price' },
+  { Icon: Receipt, line1: 'Costs', line2: 'on a trade' },
+  { Icon: CursorClick, line1: 'Try it', line2: 'on chart' },
+]);
+
+// ─── Chapter 3, Lesson 14: slippage and tolerance (2026-12-19, UX role) ───
+// The same flat style: the Lesson 9 jars and the Lesson 12 book are drawn again with the same
+// numbers. Amber marks the gap and the floor, white the quote; green and red stay with bids and asks.
+
+/** A pool's two jars again: each swap moves coins between them, so the price you see is a snapshot */
+function TwoJarsAgain() {
+  return (
+    <>
+      <CoinJar x={120} y={26} symbol="ETH" amount="10" />
+      <CoinJar x={216} y={26} symbol="USDC" amount="20,000" />
+      <PathArrow
+        points={[
+          [96, 40],
+          [118, 54],
+        ]}
+        className={styles.amber}
+      />
+      <PathArrow
+        points={[
+          [280, 54],
+          [304, 40],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={198} y={118} tone="muted">
+        every swap moves the coins
+      </Say>
+      <Say x={198} y={136} tone="amber">
+        so the price you see is a snapshot
+      </Say>
+    </>
+  );
+}
+
+/** The price expected beside the price got: the gap between them is slippage */
+function QuoteVsGot() {
+  return (
+    <>
+      <rect x="92" y="22" width="88" height="34" rx="17" className={styles.panel} />
+      <text x="136" y="44" textAnchor="middle" className={`${styles.chipText} ${styles.white}`}>
+        15.00
+      </text>
+      <PathArrow
+        points={[
+          [186, 39],
+          [226, 39],
+        ]}
+        className={styles.muted}
+      />
+      <rect x="232" y="22" width="88" height="34" rx="17" className={styles.panel} />
+      <text x="276" y="44" textAnchor="middle" className={`${styles.chipText} ${styles.white}`}>
+        15.02
+      </text>
+      <Say x={136} y={72} tone="muted">
+        the price you saw
+      </Say>
+      <Say x={276} y={72} tone="muted">
+        the price you got
+      </Say>
+      <rect x="130" y="92" width="144" height="30" rx="15" className={styles.amberFill} />
+      <text x="202" y="112" textAnchor="middle" className={styles.tagText}>
+        the gap: slippage
+      </text>
+      <Say x={202} y={146} tone="muted">
+        here 0.02, and it can go your way too
+      </Say>
+    </>
+  );
+}
+
+/** The two causes, side by side: the price moves while you wait, or your order is big */
+function TwoCauses() {
+  const causes = [
+    { x: 94, Icon: Clock, name: 'Time', line1: 'the price moves', line2: 'while you wait' },
+    { x: 208, Icon: Stack, name: 'Size', line1: 'a big order uses', line2: 'more than the best' },
+  ];
+  return (
+    <>
+      {causes.map(({ x, Icon, name, line1, line2 }) => (
+        <g key={name}>
+          <rect x={x} y="20" width="108" height="86" rx="10" className={styles.panel} />
+          <Icon weight={DUO} x={x + 42} y={26} size={24} className={styles.amber} />
+          <Say x={x + 54} y={66} tone="white">
+            {name}
+          </Say>
+          <Say x={x + 54} y={82} tone="muted">
+            {line1}
+          </Say>
+          <Say x={x + 54} y={96} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={202} y={134} tone="amber">
+        either way, a different price
+      </Say>
+    </>
+  );
+}
+
+/** The Lesson 12 book, a buy of 12: three prices used, 180.22 paid for what 180.00 would have bought */
+function BookLink() {
+  return (
+    <>
+      <BookCols eaten={12} />
+      <Say x={202} y={130} tone="amber">
+        buy 12: 180.22 paid, not 180.00
+      </Say>
+    </>
+  );
+}
+
+/** A swap's three moments: you see a quote, other swaps land, yours runs */
+function QuoteThenSwap() {
+  const steps = [
+    { x: 96, chip: 'quote', note: 'you look' },
+    { x: 176, chip: 'others', note: 'swaps land' },
+    { x: 256, chip: 'yours', note: 'it runs' },
+  ];
+  return (
+    <>
+      {steps.map(({ x, chip, note }, i) => (
+        <g key={chip}>
+          <rect
+            x={x}
+            y="40"
+            width="60"
+            height="34"
+            rx="17"
+            className={i === 2 ? styles.amberFill : styles.panel}
+          />
+          <text
+            x={x + 30}
+            y="62"
+            textAnchor="middle"
+            className={i === 2 ? styles.tagText : `${styles.chipText} ${styles.white}`}
+          >
+            {chip}
+          </text>
+          {i < 2 && (
+            <PathArrow
+              points={[
+                [x + 64, 57],
+                [x + 76, 57],
+              ]}
+              className={styles.muted}
+            />
+          )}
+          <Say x={x + 30} y={92} tone={i === 2 ? 'amber' : 'muted'}>
+            {note}
+          </Say>
+        </g>
+      ))}
+      <Say x={202} y={130} tone="muted">
+        the quote is for one moment
+      </Say>
+    </>
+  );
+}
+
+/** A number line for a swap: the quote, and the floor under it; below the floor the swap is refused */
+function ToleranceBar() {
+  return (
+    <>
+      <line x1="100" x2="220" y1="74" y2="74" className={`${styles.stroke} ${styles.muted}`} />
+      <line x1="220" x2="286" y1="74" y2="74" className={`${styles.stroke} ${styles.amber}`} />
+      <circle cx="220" cy="74" r="6" className={styles.amberFill} />
+      <circle cx="286" cy="74" r="6" className={styles.panel} />
+      <Say x={220} y={44} tone="amber">
+        floor
+      </Say>
+      <Say x={220} y={58} tone="amber">
+        0.09802
+      </Say>
+      <Say x={286} y={44} tone="white">
+        quote
+      </Say>
+      <Say x={286} y={58} tone="white">
+        0.09901
+      </Say>
+      <Say x={160} y={98} tone="muted">
+        refused
+      </Say>
+      <Say x={254} y={98} tone="amber">
+        goes through
+      </Say>
+      <Say x={202} y={134} tone="muted">
+        the least you accept, in ETH
+      </Say>
+    </>
+  );
+}
+
+/** The pool before and after another trader’s 500 USDC swap: your 200 USDC now buys less */
+function JarsMoved() {
+  return (
+    <>
+      <Say x={134} y={18} tone="muted">
+        before
+      </Say>
+      <CoinJar x={80} y={30} width={52} symbol="ETH" amount="10" />
+      <CoinJar x={136} y={30} width={52} symbol="USDC" amount="20,000" />
+      <PathArrow
+        points={[
+          [192, 70],
+          [204, 70],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={262} y={18} tone="muted">
+        after their 500 USDC
+      </Say>
+      <CoinJar x={208} y={30} width={52} symbol="ETH" amount="9.76" />
+      <CoinJar x={264} y={30} width={52} symbol="USDC" amount="20,500" />
+      <Say x={198} y={128}>
+        your 200 USDC now buys less ETH
+      </Say>
+      <Say x={198} y={144} tone="amber">
+        below the floor: refused
+      </Say>
+    </>
+  );
+}
+
+const PeekSlippage = peek([
+  { Icon: Camera, line1: 'Why', line2: 'differs' },
+  { Icon: Stack, line1: 'On a', line2: 'book' },
+  { Icon: Jar, line1: 'Tolerance', line2: 'on a swap' },
+  { Icon: ShieldCheck, line1: 'Set it', line2: 'with care' },
+]);
+
 const PeekFirstBuy = peek([
   { Icon: Money, line1: 'Cash to', line2: 'coin' },
   { Icon: MagnifyingGlass, line1: 'Check', line2: 'first' },
   { Icon: ArrowUUpLeft, line1: 'The way', line2: 'back' },
   { Icon: Clock, line1: 'No', line2: 'hurry' },
+]);
+
+// ─── Chapter 4, Lesson 15: the hype trap (2026-12-19, UX role) ───
+// The same flat style. SunCoin is made up: no logo, labelled "made-up example". Green and red keep
+// to up and down; amber marks the crowd, the group and the warning.
+
+/** A made-up coin's surge: 1.00 to 10.00 in a week, drawn as a steep climb */
+function HypeSurge() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        SunCoin · made-up example
+      </Say>
+      <g className={styles.up}>
+        <path
+          d="M96 122 L120 118 L142 120 L166 104 L188 108 L214 80 L238 70 L262 42 L286 30"
+          className={styles.stroke}
+        />
+      </g>
+      <circle cx="96" cy="122" r="4" className={styles.amberFill} />
+      <circle cx="286" cy="30" r="4" className={styles.amberFill} />
+      <Say x={104} y={142} tone="white">
+        1.00
+      </Say>
+      <Say x={262} y={22} tone="white">
+        10.00
+      </Say>
+      <Say x={176} y={150} tone="amber">
+        ten times in a week
+      </Say>
+    </>
+  );
+}
+
+/** Early buyers push the price up; the crowd that hears last buys near the top */
+function CrowdLast() {
+  return (
+    <>
+      <g className={styles.up}>
+        <path d="M96 118 L140 110 L184 84 L228 52 L272 34" className={styles.stroke} />
+      </g>
+      <User weight={DUO} x={104} y={122} size={22} className={styles.white} />
+      <User weight={DUO} x={126} y={122} size={22} className={styles.white} />
+      <Say x={128} y={158} tone="muted">
+        early buyers
+      </Say>
+      {[236, 254, 272, 290].map((x) => (
+        <User key={x} weight={DUO} x={x - 11} y={58} size={22} className={styles.amber} />
+      ))}
+      <Say x={262} y={102} tone="amber">
+        the crowd
+      </Say>
+      <Say x={262} y={116} tone="amber">
+        arrives last
+      </Say>
+    </>
+  );
+}
+
+/** The plot in four beats: buy quietly, buzz, the jump, then the group sells and the price falls */
+function PumpPlot() {
+  const beats = [
+    { x: 112, note: 'quiet buying' },
+    { x: 172, note: 'buzz' },
+    { x: 232, note: 'group sells' },
+    { x: 288, note: 'crash' },
+  ];
+  return (
+    <>
+      <g className={styles.muted}>
+        <path
+          d="M96 112 L128 110 L152 100 L178 62 L204 30 L226 34 L250 96 L276 128 L300 134"
+          className={styles.stroke}
+        />
+      </g>
+      <circle cx="204" cy="30" r="4" className={styles.amberFill} />
+      <Say x={204} y={20} tone="amber">
+        the top
+      </Say>
+      {beats.map(({ x, note }) => (
+        <Say key={note} x={x} y={152} tone={note === 'crash' ? 'down' : 'muted'}>
+          {note}
+        </Say>
+      ))}
+    </>
+  );
+}
+
+/** A fall of 87.5% needs a climb of 700% to win back: a loss and its repair are not the same size */
+function FallClimb() {
+  return (
+    <>
+      <rect x="104" y="24" width="30" height="96" rx="3" className={styles.panel} />
+      <rect x="104" y="108" width="30" height="12" rx="3" className={styles.amberFill} />
+      <Say x={119} y={136} tone="white">
+        8.00
+      </Say>
+      <Say x={150} y={72} tone="down">
+        down to 1.00
+      </Say>
+      <Say x={150} y={86} tone="down">
+        lost 87.5%
+      </Say>
+      <rect x="202" y="108" width="30" height="12" rx="3" className={styles.panel} />
+      <rect x="260" y="24" width="30" height="96" rx="3" className={styles.panel} />
+      <rect x="260" y="108" width="30" height="12" rx="3" className={styles.amberFill} />
+      <PathArrow
+        points={[
+          [238, 112],
+          [256, 112],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={217} y={136} tone="white">
+        1.00
+      </Say>
+      <Say x={275} y={136} tone="white">
+        8.00
+      </Say>
+      <Say x={236} y={64} tone="up">
+        back up needs
+      </Say>
+      <Say x={236} y={78} tone="up">
+        +700%
+      </Say>
+    </>
+  );
+}
+
+/** One of the six checks, drawn as six numbered tiles: ask them one at a time */
+function CheckTile() {
+  const tiles = [1, 2, 3, 4, 5, 6];
+  return (
+    <>
+      {tiles.map((n, i) => {
+        const x = 100 + (i % 3) * 74;
+        const y = 22 + Math.floor(i / 3) * 52;
+        return (
+          <g key={n}>
+            <rect x={x} y={y} width="66" height="44" rx="10" className={styles.panel} />
+            <circle cx={x + 33} cy={y + 22} r="12" className={styles.badge} />
+            <text x={x + 33} y={y + 26} textAnchor="middle" className={styles.badgeText}>
+              {i + 1}
+            </text>
+          </g>
+        );
+      })}
+      <Say x={202} y={140} tone="amber">
+        six checks, one at a time
+      </Say>
+    </>
+  );
+}
+
+/** Three wallets that hold 80% of the coins: if one sells, the price can crash */
+function HoldersBar() {
+  return (
+    <>
+      <Say x={202} y={18} tone="muted">
+        who holds all the coins
+      </Say>
+      <rect x="96" y="30" width="60" height="36" className={styles.amberFill} />
+      <rect x="158" y="30" width="60" height="36" className={styles.amberFill} />
+      <rect x="220" y="30" width="40" height="36" className={styles.amberFill} />
+      <rect x="262" y="30" width="40" height="36" rx="3" className={styles.panel} />
+      <text x="126" y="53" textAnchor="middle" className={styles.tagText}>
+        30%
+      </text>
+      <text x="188" y="53" textAnchor="middle" className={styles.tagText}>
+        30%
+      </text>
+      <text x="240" y="53" textAnchor="middle" className={styles.tagText}>
+        20%
+      </text>
+      <Say x={282} y={53} tone="white">
+        20%
+      </Say>
+      <Say x={176} y={90} tone="amber">
+        3 wallets hold 80%
+      </Say>
+      <Say x={282} y={90} tone="muted">
+        the rest
+      </Say>
+      <Say x={202} y={124} tone="muted">
+        if one of them sells,
+      </Say>
+      <Say x={202} y={138} tone="muted">
+        the price can crash
+      </Say>
+    </>
+  );
+}
+
+const PeekHype = peek([
+  { Icon: Warning, line1: 'Surge', line2: 'warning' },
+  { Icon: Megaphone, line1: 'Pump and', line2: 'dump' },
+  { Icon: ListChecks, line1: 'Six', line2: 'checks' },
+  { Icon: Prohibit, line1: 'Still', line2: 'no proof' },
+]);
+
+// ─── Chapter 4, Lesson 16: ten coins, no plan (2026-12-19, UX role) ───
+// The same flat style. The coins are letters (made up, no logos). Green and red keep to up and down.
+
+/** A watchlist of ten made-up coins, one pair of eyes */
+function Watchlist() {
+  const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        a watchlist of ten · made-up coins
+      </Say>
+      {letters.map((l, i) => {
+        const x = 96 + (i % 5) * 46;
+        const y = 28 + Math.floor(i / 5) * 46;
+        return (
+          <g key={l}>
+            <rect x={x} y={y} width="40" height="38" rx="8" className={styles.panel} />
+            <text
+              x={x + 20}
+              y={y + 16}
+              textAnchor="middle"
+              className={`${styles.small} ${styles.white}`}
+            >
+              {l}
+            </text>
+            <g className={i % 3 === 0 ? styles.down : styles.up}>
+              <path
+                d={`M${x + 8} ${y + 32} L${x + 16} ${y + 26} L${x + 24} ${y + 30} L${x + 32} ${y + 22}`}
+                className={styles.stroke}
+              />
+            </g>
+          </g>
+        );
+      })}
+      <Eye weight={DUO} x={190} y={124} size={24} className={styles.amber} />
+      <Say x={256} y={142} tone="amber">
+        one pair of eyes
+      </Say>
+    </>
+  );
+}
+
+/** The fee follows the money moved: one coin of $500 and five of $100 both cost $1.00 */
+function FeesStack() {
+  return (
+    <>
+      <Say x={150} y={18} tone="muted">
+        $500 in one coin
+      </Say>
+      <rect x="110" y="26" width="80" height="48" rx="6" className={styles.panel} />
+      <text x="150" y="55" textAnchor="middle" className={`${styles.small} ${styles.white}`}>
+        $500
+      </text>
+      <Say x={150} y={96} tone="muted">
+        in and out: 0.50 + 0.50
+      </Say>
+      <Say x={262} y={18} tone="muted">
+        $500 in five coins
+      </Say>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect
+          key={i}
+          x={222 + i * 16}
+          y="26"
+          width="14"
+          height="48"
+          rx="3"
+          className={styles.panel}
+        />
+      ))}
+      <Say x={262} y={96} tone="muted">
+        five times 0.20
+      </Say>
+      <rect x="108" y="110" width="84" height="30" rx="15" className={styles.amberFill} />
+      <text x="150" y="130" textAnchor="middle" className={styles.tagText}>
+        fee about $1.00
+      </text>
+      <rect x="220" y="110" width="84" height="30" rx="15" className={styles.amberFill} />
+      <text x="262" y="130" textAnchor="middle" className={styles.tagText}>
+        fee about $1.00
+      </text>
+    </>
+  );
+}
+
+/** One basket: a few eggs, drawn flat */
+function Basket({ x, fallen }: { x: number; fallen?: boolean }) {
+  return (
+    <>
+      <path d={`M${x} 92 L${x + 70} 92 L${x + 62} 128 L${x + 8} 128 Z`} className={styles.panel} />
+      {[14, 35, 56].map((dx) => (
+        <ellipse
+          key={dx}
+          cx={x + dx}
+          cy={fallen ? 118 : 84}
+          rx="8"
+          ry="10"
+          className={fallen ? styles.amberFill : styles.white}
+          fill="currentColor"
+        />
+      ))}
+      {fallen && (
+        <g className={styles.down}>
+          <path d={`M${x + 4} 62 L${x + 66} 124`} className={styles.stroke} />
+          <path d={`M${x + 66} 62 L${x + 4} 124`} className={styles.stroke} />
+        </g>
+      )}
+    </>
+  );
+}
+
+/** Eggs in two baskets: a trip breaks one, not both (and a flood would wet both) */
+function EggsBasket() {
+  return (
+    <>
+      <Basket x={106} fallen />
+      <Basket x={216} />
+      <Say x={141} y={150} tone="down">
+        one basket breaks
+      </Say>
+      <Say x={251} y={150} tone="up">
+        the other is whole
+      </Say>
+      <Say x={202} y={22} tone="muted">
+        a flood wets both
+      </Say>
+    </>
+  );
+}
+
+/** A plan of three lines, in order: why, when to sell, how much */
+function PlanCardThree() {
+  const lines = ['1  why I buy', '2  what makes me sell', '3  how much I put in'];
+  return (
+    <>
+      <rect x="104" y="18" width="196" height="116" rx="12" className={styles.panel} />
+      <Say x={202} y={40} tone="amber">
+        my plan, before the click
+      </Say>
+      {lines.map((l, i) => (
+        <g key={l}>
+          <circle cx={124} cy={66 + i * 26} r="9" className={styles.badge} />
+          <text x="124" y={70 + i * 26} textAnchor="middle" className={styles.badgeText}>
+            {i + 1}
+          </text>
+          <text x="142" y={70 + i * 26} className={`${styles.small} ${styles.white}`}>
+            {l.slice(3)}
+          </text>
+        </g>
+      ))}
+    </>
+  );
+}
+
+const PeekFocus = peek([
+  { Icon: Eye, line1: 'Split', line2: 'focus' },
+  { Icon: Receipt, line1: 'Costs of', line2: 'trades' },
+  { Icon: ChartPieSlice, line1: 'Spreading', line2: 'risk' },
+  { Icon: ListChecks, line1: 'A plan', line2: 'of three' },
+]);
+
+// ─── Chapter 4, Lesson 17: how much to put in (2026-12-19, UX role) ───
+// The same flat style. Accounts and sums are made up; the fall is Bybit's BTCUSDT daily closes of
+// 7 and 9 Nov 2022 (as Lesson 3). Green and red keep to up and down; amber marks the sizes.
+
+/** The same fall on two accounts: 22.8% of $200 and of $2,000 */
+function SameDrop() {
+  return (
+    <>
+      <Say x={202} y={16} tone="down">
+        same fall: 22.8%
+      </Say>
+      <text x="145" y="136" textAnchor="middle" className={`${styles.small} ${styles.white}`}>
+        Lena · $200
+      </text>
+      <rect x="120" y="112" width="50" height="8" rx="2" className={styles.panel} />
+      <g className={styles.down}>
+        <rect x="120" y="112" width="50" height="2" fill="currentColor" />
+      </g>
+      <Say x={145} y={102} tone="down">
+        lost $45.60
+      </Say>
+      <text x="247" y="136" textAnchor="middle" className={`${styles.small} ${styles.white}`}>
+        Zoe · $2,000
+      </text>
+      <rect x="222" y="40" width="50" height="80" rx="3" className={styles.panel} />
+      <g className={styles.down}>
+        <rect x="222" y="40" width="50" height="18" fill="currentColor" />
+      </g>
+      <Say x={247} y={32} tone="down">
+        lost $456
+      </Say>
+      <Say x={202} y={152} tone="amber">
+        same percent, ten times the money
+      </Say>
+    </>
+  );
+}
+
+/** Five losses of 10% in a row, each on what is left: 100 shrinks to about 59 */
+function BadRun() {
+  const left = [100, 90, 81, 73, 66, 59];
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        five losses of 10% in a row
+      </Say>
+      {left.map((v, i) => {
+        const h = Math.round(v * 0.8);
+        const x = 100 + i * 34;
+        return (
+          <g key={v}>
+            <rect
+              x={x}
+              y={124 - h}
+              width="24"
+              height={h}
+              rx="3"
+              className={i === left.length - 1 ? styles.amberFill : styles.panel}
+            />
+            <Say x={x + 12} y={138} tone="white">
+              {String(v)}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={202} y={154} tone="amber">
+        back to 100 needs +69%
+      </Say>
+    </>
+  );
+}
+
+/** The exit sets the distance: buy at 100, stop at 95, so the stop is 5% away */
+function ExitLine() {
+  return (
+    <>
+      <g className={styles.muted}>
+        <path
+          d="M100 52 L126 46 L150 50 L176 44 L200 60 L224 82 L246 100"
+          className={styles.stroke}
+        />
+      </g>
+      <g className={styles.amber}>
+        <line x1="100" x2="270" y1="48" y2="48" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={140} y={38} tone="amber">
+        buy at 100
+      </Say>
+      <g className={styles.down}>
+        <line x1="100" x2="270" y1="100" y2="100" className={`${styles.stroke} ${styles.dashed}`} />
+        <circle cx="246" cy="100" r="4" fill="currentColor" />
+      </g>
+      <Say x={140} y={116} tone="down">
+        stop at 95
+      </Say>
+      <g className={styles.muted}>
+        <line x1="282" x2="282" y1="48" y2="100" className={styles.stroke} />
+      </g>
+      <Say x={300} y={78} tone="white">
+        5%
+      </Say>
+      <Say x={202} y={146} tone="amber">
+        risk $10 ÷ 0.05 = $200
+      </Say>
+    </>
+  );
+}
+
+const PeekSize = peek([
+  { Icon: Coins, line1: 'Position', line2: 'size' },
+  { Icon: ChartLineUp, line1: 'Same move', line2: 'two sizes' },
+  { Icon: Target, line1: 'Risk per', line2: 'trade' },
+  { Icon: HandPalm, line1: 'Size from', line2: 'exit' },
+]);
+
+// ─── Chapter 4, Lesson 18: one chart is not the whole story (2026-12-19, UX role) ───
+// The same flat style. The post is generic: no logo, no real name. The two lines are drawn, not data;
+// the real candles are the lesson's chart scene (`twoCharts`), this is its fallback.
+
+/** Two coins over the same days: both lines fall, the smaller coin's a little steeper (no figures) */
+function TwoCharts() {
+  const panels = [
+    { x: 92, name: 'Bitcoin', d: 'M100 52 L122 56 L144 64 L166 70 L182 76' },
+    { x: 200, name: 'Solana', d: 'M208 46 L230 56 L252 70 L274 88 L290 100' },
+  ];
+  return (
+    <>
+      {panels.map(({ x, name, d }) => (
+        <g key={name}>
+          <rect x={x} y="26" width="100" height="92" rx="8" className={styles.panel} />
+          <Say x={x + 50} y={20} tone="white">
+            {name}
+          </Say>
+          <g className={styles.down}>
+            <path d={d} className={styles.stroke} />
+          </g>
+          <Say x={x + 50} y={134} tone="muted">
+            6 Oct to 11 Oct
+          </Say>
+        </g>
+      ))}
+      <Say x={202} y={152} tone="amber">
+        the same days, side by side
+      </Say>
+    </>
+  );
+}
+
+/** A generic post that looked official and was false: no logo, no real name */
+function FakeHeadline() {
+  return (
+    <>
+      <rect x="92" y="24" width="208" height="92" rx="10" className={styles.panel} />
+      <User weight={DUO} x={102} y={32} size={26} className={styles.white} />
+      <Say x={186} y={46} tone="muted">
+        a post from an “official” account
+      </Say>
+      <g className={styles.muted}>
+        <line x1="104" x2="288" y1="70" y2="70" className={styles.stroke} />
+      </g>
+      <Say x={196} y={92} tone="white">
+        “Funds approved!”
+      </Say>
+      <Warning weight={DUO} x={264} y={90} size={24} className={styles.amber} />
+      <Say x={196} y={108} tone="down">
+        not true
+      </Say>
+      <Say x={196} y={142} tone="amber">
+        the account was hacked
+      </Say>
+    </>
+  );
+}
+
+const PeekPicture = peek([
+  { Icon: Eye, line1: 'Bigger', line2: 'picture' },
+  { Icon: Lightning, line1: 'Fear and', line2: 'greed' },
+  { Icon: MagnifyingGlass, line1: 'Check a', line2: 'headline' },
+  { Icon: Newspaper, line1: 'Lasting', line2: 'news' },
+]);
+
+// ─── Chapter 5, Lesson 19: when the crowd goes home (2026-12-19, UX role) ───
+// The same flat style. The figures are Bybit's spot BTCUSDT (public v5 kline API, UTC, November 2025;
+// fact check note 82). Amber marks what the card points at; green and red keep to up and down.
+
+/** Bitcoin's average volume in each hour of the day, spot, 3 to 30 Nov 2025 (BTC, rounded) */
+const HOURLY_VOLUME = [
+  521, 534, 543, 481, 459, 403, 476, 550, 461, 437, 331, 345, 471, 527, 739, 720, 697, 620, 569,
+  449, 494, 386, 327, 342,
+];
+
+/** 24 bars, one a UTC hour: 14:00 the busiest, 22:00 the quietest */
+function HoursBars() {
+  const top = Math.max(...HOURLY_VOLUME);
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        average trading in each UTC hour
+      </Say>
+      {HOURLY_VOLUME.map((v, h) => {
+        const height = Math.round((v / top) * 84);
+        return (
+          <rect
+            key={h}
+            x={96 + h * 9}
+            y={116 - height}
+            width="6"
+            height={height}
+            rx="1.5"
+            className={h === 14 || h === 22 ? styles.amberFill : styles.panel}
+          />
+        );
+      })}
+      {[0, 6, 12, 18].map((h) => (
+        <Say key={h} x={99 + h * 9} y={130} tone="muted">
+          {String(h)}
+        </Say>
+      ))}
+      <Say x={202} y={150} tone="amber">
+        busiest 14:00 about 740 · quietest 22:00 about 330
+      </Say>
+    </>
+  );
+}
+
+/** A weekday against a weekend day: about 13,500 and about 7,800 BTC */
+function WeekBars() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        average a day, Bitcoin spot, November 2025
+      </Say>
+      <rect x="122" y="30" width="56" height="86" rx="4" className={styles.panel} />
+      <Say x={150} y={130} tone="white">
+        a weekday
+      </Say>
+      <Say x={150} y={72} tone="white">
+        13,500
+      </Say>
+      <rect x="226" y="68" width="56" height="48" rx="4" className={styles.amberFill} />
+      <Say x={254} y={130} tone="white">
+        a weekend day
+      </Say>
+      <Say x={254} y={60} tone="white">
+        7,800
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        about 42% less on the weekend
+      </Say>
+    </>
+  );
+}
+
+/** The 20 Nov 2025 23:00 hour: open 88,071, low 86,550, close 86,629 (the widest 23:00 hour of the month) */
+function QuietCandle() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        20 Nov 2025 · 23:00 UTC · spot
+      </Say>
+      <g className={styles.down}>
+        <line x1="202" x2="202" y1="30" y2="112" className={styles.stroke} />
+        <rect x="190" y="35" width="24" height="71" rx="2" fill="currentColor" />
+      </g>
+      <Say x={134} y={42} tone="white">
+        open $88,071
+      </Say>
+      <Say x={270} y={110} tone="white">
+        close $86,629
+      </Say>
+      <Say x={202} y={126} tone="down">
+        low $86,550
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        1.6% lower in one quiet hour
+      </Say>
+    </>
+  );
+}
+
+/** A day's candle with its high and low: the range is the gap between them */
+function RangeBox() {
+  return (
+    <>
+      <Say x={202} y={14} tone="muted">
+        one day, Bitcoin spot, 6 Nov 2025
+      </Say>
+      <g className={styles.muted}>
+        <line x1="160" x2="160" y1="28" y2="124" className={styles.stroke} />
+      </g>
+      <rect x="148" y="52" width="24" height="46" rx="2" className={styles.panel} />
+      <g className={styles.amber}>
+        <line x1="196" x2="196" y1="28" y2="124" className={styles.stroke} />
+        <line x1="190" x2="202" y1="28" y2="28" className={styles.stroke} />
+        <line x1="190" x2="202" y1="124" y2="124" className={styles.stroke} />
+      </g>
+      <Say x={256} y={32} tone="white">
+        high 104,205
+      </Say>
+      <Say x={256} y={80} tone="amber">
+        range 3,916
+      </Say>
+      <Say x={256} y={128} tone="white">
+        low 100,289
+      </Say>
+    </>
+  );
+}
+
+/** The same day for two coins: the range as a share of the close, Bitcoin 3.9% and Dogecoin 6.7% */
+function TwoRanges() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        6 Nov 2025: range as a share of the close
+      </Say>
+      <rect x="122" y="68" width="56" height="48" rx="4" className={styles.panel} />
+      <Say x={150} y={60} tone="white">
+        3.9%
+      </Say>
+      <Say x={150} y={130} tone="white">
+        Bitcoin
+      </Say>
+      <rect x="226" y="36" width="56" height="80" rx="4" className={styles.amberFill} />
+      <Say x={254} y={28} tone="white">
+        6.7%
+      </Say>
+      <Say x={254} y={130} tone="white">
+        Dogecoin
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        often, never always
+      </Say>
+    </>
+  );
+}
+
+const PeekQuiet = peek([
+  { Icon: Clock, line1: 'Busy/quiet', line2: 'hours' },
+  { Icon: Stack, line1: 'Thin', line2: 'queues' },
+  { Icon: ArrowsLeftRight, line1: 'Daily', line2: 'range' },
+  { Icon: Receipt, line1: 'Costs', line2: 'add up' },
+]);
+
+// ─── Chapter 5, Lesson 20: when selling feeds selling (2026-12-19, UX role) ───
+// The same flat style, made-up accounts (a $100 margin). Red is a sale (a forced sell, a loss) and
+// amber what the card points at. Fact check note 83.
+
+/** A $100 margin under a $1,000 position at 10x: the margin is the cushion, a tenth of the size */
+function MarginBar() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        a 10x position
+      </Say>
+      <rect x="96" y="28" width="200" height="30" rx="4" className={styles.panel} />
+      <Say x={196} y={48} tone="white">
+        position $1,000
+      </Say>
+      <rect x="96" y="72" width="20" height="30" rx="4" className={styles.amberFill} />
+      <Say x={196} y={92} tone="white">
+        margin $100: the cushion
+      </Say>
+      <Say x={202} y={130} tone="muted">
+        losses come out of the margin first
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        10x: $100 holds $1,000
+      </Say>
+    </>
+  );
+}
+
+/** A forced sell meets the buyers waiting, best price first, and the price slips down the queue */
+function ForcedSell() {
+  const bids = [
+    { y: 34, w: 84, eaten: true },
+    { y: 54, w: 72, eaten: true },
+    { y: 74, w: 60, eaten: false },
+    { y: 94, w: 48, eaten: false },
+  ];
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        buyers waiting, best price first
+      </Say>
+      {bids.map((b) => (
+        <rect
+          key={b.y}
+          x="112"
+          y={b.y}
+          width={b.w}
+          height="14"
+          rx="3"
+          className={b.eaten ? styles.eaten : styles.offer}
+        />
+      ))}
+      <PathArrow
+        points={[
+          [292, 52],
+          [214, 52],
+        ]}
+        className={styles.down}
+      />
+      <Say x={256} y={42} tone="down">
+        forced sell
+      </Say>
+      <Say x={256} y={78} tone="white">
+        takes them
+      </Say>
+      <Say x={256} y={92} tone="white">
+        one by one
+      </Say>
+      <Say x={202} y={130} tone="muted">
+        dashed: already taken
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        the price slips down the queue
+      </Say>
+    </>
+  );
+}
+
+/** The loop: a fall reaches some liquidation prices, the forced sells push the price lower, and round again */
+function CascadeLoop() {
+  const boxes = [
+    { x: 96, y: 24, text: 'price falls' },
+    { x: 218, y: 24, text: 'liquidations' },
+    { x: 218, y: 92, text: 'forced sells' },
+    { x: 96, y: 92, text: 'price slips' },
+  ];
+  return (
+    <>
+      {boxes.map((b) => (
+        <g key={b.text}>
+          <rect x={b.x} y={b.y} width="90" height="28" rx="6" className={styles.panel} />
+          <Say x={b.x + 45} y={b.y + 18} tone="white">
+            {b.text}
+          </Say>
+        </g>
+      ))}
+      <PathArrow
+        points={[
+          [190, 38],
+          [214, 38],
+        ]}
+        className={styles.down}
+      />
+      <PathArrow
+        points={[
+          [263, 56],
+          [263, 88],
+        ]}
+        className={styles.down}
+      />
+      <PathArrow
+        points={[
+          [214, 106],
+          [190, 106],
+        ]}
+        className={styles.down}
+      />
+      <PathArrow
+        points={[
+          [141, 88],
+          [141, 56],
+        ]}
+        className={styles.down}
+      />
+      <Say x={202} y={76} tone="amber">
+        and round again
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        one fall feeds the next
+      </Say>
+    </>
+  );
+}
+
+/** The same 6% fall, $100 of margin each: a 2x position loses $12, a 10x position $60 */
+function TwoLeverageSizes() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        the same 6% fall, $100 margin each
+      </Say>
+      <rect x="122" y="99" width="56" height="17" rx="4" className={styles.panel} />
+      <Say x={150} y={91} tone="down">
+        loses $12
+      </Say>
+      <Say x={150} y={130} tone="white">
+        2x: $200
+      </Say>
+      <rect x="226" y="32" width="56" height="84" rx="4" className={styles.amberFill} />
+      <Say x={254} y={26} tone="down">
+        loses $60
+      </Say>
+      <Say x={254} y={130} tone="white">
+        10x: $1,000
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        60% of the margin at 10x
+      </Say>
+    </>
+  );
+}
+
+const PeekChain = peek([
+  { Icon: Coins, line1: 'Big size,', line2: 'small margin' },
+  { Icon: Prohibit, line1: 'Forced', line2: 'close' },
+  { Icon: Waves, line1: 'Chain', line2: 'reaction' },
+  { Icon: ShieldCheck, line1: 'Your', line2: 'limits' },
+]);
+
+// ─── Chapter 6, Lesson 21: a trigger, not a price (2026-12-19, UX role) ───
+// The same flat style. One made-up coin, SunCoin at 80.00. Amber marks the stop line and what the card
+// points at; red is a sale or a fall. Fact check note 84. The one real figure set is the 8 Nov 2022
+// hour of Bybit's BTCUSDT perpetual, drawn (the lesson charts read daily candles only).
+
+/** Overnight: the price slides while the holder sleeps */
+function StopNight() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        overnight
+      </Say>
+      <Moon weight={DUO} x={96} y={24} size={28} className={styles.amber} />
+      <PathArrow
+        points={[
+          [146, 42],
+          [190, 54],
+          [234, 82],
+          [292, 114],
+        ]}
+        className={styles.down}
+      />
+      <Say x={240} y={132} tone="down">
+        the price slides
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        no one is watching the screen
+      </Say>
+    </>
+  );
+}
+
+/** The price falls to the stop line and the order wakes: a trigger */
+function StopTrigger() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        SunCoin, the last price
+      </Say>
+      <g className={styles.amber}>
+        <line x1="96" x2="304" y1="98" y2="98" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <g className={styles.white}>
+        <path d="M100 40 L140 46 L180 62 L214 84 L236 98" className={styles.stroke} />
+      </g>
+      <Say x={126} y={34} tone="white">
+        now 80.00
+      </Say>
+      <BellRinging weight={DUO} x={246} y={70} size={24} className={styles.amber} />
+      <Say x={254} y={116} tone="amber">
+        stop 76.00
+      </Say>
+      <Say x={202} y={136} tone="muted">
+        nothing happens until the price reaches it
+      </Say>
+      <Say x={202} y={152} tone="amber">
+        it wakes at a price
+      </Say>
+    </>
+  );
+}
+
+/** A woken stop becomes a market order: it trades at the best bid, not at a set price */
+function StopToMarket() {
+  const boxes = [
+    { x: 96, a: 'Stop sell', b: 'waits' },
+    { x: 170, a: 'Price hits', b: '76.00' },
+    { x: 244, a: 'Market', b: 'sale' },
+  ];
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        a plain stop order
+      </Say>
+      {boxes.map((b) => (
+        <g key={b.a}>
+          <rect x={b.x} y="32" width="60" height="44" rx="6" className={styles.panel} />
+          <Say x={b.x + 30} y={52} tone="white">
+            {b.a}
+          </Say>
+          <Say x={b.x + 30} y={67} tone="white">
+            {b.b}
+          </Say>
+        </g>
+      ))}
+      <PathArrow
+        points={[
+          [158, 54],
+          [168, 54],
+        ]}
+        className={styles.amber}
+      />
+      <PathArrow
+        points={[
+          [232, 54],
+          [242, 54],
+        ]}
+        className={styles.amber}
+      />
+      <Say x={202} y={104} tone="white">
+        it trades at once, at the best bid
+      </Say>
+      <Say x={202} y={124} tone="muted">
+        usually near 76.00, often a little below
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        a trigger, not a price
+      </Say>
+    </>
+  );
+}
+
+/** A stop-loss line 4.00 (5%) under the price: a sell that waits below */
+function StopLossLine() {
+  return (
+    <>
+      <g className={styles.white}>
+        <line x1="96" x2="296" y1="48" y2="48" className={styles.priceLine} />
+      </g>
+      <Say x={146} y={40} tone="white">
+        SunCoin 80.00
+      </Say>
+      <g className={styles.amber}>
+        <line x1="96" x2="296" y1="98" y2="98" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={150} y={116} tone="amber">
+        stop-loss sell 76.00
+      </Say>
+      <PathArrow
+        points={[
+          [262, 54],
+          [262, 94],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={282} y={76} tone="muted">
+        5%
+      </Say>
+      <Say x={202} y={136} tone="muted">
+        a sell that waits below the price
+      </Say>
+      <Say x={202} y={152} tone="amber">
+        it limits a loss, it does not remove one
+      </Say>
+    </>
+  );
+}
+
+/** Where the stop lives in the app: the Spot Exits fields and the Perpetual Stop tab */
+function StopWhere() {
+  return (
+    <>
+      <rect x="96" y="26" width="104" height="78" rx="6" className={styles.panel} />
+      <Say x={148} y={44} tone="white">
+        Spot
+      </Say>
+      <Say x={148} y={62} tone="white">
+        Exits: Stop loss
+      </Say>
+      <Say x={148} y={78} tone="muted">
+        TP/SL on your coins
+      </Say>
+      <Say x={148} y={94} tone="muted">
+        no Stop tab
+      </Say>
+      <rect x="208" y="26" width="104" height="78" rx="6" className={styles.panel} />
+      <Say x={260} y={44} tone="white">
+        USDT Perpetual
+      </Say>
+      <Say x={260} y={62} tone="white">
+        the Stop tab
+      </Say>
+      <Say x={260} y={78} tone="muted">
+        stop sell below
+      </Say>
+      <Say x={260} y={94} tone="muted">
+        stop buy above
+      </Say>
+      <Say x={202} y={128} tone="muted">
+        on Spot the coins are locked while it waits
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        two places, one idea
+      </Say>
+    </>
+  );
+}
+
+/** A limit waits for a better price, a stop for a worse one */
+function LimitVsStop() {
+  return (
+    <>
+      <Say x={148} y={20} tone="white">
+        Limit sell
+      </Say>
+      <Say x={256} y={20} tone="white">
+        Stop sell
+      </Say>
+      {[96, 206].map((x) => (
+        <g key={x} className={styles.white}>
+          <line x1={x} x2={x + 104} y1="76" y2="76" className={styles.priceLine} />
+        </g>
+      ))}
+      <Say x={148} y={92} tone="muted">
+        price now
+      </Say>
+      <Say x={256} y={68} tone="muted">
+        price now
+      </Say>
+      <g className={styles.amber}>
+        <line x1="96" x2="200" y1="48" y2="48" className={`${styles.stroke} ${styles.dashed}`} />
+        <line x1="206" x2="310" y1="104" y2="104" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={148} y={40} tone="amber">
+        waits above
+      </Say>
+      <Say x={256} y={122} tone="amber">
+        waits below
+      </Say>
+      <Say x={148} y={122} tone="white">
+        a better price
+      </Say>
+      <Say x={256} y={138} tone="white">
+        a worse price
+      </Say>
+      <Say x={202} y={154} tone="amber">
+        a limit: the price · a stop: the moment
+      </Say>
+    </>
+  );
+}
+
+/** A fast fall: the stop wakes at 76.00 and the sale lands lower (made-up numbers) */
+function StopGap() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        a fast fall, made-up numbers
+      </Say>
+      <g className={styles.amber}>
+        <line x1="96" x2="304" y1="62" y2="62" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={268} y={54} tone="amber">
+        stop 76.00
+      </Say>
+      <g className={styles.white}>
+        <path d="M104 34 L150 38 L196 58 L214 104" className={styles.stroke} />
+      </g>
+      <g className={styles.down}>
+        <circle cx="214" cy="104" r="5" fill="currentColor" />
+      </g>
+      <Say x={268} y={108} tone="down">
+        sold at 75.60
+      </Say>
+      <Say x={202} y={132} tone="white">
+        after it wakes, it takes what is on offer
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        a stop is not a promised price
+      </Say>
+    </>
+  );
+}
+
+/** The one hour of 8 Nov 2022 (Bybit's BTCUSDT perpetual): open 18,591.5, high 18,712.5, low 16,800, close 18,250.5 */
+function GapCandle() {
+  return (
+    <>
+      <Say x={202} y={14} tone="muted">
+        perpetual, 8 Nov 2022, 19:00 UTC
+      </Say>
+      <g className={styles.amber}>
+        <line x1="96" x2="310" y1="61" y2="61" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <g className={styles.down}>
+        <line x1="202" x2="202" y1="30" y2="112" className={styles.stroke} />
+        <rect x="190" y="35" width="24" height="15" rx="2" fill="currentColor" />
+      </g>
+      <Say x={140} y={40} tone="white">
+        open 18,591.5
+      </Say>
+      <Say x={268} y={32} tone="white">
+        high 18,712.5
+      </Say>
+      <Say x={268} y={48} tone="white">
+        close 18,250.5
+      </Say>
+      <Say x={140} y={76} tone="amber">
+        a stop at 18,000
+      </Say>
+      <Say x={202} y={126} tone="down">
+        low 16,800
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        about 9.6% under the open, in one hour
+      </Say>
+    </>
+  );
+}
+
+/** A trigger forks: a stop-market order fills at once, a stop-limit may never fill */
+function StopLimitFork() {
+  return (
+    <>
+      <rect x="96" y="46" width="52" height="34" rx="6" className={styles.panel} />
+      <Say x={122} y={67} tone="white">
+        trigger
+      </Say>
+      <PathArrow
+        points={[
+          [150, 56],
+          [178, 44],
+        ]}
+        className={styles.amber}
+      />
+      <PathArrow
+        points={[
+          [150, 70],
+          [178, 94],
+        ]}
+        className={styles.amber}
+      />
+      <rect x="182" y="24" width="130" height="40" rx="6" className={styles.panel} />
+      <Say x={247} y={41} tone="white">
+        Stop (market)
+      </Say>
+      <Say x={247} y={56} tone="muted">
+        fills, price not fixed
+      </Say>
+      <rect x="182" y="76" width="130" height="40" rx="6" className={styles.panel} />
+      <Say x={247} y={93} tone="white">
+        Stop-limit
+      </Say>
+      <Say x={247} y={108} tone="muted">
+        your price or no fill
+      </Say>
+      <Say x={202} y={140} tone="amber">
+        not available here
+      </Say>
+    </>
+  );
+}
+
+const PeekStops = peek([
+  { Icon: Clock, line1: 'Trigger', line2: 'not price' },
+  { Icon: ShieldCheck, line1: 'Stop', line2: 'loss' },
+  { Icon: Warning, line1: 'Jump', line2: 'past it' },
+  { Icon: MagnifyingGlass, line1: 'Where to', line2: 'find it' },
+]);
+
+// ─── Chapter 6, Lesson 22: in, out with a gain, out with a loss (2026-12-19, UX role) ───
+// The same flat style and the same made-up SunCoin at 80.00. Amber marks the exit lines and what the
+// card points at; green is a gain, red a loss. Fact check note 85. No real chart: no market data.
+
+/** Zoe's note: three decisions before she clicks */
+function PlanThree() {
+  const boxes = [
+    { x: 96, a: 'In', b: 'buy 80.00', tone: 'white' as const },
+    { x: 170, a: 'Out up', b: 'sell 88.00', tone: 'up' as const },
+    { x: 244, a: 'Out down', b: 'sell 76.00', tone: 'down' as const },
+  ];
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        Zoe’s note, before she clicks
+      </Say>
+      {boxes.map((b) => (
+        <g key={b.a}>
+          <rect x={b.x} y="30" width="68" height="50" rx="6" className={styles.panel} />
+          <Say x={b.x + 34} y={52} tone={b.tone}>
+            {b.a}
+          </Say>
+          <Say x={b.x + 34} y={69} tone="white">
+            {b.b}
+          </Say>
+        </g>
+      ))}
+      <Say x={202} y={112} tone="white">
+        three decisions, made before the click
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        a note with one line is not yet a plan
+      </Say>
+    </>
+  );
+}
+
+/** A take-profit line 8.00 above the price: a sell that waits above */
+function TakeProfitLine() {
+  return (
+    <>
+      <g className={styles.amber}>
+        <line x1="96" x2="296" y1="38" y2="38" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={150} y={30} tone="amber">
+        take-profit sell 88.00
+      </Say>
+      <g className={styles.white}>
+        <line x1="96" x2="296" y1="92" y2="92" className={styles.priceLine} />
+      </g>
+      <Say x={150} y={110} tone="white">
+        bought at 80.00
+      </Say>
+      <PathArrow
+        points={[
+          [262, 86],
+          [262, 44],
+        ]}
+        className={styles.up}
+      />
+      <Say x={284} y={68} tone="up">
+        10%
+      </Say>
+      <Say x={202} y={136} tone="muted">
+        a sell that waits above the price
+      </Say>
+      <Say x={202} y={152} tone="amber">
+        a gain chosen in advance
+      </Say>
+    </>
+  );
+}
+
+/** The size comes from the loss you accept and the stop distance (Lesson 17); picture only */
+function SizeFromRisk() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        from Lesson 17
+      </Say>
+      <rect x="96" y="30" width="84" height="44" rx="6" className={styles.panel} />
+      <Say x={138} y={49} tone="white">
+        the loss
+      </Say>
+      <Say x={138} y={64} tone="white">
+        you accept
+      </Say>
+      <Say x={202} y={57} tone="amber">
+        ÷
+      </Say>
+      <rect x="224" y="30" width="88" height="44" rx="6" className={styles.panel} />
+      <Say x={268} y={49} tone="white">
+        the stop
+      </Say>
+      <Say x={268} y={64} tone="white">
+        distance
+      </Say>
+      <PathArrow
+        points={[
+          [202, 80],
+          [202, 98],
+        ]}
+        className={styles.amber}
+      />
+      <Say x={202} y={116} tone="white">
+        = how much to buy
+      </Say>
+      <Say x={202} y={136} tone="muted">
+        a wider stop means a smaller size
+      </Say>
+      <Say x={202} y={152} tone="amber">
+        the form shows an estimate under each exit
+      </Say>
+    </>
+  );
+}
+
+/** Reward against risk: 8.00 up to the target against 4.00 down to the stop */
+function RewardRisk() {
+  return (
+    <>
+      <g className={styles.amber}>
+        <line x1="96" x2="240" y1="32" y2="32" className={`${styles.stroke} ${styles.dashed}`} />
+        <line x1="96" x2="240" y1="104" y2="104" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <g className={styles.white}>
+        <line x1="96" x2="240" y1="80" y2="80" className={styles.priceLine} />
+      </g>
+      <Say x={148} y={24} tone="amber">
+        target 88.00
+      </Say>
+      <Say x={148} y={72} tone="white">
+        entry 80.00
+      </Say>
+      <Say x={148} y={120} tone="amber">
+        stop 76.00
+      </Say>
+      <PathArrow
+        points={[
+          [262, 76],
+          [262, 36],
+        ]}
+        className={styles.up}
+      />
+      <Say x={290} y={54} tone="up">
+        8.00
+      </Say>
+      <PathArrow
+        points={[
+          [262, 84],
+          [262, 100],
+        ]}
+        className={styles.down}
+      />
+      <Say x={290} y={96} tone="down">
+        4.00
+      </Say>
+      <Say x={202} y={140} tone="muted">
+        the gain you hope for against the loss you accept
+      </Say>
+      <Say x={202} y={156} tone="amber">
+        2 to 1
+      </Say>
+    </>
+  );
+}
+
+/** One parcel, two doors: a take-profit and a stop-loss on the same coins; one cancels the other */
+function ExitPair() {
+  return (
+    <>
+      <rect x="96" y="22" width="84" height="40" rx="6" className={styles.panel} />
+      <Say x={138} y={39} tone="up">
+        Take-profit
+      </Say>
+      <Say x={138} y={54} tone="white">
+        sell at 88.00
+      </Say>
+      <rect x="224" y="22" width="88" height="40" rx="6" className={styles.panel} />
+      <Say x={268} y={39} tone="down">
+        Stop-loss
+      </Say>
+      <Say x={268} y={54} tone="white">
+        sell at 76.00
+      </Say>
+      <Say x={202} y={46} tone="amber">
+        or
+      </Say>
+      <PathArrow
+        points={[
+          [138, 66],
+          [166, 88],
+        ]}
+        className={styles.muted}
+      />
+      <PathArrow
+        points={[
+          [268, 66],
+          [238, 88],
+        ]}
+        className={styles.muted}
+      />
+      <rect x="146" y="92" width="112" height="30" rx="6" className={styles.panel} />
+      <Say x={202} y={106} tone="white">
+        2.5 SunCoin
+      </Say>
+      <Say x={202} y={118} tone="muted">
+        locked, one lock
+      </Say>
+      <Say x={202} y={146} tone="amber">
+        one fires, the other is cancelled
+      </Say>
+    </>
+  );
+}
+
+/** Weeks later: the pair still waits, the coins still locked */
+function StaleOrder() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        weeks later
+      </Say>
+      <Clock weight={DUO} x={96} y={34} size={36} className={styles.amber} />
+      <rect x="146" y="30" width="166" height="62" rx="6" className={styles.panel} />
+      <Say x={229} y={50} tone="white">
+        Orders: 2 waiting sells
+      </Say>
+      <Say x={229} y={67} tone="muted">
+        the same prices as before
+      </Say>
+      <Say x={229} y={83} tone="muted">
+        the coins still locked
+      </Say>
+      <Say x={202} y={120} tone="white">
+        a plan you dropped can still be waiting
+      </Say>
+      <Say x={202} y={148} tone="amber">
+        open the Orders tab now and then
+      </Say>
+    </>
+  );
+}
+
+const PeekOrderPlan = peek([
+  { Icon: ListChecks, line1: 'Three', line2: 'parts' },
+  { Icon: Target, line1: 'Worth', line2: 'the risk?' },
+  { Icon: ArrowsLeftRight, line1: 'Exits', line2: 'together' },
+  { Icon: CursorClick, line1: 'Plan', line2: 'and buy' },
+]);
+
+// ─── Chapter 7, Lesson 23: several trades, one account (2026-12-19, UX role) ───
+// Zoe's three trades at $20 each on $2,000, and SunCoin at 80.00 (made up) with its stop and its
+// liquidation line. Flat shapes in the Lesson 21 style; amber marks the stop and what the card points at.
+
+/** Three open trades of $20 each: the account feels all three at once */
+function ThreeTrades() {
+  const boxes = [96, 170, 244];
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        Zoe’s account: $2,000
+      </Say>
+      {boxes.map((x, i) => (
+        <g key={x}>
+          <rect x={x} y="28" width="68" height="46" rx="6" className={styles.panel} />
+          <Say x={x + 34} y={48} tone="white">
+            {`Trade ${i + 1}`}
+          </Say>
+          <Say x={x + 34} y={65} tone="amber">
+            risks $20
+          </Say>
+        </g>
+      ))}
+      <Say x={202} y={100} tone="white">
+        3 × $20 = $60 at risk
+      </Say>
+      <Say x={202} y={118} tone="muted">
+        3% of the account
+      </Say>
+      <Say x={202} y={146} tone="amber">
+        the account feels all three at once
+      </Say>
+    </>
+  );
+}
+
+/** Entry 80.00, a stop at 76.00 and the liquidation line near 72.00: the stop must sit first */
+function LiqBeyondStop() {
+  return (
+    <>
+      <g className={styles.white}>
+        <line x1="96" x2="296" y1="38" y2="38" className={styles.priceLine} />
+      </g>
+      <Say x={160} y={30} tone="white">
+        SunCoin 80.00, 10x long
+      </Say>
+      <g className={styles.amber}>
+        <line x1="96" x2="296" y1="72" y2="72" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={148} y={64} tone="amber">
+        stop 76.00
+      </Say>
+      <g className={styles.down}>
+        <line x1="96" x2="296" y1="106" y2="106" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={176} y={98} tone="down">
+        liquidation about 72.00
+      </Say>
+      <Say x={202} y={130} tone="muted">
+        a stop at 70.00 comes too late
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        the stop must sit before the liquidation
+      </Say>
+    </>
+  );
+}
+
+const PeekExposure = peek([
+  { Icon: Stack, line1: 'Trades', line2: 'add up' },
+  { Icon: Target, line1: 'Total', line2: 'at risk' },
+  { Icon: Warning, line1: 'Stop vs', line2: 'liq. price' },
+  { Icon: ListChecks, line1: 'Cut', line2: 'back' },
+]);
+
+// ─── Chapter 7, Lesson 24: wild coins, smaller bets (2026-12-19, UX role) ───
+// Two made-up coins at 100 (CalmCoin, StormCoin) and Bitcoin's real daily ranges from Bybit spot (14
+// full UTC days, 5 to 18 December 2026, drawn to scale). Flat shapes in the Lesson 23 style; amber marks
+// the stop and what the card points at.
+
+/** Two weeks of daily bands for two made-up coins at 100: about 3 tall against about 9 tall */
+function RangeBand() {
+  const calm = [12, 14, 10, 14, 12];
+  const storm = [34, 38, 30, 40, 34];
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        two weeks of daily bands, both coins at 100
+      </Say>
+      {calm.map((h, i) => (
+        <rect
+          key={`c${i}`}
+          x={120 + i * 16}
+          y={80 - h / 2}
+          width="8"
+          height={h}
+          rx="2"
+          className={styles.panel}
+        />
+      ))}
+      {storm.map((h, i) => (
+        <rect
+          key={`s${i}`}
+          x={224 + i * 16}
+          y={80 - h / 2}
+          width="8"
+          height={h}
+          rx="2"
+          className={styles.amberFill}
+        />
+      ))}
+      <Say x={148} y={126} tone="white">
+        CalmCoin
+      </Say>
+      <Say x={148} y={142} tone="muted">
+        about 3 a day
+      </Say>
+      <Say x={252} y={126} tone="white">
+        StormCoin
+      </Say>
+      <Say x={252} y={142} tone="muted">
+        about 9 a day
+      </Say>
+    </>
+  );
+}
+
+/** A stop at 95 sits inside StormCoin's usual 9-wide day; a stop at 88 sits past it */
+function StopNoise() {
+  return (
+    <>
+      <Say x={202} y={14} tone="muted">
+        StormCoin, a usual day about 9
+      </Say>
+      <rect x="110" y="30" width="180" height="36" rx="4" className={styles.panel} />
+      <g className={styles.white}>
+        <line x1="110" x2="290" y1="30" y2="30" className={styles.priceLine} />
+      </g>
+      <Say x={142} y={24} tone="white">
+        entry 100
+      </Say>
+      <g className={styles.down}>
+        <line x1="110" x2="290" y1="52" y2="52" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={202} y={47} tone="down">
+        stop 95: inside the noise
+      </Say>
+      <g className={styles.amber}>
+        <line x1="110" x2="290" y1="78" y2="78" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={202} y={93} tone="amber">
+        stop 88: past the noise
+      </Say>
+      <Say x={202} y={122} tone="muted">
+        the shaded band is a usual day
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        an ordinary day should not reach the stop
+      </Say>
+    </>
+  );
+}
+
+/** The same $20 at risk on each coin: 5 coins ($500) at a gap of 4, 1.67 coins ($167) at a gap of 12 */
+function TwoCoinSizes() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        the same $20 at risk, both coins at 100
+      </Say>
+      <rect x="122" y="40" width="56" height="76" rx="4" className={styles.panel} />
+      <Say x={150} y={34} tone="white">
+        5 coins
+      </Say>
+      <Say x={150} y={130} tone="white">
+        CalmCoin: gap 4
+      </Say>
+      <rect x="226" y="93" width="56" height="23" rx="4" className={styles.amberFill} />
+      <Say x={254} y={87} tone="white">
+        1.67 coins
+      </Say>
+      <Say x={254} y={130} tone="white">
+        StormCoin: gap 12
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        the wilder coin gets the smaller size
+      </Say>
+    </>
+  );
+}
+
+/** Bitcoin's real daily ranges on Bybit spot, a quiet stretch then a wilder week, drawn to scale */
+function QuietThenWild() {
+  const quiet = [3.9, 2.9, 2.8];
+  const wild = [6.5, 5.7, 6.2, 5.9, 5.3];
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        Bitcoin daily range, share of the close
+      </Say>
+      {quiet.map((p, i) => (
+        <rect
+          key={`q${i}`}
+          x={100 + i * 18}
+          y={112 - p * 8}
+          width="12"
+          height={p * 8}
+          rx="2"
+          className={styles.panel}
+        />
+      ))}
+      {wild.map((p, i) => (
+        <rect
+          key={`w${i}`}
+          x={176 + i * 18}
+          y={112 - p * 8}
+          width="12"
+          height={p * 8}
+          rx="2"
+          className={styles.amberFill}
+        />
+      ))}
+      <Say x={124} y={130} tone="white">
+        11 to 13 Dec
+      </Say>
+      <Say x={124} y={146} tone="muted">
+        about 3.2%
+      </Say>
+      <Say x={218} y={130} tone="white">
+        14 to 18 Dec
+      </Say>
+      <Say x={218} y={146} tone="amber">
+        about 5.9%
+      </Say>
+    </>
+  );
+}
+
+const PeekWildCoins = peek([
+  { Icon: Waves, line1: 'Swings', line2: 'differ' },
+  { Icon: ShieldCheck, line1: 'Stop past', line2: 'the noise' },
+  { Icon: Coins, line1: 'Wilder,', line2: 'smaller' },
+  { Icon: Eye, line1: 'Re-check', line2: 'it' },
+]);
+
+// ─── Chapter 7, Lesson 25: many bets, one storm (2026-12-19, UX role) ───
+// The red week of 29 July to 5 August 2024 (all nine of our markets, Bybit spot daily closes, drawn to
+// scale), two ways two coins can move, Zoe's 50 / 30 / 20 mix (made up) and the same mix after one coin
+// doubled. Flat shapes in the Lesson 24 style; amber marks what the card points at.
+
+/** Nine bars, one per market, every one down: the change from 29 July to 5 August 2024 */
+function SameWeek() {
+  const rows: readonly [string, number][] = [
+    ['BTC', 19.1],
+    ['BNB', 19.1],
+    ['XRP', 18.8],
+    ['ADA', 22.6],
+    ['DOGE', 26.5],
+    ['ETH', 27.1],
+    ['AVAX', 27.6],
+    ['SOL', 28.9],
+    ['LINK', 29.9],
+  ];
+  return (
+    <>
+      <Say x={202} y={12} tone="muted">
+        change from 29 July to 5 August 2024
+      </Say>
+      {rows.map(([name, pct], i) => {
+        const y = 22 + i * 15;
+        return (
+          <g key={name}>
+            <text x="124" y={y + 9} textAnchor="end" className={`${styles.small} ${styles.white}`}>
+              {name}
+            </text>
+            <rect
+              x="130"
+              y={y}
+              width={pct * 4}
+              height="10"
+              rx="2"
+              className={`${styles.down} ${styles.body}`}
+            />
+            <text
+              x={134 + pct * 4}
+              y={y + 9}
+              textAnchor="start"
+              className={`${styles.small} ${styles.muted}`}
+            >
+              {`−${pct}%`}
+            </text>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+/** Two coins that move together (left) and two that move apart (right) */
+function TogetherApart() {
+  return (
+    <>
+      <Say x={146} y={22} tone="amber">
+        together
+      </Say>
+      <g className={styles.white}>
+        <path d="M100 70 L124 50 L148 76 L172 56" className={styles.stroke} />
+      </g>
+      <g className={styles.amber}>
+        <path d="M100 84 L124 64 L148 90 L172 70" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={146} y={116} tone="muted">
+        two boats, one rope
+      </Say>
+      <Say x={262} y={22} tone="muted">
+        apart
+      </Say>
+      <g className={styles.white}>
+        <path d="M216 76 L240 56 L264 70 L288 50" className={styles.stroke} />
+      </g>
+      <g className={styles.amber}>
+        <path d="M216 56 L240 76 L264 60 L288 82" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={202} y={146} tone="amber">
+        many coins can still be one bet
+      </Say>
+    </>
+  );
+}
+
+/** Zoe's $1,000 as one bar of 50 / 30 / 20, a bad day's falls under each part, and the loss */
+function MixBars() {
+  return (
+    <>
+      <Say x={146} y={22} tone="white">
+        large coin
+      </Say>
+      <Say x={226} y={22} tone="white">
+        smaller
+      </Say>
+      <Say x={276} y={22} tone="white">
+        stable
+      </Say>
+      <rect x="96" y="30" width="100" height="26" rx="4" className={styles.panel} />
+      <rect x="196" y="30" width="60" height="26" rx="4" className={styles.amberFill} />
+      <rect x="256" y="30" width="40" height="26" rx="4" className={styles.coolFill} />
+      <Say x={146} y={48} tone="white">
+        50%
+      </Say>
+      <text x="226" y="48" textAnchor="middle" className={styles.chipText}>
+        30%
+      </text>
+      <Say x={276} y={48} tone="white">
+        20%
+      </Say>
+      <Say x={202} y={78} tone="muted">
+        a bad day
+      </Say>
+      <Say x={146} y={96} tone="down">
+        −10%
+      </Say>
+      <Say x={226} y={96} tone="down">
+        −20%
+      </Say>
+      <Say x={276} y={96} tone="muted">
+        0%
+      </Say>
+      <Say x={202} y={126} tone="white">
+        the mix loses 11%
+      </Say>
+      <Say x={202} y={146} tone="amber">
+        $1,000 × 0.11 = $110
+      </Say>
+    </>
+  );
+}
+
+/** The same mix before and after the smaller coin doubled: 50 / 30 / 20 of $1,000, then about 38 / 46 / 15 of $1,300 */
+function DriftPie() {
+  return (
+    <>
+      <Say x={202} y={14} tone="muted">
+        the smaller coin doubles
+      </Say>
+      <Say x={202} y={32} tone="white">
+        before: $1,000
+      </Say>
+      <rect x="96" y="38" width="100" height="22" rx="4" className={styles.panel} />
+      <rect x="196" y="38" width="60" height="22" rx="4" className={styles.amberFill} />
+      <rect x="256" y="38" width="40" height="22" rx="4" className={styles.coolFill} />
+      <Say x={146} y={54} tone="white">
+        50%
+      </Say>
+      <text x="226" y="54" textAnchor="middle" className={styles.chipText}>
+        30%
+      </text>
+      <Say x={276} y={54} tone="white">
+        20%
+      </Say>
+      <Say x={202} y={84} tone="white">
+        after: $1,300
+      </Say>
+      <rect x="96" y="90" width="77" height="22" rx="4" className={styles.panel} />
+      <rect x="173" y="90" width="92" height="22" rx="4" className={styles.amberFill} />
+      <rect x="265" y="90" width="31" height="22" rx="4" className={styles.coolFill} />
+      <Say x={134} y={106} tone="white">
+        $500
+      </Say>
+      <text x="219" y="106" textAnchor="middle" className={styles.chipText}>
+        $600
+      </text>
+      <Say x={280} y={106} tone="white">
+        $200
+      </Say>
+      <Say x={202} y={140} tone="amber">
+        the smaller coin is now about 46%
+      </Say>
+    </>
+  );
+}
+
+const PeekSpreadRisk = peek([
+  { Icon: Waves, line1: 'Coins fall', line2: 'alone?' },
+  { Icon: ChartPieSlice, line1: 'Spread', line2: 'your risk' },
+  { Icon: ShieldCheck, line1: 'Stable', line2: 'cushion' },
+  { Icon: HandPalm, line1: 'Brakes', line2: 'for a week' },
+]);
+
+// ─── Chapter 8, Lesson 26: four speeds of trading (2026-12-19, UX role) ───
+// One price line seen through four nested windows (a drawn picture, not candles: the real charts sit on the
+// cards before it) and a row of bus tickets for the fares analogy. Flat shapes in the Lesson 25 style;
+// amber marks the windows and what the card points at.
+
+/** One price line, four windows from months down to minutes, the same coin through each */
+function FourWindows() {
+  const windows: readonly [number, number, string, string][] = [
+    [100, 196, 'Months', 'position'],
+    [150, 146, 'Days', 'swing'],
+    [200, 96, 'Hours', 'day'],
+    [250, 46, 'Minutes', 'scalp'],
+  ];
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        one coin, four clocks
+      </Say>
+      <g className={styles.white}>
+        <path
+          d="M100 90 L124 64 L148 80 L172 52 L196 70 L220 44 L244 62 L268 40 L296 56"
+          className={styles.stroke}
+        />
+      </g>
+      <g className={styles.amber}>
+        {windows.map(([x, w], i) => (
+          <rect
+            key={x}
+            x={x}
+            y={28 + i * 4}
+            width={w}
+            height={74 - i * 8}
+            rx="3"
+            className={`${styles.stroke} ${styles.dashed}`}
+            strokeWidth="1.5"
+          />
+        ))}
+      </g>
+      {windows.map(([x, , label, name]) => (
+        <g key={label}>
+          <Say x={x} y={118} tone="white" anchor="start">
+            {label}
+          </Say>
+          <Say x={x} y={132} tone="muted" anchor="start">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={202} y={152} tone="amber">
+        the clock sets the style
+      </Say>
+    </>
+  );
+}
+
+/** Bus tickets: forty rides a day pay forty, two rides a week pay two */
+function Fares() {
+  const row = (y: number, n: number, filled: boolean) =>
+    Array.from({ length: n }, (_, i) => (
+      <rect
+        key={`${y}-${i}`}
+        x={104 + i * 10}
+        y={y}
+        width="7"
+        height="14"
+        rx="1.5"
+        className={filled ? styles.amberFill : styles.panel}
+      />
+    ));
+  return (
+    <>
+      <Say x={202} y={18} tone="muted">
+        a ticket for every ride
+      </Say>
+      <Say x={202} y={44} tone="white">
+        many rides a day: many tickets
+      </Say>
+      {row(50, 19, false)}
+      <Say x={202} y={96} tone="white">
+        2 rides a week: 2 tickets
+      </Say>
+      {row(102, 2, true)}
+      <Say x={202} y={146} tone="amber">
+        every trade pays its fee, like a ticket
+      </Say>
+    </>
+  );
+}
+
+const PeekSpeeds = peek([
+  { Icon: Clock, line1: 'Four', line2: 'speeds' },
+  { Icon: Stack, line1: 'Hold', line2: 'time' },
+  { Icon: Receipt, line1: 'Costs', line2: 'each' },
+  { Icon: Warning, line1: 'Risks', line2: 'of time' },
+]);
+
+// ─── Chapter 8, Lesson 27: which speed fits your life (2026-12-19, UX role) ───
+// Two blank weeks (made-up Lena and Zoe), a pot on the stove, the same 2% on two account sizes, a desk, and
+// four questions. Flat shapes in the Lesson 26 style; amber marks free time and what the card points at.
+
+/** Two weeks as grids: seven days across, four parts of the day down; dark is busy, amber is free */
+function WeekGrids() {
+  const busy = (free: ReadonlySet<string>, x0: number) =>
+    Array.from({ length: 28 }, (_, n) => {
+      const col = n % 7;
+      const row = Math.floor(n / 7);
+      return (
+        <rect
+          key={n}
+          x={x0 + col * 13}
+          y={34 + row * 13}
+          width="11"
+          height="11"
+          rx="2"
+          className={free.has(`${col}-${row}`) ? styles.amberFill : styles.panel}
+        />
+      );
+    });
+  const lena = new Set(['1-2', '4-2', '6-1']);
+  const zoe = new Set(['0-0', '1-0', '2-0', '3-0', '4-0', '5-2']);
+  return (
+    <>
+      <Say x={146} y={24} tone="white">
+        Lena’s week
+      </Say>
+      {busy(lena, 100)}
+      <Say x={146} y={98} tone="muted">
+        a few small gaps
+      </Say>
+      <Say x={258} y={24} tone="white">
+        Zoe’s week
+      </Say>
+      {busy(zoe, 212)}
+      <Say x={258} y={98} tone="muted">
+        long blocks, most mornings
+      </Say>
+      <Say x={202} y={124} tone="muted">
+        dark: busy · amber: free
+      </Say>
+      <Say x={202} y={148} tone="amber">
+        the week decides what is possible
+      </Say>
+    </>
+  );
+}
+
+/** Two pots: a simmer needs a glance, a fast boil needs you at the pot */
+function Pot() {
+  const pot = (x: number) => (
+    <g className={styles.white}>
+      <rect x={x} y={58} width="64" height="36" rx="5" className={styles.panel} />
+      <line x1={x - 8} x2={x + 72} y1={58} y2={58} className={styles.stroke} />
+      <line x1={x - 8} x2={x - 2} y1={70} y2={70} className={styles.stroke} />
+      <line x1={x + 66} x2={x + 72} y1={70} y2={70} className={styles.stroke} />
+    </g>
+  );
+  const flame = (x: number, h: number) => (
+    <path
+      key={`${x}-${h}`}
+      d={`M${x} 118 Q${x - 6} ${118 - h / 2} ${x} ${118 - h} Q${x + 6} ${118 - h / 2} ${x} 118 Z`}
+      className={styles.amberFill}
+    />
+  );
+  return (
+    <>
+      <Say x={146} y={22} tone="white">
+        simmer
+      </Say>
+      {pot(114)}
+      {flame(138, 12)}
+      {flame(154, 12)}
+      <Say x={146} y={140} tone="muted">
+        a glance now and then
+      </Say>
+      <Say x={258} y={22} tone="white">
+        fast boil
+      </Say>
+      {pot(226)}
+      {[238, 250, 262, 274].map((x) => flame(x, 24))}
+      <g className={styles.amber}>
+        <path d="M242 46 Q250 36 258 46 Q266 36 274 46" className={styles.stroke} />
+      </g>
+      <Say x={258} y={140} tone="muted">
+        you at the pot, stirring
+      </Say>
+    </>
+  );
+}
+
+/** The same 2% gain as dollars on $500 and on $5,000: ten times the length */
+function TwoAccounts() {
+  return (
+    <>
+      <Say x={202} y={20} tone="muted">
+        the same 2% gain
+      </Say>
+      <Say x={146} y={44} tone="white">
+        on $500
+      </Say>
+      <rect x="96" y="50" width="20" height="16" rx="3" className={styles.amberFill} />
+      <text x="124" y="62" textAnchor="start" className={`${styles.small} ${styles.amber}`}>
+        $10
+      </text>
+      <Say x={158} y={88} tone="white">
+        on $5,000
+      </Say>
+      <rect x="96" y="94" width="200" height="16" rx="3" className={styles.amberFill} />
+      <text x="196" y="106" textAnchor="middle" className={styles.chipText}>
+        $100
+      </text>
+      <Say x={202} y={146} tone="amber">
+        same percent, ten times the dollars
+      </Say>
+    </>
+  );
+}
+
+/** What each speed asks of the desk: a screen and a steady link, or a phone and your own alarm */
+function Desk() {
+  return (
+    <>
+      <Say x={146} y={22} tone="white">
+        faster speeds
+      </Say>
+      <Browser weight={DUO} x={110} y={34} size={34} className={styles.white} />
+      <WifiHigh weight={DUO} x={150} y={34} size={34} className={styles.white} />
+      <Say x={146} y={92} tone="muted">
+        a screen, a steady link
+      </Say>
+      <Say x={146} y={106} tone="muted">
+        no interruptions
+      </Say>
+      <Say x={262} y={22} tone="white">
+        slower speeds
+      </Say>
+      <DeviceMobile weight={DUO} x={226} y={34} size={34} className={styles.white} />
+      <BellRinging weight={DUO} x={266} y={34} size={34} className={styles.amber} />
+      <Say x={262} y={92} tone="muted">
+        a phone
+      </Say>
+      <Say x={262} y={106} tone="muted">
+        an alarm you set
+      </Say>
+      <Say x={202} y={140} tone="amber">
+        tools are the easiest limit to fix
+      </Say>
+    </>
+  );
+}
+
+/** Four questions, four tiles: hours, nerves, money, tools */
+function FourQuestions() {
+  const tiles = [
+    { x: 98, y: 24, Icon: Clock, name: 'Hours', ask: 'how many can I give?' },
+    { x: 208, y: 24, Icon: Waves, name: 'Nerves', ask: 'how do I feel?' },
+    { x: 98, y: 80, Icon: Money, name: 'Money', ask: 'how big is it?' },
+    { x: 208, y: 80, Icon: Browser, name: 'Tools', ask: 'what do I have?' },
+  ];
+  return (
+    <>
+      {tiles.map(({ x, y, Icon, name, ask }) => (
+        <g key={name}>
+          <rect x={x} y={y} width="104" height="48" rx="6" className={styles.panel} />
+          <Icon weight={DUO} x={x + 8} y={y + 8} size={24} className={styles.amber} />
+          <Say x={x + 66} y={y + 24} tone="white">
+            {name}
+          </Say>
+          <Say x={x + 52} y={y + 40} tone="muted">
+            {ask}
+          </Say>
+        </g>
+      ))}
+      <Say x={202} y={148} tone="amber">
+        four answers point to a speed
+      </Say>
+    </>
+  );
+}
+
+const PeekFit = peek([
+  { Icon: Clock, line1: 'Your', line2: 'hours' },
+  { Icon: Waves, line1: 'Your', line2: 'nerves' },
+  { Icon: Money, line1: 'Your', line2: 'money' },
+  { Icon: Note, line1: 'Test', line2: 'on paper' },
+]);
+
+// ─── Chapter 8, Lesson 28: plan the trade, then trade the plan (2026-12-19, UX role) ───
+// The same flat style, our tokens only. Prices are made up (LINK at 15.00); amber marks the plan.
+
+/** Two receipts that look alike: Mia wrote a plan first, Leo bought on a feeling */
+function TwoReceipts() {
+  const mia = ['entry 15.00', 'stop written', 'target written', 'size written'];
+  const leo = ['bought on a feeling', 'no stop', 'sold in a hurry'];
+  return (
+    <>
+      <rect x="92" y="14" width="108" height="124" rx="8" className={styles.panel} />
+      <Say x={146} y={32} tone="amber">
+        Mia
+      </Say>
+      {mia.map((l, i) => (
+        <Say key={l} x={146} y={54 + i * 16} tone="white">
+          {l}
+        </Say>
+      ))}
+      <Say x={146} y={128} tone="down">
+        lost about $10
+      </Say>
+      <rect x="212" y="14" width="108" height="124" rx="8" className={styles.panel} />
+      <Say x={266} y={32} tone="muted">
+        Leo
+      </Say>
+      {leo.map((l, i) => (
+        <Say key={l} x={266} y={54 + i * 16} tone="muted">
+          {l}
+        </Say>
+      ))}
+      <Say x={266} y={128} tone="down">
+        lost about $10
+      </Say>
+      <Say x={202} y={154} tone="amber">
+        only Mia can say what to change
+      </Say>
+    </>
+  );
+}
+
+/** A trade plan card: entry, stop, target and size, written before the click */
+function TradePlanCard() {
+  const lines = ['Entry', 'Stop', 'Target', 'Size'];
+  return (
+    <>
+      <rect x="104" y="14" width="196" height="132" rx="12" className={styles.panel} />
+      <Note weight={DUO} x={116} y={22} size={22} className={styles.amber} />
+      <Say x={222} y={38} tone="amber">
+        trade plan, before the click
+      </Say>
+      {lines.map((l, i) => (
+        <g key={l}>
+          <circle cx={124} cy={62 + i * 24} r="9" className={styles.badge} />
+          <text x="124" y={66 + i * 24} textAnchor="middle" className={styles.badgeText}>
+            {i + 1}
+          </text>
+          <text x="142" y={66 + i * 24} className={`${styles.small} ${styles.white}`}>
+            {l}
+          </text>
+          <line
+            x1="196"
+            x2="284"
+            y1={68 + i * 24}
+            y2={68 + i * 24}
+            className={`${styles.dashed} ${styles.muted}`}
+          />
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** The pre-flight check: five yes-or-no questions, one "no" means wait */
+function Checklist() {
+  const rows = [
+    'bigger picture looked at?',
+    'entry set?',
+    'stop set?',
+    'target set?',
+    'size from my loss?',
+  ];
+  return (
+    <>
+      <rect x="104" y="12" width="196" height="136" rx="12" className={styles.panel} />
+      <ListChecks weight={DUO} x={114} y={18} size={22} className={styles.amber} />
+      <Say x={226} y={32} tone="amber">
+        before the click
+      </Say>
+      {rows.map((l, i) => (
+        <g key={l}>
+          <circle cx={124} cy={52 + i * 20} r="7" className={styles.badge} />
+          <text x="124" y={55 + i * 20} textAnchor="middle" className={styles.badgeText}>
+            ?
+          </text>
+          <text x="140" y={56 + i * 20} className={`${styles.small} ${styles.white}`}>
+            {l}
+          </text>
+        </g>
+      ))}
+      <Say x={226} y={146} tone="amber">
+        one no means wait
+      </Say>
+    </>
+  );
+}
+
+/** The Journal tab under the chart: Time and Text columns, a pencil in the header */
+function JournalTab() {
+  const rows = [
+    { t: '11:30', x: 'stop sold, as written' },
+    { t: '10:44', x: 'order filled' },
+    { t: '10:42', x: 'my plan: buy LINK at 15.00' },
+  ];
+  return (
+    <>
+      <rect x="92" y="14" width="224" height="132" rx="8" className={styles.panel} />
+      <Say x={122} y={32} tone="amber">
+        Journal
+      </Say>
+      <line x1="92" x2="316" y1="40" y2="40" className={styles.muted} />
+      <text x="104" y="56" className={`${styles.small} ${styles.muted}`}>
+        Time
+      </text>
+      <text x="152" y="56" className={`${styles.small} ${styles.muted}`}>
+        Text
+      </text>
+      <PencilSimple weight={DUO} x={288} y={44} size={18} className={styles.amber} />
+      {rows.map((r, i) => (
+        <g key={r.t}>
+          <text x="104" y={80 + i * 24} className={`${styles.small} ${styles.muted}`}>
+            {r.t}
+          </text>
+          <text
+            x="152"
+            y={80 + i * 24}
+            className={`${styles.small} ${i === 2 ? styles.amber : styles.white}`}
+          >
+            {r.x}
+          </text>
+        </g>
+      ))}
+      <Say x={204} y={138} tone="muted">
+        newest line first · you add your own
+      </Say>
+    </>
+  );
+}
+
+/** A week of journal lines: the same slip shows up again and again */
+function JournalPattern() {
+  const rows = [
+    { d: 'Mon', x: 'bought above my price', hit: true },
+    { d: 'Tue', x: 'followed the plan', hit: false },
+    { d: 'Wed', x: 'bought above my price', hit: true },
+    { d: 'Thu', x: 'skipped the stop', hit: false },
+    { d: 'Fri', x: 'bought above my price', hit: true },
+  ];
+  return (
+    <>
+      <rect x="92" y="12" width="224" height="132" rx="8" className={styles.panel} />
+      {rows.map((r, i) => (
+        <g key={r.d}>
+          <text x="104" y={34 + i * 22} className={`${styles.small} ${styles.muted}`}>
+            {r.d}
+          </text>
+          <text
+            x="140"
+            y={34 + i * 22}
+            className={`${styles.small} ${r.hit ? styles.amber : styles.white}`}
+          >
+            {r.x}
+          </text>
+        </g>
+      ))}
+      <Say x={204} y={158} tone="amber">
+        read what repeats, then test it
+      </Say>
+    </>
+  );
+}
+
+const PeekTradePlan = peek([
+  { Icon: Note, line1: 'Trade', line2: 'plan' },
+  { Icon: ListChecks, line1: 'Ask', line2: 'first' },
+  { Icon: Notebook, line1: 'Review', line2: 'it' },
+  { Icon: Stack, line1: 'Few', line2: 'trades' },
 ]);
 
 const ART: Record<LessonArtId, () => JSX.Element> = {
@@ -3482,6 +6358,95 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   bookWalk: BookWalk,
   twoBooks: TwoBooks,
   peekBook: PeekBook,
+  marketNow: MarketNow,
+  limitLine: LimitLine,
+  waitingOrder: WaitingOrder,
+  roundTrip: RoundTrip,
+  chartOrders: ChartOrders,
+  peekOrders: PeekOrders,
+  twoJarsAgain: TwoJarsAgain,
+  quoteVsGot: QuoteVsGot,
+  twoCauses: TwoCauses,
+  bookLink: BookLink,
+  quoteThenSwap: QuoteThenSwap,
+  toleranceBar: ToleranceBar,
+  jarsMoved: JarsMoved,
+  peekSlippage: PeekSlippage,
+  hypeSurge: HypeSurge,
+  crowdLast: CrowdLast,
+  pumpPlot: PumpPlot,
+  fallClimb: FallClimb,
+  checkTile: CheckTile,
+  holdersBar: HoldersBar,
+  peekHype: PeekHype,
+  watchlist: Watchlist,
+  feesStack: FeesStack,
+  eggsBasket: EggsBasket,
+  planCardThree: PlanCardThree,
+  peekFocus: PeekFocus,
+  sameDrop: SameDrop,
+  badRun: BadRun,
+  exitLine: ExitLine,
+  peekSize: PeekSize,
+  twoCharts: TwoCharts,
+  fakeHeadline: FakeHeadline,
+  peekPicture: PeekPicture,
+  hoursBars: HoursBars,
+  weekBars: WeekBars,
+  quietCandle: QuietCandle,
+  rangeBox: RangeBox,
+  twoRanges: TwoRanges,
+  peekQuiet: PeekQuiet,
+  marginBar: MarginBar,
+  forcedSell: ForcedSell,
+  cascadeLoop: CascadeLoop,
+  twoLeverageSizes: TwoLeverageSizes,
+  peekChain: PeekChain,
+  stopNight: StopNight,
+  stopTrigger: StopTrigger,
+  stopToMarket: StopToMarket,
+  stopLossLine: StopLossLine,
+  stopWhere: StopWhere,
+  limitVsStop: LimitVsStop,
+  stopGap: StopGap,
+  gapCandle: GapCandle,
+  stopLimitFork: StopLimitFork,
+  peekStops: PeekStops,
+  planThree: PlanThree,
+  takeProfitLine: TakeProfitLine,
+  sizeFromRisk: SizeFromRisk,
+  rewardRisk: RewardRisk,
+  exitPair: ExitPair,
+  staleOrder: StaleOrder,
+  peekOrderPlan: PeekOrderPlan,
+  threeTrades: ThreeTrades,
+  liqBeyondStop: LiqBeyondStop,
+  peekExposure: PeekExposure,
+  rangeBand: RangeBand,
+  stopNoise: StopNoise,
+  twoCoinSizes: TwoCoinSizes,
+  quietThenWild: QuietThenWild,
+  peekWildCoins: PeekWildCoins,
+  sameWeek: SameWeek,
+  togetherApart: TogetherApart,
+  mixBars: MixBars,
+  driftPie: DriftPie,
+  peekSpreadRisk: PeekSpreadRisk,
+  fourWindows: FourWindows,
+  fares: Fares,
+  peekSpeeds: PeekSpeeds,
+  weekGrids: WeekGrids,
+  pot: Pot,
+  twoAccounts: TwoAccounts,
+  desk: Desk,
+  fourQuestions: FourQuestions,
+  peekFit: PeekFit,
+  twoReceipts: TwoReceipts,
+  tradePlanCard: TradePlanCard,
+  checklist: Checklist,
+  journalTab: JournalTab,
+  journalPattern: JournalPattern,
+  peekTradePlan: PeekTradePlan,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

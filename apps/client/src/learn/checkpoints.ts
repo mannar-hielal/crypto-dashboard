@@ -10,7 +10,16 @@ import { FREE, type Entitlement } from './access';
 import type { LessonId, LessonQuestion } from '@/guide/lessons';
 import type { TourId } from '@/guide/tours';
 
-export const CHECKPOINT_IDS = ['checkpoint-ch1', 'checkpoint-ch2'] as const;
+export const CHECKPOINT_IDS = [
+  'checkpoint-ch1',
+  'checkpoint-ch2',
+  'checkpoint-ch3',
+  'checkpoint-ch4',
+  'checkpoint-ch5',
+  'checkpoint-ch6',
+  'checkpoint-ch7',
+  'checkpoint-ch8',
+] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
 export function isCheckpointId(value: string): value is CheckpointId {
@@ -304,7 +313,842 @@ const checkpointCh2: Checkpoint = {
   ],
 };
 
-export const CHECKPOINTS: readonly Checkpoint[] = [checkpointCh1, checkpointCh2];
+// Chapter 3's checkpoint (owner 2026-12-19, note 69 of the topic notes, fact checked): ten
+// multiple-choice questions across Lessons 10 to 14, our own situations (Mia, Zoe, LINK, ETH/USDT);
+// pass at eight, as the others. Each question stands alone, a few say "on a real exchange" or "on our
+// practice market" where the two differ.
+const checkpointCh3: Checkpoint = {
+  id: 'checkpoint-ch3',
+  title: 'Checkpoint: pairs, orders and prices',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question: 'Which of these should you check before you confirm a buy?',
+      options: [
+        'How many people cheer in the chat',
+        'A stranger’s guess about the price',
+        'The total, with every fee',
+        'The countdown in a message that told you to hurry',
+      ],
+      correct: 2,
+      explain:
+        'The total is a fact on your screen. Cheering, guesses and a countdown in a message only push you.',
+      taughtIn: { kind: 'lesson', id: 'lesson-first-buy' },
+    },
+    {
+      question:
+        'A message says: “Your account is locked, act in 10 minutes.” What is the safe move?',
+      options: [
+        'Do not tap its link: open the official app or web address yourself',
+        'Tap the link, but log in fast',
+        'Send your login code to the sender, to prove it is you',
+        'Wait for the timer to run out',
+      ],
+      correct: 0,
+      explain:
+        'Hurry stops you from checking, and messages can lead to a copied site. Real support will never ask for your password, login code or recovery phrase.',
+      taughtIn: { kind: 'lesson', id: 'lesson-first-buy' },
+    },
+    {
+      question: 'You press Sell on the spot market ETH/USDT. What do you give and what do you get?',
+      options: [
+        'You give USDT and get ETH',
+        'You give ETH and get money in your bank account',
+        'You give USDT and get a fee back',
+        'You give ETH and get USDT',
+      ],
+      correct: 3,
+      explain:
+        'Buy and Sell talk about the base. Selling gives the base, ETH, and gets the quote, USDT. Money in a bank takes one more step: sell the USDT for ordinary money, then withdraw.',
+      taughtIn: { kind: 'lesson', id: 'lesson-pairs' },
+    },
+    {
+      question:
+        'You hold ADA worth 500 USDT. There is no ADA/LINK pair, so you sell the ADA for USDT, then buy LINK with that USDT. Each trade costs 0.1%, and prices stay still. About how much LINK, in USDT, is left?',
+      options: ['About 500.00 USDT', 'About 499.00 USDT', 'About 499.50 USDT', 'About 495.00 USDT'],
+      correct: 1,
+      explain:
+        'Two trades, two fees: 500 × 0.999 × 0.999 ≈ 499.00, so about 1 USDT went on fees. One fee alone would leave 499.50.',
+      taughtIn: { kind: 'lesson', id: 'lesson-pairs' },
+    },
+    {
+      question:
+        'A book shows a best bid of 2,998 and a best ask of 3,003 USDT. What is the spread?',
+      options: ['5 USDT', '3,000.5 USDT', '2.5 USDT', '6,001 USDT'],
+      correct: 0,
+      explain:
+        'The spread is the best ask minus the best bid: 3,003 − 2,998 = 5. The middle, 3,000.5, is only halfway, and 2.5 is half the gap.',
+      taughtIn: { kind: 'lesson', id: 'lesson-order-book' },
+    },
+    {
+      question:
+        'On a real exchange, a LINK book offers asks of 4 at 15.00, 6 at 15.02 and 10 at 15.05. You buy 8 LINK with a market order. What does it cost (fees left out)?',
+      options: [
+        '120.00 USDT, 8 × 15.00',
+        '119.84 USDT, 8 × 14.98',
+        '120.08 USDT',
+        '120.16 USDT, 8 × 15.02',
+      ],
+      correct: 2,
+      explain:
+        'You meet the lowest ask first and the rest moves up: 4 × 15.00 + 4 × 15.02 = 60.00 + 60.08 = 120.08, an average of 15.01, a little above the best ask. The 15.05 level is not reached.',
+      taughtIn: { kind: 'lesson', id: 'lesson-order-book' },
+    },
+    {
+      question:
+        'On our practice market, LINK trades at 15.00. You place a limit buy at 14.50, and the price climbs to 16 and never comes back. What happens to your order?',
+      options: [
+        'It trades at once at 15.00',
+        'It stays waiting, unfilled, until you cancel it',
+        'It trades at 14.50 once the price is above it',
+        'It is cancelled for you when the price moves away',
+      ],
+      correct: 1,
+      explain:
+        'A limit order is sure about the price, not about the trade. Buys below the market fill only if the price falls to them. Here a waiting order stays open until it fills or you cancel it, and its money stays reserved.',
+      taughtIn: { kind: 'lesson', id: 'lesson-orders' },
+    },
+    {
+      question:
+        'On a real exchange, only 4 LINK are offered at 15.00. You place an ordinary limit buy for 10 LINK at 15.00, one that stays open until you cancel it. What can happen?',
+      options: [
+        'All 10 trade at once, the last 6 at higher prices',
+        'Nothing trades, because the order cannot fill in full',
+        'The order is refused for being too big',
+        '4 trade now, and the other 6 wait as a buy order',
+      ],
+      correct: 3,
+      explain:
+        'A limit buy never pays more than its price, so the part that cannot trade at 15.00 waits. That is a partial fill. (Some exchanges offer special instructions, such as all-or-nothing; this is the ordinary order.) Our practice market fills a waiting order all at once instead.',
+      taughtIn: { kind: 'lesson', id: 'lesson-orders' },
+    },
+    {
+      question:
+        'Mia looks at a swap quote, then signs. In those few seconds another trader’s swap arrives first, and she gets less than the quote. Which cause is it?',
+      options: [
+        'Size: her order was too big for the best price',
+        'Time: the price moved before her swap ran',
+        'A fee: slippage is another word for the fee',
+        'Tolerance: her setting made the price drop',
+      ],
+      correct: 1,
+      explain:
+        'Time is the world moving on before your order runs, and a swap that arrives first moves the price while you wait. Slippage is a gap in price, not a fee. Tolerance only limits how big a gap you accept.',
+      taughtIn: { kind: 'lesson', id: 'lesson-slippage' },
+    },
+    {
+      question:
+        'Zoe’s swap quotes 0.5 ETH, and her tolerance is 1%. Just before it runs, other swaps leave her only 0.49 ETH. What happens?',
+      options: [
+        'The swap is refused: 0.49 is below her least, 0.495 ETH',
+        'It is completed with 0.49 ETH',
+        'It is completed with 0.495 ETH, her least',
+        'It is completed with the quote of 0.5 ETH',
+      ],
+      correct: 0,
+      explain:
+        'Tolerance sets a floor: 0.5 × 0.99 = 0.495. Below it the swap is refused and she keeps her coins (a real chain usually still charges the network fee). At or above it, she would get what the pool gives.',
+      taughtIn: { kind: 'lesson', id: 'lesson-slippage' },
+    },
+  ],
+};
+
+// Chapter 4's checkpoint (owner 2026-12-19, note 98 of the topic notes, fact checked): ten
+// multiple-choice questions across Lessons 15 to 18, our own situations (Zoe, a made-up token, a
+// $3,000 account); pass at eight, as the others. Each question stands alone.
+const checkpointCh4: Checkpoint = {
+  id: 'checkpoint-ch4',
+  title: 'Checkpoint: beginner traps',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'A new token’s team uses only cartoon pictures and nicknames, and its “app” says “Launching soon”. Which two checks does it fail?',
+      options: [
+        'What it does, and who holds the coins',
+        'Whether the pool is locked, and how they treat questions',
+        'Who is behind it, and whether it works today',
+        'None: a website and a nickname are enough',
+      ],
+      correct: 2,
+      explain:
+        'Nobody can be named or looked up, and nothing can be used today. A website is only a page, and a name alone is not proof.',
+      taughtIn: { kind: 'lesson', id: 'lesson-hype-trap' },
+    },
+    {
+      question: 'In a pump-and-dump, what usually happens to the people who buy late?',
+      options: [
+        'The group sells its coins to them, and they are left with the loss',
+        'They gain most, because they join a rising price',
+        'They are paid back when the price falls',
+        'Nothing: the price returns to where it started',
+      ],
+      correct: 0,
+      explain:
+        'A group buys quietly, spreads buzz, then sells into the newcomers, so the group usually gains and the latecomers pay.',
+      taughtIn: { kind: 'lesson', id: 'lesson-hype-trap' },
+    },
+    {
+      question:
+        'A new token’s creators say its pool is locked until next year. What does a lock do?',
+      options: [
+        'It guarantees the price will not fall',
+        'It stops the creators pulling their share out of the pool until the date, and nothing more',
+        'It stops insiders selling their own coins',
+        'It proves the team is real',
+      ],
+      correct: 1,
+      explain:
+        'A lock blocks one trick only. Insiders can still sell their own coins, and “locked” can be a false claim, so check the lock yourself. Passing a check is a sign, not proof.',
+      taughtIn: { kind: 'lesson', id: 'lesson-hype-trap' },
+    },
+    {
+      question: 'Zoe follows ten coins every day. Which is a real cost?',
+      options: [
+        'The exchange charges a fee for each coin on her watchlist',
+        'Her account locks after ten coins',
+        'Her coins stop moving when she looks away',
+        'She misses moves and understands each coin less',
+      ],
+      correct: 3,
+      explain:
+        'Attention is the cost: missed moves, hurried sales and less understanding of each coin. Watching is free, and the market keeps moving whether you look or not.',
+      taughtIn: { kind: 'lesson', id: 'lesson-too-many-coins' },
+    },
+    {
+      question:
+        'Zoe holds eight different coins. Then the whole market falls for a week. What is most likely?',
+      options: [
+        'Only one falls, because they are different',
+        'Seven fall and one rises, to balance them out',
+        'Many of the eight fall at about the same time',
+        'None fall, because she spread her money',
+      ],
+      correct: 2,
+      explain:
+        'Coins often move together, so a market-wide fall tends to pull many down at once, not always by the same amount. Spreading helps against one coin failing, much less against a fall of the whole market.',
+      taughtIn: { kind: 'lesson', id: 'lesson-too-many-coins' },
+    },
+    {
+      question: 'What is the main danger of putting your whole account into one trade?',
+      options: [
+        'One bad fall can take most or all of it, leaving nothing to try again with',
+        'The fee grows past 0.1%',
+        'You cannot set an exit',
+        'The exchange refuses the order',
+      ],
+      correct: 0,
+      explain:
+        'A small fall hurts a lot, a big fall takes most, and a coin that goes to zero takes all. A trader still in the game can learn from a loss. A bigger trade does not raise the 0.1% rate.',
+      taughtIn: { kind: 'lesson', id: 'lesson-position-size' },
+    },
+    {
+      question:
+        'Your account is $3,000, your risk is 2% and your stop is 5% below your entry. What position size fits?',
+      options: ['$60', '$1,200', '$150', '$3,000'],
+      correct: 1,
+      explain:
+        '2% of $3,000 is $60, the risk. Size is the risk divided by the stop distance: 60 ÷ 0.05 = 1,200. $60 is the risk, not the size. $150 is 5% of the account, a mix-up of two numbers. $3,000 is the whole account.',
+      taughtIn: { kind: 'lesson', id: 'lesson-position-size' },
+    },
+    {
+      question:
+        'You bought at 100 and set a stop at 95. The price falls fast through 95. What can happen?',
+      options: [
+        'It always sells at exactly 95',
+        'It is cancelled because the price moved too fast',
+        'It sells at a higher price than 95',
+        'It sells for you, and can fill a little worse than 95',
+      ],
+      correct: 3,
+      explain:
+        'A stop-loss sells for you when the price reaches your level, but it can fill a little worse than that level. Leave room for it, and for the fees that come on top.',
+      taughtIn: { kind: 'lesson', id: 'lesson-position-size' },
+    },
+    {
+      question:
+        'On the same days Bitcoin closed about 11% lower and Solana about 24% lower. What does seeing both charts tell you?',
+      options: [
+        'Only Solana has a problem',
+        'Bitcoin caused the fall in Solana',
+        'The market fell, and the smaller coin fell about twice as far',
+        'Solana will rise next',
+      ],
+      correct: 2,
+      explain:
+        'Both fell over the same days, so the move was bigger than one coin, and the smaller coin swung harder. A look at the market first can stop you blaming, or selling, the wrong thing. It says nothing about the next move.',
+      taughtIn: { kind: 'lesson', id: 'lesson-bigger-picture' },
+    },
+    {
+      question:
+        'A headline says a regulator has just approved something big, and your friends are buying. What is the best first step?',
+      options: [
+        'Buy a little now, before it rises more',
+        'Pause, then check who posted it and find a second source you reach yourself',
+        'Ask the person who posted it if it is true',
+        'Sell what you hold, in case it is bad news',
+      ],
+      correct: 1,
+      explain:
+        'A hurry is how a false story wins, so pause first. Who posted it only rules out copies: a real account can be hacked. A second source you reach yourself comes before you decide with your plan. The poster gains if you act.',
+      taughtIn: { kind: 'lesson', id: 'lesson-bigger-picture' },
+    },
+  ],
+};
+
+// Chapter 5's checkpoint (owner 2026-12-19, note 107 of the topic notes, fact checked): ten
+// multiple-choice questions across Lessons 19 and 20, our own numbers and made-up books; pass at
+// eight, as the others. Each question stands alone.
+const checkpointCh5: Checkpoint = {
+  id: 'checkpoint-ch5',
+  title: 'Checkpoint: quiet hours and chain reactions',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'A big market buy reaches a real exchange while few traders are online. Why can it cost more per coin than in a busy hour?',
+      options: [
+        'The exchange adds a night surcharge',
+        'Quiet hours always swing more than busy ones',
+        'Fewer offers wait near the price, so the order reaches further down the queue',
+        'Market orders are not allowed in thin hours',
+      ],
+      correct: 2,
+      explain:
+        'Fewer traders leave fewer offers near the price, so one order goes further and pays more per coin. That is how a real book works; our practice market fills at the best price.',
+      taughtIn: { kind: 'lesson', id: 'lesson-quiet-hours' },
+    },
+    {
+      question:
+        'On Bybit’s Bitcoin spot market in November 2025, 14:00 UTC traded about 740 BTC an hour on average and 22:00 about 330. Which hour likely has thinner queues?',
+      options: [
+        '22:00: fewer traders usually mean fewer offers near the price',
+        '14:00: more traders always thin the queues',
+        'Both: volume says nothing about queues',
+        'Neither: crypto has no busy hours',
+      ],
+      correct: 0,
+      explain:
+        'Fewer traders usually means fewer offers waiting. It is a pattern from one month on one exchange, not a rule, and it shifts by coin and season.',
+      taughtIn: { kind: 'lesson', id: 'lesson-quiet-hours' },
+    },
+    {
+      question:
+        'A coin’s daily candle has a high of 120, a low of 100 and a close of 110. Written as a share of the close, about how big is its daily range?',
+      options: ['About 16.7%', 'About 18.2%', 'About 20.0%', '20 dollars'],
+      correct: 1,
+      explain:
+        'Range = high minus low = 20. As a share of the close: 20 ÷ 110 ≈ 0.182, about 18.2%. 16.7% divides by the high, 20.0% by the low, and 20 is the range, not a share.',
+      taughtIn: { kind: 'lesson', id: 'lesson-quiet-hours' },
+    },
+    {
+      question:
+        'Bitcoin and a smaller coin such as Dogecoin each have a daily range. Which is the usual picture over a few weeks?',
+      options: [
+        'Both always match',
+        'Bitcoin’s range is always the wider',
+        'The range shows which way the price went',
+        'The smaller coin’s range is often wider, though not always',
+      ],
+      correct: 3,
+      explain:
+        'In the lesson’s 28 days Dogecoin’s daily range averaged about 7.5% and Bitcoin’s about 4.3%. Often, never always. A range is a size, not a direction.',
+      taughtIn: { kind: 'lesson', id: 'lesson-quiet-hours' },
+    },
+    {
+      question:
+        'In a made-up book one round trip costs 0.45 USDT, and the price does not move. What do twelve round trips cost?',
+      options: ['0.45 USDT', '5.40 USDT', '4.50 USDT', '54.00 USDT'],
+      correct: 1,
+      explain:
+        'Costs come on every trade: 0.45 × 12 = 5.40. 4.50 is ten trips, and 54.00 shifts the decimal point.',
+      taughtIn: { kind: 'lesson', id: 'lesson-quiet-hours' },
+    },
+    {
+      question: 'What is a liquidation?',
+      options: [
+        'The exchange closes your leveraged position when the mark price reaches your liquidation price',
+        'You close it yourself at a price you name',
+        'The exchange refunds your spare margin',
+        'A coin is removed from trading',
+      ],
+      correct: 0,
+      explain:
+        'The exchange acts on its own rule, not on your order. In isolated margin you lose that position’s margin and nothing more; in cross margin your whole balance backs the position.',
+      taughtIn: { kind: 'lesson', id: 'lesson-chain-reaction' },
+    },
+    {
+      question: 'Which setup lets one fall feed the next in a chain reaction?',
+      options: [
+        'One small position on a deep book',
+        'A fall of exactly 1% on a closed market',
+        'Many leveraged positions with close liquidation prices, and a book too thin to absorb the forced sells',
+        'Traders using no leverage',
+      ],
+      correct: 2,
+      explain:
+        'Each forced sell pushes the price down and can reach the next liquidation prices. It needs crowded positions and a thin book, and many falls never turn into a chain.',
+      taughtIn: { kind: 'lesson', id: 'lesson-chain-reaction' },
+    },
+    {
+      question:
+        'Two traders each put $200 of margin in, one at 2x and one at 10x. The price falls 5%. What does each lose?',
+      options: [
+        'Both lose $10',
+        '$20 at 2x and $20 at 10x',
+        '$100 at 2x and $20 at 10x',
+        '$20 at 2x and $100 at 10x, half the margin',
+      ],
+      correct: 3,
+      explain:
+        'The same move costs a bigger position more: 200 × 2 × 0.05 = 20, and 200 × 10 × 0.05 = 100. Fees are left out.',
+      taughtIn: { kind: 'lesson', id: 'lesson-chain-reaction' },
+    },
+    {
+      question: 'Which choice lowers the chance of being liquidated on a long?',
+      options: [
+        'Raising leverage to hold a bigger position',
+        'Dropping your stop so the exchange picks the exit',
+        'Lowering your leverage, so the liquidation price sits further away',
+        'Opening only in a quiet hour',
+      ],
+      correct: 2,
+      explain:
+        'Lower leverage puts the line further from your entry. A stop you set before the line lets you choose the exit, though it can still fill worse in a fast fall. A quiet hour does not move the line.',
+      taughtIn: { kind: 'lesson', id: 'lesson-chain-reaction' },
+    },
+    {
+      question:
+        'A trader opens a long at 4x. In isolated margin, and ignoring the exchange’s small safety margin, about how far can the price fall before the margin is used up?',
+      options: ['About 4%', 'About 25%', 'About 40%', 'About 50%'],
+      correct: 1,
+      explain:
+        'At 4x, $100 of margin holds $400: 100 ÷ 400 = 0.25, about 25%. The real line is a little closer, because of the exchange’s safety margin. 50% is the answer at 2x.',
+      taughtIn: { kind: 'lesson', id: 'lesson-chain-reaction' },
+    },
+  ],
+};
+
+// Chapter 6's checkpoint (owner 2026-12-19, note 110 of the topic notes, fact checked): ten
+// multiple-choice questions across Lessons 21 and 22; pass at eight, as the others. Each question
+// stands alone.
+const checkpointCh6: Checkpoint = {
+  id: 'checkpoint-ch6',
+  title: 'Checkpoint: orders and plans',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question: 'A coin trades at 70.00. You set a stop sell at 60.00. What does the 60.00 mean?',
+      options: [
+        'The price you are promised for the sale',
+        'The price at which the order wakes up and goes to the market',
+        'The lowest price the coin can reach',
+        'The fee the exchange will charge',
+      ],
+      correct: 1,
+      explain:
+        'A stop price is a trigger, not the price you get. When the last price reaches it, the order starts and trades at what is on offer.',
+      taughtIn: { kind: 'lesson', id: 'lesson-stop-orders' },
+    },
+    {
+      question:
+        'You hold coins and want them sold for you if the price falls to a level below today’s. Which order does that job?',
+      options: [
+        'A limit buy below the price',
+        'A stop buy above the price',
+        'A market order',
+        'A stop sell below the price, a stop-loss',
+      ],
+      correct: 3,
+      explain:
+        'A stop-loss protects coins you hold, so it sells, and it waits below the price. A stop buy waits above it, and a market order acts at once.',
+      taughtIn: { kind: 'lesson', id: 'lesson-stop-orders' },
+    },
+    {
+      question:
+        'The last price reaches the stop price of a plain stop order. What does the order become?',
+      options: [
+        'A market order',
+        'A limit order at the stop price',
+        'A cancelled order',
+        'A waiting order that holds out for a better price',
+      ],
+      correct: 0,
+      explain:
+        'A plain stop turns into a market order, as in Lesson 13: it trades at once at the best price on offer, usually near the stop and often a little below.',
+      taughtIn: { kind: 'lesson', id: 'lesson-stop-orders' },
+    },
+    {
+      question:
+        'Which situation most likely makes a woken stop sell fill well under its stop price?',
+      options: [
+        'A calm market with many buyers near the stop',
+        'A slow drift down through the stop',
+        'A fast fall, where few buyers wait at the stop price',
+        'The exchange taking its fee out of the price',
+      ],
+      correct: 2,
+      explain:
+        'A woken stop is a market order, so a fast fall can meet only lower bids. Fees are a separate charge, not a change to the fill price. Never treat a stop as a guaranteed price.',
+      taughtIn: { kind: 'lesson', id: 'lesson-stop-orders' },
+    },
+    {
+      question: 'In our practice market, which one has a Stop tab?',
+      options: ['Spot only', 'USDT Perpetual only', 'Both Spot and USDT Perpetual', 'Neither'],
+      correct: 1,
+      explain:
+        'The Stop tab is on USDT Perpetual only. On Spot you set a stop sell with the Stop loss field under Exits on a buy, or with TP/SL in Assets for coins you hold.',
+      taughtIn: { kind: 'lesson', id: 'lesson-stop-orders' },
+    },
+    {
+      question: 'Before you click buy, which three decisions make up a plan?',
+      options: [
+        'Where you get in, which news you read, how long you watch',
+        'Where you get in, where the price will peak, where it will bottom',
+        'How you pay the fee, how you log in, how you get out',
+        'How you get in, where you take a gain, where you accept a loss',
+      ],
+      correct: 3,
+      explain:
+        'A plan is the way in, the way out upward and the way out downward, written before the trade. A forecast of the peak or the bottom is a hope, not a decision.',
+      taughtIn: { kind: 'lesson', id: 'lesson-order-plan' },
+    },
+    {
+      question:
+        'A pair of exits waits on your spot coins: a take-profit and a stop-loss. The stop-loss sells the coins. What happens to the take-profit?',
+      options: [
+        'It is cancelled, because the pair shares one set of coins',
+        'It keeps waiting at its price',
+        'It sells too',
+        'It moves down to the stop price',
+      ],
+      correct: 0,
+      explain:
+        'Linked exits (OCO) share one lock on the coins. Once one fires there is nothing left to sell, so the other is cancelled. A pair never sells the same coins twice.',
+      taughtIn: { kind: 'lesson', id: 'lesson-order-plan' },
+    },
+    {
+      question:
+        'A plan has an entry at 50.00, a stop at 45.00 and a target at 65.00. About how many times as far from the entry is the target as the stop? Fees left out.',
+      options: ['About 1.5 times', 'About 2 times', 'About 3 times', 'About 5 times'],
+      correct: 2,
+      explain:
+        'The stop is 5.00 away and the target 15.00 away: 15.00 ÷ 5.00 = 3. It says how big the gain hoped for is against the loss accepted, not how likely the target is.',
+      taughtIn: { kind: 'lesson', id: 'lesson-order-plan' },
+    },
+    {
+      question:
+        'You accept a loss of 12.00. Your entry is 50.00 and your stop 46.00. How many coins does that size allow? Fees left out.',
+      options: ['2 coins', '3 coins', '4 coins', '12 coins'],
+      correct: 1,
+      explain:
+        'Size is the loss you accept divided by the stop distance: 12.00 ÷ 4.00 = 3 coins. A fast jump can fill the stop lower, so the real loss can be a little more.',
+      taughtIn: { kind: 'lesson', id: 'lesson-order-plan' },
+    },
+    {
+      question:
+        'You no longer want a pair of exits waiting on your spot coins. What frees the coins?',
+      options: [
+        'Selling them by hand',
+        'Cancelling only the stop-loss',
+        'Waiting, because the pair expires',
+        'Cancelling both waiting sells in the Orders tab',
+      ],
+      correct: 3,
+      explain:
+        'A waiting order stays until it fills or you cancel it. Locked coins cannot be sold by hand, and one leg left behind keeps the lock, so cancel both.',
+      taughtIn: { kind: 'lesson', id: 'lesson-order-plan' },
+    },
+  ],
+};
+
+// Chapter 7's checkpoint (owner 2026-12-19, note 113 of the topic notes, fact checked): ten
+// multiple-choice questions across Lessons 23 to 25; pass at eight, as the others. Each question
+// stands alone.
+const checkpointCh7: Checkpoint = {
+  id: 'checkpoint-ch7',
+  title: 'Checkpoint: risk and your account',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'Two trades are open on a $4,000 account. One risks $30 and the other $50. What is the total at risk?',
+      options: [
+        '$30, which is 0.75% of the account',
+        '$50, which is 1.25% of the account',
+        '$80, which is 2% of the account',
+        '$80, which is 20% of the account',
+      ],
+      correct: 2,
+      explain:
+        'Add the risks: 30 + 50 = 80. Then compare with the account: 80 ÷ 4,000 = 0.02, so 2%. Only the loss the stops allow is at risk, not the whole account.',
+      taughtIn: { kind: 'lesson', id: 'lesson-total-exposure' },
+    },
+    {
+      question:
+        'A $3,000 account has a ceiling of 5% for total risk, and $90 is at risk already. How much more risk fits under the ceiling?',
+      options: ['$60', '$90', '$150', '$240'],
+      correct: 0,
+      explain:
+        'The ceiling is 5% of 3,000 = $150. Take away what is at risk: 150 − 90 = $60. A ceiling is a rule of thumb you set, not a law.',
+      taughtIn: { kind: 'lesson', id: 'lesson-total-exposure' },
+    },
+    {
+      question:
+        'Two traders open the same size with the stop at the same price, one at 2x and one at 10x. Fees aside, what is true?',
+      options: [
+        'The 10x trade loses five times as much at the stop',
+        'Both lose about the same at the stop, and the 10x trade locks less cash',
+        'The 2x trade loses more, because it locks more cash',
+        'Leverage changes nothing, not even the liquidation price',
+      ],
+      correct: 1,
+      explain:
+        'Leverage sets the margin, the cash locked. The stop and the size set the loss. Leverage does move the liquidation price, which is why the stop has to be checked against it.',
+      taughtIn: { kind: 'lesson', id: 'lesson-total-exposure' },
+    },
+    {
+      question:
+        'A perpetual long has its stop below the estimated liquidation price. What is the risk?',
+      options: [
+        'Nothing: the stop always acts first',
+        'The stop turns into a limit order at the entry',
+        'The order form will not accept the order',
+        'The exchange may close the position at the liquidation price before the price reaches the stop',
+      ],
+      correct: 3,
+      explain:
+        'The stop must sit between the entry and the liquidation price. A stop on the far side never gets the chance to act. The order form shows an Est. liq. price to check against, in either margin mode.',
+      taughtIn: { kind: 'lesson', id: 'lesson-total-exposure' },
+    },
+    {
+      question: 'A coin’s average range is 6. What does that number tell you?',
+      options: [
+        'Which way the coin will move next',
+        'The most the coin can move in a day',
+        'How far the coin usually travels in a day, from low to high',
+        'The price where a stop belongs',
+      ],
+      correct: 2,
+      explain:
+        'The average range is the daily high minus low, averaged over about two weeks. It is a usual swing, not a limit and not a direction, so a wider day can still come.',
+      taughtIn: { kind: 'lesson', id: 'lesson-volatility-sizing' },
+    },
+    {
+      question:
+        'You plan to buy a coin at 50 whose average daily range is about 6. Which stop gives an ordinary day room?',
+      options: [
+        '42, which is 8 below',
+        '48, which is 2 below',
+        '46, which is 4 below',
+        '20, which is 30 below',
+      ],
+      correct: 0,
+      explain:
+        'A stop inside the usual swing is hit by an ordinary day. 42 is past it. 20 is so far that a hit would cost 30 a coin, and the size would shrink to almost nothing.',
+      taughtIn: { kind: 'lesson', id: 'lesson-volatility-sizing' },
+    },
+    {
+      question:
+        'You risk $30 on each of two coins. The calm coin has a stop 3 away, so 10 coins. The wilder coin needs a stop 15 away. How many coins?',
+      options: ['5 coins', '10 coins', '15 coins', '2 coins'],
+      correct: 3,
+      explain:
+        'Size is the dollar risk divided by the gap: 30 ÷ 15 = 2 coins. The wilder coin gets the smaller size for the same $30 at risk.',
+      taughtIn: { kind: 'lesson', id: 'lesson-volatility-sizing' },
+    },
+    {
+      question:
+        'A trader holds ten different coins, and a sell-off hits the whole market. Why can all ten still fall?',
+      options: [
+        'Exchanges sell every coin together at a set time',
+        'In a storm, coins tend to move closer together, so many coins is not much cushion',
+        'Stops stop working in a storm',
+        'Ten coins is too few to count as spread',
+      ],
+      correct: 1,
+      explain:
+        'Correlated coins tend to rise and fall together, most in a storm. Spreading helps less than it seems, and a share held in a stablecoin is the part that aims to stay out of the fall.',
+      taughtIn: { kind: 'lesson', id: 'lesson-spread-risk' },
+    },
+    {
+      question:
+        'A $2,000 mix holds $500 in a stablecoin that stays flat and $1,500 in coins that fall 20% on a bad day. What does it lose?',
+      options: [
+        '$400, which is 20% of the mix',
+        '$500, the stablecoin share',
+        '$300, which is 15% of the mix',
+        '$100, which is 5% of the mix',
+      ],
+      correct: 2,
+      explain:
+        'Each part counts by its share: 1,500 × 0.20 = 300, and 300 ÷ 2,000 = 0.15. The loss is not 20%, because a quarter of the money did not fall, as long as the stablecoin holds its peg.',
+      taughtIn: { kind: 'lesson', id: 'lesson-spread-risk' },
+    },
+    {
+      question:
+        'Your written limit is 2% of the account for a day, and you hit it by lunch. What does the plan say?',
+      options: [
+        'Stop for the day and review the trades',
+        'Double the size, to be back at zero by the evening',
+        'Move to a wilder coin that can recover faster',
+        'Take off the stops so the trades have room',
+      ],
+      correct: 0,
+      explain:
+        'A brake is a rule written before you start. A bigger size, a wilder coin or no stops all make the next loss bigger. Stopping to review is a plan, not a defeat.',
+      taughtIn: { kind: 'lesson', id: 'lesson-spread-risk' },
+    },
+  ],
+};
+
+// Chapter 8's checkpoint (owner 2026-12-19, note 116 of the topic notes, fact checked): ten
+// multiple-choice questions across Lessons 26 to 28; pass at eight, as the others. Each question
+// stands alone.
+const checkpointCh8: Checkpoint = {
+  id: 'checkpoint-ch8',
+  title: 'Checkpoint: trading styles and planning',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'A trader opens and closes many trades within minutes, each aiming at a very small move. Which style is this?',
+      options: ['Position trading', 'Swing trading', 'Scalping', 'Investing'],
+      correct: 2,
+      explain:
+        'Scalping is the fastest style: many trades, each held seconds to minutes. Position trading holds weeks to months, swing trading days to weeks, and investing is the long hold of Lesson 4.',
+      taughtIn: { kind: 'lesson', id: 'lesson-trading-speeds' },
+    },
+    {
+      question:
+        'On Spot, each buy and each sell costs 0.1%. You buy a coin at 200. About how far must it rise, in dollars, just to cover the fees? (Ignore the spread.)',
+      options: ['$0.40', '$0.20', '$2.00', '$4.00'],
+      correct: 0,
+      explain:
+        'The fee comes off twice, so about 0.2% in all: 200 × 0.002 = $0.40. $0.20 counts only one fee, and the others are 1% and 2%. The spread comes on top.',
+      taughtIn: { kind: 'lesson', id: 'lesson-trading-speeds' },
+    },
+    {
+      question:
+        'Compared with scalping, what is the main extra risk of a slow style such as swing or position trading?',
+      options: [
+        'More fees, because there are more trades',
+        'The exchange closes at night',
+        'The spread grows every day you hold',
+        'More hours in which news can land while you are not watching',
+      ],
+      correct: 3,
+      explain:
+        'A longer hold spends more hours asleep or at work, and news can move the price before you look. Crypto never closes, and a slow style makes fewer trades, so it pays fewer fees.',
+      taughtIn: { kind: 'lesson', id: 'lesson-trading-speeds' },
+    },
+    {
+      question:
+        'In our practice account a perpetual market order is a taker, at 0.055%. What does one such order cost on a $1,000 position?',
+      options: ['$0.20', '$0.55', '$1.00', '$5.50'],
+      correct: 1,
+      explain:
+        'The fee is a share of the whole position: 1,000 × 0.00055 = $0.55. $0.20 is the 0.02% maker rate, $1.00 the 0.1% spot rate, and $5.50 is ten times too much.',
+      taughtIn: { kind: 'lesson', id: 'lesson-trading-speeds' },
+    },
+    {
+      question:
+        'Which kind of time do the faster speeds ask for, and which kind do the slower speeds fit?',
+      options: [
+        'Check-ins for the faster, focus blocks for the slower',
+        'Both ask for focus blocks',
+        'Neither needs set time',
+        'Focus blocks for the faster, short check-ins for the slower',
+      ],
+      correct: 3,
+      explain:
+        'A focus block is time at the screen with nobody interrupting; a check-in is a short look. Slower speeds fit check-ins, but they hold through the night, so news can land while you are away.',
+      taughtIn: { kind: 'lesson', id: 'lesson-style-fit' },
+    },
+    {
+      question:
+        'A 2% gain is pictured on two made-up accounts, $800 and $8,000. What is the gain on each?',
+      options: ['$16 on both', '$1.60 and $16', '$16 and $160', '$16 and $1,600'],
+      correct: 2,
+      explain:
+        'Percent first, dollars second: 800 × 0.02 = 16 and 8,000 × 0.02 = 160. The same percent is ten times the dollars on an account ten times bigger.',
+      taughtIn: { kind: 'lesson', id: 'lesson-style-fit' },
+    },
+    {
+      question:
+        'A person with $1,000 wants to earn $500 a month. What does that goal change about how much they risk on one trade?',
+      options: [
+        'Nothing: the risk per trade still follows the rule, and the goal is a wish of 50% a month',
+        'Raise the size until the goal looks reachable',
+        'Move to the fastest speed',
+        'Drop the stop-loss so trades can run',
+      ],
+      correct: 0,
+      explain:
+        '$500 on $1,000 is 50% a month, 500 ÷ 1,000 = 0.5. A goal is a wish about the result; risk is a limit on the loss, and the size rule of Lesson 17 does not read the goal.',
+      taughtIn: { kind: 'lesson', id: 'lesson-style-fit' },
+    },
+    {
+      question: 'In a trade plan, which part is the price where the idea has failed, so you leave?',
+      options: ['The entry', 'The stop', 'The target', 'The size'],
+      correct: 1,
+      explain:
+        'The entry is where you get in, the target where you take a gain, the size how much you put in. The stop is the price that proves you wrong.',
+      taughtIn: { kind: 'lesson', id: 'lesson-trade-plan' },
+    },
+    {
+      question:
+        'Zoe buys exactly as her plan said, and the trade ends in a small loss. How does she score it?',
+      options: [
+        'A bad trade, because it lost money',
+        'A mistake in the stop',
+        'A trade that followed the plan, so the process was sound, even though it lost',
+        'Nothing to review, a loss is just a loss',
+      ],
+      correct: 2,
+      explain:
+        'Score the plan first and the result second. A loss that followed the plan is part of trading; the review looks for where she left the plan, not for the loss itself.',
+      taughtIn: { kind: 'lesson', id: 'lesson-trade-plan' },
+    },
+    {
+      question:
+        'A trader wins four of her first five trades and says her method is proven. What is the fairest view?',
+      options: [
+        'Five trades can hint but not prove; keep recording more',
+        'Proven, because most trades won',
+        'Proven once she wins the next one',
+        'Worthless, because five is too few to look at',
+      ],
+      correct: 0,
+      explain:
+        'A few trades can repeat by chance, so a hint needs more trades before you lean on it. It is still worth writing down, because records are how a pattern shows.',
+      taughtIn: { kind: 'lesson', id: 'lesson-trade-plan' },
+    },
+  ],
+};
+
+export const CHECKPOINTS: readonly Checkpoint[] = [
+  checkpointCh1,
+  checkpointCh2,
+  checkpointCh3,
+  checkpointCh4,
+  checkpointCh5,
+  checkpointCh6,
+  checkpointCh7,
+  checkpointCh8,
+];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {
   const checkpoint = CHECKPOINTS.find((c) => c.id === id);

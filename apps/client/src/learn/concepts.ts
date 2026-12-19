@@ -65,6 +65,58 @@ export const CONCEPT_IDS = [
   'ask',
   'market-depth',
   'price-discovery',
+  // Chapter 3, Lesson 13 (2026-12-19)
+  'market-order',
+  'limit-order',
+  'partial-fill',
+  'maker-taker',
+  // Chapter 3, Lesson 14 (2026-12-19)
+  'slippage-tolerance',
+  // Chapter 4, Lesson 15 (2026-12-19)
+  'pump-and-dump',
+  // Chapter 4, Lesson 16 (2026-12-19)
+  'diversification',
+  // Chapter 4, Lesson 17 (2026-12-19)
+  'position-size',
+  'risk-per-trade',
+  'stop-loss',
+  // Chapter 4, Lesson 18 (2026-12-19)
+  'fear-and-greed',
+  // Chapter 5, Lesson 19 (2026-12-19)
+  'thin-hours',
+  'daily-range',
+  // Chapter 5, Lesson 20 (2026-12-19)
+  'liquidation',
+  'forced-sell',
+  // Chapter 6, Lesson 21 (2026-12-19)
+  'stop-order',
+  'trigger-price',
+  'stop-limit',
+  // Chapter 6, Lesson 22 (2026-12-19)
+  'take-profit',
+  'risk-reward',
+  'oco-pair',
+  // Chapter 7, Lesson 23 (2026-12-19)
+  'total-exposure',
+  // Chapter 7, Lesson 24 (2026-12-19)
+  'average-range',
+  // Chapter 7, Lesson 25 (2026-12-19)
+  'correlation',
+  'rebalancing',
+  // Chapter 8, Lesson 26 (2026-12-19)
+  'time-frame',
+  'position-trading',
+  'swing-trading',
+  'day-trading',
+  'scalping',
+  'break-even',
+  // Chapter 8, Lesson 27 (2026-12-19)
+  'risk-tolerance',
+  'account-size',
+  // Chapter 8, Lesson 28 (2026-12-19)
+  'trade-plan',
+  'pre-trade-checklist',
+  'trade-journal',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -210,8 +262,8 @@ export const CONCEPTS: readonly Concept[] = [
   {
     id: 'slippage',
     term: 'Slippage',
-    peek: 'The gap between the price you expected and the price you got, because your order ate into the queue.',
-    think: 'arriving late at a sale: the cheap ones are gone, so the rest cost more.',
+    peek: 'The gap between the price you expected and the price you got. It comes from time, because the price moves before your order runs, and from size, because a big order uses more than the best price.',
+    think: 'the difference between the price tag you saw and the one at the till.',
     access: FREE,
   },
   {
@@ -395,6 +447,265 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Price discovery',
     peek: 'How buyers and sellers find a price by trading with each other.',
     think: 'the haggling that ends in a handshake.',
+    access: FREE,
+  },
+  {
+    id: 'market-order',
+    term: 'Market order',
+    peek: 'An order to trade right now at the best price on offer.',
+    think: 'buying at the counter: you pay whatever the tag says today.',
+    access: FREE,
+  },
+  {
+    id: 'limit-order',
+    term: 'Limit order',
+    peek: 'An order to trade only at your price or better. It waits until the price reaches it.',
+    think: 'leaving a note: call me when it costs this much.',
+    access: FREE,
+  },
+  {
+    id: 'partial-fill',
+    term: 'Partial fill',
+    peek: 'When only part of an order trades and the rest keeps waiting.',
+    think: 'a full cart paid for in two trips.',
+    access: FREE,
+  },
+  {
+    id: 'maker-taker',
+    term: 'Maker and taker',
+    peek: 'A maker adds an order that waits. A taker accepts an order already waiting.',
+    think: 'the baker who puts bread out, and the shopper who picks it up.',
+    access: FREE,
+  },
+  {
+    id: 'slippage-tolerance',
+    term: 'Slippage tolerance',
+    peek: 'The biggest drop in what you receive that you accept on a swap, as a percent of the quote. Below it, the swap is refused.',
+    think: 'telling the driver: let me out if the fare goes above this.',
+    access: FREE,
+  },
+  {
+    id: 'pump-and-dump',
+    term: 'Pump-and-dump',
+    peek: 'A group buys a small coin cheaply, spreads buzz so newcomers buy and the price jumps, then sells to them as the price falls. The latecomers take the loss.',
+    think:
+      'a seller who fills a shop window with cheering friends, sells to the crowd that gathers, then shuts up the shop.',
+    access: FREE,
+  },
+  {
+    id: 'diversification',
+    term: 'Diversification',
+    peek: 'Spreading your money over several coins, so one coin failing does not take everything. It does not protect you when the whole market falls, because coins often move together.',
+    think: 'eggs in two baskets: a trip breaks one, not both.',
+    access: FREE,
+  },
+  {
+    id: 'position-size',
+    term: 'Position size',
+    peek: 'How much money you put into one trade. The same move gains or loses more money on a bigger size.',
+    think: 'how high you climb a ladder: the same slip hurts more from the top.',
+    access: FREE,
+  },
+  {
+    id: 'risk-per-trade',
+    term: 'Risk per trade',
+    peek: 'The loss you accept if one trade goes wrong, often written as a share of your account. Many traders keep it small, often 1% to 2%.',
+    think: 'a budget for one trip: you set it before you leave.',
+    access: FREE,
+  },
+  {
+    id: 'stop-loss',
+    term: 'Stop-loss',
+    peek: 'An order that sells for you when the price falls to a level you pick. It can fill a little worse than that level.',
+    think: 'an alarm you set before you leave.',
+    access: FREE,
+  },
+  {
+    id: 'fear-and-greed',
+    term: 'Fear and greed',
+    peek: 'The two feelings that push a crowd: fear, which makes people sell, and greed, which makes them buy for fear of missing out. A crowd can push a price further than the news deserves.',
+    think:
+      'a tide in people’s moods: it can come in and go out even when the news has not changed.',
+    access: FREE,
+  },
+  {
+    id: 'thin-hours',
+    term: 'Thin hours',
+    peek: 'The hours when fewer people trade, so fewer offers wait near the price. One order can move the price further then.',
+    think: 'a market stall at 3 a.m.: one big order is noticed by the whole street.',
+    access: FREE,
+  },
+  {
+    id: 'daily-range',
+    term: 'Daily range',
+    peek: 'A day’s highest price minus its lowest: one number for how far a coin travelled that day.',
+    think: 'a tide mark: the gap between the day’s high water and low water.',
+    access: FREE,
+  },
+  {
+    id: 'liquidation',
+    term: 'Liquidation',
+    peek: 'When the mark price reaches your liquidation price, the exchange closes your leveraged position and, in isolated margin, that position’s margin is lost.',
+    think:
+      'a rental deposit the landlord keeps when damage nearly uses it up, and ends the rental.',
+    access: FREE,
+  },
+  {
+    id: 'forced-sell',
+    term: 'Forced sell',
+    peek: 'A sale the exchange makes for you to close a position, not one you chose. On a thin book it can push the price down.',
+    think:
+      'a pawn shop selling an item when the loan is not repaid: it sells at once, with no waiting period.',
+    access: FREE,
+  },
+  {
+    id: 'stop-order',
+    term: 'Stop order',
+    peek: 'An order that waits until the last price reaches a level you pick, then becomes a market order. Its price is a trigger, not the price you get.',
+    think: 'an alarm clock for your order.',
+    access: FREE,
+  },
+  {
+    id: 'trigger-price',
+    term: 'Trigger price',
+    peek: 'The price that wakes a stop order. The sale or buy then happens at the best price on offer, which can differ from it.',
+    think: 'the time you set on an alarm.',
+    access: FREE,
+  },
+  {
+    id: 'stop-limit',
+    term: 'Stop-limit',
+    peek: 'On real exchanges, a stop that places a limit order, not a market one, when triggered. You keep a price limit, but it may never fill. Not available here.',
+    think: 'a door that opens only at your price: you may be left outside.',
+    access: FREE,
+  },
+  {
+    id: 'take-profit',
+    term: 'Take-profit',
+    peek: 'An order that sells your coins when the price rises to a level you pick. It can fill a little away from that level.',
+    think: 'a sale sign you put up before you leave.',
+    access: FREE,
+  },
+  {
+    id: 'risk-reward',
+    term: 'Reward against risk',
+    peek: 'The gap from your entry to the target, set against the gap to the stop. A target twice as far as the stop is 2 to 1.',
+    think: 'a seesaw with the gain you hope for on one side and the loss you accept on the other.',
+    access: FREE,
+  },
+  {
+    id: 'oco-pair',
+    term: 'Linked exits (OCO)',
+    peek: 'A take-profit and a stop-loss placed together on the same coins: when one fires, the other is cancelled.',
+    think: 'one parcel and two doors.',
+    access: FREE,
+  },
+  {
+    id: 'total-exposure',
+    term: 'Total exposure',
+    peek: 'The loss you would take if every open trade hit its stop: the sum of what each trade risks. Some places use the word for the full value of the positions; here it means the loss at stake.',
+    think:
+      'a bag you fill during the day: each trade drops a stone in, and the bag has a weight limit.',
+    access: FREE,
+  },
+  {
+    id: 'average-range',
+    term: 'Average range',
+    peek: 'How far a coin usually travels in a day: the daily ranges of about two weeks, added and divided. It is a usual swing, not a limit.',
+    think: 'a walker’s usual stride: some days longer, but about this far.',
+    access: FREE,
+  },
+  {
+    id: 'correlation',
+    term: 'Correlation',
+    peek: 'How closely two prices move together. Coins that rise and fall at the same time are correlated.',
+    think:
+      'two boats tied to one rope. When the tide pulls one, it pulls the other. Where it stops matching: a rope pulls both equally, while coins follow each other only roughly.',
+    access: FREE,
+  },
+  {
+    id: 'rebalancing',
+    term: 'Rebalancing',
+    peek: 'Selling some of what grew and buying what shrank, to bring a mix back to the shares you chose. On spot each trade pays a fee.',
+    think:
+      'trimming a hedge that grew unevenly. Where it stops matching: a hedge grows back for free, while a trim costs a fee.',
+    access: FREE,
+  },
+  {
+    id: 'time-frame',
+    term: 'Time-frame',
+    peek: 'The clock a trader works by: the length of time they plan to hold, or the length of one candle they watch.',
+    think: 'the zoom on a map: close in for a street, far out for a country.',
+    access: FREE,
+  },
+  {
+    id: 'position-trading',
+    term: 'Position trading',
+    peek: 'Holding for weeks or months, looking at the daily or weekly chart.',
+    think: 'a long road trip with a map made before you leave.',
+    access: FREE,
+  },
+  {
+    id: 'swing-trading',
+    term: 'Swing trading',
+    peek: 'Holding for days to a few weeks to catch one move up or down.',
+    think: 'riding one wave of the tide, not the whole sea.',
+    access: FREE,
+  },
+  {
+    id: 'day-trading',
+    term: 'Day trading',
+    peek: 'Opening and closing trades within one day. In crypto, you choose where your day ends.',
+    think: 'a shop that you shut yourself at the hour you pick.',
+    access: FREE,
+  },
+  {
+    id: 'scalping',
+    term: 'Scalping',
+    peek: 'Many trades, each held for seconds to minutes, each aiming at a very small move.',
+    think: 'a street vendor selling many cheap items all day.',
+    access: FREE,
+  },
+  {
+    id: 'break-even',
+    term: 'Break-even',
+    peek: 'The price move that just pays both fees. On spot, with 0.1% each way, about 0.2%.',
+    think: 'the start line of a race that is a little ahead of where you stand.',
+    access: FREE,
+  },
+  {
+    id: 'risk-tolerance',
+    term: 'Risk tolerance',
+    peek: 'How big a swing in your money you can sit through and still follow your plan.',
+    think: 'how much heat you can stand in a kitchen.',
+    access: FREE,
+  },
+  {
+    id: 'account-size',
+    term: 'Account size',
+    peek: 'The money you have to trade with. The same percent move is more dollars on a larger account.',
+    think: 'the size of a tank: the same share is more water in a big one.',
+    access: FREE,
+  },
+  {
+    id: 'trade-plan',
+    term: 'Trade plan',
+    peek: 'A short note written before you click: the entry, the stop, the target and the size.',
+    think: 'a map you draw before the hike.',
+    access: FREE,
+  },
+  {
+    id: 'pre-trade-checklist',
+    term: 'Pre-trade checklist',
+    peek: 'Five yes-or-no questions you answer before you click. One “no” means wait.',
+    think: 'the list a pilot reads before takeoff.',
+    access: FREE,
+  },
+  {
+    id: 'trade-journal',
+    term: 'Trade journal',
+    peek: 'Your record of trades and notes, written so you can read it back and find what repeats.',
+    think: 'a diary for your trades.',
     access: FREE,
   },
 ];

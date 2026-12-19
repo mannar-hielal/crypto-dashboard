@@ -1,3 +1,4 @@
+import { guide } from '@/lib/guideAnchors';
 import { bg, color, fontSize } from '@/lib/tokens';
 import { fmtMktPrice } from '@/lib/utils';
 import type { PendingAmend } from '@/hooks/useTradeLines';
@@ -27,6 +28,7 @@ export function TradeLineAmend({ amend, onConfirm, onCancel }: TradeLineAmendPro
       }}
       onPointerDown={(e) => e.stopPropagation()}
       onMouseDown={(e) => e.stopPropagation()}
+      {...guide('chart.amend')}
     >
       <p style={{ fontSize: fontSize.xs11, color: color.white }}>
         Move {amend.label} to ${fmtMktPrice(amend.price)}?
@@ -42,6 +44,7 @@ export function TradeLineAmend({ amend, onConfirm, onCancel }: TradeLineAmendPro
           className={styles.button}
           style={{ fontSize: fontSize.xs10, color: color.muted, background: bg.surface }}
           onClick={onCancel}
+          {...guide('chart.amend.cancel')}
         >
           Cancel
         </button>
@@ -51,6 +54,7 @@ export function TradeLineAmend({ amend, onConfirm, onCancel }: TradeLineAmendPro
           style={{ fontSize: fontSize.xs10, color: color.white, background: color.purpleDark }}
           disabled={amend.busy}
           onClick={onConfirm}
+          {...guide('chart.amend.confirm')}
         >
           {amend.busy ? 'Saving…' : 'Confirm'}
         </button>

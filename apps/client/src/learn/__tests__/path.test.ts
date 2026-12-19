@@ -48,7 +48,7 @@ describe('pathState', () => {
       'open',
     ]);
     expect(view.chapters[0].done).toBe(1);
-    expect(view.percent).toBe(6);
+    expect(view.percent).toBe(2);
   });
 
   it('should let a tour skipped on a phone stop blocking the path, without counting it as done', () => {
@@ -67,7 +67,7 @@ describe('pathState', () => {
       'current',
       'open',
     ]);
-    expect(view.percent).toBe(17);
+    expect(view.percent).toBe(7);
   });
 
   it('should keep Sell locked until Buy is done, then make it the next step (owner 2026-11-17)', () => {
@@ -124,7 +124,7 @@ describe('pathState', () => {
     expect(view.chapters[0].done).toBe(1);
     // Passing the checkpoint opens chapter 2: its first lesson is the next step (owner 2026-11-19)
     expect(view.current).toBe('lesson:lesson-coins');
-    expect(view.percent).toBe(6);
+    expect(view.percent).toBe(2);
   });
 
   it('should keep a chapter that is coming soon inert', () => {
@@ -167,7 +167,7 @@ describe('pathState', () => {
     expect(opened.nodes.at(-1)).toMatchObject({ key: 'checkpoint:checkpoint-ch2', state: 'open' });
   });
 
-  it('should open chapter 3 on chapter 2’s checkpoint, its unwritten stops coming soon (2026-11-30)', () => {
+  it('should open chapter 3 on chapter 2’s checkpoint, with “Name your price” after Lesson 13 (2026-12-19)', () => {
     const locked = pathState({ ...empty(), checkpoints: { 'checkpoint-ch1': true } }).chapters[2];
     expect(locked.locked).toBe(true);
     const view = pathState({
@@ -183,14 +183,110 @@ describe('pathState', () => {
       'lesson:lesson-first-buy',
       'lesson:lesson-pairs',
       'lesson:lesson-order-book',
+      'lesson:lesson-orders',
+      'tour:name-your-price',
+      'lesson:lesson-slippage',
+      'checkpoint:checkpoint-ch3',
     ]);
     expect(three.locked).toBe(false);
-    expect((three.chapter as Chapter & { status: 'open' }).soon?.map((n) => n.title)).toEqual([
-      'Now, or at your price?',
-      'Name your price',
-      'The price you saw, the price you got',
-      'Checkpoint: pairs, orders and prices',
+    // Nothing in it is still to write
+    expect((three.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
+  });
+
+  it('should open chapter 4 on chapter 3’s checkpoint, with Lessons 15 to 18 and its checkpoint built (2026-12-19)', () => {
+    const locked = pathState({
+      ...empty(),
+      checkpoints: { 'checkpoint-ch1': true, 'checkpoint-ch2': true },
+    }).chapters[3];
+    expect(locked.locked).toBe(true);
+    const view = pathState({
+      ...empty(),
+      checkpoints: { 'checkpoint-ch1': true, 'checkpoint-ch2': true, 'checkpoint-ch3': true },
+    });
+    const four = view.chapters[3];
+    expect(four.chapter).toMatchObject({ title: 'Avoiding beginner traps', tone: 'purple' });
+    expect(four.nodes.map((n) => n.key)).toEqual([
+      'lesson:lesson-hype-trap',
+      'lesson:lesson-too-many-coins',
+      'lesson:lesson-position-size',
+      'lesson:lesson-bigger-picture',
+      'checkpoint:checkpoint-ch4',
     ]);
+    expect(four.locked).toBe(false);
+    expect((four.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
+  });
+
+  it('should open chapter 5 on chapter 4’s checkpoint, with Lessons 19 and 20 and its checkpoint built (2026-12-19)', () => {
+    const locked = pathState({
+      ...empty(),
+      checkpoints: { 'checkpoint-ch1': true, 'checkpoint-ch2': true, 'checkpoint-ch3': true },
+    }).chapters[4];
+    expect(locked.locked).toBe(true);
+    const view = pathState({
+      ...empty(),
+      checkpoints: {
+        'checkpoint-ch1': true,
+        'checkpoint-ch2': true,
+        'checkpoint-ch3': true,
+        'checkpoint-ch4': true,
+      },
+    });
+    const five = view.chapters[4];
+    expect(five.chapter).toMatchObject({ title: 'Market mechanics', tone: 'green' });
+    expect(five.nodes.map((n) => n.key)).toEqual([
+      'lesson:lesson-quiet-hours',
+      'lesson:lesson-chain-reaction',
+      'checkpoint:checkpoint-ch5',
+    ]);
+    expect(five.locked).toBe(false);
+    expect((five.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
+  });
+
+  it('should open chapter 6 on chapter 5’s checkpoint, with its two lessons and the checkpoint closing it (2026-12-19)', () => {
+    const upTo = (n: number) =>
+      Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
+    expect(pathState({ ...empty(), checkpoints: upTo(4) }).chapters[5].locked).toBe(true);
+    const six = pathState({ ...empty(), checkpoints: upTo(5) }).chapters[5];
+    expect(six.chapter).toMatchObject({ title: 'Order types', tone: 'amber' });
+    expect(six.nodes.map((n) => n.key)).toEqual([
+      'lesson:lesson-stop-orders',
+      'lesson:lesson-order-plan',
+      'checkpoint:checkpoint-ch6',
+    ]);
+    expect(six.locked).toBe(false);
+    expect((six.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
+  });
+
+  it('should open chapter 7 on chapter 6’s checkpoint, with Lessons 23 to 25 and the checkpoint closing it (2026-12-19)', () => {
+    const upTo = (n: number) =>
+      Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
+    expect(pathState({ ...empty(), checkpoints: upTo(5) }).chapters[6].locked).toBe(true);
+    const seven = pathState({ ...empty(), checkpoints: upTo(6) }).chapters[6];
+    expect(seven.chapter).toMatchObject({ title: 'Risk and your account', tone: 'purple' });
+    expect(seven.nodes.map((n) => n.key)).toEqual([
+      'lesson:lesson-total-exposure',
+      'lesson:lesson-volatility-sizing',
+      'lesson:lesson-spread-risk',
+      'checkpoint:checkpoint-ch7',
+    ]);
+    expect(seven.locked).toBe(false);
+    expect((seven.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
+  });
+
+  it('should open chapter 8 on chapter 7’s checkpoint, with Lessons 26 to 28 and the checkpoint closing it (2026-12-19)', () => {
+    const upTo = (n: number) =>
+      Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
+    expect(pathState({ ...empty(), checkpoints: upTo(6) }).chapters[7].locked).toBe(true);
+    const eight = pathState({ ...empty(), checkpoints: upTo(7) }).chapters[7];
+    expect(eight.chapter).toMatchObject({ title: 'Trading styles and planning', tone: 'green' });
+    expect(eight.nodes.map((n) => n.key)).toEqual([
+      'lesson:lesson-trading-speeds',
+      'lesson:lesson-style-fit',
+      'lesson:lesson-trade-plan',
+      'checkpoint:checkpoint-ch8',
+    ]);
+    expect((eight.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
+    expect(eight.locked).toBe(false);
   });
 
   it('should count a chapter’s unwritten stops after its built ones, for the zig-zag', () => {
@@ -262,8 +358,12 @@ describe('the map', () => {
     for (const c of CHAPTERS) {
       if (c.status !== 'open') continue;
       // A chapter built lesson by lesson ends on its checkpoint among the titles still to write
+      // (chapter 3 has its checkpoint built while its practice stop is still a title to write)
       const stops: { kind: string }[] = [...c.nodes, ...(c.soon ?? [])];
-      expect(stops.at(-1)?.kind).toBe('checkpoint');
+      // Built last, so it closes `nodes`; still to write, so it closes `soon`
+      expect((c.soon ?? []).length > 0 ? c.soon!.at(-1)?.kind : c.nodes.at(-1)?.kind).toBe(
+        'checkpoint'
+      );
       expect(stops.filter((n) => n.kind === 'checkpoint')).toHaveLength(1);
     }
   });

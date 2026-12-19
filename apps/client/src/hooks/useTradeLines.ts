@@ -21,12 +21,17 @@ import { useInstrument } from '@/hooks/useInstruments';
 import {
   buildTradeLines,
   dragTargetLabel,
+  effectiveTolerance,
   hitTestTradeLine,
   roundToTick,
+  toleranceFor,
   type DragTarget,
   type TradeLineSpec,
   type TradeLineStyle,
 } from '@/lib/tradeLines';
+import { createOrderLineMarkers, pickMarkerIds } from '@/lib/orderLineMarker';
+import { useTourStore } from '@/guide/tourStore';
+import { isNameYourPriceTour } from '@/guide/tours';
 
 const LINE_STYLE: Record<TradeLineStyle, LineStyle> = {
   solid: LineStyle.Solid,
@@ -109,6 +114,32 @@ export function useTradeLines({
   useEffect(() => {
     const lines = new Map<string, { spec: TradeLineSpec; line: IPriceLine }>();
     let drag: { spec: TradeLineSpec; price: number } | null = null;
+    // The guide's markers on the order lines (a pure-DOM box per resting order, no React state)
+    const markers = createOrderLineMarkers(containerRef.current?.parentElement ?? document.body);
+    let marked = new Set<string>();
+    let frame = 0;
+    const placeMarkers = () => {
+      const series = candleRef.current;
+      const container = containerRef.current;
+      if (!series || !container) return;
+      const width = chartRef.current?.priceScale?.('right')?.width?.();
+      const plot = container.clientWidth - (typeof width === 'number' ? width : 0);
+      for (const { spec, line } of lines.values()) {
+        if (spec.drag?.kind !== 'orderPrice' || !marked.has(spec.drag.orderId)) continue;
+        markers.place(
+          spec.drag.orderId,
+          series.priceToCoordinate(line.options().price),
+          plot,
+          container.clientHeight
+        );
+      }
+    };
+    // One frame loop, only while a marker exists: the price scale moves with no store change (a
+    // new candle, a zoom, a pan), and the marker must stay on its line
+    const loop = () => {
+      placeMarkers();
+      frame = markers.ids().length > 0 ? requestAnimationFrame(loop) : 0;
+    };
 
     const specs = (): TradeLineSpec[] => {
       const pane = useLayoutStore.getState().panes[paneIndex];
@@ -163,21 +194,47 @@ export function useTradeLines({
         series.removePriceLine(line);
         lines.delete(id);
       }
+      // Markers: one per draggable order price line (capped, the tour's order always kept)
+      const allIds: string[] = [];
+      let anyDraggable = false;
+      for (const { spec } of lines.values()) {
+        if (spec.drag) anyDraggable = true;
+        if (spec.drag?.kind === 'orderPrice') allIds.push(spec.drag.orderId);
+      }
+      // Only while the Name your price tour runs, and only on the active pane: the anchor key is the
+      // order id, so a second pane on the same symbol would duplicate it (the first in DOM order wins)
+      const markersWanted =
+        // (the e2e build, VITE_E2E, always has them: its scenario drags the line with no tour running)
+        (isNameYourPriceTour(useTourStore.getState().activeId) ||
+          import.meta.env.VITE_E2E === '1') &&
+        useLayoutStore.getState().activePane === paneIndex;
+      marked = new Set(
+        markersWanted ? pickMarkerIds(allIds, useTourStore.getState().tourOrder?.id ?? null) : []
+      );
+      for (const id of markers.ids()) if (!marked.has(id)) markers.remove(id);
+      placeMarkers();
+      // 🔐 A chart a finger can drag a line on must not scroll the page under it: only CSS
+      // `touch-action` stops a browser takeover (preventDefault on pointerdown does not), and it
+      // must be set before the touch starts, so it cannot wait for the hit. Trade-off: while any
+      // draggable line (an order price, or a TP/SL) is on the chart, swiping on the chart does not
+      // scroll the page; the lines come and go with the learner's orders and positions
+      const box = containerRef.current;
+      if (box) box.style.touchAction = anyDraggable ? 'none' : '';
+      if (markers.ids().length > 0 && frame === 0) frame = requestAnimationFrame(loop);
     };
     syncRef.current = sync;
 
-    const hitAt = (clientY: number): TradeLineSpec | null => {
+    const hitAt = (clientY: number, pointerType = 'mouse'): TradeLineSpec | null => {
       const series = candleRef.current;
       const container = containerRef.current;
       if (!series || !container) return null;
       const y = clientY - container.getBoundingClientRect().top;
-      return hitTestTradeLine(
-        [...lines.values()].map(({ spec, line }) => ({
-          spec,
-          y: series.priceToCoordinate(line.options().price),
-        })),
-        y
-      );
+      const all = [...lines.values()].map(({ spec, line }) => ({
+        spec,
+        y: series.priceToCoordinate(line.options().price),
+      }));
+      // A finger reaches further than a mouse, but never into a neighbouring line's reach
+      return hitTestTradeLine(all, y, effectiveTolerance(all, y, toleranceFor(pointerType)));
     };
 
     const inside = (e: PointerEvent) => {
@@ -187,7 +244,7 @@ export function useTradeLines({
 
     const onPointerDown = (e: PointerEvent) => {
       if (e.button !== 0 || toolActiveRef.current || heldRef.current || !inside(e)) return;
-      const spec = hitAt(e.clientY);
+      const spec = hitAt(e.clientY, e.pointerType);
       if (!spec) return;
       // 🔐 Taken before the chart pans or a drawing is grabbed; no mouse events follow
       e.preventDefault();
@@ -210,6 +267,17 @@ export function useTradeLines({
       if (raw === null || !(raw > 0)) return;
       drag.price = roundToTick(raw, tickRef.current);
       lines.get(drag.spec.id)?.line.applyOptions({ price: drag.price });
+    };
+
+    // The browser took the gesture (a scroll, a system gesture): nothing was dropped, so no
+    // confirmation at some random price — the line goes back where it was
+    const onPointerCancel = () => {
+      if (!drag) return;
+      drag = null;
+      chartRef.current?.applyOptions({ handleScroll: true, handleScale: true });
+      const container = containerRef.current;
+      if (container) container.dataset.tradeLineDrag = 'false';
+      sync();
     };
 
     const onPointerUp = () => {
@@ -239,6 +307,10 @@ export function useTradeLines({
     const unsubs = [
       usePaperStore.subscribe(sync),
       useLayoutStore.subscribe(sync),
+      // The tour's order is always marked, however many older ones rest
+      useTourStore.subscribe((s, prev) => {
+        if (s.tourOrder?.id !== prev.tourOrder?.id || s.activeId !== prev.activeId) sync();
+      }),
       paneStores[paneIndex].subscribe((s, prev) => {
         if (s.markPrice !== prev.markPrice) sync();
       }),
@@ -246,14 +318,18 @@ export function useTradeLines({
     window.addEventListener('pointerdown', onPointerDown, { capture: true });
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
-    window.addEventListener('pointercancel', onPointerUp);
+    window.addEventListener('pointercancel', onPointerCancel);
 
     return () => {
       for (const unsub of unsubs) unsub();
       window.removeEventListener('pointerdown', onPointerDown, { capture: true });
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
-      window.removeEventListener('pointercancel', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerCancel);
+      cancelAnimationFrame(frame);
+      frame = 0;
+      markers.clear();
+      if (containerRef.current) containerRef.current.style.touchAction = '';
       // Read the refs now, on purpose: the chart may already be gone (ChartPanel removes it in
       // its own cleanup and nulls chartRef) — only a still-live series owns its lines
       // eslint-disable-next-line react-hooks/exhaustive-deps

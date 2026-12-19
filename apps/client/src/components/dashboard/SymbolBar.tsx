@@ -518,6 +518,8 @@ export function SymbolBar({
           setPaneTimeRangePreset(activePane, null);
           setPaneInterval(activePane, tf);
         }}
+        triggerAnchor="symbolbar.interval-picker"
+        optionAnchor="symbolbar.interval"
       />
 
       {/* ── Trade panel toggle — docked layouts only (lg+); smaller screens have the Buy / Sell

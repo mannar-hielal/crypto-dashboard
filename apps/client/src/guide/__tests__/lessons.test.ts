@@ -48,7 +48,7 @@ const HYPE = [
   /guaranteed/i,
   /to the moon/i,
   /explode/i,
-  /\b\d{3,}%/, // "200–400% a week"
+  /(?<![\d.])\d{3,}%/, // "200–400% a week" (not the tail of a fee such as 0.055%)
   /easy money/i,
 ];
 
@@ -230,7 +230,23 @@ describe('lessons', () => {
           lesson.id === 'lesson-fees' ||
           lesson.id === 'lesson-dapps' ||
           lesson.id === 'lesson-first-buy' ||
-          lesson.id === 'lesson-pairs'
+          lesson.id === 'lesson-pairs' ||
+          lesson.id === 'lesson-orders' ||
+          lesson.id === 'lesson-slippage' ||
+          lesson.id === 'lesson-hype-trap' ||
+          lesson.id === 'lesson-too-many-coins' ||
+          lesson.id === 'lesson-position-size' ||
+          lesson.id === 'lesson-bigger-picture' ||
+          lesson.id === 'lesson-quiet-hours' ||
+          lesson.id === 'lesson-chain-reaction' ||
+          lesson.id === 'lesson-stop-orders' ||
+          lesson.id === 'lesson-order-plan' ||
+          lesson.id === 'lesson-total-exposure' ||
+          lesson.id === 'lesson-volatility-sizing' ||
+          lesson.id === 'lesson-spread-risk' ||
+          lesson.id === 'lesson-trading-speeds' ||
+          lesson.id === 'lesson-style-fit' ||
+          lesson.id === 'lesson-trade-plan'
         ) {
           expect([lesson.tour, lesson.tryWidget, lesson.tryIntro]).toEqual([
             undefined,
@@ -282,7 +298,8 @@ describe('lessons', () => {
             ...lesson.cards.flatMap((c) => (c.quiz ? [c.quiz] : [])),
           ].flatMap((q) => (q.chart ? [q.chart] : [])),
         ];
-        for (const scene of scenes) {
+        // A scene with a chart beside it (Lesson 18) holds both to the same rules
+        for (const scene of scenes.flatMap((s) => (s.beside ? [s, s.beside] : [s]))) {
           const end = daySeconds(scene.end);
           const start = end - (scene.bars - 1) * 86_400;
           expect(scene.bars, scene.label).toBeGreaterThan(0);
@@ -328,6 +345,22 @@ describe('lessons', () => {
       ['lesson-first-buy', 10, 'Your first buy, from cash to coin'],
       ['lesson-pairs', 11, 'BTC/USDT: what the slash tells you'],
       ['lesson-order-book', 12, 'Two queues and a price'],
+      ['lesson-orders', 13, 'Now, or at your price?'],
+      ['lesson-slippage', 14, 'The price you saw, the price you got'],
+      ['lesson-hype-trap', 15, 'The coin everyone is talking about'],
+      ['lesson-too-many-coins', 16, 'Ten coins, no plan'],
+      ['lesson-position-size', 17, 'How much to put in'],
+      ['lesson-bigger-picture', 18, 'One chart is not the whole story'],
+      ['lesson-quiet-hours', 19, 'When the crowd goes home'],
+      ['lesson-chain-reaction', 20, 'When selling feeds selling'],
+      ['lesson-stop-orders', 21, 'A trigger, not a price'],
+      ['lesson-order-plan', 22, 'In, out with a gain, out with a loss'],
+      ['lesson-total-exposure', 23, 'Several trades, one account'],
+      ['lesson-volatility-sizing', 24, 'Wild coins, smaller bets'],
+      ['lesson-spread-risk', 25, 'Many bets, one storm'],
+      ['lesson-trading-speeds', 26, 'Four speeds of trading'],
+      ['lesson-style-fit', 27, 'Which speed fits your life?'],
+      ['lesson-trade-plan', 28, 'Plan the trade, then trade the plan'],
     ]);
   });
 
@@ -441,6 +474,30 @@ describe('lessons', () => {
       'How much is that?',
       'The spread',
       'Walking the book',
+      'Math: there and back',
+      'Math: on an order book',
+      'Math: the least you accept',
+      'What a late buyer loses',
+      'Fees follow the money, not the count',
+      'Same move, two sizes',
+      'A bad run',
+      'One percent of $1,000',
+      'Size from your risk',
+      'Fees come on top',
+      'Which fell more?',
+      'Math: a day’s range',
+      'Math: ten round trips',
+      'Math: how far can it fall?',
+      'Math: same fall, two sizes',
+      'Math: where a 5% stop sits',
+      'Math: a real-exchange case',
+      'Math: 2 to 1',
+      'Math: total at risk',
+      'Math: is the liquidation past the stop?',
+      'Math: the two sizes',
+      'Math: a bad day for the mix',
+      'Perpetuals: cheaper, not free',
+      'Math: the same goal on two account sizes',
     ]);
   });
 

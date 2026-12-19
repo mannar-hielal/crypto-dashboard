@@ -33,6 +33,22 @@ export const LESSON_IDS = [
   'lesson-first-buy',
   'lesson-pairs',
   'lesson-order-book',
+  'lesson-orders',
+  'lesson-slippage',
+  'lesson-hype-trap',
+  'lesson-too-many-coins',
+  'lesson-position-size',
+  'lesson-bigger-picture',
+  'lesson-quiet-hours',
+  'lesson-chain-reaction',
+  'lesson-stop-orders',
+  'lesson-order-plan',
+  'lesson-total-exposure',
+  'lesson-volatility-sizing',
+  'lesson-spread-risk',
+  'lesson-trading-speeds',
+  'lesson-style-fit',
+  'lesson-trade-plan',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -157,6 +173,39 @@ export type LessonArtId =
   | 'lastDeal'
   | 'bookWalk'
   | 'twoBooks'
+  // Chapter 3, Lesson 13 (visual Q&A answered by the UX role 2026-12-19): market and limit orders
+  | 'marketNow'
+  | 'limitLine'
+  | 'waitingOrder'
+  | 'roundTrip'
+  | 'chartOrders'
+  // Chapter 3, Lesson 14 (visual Q&A answered by the UX role 2026-12-19): slippage and tolerance
+  | 'twoJarsAgain'
+  | 'quoteVsGot'
+  | 'twoCauses'
+  | 'bookLink'
+  | 'quoteThenSwap'
+  | 'toleranceBar'
+  | 'jarsMoved'
+  // Chapter 4, Lesson 15 (visual Q&A answered by the UX role 2026-12-19): the hype trap and six checks
+  | 'hypeSurge'
+  | 'crowdLast'
+  | 'pumpPlot'
+  | 'fallClimb'
+  | 'checkTile'
+  | 'holdersBar'
+  // Chapter 4, Lesson 16 (visual Q&A answered by the UX role 2026-12-19): ten coins, no plan
+  | 'watchlist'
+  | 'feesStack'
+  | 'eggsBasket'
+  | 'planCardThree'
+  // Chapter 4, Lesson 17 (visual Q&A answered by the UX role 2026-12-19): how much to put in
+  | 'sameDrop'
+  | 'badRun'
+  | 'exitLine'
+  // Chapter 4, Lesson 18 (visual Q&A answered by the UX role 2026-12-19): one chart is not the whole story
+  | 'twoCharts'
+  | 'fakeHeadline'
   // The sneak peek's own graphic, one per lesson (owner 2026-11-22)
   | 'peekOwnership'
   | 'peekSwings'
@@ -168,7 +217,80 @@ export type LessonArtId =
   | 'peekDapps'
   | 'peekFirstBuy'
   | 'peekPairs'
-  | 'peekBook';
+  | 'peekBook'
+  | 'peekOrders'
+  | 'peekSlippage'
+  | 'peekHype'
+  | 'peekFocus'
+  | 'peekSize'
+  | 'peekPicture'
+  /** Lesson 19 (2026-12-19): Bitcoin's average volume by hour of day, spot, 3 to 30 Nov 2025 */
+  | 'hoursBars'
+  | 'weekBars'
+  /** The one wide 23:00 hour of 20 Nov 2025 (spot), drawn: the history loader reads daily candles only */
+  | 'quietCandle'
+  | 'rangeBox'
+  | 'twoRanges'
+  | 'peekQuiet'
+  /** Lesson 20 (2026-12-19): a margin under a position, a forced sell down the queue, the loop, two leverages */
+  | 'marginBar'
+  | 'forcedSell'
+  | 'cascadeLoop'
+  | 'twoLeverageSizes'
+  | 'peekChain'
+  /** Lesson 21 (2026-12-19): a stop is a trigger; the one real hour (8 Nov 2022) is drawn, the lesson charts read daily candles only */
+  | 'stopNight'
+  | 'stopTrigger'
+  | 'stopToMarket'
+  | 'stopLossLine'
+  | 'stopWhere'
+  | 'limitVsStop'
+  | 'stopGap'
+  | 'gapCandle'
+  | 'stopLimitFork'
+  | 'peekStops'
+  /** Lesson 22 (2026-12-19): the plan, take-profit, reward against risk, the linked pair (SunCoin at 80.00, made up) */
+  | 'planThree'
+  | 'takeProfitLine'
+  | 'sizeFromRisk'
+  | 'rewardRisk'
+  | 'exitPair'
+  | 'staleOrder'
+  | 'peekOrderPlan'
+  /** Lesson 23 (2026-12-19): three trades on one account, and a stop against the liquidation price (SunCoin at 80.00, made up) */
+  | 'threeTrades'
+  | 'liqBeyondStop'
+  | 'peekExposure'
+  /** Lesson 24 (2026-12-19): two made-up coins at 100, a stop past the usual swing, the sizes, and Bitcoin's real ranges */
+  | 'rangeBand'
+  | 'stopNoise'
+  | 'twoCoinSizes'
+  | 'quietThenWild'
+  | 'peekWildCoins'
+  /** Lesson 25 (2026-12-19): nine coins in one red week (real closes), two ways to move, the 50/30/20 mix, and the drifted mix; reuses `threeTrades` */
+  | 'sameWeek'
+  | 'togetherApart'
+  | 'mixBars'
+  | 'driftPie'
+  | 'peekSpreadRisk'
+  /** Lesson 26 (2026-12-19): one chart through four windows, and bus fares */
+  | 'fourWindows'
+  | 'fares'
+  | 'peekSpeeds'
+  /** Lesson 27 (2026-12-19): two weeks, a pot, two account sizes, a desk, four questions */
+  | 'weekGrids'
+  | 'pot'
+  | 'twoAccounts'
+  | 'desk'
+  | 'fourQuestions'
+  | 'peekFit'
+  /** Lesson 28 (2026-12-19): two receipts, the plan card, the checklist, the Journal tab, a pattern */
+  | 'twoReceipts'
+  | 'tradePlanCard'
+  | 'checklist'
+  | 'journalTab'
+  | 'journalPattern'
+  | 'peekTradePlan';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -314,8 +436,184 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'Three deals in a row at 15.00, 15.02 and 15.01: the last one is the price on the chart.',
   bookWalk: 'A buy of 12 uses up the 15.00 asks, then the 15.02 asks, then part of the 15.05 asks.',
   twoBooks: 'Two exchanges, each with its own book: the same coin has a different queue on each.',
+  marketNow:
+    'A Buy now button points at the best ask, 15.00: the order trades right away at that price.',
+  limitLine:
+    'A price chart with a dashed line at 14.90, below the price now, 15.00: a limit buy waits at that line.',
+  waitingOrder:
+    'A price chart that climbs away from a dashed line at 14.90: the waiting buy is never reached, so it does not trade.',
+  roundTrip:
+    'Buy at 15.00, sell at 14.98 with the price unchanged: the spread costs 0.27, the two fees 0.40, in all 0.67.',
+  chartOrders:
+    'The trading screen: a chart with a labelled line for a waiting limit order, and an order panel with Market and Limit tabs.',
   peekBook:
     'The lesson’s four topics as a numbered path: what the book shows, the spread, offers meet, big orders cost more.',
+  twoJarsAgain:
+    'The two jars of a pool, with their coins mixed: each swap moves coins between them, so the price you see is a snapshot.',
+  quoteVsGot:
+    'A price expected, 15.00, beside the price got, 15.02: the gap of 0.02 between them is slippage.',
+  twoCauses:
+    'Two causes of slippage side by side: time, the price moves while you wait, and size, a big order uses more than the best price.',
+  bookLink:
+    'A buy of 12 uses up the 15.00 asks, then the 15.02 asks, then part of the 15.05 asks: 180.22 paid, not 180.00.',
+  quoteThenSwap:
+    'A swap in three steps: you see a quote, other swaps land, then your swap runs at the price of that moment.',
+  toleranceBar:
+    'A number line for a swap: the quote 0.09901 ETH on the right, the floor 0.09802 ETH to its left. A swap that gives at least the floor goes through; below it, the swap is refused.',
+  jarsMoved:
+    'The pool before and after another trader’s 500 USDC swap: 9.76 ETH and 20,500 USDC left, so your swap gives less.',
+  peekSlippage:
+    'The lesson’s four topics as a numbered path: why the price differs, measuring it on a book, tolerance on a swap, setting it with care.',
+  hypeSurge:
+    'A made-up coin, SunCoin, climbing from 1.00 to 10.00 in a week: up 900%. Labelled made-up example.',
+  crowdLast:
+    'A rising price line: a few early buyers at the bottom, and a crowd arriving last, near the top.',
+  pumpPlot:
+    'A price line in four beats: quiet buying, buzz, the group sells at the top, then the crash.',
+  fallClimb:
+    'A bar falling from 8.00 to 1.00, a loss of 87.5%, and the climb back to 8.00 that needs a gain of 700%.',
+  checkTile:
+    'Six numbered tiles, one for each of the six checks, asked one at a time before you buy.',
+  holdersBar:
+    'One bar of all the coins: three wallets hold 30%, 30% and 20%, 80% together, and the rest holds 20%.',
+  watchlist:
+    'A watchlist of ten made-up coins, A to J, each with a small line, and one pair of eyes trying to follow them all.',
+  feesStack:
+    'The same $500 in one coin or in five coins of $100: both cost about $1.00 in fees to buy and sell.',
+  eggsBasket:
+    'Eggs in two baskets: one basket breaks, the other stays whole; a flood would wet both.',
+  planCardThree:
+    'A plan card with three numbered lines: why I buy, what makes me sell, how much I put in.',
+  sameDrop:
+    'The same 22.8% fall on two accounts: Lena’s $200 loses about $45.60, Zoe’s $2,000 loses about $456. Same percent, ten times the money.',
+  badRun:
+    'Six bars from 100 down to about 59, one for each of five losses of 10% in a row, with the climb back to 100 needing about 69%.',
+  exitLine:
+    'A price line falling to a stop-loss 5% under the buy price: buy at 100, stop at 95, and a risk of $10 divided by 0.05 gives a $200 position.',
+  twoCharts:
+    'Two small charts side by side, Bitcoin and Solana, both falling over the same days, 6 to 11 October.',
+  fakeHeadline:
+    'A made-up post from an official-looking account saying funds are approved, marked not true: the account was hacked.',
+  peekPicture:
+    'The lesson’s four topics as a numbered path: the bigger picture, fear and greed, checking a headline, news that lasts.',
+  hoursBars:
+    'Twenty-four bars, one for each hour of the day in UTC, of Bitcoin’s average trading on Bybit’s spot market over 28 days in November 2025: the busiest hour, 14:00, about 740 BTC, and the quietest, 22:00, about 330.',
+  weekBars:
+    'Two bars: an average weekday traded about 13,500 BTC and an average weekend day about 7,800 BTC, about 42% less, on Bybit’s Bitcoin spot market in November 2025.',
+  quietCandle:
+    'One hourly candle, Bitcoin on Bybit’s spot market, 20 November 2025, 23:00 UTC: it opened at $88,071 and closed at $86,629, a low of $86,550, 1.6% lower, the widest 23:00 hour of the month.',
+  rangeBox:
+    'A day’s candle with its high of 104,205 and its low of 100,289: the range is the gap between them, 3,916.',
+  twoRanges:
+    'Two bars for the same day: Bitcoin’s range was about 3.9% of its close and Dogecoin’s about 6.7%.',
+  peekQuiet:
+    'The lesson’s four topics as a numbered path: busy and quiet hours, thin queues, a day’s range, costs that add up.',
+  marginBar:
+    'A 10x position of $1,000 drawn as a wide bar, with its $100 margin, a tenth of it, as a small bar under it: the cushion that losses come out of first.',
+  forcedSell:
+    'A queue of buyers waiting, best price first: a forced sell takes them one by one, the nearest two already taken, and the price slips down the queue.',
+  cascadeLoop:
+    'Four steps in a loop: the price falls, liquidations are reached, forced sells follow, the price slips lower, and round again.',
+  twoLeverageSizes:
+    'Two bars for the same 6% fall on $100 of margin each: a 2x position of $200 loses $12, a 10x position of $1,000 loses $60, which is 60% of the margin.',
+  peekChain:
+    'The lesson’s four topics as a numbered path: a big size on a small margin, a forced close, a chain reaction, your limits.',
+  peekStops:
+    'The lesson’s four topics as a numbered path: a trigger, not a price; a stop-loss; a jump past the stop; where to find it.',
+  stopNight:
+    'A price line sliding down in the night under a moon: overnight the price slides, and no one is watching the screen.',
+  stopTrigger:
+    'A price line falling from 80.00 to a dashed stop line at 76.00, where a bell rings: nothing happens until the price reaches the stop, and it wakes at a price.',
+  stopToMarket:
+    'Three boxes in a row: a stop sell waits, the price hits 76.00, a market sale follows at once at the best bid, usually near 76.00 and often a little below.',
+  stopLossLine:
+    'SunCoin at 80.00 as a solid line and a dashed stop-loss sell at 76.00 under it, 5% below: a sell that waits below the price, which limits a loss and does not remove one.',
+  stopWhere:
+    'Two panels: on Spot, the Exits section with a Stop loss field and TP/SL on your coins, with no Stop tab; on USDT Perpetual, the Stop tab with a stop sell below and a stop buy above.',
+  limitVsStop:
+    'Two small charts: a limit sell waits above the price, for a better price; a stop sell waits below it, for a worse price. A limit is about the price, a stop is about the moment.',
+  stopGap:
+    'A price falling fast through a dashed stop line at 76.00 and landing at 75.60, in made-up numbers: after a stop wakes it takes what is on offer, so a stop is not a promised price.',
+  gapCandle:
+    'One hourly candle of Bybit’s Bitcoin perpetual, 8 November 2022, 19:00 UTC: open 18,591.5, high 18,712.5, close 18,250.5 and a low of 16,800, about 9.6% under the open, with a dashed line for a stop at 18,000.',
+  peekOrderPlan:
+    'The lesson’s four topics as a numbered path: the three parts of a plan, is the trade worth the risk, exits together, placing a plan and buying.',
+  planThree:
+    'Zoe’s note with three boxes: In, buy 80.00; Out up, sell 88.00; Out down, sell 76.00. Three decisions made before the click, and a note with one line is not yet a plan.',
+  takeProfitLine:
+    'SunCoin bought at 80.00 as a solid line and a dashed take-profit sell at 88.00 above it, 10% higher: a sell that waits above the price, a gain chosen in advance.',
+  sizeFromRisk:
+    'The loss you accept divided by the stop distance gives how much to buy, from Lesson 17: a wider stop means a smaller size, and the order form shows an estimate under each exit.',
+  rewardRisk:
+    'A price line at the entry 80.00 with a dashed target at 88.00, 8.00 above, and a dashed stop at 76.00, 4.00 below: the gain you hope for against the loss you accept is 2 to 1.',
+  exitPair:
+    'A take-profit sell at 88.00 and a stop-loss sell at 76.00 joined by or, both on the same 2.5 SunCoin under one lock: when one fires, the other is cancelled.',
+  staleOrder:
+    'A clock and a panel, weeks later: two waiting sells still in Orders at the same prices with the coins still locked. A plan you dropped can still be waiting, so open the Orders tab now and then.',
+  peekExposure:
+    'The lesson’s four topics as a numbered path: how open trades add up, how much of the account is at risk at once, where the stop sits against the liquidation price, what to do when it is too much.',
+  threeTrades:
+    'Zoe’s account of $2,000 with three open trades, each risking $20: together $60 is at risk, 3% of the account, and the account feels all three at once.',
+  liqBeyondStop:
+    'SunCoin at 80.00 on a 10x long, with a dashed stop at 76.00 and a dashed liquidation line at about 72.00 below it: a stop at 70.00 comes too late, so the stop must sit before the liquidation.',
+  rangeBand:
+    'Two weeks of daily bands for two made-up coins, both at 100: CalmCoin’s bands are short, about 3 a day, and StormCoin’s are tall, about 9 a day.',
+  stopNoise:
+    'StormCoin entered at 100 with a usual day about 9 wide shown as a shaded band: a stop at 95 sits inside it, so an ordinary day hits it, and a stop at 88 sits past it.',
+  twoCoinSizes:
+    'The same $20 at risk on two coins at 100: CalmCoin with a gap of 4 buys 5 coins, StormCoin with a gap of 12 buys 1.67 coins, so the wilder coin gets the smaller size.',
+  quietThenWild:
+    'Bitcoin’s daily range on Bybit spot as a share of the close: 11 to 13 December about 3.2%, 14 to 18 December about 5.9%, drawn to scale.',
+  peekWildCoins:
+    'The lesson’s four topics as a numbered path: how coins swing differently, a stop past the usual swing, why a wilder coin gets a smaller size, and measuring again.',
+  peekSpreadRisk:
+    'The lesson’s four topics as a numbered path: whether coins fall alone, how spreading risk really works, what a stablecoin share does, and limits for a bad week.',
+  sameWeek:
+    'Nine bars, one for each of our markets, all pointing down: the change from 29 July to 5 August 2024 was Bitcoin −19.1%, BNB −19.1%, XRP −18.8%, Cardano −22.6%, Dogecoin −26.5%, Ether −27.1%, Avalanche −27.6%, Solana −28.9% and Chainlink −29.9%.',
+  togetherApart:
+    'Two pairs of lines: on the left two coins rise and fall together, like boats tied to one rope; on the right two coins move apart, one rising as the other falls.',
+  mixBars:
+    'Zoe’s $1,000 as one bar: 50% a large coin, 30% a smaller coin, 20% a stablecoin. On a bad day they fall 10%, 20% and 0%, and the mix loses 11%, which is $110.',
+  driftPie:
+    'Two bars of Zoe’s mix: before, $500, $300 and $200 of $1,000, which is 50%, 30% and 20%; after the smaller coin doubled, $500, $600 and $200 of $1,300, so the smaller coin is about 46% of the money.',
+  fourWindows:
+    'One price line seen through four nested dashed windows, from the widest to the narrowest: months for a position trader, days for a swing trader, hours for a day trader and minutes for a scalper. The same coin, a different clock.',
+  fares:
+    'Two rows of bus tickets: many rides a day pay many tickets, two rides a week pay two. Every trade pays its fee like a ticket, whatever the move.',
+  peekSpeeds:
+    'The lesson’s four topics as a numbered path: what the four speeds are, how long each one holds, what each speed costs, and which risk grows with time.',
+  weekGrids:
+    'Two blank weeks as grids, seven days across and four parts of the day down. Lena’s week is dark with a few small amber gaps. Zoe’s has long amber blocks on most mornings. The week decides what is possible.',
+  pot: 'Two pots on the stove. A simmer needs a glance now and then. A fast boil needs you at the pot, stirring.',
+  twoAccounts:
+    'The same 2% gain as two bars: $10 on a $500 account, a short bar, and $100 on a $5,000 account, a bar ten times as long. Same percent, ten times the dollars.',
+  desk: 'What each speed asks of the desk. Faster speeds want a screen, a steady link and no interruptions. Slower speeds fit a phone and an alarm you set yourself. Tools are the easiest limit to fix.',
+  fourQuestions:
+    'Four tiles, four questions: hours, how many can I give; nerves, how do I feel; money, how big is it; tools, what do I have. Four answers point to a speed.',
+  peekFit:
+    'The lesson’s four topics as a numbered path: your hours, your nerves, your money, and testing a speed on paper.',
+  twoReceipts:
+    'Two receipts that look alike, both a loss of about $10. Mia’s lists an entry at 15.00 and a stop, a target and a size written first. Leo’s says he bought on a feeling, had no stop and sold in a hurry. Only Mia can say what to change.',
+  tradePlanCard:
+    'A trade plan card with four numbered lines to fill in before the click: entry, stop, target and size.',
+  checklist:
+    'A pre-trade checklist of five yes-or-no questions: bigger picture looked at, entry set, stop set, target set, size from my loss. One no means wait.',
+  journalTab:
+    'The Journal tab under the chart: two columns, Time and Text, newest line first, and a pencil in the header to add your own line. Three lines are shown: the plan, the fill and the stop.',
+  journalPattern:
+    'Five days of journal lines, three of them the same slip, bought above my price, marked in amber. Read what repeats, then test it.',
+  peekTradePlan:
+    'The lesson’s four topics as a numbered path: the trade plan, what you ask first, how to review the trade, and why a few trades prove little.',
+  stopLimitFork:
+    'A trigger forking in two: a plain stop fills at once with no fixed price, and a stop-limit places a limit order, which gives your price or no fill. A stop-limit is not available here.',
+  peekSize:
+    'The lesson’s four topics as a numbered path: position size, the same move on two sizes, risk per trade, working out the size from the exit.',
+  peekFocus:
+    'The lesson’s four topics as a numbered path: split focus, the costs of trades, what spreading does for risk, a plan of three lines.',
+  peekHype:
+    'The lesson’s four topics as a numbered path: why a fast surge is a warning, how a pump-and-dump works, six checks, why passing proves nothing.',
+  peekOrders:
+    'The lesson’s four topics as a numbered path: market orders, limit orders, the costs of a trade, a waiting order on the chart.',
   peekOwnership:
     'The lesson’s four topics as a numbered path: why Bitcoin exists, one ledger copied, nodes and blocks, no one in charge.',
   peekSwings:
@@ -413,6 +711,11 @@ export interface ChartScene {
   label: string;
   /** The drawn picture shown instead when the history can't be loaded */
   fallback: LessonArtId;
+  /**
+   * A second scene drawn beside this one, each with its coin's name (Lesson 18's two charts). Its
+   * `end`, `bars` and markers follow the same rules; it has no `beside` of its own
+   */
+  beside?: ChartScene;
 }
 
 /**
@@ -3632,6 +3935,3599 @@ const lessonOrderBook: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 13 — Now, or at your price? (chapter 3, 2026-12-19) ──────────────
+// Fact-checked text (guided-learning-topics notes 53, 2026-12-19). One made-up LINK/USDT book, the
+// Lesson 12 one (bids 14.98 × 5, 14.96 × 8, 14.92 × 12; asks 15.00 × 4, 15.02 × 6, 15.05 × 10). The
+// practice engine fills a market order whole at the best price and a waiting limit order whole, with
+// no partial fills; spot fees are 0.1% both ways. No Try it screen: the practice buy sits on card 2.
+
+const lessonOrders: Lesson = {
+  id: 'lesson-orders',
+  number: 13,
+  title: 'Now, or at your price?',
+  stage: 'From money to order',
+  minutes: 9,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  // Your call follows "Where it sits on screen" (index 14)
+  momentAfter: 14,
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekOrders',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What a market order gets you',
+        'How a limit order waits for your price',
+        'Maker, taker and the costs of a trade',
+        'What a waiting order looks like here',
+      ],
+    },
+    {
+      title: 'Market order: now',
+      art: 'marketNow',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'A [[market order|market-order]] says: buy or sell right now, at the best price on offer. It is the fastest way in. Press buy on any pair and you meet the best ask, the lowest price a seller will take. The catch: you know the price on screen, not the exact price you will get. Want to feel it? Place a small practice buy, 100 USDT, on the chart. Its price is the live one, not our made-up LINK book.',
+      practice: { tour: 'practice-buy', label: 'Try it on the chart' },
+    },
+    {
+      title: 'Our practice market is simpler',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A real exchange fills a market order from the book, level by level. Our practice market is simpler. It fills a market order in full at the best price: the best ask when you buy, the best bid when you sell. The size of your order does not move the price here. Real prices can change just before your order arrives, so the price you get can differ a little from the price you saw.',
+    },
+    {
+      title: 'Limit order: your price',
+      art: 'limitLine',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'A [[limit order|limit-order]] says: trade only at this price or better. For a buy, better means lower. For a sell, better means higher. You choose the price, so you give up speed. Your order waits in the order book until the price reaches your number, and you may never get a trade at all.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a note at a shop: call me at this price. Unlike the shop, nobody promises to call.',
+      },
+    },
+    {
+      title: 'Below to buy, above to sell',
+      art: 'limitLine',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'A waiting buy sits below the current price. A waiting sell sits above it. Say LINK trades at 15.00. A limit buy at 14.90 waits for the price to fall to it. A limit buy at 15.10 is different: a seller already offers 15.00, so it trades at once, at 15.00. A limit buy never costs you more than your price.',
+    },
+    {
+      title: 'Does it fill?',
+      quiz: {
+        question:
+          'LINK last traded at 15.00, and the best ask is 15.00. You place a limit buy for 14.90. What happens?',
+        options: [
+          'It trades at once at 14.90',
+          'It trades at once at 15.00',
+          'It waits, and trades only if the price falls to 14.90 or lower',
+        ],
+        correct: 2,
+        explain:
+          '14.90 is below the best ask, so no seller offers it yet. Your order waits. It trades if the price falls to 14.90, at your price. A price that only drifts close is not enough, and it may never get there.',
+      },
+    },
+    {
+      title: 'It may never fill',
+      art: 'waitingOrder',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'If the price falls to 14.90, your buy trades. If LINK climbs and never comes back, it never trades, and you stay out while the price moves on. That is the price of choosing your price. A market order trades at once, at a price you cannot know in advance. A limit order is sure about the price, not about the trade.',
+    },
+    {
+      title: 'Part now, part later',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'On a real exchange an order can fill in pieces. With a book like ours, a limit buy for 10 LINK at 15.00 meets only 4 on offer at 15.00, so you get 4 now, and the other 6 wait as a buy order. That is a [[partial fill|partial-fill]]. Our practice market does not do this: a waiting order fills all at once, when the price reaches it.',
+    },
+    {
+      title: 'It stays until you cancel',
+      art: 'waitingOrder',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'On our practice market a waiting order stays open until it fills or you cancel it. Days later it can still trade, even when you forgot about it, or your view of the coin has changed. So a waiting order needs a look now and then. Cancel one you no longer want: it costs nothing. Until then that money is reserved: you cannot spend it elsewhere.',
+    },
+    {
+      title: 'Order for the job',
+      quiz: {
+        format: 'match',
+        question: 'Match each wish to the order that fits it.',
+        pairs: [
+          { term: '“I want in now, at the best price on offer”', meaning: 'Market order' },
+          { term: '“I will buy only at 14.90 or lower”', meaning: 'Limit buy' },
+          { term: '“I will sell only at 15.20 or more”', meaning: 'Limit sell' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A market order buys speed and gives up certainty about the price. A limit order buys certainty about the price and gives up speed. Buy limits wait below the price, sell limits wait above it.',
+      },
+    },
+    {
+      title: 'Maker and taker',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Add an order that waits in the book for others to take and you are the [[maker|maker-taker]]. Take an order that is already there and you are the taker. A market order is always a taker. A limit order is a maker while it waits, a taker if it trades at once. On our practice market both pay 0.1%, like the standard spot rate on the exchange Bybit. Other exchanges differ: some charge makers less.',
+    },
+    {
+      title: 'Math: there and back',
+      art: 'roundTrip',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Spend 200 USDT on LINK with a market order and sell it straight back. The price does not move. Use our book.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Buy at the best ask', sum: '200 ÷ 15.00 ≈ 13.333 LINK' },
+          { label: 'Sell at the best bid', sum: '13.333 × 14.98 ≈ 199.73' },
+          { label: 'Lost to the spread', sum: '200 − 199.73 = 0.27' },
+          { label: 'Fee on the buy', sum: '200 × 0.001 = 0.20' },
+          { label: 'Both fees, 0.20 each', sum: '0.20 × 2 = 0.40' },
+          { label: 'Total cost', sum: '0.27 + 0.40 = 0.67' },
+        ],
+        answer:
+          'A quick round trip costs about **0.67 USDT**, with the price unchanged: the spread plus a fee each way. (The sell fee rounds to 0.20 too. Fees are rounded to the cent.)',
+      },
+    },
+    {
+      title: 'A big order, a short queue',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Our book holds only 4 LINK at 15.00. On a real exchange, a big market buy would use up that level, then the next, and pay more as it goes. The gap between the price you saw and the price you got is [[slippage|slippage]], the subject of Lesson 14. Our practice market skips this and fills at the best price. The [[order book|order-book]] from Lesson 12 shows why it matters.',
+    },
+    {
+      title: 'Which price would I get?',
+      quiz: {
+        art: 'bidAsk',
+        question:
+          'Look at the LINK book. You buy 3 LINK with a market order on our practice market. Which price does it fill at?',
+        options: ['15.00, the best ask', '14.98, the best bid', '15.05, the last ask in the list'],
+        correct: 0,
+        explain:
+          'A buyer meets the sellers, so the price is the best ask, 15.00. Three coins fit inside the 4 on offer at that price, so a real book would give the same. The book tells you the price you will meet. It does not tell you which way the price will go next.',
+      },
+    },
+    {
+      title: 'Where it sits on screen',
+      art: 'chartOrders',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Our dashboard has a chart and an order panel, but no order-book panel. The panel shows the best bid, the best ask and the spread. From the top it has the Market and Limit tabs, the price, the amount, then the Buy button. A waiting limit order draws a labelled line on the chart. It also shows in the Orders tab as Working, with a small cross (x) to cancel it.',
+    },
+    {
+      title: 'Place a waiting order',
+      quiz: {
+        format: 'order',
+        question:
+          'Put the steps in the order of the order panel, top to bottom, to place a waiting buy.',
+        steps: [
+          'Pick Buy, then the Limit tab',
+          'Type your price, below the market price',
+          'Enter the amount',
+          'Press Buy',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The panel runs from the order type, to the price, to the amount, to the button. Pressing Buy comes last, once every box is right: it sends the order.',
+      },
+    },
+  ],
+  // Your call, after the screen card: the price runs away from a waiting buy
+  moment: {
+    context:
+      'Your plan says: buy LINK at 14.92 or not at all. You place a limit buy there. The price rises to 15.30 and keeps going. Your order has not filled.',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Cancel it and buy at market now, so you do not miss out',
+      'Leave it waiting: the plan said this price or not at all',
+      'Move the limit above the market so it trades at once',
+    ],
+    correct: 1,
+    explain:
+      'Your plan named a price, and the price moved away from it. Chasing means paying more than the price you chose, usually because of a feeling. Leaving the order waiting keeps the plan in charge. If you no longer want it, you can cancel it for free. Nobody can say what the price does next.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of a coin you might buy. Would you use a market order or a limit order, and what price would you name?',
+  canDo: [],
+  recap: {
+    title: 'Now, or at your price?',
+    points: [
+      {
+        text: 'A market order trades now at the best price, but you do not know the exact price in advance.',
+      },
+      { text: 'A limit order trades only at your price or better, and it may never fill.' },
+      { text: 'Makers wait in the book, takers take what is there, and each trade has costs.' },
+      { text: 'A waiting order stays until it fills or you cancel it.' },
+    ],
+    highlight: {
+      text: 'You can now choose between speed and your own price. Next up: place a waiting order on the chart.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 14 — The price you saw, the price you got (chapter 3, 2026-12-19) ─────────────────────
+// Fact-checked text (guided-learning-topics notes 55, 2026-12-19). The book is the Lesson 12 one
+// (LINK/USDT, bids 14.98 × 5, 14.96 × 8, 14.92 × 12; asks 15.00 × 4, 15.02 × 6, 15.05 × 10), the pool
+// the Lesson 9 one (10 ETH and 20,000 USDC, fees left out). The practice market has no depth and no
+// tolerance setting (a fixed 0.5% floor on the swap), and the lesson says so. No Try it screen.
+
+const lessonSlippage: Lesson = {
+  id: 'lesson-slippage',
+  number: 14,
+  title: 'The price you saw, the price you got',
+  stage: 'From money to order',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  // Your call follows "Here, in practice" (index 14); the last pick quiz comes after it
+  momentAfter: 14,
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekSlippage',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'Why the price you get can differ',
+        'How to measure it on a book',
+        'What tolerance does on a swap',
+        'How to set it with care',
+      ],
+    },
+    {
+      title: 'Back to the two jars',
+      art: 'twoJarsAgain',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Remember the two jars from Lesson 9? A swap scoops one coin out and pours the other in, so the pool’s price shifts a little with every swap. That makes the price you see a snapshot.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a photo of a price tag. The tag may have changed by the time you reach the checkout. Where it stops matching: a shop tag changes only when someone decides. A jar changes with every scoop.',
+      },
+    },
+    {
+      title: 'Expected, then received',
+      art: 'quoteVsGot',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Before you trade, you see a price. When the trade is done, you got a price. The gap between them is [[slippage|slippage]], first met in Lesson 1. Often the gap is small, or zero. It can hurt you or, sometimes, help you: you may get a better price than you expected. Slippage is a difference in price, not a fee.',
+    },
+    {
+      title: 'Two causes: time and size',
+      art: 'twoCauses',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Two things can make the gap. Time: the price moves between the moment you look and the moment your order runs. Another trader’s swap can arrive first. Size: your order is bigger than the best price can fill, so it uses the next prices too. On a pool, your own swap’s size is price impact (Lesson 9). The quote already counts it, so there only others’ swaps can surprise you.',
+    },
+    {
+      title: 'Which cause?',
+      quiz: {
+        format: 'match',
+        question: 'Match each story to its cause.',
+        pairs: [
+          {
+            term: '“The price on my screen was a few seconds old when my order ran”',
+            meaning: 'Time: the quote went stale',
+          },
+          {
+            term: '“My order was bigger than the best offer, so it used the next ones”',
+            meaning: 'Size: it used the next prices',
+          },
+          {
+            term: '“A swap by another trader arrived just before mine”',
+            meaning: 'Time: another swap went first',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Time is about waiting: the world moves on before your order runs. Size is about your own order being too big for the best price. A swap that arrives before yours moves the price first, and that happens while you wait, so it is time. Either way the price differs from the one you saw.',
+      },
+    },
+    {
+      title: 'Math: on an order book',
+      art: 'bookLink',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'You buy 12 LINK with a [[market order|market-order]], from Lesson 13, on a real exchange. Our book offers 4 at 15.00, 6 at 15.02 and 10 at 15.05. At the best ask alone, 12 LINK would cost 12 × 15.00 = 180.00. Fees left out to keep it clear.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'First 4 LINK', sum: '4 × 15.00 = 60.00' },
+          { label: 'Next 6 LINK', sum: '6 × 15.02 = 90.12' },
+          { label: 'Last 2 LINK', sum: '2 × 15.05 = 30.10' },
+          { label: 'First two sums', sum: '60.00 + 90.12 = 150.12' },
+          { label: 'Total cost', sum: '150.12 + 30.10 = 180.22' },
+          { label: 'Extra 0.22 as a share', sum: '0.22 ÷ 180.00 ≈ 0.12%' },
+        ],
+        answer:
+          'You pay **180.22 USDT**, which is **0.22 USDT** more than the 180.00 the best ask showed: about **0.12%** slippage from size. On our practice market this buy would cost 180.00 before the fee, because it has no depth.',
+      },
+    },
+    {
+      title: 'A limit caps it, with a catch',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'A [[limit order|limit-order]] can stop the price from rising too far. Say you set a limit buy for 12 LINK at 15.02. It takes 4 at 15.00 and 6 at 15.02, 150.12 in all, but it will not touch 15.05. The last 2 LINK stay unfilled on the book: that is a [[partial fill|partial-fill]], from Lesson 13. So a limit guards the price. It does not promise the whole order.',
+    },
+    {
+      title: 'On a swap: in the quote or after it',
+      art: 'quoteThenSwap',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'When you swap in a pool, the app first shows a quote: how much you would receive. (Not the “quote” coin of a pair, from Lesson 11.) Then you sign, which means you confirm in your wallet, and the swap runs a moment later. In between, other people’s swaps may arrive. Your swap uses the pool as it is then. The quote is an estimate for one moment. Your swap happens at another.',
+    },
+    {
+      title: 'The tolerance setting',
+      art: 'toleranceBar',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Swap apps let you set a [[slippage tolerance|slippage-tolerance]]: the biggest drop in what you receive that you accept, as a percent of the quote. Below it, the swap is refused.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as telling a taxi driver: “If the fare goes above this, stop and let me out.” Where it stops matching: a taxi can stop mid-trip. A swap is checked at the moment it runs, and it happens all at once or not at all.',
+      },
+    },
+    {
+      title: 'Math: the least you accept',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'You swap 200 USDC for ETH in the 10 ETH and 20,000 USDC pool, with a tolerance of 1%. Fees left out to keep it clear.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Pool USDC after', sum: '20,000 + 200 = 20,200' },
+          { label: 'Keep the product', sum: '10 × 20,000 = 200,000' },
+          { label: 'ETH left in pool', sum: '200,000 ÷ 20,200 ≈ 9.90099' },
+          { label: 'Quote', sum: '10 − 9.90099 = 0.09901' },
+          { label: 'Share you accept', sum: '1 − 0.01 = 0.99' },
+          { label: 'Floor: least you accept', sum: '0.09901 × 0.99 ≈ 0.09802' },
+        ],
+        answer:
+          'The quote is **0.09901 ETH**. With 1% tolerance, the swap is completed only if you would get at least **0.09802 ETH**.',
+      },
+    },
+    {
+      title: 'Does it go through?',
+      quiz: {
+        question:
+          'Your floor is 0.09802 ETH. Just before your swap runs, other swaps arrive, and your 200 USDC would now give 0.09852 ETH. What happens?',
+        options: [
+          'The swap is refused, because it gives less than the quote of 0.09901',
+          'The swap is completed and you receive exactly 0.09802 ETH',
+          'The swap is completed and you receive 0.09852 ETH',
+        ],
+        correct: 2,
+        explain:
+          'The floor is a minimum, not a target. 0.09852 is above 0.09802, so the swap is completed and you get what the pool gives at that moment: 0.09852. It is less than the quote, and that gap is slippage you accepted. It would be refused only below the floor.',
+      },
+    },
+    {
+      title: 'Someone swaps first',
+      art: 'jarsMoved',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Say another trader swaps just before you. If they swap 50 USDC, your 200 USDC gets 0.09852 ETH. That is above your floor, so the swap is completed. If they swap 500 USDC first, you would get only 0.09426 ETH. That is below the floor, so the swap is refused. You keep your coins, but a refused swap on a real blockchain usually still pays the network fee. The network fee goes to the network, not to the app.',
+    },
+    {
+      title: 'Too tight, too loose',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Both extremes cost you. Too tight, say 0.1%, and a small move can refuse your swap again and again. Too loose, and you accept almost any price. A bot can also sandwich a swap. It sees yours waiting and buys just before it, which pushes the price up, so you pay more. It sells just after. The looser your setting, the more room it has. Neither setting is safe by itself.',
+    },
+    {
+      title: 'Choosing a number',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Ask two questions. How deep is the pool? A big pool barely moves, so a small number is enough. A small pool moves a lot, so you may need more, or a smaller swap. How fast is the market? In a calm hour a small number works. In a fast one, prices jump. Some apps choose for you, usually between about 0.1% and 5%. Start low, for example 0.5%. Raise it only when you know why the swap keeps failing.',
+    },
+    {
+      title: 'Here, in practice',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Our practice market has no order book depth. A market order fills in full at the best price, whatever its size, so only time can move your price. The quote may be up to 10 seconds old. Our practice swap has a fixed floor, 0.5% under its quote. It is shown as “Minimum you get”, and you cannot change it. Real exchanges and pools do move the price with size.',
+    },
+    {
+      title: 'What makes it bigger?',
+      quiz: {
+        format: 'pick',
+        question: 'Which three things make slippage bigger? Pick three.',
+        tiles: [
+          { label: 'A small pool', icon: 'coins', right: true },
+          { label: 'A coin that costs less', icon: 'coins', right: false },
+          { label: 'A busy, fast-moving market', icon: 'lightning', right: true },
+          { label: 'A tolerance set higher', icon: 'gear', right: false },
+          { label: 'A big order, thin book', icon: 'pie', right: true },
+          { label: 'Swapping in a big pool when prices are steady', icon: 'calm', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Slippage comes from time and size. A big order on a thin book, a small pool and a fast market all push the price further before your order runs. A higher tolerance lets more slippage through, but it does not cause it. A coin’s price alone makes no difference. A steady market and a big pool make slippage smaller, not bigger.',
+      },
+    },
+  ],
+  // Your call, after the practice card: a friend’s “set it to 49%”
+  moment: {
+    context:
+      'Your plan says: swap a small amount of a coin you have not used before. Your first swaps were refused. A friend says: “Just set slippage to 49%, then it always works.”',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Keep a small number, and make the swap smaller or wait for a calmer moment',
+      'Set 49%, so the swap never fails',
+      'Set the maximum, to be completely safe',
+    ],
+    correct: 0,
+    explain:
+      '49% means you would accept getting as little as about half of what you were quoted. The swap would go through, but possibly at a terrible price, and a loose setting is what a sandwich bot needs. A swap that fails is annoying. A swap that runs at a bad price costs you more. Your plan said small, so keep the number small.',
+  },
+  checks: [],
+  notePrompt: 'Think of a swap you might make. Would you set the tolerance low or high, and why?',
+  canDo: [],
+  recap: {
+    title: 'The price you saw, the price you got',
+    points: [
+      { text: 'Slippage is the gap between the price you expected and the price you got.' },
+      {
+        text: 'Time and size are the two causes: waiting, and an order bigger than the best price.',
+      },
+      {
+        text: 'Tolerance is the least you accept on a swap: below it, the swap is refused.',
+      },
+      { text: 'Too tight fails, too loose lets in bad prices, so choose it with care.' },
+    ],
+    highlight: {
+      text: 'You can now see why the price you get can differ, and set a limit on it with care. Next up: the chapter 3 checkpoint.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 15 — The coin everyone is talking about (chapter 4, 2026-12-19) ────────────────────────
+// Fact-checked text (guided-learning-topics notes 74, 2026-12-19). SunCoin and MoonPaw are made up
+// (no logo, labelled "made-up example"); the one real case is the 30 March 2026 US indictment on
+// "It has happened for real", worded as an accusation. Spot, USDT only, fees left out of the sums.
+// No engine or order-form claim, no practice trade, no Try it screen.
+
+const lessonHypeTrap: Lesson = {
+  id: 'lesson-hype-trap',
+  number: 15,
+  title: 'The coin everyone is talking about',
+  stage: 'Beginner traps',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  // Your call follows "Spot the trap" (index 18)
+  momentAfter: 18,
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekHype',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'Why a fast surge is a warning',
+        'How a pump-and-dump works',
+        'Six checks before you buy',
+        'Why passing them still proves nothing',
+      ],
+    },
+    {
+      title: 'Up ten times in a week',
+      art: 'hypeSurge',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'SunCoin is a made-up coin. In one week it went from 1.00 to 10.00 USDT: ten times the price. Every chat says “Still early!” Videos show people smiling at their phones. You have 100 USDT, and the line to join keeps growing. Is it too late, or just in time?',
+    },
+    {
+      title: 'Rising is not value',
+      art: 'crowdLast',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A price rises when buyers will pay more than sellers ask. It does not mean the coin became worth more. Early buyers push the price up, and the crowd often hears last, so it buys near the top.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as an auction where bids climb because more hands go up, not because the painting changed. Where it stops matching: a painting stays a painting, but a coin without its crowd can fall to almost nothing.',
+      },
+    },
+    {
+      title: 'Pump-and-dump',
+      art: 'pumpPlot',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Some coins are pushed up on purpose. A group buys a small coin quietly. Then it spreads excitement: posts, videos, big promises. Newcomers rush in and the price jumps. That is the pump. Then the group sells its coins to the newcomers, often within minutes. That is the dump, and the price falls. The whole trick is a [[pump-and-dump]]. The group usually gains. The latecomers pay.',
+    },
+    {
+      title: 'Put the plot in order',
+      quiz: {
+        format: 'order',
+        question: 'Put a pump-and-dump in order.',
+        steps: [
+          'A group buys a small coin quietly',
+          'Posts and videos spread the buzz',
+          'The price jumps and newcomers buy',
+          'The group sells its coins to them',
+          'The price crashes',
+          'The newcomers are left holding the loss',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The group sells while the buzz is loud, and the crash comes after the selling, not before. That is why the first steps are quiet and the last is not. Newcomers arrive in step 3, so they buy near the top and meet the crash in step 5.',
+      },
+    },
+    {
+      title: 'What a late buyer loses',
+      art: 'fallClimb',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Zoe, from Lesson 4, buys SunCoin at 8.00, late in the surge. Then the price falls back to 1.00. Fees left out to keep it clear.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Price lost', sum: '8.00 − 1.00 = 7.00' },
+          { label: 'Share lost', sum: '7.00 ÷ 8.00 = 0.875' },
+          { label: 'Lost, as a percent', sum: '0.875 × 100 = 87.5%' },
+          { label: 'Share to win back', sum: '7.00 ÷ 1.00 = 7.00' },
+          { label: 'Win back, as a percent', sum: '7.00 × 100 = 700%' },
+        ],
+        answer:
+          'Zoe lost **87.5%** of her money. To get back to 8.00, SunCoin must rise **700%**. A loss and the gain to repair it are not the same size.',
+      },
+    },
+    {
+      title: 'Pump-and-dump or rug pull?',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Two tricks, one result: late buyers lose. In a [[rug pull|rug-pull]], from Lessons 1 and 3, insiders take the money out of the pool or make selling impossible, so you cannot get out. In a pump-and-dump, insiders sell their own coins into the buzz. You can still sell, but far below what you paid. The two overlap, and some schemes do both. Ask: where did the money go, and could I still sell?',
+    },
+    {
+      title: 'It has happened for real',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'This is not only a story. On 30 March 2026, US prosecutors announced charges against ten people at four crypto market-making firms. They are accused of inflating token prices with fake trading, then selling at the inflated prices. Two have already pleaded guilty. An indictment is an accusation: anyone not yet convicted is presumed innocent until proven guilty in court. It is the pattern you just saw.',
+    },
+    {
+      title: 'Which trick is this?',
+      quiz: {
+        question:
+          'A new token’s price triples in two days after paid posts. Then the people behind the posts sell all their coins to the buyers, and the price falls 90%. The pool stays full, and buyers can still sell, but only at a loss. Which trick is this?',
+        options: [
+          'A rug pull, because the pool was drained or selling was blocked',
+          'A pump-and-dump',
+          'Nothing wrong, because buyers could still sell',
+        ],
+        correct: 1,
+        explain:
+          'What happened to the money tells you. Here the price was pushed up, then the group sold into the buyers, and the buyers could still sell, only at a loss. That is a pump-and-dump. In a rug pull the money is taken out of the pool, or selling is blocked.',
+      },
+    },
+    {
+      title: 'Check 1: what does it do?',
+      art: 'checkTile',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Six checks come next, one at a time. First: what is the coin for? Lesson 5 showed the jobs a token can have: credits inside an app, a share in something real, a vote. “It will go up” is not a job. A good answer is one sentence you can repeat, such as “You spend it to do this.”',
+    },
+    {
+      title: 'Check 2: who is behind it?',
+      art: 'checkTile',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Look for named people whose history you can check, not just a logo. A name alone is not proof, because profiles and photos can be faked. Bitcoin’s creator is unknown (Lesson 2), yet Bitcoin has open code and years of public scrutiny. A new coin with a hidden team usually has little of that, so be more careful.',
+    },
+    {
+      title: 'Check 3: does it work today?',
+      art: 'checkTile',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'A slide deck is not a product. Can you use it now? An app you can open, a swap that runs, a payment that goes through. “Coming soon” is fine for a plan, but it is not a reason to buy today. Ask: if the team left tomorrow, would anything still work?',
+    },
+    {
+      title: 'Which checks does it fail?',
+      quiz: {
+        question:
+          'MoonPaw, a made-up token, has a slick website. Its team uses only cartoon pictures and nicknames. Its “app” is a page that says “Launching soon”. It does state a clear use: you spend it to join fan events. Which checks does it fail?',
+        options: [
+          'Check 1 only: what does it do?',
+          'Checks 1, 2 and 3',
+          'Checks 2 and 3: who is behind it, and does it work today?',
+        ],
+        correct: 2,
+        explain:
+          'It passes check 1, since it states a clear use. It fails check 2, because nobody can be named or looked up, and check 3, because nothing can be used today. A website is only a page.',
+      },
+    },
+    {
+      title: 'Check 4: who holds the coins?',
+      art: 'holdersBar',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'On many blockchains, anyone can see which wallets hold a token. Say three wallets hold 80% of all the coins. If just one of them sells, the price can crash. Some big holders are harmless, such as an exchange’s wallet or the pool itself, so look at who they are, not only how big. Spread across many wallets is a better sign, but one person can own many wallets.',
+    },
+    {
+      title: 'Check 5: is the pool locked?',
+      art: 'checkTile',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A new token usually trades in a [[liquidity pool|liquidity-pool]], like the one in Lesson 9, and its creators can often take their money out of it. A lock puts the creators’ share of the pool in a program that refuses withdrawals until a set date. That blocks one trick only. Insiders can still sell their own coins, and “locked” can be a false claim. Look for who locked it, how much of the pool, and until when.',
+    },
+    {
+      title: 'Check 6: how do they treat questions?',
+      art: 'checkTile',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Healthy projects usually answer questions in the open, even sharp ones. Warning signs: a countdown, as in Lesson 10’s hurry trick; a promise of sure gains; deleted questions and banned askers; no help desk when something goes wrong, as in Lesson 9. A good project can wait a day. A tip that cannot survive one day of questions is not worth buying.',
+    },
+    {
+      title: 'Pick three safer signs',
+      quiz: {
+        format: 'pick',
+        question: 'Which three are safer signs in a new token? Pick three.',
+        tiles: [
+          { label: 'A countdown: “last chance to get in”', icon: 'lightning', right: false },
+          { label: 'A product you can use today', icon: 'gear', right: true },
+          { label: 'A famous face posted about it', icon: 'eye', right: false },
+          {
+            label: 'A team with names and a history you can check',
+            icon: 'people',
+            right: true,
+          },
+          { label: 'Coins spread across many wallets', icon: 'pie', right: true },
+          { label: 'A promised 10x return', icon: 'coins', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A working product, a team you can look up and coins spread across many holders are things you can check. They are signs, not proof. A countdown, a famous face and a promised return are pushes. Anyone can post, and anyone can promise.',
+      },
+    },
+    {
+      title: 'Checks do not prove safety',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'The six checks lower your odds of a trap. They do not remove them. A team can be real, a product can work, and the price can still fall. Clever scams can also pass checks, and a coin that rose looks safe only in [[hindsight]]. So checks tell you when to say no. They never promise a yes. When unsure, put in less than you could bear to lose, or nothing.',
+    },
+    {
+      title: 'Spot the trap',
+      quiz: {
+        question:
+          'A token has gone up twenty times this week. Nobody knows who runs it. A video says “Still early!” What do you do first?',
+        options: [
+          'Run the checks first, starting with who is behind it',
+          'Buy a small amount fast, before it rises more',
+          'Ask the video’s author if it is safe',
+        ],
+        correct: 0,
+        explain:
+          'A big rise and a hidden team are exactly when check 2 matters. Run the checks before any money moves: who is behind it, does it work today, who holds the coins. The video’s author gains if you buy, so their answer is not a check.',
+      },
+    },
+  ],
+  // Your call, after the checks: a tip from a group chat
+  moment: {
+    context:
+      'You ran all six checks on SunCoin. It has a clear use, a named team, a working app, spread-out holders, a locked pool and open answers. It is still rising. What do you do?',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Put in all you can, since it passed every check',
+      'Put in only an amount you could lose without harm',
+      'Treat it as safe from now on',
+    ],
+    correct: 1,
+    explain:
+      'Passing the checks lowers the odds of a trap. It does not remove them, and a price can still fall. So size the risk, not the hope: only money you could lose without harm. Safe is a word for looking back.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of a coin you have heard people talking about. Which of the six checks could you run on it today, and what would worry you?',
+  canDo: [],
+  recap: {
+    title: 'The coin everyone is talking about',
+    points: [
+      { text: 'A fast surge is not a reason to buy.' },
+      { text: 'A pump-and-dump sells to late buyers.' },
+      { text: 'Six checks: use, team, product, holders, lock, questions.' },
+      { text: 'Passing the checks is not proof of safety.' },
+    ],
+    highlight: {
+      text: 'You can now tell a hype surge from a coin worth a look, and you know six checks to run first. Next up: why ten coins and no plan is its own trap.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 16 — Ten coins, no plan (chapter 4, 2026-12-19) ────────────────────────────────────────
+// Fact-checked text (guided-learning-topics notes 75, 2026-12-19). Zoe's coins are letters (made up,
+// no logos). The one real case is Lesson 1's week to 5 August 2024, with no figure repeated. Spot,
+// USDT only; the fee sums use the 0.1% spot fee (`FEE_RATES`), rounded. No practice trade (owner
+// 2026-12-19: `practice-buy` stays in Lesson 13), no Try it screen. The draft's "Write your three
+// lines" card is folded into the close prompt, as the draft recommends (no card type takes a note).
+
+const lessonTooManyCoins: Lesson = {
+  id: 'lesson-too-many-coins',
+  number: 16,
+  title: 'Ten coins, no plan',
+  stage: 'Beginner traps',
+  minutes: 8,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  // Your call follows "Plan before the click" (index 12)
+  momentAfter: 12,
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekFocus',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'What too many coins costs your attention',
+        'What costs follow the number of trades',
+        'What spreading really does for risk',
+        'A three-line plan before you buy',
+      ],
+    },
+    {
+      title: 'Zoe’s watchlist of ten',
+      art: 'watchlist',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Zoe has a watchlist of ten coins. Every morning she checks all of them: ten prices, ten charts, ten stories on her phone. By lunch she has looked at a lot and decided nothing. It feels like careful work. But does it help her? In this lesson we look at what ten coins really cost, and what helps instead.',
+    },
+    {
+      title: 'One week, two coins in focus',
+      art: 'watchlist',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Zoe’s week, with two of her ten coins in focus. On Monday she watches coin A, and coin B jumps while she is not looking. On Wednesday she turns to B, and A has dropped. On Friday she sees both moves, too late to use either. Your attention is limited. Follow more coins and you know each less, and miss more moves. Coins that swing a lot, their [[volatility]] from Lesson 1, ask for even more of your eyes.',
+    },
+    {
+      title: 'The panic sale',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'On Friday night a coin Zoe barely knows falls fast. She had no reason to own it, so she has no reason to stay. She sells in a hurry. It may not come back to her price, and she no longer holds it. In [[hindsight]] (Lesson 15) it looks easy. On the night it did not. Lesson 3 showed that a plan beats panic. Many coins with no plan give many chances to panic.',
+    },
+    {
+      title: 'Pick three real problems',
+      quiz: {
+        format: 'pick',
+        question: 'Following or holding too many coins causes some real problems. Pick the three.',
+        tiles: [
+          { label: 'You miss a move on a coin you were not watching', icon: 'eye', right: true },
+          { label: 'You sell in a hurry, with no reason to hold', icon: 'lightning', right: true },
+          {
+            label: 'The exchange charges a fee for every coin on your watchlist',
+            icon: 'coins',
+            right: false,
+          },
+          { label: 'You have less time to understand any one coin', icon: 'calendar', right: true },
+          {
+            label: 'The more coins you hold, the safer you are',
+            icon: 'safe',
+            right: false,
+          },
+          { label: 'Your account locks after ten coins', icon: 'safe', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Attention is the cost. With many coins you miss moves, you sell in a hurry because you never had a reason to hold, and you understand each coin less. Watching is free: no exchange charges for a watchlist. And more coins is not safer by itself, since you understand each one less.',
+      },
+    },
+    {
+      title: 'Fees follow the money, not the count',
+      art: 'feesStack',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Does more coins mean more fees? Let’s test it. Spot (buying coins outright) costs 0.1% of the money moved, each time you buy and each time you sell. Prices stay still, to keep it simple.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: '$500, one side', sum: '500 × 0.001 = 0.50' },
+          { label: '$500, in and out', sum: '0.50 + 0.50 = 1.00' },
+          { label: '$100, one side', sum: '100 × 0.001 = 0.10' },
+          { label: '$100, in and out', sum: '0.10 + 0.10 = 0.20' },
+          { label: 'Five coins', sum: '0.20 × 5 = 1.00' },
+        ],
+        answer:
+          '$500 in one coin costs about **$1.00** in fees to buy and sell. The same $500 split into five coins of $100 also costs about **$1.00**. The fee follows the money moved, not the number of coins. (Rounded.) What raises the bill is more trades and more money moved.',
+      },
+    },
+    {
+      title: 'Costs you do not see',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Fees are not the real price of ten coins. The costs hide elsewhere. A thin coin has few offers, so the gap between bid and ask, the spread (Lesson 12), is wider and each trade starts further behind. Chasing a new coin is another round trip: a buy, a sell, two fees. Time goes too, and so do your records, which grow with every trade.',
+    },
+    {
+      title: 'Match the habit and its cost',
+      quiz: {
+        format: 'match',
+        question: 'Match each habit to its cost.',
+        pairs: [
+          { term: 'Chasing a new coin', meaning: 'Another round trip of fees' },
+          { term: 'Trading a thin, small coin', meaning: 'A wider spread' },
+          { term: 'Ten screens open at once', meaning: 'A missed move' },
+          { term: 'No plan for the coin', meaning: 'A panic sale' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Each habit has its own bill. A new coin means another buy and sell, so two more fees. A thin coin has few offers, so the gap between bid and ask is wider. Watching too much means you miss a move. And with no plan, a fall feels like an emergency. None of these is a fee that grows with the number of coins you own.',
+      },
+    },
+    {
+      title: 'Spreading, honestly',
+      art: 'eggsBasket',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: '[[Diversification|diversification]] means spreading your money over several coins. It helps when one coin fails: you lose a part, not the whole. A few coins you understand help; ten you cannot follow do not. It fails when the whole market falls, because coins often move together (Lesson 4).',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as eggs in two baskets. If you trip, one basket breaks, not both. Where it stops matching: if a flood hits the whole street, both baskets get wet.',
+      },
+    },
+    {
+      title: 'Eight coins, one bad week',
+      quiz: {
+        question:
+          'Zoe holds eight different coins. One week the whole market falls. What is most likely?',
+        options: [
+          'Only one coin falls, because they are different',
+          'Many of the eight fall at about the same time',
+          'Seven fall and one rises, to balance them out',
+        ],
+        correct: 1,
+        explain:
+          'Coins often move together, so a market-wide fall tends to pull many of them down at once. Not always, and not by the same amount: in the week to 5 August 2024 (Lesson 1), Bitcoin and Solana both fell hard, Solana more. Eight coins help against one coin failing. They help much less against a market fall.',
+      },
+    },
+    {
+      title: 'Fewer coins, understood',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Try this test before you hold a coin. Can you say, in one sentence, what it does and why you own it? If you cannot, wait. There is no perfect number of coins. It depends on how much time you have. A short list you can explain is easier to watch than a long one you cannot. And if you add a coin, add it for a reason.',
+    },
+    {
+      title: 'A plan of three lines',
+      art: 'planCardThree',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A plan can be three short lines, written before you click, in this order. Line one: why you buy this coin. Line two: what makes you sell, either a price that shows your reason was wrong or a goal you reached. Line three: how much you put in, an amount you could watch fall and stay calm. Example: I buy X because I can explain it; I sell if it falls below my line; I put in $50.',
+    },
+    {
+      title: 'Plan before the click',
+      quiz: {
+        format: 'order',
+        question: 'Put the steps in the order a careful trader takes them.',
+        steps: [
+          'Write why you want the coin',
+          'Decide what makes you sell',
+          'Decide how much to put in',
+          'Place the buy',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The reason comes first, because without it nothing else makes sense. Then the exit and the amount, in the order of the three lines, while you are calm. The buy comes last, when the decisions are already made. Doing it the other way round means you decide in the middle of a price move.',
+      },
+    },
+  ],
+  // Your call, after the plan: a coin that is trending
+  moment: {
+    context:
+      'Your plan says: hold a few coins you understand. Today a coin you never heard of is everywhere. A chat says: “Everyone is in. Do not miss it.”',
+    question: 'What do you do?',
+    presenter: { who: 'tick', mood: 'thinking' },
+    options: [
+      'Buy a little now, so you do not miss out',
+      'Sell one of your coins to buy it too',
+      'Stay with your plan, and add the new coin only if you can write its three lines',
+    ],
+    correct: 2,
+    explain:
+      'A coin that is trending is a reason to look, not a reason to buy. If you cannot write why you would hold it, when you would sell and how much you would put in, you do not have a plan for it yet. A plan can say yes to a new coin later. It says no to a rush today. (An exercise: it says nothing about where any price goes.)',
+  },
+  checks: [],
+  // The draft's "Write your three lines" card, folded into the close (no card type takes a note)
+  notePrompt:
+    'Pick a coin you might buy one day. Write three short lines: why you would buy it, what would make you sell, and how much you would put in.',
+  canDo: [],
+  recap: {
+    title: 'Ten coins, no plan',
+    points: [
+      { text: 'Too many coins costs your attention: missed moves and hurried sales.' },
+      { text: 'Fees follow the money and the trades, not the number of coins.' },
+      { text: 'Spreading limits what one coin can do to you, not a fall of the whole market.' },
+      { text: 'Write the reason before you buy.' },
+    ],
+    highlight: {
+      text: 'You can now say what ten coins really cost, what spreading really does, and how to start with three lines. Next up: how much to put in.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 17 — How much to put in (chapter 4, 2026-12-19) ────────────────────────────────────────
+// Fact-checked text (guided-learning-topics notes 76, 2026-12-19). Lena ($200) and Zoe ($2,000) and the
+// $1,000 and $2,000 accounts are made up. The one real figure is Bybit's BTCUSDT daily closes of 7 and
+// 9 Nov 2022 (the perpetual's, as Lesson 3). Spot, USDT only; the fee sums use the 0.1% spot fee. No
+// practice trade (Lesson 21 owns the stop-loss practice), no Try it screen. This lesson owns sizing
+// for the path: later lessons call back to it and never repeat the formula.
+
+// 7 Nov 2022 closed 20,582.5 and 9 Nov 15,891.5 (the same closes as Lesson 3's FTX card)
+const SAME_DROP_2022: ChartScene = {
+  symbol: 'BTCUSDT',
+  end: '2022-11-14',
+  bars: 14,
+  markers: [
+    { date: '2022-11-07', text: '$20,583', position: 'above' },
+    { date: '2022-11-09', text: '$15,892', position: 'below' },
+  ],
+  label:
+    'Bitcoin daily candles from 1 to 14 November 2022: a fall from $20,583 on 7 November to $15,892 on 9 November.',
+  fallback: 'sameDrop',
+};
+
+const lessonPositionSize: Lesson = {
+  id: 'lesson-position-size',
+  number: 17,
+  title: 'How much to put in',
+  stage: 'Beginner traps',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  // Your call follows "Fees come on top" (index 16)
+  momentAfter: 16,
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekSize',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What position size is',
+        'Why the same move hurts two sizes differently',
+        'How much to risk on one trade',
+        'How to work out the size from your exit',
+      ],
+    },
+    {
+      title: 'One drop, two accounts',
+      chart: SAME_DROP_2022,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'On Bybit’s chart, Bitcoin closed at $20,583 on 7 November 2022 and at $15,892 on 9 November, as FTX stopped paying people out. Lena held $200 of it. Her friend Zoe held $2,000. Same coin, same fall. One of them lost ten times more money. Why? Because of how much each one put in.',
+    },
+    {
+      title: 'Position size, plainly',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Your [[position size|position-size]] is how much money you put into one trade. Buy $200 of a coin, and your position size is $200. You choose it before the trade, and it matters as much as the coin you pick.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as how high you climb a ladder. The same slip hurts more from the top than from the second rung. Where it stops matching: a ladder has one height, but you choose your position size every time.',
+      },
+    },
+    {
+      title: 'Same move, two sizes',
+      art: 'sameDrop',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Let us put numbers on it. Lena and Zoe faced the same fall.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Fall in price', sum: '20,583 − 15,892 = 4,691' },
+          { label: 'Fall as a share', sum: '4,691 ÷ 20,583 ≈ 0.228' },
+          { label: 'Lena’s loss on $200', sum: '200 × 0.228 ≈ 45.60' },
+          { label: 'Zoe’s loss on $2,000', sum: '2,000 × 0.228 ≈ 456' },
+        ],
+        answer:
+          'The coin fell about **22.8%**. Lena lost about **$45.60** and Zoe about **$456**: the same percent, ten times the money.',
+      },
+    },
+    {
+      title: 'Check the size',
+      quiz: {
+        question:
+          'Two traders each see a coin fall 6%. One had put in $1,000, the other $100. How much did each lose?',
+        options: ['$6 and $60', '$60 and $6', '$6 each', '$60 each'],
+        correct: 1,
+        explain:
+          '6% of $1,000 is $60, and 6% of $100 is $6. The percent is the same, so the money lost follows the size. That is why size is a choice worth making on purpose.',
+      },
+    },
+    {
+      title: 'Too much: all in',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'The biggest beginner mistake is putting in too much. Say you put your whole account into one trade. A small fall hurts. A big fall takes most of it, and a coin that goes to zero takes all of it. Then nothing is left to try again with. A safer plan sets an exit first: a price where you sell if the trade falls.',
+    },
+    {
+      title: 'A bad run',
+      art: 'badRun',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Losses also pile up. Say you lose 10% of what is left, five trades in a row, starting from 100. Each loss takes a tenth of a smaller amount. The climb back works as in Lesson 15.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'After loss 1', sum: '100 × 0.9 = 90' },
+          { label: 'After loss 2', sum: '90 × 0.9 = 81' },
+          { label: 'After loss 3', sum: '81 × 0.9 = 72.9' },
+          { label: 'After loss 4', sum: '72.9 × 0.9 = 65.61' },
+          { label: 'After loss 5', sum: '65.61 × 0.9 ≈ 59.05' },
+          { label: 'Climb back to 100', sum: '100 ÷ 59.05 ≈ 1.69' },
+        ],
+        answer:
+          'Five losses of 10% leave about **59** of 100, not 50. To get back to 100 you need a gain of about **69%**, because the climb starts from less.',
+      },
+    },
+    {
+      title: 'Pick the signs of too big',
+      quiz: {
+        format: 'pick',
+        question: 'Which three are signs a position is too big? Pick three.',
+        tiles: [
+          {
+            label: 'Your whole account is in one trade, with no exit set',
+            icon: 'coins',
+            right: true,
+          },
+          { label: 'A loss would be a small share of your account', icon: 'pie', right: false },
+          {
+            label: 'A single loss would cost most of your account',
+            icon: 'lightning',
+            right: true,
+          },
+          { label: 'You set an exit before you bought', icon: 'pin', right: false },
+          {
+            label: 'You keep checking the price, and it ruins your sleep',
+            icon: 'eye',
+            right: true,
+          },
+          {
+            label: 'You decided the most you can lose before you started',
+            icon: 'note',
+            right: false,
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A position is too big when one trade can hurt the whole account, or when the worry runs your day. A small planned loss, an exit set early and a loss decided in advance are signs of a size you chose with care.',
+      },
+    },
+    {
+      title: 'Too little, and borrowed size',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Too small has a cost too. A $10 trade that gains 5% earns 50 cents, so even a good call changes little. A flat network fee (Lesson 8) is the same for a small trade, so it takes a bigger share of it.',
+    },
+    {
+      title: 'Decide the loss first',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      text: 'Before a trade, decide how much you accept to lose if it goes wrong. That is your [[risk per trade|risk-per-trade]]. Many traders keep it small, often 1% to 2% of the account. That is a rule of thumb, not advice.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a budget for one trip. You set it before you leave. Where it stops matching: a budget is spent on purpose, but risk is lost only if the price falls to your exit.',
+      },
+    },
+    {
+      title: 'One percent of $1,000',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Say your account is $1,000 and your risk per trade is 1%.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Percent as a number', sum: '1 ÷ 100 = 0.01' },
+          { label: 'Your risk', sum: '1,000 × 0.01 = 10' },
+        ],
+        answer:
+          'Your risk is **$10**: the most you accept to lose on this trade. It is not the money you put in.',
+      },
+    },
+    {
+      title: 'Risk or size?',
+      quiz: {
+        question: 'You plan to risk $10 on a trade. What does the $10 mean?',
+        options: [
+          'The most you accept to lose if the trade fails',
+          'The money you put into the trade',
+          'The profit you hope to make',
+          'The fee you will pay',
+        ],
+        correct: 0,
+        explain:
+          'Risk is the loss you accept, not the money you put in. The money you put in is the position size, and it can be much bigger than the risk. The next cards show how the two connect.',
+      },
+    },
+    {
+      title: 'Where the exit goes',
+      art: 'exitLine',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'The loss you accept needs an exit. A [[stop-loss|stop-loss]] is an order that sells for you when the price falls to a level you pick. Buy at 100 and set the stop at 95, and your stop distance is 5%. Lesson 21 lets you place one.',
+    },
+    {
+      title: 'Size from your risk',
+      art: 'exitLine',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Now join the two. Size is the loss you accept divided by the stop distance. A wide stop means a smaller size. Try a $10 risk and a stop 5% below your entry.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Stop as a number', sum: '5 ÷ 100 = 0.05' },
+          { label: 'Size', sum: '10 ÷ 0.05 = 200' },
+          { label: 'Check the loss', sum: '200 × 0.05 = 10' },
+        ],
+        answer:
+          'Put in **$200**. If the price falls 5% and the stop is hit, you lose **$10**, the loss you chose (fees aside, next cards).',
+      },
+    },
+    {
+      title: 'Wider stop, smaller size',
+      quiz: {
+        format: 'match',
+        question: 'Each stop keeps the loss at $10. Match the stop distance to the position size.',
+        pairs: [
+          { term: 'Stop 2% below', meaning: '$500' },
+          { term: 'Stop 5% below', meaning: '$200' },
+          { term: 'Stop 10% below', meaning: '$100' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Size is the risk divided by the distance: 10 ÷ 0.02 = 500, 10 ÷ 0.05 = 200, 10 ÷ 0.10 = 100. The wider the stop, the smaller the position. The loss stays $10 each time.',
+      },
+    },
+    {
+      title: 'Which size?',
+      quiz: {
+        question:
+          'Your account is $2,000, your risk is 1% and your stop is 4% below your entry. What position size fits?',
+        options: ['$80', '$2,000', '$500', '$20'],
+        correct: 2,
+        explain:
+          '1% of $2,000 is $20, the risk. Then $20 ÷ 0.04 = $500. $20 is the risk, not the size. $2,000 is the whole account. $80 is 4% of the account, a mix-up of two numbers.',
+      },
+    },
+    {
+      title: 'Fees come on top',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Fees come on top. The spot fee here is 0.1% of the money moved, on the buy and on the sell. So a stop that hits costs a little more than your $10, and the stop estimate in the order form (find Exits) leaves fees out. Leave room for them. Take the $200 position, stopped out 5% lower.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Fee on the buy', sum: '200 × 0.001 = 0.20' },
+          { label: 'Value at the stop', sum: '200 × 0.95 = 190' },
+          { label: 'Fee on the sell', sum: '190 × 0.001 = 0.19' },
+          { label: 'Both fees', sum: '0.20 + 0.19 = 0.39' },
+        ],
+        answer:
+          'The loss is **$10** plus about **$0.39** in fees: about **$10.40**. A stop that fills a little worse costs a bit more.',
+      },
+    },
+  ],
+  // Your call, after the sums: size up after two wins
+  moment: {
+    context:
+      'Your plan says: risk 1% a trade, sized from the stop. You win twice in a row and feel sure. You want to put in three times the size on the next one.',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Raise the size, you are on a roll',
+      'Keep the size the plan gives you',
+      'Move the stop wider and keep the bigger size',
+    ],
+    correct: 1,
+    explain:
+      'Two wins do not change the market, and a win does not make the next trade safer. The plan sets the size from the loss you accept, not from your mood. A wider stop at the same size raises the loss you accept. Size up after wins and one loss can undo the wins.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of your next trade. How much would you accept to lose, where would the exit go, and what size does that give?',
+  canDo: [],
+  recap: {
+    title: 'How much to put in',
+    points: [
+      { text: 'Size is how much money goes into one trade.' },
+      { text: 'Decide the loss you accept before the trade.' },
+      { text: 'Size = the loss you accept ÷ the stop distance.' },
+      { text: 'Fees come on top, so leave room.' },
+    ],
+    highlight: {
+      text: 'You can now work out how much to put in from the loss you accept. Next up: why one chart is not the whole story.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 18 — One chart is not the whole story (chapter 4, 2026-12-19) ─────────────────────────
+// Fact-checked text (guided-learning-topics notes 77, 2026-12-19). Closes are Bybit spot USDT daily
+// candles (UTC), fetched again at the build: BTC 6 Oct 2025 124,662.3, 10 Oct 112,738.6, 11 Oct
+// 110,630.7 (12 Oct 114,973.9, 13 Oct 115,168.8); SOL 6 Oct 232.39, 11 Oct 177.58. Sums: BTC 14,031.6
+// = 11.26%, SOL 54.81 = 23.59%, ratio 2.09. The cause of the October 2025 fall is not named. The one
+// real case on card 10 is the 9 January 2024 takeover of the US SEC's X account (SEC statement,
+// TechCrunch), drawn as a generic post with no logo or name; card 12 names the Ethereum Merge (Sep 2022) only as an example of lasting news, no figures. No engine claim, no practice trade, no Try it screen.
+
+const TWO_CHARTS_2025: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2025-10-14',
+  bars: 10,
+  markers: [
+    { date: '2025-10-06', text: '$232.39', position: 'above' },
+    { date: '2025-10-11', text: '$177.58', position: 'below' },
+  ],
+  beside: {
+    symbol: 'BTCUSDT',
+    category: 'spot',
+    end: '2025-10-14',
+    bars: 10,
+    markers: [
+      { date: '2025-10-06', text: '$124,662', position: 'above' },
+      { date: '2025-10-11', text: '$110,631', position: 'below' },
+    ],
+    label: 'Bitcoin daily candles on the spot market from 5 to 14 October 2025.',
+    fallback: 'twoCharts',
+  },
+  label:
+    'Solana beside Bitcoin, daily candles on the spot market from 5 to 14 October 2025: Solana closed at $232.39 on 6 October and $177.58 on 11 October; Bitcoin at $124,662 and $110,631.',
+  fallback: 'twoCharts',
+};
+
+// Spot BTC/USDT: 10 Oct 2025 closed 112,738.6, under the plan line at 115,000; then 11 Oct 110,630.7,
+// 12 Oct 114,973.9, 13 Oct 115,168.8, 14 Oct 113,038.4
+const PLAN_OR_HEADLINE_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-10-14',
+  bars: 30,
+  markers: [],
+  freezeAt: '2025-10-10',
+  planLine: { price: 115000, label: 'Your plan' },
+  label:
+    'Bitcoin daily candles on the spot market from mid September to 10 October 2025, falling under a dashed line at 115,000 USDT; once answered, on to 14 October.',
+  fallback: 'swings',
+};
+
+const lessonBiggerPicture: Lesson = {
+  id: 'lesson-bigger-picture',
+  number: 18,
+  title: 'One chart is not the whole story',
+  stage: 'Beginner traps',
+  minutes: 9,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  // Your call follows "Pick three hype headlines" (the last card)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekPicture',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'Why one chart can mislead you',
+        'How fear and greed move prices',
+        'How to check a headline before you act',
+        'Which news lasts and which fades',
+      ],
+    },
+    {
+      title: 'Two charts, one week',
+      chart: TWO_CHARTS_2025,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Look at the same six days on two charts, daily closes (the last price of each day). On 6 October 2025 Bitcoin closed at $124,662 and Solana at $232.39. On 11 October Bitcoin closed at $110,631 and Solana at $177.58. Both lines fall, over the same days. If you only had the Solana chart, you might think something is wrong with Solana. What changes when you see both?',
+    },
+    {
+      title: 'The bigger picture',
+      art: 'twoCharts',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A coin does not live alone. It sits in a market, and the market reacts to news, to new rules, and to mood. Coins often move together, as Lesson 4 said. Bitcoin is the biggest by value, so a look at Bitcoin is a quick check on the market. Often, never always: a coin can rise on its own news on a day the market falls. Look at the market first: on our chart, open Bitcoin next to your coin.',
+    },
+    {
+      title: 'Which fell more?',
+      art: 'twoCharts',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Same dates, two coins. Which fell more, in percent? Closes from our two charts, with their decimals.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Bitcoin fall', sum: '124,662.3 − 110,630.7 = 14,031.6' },
+          { label: 'Fall as a part of start', sum: '14,031.6 ÷ 124,662.3 ≈ 0.113' },
+          { label: 'Solana fall', sum: '232.39 − 177.58 = 54.81' },
+          { label: 'Fall as a part of start', sum: '54.81 ÷ 232.39 ≈ 0.236' },
+          { label: 'Bitcoin in percent', sum: '0.113 × 100 = 11.3%' },
+          { label: 'Solana in percent', sum: '0.236 × 100 = 23.6%' },
+        ],
+        answer:
+          'Bitcoin fell about **11.3%** and Solana about **23.6%**: roughly twice as far, in the same days. Both fell, and the smaller coin fell harder, as in Lesson 1. The market moved, and Solana moved with it, only more.',
+      },
+    },
+    {
+      title: 'Check first',
+      quiz: {
+        question:
+          'Your coin fell 8% today and you do not know why. What is the most useful first step?',
+        options: [
+          'Decide your coin is broken and sell it',
+          'Look at Bitcoin and a few other coins: did they fall today too?',
+          'Wait for a post to tell you why',
+        ],
+        correct: 1,
+        explain:
+          'When the whole market falls, the reason is often bigger than your coin. Looking at the market first costs a minute and can stop you blaming, or selling, the wrong thing. A post may or may not be right, so it is not the first place to look.',
+      },
+    },
+    {
+      title: 'Fear and greed',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+      text: 'When a price falls fast, many people feel fear and sell. When it jumps, many feel greed and buy, worried they will miss out. Together, [[fear and greed|fear-and-greed]] can move a crowd the same way at the same time. Then a price can move further than the news deserves. You saw hype and shock in Lesson 3. You do not have to follow the crowd. You only have to notice it.',
+    },
+    {
+      title: 'Notice, then pause',
+      presenter: { who: 'tick', mood: 'calm', pose: 'stand' },
+      text: 'The skill is the pause. Notice the feeling, wait a little, then open your plan (Lesson 16) and ask what it says. A plan made when calm is usually a better guide than a rushed choice.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a smoke alarm. It tells you to look, not to leave. You check for fire first. Where it stops matching: an alarm is built to detect smoke, but a feeling is not built to read price.',
+      },
+    },
+    {
+      title: 'Your plan or the headline?',
+      quiz: {
+        format: 'buy-sell',
+        plan: 'This is an exercise: the plan and the line are made up, but the prices are real. You hold some Bitcoin. Like the stop in Lesson 17, your plan says: sell if a day closes below the dashed line, 115,000. Today Bitcoin closed at 112,738.6. A headline says: “Smart money is buying this fall. Buy more!”',
+        question: 'Buy or sell?',
+        options: ['Buy', 'Sell'],
+        correct: 1,
+        explain:
+          'Your plan has a rule, and today closed below the line. The headline gives no rule, no name and no source. The plan decides, not the headline and not the mood of the crowd. The chart then shows the next days. The price came back near the line. Still, a plan is judged by its rule, not by one outcome seen afterwards.',
+        chart: PLAN_OR_HEADLINE_2025,
+      },
+    },
+    {
+      title: 'News or buzz?',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A price can move for two kinds of reasons. A source: a new rule, an upgrade, a company statement, with a date and a name you can check. Or a crowd: posts, videos, “everyone is buying”. A source can matter for months or years. Buzz mostly changes how many people are posting. Those who buy when the most people are posting can end up paying the most.',
+    },
+    {
+      title: 'A headline that was not true',
+      art: 'fakeHeadline',
+      presenter: { who: 'tick', mood: 'worried', pose: 'point' },
+      text: 'On 9 January 2024 someone got into the official X account of the US SEC, the body that watches the markets. A post said a fund holding real Bitcoin was approved. It was not, and the SEC said so the same afternoon. Nothing but the post said so; a second source you reach yourself, like the project’s own site, did not. A scam can wear a real name: this account was hacked. A name you trust is not proof.',
+    },
+    {
+      title: 'Check a headline in order',
+      quiz: {
+        format: 'order',
+        question: 'Put the checks in order.',
+        steps: [
+          'Pause: do not act yet',
+          'Look at who posted it (a quick filter)',
+          'Find a second source you reach yourself',
+          'Decide, with your plan',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A hurry is how a false story wins, so pause first. Who posted takes seconds, but it only rules out copies: a real account can be hacked, as the hacked account showed. So look for a second source, reached yourself, such as the project’s own site. Only then decide, and let your plan decide, not the hurry.',
+      },
+    },
+    {
+      title: 'News that lasts',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Some news changes things for years. A rule exchanges must follow. An upgrade to how a network works, like Ethereum’s Merge in September 2022. Real news has a date, a name and a document you can open. It rarely tells you to hurry.',
+    },
+    {
+      title: 'Lasts or fades?',
+      quiz: {
+        question: 'Which of these is more likely to last?',
+        options: [
+          'A post from a famous account with many likes',
+          'A rumour from an unnamed insider',
+          'A new rule with its text published',
+        ],
+        correct: 2,
+        explain:
+          'A published rule keeps applying after the posts stop, and you can read it. A viral post usually fades within days, and a rumour with no name behind it can be denied within hours. Lasting news has a source you can check.',
+      },
+    },
+    {
+      title: 'Pick three hype headlines',
+      quiz: {
+        format: 'pick',
+        question: 'Which three are hype and not news? Pick three.',
+        tiles: [
+          {
+            label: 'Developers publish notes for an upgrade going live next month',
+            icon: 'note',
+            right: false,
+          },
+          { label: '“Sure 10x by Friday!”', icon: 'coins', right: true },
+          {
+            label: 'Regulator posts a new rule, with a link to the text',
+            icon: 'certificate',
+            right: false,
+          },
+          { label: '“Insider says: buy before it is too late!”', icon: 'lightning', right: true },
+          {
+            label: '“Analyst says: Bitcoin will hit 200,000 this year”',
+            icon: 'people',
+            right: true,
+          },
+          {
+            label: 'Exchange announces it will list a big new coin on 20 March',
+            icon: 'calendar',
+            right: false,
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Hype promises a result and pushes you to hurry: “sure”, “before it is too late”, or a big prediction with no source. News tells you what happened, who did it, and where to read it. The three news items each name who did what and give something you can open or check. Even then, check who posted it.',
+      },
+    },
+  ],
+  // Your call, after the last card: a headline against a plan
+  moment: {
+    context:
+      'Your plan says: keep a small amount of Bitcoin and review it every Sunday. On Wednesday a headline says: “Country to ban crypto trading!” Friends are selling.',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Check who reported it and what the text says, then stay with my plan until Sunday',
+      'Sell everything now, before it falls',
+      'Buy more, a fall is always a chance to buy',
+    ],
+    correct: 0,
+    explain:
+      'No one knows how the market will move, as in Lesson 3’s ETF news, and it looks easy afterwards. A real ban has details: which activities, from when, written by an official source. Your plan came first, and a headline is a reason to check, not a reason to rush. If the check shows a real rule that affects you, review the plan on purpose, not in a rush.',
+  },
+  checks: [],
+  notePrompt: 'Think of a headline that made you want to act. What would you check first?',
+  canDo: [],
+  recap: {
+    title: 'One chart is not the whole story',
+    points: [
+      { text: 'Look at the market before the coin: coins often move together.' },
+      { text: 'Fear and greed push the crowd. Your plan does not follow it.' },
+      {
+        text: 'Check a headline before you act: pause, see who posted it, find a second source.',
+      },
+      { text: 'Lasting news changes rules or how a network works. Buzz fades.' },
+    ],
+    highlight: {
+      text: 'You can now look past one chart and check a headline before acting. Next up: the chapter 4 checkpoint.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 19 — When the crowd goes home (chapter 5, 2026-12-19) ────────────
+// Fact-checked text note 82 (outline notes 58 with the changes of note 62). Every figure is Bybit's
+// spot market (public v5 kline API, UTC, re-fetched 2026-12-19): hourly volume of BTCUSDT averaged over
+// 3 to 30 Nov 2025 (672 candles; 14:00 739.2 BTC, 22:00 327.2), daily volume of the same 28 days
+// (8 weekend days 7,806, 20 weekdays 13,512), the 20 Nov 23:00 candle (open 88,071.4, low 86,549.8,
+// close 86,629.1), and the daily candles of 6 Nov (BTC 104,204.7 / 100,288.7 / 101,347.2; DOGE
+// 0.1678 / 0.15695 / 0.1616; 28-day average ranges BTC 4.32%, DOGE 7.48%). The lesson never says quiet
+// hours swing more (the 28 days show the opposite for the hourly range). The perpetual's figures differ,
+// so every card that cites one says "spot". No practice besides the one round trip on card 15.
+
+const lessonQuietHours: Lesson = {
+  id: 'lesson-quiet-hours',
+  number: 19,
+  title: 'When the crowd goes home',
+  stage: 'Market mechanics',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  // Your call follows "Which coin hits the stop?" (card 12)
+  momentAfter: 11,
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekQuiet',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'Why the crowd’s hours matter',
+        'Why a thin queue moves your order more',
+        'How to work out a day’s swing',
+        'What many small trades add up to',
+      ],
+    },
+    {
+      title: 'Busy hours, quiet hours',
+      art: 'hoursBars',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Crypto never closes, but the crowd comes and goes. Here is Bitcoin on Bybit’s spot market: the average amount traded in each hour of the day, in UTC (one clock for the whole world; a world-clock app shows it), over 28 days in November 2025. The busiest hour, 14:00, saw about 740 BTC. The quietest, 22:00, about 330. Hours with fewer traders are [[thin hours|thin-hours]]. It is a pattern, not a rule, and it shifts by coin and by season.',
+    },
+    {
+      title: 'Fewer people, thinner queues',
+      art: 'hoursBars',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Fewer traders usually means fewer offers waiting in the two queues you met in Lesson 12. Less is on offer near the price, and the gaps between prices often grow.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a market stall at 3 a.m. Only a few shoppers are about, so one big order is noticed by the whole street. Where it stops matching: a stall closes for the night. A crypto market never closes, it only gets quieter.',
+      },
+    },
+    {
+      title: 'Thin queue: a bigger jump, a wider gap',
+      art: 'deepThin',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Lesson 12 showed a thin book, or thin queue: few coins on offer near the price. In a thin hour, one buy can use up the nearest offers and go on to the next price, so you pay more per coin. The [[spread|spread]] is often wider too: buyers and sellers stand further apart. That is how a real exchange works. Our practice market fills at the best price and has no depth panel.',
+    },
+    {
+      title: 'Which hour costs more?',
+      quiz: {
+        question:
+          'On a real exchange you buy 10 coins with a market order. In the busy hour, 40 coins are on offer at 15.00. In the quiet hour, only 4 are at 15.00 and the next offers start at 15.05. Which hour costs more per coin?',
+        options: ['The busy hour', 'The quiet hour', 'Both cost the same'],
+        correct: 1,
+        explain:
+          'In the busy hour all 10 fill at 15.00. In the quiet hour 4 fill at 15.00 and 6 at 15.05: 60 + 90.30 = 150.30, or 15.03 a coin. Same order, thinner queue, bigger jump. These books are made up. On our practice market you would not see this.',
+      },
+    },
+    {
+      title: 'Weekends: often quieter',
+      art: 'weekBars',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      text: 'Weekends are often quiet too. On Bybit’s Bitcoin spot market in November 2025, an average Saturday or Sunday traded about 7,800 BTC. An average weekday traded about 13,500. That is 5,700 fewer, about 42% less on the weekend, so a weekend queue is often thinner. It is one month on one exchange, not a promise for every coin or every weekend.',
+    },
+    {
+      title: 'Quiet hours are not safe hours',
+      art: 'quietCandle',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: '22:00 and 23:00 UTC are usually among the quiet hours. Yet on 20 November 2025, Bitcoin opened that hour at $88,071 and closed at $86,629 on Bybit’s spot market: 1.6% lower, with a low of $86,550. It was the widest 23:00 hour of the month, an extreme case. A quiet slot can still hold a sharp hour. A stop-loss from Lesson 17 keeps working while you are away, though it can fill a little worse.',
+    },
+    {
+      title: 'Match: cause to effect',
+      quiz: {
+        format: 'match',
+        question: 'Match each cause to what often follows on a real exchange.',
+        pairs: [
+          { term: 'Fewer traders online', meaning: 'Thinner queues' },
+          { term: 'A thin queue and a big order', meaning: 'A bigger jump in price' },
+          { term: 'A wider spread', meaning: 'A costlier round trip' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Fewer traders leave fewer offers near the price. One big order then has to reach further, so the price jumps. And a wider spread means a bigger gap to cross when you buy and sell straight back (Lesson 13).',
+      },
+    },
+    {
+      title: 'One number for a day’s swing',
+      art: 'rangeBox',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'How far does a coin travel in a day? The [[daily range|daily-range]] is the day’s highest price minus its lowest. A daily candle shows both. Its close is the day’s last price. On Bybit a day runs 00:00 to 24:00 UTC. The range is one number for one day’s swing. It does not say which way the price went, only how far it travelled between its high and its low.',
+    },
+    {
+      title: 'Math: a day’s range',
+      art: 'rangeBox',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'On 6 November 2025, Bitcoin’s daily candle on Bybit’s spot market had a high of 104,205, a low of 100,289 and a close of 101,347. To compare coins fairly, write the range as a share of the close.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Range', sum: '104,205 − 100,289 = 3,916' },
+          { label: 'Share of the close', sum: '3,916 ÷ 101,347 ≈ 0.039' },
+          { label: 'As a percent', sum: '0.039 × 100 = 3.9%' },
+        ],
+        answer: 'Bitcoin’s range that day was about **$3,916**, or about **3.9%** of its close.',
+      },
+    },
+    {
+      title: 'Big coins, small coins',
+      art: 'twoRanges',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Same day, Dogecoin, a smaller coin than Bitcoin. Its candle had a high of 0.1678, a low of 0.15695 and a close of 0.1616. That is a range of 0.01085, about 6.7% of its close, against Bitcoin’s 3.9%. Smaller coins often swing wider in a day, as Lesson 1 said. Over those 28 days Dogecoin’s daily range averaged about 7.5% and Bitcoin’s about 4.3%. Often, never always.',
+    },
+    {
+      title: 'Which coin hits the stop?',
+      quiz: {
+        question:
+          'Your plan buys at the day’s open and holds for a day, with a stop-loss 3% below your entry. Two made-up coins: one moves about 2% from its day’s low to its high, the other about 7%. Which is more likely to touch your stop on an ordinary day?',
+        options: ['The coin with the 2% range', 'Both the same', 'The coin with the 7% range'],
+        correct: 2,
+        explain:
+          'A 7% range means an ordinary day often travels more than 3%, so a dip to your stop is likely. A 2% range seldom does. A wider stop, or a smaller size (Lesson 17), is how a plan makes room for a wide-ranging coin.',
+      },
+    },
+    {
+      title: 'Costs, counted again',
+      art: 'roundTrip',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'In Lesson 13 you counted one round trip: buy, then sell straight back. With 200 USDT of a made-up coin, LINK, in that book it cost about 0.67 USDT: the spread plus a fee each way. That is small. But costs come on every trade, whatever the price does. Trade ten times and you pay ten times. A limit order that waits at your price skips the spread.',
+    },
+    {
+      title: 'Math: ten round trips',
+      art: 'roundTrip',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Same made-up book as Lesson 13, 200 USDT each trip, price not moving. Ten quick round trips.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'One trip, Lesson 13', sum: '0.27 + 0.40 = 0.67' },
+          { label: 'Ten trips', sum: '0.67 × 10 = 6.70' },
+          { label: 'Share of 200', sum: '6.70 ÷ 200 = 0.0335' },
+          { label: 'As a percent', sum: '0.0335 × 100 = 3.35%' },
+        ],
+        answer:
+          'Ten trips cost about **6.70 USDT**, or about **3.35%** of 200, before the price moves at all.',
+      },
+    },
+    {
+      title: 'Try it: there and back',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      text: 'Try one round trip with practice money, nothing real. Press the button: it opens a $100 practice buy of Bitcoin, and you place the order. Then open Assets, press Sell on the Bitcoin row and place that order. Open Order History and read the fee on each order. On Bitcoin the spread is tiny, so the two fees are nearly all the cost: about $0.20 on $100, or 0.2%. The made-up LINK book cost 0.67 on 200, or 0.34%.',
+      practice: { tour: 'practice-buy', label: 'Try it on the chart' },
+    },
+    {
+      title: 'Which habits cost less?',
+      quiz: {
+        format: 'pick',
+        question: 'Which three habits cost less over a month? Pick three.',
+        tiles: [
+          { label: 'Ten quick in-and-out trades a day', icon: 'repeat', right: false },
+          {
+            label: 'A plan with two trades a week, each with a reason',
+            icon: 'calendar',
+            right: true,
+          },
+          { label: 'Selling right after every buy, “just to see”', icon: 'eye', right: false },
+          {
+            label: 'A limit buy waiting below the price, instead of a market buy every time',
+            icon: 'pin',
+            right: true,
+          },
+          { label: 'Skipping a trade when you have no reason for it', icon: 'calm', right: true },
+          { label: 'Trading on every small wiggle of the chart', icon: 'lightning', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Each trade pays a fee, and a market order also pays the spread. Fewer trades and trades with a reason cost less. On our market a limit order that waits fills at your price, pays the same 0.1% fee, and skips the spread, though it may never fill. Quick in-and-out trading, selling “just to see” and chasing wiggles add costs and rarely add a plan.',
+      },
+    },
+  ],
+  // Your call, after "Which coin hits the stop?": the 3 a.m. alert
+  moment: {
+    context:
+      'Your plan says: small size, one exit set before you buy. At 3 a.m. an alert says your coin is down 1.5% in an hour. It is a thin hour, and you are wide awake.',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Stay with the plan: check that your exit is in place and do not chase',
+      'Buy more now, before it bounces back',
+      'Sell everything in a hurry',
+    ],
+    correct: 0,
+    explain:
+      'A thin hour can jump and go back up, and nobody knows which. Your plan was made when you were calm, so it should decide, not the alert. Buying more breaks your size rule. Selling in a rush gives up the plan you set.',
+  },
+  checks: [],
+  notePrompt:
+    'Look up UTC on a world clock. When in your day would you trade, and is the crowd usually there?',
+  canDo: [],
+  recap: {
+    title: 'When the crowd goes home',
+    points: [
+      { text: 'Quiet hours and weekends are often thinner.' },
+      { text: 'A thin queue moves more for one order and gaps wider.' },
+      { text: 'A day’s range is the high minus the low.' },
+      { text: 'Many small trades add many costs.' },
+    ],
+    highlight: {
+      text: 'You can now read when the crowd is thin and count what a habit of trades costs. Next up: when selling feeds selling.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 20 charts: Bybit's BTCUSDT perpetual daily candles (public v5 kline API, UTC, re-fetched
+// 2026-12-19; fact check note 83) ───────────────────────────────────────────────────────────────────
+// 10 Oct 2025: open 121,603, high 122,490, low 101,045.9, close 112,732.5 (16.9% under the open)
+const OCT_10_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  end: '2025-10-12',
+  bars: 20,
+  markers: [{ date: '2025-10-10', text: '10 Oct', position: 'below' }],
+  label:
+    'Bitcoin perpetual daily candles on Bybit from 23 September to 12 October 2025: on 10 October the price opened at $121,603, touched $101,046 and closed at $112,733.',
+  fallback: 'swings',
+};
+
+// 13 to 16 Jun 2022 closes: 22,476.5; 22,127.5; 22,574; 20,385 (the 14 and 15 Jun lows dipped under
+// 21,000 but closed above it, so a daily-close rule first fires on 16 Jun)
+const ZOE_EXIT_2022: ChartScene = {
+  symbol: 'BTCUSDT',
+  end: '2022-06-20',
+  bars: 30,
+  markers: [],
+  freezeAt: '2022-06-16',
+  planLine: { price: 21000, label: 'Her plan' },
+  label:
+    'Bitcoin perpetual daily candles on Bybit from late May to 16 June 2022, ending under a dashed line at 21,000 USDT; once answered, on to 20 June.',
+  fallback: 'swings',
+};
+
+// ─── Lesson 20 — When selling feeds selling (chapter 5, 2026-12-19) ──────────
+// Fact-checked text note 83 (outline notes 58 with the changes of note 62). Owns liquidation for the
+// path. A made-up $100 margin and Zoe; the real day is 10 Oct 2025 (Bybit's BTCUSDT perpetual, the
+// default `linear` candles); the leveraged total is CoinGlass's, via CoinDesk Research, and no cause is
+// named. The chain is taught as a real-exchange idea: our feed is Bybit's price, so our orders never
+// move it, and our engine has no insurance fund. No practice offer: the `practice-long` tour sets no
+// leverage (default 1x), and a 1x long has no liquidation price to look at.
+
+const lessonChainReaction: Lesson = {
+  id: 'lesson-chain-reaction',
+  number: 20,
+  title: 'When selling feeds selling',
+  stage: 'Market mechanics',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekChain',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'How a big position can be closed for you',
+        'Why a forced sell can push the price down',
+        'How one fall can feed the next',
+        'What you control before it happens',
+      ],
+    },
+    {
+      title: 'Bigger size, thin cushion',
+      art: 'marginBar',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'A perpetual lets you use leverage: a position bigger than the money you put in, a bit like borrowing. You put up USDT as margin (Lesson 1). At 10x, $100 of margin holds a $1,000 position. The margin is your cushion: losses come out of it first. A fall that is small for the position can be big for the cushion. Our practice market allows up to 10x. Real exchanges often allow far more.',
+    },
+    {
+      title: 'When the exchange closes you',
+      art: 'marginBar',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'When the exchange’s fair price, the mark price, reaches your liquidation price, it closes the position for you. That is [[liquidation|liquidation]]. In isolated margin you lose only that position’s margin. Our practice account starts in cross margin, where your whole balance backs it.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a rental deposit. When damage nearly uses it up, the landlord keeps it and ends the rental. Where it stops matching: a landlord decides; an exchange follows a price rule.',
+      },
+    },
+    {
+      title: 'A real day',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      chart: OCT_10_2025,
+      text: 'On Bybit’s chart, the Bitcoin perpetual opened on 10 October 2025 at $121,603. In the day it touched $101,046, about 17% under the open, then ended the day at $112,733. A data site, CoinGlass, counted more than $19 billion of leveraged positions shut that day across exchanges. Counts differ by source, and the causes are argued about. A candle cannot show why. It shows how fast a fall can move.',
+    },
+    {
+      title: 'Math: how far can it fall?',
+      art: 'marginBar',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Let us find the line for a 10x long with $100 of margin. Loss is the position size times the fall. The exchange closes it when the loss reaches the margin, so the fall is 100 ÷ 1,000.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Position size', sum: '100 × 10 = 1,000' },
+          { label: 'Fall that uses margin', sum: '100 ÷ 1,000 = 0.1' },
+          { label: 'As a percent', sum: '0.1 × 100 = 10%' },
+        ],
+        answer:
+          'At 10x, a fall of about **10%** uses up the margin. The real line is a little closer, because the exchange also keeps a small safety margin. On Bitcoin, in isolated margin, it is about 9.7% below the entry. In cross margin the line sits further out.',
+      },
+    },
+    {
+      title: 'At 5x, about how far?',
+      quiz: {
+        question:
+          'A trader holds a long at 5x. About how far can the price fall before the margin is used up?',
+        options: ['About 5%', 'About 10%', 'About 20%', 'About 50%'],
+        correct: 2,
+        explain:
+          'At 5x, $100 of margin holds $500. 100 ÷ 500 = 0.2, so about 20%, a little less once the exchange’s safety margin counts. Lower leverage gives the price more room before the line.',
+      },
+    },
+    {
+      title: 'A forced close goes to market',
+      art: 'forcedSell',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'When a long is liquidated, the exchange must close it with a sale you did not choose. This is a [[forced sell|forced-sell]]. Like the market order of Lesson 13, it is not at a price you name. As in Lesson 12, a sell takes the best buyers first, then goes down the queue. Exchanges differ in how they run it.',
+    },
+    {
+      title: 'One falls, the next follows',
+      art: 'cascadeLoop',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Many traders have liquidation prices at different levels below the price. The first forced sell pushes the price down. That can reach the next level, and another forced sell follows. The price drops again. This loop is a chain reaction. It needs many leveraged positions close together and a book too thin to absorb the sales. Many falls never turn into a chain.',
+    },
+    {
+      title: 'Put the chain in order',
+      quiz: {
+        format: 'order',
+        question: 'Put the steps of a chain reaction in order.',
+        steps: [
+          'The price falls to some traders’ liquidation prices',
+          'The exchange closes those positions with forced sells',
+          'The sells use up the buyers waiting in the book',
+          'The price slips lower',
+          'The next traders’ liquidation prices are reached',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A fall reaches the first liquidation prices. The forced sells use up the waiting buyers and push the price lower. That reaches the next prices, and the loop goes round again.',
+      },
+    },
+    {
+      title: 'What does a forced sell do to the price?',
+      quiz: {
+        question: 'A forced sell hits a thin order book. What does it tend to do to the price?',
+        options: [
+          'It pushes the price up',
+          'It does nothing, because forced sells are not real orders',
+          'It freezes trading until buyers return',
+          'It pushes the price down',
+        ],
+        correct: 3,
+        explain:
+          'A forced sell takes the buyers on offer and goes down the queue, so the price tends to fall. It is a real sale like any other, and trading carries on.',
+      },
+    },
+    {
+      title: 'Thin queues speed it up',
+      art: 'deepThin',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Lesson 12 showed a thin book: few coins on offer near the price, so a big order goes far. In a thin book the same forced sell goes further down the queue, and the next liquidation price comes sooner. Our practice market is different. Our feed is the price of Bybit, a large exchange, so your orders never move it. Your practice positions can still be liquidated, but a chain is something to understand here, not start.',
+    },
+    {
+      title: 'Match: term to meaning',
+      quiz: {
+        format: 'match',
+        question: 'Match each term to its meaning.',
+        pairs: [
+          {
+            term: 'Liquidation',
+            meaning: 'The exchange closes your leveraged position when the price reaches your line',
+          },
+          { term: 'Margin', meaning: 'The money you put up to hold a bigger position' },
+          { term: 'Forced sell', meaning: 'A sale the exchange makes for you, not one you chose' },
+          { term: 'Chain reaction', meaning: 'One fall causing the next forced sells' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Margin is the cushion, liquidation is the close when it runs out, a forced sell is how the close is done, and a chain reaction is what many of them in a row can cause.',
+      },
+    },
+    {
+      title: 'What brakes exist',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Large exchanges add some brakes. Some keep an insurance fund, money set aside to cover a forced close that fills worse than planned. Some build the mark price from several exchanges, so one odd trade cannot liquidate you. Brakes soften a fall, they do not remove it, and a real close can still fill worse than planned. Our practice market has no fund: it closes at the bankruptcy price, where the margin is all gone.',
+    },
+    {
+      title: 'Math: same fall, two sizes',
+      art: 'twoLeverageSizes',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Two traders each put $100 of margin in, one at 2x and one at 10x. The price falls 6%. As Lesson 17 showed, the same move costs a bigger position more.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Position at 2x', sum: '100 × 2 = 200' },
+          { label: 'Loss at 2x', sum: '200 × 0.06 = 12' },
+          { label: 'Position at 10x', sum: '100 × 10 = 1,000' },
+          { label: 'Loss at 10x', sum: '1,000 × 0.06 = 60' },
+          { label: 'Share of margin at 10x', sum: '60 ÷ 100 = 0.6' },
+        ],
+        answer:
+          'The 2x trader loses **$12**. The 10x trader loses **$60**, 60% of the margin, and is not far from the line. Fees are left out.',
+      },
+    },
+    {
+      title: 'What you control',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'You cannot steer the market, but you can set four things: your size, your leverage, a stop and your plan. Lower leverage puts the liquidation price further away. A stop, as in Lesson 17, set well inside that price, lets you choose the exit; in a fast fall it can still fill worse. Read your plan before you click. Above 1x, the order form shows the estimated liquidation price. This is about limits, not a forecast.',
+    },
+    {
+      title: 'Buy or sell: the rule says exit',
+      quiz: {
+        format: 'buy-sell',
+        plan: 'Zoe holds a long. Her plan says: sell if a daily close is below $21,000. The chart stops at the close of 16 June 2022: $20,385.',
+        question: 'What does her plan say to do?',
+        options: ['Buy', 'Sell'],
+        correct: 1,
+        explain:
+          'The close is below her line, so her rule says to leave. She follows the rule she wrote, not a guess about what comes next. Her plan was made before the fall, when she could think clearly.',
+        chart: ZOE_EXIT_2022,
+      },
+    },
+  ],
+  // Your call, after the last card: everyone is long
+  moment: {
+    context:
+      'Your plan says: a small position at 5x, with a stop. Posts everywhere say everyone is long and the price must rise. A friend says: “Go to 10x, or drop the stop so a dip cannot hit it.”',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Keep the size and the stop your plan set',
+      'Go to 10x: everyone is long, so it will not fall',
+      'Drop the stop so a dip cannot hit it',
+    ],
+    correct: 0,
+    explain:
+      'A crowd that is all on one side is what a chain feeds on, and nobody knows when it ends. Higher leverage moves the liquidation price closer, and with no stop the liquidation line is your only exit. The honest answer is the plan you made, not a guess about the crowd.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of a leveraged trade you might take. How far could the price fall before it is closed for you, and where would your stop sit?',
+  canDo: [],
+  recap: {
+    title: 'When selling feeds selling',
+    points: [
+      { text: 'A big position on a small margin can be closed for you.' },
+      { text: 'A forced sell can push the price down.' },
+      { text: 'One fall can feed the next.' },
+      { text: 'Size, leverage and a stop are yours to set.' },
+    ],
+    highlight: {
+      text: 'You can now explain how a liquidation works and what lowers the chance of one. Next up: the chapter 5 checkpoint.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 21 — A trigger, not a price (chapter 6, 2026-12-19) ──────────────
+// Fact-checked text note 84 (outline notes 59 with the changes of note 62). Owns the stop order, its
+// trigger and "a stop is not a promise". One made-up coin, SunCoin at 80.00; the one real figure set
+// is Bybit's BTCUSDT perpetual hour of 8 Nov 2022, 19:00 UTC (open 18,591.5, high 18,712.5, low 16,800,
+// close 18,250.5; v5 kline, fetched 2026-12-19), drawn as `gapCandle` because the lesson charts read
+// daily candles only. No practice offer yet: the draft's `practice-stop-loss` tour is not built, so
+// card 19 (Try it) is left out and the lesson is complete without it. Stop-limit is named once (card
+// 17) and is never a choice; no trailing stop, partial fill or time in force.
+
+const lessonStopOrders: Lesson = {
+  id: 'lesson-stop-orders',
+  number: 21,
+  title: 'A trigger, not a price',
+  stage: 'Order types',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekStops',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What a stop price is',
+        'How a stop-loss limits a loss',
+        'Why the price you get can differ from the stop',
+        'Where to find a stop-loss here',
+      ],
+    },
+    {
+      title: 'A plan for when you are away',
+      art: 'stopNight',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Zoe, from Lesson 17, holds a coin and goes to sleep. Overnight the price slides, and she is not there to sell. Nobody can watch a screen all night. So traders use an order that waits for them and acts when the price reaches a level they chose in advance. That order is the subject of this lesson, and it comes with one big catch.',
+    },
+    {
+      title: 'The stop price is a trigger',
+      art: 'stopTrigger',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A [[stop order|stop-order]] waits until the last price reaches a level you pick, its [[trigger price|trigger-price]]. Until then, nothing happens. Then it wakes and goes to the market. The stop price is not the price you get. It only says when the order starts.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as an alarm clock for your order. It rings only at the time you set. Where it stops matching: an alarm rings at a time. A stop wakes at a price.',
+      },
+    },
+    {
+      title: 'A stop turns into a market order',
+      art: 'stopToMarket',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'A plain stop order, when it wakes, becomes a market order, as in Lesson 13: it trades at once, at the best price on offer then. So a stop has no price of its own to give you, only a trigger. A stop sell at 76.00 wakes when the price falls to 76.00. It then sells at the best bid, usually near 76.00, often a little below.',
+    },
+    {
+      title: 'Does it wake up?',
+      quiz: {
+        question:
+          'SunCoin trades at 80.00. You set a stop sell at 76.00. The last price falls to 76.50. What happens?',
+        options: [
+          'It has already sold, because 76.50 is close to 76.00',
+          'Nothing yet: the price has not reached 76.00',
+          'It sells at 76.50, the last price',
+          'It cancels itself, because the price moved',
+        ],
+        correct: 1,
+        explain:
+          'A stop wakes only when the last price reaches its trigger. 76.50 is above 76.00, so it still waits. It does not sell early because the price is close, and it does not cancel when the price moves.',
+      },
+    },
+    {
+      title: 'Stop-loss: the one you will use most',
+      art: 'stopLossLine',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Lesson 17 met the [[stop-loss|stop-loss]]. It is a stop order that sells for you when the price falls to a level below today’s price. You hold a coin, you fear a fall, so you set a sell lower down. If the price never falls to it, the stop never acts, and the coin stays yours. It limits a loss. It does not remove one.',
+    },
+    {
+      title: 'Where to find it here',
+      art: 'stopWhere',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'On Spot, a buy has an Exits section: switch on Enable stop loss and type a price. For coins you already hold, the TP/SL button (Take profit / Stop loss) in your Assets list opens a Stop loss, price field. While the stop waits, those coins are locked, and a sell of them is refused (“Not enough BTC available…”, with the coin you hold). The Stop tab is on USDT Perpetual only.',
+    },
+    {
+      title: 'Math: where a 5% stop sits',
+      art: 'stopLossLine',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Let us place a stop 5% under SunCoin at 80.00.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: '5% as a number', sum: '5 ÷ 100 = 0.05' },
+          { label: 'Drop in price', sum: '80.00 × 0.05 = 4.00' },
+          { label: 'Stop price', sum: '80.00 − 4.00 = 76.00' },
+        ],
+        answer: 'The stop sell sits at **76.00**, which is **4.00** under the price.',
+      },
+    },
+    {
+      title: 'Which side of the price?',
+      quiz: {
+        context:
+          'You bought SunCoin at 80.00 and want to limit a fall. Your stop-loss waits at 76.00.',
+        question: 'Does the stop buy or sell?',
+        options: ['Buy', 'Sell'],
+        correct: 1,
+        explain:
+          'A stop-loss protects a coin you hold, so it sells. It waits below the price and wakes when the price falls to it. A stop buy waits above the price. That is a different job, and here it lives on Perpetual only.',
+      },
+    },
+    {
+      title: 'Limit against stop',
+      art: 'limitVsStop',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'A limit order, from Lesson 13, waits for a better price: a buy below the price, a sell above it. A stop order waits for a worse one: a stop sell below the price. A limit is about the price you get. A stop is about the moment you act. A stop buy waits above the price and buys if it rises to it (Perpetual only). A limit may never fill; a woken stop trades at once.',
+    },
+    {
+      title: 'Match: the order for the job',
+      quiz: {
+        format: 'match',
+        question: 'Match each wish to the order that fits it.',
+        pairs: [
+          { term: 'Buy SunCoin now, whatever the price', meaning: 'Market order' },
+          { term: 'Buy only if SunCoin is 78.00 or lower', meaning: 'Limit order' },
+          { term: 'Sell if SunCoin falls to 76.00', meaning: 'Stop sell' },
+          { term: 'Buy if SunCoin rises to 84.00', meaning: 'Stop buy (Perpetual only)' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A market order wants speed. A limit order wants a price. A stop sell waits for a fall, and a stop buy waits for a rise. On Spot you set a stop sell with the Stop loss field. A stop buy needs the Perpetual Stop tab.',
+      },
+    },
+    {
+      title: 'A stop is not a promise',
+      art: 'stopGap',
+      presenter: { who: 'tock', mood: 'worried', pose: 'point' },
+      text: 'A stop sets when your order wakes, not the price you get. After it wakes, it is a market order, and a market order takes what is on offer. Usually that is near the stop. In a fast move it can be further away. That is slippage, from Lesson 14, and a stop meets it most when prices move fast. Never think of a stop as a promised price.',
+    },
+    {
+      title: 'What our practice market does',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'When the last price reaches your stop, our practice market sells at the live bid, so the fill is usually a little below the stop. The spread from Lesson 12 is part of that gap. If the price jumps, the bid jumps too, so it can land well below.',
+    },
+    {
+      title: 'Why can the fill be lower?',
+      quiz: {
+        question:
+          'A stop sell at 76.00 on a real exchange fills at 75.60. What is the most likely reason?',
+        options: [
+          'The stop price moved down while the order waited',
+          'Fees were taken out of the price',
+          'The price fell fast, so the sale met only lower bids',
+        ],
+        correct: 2,
+        explain:
+          'A woken stop is a market order. If the price falls fast, there may be few buyers at 76.00, so the sale uses lower bids. A thin book or a delay can do the same. Fees are a separate charge, not a change to the fill price.',
+      },
+    },
+    {
+      title: 'Math: a real-exchange case',
+      art: 'stopGap',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'A made-up case on a real exchange in a fast fall. You hold 2.5 SunCoin, worth 200 at 80.00. Your stop sell is at 76.00, but the price drops so fast that it fills at 75.60. Fees left out to keep it clear.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Planned sale', sum: '2.5 × 76.00 = 190.00' },
+          { label: 'Actual sale', sum: '2.5 × 75.60 = 189.00' },
+          { label: 'Gap', sum: '190.00 − 189.00 = 1.00' },
+        ],
+        answer:
+          'The stop gave **1.00** less than planned (0.40 a coin), before fees. Plan for that, not only for the stop price.',
+      },
+    },
+    {
+      title: 'A jump past the stop',
+      art: 'gapCandle',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'In one hour, Bitcoin’s price on Bybit’s perpetual chart fell almost 10%. It was 19:00 UTC on 8 November 2022, the day FTX, a large exchange, stopped processing withdrawals. The hour opened at 18,591.5, fell as low as 16,800 and closed at 18,250.5. A stop sell at 18,000 would have woken in that hour, and a market sale in a fall this quick could land well under it.',
+    },
+    {
+      title: 'The other kind: stop-limit',
+      art: 'stopLimitFork',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Real exchanges also offer a [[stop-limit|stop-limit]] order. When its trigger is reached, it places a limit order instead of a market one. You get your price or better, but if the price jumps past it, the order may never fill, and you stay in the trade. It is a trade-off, not a fix. You cannot place a stop-limit here.',
+    },
+  ],
+  // Your call, after the last card: the night ahead
+  moment: {
+    context:
+      'Your plan says: every trade gets an exit before you buy, and you risk at most $10. Your plan puts the exit 5% under your entry. You hold SunCoin and will sleep eight hours.',
+    question: 'What do you do?',
+    presenter: { who: 'tick', mood: 'thinking' },
+    options: [
+      'Set a stop-loss at the level your plan gave you',
+      'Sell part of it and set no exit on the rest',
+      'Set a stop just a few cents under the price, so it cannot lose much',
+    ],
+    correct: 0,
+    explain:
+      'The plan asks for an exit, and a stop-loss is an exit that works while you sleep. It can fill a little worse than its price, so the plan leaves room for that. Selling part cuts the risk but leaves the rest with no exit. A stop only cents away wakes on the smallest dip, and it is not the level your plan gave you.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of a coin you might hold overnight. Where would your stop sit, and how much worse could it fill?',
+  canDo: [],
+  recap: {
+    title: 'A trigger, not a price',
+    points: [
+      { text: 'A stop price is a trigger, not the price you get.' },
+      { text: 'A stop-loss is a waiting sell below the price.' },
+      { text: 'The fill can differ from the stop, most in a fast fall.' },
+      { text: 'The Stop tab is on Perpetual. Spot uses the Stop loss field.' },
+    ],
+    highlight: {
+      text: 'You can now place a stop-loss and say what it does and does not promise. Next up: Lesson 22.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 22 — In, out with a gain, out with a loss (chapter 6, 2026-12-19) ───
+// Fact-checked text note 85 (outline notes 59 with the changes of note 62). Owns the three order
+// decisions, take-profit, reward against risk, the linked pair (OCO) and stale orders. Sizing is
+// Lesson 17's: one callback card, no sum. One made-up coin, SunCoin at 80.00 (Lessons 21 and 23).
+// No practice offer yet: the draft's `practice-plan` tour is not built, so card 17 (Try it) is left
+// out and the lesson is complete without it. No real candles, so no market data.
+
+const lessonOrderPlan: Lesson = {
+  id: 'lesson-order-plan',
+  number: 22,
+  title: 'In, out with a gain, out with a loss',
+  stage: 'Order types',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekOrderPlan',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'The three decisions of a plan',
+        'Is the trade worth the risk',
+        'How take-profit and stop-loss work together',
+        'Placing a plan in one go',
+      ],
+    },
+    {
+      title: 'Three decisions before you click',
+      art: 'planThree',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Zoe wants to buy 2.5 SunCoin at a made-up price of 80.00. Before she clicks, she writes a note with three decisions. In: how she gets in, with a market order or with a lower limit order from Lesson 13, which may never fill. Out up: where she sells if the price rises. Out down: where she sells if it falls. A note with only the first line is not yet a plan.',
+    },
+    {
+      title: 'The way out up: take-profit',
+      art: 'takeProfitLine',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'The second decision is the way out upward. A [[take-profit|take-profit]] is an order that sells your coins when the price rises to a level you pick. Zoe sets hers at 88.00, above her 80.00 entry. It turns a hoped-for gain into a choice made in advance. Here it sells at the live bid once the price reaches the level, so the fill can differ a little from 88.00.',
+    },
+    {
+      title: 'The way out down: stop-loss',
+      art: 'stopLossLine',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'The third decision is the way out downward. From Lesson 21, and Lesson 17 before it: a [[stop-loss|stop-loss]] is a waiting sell below the price, a kind of [[stop order|stop-order]]. Its price is a trigger, not a promised fill. Zoe sets hers at 76.00, 4.00 under her entry. It is the loss she decided to accept, written down before the trade.',
+    },
+    {
+      title: 'How much to buy',
+      art: 'sizeFromRisk',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'How much does Zoe buy? Lesson 17 gave the rule: size is the loss you accept divided by the stop distance. Zoe accepts 10, and her stop is 4 under, so 10 ÷ 4 = 2.5 coins. A wider stop means a smaller size. Type an amount and both exit prices, and the order form shows an estimated result under each exit, so you can check the size against the loss you accept. Those estimates leave fees out.',
+    },
+    {
+      title: 'Put the plan in order',
+      quiz: {
+        format: 'order',
+        question: 'Zoe builds her plan. Drag the steps into the order she does them.',
+        steps: [
+          'Pick the way in',
+          'Set the stop-loss',
+          'Work out the amount',
+          'Set the take-profit, read the estimates',
+          'Place the order',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The way in comes first, because the stop is measured from the entry. The stop comes before the amount, because size is the loss you accept divided by the stop distance (Lesson 17). The estimates need an amount, so the target is set after it and read against it. The order button is the last step: nothing is placed until every part is set.',
+      },
+    },
+    {
+      title: 'Reward against risk',
+      art: 'rewardRisk',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'A plan with both exits can still be a poor trade. Compare the gap from entry to target with the gap from entry to stop: the gain you hope for against the loss you accept. That is [[reward against risk|risk-reward]]. Twice as far is “2 to 1”; closer is “1 to 2”. Sites write it both ways; here the reward comes first. A 1 to 2 plan must win more often than it loses to break even.',
+    },
+    {
+      title: 'Math: 2 to 1',
+      art: 'rewardRisk',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Let us measure Zoe’s plan: entry 80.00, stop 76.00, target 88.00. Fees left out.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Gap to the stop', sum: '80.00 − 76.00 = 4.00' },
+          { label: 'Gap to the target', sum: '88.00 − 80.00 = 8.00' },
+          { label: 'Reward per 1 of risk', sum: '8.00 ÷ 4.00 = 2' },
+          { label: 'Risk on 2.5 coins', sum: '4.00 × 2.5 = 10.00' },
+          { label: 'Gain on 2.5 coins', sum: '8.00 × 2.5 = 20.00' },
+        ],
+        answer:
+          'The plan is **2 to 1**: it aims to gain **$20** for each **$10** it risks, before fees.',
+      },
+    },
+    {
+      title: 'Is it worth it?',
+      quiz: {
+        question: 'A plan risks 4.00 a coin and aims to gain 2.00 a coin. What does that tell you?',
+        options: [
+          'It pays 2 for every 1 it risks',
+          'It aims for half of what it risks, so it must win more often than it loses to break even',
+          'It is safe, because the target is close',
+          'It does not need a stop-loss',
+        ],
+        correct: 1,
+        explain:
+          'The target is 2.00 away and the stop is 4.00 away, so the plan is 1 to 2: 2.00 ÷ 4.00 = 0.5. A plan like that has to win more often than it loses to break even: two times in three, before fees. A close target is not a safe one, and every plan needs its stop. A farther target (Zoe’s 2 to 1) needs fewer wins to pay, but it still loses money if the price rarely gets there.',
+      },
+    },
+    {
+      title: 'Two exits, one coin',
+      art: 'exitPair',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Zoe’s two exits are placed together as [[linked exits|oco-pair]], called OCO: one cancels the other. If the target sells her coins, the stop is cancelled. If the stop sells them, the target is cancelled. Only one can ever fire.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as one parcel and two doors. The first door to open gets the parcel, and the other is bolted. Where it stops matching: a courier picks the door, here the price does.',
+      },
+    },
+    {
+      title: 'Our exits attach to the buy',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'On our Spot form, open Exits on a buy. It has a Take profit and a Stop loss field. When the buy fills, they become two waiting sells that share one lock on the bought coins. Orders lists them as two rows, and Assets shows the coins as locked. A limit buy with exits attaches them when it fills. Many large exchanges attach exits to the entry too, some only to a limit order. Not all do.',
+    },
+    {
+      title: 'Which exit fired?',
+      quiz: {
+        question:
+          'Zoe’s pair is waiting: a target at 88.00 and a stop at 76.00. The price rises to 88.00 and the target sells her coins. What happens to the stop?',
+        options: [
+          'It is cancelled, because the pair is linked and the coins are gone',
+          'It keeps waiting at 76.00',
+          'It sells too, so she loses as well',
+          'It moves up to 88.00',
+        ],
+        correct: 0,
+        explain:
+          'The two exits share one set of coins. Once one sells them, the other has nothing to sell, so it is cancelled. The same holds the other way: if the stop fires, the target is cancelled. A pair never sells the same coins twice.',
+      },
+    },
+    {
+      title: 'Exits cover all the coins they lock',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A pair sells every coin it locks, never part of them. On a buy, the Exits fields cover the whole purchase, so half at 88.00 is not offered there. On coins you hold, TP/SL in Assets asks for an amount, so a pair can cover only part. The locked coins are kept for the exits, so you cannot sell them by hand until the pair fires or you cancel both orders.',
+    },
+    {
+      title: 'A waiting order does not retire',
+      art: 'staleOrder',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A waiting order stays until it fills or you cancel it, as Lesson 13 said. A pair of exits does the same. Weeks later the market may have moved: a target far out of reach, a stop far below the price, coins tied up for a plan you dropped. Open the Orders tab now and then. Keep the plan, or cancel both waiting sells to free the coins.',
+    },
+    {
+      title: 'Pick three: the note has',
+      quiz: {
+        format: 'pick',
+        question: 'Which three decisions belong on Zoe’s note before she clicks? Pick three.',
+        tiles: [
+          { label: 'You are sure the price will go up', icon: 'lightning', right: false },
+          { label: 'You know how you get in, market or limit', icon: 'pin', right: true },
+          { label: 'You have a price where you take the gain', icon: 'coins', right: true },
+          { label: 'You will pick the exit after you see how it goes', icon: 'calm', right: false },
+          { label: 'You will watch the screen all day', icon: 'eye', right: false },
+          { label: 'You have a price where you accept the loss', icon: 'note', right: true },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The note holds three decisions made before the click: the way in, the way out upward and the way out downward. Being sure, picking later and watching all day are hopes, not decisions. The amount follows from the stop (Lesson 17).',
+      },
+    },
+  ],
+  // Your call, after the stale-order card: the report is in 20 minutes
+  moment: {
+    context:
+      'Zoe holds her 2.5 SunCoin with the pair set: stop 76.00, target 88.00. A made-up report is due in 20 minutes, and the price may jump either way. She feels she should do something.',
+    question: 'What does she do?',
+    presenter: { who: 'tick', mood: 'thinking' },
+    options: [
+      'Move the stop far lower, so the report cannot reach it',
+      'Cancel both exits and watch the screen',
+      'Keep the plan as set',
+    ],
+    correct: 2,
+    explain:
+      'Waiting is a plan too. She set the exits when she was calm, for a moment like this, and her size came from the loss she accepts. Moving the stop lower raises that loss. Cancelling leaves her with no exit if the price falls. A fast jump can still fill the stop below 76.00 (Lesson 21), and her size already allows for that. Selling now would be a new plan, and the report is a bad time to make one.',
+  },
+  momentAfter: 13,
+  checks: [],
+  notePrompt:
+    'Think of a coin you might buy. Where do you get in, where do you take the gain, where do you accept the loss, and how far is the target compared with the stop?',
+  canDo: [],
+  recap: {
+    title: 'In, out with a gain, out with a loss',
+    points: [
+      { text: 'A plan has three decisions: in, out up, out down.' },
+      { text: 'Weigh the gap to the target against the gap to the stop.' },
+      { text: 'When one exit fires, the other is cancelled.' },
+      { text: 'Review a waiting order, do not forget it.' },
+    ],
+    highlight: {
+      text: 'You can now write a trade as a plan and place it in one go. Next up: the chapter 6 checkpoint.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 23 — Several trades, one account (chapter 7, 2026-12-19) ─────────
+// Fact-checked text note 92 (outline notes 60 with the changes of note 62; the outline renamed the old
+// `lesson-risk-per-trade` to `lesson-total-exposure`). Owns total exposure, the ceiling, and leverage
+// against the stop. Sizing is Lesson 17's (callback only). One made-up coin, SunCoin at 80.00, and
+// Zoe's $2,000 practice account (Lesson 4), as in Lessons 21 and 22. No real candle, so no chart. No
+// practice offer: no perpetual stop practice is built. Cards 10 and 11 say "isolated margin": our
+// practice account starts in cross margin (Lesson 20), where the line sits further out, so a stop
+// before the isolated line is before the cross line too. Card 10 says where the form shows the line.
+
+const lessonTotalExposure: Lesson = {
+  id: 'lesson-total-exposure',
+  number: 23,
+  title: 'Several trades, one account',
+  stage: 'Risk and your account',
+  minutes: 8,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekExposure',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'How open trades add up',
+        'How much of the account is at risk at once',
+        'Where leverage meets the stop',
+        'What to do when it is too much',
+      ],
+    },
+    {
+      title: 'Three trades, one account',
+      art: 'threeTrades',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Zoe has $2,000 in her practice account. By her 1% habit from Lesson 17, each trade risks $20 if its stop is hit. Today she has three trades open, one in each of three coins. Each one is small and follows her habit. Yet the account does not feel each trade alone. It feels all three at once. So one question matters now: how much can she lose if all three go wrong?',
+    },
+    {
+      title: 'Add the risks',
+      art: 'threeTrades',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Your [[total exposure|total-exposure]] is the loss you would take if every open trade hit its stop: the sum of what each trade risks. Some places use “exposure” for the full value of the positions. Here it means the loss at stake.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a bag you fill: each trade drops in a stone, and the bag has a weight limit. Where it stops matching: a stone is the loss a trade could cost, not what you put in.',
+      },
+    },
+    {
+      title: 'Math: total at risk',
+      art: 'threeTrades',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Zoe has three trades open, $20 at risk in each, on a $2,000 account. Fees left out.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Total at risk', sum: '3 × 20 = 60' },
+          { label: 'Share of the account', sum: '60 ÷ 2,000 = 0.03' },
+        ],
+        answer:
+          'Her total risk is **$60**, which is **3%** of the account, three times what any one trade risks.',
+      },
+    },
+    {
+      title: 'What is your total risk?',
+      quiz: {
+        question:
+          'Four trades are open on a $1,500 account. Each risks $15. What is the total at risk?',
+        options: [
+          '$15, which is 1% of the account',
+          '$1,500, the whole account',
+          '$60, which is 4% of the account',
+          '$60, which is 40% of the account',
+        ],
+        correct: 2,
+        explain:
+          'Add the four risks: 4 × 15 = 60. Then compare it with the account: 60 ÷ 1,500 = 0.04, so 4%. Each trade is only 1%, but all four together are four times that. The whole account is not at risk, only the loss the four stops allow.',
+      },
+    },
+    {
+      title: 'When they lose together',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Zoe’s three coins are not three separate bets. Coins often move together, as Lesson 4 said, and spreading over many coins does not help when the whole market falls (Lesson 16). So one rough day can hit all three stops. Then the $60 is not a worst case she can ignore: it is what that day costs. Lesson 25 shows how to see such trades as one bet. For now, add them up.',
+    },
+    {
+      title: 'A ceiling for the account',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Many traders pick a ceiling for their total at risk: the most they allow across all open trades at once. A few percent of the account is a common choice, often 3% to 6%. It is a rule of thumb, not advice. The right number is the loss you could take without changing how you trade. Zoe picks 5%, $100: room for two more trades like hers. If the total goes over, cut a trade or lower a size.',
+    },
+    {
+      title: 'Put the steps in order',
+      quiz: {
+        format: 'order',
+        question: 'Zoe checks her account. Drag the steps into the order she does them.',
+        steps: [
+          'List your open trades',
+          'Add up what each one risks',
+          'Compare the total with your ceiling',
+          'If it is over, cut a trade or its size',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'You need the list before you can add. You need the total before you can compare it. And the cut comes last, because you only cut when the total is over the ceiling.',
+      },
+    },
+    {
+      title: 'Leverage does not set your risk',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Lesson 20 showed that leverage sets how much cash a position locks, the margin. It does not set the loss. The stop and the size do, as Lesson 17 said. Take Zoe’s $20 risk and a stop 5% below the entry: her size is $20 ÷ 5% = $400. At 10x it locks about $40 of margin. At 2x it locks about $200. If the stop is hit, both lose about $20, fees aside.',
+    },
+    {
+      title: 'The stop must come first',
+      art: 'liqBeyondStop',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'The stop must sit between your entry and the [[liquidation price|liquidation]] (Lesson 20). Leverage moves that price: at 10x, a fall of about 10% uses up the margin. A stop below that line never gets to act, because the exchange closes the position first. The order form shows this line as Est. liq. price; in cross margin, our default, it is an account-wide estimate that usually sits further out. A stop is not a promise (Lesson 21), so leave room.',
+    },
+    {
+      title: 'Math: is the liquidation past the stop?',
+      art: 'liqBeyondStop',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Zoe goes long SunCoin at 80.00 with 10x, in isolated margin. Where does the exchange close her, about? Fees left out.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Fall to use the margin', sum: '1 ÷ 10 = 0.1' },
+          { label: 'Fall in price', sum: '80.00 × 0.1 = 8.00' },
+          { label: 'Liquidation price, about', sum: '80.00 − 8.00 = 72.00' },
+        ],
+        answer:
+          'At 10x the liquidation price is about **72.00**, and the real line is a little closer to 80.00, because the exchange keeps a small safety margin. A stop at **76.00** sits before it. A stop at **70.00** sits after it: the position would be closed first.',
+      },
+    },
+    {
+      title: 'Which stop is safe at 10x?',
+      quiz: {
+        question:
+          'Zoe’s 10x long on SunCoin is at 80.00, liquidation about 72.00. Which stop sits on the safe side?',
+        options: ['76.00', '72.00', '70.00', '65.00'],
+        correct: 0,
+        explain:
+          'A stop only helps if the price reaches it before the liquidation price. 76.00 is above 72.00, so a fall hits the stop first. 72.00 sits right on the line, and the real line is a little above it, so the position is closed first. 70.00 and 65.00 are further below: the position is closed before they matter.',
+      },
+    },
+    {
+      title: 'Match: four words',
+      quiz: {
+        format: 'match',
+        question: 'Match each word with its meaning.',
+        pairs: [
+          {
+            term: 'Total exposure',
+            meaning: 'The loss at stake if all open trades hit their stops',
+          },
+          { term: 'Ceiling', meaning: 'The most total risk you allow yourself' },
+          { term: 'Stop', meaning: 'An order that closes the trade at a level you pick' },
+          {
+            term: 'Liquidation price',
+            meaning: 'The level where the exchange closes a leveraged position',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Total exposure is the sum of the risks. The ceiling is the limit you set for that sum. The stop is the exit you choose; the liquidation price is the exit the exchange forces on you if yours comes too late.',
+      },
+    },
+  ],
+  // Your call, after the last card: a trade idea that feels very sure
+  moment: {
+    context:
+      'Zoe has three trades open: $60 at risk, 3%. Her ceiling is 5%, $100. She sees a trade idea that feels very sure and thinks of risking 10% of the account, $200, on it “just this once”. (A made-up coin, no real signal.)',
+    question: 'What does she do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Risk 10% on it, because the feeling is strong',
+      'Take it at 1% by her habit: the total becomes $80, under her ceiling',
+      'Take it with no stop, so a dip cannot hit it',
+    ],
+    correct: 1,
+    explain:
+      'A strong feeling is not a plan. At 10% the total would be $260, 13% of the account, far over her 5% ceiling. At 1% the total is $80, 4%. And with no stop, nothing ends the trade except her own watching or the liquidation price. Her 1% habit from Lesson 17 exists for the moment she feels sure.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of the trades you might hold at once. What would each risk, what is your ceiling for the total, and does each stop sit before its liquidation price?',
+  canDo: [],
+  recap: {
+    title: 'Several trades, one account',
+    points: [
+      { text: 'Open trades add up: total at risk is the sum of each risk.' },
+      { text: 'Keep the total under a ceiling you set.' },
+      { text: 'Leverage sets the margin, not the loss: the stop and the size do.' },
+      { text: 'The stop must sit before the liquidation price.' },
+    ],
+    highlight: {
+      text: 'You can now count the risk of your whole account, not one trade. Next up: Lesson 24.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 24 — Wild coins, smaller bets (chapter 7, 2026-12-19) ────────────
+// Fact-checked text note 93 (outline notes 60 with the changes of note 62). Starts from Lesson 19's
+// daily range and teaches only the new step: average it, put the stop past it, size from the gap
+// (Lesson 17's rule, a callback). Two made-up coins at 100 (CalmCoin, StormCoin); Bitcoin's real daily
+// ranges on Bybit spot (14 full UTC days, 5 to 18 December 2026, re-read from the public API on
+// 2026-12-19: mean 6.2% of the close, 2.8% to 11.8%; 11 to 13 December mean 3.2%, 14 to 18 December
+// mean 5.9%) are drawn pictures, not a chart. No practice offer: no tour fits (practice tour pending).
+
+const lessonVolatilitySizing: Lesson = {
+  id: 'lesson-volatility-sizing',
+  number: 24,
+  title: 'Wild coins, smaller bets',
+  stage: 'Risk and your account',
+  minutes: 9,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekWildCoins',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'How much a coin usually swings',
+        'Where a sensible stop goes',
+        'Why a wild coin gets a smaller size',
+        'How to re-check as the swing changes',
+      ],
+    },
+    {
+      title: 'Two weeks, two coins',
+      art: 'rangeBand',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'In Lesson 19 you measured one day: the high minus the low. Now stretch it over two weeks. Here are two made-up coins, both at 100. CalmCoin’s daily ranges are short, about 3 from low to high. StormCoin’s are tall, about 9. Same price, same days, different swing. A range does not say which way a coin went, only how far it moved.',
+    },
+    {
+      title: 'The usual swing',
+      art: 'rangeBand',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Add up the last 14 daily ranges and divide by 14. That is the [[average range|average-range]]: how far a coin usually moves in a day. It is built from the [[daily range|daily-range]] of Lesson 19. It is a usual swing, not a limit. For Bitcoin over two weeks in December 2026, the daily range averaged about 6% of the price, yet single days ran from about 3% to about 12%.',
+    },
+    {
+      title: 'Which coin swings more?',
+      quiz: {
+        question:
+          'Two made-up coins both trade at 100. Over two weeks, A’s daily ranges are mostly between 2 and 4. B’s are mostly between 7 and 11. Which coin usually swings more?',
+        options: [
+          'Coin B',
+          'Coin A, because its price is lower',
+          'Neither, because both trade at 100',
+          'It cannot be told without knowing which way each went',
+        ],
+        correct: 0,
+        explain:
+          'The range is the high minus the low, so a taller band means a wider swing. B’s ranges are about three times A’s. The price being the same does not make the swings equal, and the range ignores direction on purpose.',
+      },
+    },
+    {
+      title: 'A stop beyond the usual swing',
+      art: 'stopNoise',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 17, a [[stop-loss|stop-loss]] sits below your entry. Put it past the coin’s usual swing, so an ordinary day does not reach it. CalmCoin averages about 3, so a stop 4 away is a start. StormCoin averages about 9, so it needs one about 12 away.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a sandcastle built above the tide mark. Build inside the usual tide and the first wave takes it. Where it stops matching: tides keep a timetable, prices do not.',
+      },
+    },
+    {
+      title: 'Too tight, too wide',
+      art: 'stopNoise',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Too tight: a stop inside the usual swing is hit by an ordinary day. You leave on a normal day and pay costs each time (Lesson 19). Too wide: every coin risks more, so your size has to shrink. Past the swing is no guarantee: a wider day can still reach it, and a quick move can fill below your stop (Lesson 21). With leverage, the stop must still sit before the liquidation price (Lesson 23).',
+    },
+    {
+      title: 'Which stop fits this coin?',
+      quiz: {
+        question:
+          'You plan to buy StormCoin at 100. Its average daily range is about 9. Where does a sensible stop go?',
+        options: ['97, 3 below', '95, 5 below', '88, 12 below', '40, 60 below'],
+        correct: 2,
+        explain:
+          'A stop at 97 or 95 sits inside a usual day of 9, so ordinary movement is likely to hit it. 88 is past the usual swing. 40 is so far that a stop hit would cost 60 a coin, and Lesson 17’s rule would leave you almost no coins. Past the usual swing, but not absurdly far.',
+      },
+    },
+    {
+      title: 'Same risk, different size',
+      art: 'twoCoinSizes',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Lesson 17’s rule: size is the loss you accept divided by the stop distance. Here the gap is in dollars a coin, so the answer is coins. Take $20 of risk on each coin, both at 100. CalmCoin’s stop is 4 away, StormCoin’s 12. The wider gap splits the same $20 into fewer coins. The wilder coin gets the smaller position, and a stop hit costs about $20 on either, before fees and any fill below the stop.',
+    },
+    {
+      title: 'Math: the two sizes',
+      art: 'twoCoinSizes',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Both coins are bought at 100 with a stop below, risking $20. Fees left out.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'CalmCoin gap', sum: '100 − 96 = 4' },
+          { label: 'CalmCoin coins', sum: '20 ÷ 4 = 5' },
+          { label: 'CalmCoin money put in', sum: '5 × 100 = 500' },
+          { label: 'StormCoin gap', sum: '100 − 88 = 12' },
+          { label: 'StormCoin coins', sum: '20 ÷ 12 ≈ 1.67' },
+          { label: 'StormCoin money put in', sum: '1.67 × 100 ≈ 167' },
+        ],
+        answer:
+          'CalmCoin: **5 coins**, about **$500**. StormCoin: about **1.67 coins**, about **$167**. The same $20 is at risk, with about a third of the size.',
+      },
+    },
+    {
+      title: 'Put the steps in order',
+      quiz: {
+        format: 'order',
+        question: 'Drag the steps into the order you do them.',
+        steps: [
+          'Average the daily range over about two weeks',
+          'Put the stop past that average',
+          'Find the gap from entry to stop',
+          'Divide your dollar risk by the gap',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The stop is placed against the usual swing, so the average comes first. The gap cannot be read before the stop exists, and the size is the last step because it is the dollar risk divided by that gap (Lesson 17).',
+      },
+    },
+    {
+      title: 'The range changes',
+      art: 'quietThenWild',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A coin’s swing changes, and so does its average. Bitcoin, 11 to 13 December 2026 (a Friday and a weekend, often quieter): ranges of 3.9%, 2.9% and 2.8% of the price, about 3.2% on average. From Monday 14 to Friday 18: 6.5%, 5.7%, 6.2%, 5.9% and 5.3%, about 5.9%. A stop sized for the quiet days would sit inside the new swing. Measure again now and then, for example every week, or after a few unusually calm or wild days.',
+    },
+    {
+      title: 'Match: coin type, what you do',
+      quiz: {
+        format: 'match',
+        question: 'Match each coin to what you do.',
+        pairs: [
+          {
+            term: 'Quiet for weeks, then wild',
+            meaning: 'Measure again and resize',
+          },
+          {
+            term: 'Calm coin, short daily ranges',
+            meaning: 'A closer stop, so a larger size for the same $20',
+          },
+          {
+            term: 'Climbing day after day',
+            meaning: 'Measure the range, not the direction',
+          },
+          {
+            term: 'Wild coin, tall daily ranges',
+            meaning: 'A farther stop, so a smaller size',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The stop follows the usual swing, and the size follows the stop (Lesson 17). A coin whose swing changes needs a new measure. A steady climb says nothing about the swing: the range still counts, and the direction does not set the stop.',
+      },
+    },
+    {
+      title: 'A tight stop with a big size',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'A tempting pair: a tight stop, because it risks little a coin, and a big size to make it count. Say StormCoin at 100, stop 98, $20 risk: that allows 10 coins, a $1,000 position. But the usual day there is about 9, so the stop is inside the usual swing and gets hit often. Ten hits cost $200, plus about $2 in fees each time.',
+    },
+    {
+      title: 'Widen it, then what?',
+      quiz: {
+        question:
+          'A trader risks $20 with a stop 4 away and 5 coins. The stop keeps being hit, so she moves it to 10 away. How many coins keep her loss at $20?',
+        options: [
+          '5 coins, the same as before',
+          '2 coins',
+          '10 coins, to make up for the wider stop',
+          '1 coin',
+        ],
+        correct: 1,
+        explain:
+          'Size is the dollar risk divided by the gap: 20 ÷ 10 = 2 coins. Keeping 5 coins with a 10 gap would risk 50, two and a half times her plan. 10 coins would risk 100. One coin would risk only 10, safe but not her plan. Change the stop and the size together.',
+      },
+    },
+  ],
+  // Your call, after the last card: the stop that keeps hitting
+  moment: {
+    context:
+      'Mia buys StormCoin at 100 with a stop at 95 and 4 coins, risking about $20. Three days running the price dips past 95, her stop sells, and the price then climbs again. (Made-up coin and days.)',
+    question: 'What does she do?',
+    presenter: { who: 'tick', mood: 'thinking' },
+    options: [
+      'Take the stop off, so nothing sells',
+      'Move the stop to 88 and keep 4 coins',
+      'Move the stop to 88 and cut the size so the loss stays about $20',
+    ],
+    correct: 2,
+    explain:
+      'The dips fit a coin whose usual day is wide, so 95 was inside the usual swing. A farther stop is the fix, but with 4 coins at 88 she would risk 48, not 20. Cutting the size to match is Lesson 17’s rule. No stop leaves the loss open. Skipping the coin is the other honest choice: if the smaller size feels too small, the coin may not suit her plan. Three stops in a row also cost about $60 before fees.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of a coin you might trade. How far does it usually travel in a day, where would your stop go past that, and how many coins does your dollar risk allow?',
+  canDo: [],
+  recap: {
+    title: 'Wild coins, smaller bets',
+    points: [
+      { text: 'Coins swing by different amounts.' },
+      { text: 'Put the stop past the usual swing.' },
+      { text: 'A wilder coin gets a smaller size for the same dollar risk.' },
+      { text: 'Measure again as the swing changes.' },
+    ],
+    highlight: {
+      text: 'You can now size a trade for how wild the coin is. Next up: Lesson 25.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 25 — Many bets, one storm (chapter 7, 2026-12-19) ────────────────
+// Fact-checked text note 94 (outline notes 60 with the changes of note 62). Owns correlation, what a
+// stablecoin share does and does not do, correlated trades counting as one (Lesson 23's total), the
+// drift of a mix, and the brakes for a bad day and week. Sizing is Lesson 17's (callback only). The 50 / 30 /
+// 20 mix is made up (Zoe, $1,000); the red week is real: all nine of our markets, Bybit spot daily
+// closes, 29 July to 5 August 2024 (BTC −19.1% to LINK −29.9%), drawn to scale, not a chart. No practice
+// offer: no tour fits (practice tour pending). The two limits (2% a day, 4% a week) are "an example, not
+// advice": no source was found for them.
+
+const lessonSpreadRisk: Lesson = {
+  id: 'lesson-spread-risk',
+  number: 25,
+  title: 'Many bets, one storm',
+  stage: 'Risk and your account',
+  minutes: 9,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekSpreadRisk',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'Why coins often fall at the same time',
+        'How spreading risk really works',
+        'What a stablecoin share does for you',
+        'Limits for a bad week',
+      ],
+    },
+    {
+      title: 'One red week, nine coins',
+      art: 'sameWeek',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Look back at the week to 5 August 2024. In Lesson 1, Bitcoin fell about 19% and Solana about 29%. The picture shows all nine of our markets. Every one fell, from about 19% to about 30%. They did not fall by the same amount, but they fell the same way. Holding many coins that week still meant a loss on every one of them.',
+    },
+    {
+      title: 'Moving together',
+      art: 'togetherApart',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Two coins that tend to rise and fall at the same time are [[correlated|correlation]]. Lesson 16’s eggs in two baskets help when one basket breaks. Coins that move together break together.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as two boats tied to one rope. When one boat is pulled, the other is pulled too. Where it stops matching: a rope pulls both equally, while coins follow each other only roughly.',
+      },
+    },
+    {
+      title: 'Storms pull coins together',
+      art: 'sameWeek',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'On a calm day, coins often move for their own reasons. In a sell-off (many people selling at once, whatever they hold), coins that moved apart often move closer. Reports on past crypto falls found prices moving closer together. Often is not always, and the size of the effect changes with the period, so we give no figure.',
+    },
+    {
+      title: 'A stablecoin cushion',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A share in a [[stablecoin]] such as USDC lowers the swing of the whole mix, because it aims to stay at $1, its peg. It has its own risks (Lesson 6): USDC fell to about 87 cents for a weekend in March 2023. In our app the cushion also pays no interest. A bigger share means a smaller fall and a smaller gain. There is no right size.',
+    },
+    {
+      title: 'Which holding really spreads it?',
+      quiz: {
+        question:
+          'A storm hits the whole market. Zoe holds $1,000. Which mix gives her the most cushion?',
+        options: [
+          'Five different coins, $200 each',
+          'Ten different coins, $100 each',
+          'Five coins, each bought in a different week',
+          'Half in five coins, half in a stablecoin',
+        ],
+        correct: 3,
+        explain:
+          'A storm tends to pull many coins down together, so more coins alone do not remove the fall: the first three mixes can all drop at once. A share in a stablecoin is built to hold its price, so it should not take part in the fall, as long as it holds its peg (Lesson 6). A cushion is not a guarantee: it cuts the loss, it does not stop it.',
+      },
+    },
+    {
+      title: 'Match: kind of holding, how it behaves',
+      quiz: {
+        format: 'match',
+        question: 'Match each kind of holding with how it behaves.',
+        pairs: [
+          { term: 'A smaller coin', meaning: 'Often swings harder, up and down' },
+          { term: 'A stablecoin', meaning: 'Aims to hold about $1, and has its own risks' },
+          { term: 'A large coin', meaning: 'Swings, and usually falls in a market fall' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Smaller coins often swing more than larger ones (Lesson 1), and a large coin still usually falls in a market fall (Lesson 4). A stablecoin aims to stay at one dollar, and Lesson 6 showed it can slip off its peg.',
+      },
+    },
+    {
+      title: 'Math: a bad day for the mix',
+      art: 'mixBars',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Zoe’s $1,000 is 50% a large coin, 30% a smaller coin, 20% a stablecoin. On a bad day they fall 10%, 20% and 0%. Fees left out.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Large coin part', sum: '0.50 × 0.10 = 0.05' },
+          { label: 'Smaller coin part', sum: '0.30 × 0.20 = 0.06' },
+          { label: 'Stablecoin part', sum: '0.20 × 0 = 0' },
+          { label: 'Add the parts', sum: '0.05 + 0.06 + 0 = 0.11' },
+          { label: 'Loss in dollars', sum: '1,000 × 0.11 = 110' },
+        ],
+        answer:
+          'The mix lost **11%**, which is **$110**. Each coin counts by its share, so the plain average of the three moves (10%) is not the answer.',
+      },
+    },
+    {
+      title: 'What did the portfolio lose?',
+      quiz: {
+        question:
+          'Same mix, a different bad day. The large coin (50%) falls 10%, the smaller coin (30%) falls 30%, the stablecoin (20%) stays flat. What did the $1,000 lose?',
+        options: [
+          '13.3%, the plain average of 10%, 30% and 0%',
+          '14%, which is $140',
+          '30%, because the worst coin fell 30%',
+          '40%, the sum of 10% and 30%',
+        ],
+        correct: 1,
+        explain:
+          'Each move counts by its share: 0.50 × 0.10 = 0.05 and 0.30 × 0.30 = 0.09, so 0.05 + 0.09 + 0 = 0.14, or $140. The plain average ignores that the coins are held in different amounts. The worst coin is only 30% of the money, and the sum of the moves ignores the shares too.',
+      },
+    },
+    {
+      title: 'Moving together is one bet',
+      art: 'threeTrades',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Lesson 23 added up the risk of open trades. Say Zoe has three, each risking $20 (Lesson 17). If the coins move apart, one stop may be hit: $20 lost. If they fall together, all three can be hit in a day: $60, or a little more (Lesson 21). Lesson 23’s sum already counts all three. What this adds: coins that move together are one bet, not three small ones. Keep that $60 inside your ceiling.',
+    },
+    {
+      title: 'Pick the two that lower risk',
+      quiz: {
+        format: 'pick',
+        question: 'Which two choices cut what a market-wide fall can cost you? Pick two.',
+        tiles: [
+          {
+            label: 'Add a second coin that has risen with the first for weeks',
+            icon: 'link',
+            right: false,
+          },
+          { label: 'Keep part of the money in a stablecoin', icon: 'safe', right: true },
+          {
+            label: 'Keep each trade’s risk small',
+            icon: 'calm',
+            right: true,
+          },
+          {
+            label: 'Buy more of the coin that fell, so the average price drops',
+            icon: 'repeat',
+            right: false,
+          },
+          {
+            label: 'Put a bigger share in the smallest coin, since it swings most',
+            icon: 'lightning',
+            right: false,
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A stablecoin share holds back part of the money from the fall, and small risks keep one storm from taking more than you planned. A second coin that moves with the first adds a second bet on the same storm, buying more of what fell adds to the loss if the fall continues, and a bigger share in the smallest coin makes the swings bigger.',
+      },
+    },
+    {
+      title: 'The mix drifts',
+      art: 'driftPie',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Say the smaller coin doubles: $300 becomes $600. Zoe now holds $500, $600 and $200: $1,300. The smaller coin is about 46% of the money, not 30%, so one storm can hurt more. [[Rebalancing|rebalancing]] means selling some of what grew to bring the shares back. To bring it back to 30% of the $1,300, she sells $210 and keeps the cash. Our spot fee of 0.1% costs $0.21 on that sale. Selling a part is called trimming.',
+    },
+    {
+      title: 'Trim or hold?',
+      quiz: {
+        question: 'The smaller coin has doubled and is now about 46% of Zoe’s money. What is true?',
+        options: [
+          'Trimming costs a small fee on each trade, and holding leaves a bigger share at risk, so each is a choice',
+          'Trimming removes all her risk',
+          'She should hold, because the coin is winning',
+          'She should trim, because the app asks her to',
+        ],
+        correct: 0,
+        explain:
+          'Trading on spot costs the 0.1% fee, which is small but real, and a larger share in one coin means a bigger hit from its storm. Neither choice is a rule: the plan Zoe wrote decides, such as “I check the shares every month and trim past 40%”. Our app never closes a spot holding because a share grew.',
+      },
+    },
+    {
+      title: 'Brakes for a bad week',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A stop-loss limits one trade. A bad week needs its own limits: a loss for the day and for the week, written before you start. For example, 2% a day and 4% a week: an example, not advice. At the limit, stop and review. Our app will not stop you: the brake is your rule. Lesson 15 showed that a loss and the gain to repair it differ in size.',
+    },
+  ],
+  // Your call, after the last card: the urge to double up
+  moment: {
+    context:
+      'Lena, made up, lost 6% of her account this week on trades in coins that moved together. She feels the quickest way back is to double her size tomorrow.',
+    question: 'What does she do?',
+    presenter: { who: 'tick', mood: 'thinking' },
+    options: [
+      'Double her size, so one good day repairs the week',
+      'Switch to a wilder coin, so the gain comes faster',
+      'Stop trading, review the trades, and keep her size',
+      'Remove her stops so the trades have room',
+    ],
+    correct: 2,
+    explain:
+      'A bigger size makes the next loss bigger too, and a wilder coin or no stops does the same. A loss and the gain to repair it are not the same size (Lesson 15): after a 20% loss you need 25%. Hurry is when mistakes grow. Stopping to review is a plan, not a defeat. The risk per trade she set with Lesson 17 does not change because she is behind.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of the coins you hold or plan to trade. Which of them would fall together in a storm, and what limit for a bad day and a bad week will you write down?',
+  canDo: [],
+  recap: {
+    title: 'Many bets, one storm',
+    points: [
+      { text: 'Coins often fall together, most in a storm.' },
+      { text: 'A stablecoin share cushions, with its own risks.' },
+      { text: 'Coins that move together are one bet, not several.' },
+      { text: 'A bad week gets a brake, never a bigger bet.' },
+    ],
+    highlight: {
+      text: 'You can now tell how much spreading really protects, and write limits for a bad day and a bad week. Next up: the chapter check.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 26 — Four speeds of trading (chapter 8, 2026-12-19) ──────────────
+// Fact-checked text note 95 (outline notes 61 with the changes of note 62). Owns the four speeds by hold
+// time, the time-frame, what each costs and what grows with time. Sums are Lessons 13 and 19's (callbacks
+// only, no math card). The one real chart is Bitcoin spot daily, Bybit v5 kline fetched 2026-12-19 (UTC
+// days): the swing bought at the 22 Sep 2025 close 112,650.9 and sold at the 4 Oct 2025 close 122,397.8
+// (12 days, +8.65%), with the 25 Sep close at 108,986.7, 3.81% under the day before. Fees are the engine's
+// (`FEE_RATES`: spot 0.1%, perpetual maker 0.02% and taker 0.055%). No practice offer: the chapter has none.
+
+const SWING_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-10-06',
+  bars: 16,
+  markers: [],
+  label:
+    'Bitcoin spot daily candles from 21 September to 6 October 2025: a dip to 25 September, then a rise to 4 October.',
+  fallback: 'fourWindows',
+};
+
+const POSITION_VIEW: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-10-06',
+  bars: 180,
+  markers: [],
+  label:
+    'Bitcoin spot daily candles, about six months to 6 October 2025: the long view a position trader works from, one candle a day.',
+  fallback: 'fourWindows',
+};
+
+const SWING_VIEW: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-10-06',
+  bars: 45,
+  markers: [],
+  label:
+    'Bitcoin spot daily candles, about six weeks to 6 October 2025, one candle a day: the scale a swing trader works on, a few days at a time.',
+  fallback: 'fourWindows',
+};
+
+const lessonTradingSpeeds: Lesson = {
+  id: 'lesson-trading-speeds',
+  number: 26,
+  title: 'Four speeds of trading',
+  stage: 'Trading styles and planning',
+  minutes: 9,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekSpeeds',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What the four speeds are',
+        'How long each one holds',
+        'What each speed costs',
+        'Which risk grows with time',
+      ],
+    },
+    {
+      title: 'One chart, four ways to trade it',
+      art: 'fourWindows',
+      presenter: { who: 'tock', mood: 'curious', pose: 'point' },
+      text: 'Four traders look at the same coin. One holds for months, one for days, one for hours, one for minutes. They do not disagree about the coin. They choose a different [[time-frame|time-frame]]: the clock a trader works by. Each clock gives a style its own name, its own habits and its own costs. These are the four speeds, or styles. This lesson walks through all four, from slowest to fastest.',
+    },
+    {
+      title: 'Position trading: weeks to months',
+      chart: POSITION_VIEW,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A [[position trader|position-trading]] holds for weeks or months and looks at the daily or weekly chart, not the minute chart. In Lesson 4 you met investing: buying and holding for months or years. A position trader holds nearly as long, but plans each trade with a target and an exit. Few trades means few fees.',
+    },
+    {
+      title: 'Swing trading: days to weeks',
+      chart: SWING_VIEW,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A [[swing trader|swing-trading]] holds for days up to a few weeks. The aim is one move of a swing: the price climbs for a few days, then slips back. A swing trade crosses many nights, so the price can change while you sleep. That is a cost of the speed, and a later card comes back to it.',
+    },
+    {
+      title: 'Trace a swing',
+      quiz: {
+        format: 'draw',
+        chart: SWING_2025,
+        draw: {
+          buy: { date: '2025-09-22', price: 112_650.9, label: 'Buy' },
+          sell: { date: '2025-10-04', price: 122_397.8, label: 'Sell' },
+          hint: 'Start at the candle for 22 September 2025 and end at the candle for 4 October 2025. The price is the day’s close.',
+        },
+        question:
+          'Here is a real stretch of Bitcoin, about 12 days. A swing trader bought at the close (the price at the end of the day) on the first marked day and sold at the close on the last. Draw one line from the buy to the sell, following the price.',
+        options: [],
+        correct: 0,
+        explain:
+          'A swing is a path of days: the buy, the days between, and the sell. The price may dip and recover on the way, and holding through the dip is part of the style. A swing found afterwards looks easy; at the time nobody knew how it would end.',
+      },
+    },
+    {
+      title: 'Day trading: in and out the same day',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'A [[day trader|day-trading]] opens and closes trades within one day and holds nothing overnight. The name comes from stock markets, which close each evening. Crypto has no closing bell, so a crypto day trader picks their own end: “I am flat by 23:00,” which means nothing is left open. One day trader may trade a few times a day, another twenty. Two of them can still hold for very different times.',
+    },
+    {
+      title: 'Scalping: many tiny trades',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: '[[Scalping|scalping]] is the fastest style: many trades, each held from seconds to minutes, each hoping for a very small move. The price must first travel far enough to pay the fees. That distance is the [[break-even|break-even]] move. On spot, with 0.1% charged on the buy and 0.1% on the sell, it is about 0.2%. As Lesson 19 showed, costs come on every trade, so a scalper meets them most often.',
+    },
+    {
+      title: 'How far must the price move?',
+      quiz: {
+        question:
+          'You buy on Spot and sell soon after. Each trade has a 0.1% fee. Roughly how far must the price rise just so that you get back what you paid? (Ignore the spread.)',
+        options: ['0.1%', 'About 0.2%', 'Any rise at all is profit', '1%'],
+        correct: 1,
+        explain:
+          'The 0.1% comes off on the buy and again on the sell, so about 0.2% in all (the round trip of Lesson 13). The spread you met in Lesson 12 sits on top of that. “Any rise is profit” skips the fees: a rise smaller than the fees is still a loss.',
+      },
+    },
+    {
+      title: 'Perpetuals: cheaper, not free',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A perpetual is a contract that tracks a coin’s price and has no end date. In our practice account its fees are lower: 0.02% for a maker (a limit order that waits) and 0.055% for a taker (a market order). Two market orders, in and out, cost about 0.11% together, against about 0.2% on Spot. Lower is not free: the fee is a share of the whole position, not of your margin.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'One order on $1,000', sum: '1,000 × 0.00055 = 0.55' },
+          { label: 'In and out, two orders', sum: '0.55 × 2 = 1.10' },
+        ],
+        answer:
+          'About **$1.10** for the round trip on a $1,000 position, against about $2 on Spot.',
+      },
+    },
+    {
+      title: 'Think of it as fares',
+      art: 'fares',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      text: 'A fee comes with every trade, big or small.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as bus fares. Every ride costs a ticket, whether you go ten stops or one. Someone who rides forty times a day pays forty tickets, and someone who rides twice a week pays two. Where it stops matching: a bus ticket has one fixed price. A trade’s fee is a share of the amount.',
+      },
+    },
+    {
+      title: 'Match: speed and hold time',
+      quiz: {
+        format: 'match',
+        question: 'Match each style to how long it usually holds.',
+        pairs: [
+          { term: 'Position trading', meaning: 'Weeks to months' },
+          { term: 'Swing trading', meaning: 'Days to weeks' },
+          { term: 'Day trading', meaning: 'Within one day' },
+          { term: 'Scalping', meaning: 'Seconds to minutes' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The four styles are the same craft at four speeds. The speed is set by how long you hold, not by the coin or the amount.',
+      },
+    },
+    {
+      title: 'Shortest to longest',
+      quiz: {
+        format: 'order',
+        question: 'Drag the four styles into order, from the shortest hold to the longest.',
+        steps: ['Scalping', 'Day trading', 'Swing trading', 'Position trading'],
+        options: [],
+        correct: 0,
+        explain:
+          'Minutes, then hours within a day, then days to weeks, then weeks to months. A longer hold means fewer trades.',
+      },
+    },
+    {
+      title: 'News while you are away',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'The longer you hold, the more hours you spend asleep or at work. News can land in those hours, such as a report, a rule change or a hack, and the price can jump before you look. That is the cost of a slow style. A scalper is out within minutes. A stop-loss (Lesson 21) is a waiting sell that acts while you are away, though in a fast jump it can fill below its price.',
+    },
+    {
+      title: 'Holding a perpetual for days',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'A perpetual has no end date, so something keeps its price close to the coin’s price: at set times, one side of the market pays the other a small amount. It is called funding. The rate changes and can favour either side, so you may pay or receive. Our practice account books it, with Bybit’s real rate, on a perpetual position held open at a funding time. A trade closed before then never meets it.',
+    },
+    {
+      title: 'Which risk fits the long hold?',
+      quiz: {
+        question:
+          'A trader holds a spot coin for three weeks. Which risk grows most because of how long they hold?',
+        options: [
+          'The exchange closes for the weekend',
+          'The spread vanishes after a day',
+          'A new trading fee for every day they hold it',
+          'News lands while they are not watching',
+        ],
+        correct: 3,
+        explain:
+          'The longer the hold, the more time for news to arrive while you are not looking. Crypto does not close for the weekend, and a spot fee comes only when a trade fills, so holding longer adds none. (A perpetual differs: funding, on the card before.) The spread is a cost of each trade, whatever the speed.',
+      },
+    },
+    {
+      title: 'Styles are not boxes',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Nobody has to be one style forever. The same person can hold a long position for months and make a quick trade on a quiet afternoon. What matters is that each trade has a plan that fits its speed: how long you expect to hold, what it costs and what you do if news lands. Decide before you click, not while the price is moving.',
+    },
+  ],
+  // Your call, after the last card: the busy trader who must earn more
+  moment: {
+    context:
+      'Zoe makes forty small trades a day. Lena makes two trades a month. Zoe says: “I trade the most, so I must earn the most.” (Made-up traders, no real results.)',
+    question: 'What is the honest answer?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Zoe earns more, because every trade is another chance',
+      'Lena earns more, because slow always beats fast',
+      'Not by itself: every trade pays fees, and no speed promises a result',
+    ],
+    correct: 2,
+    explain:
+      'More trades means more fees to cover before any profit, as Lessons 13 and 19 showed. It does not mean more profit. A slow style has fewer fees but more time with news you cannot watch. Neither speed promises a result. The one that fits is the one you can follow with a plan.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of a trade you might make. How long would you hold it, and what would the fees and the news risk be at that speed?',
+  canDo: [],
+  recap: {
+    title: 'Four speeds of trading',
+    points: [
+      { text: 'There are four speeds, set by how long you hold.' },
+      { text: 'Faster means more trades and more fees.' },
+      { text: 'Slower means more time with news you cannot watch.' },
+      { text: 'A style is a choice, not a label.' },
+    ],
+    highlight: {
+      text: 'You can now tell the four speeds apart, and name what each one costs and risks. Next up: Lesson 27.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 27 — Which speed fits your life? (chapter 8, 2026-12-19) ─────────
+// Fact-checked text note 96 (outline notes 61 with the changes of note 62). Lena (a nurse, calm) and Zoe
+// (designs apps, active) are Lesson 4's; all figures are made up. Owns fit by hours, nerves, money and
+// tools, and the one sum: a 2% gain on $500 and on $5,000. No practice offer (note 62): card 13 sends the
+// learner to Lesson 13's buy in text only. The spot fee is the engine's 0.1% (`FEE_RATES`).
+
+const lessonStyleFit: Lesson = {
+  id: 'lesson-style-fit',
+  number: 27,
+  title: 'Which speed fits your life?',
+  stage: 'Trading styles and planning',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekFit',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'How many hours each speed needs',
+        'How you handle watching a position',
+        'How a percent turns into dollars',
+        'How to test a speed on paper',
+      ],
+    },
+    {
+      title: 'Two weeks on one page',
+      art: 'weekGrids',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Lena and Zoe each lay their own blank week on one page. Lena marks her shifts, sleep and family time. Zoe marks her work and her evenings out. What is left is different. Lena finds a few small gaps, Zoe long blocks on most mornings. Before anyone picks a trading speed, the week has already decided what is possible.',
+    },
+    {
+      title: 'Hours you can really give',
+      art: 'weekGrids',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Count the hours you can give without strain, not the hours you hope for. A focus block is time at the screen with nobody interrupting you. A check-in is a short look, then back to your day. Scalping and day trading are the fast speeds; swing and position are the slow ones (Lesson 26). Fast speeds ask for focus blocks. Slow speeds fit check-ins, but the trade stays open overnight, so news can land while you are away.',
+    },
+    {
+      title: 'Which speed fits short looks?',
+      quiz: {
+        question:
+          'After a long shift, Lena has about twenty minutes a day, in short looks of a few minutes between other tasks. Which style fits her hours best?',
+        options: [
+          'Scalping, with many quick trades through the evening',
+          'Day trading, watching the screen for hours',
+          'A swing or position style, with a plan made in advance and a short look each evening',
+          'Any speed, because she can watch on her phone',
+        ],
+        correct: 2,
+        explain:
+          'Her free time is a set of short check-ins, not a focus block. Scalping and day trading ask for long, steady time at the screen, and watching on a phone does not make a focus block. A slower speed leans on a plan made earlier, a short look, then waiting. It still holds through the night, so she needs a plan for news while she is away. This is a fit of hours, not a promise of results.',
+      },
+    },
+    {
+      title: 'Think of it as a pot on the stove',
+      art: 'pot',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'How big a swing you can sit through, and still follow your plan, is your [[risk tolerance|risk-tolerance]]. It differs from person to person, and each speed asks for some.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a pot on the stove. A simmer needs a glance now and then. A fast boil needs you at the pot, stirring. Where it stops matching: you can turn a stove down, but not the market, and a pot never costs money.',
+      },
+    },
+    {
+      title: 'The price moves 2% in an hour',
+      quiz: {
+        question:
+          'A coin you hold falls 2% in one hour, and your plan has not changed. Which reaction does a faster speed need, again and again?',
+        options: [
+          'Look at the plan, check the stop is where you set it, and change nothing unless the plan says so',
+          'Sell at once so the worry stops',
+          'Double the size to win it back',
+          'Stop looking at the screen for a week',
+        ],
+        correct: 0,
+        explain:
+          'A fast speed means watching moves like this live, hour after hour. What it asks for is a calm, plan-led reaction, and that is a skill you can practise, not a personality label. Selling in a hurry or doubling down is acting on the feeling, not on the plan. This says nothing about whether a faster speed pays: it only says what it needs.',
+      },
+    },
+    {
+      title: 'Math: the same goal on two account sizes',
+      art: 'twoAccounts',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Lena has $500, Zoe has $5,000, both made up. Your [[account size|account-size]] is the money you have to trade with. Each pictures a 2% gain on it. Percent first, dollars second.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Gain on $500', sum: '500 × 2 ÷ 100 = 10' },
+          { label: 'Gain on $5,000', sum: '5,000 × 2 ÷ 100 = 100' },
+          { label: 'How many times more', sum: '100 ÷ 10 = 10' },
+        ],
+        answer:
+          'The same 2% is **$10** on $500 and **$100** on $5,000: the same percent, ten times the dollars. Fees are a percent too, so in dollars they grow the same way.',
+      },
+    },
+    {
+      title: 'A small account and big hopes',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A small account makes a big hope loud. On $500 a 2% gain is $10, and some people make the trade bigger than their rule allows. Lesson 17’s rule stands at any size: decide the [[risk per trade|risk-per-trade]] first, then size from the stop. Fees follow the same rule. Our spot fee is 0.1% on each buy or sell: $0.50 on a $500 trade, $5 on a $5,000 one. The dollars change, the percent does not.',
+    },
+    {
+      title: 'The goal does not set your risk',
+      quiz: {
+        question:
+          'A person has $300 and wants to earn $300 a month. What does the goal change about how much they risk on one trade?',
+        options: [
+          'Raise the risk until the goal looks reachable',
+          'Nothing: the risk per trade still follows the rule, and a smaller goal fits',
+          'Move to a faster speed to fit more trades in',
+          'Drop the stop-loss so a trade can run to the goal',
+        ],
+        correct: 1,
+        explain:
+          '$300 a month on a $300 account is the whole account every month: 300 ÷ 300 = 1. A goal is a wish about the result, and risk is a limit on the loss. The size rule from Lesson 17 does not read the goal. More trades also mean more fees, and a missing stop leaves no limit at all.',
+      },
+    },
+    {
+      title: 'What each speed needs on your desk',
+      art: 'desk',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Each speed asks for tools. Faster speeds want a steady connection, a chart you can read at a glance, and time with no interruptions. Slower speeds can live on a phone and an alarm you set yourself for your own check-in. Our app works on a phone too. Tools are the limit easiest to fix: a better screen is a purchase, not a change of life.',
+    },
+    {
+      title: 'Match: person and fitting speed',
+      quiz: {
+        format: 'match',
+        question: 'Match each person to the speed that fits their hours and nerves best.',
+        pairs: [
+          {
+            term: 'Twenty minutes each evening, happy to hold for a few days',
+            meaning: 'Swing trading',
+          },
+          {
+            term: 'A free morning every day, wants no trade open by night',
+            meaning: 'Day trading',
+          },
+          { term: 'Two quick looks a day, happy to wait for months', meaning: 'Position trading' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Each pair lines up hours, nerves and the time held. A short evening check fits a hold of days. A free morning and a wish to be flat by night fit trades opened and closed in one day. Two glances a day fit a hold of months. These are fits, not boxes: one person can mix, and a fit can change.',
+      },
+    },
+    {
+      title: 'What you will keep doing',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A style you dislike is a style you drop. Ask what you would still study next month on an ordinary dull day: charts all evening, one short weekly review, or a slow read about a coin? Enjoying the work is not a luxury. A speed you quit after a week teaches you little, however well it fits on paper.',
+    },
+    {
+      title: 'Test a speed on paper first',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Before you commit your time, try a speed with practice money. Lesson 13 had you place a small practice buy. The same buy works here: keep it as long as your speed would, then sell it. The Journal tab keeps a line for each fill (Lesson 28 shows it). Add one of your own: what you did, what you felt, what the clock cost you. A calm practice week does not promise a calm real one.',
+    },
+    {
+      title: 'Which limit is hard to move?',
+      quiz: {
+        question:
+          'Lena wants a faster speed. Which of her limits can she not change this week by buying, learning or choosing?',
+        options: [
+          'The size of her screen',
+          'What she knows about charts',
+          'How much money she has to trade with',
+          'The number of free hours in her week',
+        ],
+        correct: 3,
+        explain:
+          'A week has 168 hours, and shifts, sleep and family fill most of Lena’s. A new screen is a purchase, knowledge grows with study, and money can be added. Free hours cannot be bought, so they set the speed first.',
+      },
+    },
+    {
+      title: 'Your life changes, so can your style',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A new job, a baby, an exam month: free hours move, and the speed that fit last spring may not fit now. Look at the choice again when something big changes, and now and then when nothing has. Moving to a slower speed is not a failure. It is the fit moving. Lena and Zoe may even swap places one day.',
+    },
+    {
+      title: 'Four questions to ask yourself',
+      art: 'fourQuestions',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Four questions give you a profile. Hours: how many can I give, in blocks or check-ins? Nerves: how do I feel when a 2% move goes against me? Money: how big is my account, and what loss can I accept per trade? Tools: what is in front of me? Four honest answers point to a speed. They do not promise a result.',
+    },
+  ],
+  // Your call, after the last card: the video that quit a job
+  moment: {
+    context:
+      'A made-up video says: “I quit my job and now I scalp full time.” It shows a calm trader and a large account. (No real channel, no real person.)',
+    question: 'What do you take from it?',
+    presenter: { who: 'tick', mood: 'thinking' },
+    options: [
+      'Copy the speed in the video',
+      'Judge a speed by your own hours, nerves and money, and promise yourself no result',
+      'Trust it, because the video shows real money',
+    ],
+    correct: 1,
+    explain:
+      'A video shows one person’s week, not yours. It may show the best days, and it cannot show the hours, nerves and money you have. Your four answers pick the speed. No speed comes with a promise of income, and fast trading costs fees on every trade.',
+  },
+  checks: [],
+  notePrompt:
+    'Which speed fits my week? Write your free hours, how you feel about a 2% drop, and the speed you would test on paper first.',
+  canDo: [],
+  recap: {
+    title: 'Which speed fits your life?',
+    points: [
+      { text: 'Your hours, nerves and money pick the speed.' },
+      { text: 'Think percent first, dollars second.' },
+      { text: 'A goal never sets how much you risk.' },
+      { text: 'Try a speed on paper, then choose.' },
+    ],
+    highlight: {
+      text: 'You can now check a speed against your own week. Next up: Lesson 28.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 28 — Plan the trade, then trade the plan (chapter 8, 2026-12-19) ─
+// Fact-checked text note 97 (outline notes 61 with the changes of note 62). Owns the routine around the plan:
+// the checklist, the review after the close, patterns and small samples. The plan's parts are Lesson 22's,
+// size is Lesson 17's, the market-first look is Lesson 18's: callbacks only, no sum card. LINK at the made-up
+// 15.00 (Zoe is the learner of Lessons 21 to 23). No practice offer: card 14 says "write your own plan, as Lesson 22 showed"
+// in text only (that lesson has no practice offer). The Journal tab picture is drawn, not a screenshot.
+
+const lessonTradePlan: Lesson = {
+  id: 'lesson-trade-plan',
+  number: 28,
+  title: 'Plan the trade, then trade the plan',
+  stage: 'Trading styles and planning',
+  minutes: 8,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekTradePlan',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What goes into a trade plan',
+        'What you ask before the click',
+        'How to review a trade you took',
+        'Why a few trades prove little',
+      ],
+    },
+    {
+      title: 'Two trades, one result',
+      art: 'twoReceipts',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Mia and Leo each buy LINK at a made-up price of 15.00, and each lose about $10. Mia wrote an entry, a stop, a target and a size before she clicked, and her stop was hit at the price she had written. Leo bought on a feeling, had no stop, and sold in a hurry. The two trade records look alike. Only Mia can say what went as planned and what to change next time.',
+    },
+    {
+      title: 'The plan and the checklist',
+      art: 'tradePlanCard',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A [[trade plan|trade-plan]] is a short note, written before you click: the entry, the stop, the target and the size. A [[pre-trade checklist|pre-trade-checklist]] is five yes-or-no questions you answer first. Did I look at the bigger picture (Lesson 18)? Is my entry set? Is my stop set? Is my size from the loss I accept? Is my target set? One “no” means wait.',
+    },
+    {
+      title: 'Match: plan part and its question',
+      quiz: {
+        format: 'match',
+        question: 'Each part of a plan answers one question. Match them.',
+        pairs: [
+          { term: 'Entry', meaning: 'Where do I buy?' },
+          { term: 'Stop', meaning: 'Which price proves me wrong?' },
+          { term: 'Target', meaning: 'Where do I take a profit?' },
+          { term: 'Size', meaning: 'How much do I put in?' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The entry is where you get in. The stop is the price where the idea has failed, so you leave. The target is where you take a gain. The size is the amount, and it comes from the loss you accept and the stop distance (Lesson 17).',
+      },
+    },
+    {
+      title: 'Think of it as a pre-flight check',
+      art: 'checklist',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A checklist is short, and you read it in the same order every time, before the click.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a pilot’s pre-flight check. The pilot reads the same list before every takeoff, even on the thousandth flight, so a small thing is not missed. Where it stops matching: a check cannot change the weather. Your checklist cannot change the market. It only shows whether you have done your part.',
+      },
+    },
+    {
+      title: 'Which answer says “do not trade”?',
+      quiz: {
+        question:
+          'Zoe’s checklist for a LINK buy: bigger picture looked at, yes. Entry 15.00, yes. Target 16.50, yes. Size from her loss, yes. Stop price: none yet. What does the list say?',
+        options: [
+          'Place a small order now and add a stop later',
+          'Do not place it yet: the stop is missing',
+          'Place it, because four of five answers are yes',
+          'Place it, because the target is set',
+        ],
+        correct: 1,
+        explain:
+          'One “no” means wait, and here the “no” is the stop. A stop is where you decided the idea has failed, so without it you have not chosen where the loss ends. Four out of five is not a pass. “Small now, stop later” skips the list: the point is to answer it before the click, not after.',
+      },
+    },
+    {
+      title: 'The order of things',
+      quiz: {
+        format: 'order',
+        question: 'Zoe prepares one trade. Drag the steps into the order she does them.',
+        steps: [
+          'Look at the bigger picture',
+          'Write the entry and the stop',
+          'Size it from the loss she accepts',
+          'Set the target',
+          'Place the order with its stop',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Looking comes first, because the plan answers what you see. The entry comes first among the parts, because the stop is measured from it. The stop sets the size (Lesson 17): size is the loss you accept divided by the stop distance. The target is then weighed against the stop and the amount (Lesson 22). The order is last: nothing is placed until every part is set.',
+      },
+    },
+    {
+      title: 'The Journal tab holds your plan',
+      art: 'journalTab',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Open the bottom panel under the chart and pick the Journal tab. It lists your lines, newest first. Click the pencil in the header (with an empty journal, the Add a note link), type your plan, press Enter. A line you wrote can be edited with the pencil that shows when you point at its row. Lines the app adds itself, when an order fills or a trade closes, cannot be edited. Write your plan here before the order.',
+    },
+    {
+      title: 'After the close: review',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Right after a trade closes, take a minute. Open your note and compare it with what happened. Did you enter where you wrote? Was the stop where you wrote it? Was the size the one you planned? Then add one line to your [[trade journal|trade-journal]], the Journal tab or any notebook: what you did, not only how much you made or lost. A loss that followed the plan is a trade done right; a win that broke it is not.',
+    },
+    {
+      title: 'The win that broke the plan',
+      quiz: {
+        question:
+          'Zoe’s plan said to buy LINK only under 14.90. The price ran, she bought at 15.30 instead, and the trade closed with a gain. How does she score it?',
+        options: [
+          'A good trade, because it made money',
+          'A bad trade, because only losses count',
+          'A win, but it broke the plan',
+          'Nothing to review, a win is a win',
+        ],
+        correct: 2,
+        explain:
+          'A result and a process are two things. The plan said under 14.90, and she bought above it, so the process broke even though the money came. Her stop and size were also worked out from 14.90, so they no longer fit. Score the plan first, and the result second.',
+      },
+    },
+    {
+      title: 'Find the pattern in your own records',
+      art: 'journalPattern',
+      presenter: { who: 'tock', mood: 'curious', pose: 'point' },
+      text: 'Once a week, read your last journal lines in one go. Look for what repeats in what you did, not in what the coin did. Do you buy above the price you wrote? Do you skip the stop after a loss? Do you plan well on calm days and not on busy ones? A pattern is only a hint. A few lines can repeat by chance, so a hint needs more trades before you lean on it.',
+    },
+    {
+      title: 'What can five trades tell you?',
+      quiz: {
+        format: 'pick',
+        question:
+          'Sam lost on five Mondays in a row and says “Monday trades lose, so I will skip Mondays.” Which three statements are true? Pick three.',
+        tiles: [
+          {
+            label: 'Five trades are too few to show that Mondays really differ',
+            icon: 'eye',
+            right: true,
+          },
+          { label: 'Mondays are unlucky, so skip them for good', icon: 'moon', right: false },
+          { label: 'Chance alone could produce five losses in a row', icon: 'repeat', right: true },
+          { label: 'Five trades are plenty to be sure', icon: 'certificate', right: false },
+          { label: 'The next five will go the same way', icon: 'road', right: false },
+          { label: 'More trades could change the picture', icon: 'pie', right: true },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Five trades can hint, not prove. Chance can give a run of losses, and a few more trades could change the picture, so the three honest tiles stay open. The others treat a hint as a fact, or guess the future. Ten trades is still few. Keep recording, and let the notes pile up before you change a habit.',
+      },
+    },
+    {
+      title: 'Keep it small, keep it going',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'A routine you keep is worth more than a big system you drop in a week. Keep three small things. Before the click: a few lines of plan and five questions. After the close: one line of review. Once a week: one read of the pattern. That is a few minutes a trade, and it gives you records, not results. A routine helps you notice what you do. It does not promise a gain.',
+    },
+  ],
+  // Your call, after the last card: the perfect setup
+  moment: {
+    context:
+      'Zoe watches LINK at a made-up 15.00, right where she hoped it would be. It looks perfect, and writing the plan feels like a waste of time.',
+    question: 'What does she do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Write the plan first, even a short one',
+      'Skip the plan this once: the setup is exactly the one on my list',
+      'Buy a small amount now and write the plan after',
+    ],
+    correct: 0,
+    explain:
+      'If the setup is as good as it looks, it will still be there after a minute of writing. If it has gone, she only missed a trade. A trade with no stop can cost money. Feeling sure is a reason to write the plan, not to skip it. Write your own plan the same way, as Lesson 22 showed.',
+  },
+  checks: [],
+  notePrompt: 'What is the first line of my plan?',
+  canDo: [],
+  recap: {
+    title: 'Plan the trade, then trade the plan',
+    points: [
+      { text: 'A plan has an entry, a stop, a target and a size.' },
+      { text: 'Ask your questions before the click.' },
+      { text: 'Judge a trade by the plan, not the result.' },
+      { text: 'A few trades prove little, so keep recording.' },
+    ],
+    highlight: {
+      text: 'You can now write a plan, check it before the click and review it after. Next up: the chapter checkpoint.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -3645,6 +7541,22 @@ export const LESSONS: readonly Lesson[] = [
   lessonFirstBuy,
   lessonPairs,
   lessonOrderBook,
+  lessonOrders,
+  lessonSlippage,
+  lessonHypeTrap,
+  lessonTooManyCoins,
+  lessonPositionSize,
+  lessonBiggerPicture,
+  lessonQuietHours,
+  lessonChainReaction,
+  lessonStopOrders,
+  lessonOrderPlan,
+  lessonTotalExposure,
+  lessonVolatilitySizing,
+  lessonSpreadRisk,
+  lessonTradingSpeeds,
+  lessonStyleFit,
+  lessonTradePlan,
 ];
 
 export function getLesson(id: LessonId): Lesson {

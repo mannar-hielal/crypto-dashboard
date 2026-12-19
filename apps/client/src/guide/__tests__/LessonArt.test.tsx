@@ -112,6 +112,95 @@ const ARTS: LessonArtId[] = [
   'bookWalk',
   'twoBooks',
   'peekBook',
+  'marketNow',
+  'limitLine',
+  'waitingOrder',
+  'roundTrip',
+  'chartOrders',
+  'peekOrders',
+  'twoJarsAgain',
+  'quoteVsGot',
+  'twoCauses',
+  'bookLink',
+  'quoteThenSwap',
+  'toleranceBar',
+  'jarsMoved',
+  'peekSlippage',
+  'hypeSurge',
+  'crowdLast',
+  'pumpPlot',
+  'fallClimb',
+  'checkTile',
+  'holdersBar',
+  'peekHype',
+  'watchlist',
+  'feesStack',
+  'eggsBasket',
+  'planCardThree',
+  'peekFocus',
+  'sameDrop',
+  'badRun',
+  'exitLine',
+  'peekSize',
+  'twoCharts',
+  'fakeHeadline',
+  'peekPicture',
+  'hoursBars',
+  'weekBars',
+  'quietCandle',
+  'rangeBox',
+  'twoRanges',
+  'peekQuiet',
+  'marginBar',
+  'forcedSell',
+  'cascadeLoop',
+  'twoLeverageSizes',
+  'peekChain',
+  'stopNight',
+  'stopTrigger',
+  'stopToMarket',
+  'stopLossLine',
+  'stopWhere',
+  'limitVsStop',
+  'stopGap',
+  'gapCandle',
+  'stopLimitFork',
+  'peekStops',
+  'planThree',
+  'takeProfitLine',
+  'sizeFromRisk',
+  'rewardRisk',
+  'exitPair',
+  'staleOrder',
+  'peekOrderPlan',
+  'threeTrades',
+  'liqBeyondStop',
+  'peekExposure',
+  'rangeBand',
+  'stopNoise',
+  'twoCoinSizes',
+  'quietThenWild',
+  'peekWildCoins',
+  'sameWeek',
+  'togetherApart',
+  'mixBars',
+  'driftPie',
+  'peekSpreadRisk',
+  'fourWindows',
+  'fares',
+  'peekSpeeds',
+  'weekGrids',
+  'pot',
+  'twoAccounts',
+  'desk',
+  'fourQuestions',
+  'peekFit',
+  'twoReceipts',
+  'tradePlanCard',
+  'checklist',
+  'journalTab',
+  'journalPattern',
+  'peekTradePlan',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -206,6 +295,95 @@ const TELLING: LessonArtId[] = [
   'bookWalk',
   'twoBooks',
   'peekBook',
+  'marketNow',
+  'limitLine',
+  'waitingOrder',
+  'roundTrip',
+  'chartOrders',
+  'peekOrders',
+  'twoJarsAgain',
+  'quoteVsGot',
+  'twoCauses',
+  'bookLink',
+  'quoteThenSwap',
+  'toleranceBar',
+  'jarsMoved',
+  'peekSlippage',
+  'hypeSurge',
+  'crowdLast',
+  'pumpPlot',
+  'fallClimb',
+  'checkTile',
+  'holdersBar',
+  'peekHype',
+  'watchlist',
+  'feesStack',
+  'eggsBasket',
+  'planCardThree',
+  'peekFocus',
+  'sameDrop',
+  'badRun',
+  'exitLine',
+  'peekSize',
+  'twoCharts',
+  'fakeHeadline',
+  'peekPicture',
+  'hoursBars',
+  'weekBars',
+  'quietCandle',
+  'rangeBox',
+  'twoRanges',
+  'peekQuiet',
+  'marginBar',
+  'forcedSell',
+  'cascadeLoop',
+  'twoLeverageSizes',
+  'peekChain',
+  'stopNight',
+  'stopTrigger',
+  'stopToMarket',
+  'stopLossLine',
+  'stopWhere',
+  'limitVsStop',
+  'stopGap',
+  'gapCandle',
+  'stopLimitFork',
+  'peekStops',
+  'planThree',
+  'takeProfitLine',
+  'sizeFromRisk',
+  'rewardRisk',
+  'exitPair',
+  'staleOrder',
+  'peekOrderPlan',
+  'threeTrades',
+  'liqBeyondStop',
+  'peekExposure',
+  'rangeBand',
+  'stopNoise',
+  'twoCoinSizes',
+  'quietThenWild',
+  'peekWildCoins',
+  'sameWeek',
+  'togetherApart',
+  'mixBars',
+  'driftPie',
+  'peekSpreadRisk',
+  'fourWindows',
+  'fares',
+  'peekSpeeds',
+  'weekGrids',
+  'pot',
+  'twoAccounts',
+  'desk',
+  'fourQuestions',
+  'peekFit',
+  'twoReceipts',
+  'tradePlanCard',
+  'checklist',
+  'journalTab',
+  'journalPattern',
+  'peekTradePlan',
 ];
 
 describe('the guides', () => {
@@ -395,6 +573,22 @@ describe('LessonArt', () => {
       'peekFirstBuy',
       'peekPairs',
       'peekBook',
+      'peekOrders',
+      'peekSlippage',
+      'peekHype',
+      'peekFocus',
+      'peekSize',
+      'peekPicture',
+      'peekQuiet',
+      'peekChain',
+      'peekStops',
+      'peekOrderPlan',
+      'peekExposure',
+      'peekWildCoins',
+      'peekSpreadRisk',
+      'peekSpeeds',
+      'peekFit',
+      'peekTradePlan',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -413,6 +607,165 @@ describe('LessonArt', () => {
     expect(words('lastDeal')).toMatch(/15\.00.*15\.02.*15\.01.*last deal.*price on the chart/);
     expect(words('bookWalk')).toMatch(/Bids.*Asks.*buy 12.*three prices used/);
     expect(words('twoBooks')).toMatch(/Exchange A.*Exchange B.*different book/);
+    // Lesson 13: a market order, a waiting limit order, the round trip, the screen
+    expect(words('marketNow')).toMatch(/Buy now.*ask 15\.00.*market order.*best price on offer/);
+    expect(words('limitLine')).toMatch(/now 15\.00.*Limit buy.*14\.90.*waits below the price/);
+    expect(words('waitingOrder')).toMatch(/Limit buy.*14\.90.*moves away: no trade/);
+    expect(words('roundTrip')).toMatch(/buy 15\.00.*sell 14\.98.*0\.27.*0\.40.*0\.67 USDT/);
+    expect(words('chartOrders')).toMatch(/Limit 14\.90.*Market.*Limit.*Buy.*line on the chart/);
+    // Lesson 14: the gap, its two causes, the book sum, the quote's moments, the floor, the moved pool
+    expect(words('twoJarsAgain')).toMatch(/every swap moves the coins.*snapshot/);
+    expect(words('quoteVsGot')).toMatch(/15\.00.*15\.02.*price you saw.*price you got.*slippage/);
+    expect(words('twoCauses')).toMatch(/Time.*while you wait.*Size.*big order.*different price/);
+    expect(words('bookLink')).toMatch(/Bids.*Asks.*buy 12.*180\.22.*180\.00/);
+    expect(words('quoteThenSwap')).toMatch(/quote.*others.*yours.*one moment/);
+    expect(words('toleranceBar')).toMatch(
+      /floor.*0\.09802.*quote.*0\.09901.*refused.*goes through/
+    );
+    expect(words('jarsMoved')).toMatch(/before.*10.*20,000.*500 USDC.*9\.76.*20,500.*refused/);
+    // Lesson 15: the surge, the crowd, the plot, the fall and the climb, the six checks, the holders
+    expect(words('hypeSurge')).toMatch(/SunCoin.*made-up example.*ten times/);
+    expect(words('crowdLast')).toMatch(/early buyers.*the crowd.*arrives last/);
+    expect(words('pumpPlot')).toMatch(/quiet buying.*buzz.*group sells.*crash/);
+    expect(words('fallClimb')).toMatch(/8\.00.*1\.00.*87\.5%.*700%/);
+    expect(words('checkTile')).toMatch(/six checks, one at a time/);
+    expect(words('holdersBar')).toMatch(/30%.*30%.*20%.*3 wallets hold 80%.*the rest/);
+    // Lesson 16: the watchlist, the fee that follows the money, the eggs, the plan card
+    expect(words('watchlist')).toMatch(/ten.*made-up coins.*one pair of eyes/);
+    expect(words('feesStack')).toMatch(
+      /\$500 in one coin.*0\.50 \+ 0\.50.*five times 0\.20.*\$1\.00.*\$1\.00/
+    );
+    expect(words('eggsBasket')).toMatch(/one basket breaks.*the other is whole.*a flood wets both/);
+    expect(words('planCardThree')).toMatch(
+      /my plan.*why I buy.*what makes me sell.*how much I put in/
+    );
+    // Lesson 17: the same fall on two sizes, the bad run, the stop and the size it gives
+    expect(words('sameDrop')).toMatch(
+      /same fall.*22\.8%.*Lena.*\$200.*lost \$45\.60.*Zoe.*\$2,000.*lost \$456.*ten times the money/
+    );
+    expect(words('badRun')).toMatch(/five losses of 10%.*100.*90.*81.*73.*66.*59.*needs \+69%/);
+    expect(words('exitLine')).toMatch(/buy at 100.*stop at 95.*5%.*\$10 ÷ 0\.05 = \$200/);
+    // Lesson 18: two coins over the same days, and a post that was not true
+    expect(words('twoCharts')).toMatch(
+      /Bitcoin.*6 Oct to 11 Oct.*Solana.*6 Oct to 11 Oct.*the same days/
+    );
+    expect(words('fakeHeadline')).toMatch(/official.*Funds approved.*not true.*hacked/);
+    // Lesson 19: the hours, the week, the quiet candle, a day's range, two coins' ranges
+    expect(words('hoursBars')).toMatch(
+      /each UTC hour.*0.*6.*12.*18.*busiest 14:00 about 740.*quietest 22:00 about 330/
+    );
+    expect(words('weekBars')).toMatch(/a weekday.*13,500.*a weekend day.*7,800.*about 42% less/);
+    expect(words('quietCandle')).toMatch(
+      /20 Nov 2025.*23:00 UTC.*open \$88,071.*close \$86,629.*low \$86,550.*1\.6% lower/
+    );
+    expect(words('rangeBox')).toMatch(/6 Nov 2025.*high 104,205.*range 3,916.*low 100,289/);
+    expect(words('twoRanges')).toMatch(/3\.9%.*Bitcoin.*6\.7%.*Dogecoin.*never always/);
+    // Lesson 20: the margin, the forced sell, the loop, two leverages
+    expect(words('marginBar')).toMatch(/10x.*\$1,000.*\$100.*cushion/);
+    expect(words('forcedSell')).toMatch(/buyers waiting.*one by one.*slips down the queue/);
+    expect(words('cascadeLoop')).toMatch(
+      /price falls.*liquidations.*forced sells.*price slips.*round again/
+    );
+    expect(words('twoLeverageSizes')).toMatch(/6% fall.*\$12.*2x.*\$60.*10x.*60% of the margin/);
+    // Lesson 21: the night, the trigger, the market sale, the stop-loss, where, limit and stop, the gap, the real hour, the fork
+    expect(words('stopNight')).toMatch(/overnight.*the price slides.*no one is watching/);
+    expect(words('stopTrigger')).toMatch(
+      /now 80\.00.*stop 76\.00.*nothing happens.*it wakes at a price/
+    );
+    expect(words('stopToMarket')).toMatch(
+      /Stop sell.*waits.*Price hits.*76\.00.*Market.*sale.*at once, at the best bid.*a trigger, not a price/
+    );
+    expect(words('stopLossLine')).toMatch(
+      /SunCoin 80\.00.*stop-loss sell 76\.00.*5%.*limits a loss, it does not remove one/
+    );
+    expect(words('stopWhere')).toMatch(
+      /Spot.*Exits: Stop loss.*TP\/SL.*no Stop tab.*USDT Perpetual.*the Stop tab.*stop sell below.*stop buy above/
+    );
+    expect(words('limitVsStop')).toMatch(
+      /Limit sell.*Stop sell.*waits above.*waits below.*a better price.*a worse price/
+    );
+    expect(words('stopGap')).toMatch(
+      /made-up numbers.*stop 76\.00.*sold at 75\.60.*not a promised price/
+    );
+    expect(words('gapCandle')).toMatch(
+      /8 Nov 2022.*19:00 UTC.*open 18,591\.5.*high 18,712\.5.*close 18,250\.5.*a stop at 18,000.*low 16,800.*9\.6% under the open/
+    );
+    expect(words('stopLimitFork')).toMatch(
+      /trigger.*Stop \(market\).*price not fixed.*Stop-limit.*your price or no fill.*not available here/
+    );
+    // Lesson 22: the note, the take-profit, the size, reward against risk, the pair, the stale pair
+    expect(words('planThree')).toMatch(
+      /Zoe’s note.*In.*buy 80\.00.*Out up.*sell 88\.00.*Out down.*sell 76\.00.*not yet a plan/
+    );
+    expect(words('takeProfitLine')).toMatch(
+      /take-profit sell 88\.00.*bought at 80\.00.*10%.*waits above.*a gain chosen in advance/
+    );
+    expect(words('sizeFromRisk')).toMatch(
+      /Lesson 17.*the loss.*you accept.*the stop.*distance.*how much to buy.*smaller size.*estimate under each exit/
+    );
+    expect(words('rewardRisk')).toMatch(
+      /target 88\.00.*entry 80\.00.*stop 76\.00.*8\.00.*4\.00.*2 to 1/
+    );
+    expect(words('exitPair')).toMatch(
+      /Take-profit.*sell at 88\.00.*Stop-loss.*sell at 76\.00.*or.*2\.5 SunCoin.*one lock.*other is cancelled/
+    );
+    expect(words('staleOrder')).toMatch(
+      /weeks later.*2 waiting sells.*still locked.*Orders tab now and then/
+    );
+    // Lesson 23: three trades on one account, and the stop against the liquidation line
+    expect(words('threeTrades')).toMatch(
+      /Zoe’s account: \$2,000.*Trade 1.*risks \$20.*Trade 2.*Trade 3.*3 × \$20 = \$60 at risk.*3% of the account.*all three at once/
+    );
+    expect(words('liqBeyondStop')).toMatch(
+      /SunCoin 80\.00, 10x long.*stop 76\.00.*liquidation about 72\.00.*a stop at 70\.00 comes too late.*the stop must sit before the liquidation/
+    );
+    // Lesson 24: two coins' bands, the stop past the noise, the two sizes, Bitcoin's real ranges
+    expect(words('rangeBand')).toMatch(/CalmCoin.*about 3 a day.*StormCoin.*about 9 a day/);
+    expect(words('stopNoise')).toMatch(/stop 95: inside the noise.*stop 88: past the noise/);
+    expect(words('twoCoinSizes')).toMatch(/5 coins.*gap 4.*1\.67 coins.*gap 12.*smaller size/);
+    expect(words('quietThenWild')).toMatch(/11 to 13 Dec.*about 3\.2%.*14 to 18 Dec.*about 5\.9%/);
+    // Lesson 25: the red week, the two ways to move, the 50 / 30 / 20 mix and the drifted one
+    expect(words('sameWeek')).toMatch(/29 July to 5 August 2024.*BTC.*−19\.1%.*LINK.*−29\.9%/);
+    expect(words('togetherApart')).toMatch(/together.*two boats, one rope.*apart.*one bet/);
+    expect(words('mixBars')).toMatch(
+      /large coin.*50%.*30%.*20%.*−10%.*−20%.*0%.*loses 11%.*\$1,000 × 0\.11 = \$110/
+    );
+    expect(words('driftPie')).toMatch(
+      /before: \$1,000.*50%.*30%.*20%.*after: \$1,300.*\$500.*\$600.*\$200.*about 46%/
+    );
+    // Lesson 26: one coin through four clocks, and the bus fares
+    expect(words('fourWindows')).toMatch(
+      /one coin, four clocks.*Months.*position.*Days.*swing.*Hours.*day.*Minutes.*scalp.*the clock sets the style/
+    );
+    expect(words('fares')).toMatch(
+      /many rides a day: many tickets.*2 rides a week: 2 tickets.*like a ticket/
+    );
+    // Lesson 27: two weeks, a pot, the same 2% on two accounts, a desk, four questions
+    expect(words('weekGrids')).toMatch(
+      /Lena.s week.*a few small gaps.*Zoe.s week.*long blocks, most mornings.*dark: busy.*amber: free.*the week decides/
+    );
+    expect(words('pot')).toMatch(
+      /simmer.*a glance now and then.*fast boil.*you at the pot, stirring/
+    );
+    expect(words('twoAccounts')).toMatch(
+      /the same 2% gain.*on \$500.*\$10.*on \$5,000.*\$100.*ten times the dollars/
+    );
+    expect(words('desk')).toMatch(
+      /faster speeds.*steady link.*slower speeds.*an alarm you set.*easiest limit to fix/
+    );
+    expect(words('fourQuestions')).toMatch(
+      /Hours.*Nerves.*Money.*Tools.*four answers point to a speed/
+    );
+    // Lesson 28: two receipts, the plan card, the checklist, the Journal tab, a pattern
+    expect(words('twoReceipts')).toMatch(
+      /Mia.*entry 15.00.*lost about \$10.*Leo.*no stop.*lost about \$10.*only Mia can say/
+    );
+    expect(words('tradePlanCard')).toMatch(/trade plan.*Entry.*Stop.*Target.*Size/);
+    expect(words('checklist')).toMatch(
+      /bigger picture looked at.*entry set.*stop set.*target set.*size.*one no means wait/
+    );
+    expect(words('journalTab')).toMatch(/Journal.*Time.*Text.*my plan.*newest line first/);
+    expect(words('journalPattern')).toMatch(/bought above my price.*read what repeats/);
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it

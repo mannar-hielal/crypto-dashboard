@@ -29,3 +29,11 @@
   cursor: not-allowed;
   opacity: 0.5;
 }
+
+/* A finger needs more to press than a mouse (UX spec 2026-12-19) */
+@media (pointer: coarse) {
+  .button {
+    min-height: 36px;
+    min-width: 64px;
+  }
+}

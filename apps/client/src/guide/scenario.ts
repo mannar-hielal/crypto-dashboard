@@ -9,7 +9,16 @@
 
 import type { GuideAnchor } from '@/lib/guideAnchors';
 
-export type StepAction = 'navigate' | 'click' | 'type' | 'select' | 'observe' | 'control';
+export type StepAction =
+  | 'navigate'
+  | 'click'
+  | 'type'
+  | 'select'
+  | 'observe'
+  | 'control'
+  // Press the anchor's centre and drag it `value` px down (the order's chart line: see
+  // guide/tourOrder.ts and lib/orderLineMarker.ts); a real touch drag is checked by hand
+  | 'drag';
 
 export type Expectation =
   | { anchor: GuideAnchor; key?: string; text: string | RegExp } // visible text
@@ -26,7 +35,7 @@ export interface ScenarioStep {
   anchor?: GuideAnchor;
   /** `data-guide-key` of a row anchor */
   key?: string;
-  /** Text to type, option to pick, URL, or the control command */
+  /** Text to type, option to pick, URL, the control command, or the pixels a `drag` goes down */
   value?: string;
   /** Asserted by Playwright; shown as "Expect" in the manual steps */
   expect?: Expectation[];

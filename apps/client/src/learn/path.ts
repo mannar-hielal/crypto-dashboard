@@ -28,7 +28,7 @@ export interface SoonNode {
 }
 
 /** The chapter band's colour: a token in `lib/tokens.ts` (`color.*`) */
-export type ChapterTone = 'purpleDark' | 'green' | 'amber';
+export type ChapterTone = 'purpleDark' | 'green' | 'amber' | 'purple';
 
 interface ChapterBase {
   id: string;
@@ -92,8 +92,8 @@ export const CHAPTERS: readonly Chapter[] = [
     ],
   },
   {
-    // Chapter 3 (owner 2026-11-30): our own title and lesson titles, amber. Built stop by stop; the
-    // stops still to write show as locked "coming soon" titles
+    // Chapter 3 (owner 2026-11-30): our own title and lesson titles, amber. Built stop by stop; a stop
+    // still to write shows as a locked "coming soon" title (`soon`; none today)
     id: 'ch3',
     number: 3,
     title: 'From your money to your order',
@@ -104,12 +104,94 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'lesson', id: 'lesson-first-buy', access: FREE },
       { kind: 'lesson', id: 'lesson-pairs', access: FREE },
       { kind: 'lesson', id: 'lesson-order-book', access: FREE },
+      { kind: 'lesson', id: 'lesson-orders', access: FREE },
+      // The practical stop after market and limit orders (owner 2026-11-30, UX spec 2026-12-19): place a
+      // limit order, see it wait, move it, cancel it. Open once Lesson 13 is done by the path's own order
+      { kind: 'tour', id: 'name-your-price', access: FREE },
+      { kind: 'lesson', id: 'lesson-slippage', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch3', access: FREE },
     ],
-    soon: [
-      { kind: 'lesson', title: 'Now, or at your price?' },
-      { kind: 'tour', title: 'Name your price' },
-      { kind: 'lesson', title: 'The price you saw, the price you got' },
-      { kind: 'checkpoint', title: 'Checkpoint: pairs, orders and prices' },
+  },
+  {
+    // Chapter 4 (owner 2026-11-30, outline notes 57): our own title and lesson titles, violet. Built
+    // lesson by lesson; its checkpoint closes it (2026-12-19)
+    id: 'ch4',
+    number: 4,
+    title: 'Avoiding beginner traps',
+    tone: 'purple',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-hype-trap', access: FREE },
+      { kind: 'lesson', id: 'lesson-too-many-coins', access: FREE },
+      { kind: 'lesson', id: 'lesson-position-size', access: FREE },
+      { kind: 'lesson', id: 'lesson-bigger-picture', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch4', access: FREE },
+    ],
+  },
+  {
+    // Chapter 5 (outline notes 58, 2026-12-19): the sprint plan's "Market mechanics". Green again: the
+    // tones cycle after chapter 4's violet, and green sits furthest from it. Built lesson by lesson; its
+    // checkpoint closes it (2026-12-19)
+    id: 'ch5',
+    number: 5,
+    title: 'Market mechanics',
+    tone: 'green',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-quiet-hours', access: FREE },
+      { kind: 'lesson', id: 'lesson-chain-reaction', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch5', access: FREE },
+    ],
+  },
+  {
+    // Chapter 6 (outline notes 59, 2026-12-19): our own title, amber again (the tones cycle after chapter
+    // 5's green, and amber is the one furthest from it). Built lesson by lesson; its checkpoint closes it
+    // (2026-12-19)
+    id: 'ch6',
+    number: 6,
+    title: 'Order types',
+    tone: 'amber',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-stop-orders', access: FREE },
+      { kind: 'lesson', id: 'lesson-order-plan', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch6', access: FREE },
+    ],
+  },
+  {
+    // Chapter 7 (outline notes 60, 2026-12-19): our own title, purple again (the tones cycle; purple is the
+    // one furthest from chapter 6's amber). Built lesson by lesson; its checkpoint closes it (2026-12-19)
+    id: 'ch7',
+    number: 7,
+    title: 'Risk and your account',
+    tone: 'purple',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-total-exposure', access: FREE },
+      { kind: 'lesson', id: 'lesson-volatility-sizing', access: FREE },
+      { kind: 'lesson', id: 'lesson-spread-risk', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch7', access: FREE },
+    ],
+  },
+  {
+    // Chapter 8 (outline notes 61, 2026-12-19): our own title, green again (the tones cycle after chapter
+    // 7's purple, as chapter 5's green followed chapter 4's). Built lesson by lesson; its checkpoint closes it
+    // (2026-12-19)
+    id: 'ch8',
+    number: 8,
+    title: 'Trading styles and planning',
+    tone: 'green',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-trading-speeds', access: FREE },
+      { kind: 'lesson', id: 'lesson-style-fit', access: FREE },
+      { kind: 'lesson', id: 'lesson-trade-plan', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch8', access: FREE },
     ],
   },
 ];

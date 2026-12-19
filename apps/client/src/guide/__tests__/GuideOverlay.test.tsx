@@ -1,13 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { registerNewestCandle, reportHover } from '@/guide/chartHover';
 import { GuideOverlay } from '@/guide/GuideOverlay';
 import { useTourStore } from '@/guide/tourStore';
+import { useLayoutStore } from '@/store/layoutStore';
+import { paneStores } from '@/store/paneStore';
+import { usePaperStore, type HistoricalOrder, type PendingOrder } from '@/store/paperStore';
 
 /** A control on the page: jsdom has no layout, so give it a box */
 function addControl(
   anchor: string,
-  opts: { tag?: 'button' | 'input'; key?: string; value?: string } = {}
+  opts: { tag?: 'button' | 'input'; key?: string; value?: string; top?: number } = {}
 ) {
   const el = document.createElement(opts.tag ?? 'button');
   el.setAttribute('data-guide', anchor);
@@ -15,14 +18,14 @@ function addControl(
   if (el instanceof HTMLInputElement && opts.value !== undefined) el.value = opts.value;
   el.getBoundingClientRect = () =>
     ({
-      top: 100,
+      top: opts.top ?? 100,
       left: 200,
       width: 120,
       height: 32,
       right: 320,
-      bottom: 132,
+      bottom: (opts.top ?? 100) + 32,
       x: 200,
-      y: 100,
+      y: opts.top ?? 100,
     }) as DOMRect;
   document.body.appendChild(el);
   return el;
@@ -438,5 +441,307 @@ describe('GuideOverlay', () => {
     const spy = vi.spyOn(useTourStore.getState(), 'next');
     fireEvent.click(market);
     expect(spy).not.toHaveBeenCalled();
+  });
+
+  describe('Name your price (UX spec 2026-12-19)', () => {
+    const pending = (over: Partial<PendingOrder> = {}): PendingOrder => ({
+      id: 'o1',
+      category: 'spot',
+      symbol: 'BTCUSDT',
+      side: 'buy',
+      type: 'limit',
+      usdtAmount: 100,
+      reserved: 100,
+      triggerPrice: 61_200,
+      qty: 0.0016,
+      leverage: 1,
+      placedAt: 5,
+      ...over,
+    });
+    const startAt = (
+      id: Parameters<typeof useTourStore.getState>['length'] extends never ? never : string,
+      index: number
+    ) => {
+      useTourStore.getState().start(id as never);
+      useTourStore.setState({ stepIndex: index, wide: true });
+    };
+    const ring = () => document.querySelector<HTMLElement>('[data-tour-ring]');
+
+    beforeEach(() => {
+      usePaperStore.setState({ pendingOrders: [], orders: [], isSyncing: false });
+      useLayoutStore.setState({ activePane: 0 });
+      paneStores[0].setState({ latestPrice: 63_100 });
+    });
+
+    it('[14.6.15] should keep Next off for the prefilled bid and a price too far, and open it at 3% under', async () => {
+      const price = addControl('trade.price', { tag: 'input', value: '63,099.9' });
+      startAt('name-your-price', 2);
+      render(<GuideOverlay />);
+      await frame();
+      const next = () => screen.getByRole('button', { name: /Next/ });
+      expect((next() as HTMLButtonElement).disabled).toBe(true);
+      expect(screen.getByText(/Try 61207, which is 3% under 63,100/)).toBeTruthy();
+
+      price.value = '63,500';
+      await frame();
+      expect(screen.getByText(/not under the market price/)).toBeTruthy();
+      expect((next() as HTMLButtonElement).disabled).toBe(true);
+
+      price.value = '50,000';
+      await frame();
+      expect(screen.getByText(/Too far below/)).toBeTruthy();
+      expect((next() as HTMLButtonElement).disabled).toBe(true);
+
+      price.value = '61,200';
+      await frame();
+      expect((next() as HTMLButtonElement).disabled).toBe(false);
+    });
+
+    it('should need the USDT unit and 100 on the amount step', async () => {
+      const amount = addControl('trade.amount', { tag: 'input', value: '100' });
+      const unit = addControl('trade.amount-unit', { key: 'usdt' });
+      unit.setAttribute('aria-pressed', 'false');
+      startAt('name-your-price', 3);
+      render(<GuideOverlay />);
+      await frame();
+      const next = () => screen.getByRole('button', { name: /Next/ }) as HTMLButtonElement;
+      expect(next().disabled).toBe(true);
+      unit.setAttribute('aria-pressed', 'true');
+      await frame();
+      expect(next().disabled).toBe(false);
+      amount.value = '10';
+      await frame();
+      expect(next().disabled).toBe(true);
+    });
+
+    it('should name the order on Place: only the one made in this run, never an older one', async () => {
+      usePaperStore.setState({ pendingOrders: [pending({ id: 'old', placedAt: 1 })] });
+      const amount = addControl('trade.amount', { tag: 'input', value: '100' });
+      const submit = addControl('trade.submit');
+      startAt('name-your-price', 4);
+      render(<GuideOverlay />);
+      await frame();
+      fireEvent.click(submit);
+      // The order is accepted: it rests in the store, the form empties
+      usePaperStore.setState({
+        pendingOrders: [pending({ id: 'old', placedAt: 1 }), pending({ id: 'new', placedAt: 9 })],
+      });
+      amount.value = '';
+      await waitFor(() => expect(useTourStore.getState().activeId).toBe('name-your-price-see'));
+      expect(useTourStore.getState().tourOrder).toEqual({ id: 'new', price: 61_200 });
+    });
+
+    it('should show the filled-at-once card when Place bought instead of resting', async () => {
+      const amount = addControl('trade.amount', { tag: 'input', value: '100' });
+      const submit = addControl('trade.submit');
+      startAt('name-your-price', 4);
+      render(<GuideOverlay />);
+      await frame();
+      fireEvent.click(submit);
+      usePaperStore.setState({
+        orders: [
+          { id: 'f1', category: 'spot', symbol: 'BTCUSDT', status: 'filled' } as HistoricalOrder,
+        ],
+      });
+      amount.value = '';
+      await waitFor(() => expect(screen.getByText(/It bought right away/)).toBeTruthy());
+      expect(useTourStore.getState().tourOrder).toBeNull();
+      fireEvent.click(screen.getByRole('button', { name: 'Start again' }));
+      expect(useTourStore.getState().activeId).toBe('name-your-price');
+      expect(useTourStore.getState().interrupt).toBeNull();
+    });
+
+    it('should not count a finish when the order is simply not found (no filled row)', async () => {
+      const amount = addControl('trade.amount', { tag: 'input', value: '100' });
+      const submit = addControl('trade.submit');
+      startAt('name-your-price', 4);
+      render(<GuideOverlay />);
+      await frame();
+      fireEvent.click(submit);
+      usePaperStore.setState({ orders: [] });
+      amount.value = '';
+      await waitFor(() => expect(screen.getByText(/could not see your order/)).toBeTruthy());
+      expect(useTourStore.getState().completed['name-your-price']).toBeUndefined();
+      expect(useTourStore.getState().finishes).toBe(0);
+    });
+
+    it('should ring the order’s own line, by its id, and not an older order’s', async () => {
+      addControl('chart.order-line', { key: 'old', top: 300 });
+      addControl('chart.order-line', { key: 'o1', top: 100 });
+      startAt('name-your-price-move', 0);
+      useTourStore.getState().setTourOrder({ id: 'o1', price: 61_200 });
+      usePaperStore.setState({ pendingOrders: [pending()] });
+      render(<GuideOverlay />);
+      await frame();
+      expect(ring()?.style.top).toBe('97px');
+      expect(screen.getByText('Your turn')).toBeTruthy();
+    });
+
+    it('should finish the drag step when the confirm box shows', async () => {
+      addControl('chart.order-line', { key: 'o1' });
+      startAt('name-your-price-move', 0);
+      useTourStore.getState().setTourOrder({ id: 'o1', price: 61_200 });
+      usePaperStore.setState({ pendingOrders: [pending()] });
+      render(<GuideOverlay />);
+      await frame();
+      expect(useTourStore.getState().stepIndex).toBe(0);
+      addControl('chart.amend');
+      await waitFor(() => expect(useTourStore.getState().stepIndex).toBe(1));
+    });
+
+    it('should finish the drag step when the order’s price changes (the pencil route), then pass the Confirm step', async () => {
+      addControl('chart.order-line', { key: 'o1' });
+      startAt('name-your-price-move', 0);
+      useTourStore.getState().setTourOrder({ id: 'o1', price: 61_200 });
+      usePaperStore.setState({ pendingOrders: [pending()] });
+      render(<GuideOverlay />);
+      await frame();
+      act(() => usePaperStore.setState({ pendingOrders: [pending({ triggerPrice: 60_000 })] }));
+      await frame(250);
+      expect(useTourStore.getState().stepIndex).toBe(1);
+      // Already moved: the Confirm step says so, then passes by itself
+      expect(screen.getByText('Order moved.')).toBeTruthy();
+      await frame(1000);
+      expect(useTourStore.getState().stepIndex).toBe(2);
+    });
+
+    it('should not finish the drag step for a move made before the chapter began', async () => {
+      addControl('chart.order-line', { key: 'o1' });
+      startAt('name-your-price-move', 0);
+      // Saved at 61,200 on Place, then moved with the pencil in the "see" chapter
+      useTourStore.getState().setTourOrder({ id: 'o1', price: 61_200 });
+      usePaperStore.setState({ pendingOrders: [pending({ triggerPrice: 60_000 })] });
+      render(<GuideOverlay />);
+      await frame(250);
+      expect(useTourStore.getState().stepIndex).toBe(0);
+      act(() => usePaperStore.setState({ pendingOrders: [pending({ triggerPrice: 59_000 })] }));
+      await frame(250);
+      expect(useTourStore.getState().stepIndex).toBe(1);
+    });
+
+    it('should close the filled-at-once card on Escape', async () => {
+      const amount = addControl('trade.amount', { tag: 'input', value: '100' });
+      const submit = addControl('trade.submit');
+      startAt('name-your-price', 4);
+      render(<GuideOverlay />);
+      await frame();
+      fireEvent.click(submit);
+      amount.value = '';
+      await waitFor(() => expect(screen.getByText(/Choose Start again/)).toBeTruthy());
+      fireEvent.keyDown(window, { key: 'Escape' });
+      expect(useTourStore.getState().activeId).toBeNull();
+    });
+
+    it('should not take a click on Confirm for done: a refused edit leaves the price, so the step stays', async () => {
+      addControl('chart.order-line', { key: 'o1' });
+      const dialog = addControl('chart.amend');
+      const confirm = addControl('chart.amend.confirm');
+      dialog.appendChild(confirm);
+      startAt('name-your-price-move', 1);
+      useTourStore.getState().setTourOrder({ id: 'o1', price: 61_200 });
+      usePaperStore.setState({ pendingOrders: [pending()] });
+      render(<GuideOverlay />);
+      await frame();
+      fireEvent.click(confirm);
+      await frame(250);
+      expect(useTourStore.getState().stepIndex).toBe(1);
+      act(() => usePaperStore.setState({ pendingOrders: [pending({ triggerPrice: 60_000 })] }));
+      await frame(1100);
+      expect(useTourStore.getState().stepIndex).toBe(2);
+    });
+
+    it('should always offer the pencil route, and re-aim the ring: the Orders tab, then the pencil', async () => {
+      addControl('chart.order-line', { key: 'o1', top: 100 });
+      const tab = addControl('account.tab', { key: 'orders', top: 400 });
+      startAt('name-your-price-move', 0);
+      useTourStore.getState().setTourOrder({ id: 'o1', price: 61_200 });
+      usePaperStore.setState({ pendingOrders: [pending()] });
+      render(<GuideOverlay />);
+      await frame();
+      expect(ring()?.style.top).toBe('97px');
+      fireEvent.click(screen.getByRole('button', { name: 'Use the pencil instead' }));
+      await frame();
+      expect(screen.getByText(/press the pencil on your order/)).toBeTruthy();
+      expect(ring()?.style.top).toBe('397px');
+      // The tab opened: the pencil of the tour's order is on screen
+      tab.remove();
+      addControl('orders.row.edit', { key: 'o1', top: 250 });
+      addControl('orders.row.edit', { key: 'old', top: 500 });
+      await frame();
+      expect(ring()?.style.top).toBe('247px');
+      // And the guide changed nothing in the app
+      expect(usePaperStore.getState().pendingOrders[0].triggerPrice).toBe(61_200);
+    });
+
+    it('should word the drag for a finger on a touch screen', async () => {
+      const before = window.matchMedia;
+      window.matchMedia = ((q: string) => ({
+        matches: q === '(pointer: coarse)',
+        media: q,
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+      })) as unknown as typeof window.matchMedia;
+      try {
+        addControl('chart.order-line', { key: 'o1' });
+        startAt('name-your-price-move', 0);
+        useTourStore.getState().setTourOrder({ id: 'o1', price: 61_200 });
+        usePaperStore.setState({ pendingOrders: [pending()] });
+        render(<GuideOverlay />);
+        await waitFor(() =>
+          expect(screen.getByText(/Touch the line, hold, and drag/)).toBeTruthy()
+        );
+      } finally {
+        window.matchMedia = before;
+      }
+    });
+
+    it('should replace the step with the filled card when the order fills, and end on Done', async () => {
+      startAt('name-your-price-see', 2);
+      useTourStore.getState().setTourOrder({ id: 'o1', price: 61_200 });
+      usePaperStore.setState({ pendingOrders: [pending()] });
+      render(<GuideOverlay />);
+      await frame();
+      act(() =>
+        usePaperStore.setState({
+          pendingOrders: [],
+          orders: [{ id: 'o-o1', status: 'filled' } as HistoricalOrder],
+        })
+      );
+      await frame();
+      expect(
+        screen.getByText(/Your order filled: the price came down to your number/)
+      ).toBeTruthy();
+      fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+      expect(useTourStore.getState().activeId).toBeNull();
+    });
+
+    it('should say an order that left some other way is no longer waiting, but not while cancelling it', async () => {
+      startAt('name-your-price-move', 2);
+      useTourStore.getState().setTourOrder({ id: 'o1', price: 61_200 });
+      usePaperStore.setState({ pendingOrders: [pending()] });
+      render(<GuideOverlay />);
+      await frame();
+      act(() => usePaperStore.setState({ pendingOrders: [] }));
+      await frame();
+      expect(screen.getByText(/no longer waiting/)).toBeTruthy();
+      cleanup();
+
+      useTourStore.getState().reset();
+      document.body.innerHTML = '';
+      addControl('orders.row.cancel', { key: 'o1' });
+      startAt('name-your-price-cancel', 0);
+      useTourStore.getState().setTourOrder({ id: 'o1', price: 61_200 });
+      usePaperStore.setState({ pendingOrders: [pending()], orders: [] });
+      render(<GuideOverlay />);
+      await frame();
+      // A click alone is not enough: the order has to have left the list
+      fireEvent.click(document.querySelector('[data-guide="orders.row.cancel"]')!);
+      await frame(250);
+      expect(useTourStore.getState().stepIndex).toBe(0);
+      act(() => usePaperStore.setState({ pendingOrders: [] }));
+      await frame(250);
+      expect(useTourStore.getState().interrupt).toBeNull();
+      expect(useTourStore.getState().stepIndex).toBe(1);
+    });
   });
 });

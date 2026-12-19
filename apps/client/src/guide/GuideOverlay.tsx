@@ -11,11 +11,26 @@ import { useTourWide } from './useTourWide';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, X } from 'lucide-react';
-import { guide, guideSelector } from '@/lib/guideAnchors';
+import { priceTickSize } from '@crypto-dashboard/sdk';
+import { guide, guideSelector, type GuideAnchor } from '@/lib/guideAnchors';
+import { usePaperStore } from '@/store/paperStore';
+import { useLayoutStore } from '@/store/layoutStore';
+import { paneStores } from '@/store/paneStore';
+import { fmtMktPrice } from '@/lib/utils';
+import { findNewOrder, orderFate } from './tourOrder';
+import { guardMessage, limitBuyGuard, usdt100Guard } from './priceGuard';
 import { placeBubble, type Box, type Placement } from './bubblePlacement';
 import { matchesHover, newestCandleBox, onHover } from './chartHover';
-import { useTourStore } from './tourStore';
-import { backIndex, getTour, type TourStep, tourSteps } from './tours';
+import { skipContext, useTourStore } from './tourStore';
+import {
+  backIndex,
+  getTour,
+  isNameYourPriceTour,
+  stepKey,
+  stepSkipped,
+  type TourStep,
+  tourSteps,
+} from './tours';
 import styles from './GuideOverlay.module.css';
 
 const RING_PAD = 3;
@@ -76,22 +91,69 @@ interface Tracked {
   doneValue: string | null;
   /** `rect` is the newest candle (a `hover: 'last'` step), not the whole anchor */
   candle: boolean;
+  /** `doneWhenVisible` is on screen (the confirm box after a drop) */
+  visible: boolean;
+  /** The live price of the active pane, for a step with a price guard; null if none or unknown */
+  last: number | null;
+  /** The USDT unit of the amount field is pressed (a step with the `usdt-100` guard) */
+  unitPressed: boolean;
 }
 
-const NONE: Tracked = { rect: null, value: '', doneValue: null, candle: false };
+const NONE: Tracked = {
+  rect: null,
+  value: '',
+  doneValue: null,
+  candle: false,
+  visible: false,
+  last: null,
+  unitPressed: false,
+};
 
-/** Follows the step's control every frame (the form animates open, panes resize, tabs switch) */
-function useTracked(step: TourStep): Tracked {
+/** One control the ring may go around */
+interface Target {
+  anchor: GuideAnchor;
+  key?: string;
+}
+
+const shown = (el: Element | null): el is HTMLElement => {
+  if (!el) return false;
+  const r = el.getBoundingClientRect();
+  return r.width > 0 && r.height > 0;
+};
+
+/**
+ * Follows the step's control every frame (the form animates open, panes resize, tabs switch).
+ * `alts`: the controls of the step's other route, the first of them on screen (the learner chose it)
+ */
+function useTracked(step: TourStep, orderId: string | null, alts: Target[] | null): Tracked {
   const [tracked, setTracked] = useState<Tracked>(NONE);
-  const selector = step.anchor ? guideSelector(step.anchor, step.key) : null;
+  const key = stepKey(step, orderId);
+  const selectors = alts
+    ? alts.map((t) => guideSelector(t.anchor, stepKey(t, orderId)))
+    : step.anchor
+      ? [guideSelector(step.anchor, key)]
+      : [];
+  const selectorList = selectors.join('|');
   const doneSelector = step.doneWhenEmpty ? guideSelector(step.doneWhenEmpty) : null;
+  const visibleSelector = step.doneWhenVisible ? guideSelector(step.doneWhenVisible) : null;
   const pointAtNewest = step.kind === 'hover' && step.hover === 'last';
+  const valid = step.valid;
 
   useEffect(() => {
     let raf = 0;
     let scrolled = false;
+    const list = selectorList ? selectorList.split('|') : [];
     const tick = () => {
-      const el = selector ? document.querySelector<HTMLElement>(selector) : null;
+      // The first control of the list that is on screen; else the first (missing)
+      let el: HTMLElement | null = null;
+      for (const sel of list) {
+        const found = document.querySelector<HTMLElement>(sel);
+        if (shown(found)) {
+          el = found;
+          break;
+        }
+        el ??= found;
+      }
       let rect: Box | null = null;
       let value = '';
       let candle = false;
@@ -120,19 +182,32 @@ function useTracked(step: TourStep): Tracked {
       }
       const doneEl = doneSelector ? document.querySelector<HTMLInputElement>(doneSelector) : null;
       const doneValue = doneEl ? doneEl.value : null;
+      const visible = visibleSelector ? shown(document.querySelector(visibleSelector)) : false;
+      const last =
+        valid === 'limit-buy-below'
+          ? (paneStores[useLayoutStore.getState().activePane].getState().latestPrice ?? null)
+          : null;
+      const unitPressed =
+        valid === 'usdt-100' &&
+        document
+          .querySelector(guideSelector('trade.amount-unit', 'usdt'))
+          ?.getAttribute('aria-pressed') === 'true';
       setTracked((prev) =>
         sameBox(prev.rect, rect) &&
         prev.value === value &&
         prev.doneValue === doneValue &&
-        prev.candle === candle
+        prev.candle === candle &&
+        prev.visible === visible &&
+        prev.last === last &&
+        prev.unitPressed === unitPressed
           ? prev
-          : { rect, value, doneValue, candle }
+          : { rect, value, doneValue, candle, visible, last, unitPressed }
       );
       raf = requestAnimationFrame(tick);
     };
     tick();
     return () => cancelAnimationFrame(raf);
-  }, [selector, doneSelector, pointAtNewest]);
+  }, [selectorList, doneSelector, visibleSelector, pointAtNewest, valid]);
 
   return tracked;
 }
@@ -147,7 +222,8 @@ function StepView({ stepIndex }: { stepIndex: number }) {
   const steps = tour ? tourSteps(tour, wide) : [];
   const step = steps[stepIndex];
   // Back only where it goes somewhere (never onto a phone step already done)
-  const canGoBack = backIndex(steps, stepIndex, passed) !== null;
+  const canGoBack =
+    backIndex(steps, stepIndex, passed, (st) => stepSkipped(st, skipContext())) !== null;
 
   if (!tour || !step) return null;
   return (
@@ -193,7 +269,12 @@ function TourBubble({
   onClose,
   onAnswer,
 }: BubbleProps) {
-  const tracked = useTracked(step);
+  const tourOrder = useTourStore((s) => s.tourOrder);
+  const orderId = tourOrder?.id ?? null;
+  /** The learner chose the step's other route ("Use the pencil instead"): the ring and words follow it */
+  const [altOn, setAltOn] = useState(false);
+  const alt = step.alt && altOn ? step.alt : null;
+  const tracked = useTracked(step, orderId, alt ? alt.anchors : null);
   const bubbleRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: BUBBLE_WIDTH, height: 180 });
   const [viewport, setViewport] = useState({
@@ -204,6 +285,12 @@ function TourBubble({
   const [awaiting, setAwaiting] = useState<{ since: number; hadValue: boolean } | null>(null);
   /** A `hover` step's task is done: "Done ✓" shows, then the tour moves on */
   const [hoverDone, setHoverDone] = useState(false);
+  /** The tour's order moved (a drop confirmed, or the edit panel): "Order moved." shows, then on */
+  const [movedDone, setMovedDone] = useState(false);
+  /** The orders resting when Place was pressed: what makes the new one findable (`placesOrder`) */
+  const beforeRef = useRef<string[]>([]);
+  /** The history rows there were then: a fill at once is a new filled row, not just a missing order */
+  const beforeHistoryRef = useRef<string[]>([]);
 
   const onScreen = tracked.rect !== null;
   const hasTarget = step.anchor !== undefined;
@@ -250,7 +337,7 @@ function TourBubble({
     if (step.kind !== 'click' || !step.anchor) return;
     const selector = step.clickAnchor
       ? guideSelector(step.clickAnchor)
-      : guideSelector(step.anchor, step.key);
+      : guideSelector(step.anchor, stepKey(step, orderId));
     const onClick = (e: MouseEvent) => {
       // A step with its own click control takes any of them (a Revoke on either permission); the
       // others, the first match, the one the ring is on
@@ -260,8 +347,14 @@ function TourBubble({
         const el = document.querySelector(selector);
         if (!el || !(e.target instanceof Node) || !el.contains(e.target)) return;
       }
+      // The step's own signal decides, not the click: a refused edit or cancel must not move on
+      if (step.doneWhenOrderMoved || step.doneWhenOrderGone) return;
       if (step.doneWhenEmpty) {
         const input = document.querySelector<HTMLInputElement>(guideSelector(step.doneWhenEmpty));
+        if (step.placesOrder) {
+          beforeRef.current = usePaperStore.getState().pendingOrders.map((o) => o.id);
+          beforeHistoryRef.current = usePaperStore.getState().orders.map((o) => o.id);
+        }
         setAwaiting({ since: Date.now(), hadValue: !!input && input.value !== '' });
       } else {
         advance();
@@ -269,7 +362,7 @@ function TourBubble({
     };
     document.addEventListener('click', onClick, true);
     return () => document.removeEventListener('click', onClick, true);
-  }, [step, advance]);
+  }, [step, orderId, advance]);
 
   // A `hover` step: done when the pointer is on the asked-for candle (held a moment on the newest)
   useEffect(() => {
@@ -302,26 +395,131 @@ function TourBubble({
   useEffect(() => {
     if (!awaiting) return;
     if (awaiting.hadValue && tracked.doneValue === '') {
+      if (step.placesOrder) {
+        // 🔐 Only the order made in this run becomes "your order": an older resting one stays plain
+        const symbol = useLayoutStore.getState().panes[useLayoutStore.getState().activePane].symbol;
+        const found = findNewOrder(
+          beforeRef.current,
+          usePaperStore.getState().pendingOrders,
+          symbol
+        );
+        if (!found) {
+          // Only a new filled row on this symbol proves it filled at once (the price crossed the
+          // market between typing and Place); a snapshot sync or a symbol change proves nothing
+          const filled = usePaperStore
+            .getState()
+            .orders.some(
+              (o) =>
+                !beforeHistoryRef.current.includes(o.id) &&
+                o.category === 'spot' &&
+                o.symbol === symbol &&
+                o.status === 'filled'
+            );
+          if (filled) useTourStore.getState().finishWith('filled-at-once');
+          else useTourStore.getState().setInterrupt('not-seen');
+          return;
+        }
+        useTourStore.getState().setTourOrder({ id: found.id, price: found.triggerPrice });
+      }
       // The step is replaced (and this bubble unmounted) by the move on
       advance();
       return;
     }
     const t = window.setTimeout(() => setAwaiting(null), ACCEPT_TIMEOUT_MS);
     return () => window.clearTimeout(t);
-  }, [awaiting, tracked.doneValue, advance]);
+  }, [awaiting, tracked.doneValue, step.placesOrder, advance]);
+
+  // A `drag` step: done when the confirm box shows, or when the order's price changed (the edit
+  // panel's route). A `click` step that waits on the order's price, or on its leaving, is done by that
+  const doneRef = useRef(false);
+  const isMovedStep = step.doneWhenOrderMoved === true;
+  useEffect(() => {
+    if (step.kind !== 'drag' || !tracked.visible || doneRef.current) return;
+    doneRef.current = true;
+    advance();
+  }, [step.kind, tracked.visible, advance]);
+
+  useEffect(() => {
+    if (!isMovedStep || !tourOrder) return;
+    const find = () => usePaperStore.getState().pendingOrders.find((p) => p.id === tourOrder.id);
+    // The price the move chapter starts from is the one the drag step finds on mount: the order may
+    // have been moved already (the pencil in the "see" chapter), and that must not finish this step.
+    // It is kept in the store, since every step is a fresh mount
+    const start = find();
+    if (step.kind === 'drag' && start && start.triggerPrice !== tourOrder.price) {
+      useTourStore.getState().setTourOrder({ id: tourOrder.id, price: start.triggerPrice });
+      return;
+    }
+    const moved = () => {
+      const o = find();
+      return !!o && o.triggerPrice !== tourOrder.price;
+    };
+    const done = () => {
+      if (doneRef.current) return;
+      doneRef.current = true;
+      // The drag step moves on at once; the Confirm step says so first
+      if (step.kind === 'drag') advance();
+      else setMovedDone(true);
+    };
+    if (moved()) done();
+    return usePaperStore.subscribe(() => {
+      if (moved()) done();
+    });
+  }, [isMovedStep, tourOrder, step.kind, advance]);
+
+  useEffect(() => {
+    if (!movedDone) return;
+    const t = window.setTimeout(onNext, DONE_PAUSE_MS);
+    return () => window.clearTimeout(t);
+  }, [movedDone, onNext]);
+
+  // Cancelling is done when the order has left the waiting list as cancelled (a fill is the card's)
+  const goneStep = step.doneWhenOrderGone === true;
+  useEffect(() => {
+    if (!goneStep || !tourOrder) return;
+    const check = () => {
+      const s = usePaperStore.getState();
+      if (s.isSyncing || s.pendingOrders.some((p) => p.id === tourOrder.id)) return false;
+      if (orderFate(tourOrder.id, s.orders) === 'filled') return false;
+      advance();
+      return true;
+    };
+    if (check()) return;
+    const unsubscribe = usePaperStore.subscribe(() => {
+      if (check()) unsubscribe();
+    });
+    return unsubscribe;
+  }, [goneStep, tourOrder, advance]);
 
   const placement = placeBubble(missing || !hasTarget ? null : tracked.rect, size, viewport);
 
+  // A guarded type step: the price under the market, or USDT with 100 (guide/priceGuard.ts)
+  const symbolNow = useLayoutStore((s) => s.panes[s.activePane]);
+  const priceGuard =
+    step.valid === 'limit-buy-below'
+      ? limitBuyGuard({
+          value: tracked.value,
+          last: tracked.last,
+          tick: priceTickSize(symbolNow.category, symbolNow.symbol),
+        })
+      : null;
+  const guardOk =
+    step.valid === 'limit-buy-below'
+      ? !!priceGuard?.ok
+      : step.valid === 'usdt-100'
+        ? usdt100Guard({ unitPressed: tracked.unitPressed, value: tracked.value }).ok
+        : true;
   const canNext =
     step.kind === 'observe' ||
-    (step.kind === 'type' && tracked.value.trim() !== '') ||
+    (step.kind === 'type' && tracked.value.trim() !== '' && guardOk) ||
     (step.kind === 'quiz' && quizAnswer !== null);
   const isLast = index === total - 1;
   const nextLabel =
     step.kind === 'quiz' ? 'Finish' : (step.nextLabel ?? (isLast ? 'Finish' : 'Next →'));
 
   // The learner has to act on this step (click, type or point), not just read it
-  const isAction = step.kind === 'click' || step.kind === 'type' || step.kind === 'hover';
+  const isAction =
+    step.kind === 'click' || step.kind === 'type' || step.kind === 'hover' || step.kind === 'drag';
   const arrowSide = tracked.rect
     ? arrowSideFor(tracked.rect, placement.placement, tracked.candle)
     : 'left';
@@ -414,9 +612,23 @@ function TourBubble({
           </>
         ) : (
           <>
-            <p className={styles.text}>{step.text}</p>
+            <p className={styles.text}>{alt ? alt.text : stepText(step)}</p>
             {step.suggest && step.kind === 'type' && (
               <p className={styles.suggest}>Try {step.suggest}.</p>
+            )}
+            {priceGuard && !missing && (
+              <>
+                {priceGuard.suggest && tracked.last && (
+                  <p className={styles.live}>
+                    Try {priceGuard.suggest}, which is 3% under {fmtMktPrice(tracked.last)}.
+                  </p>
+                )}
+                {priceGuard.reason && priceGuard.reason !== 'empty' && (
+                  <p className={styles.missing} role="status">
+                    {guardMessage(priceGuard.reason)}
+                  </p>
+                )}
+              </>
             )}
             {step.liveNote && !missing && (
               <p className={styles.live}>You should see: {step.liveNote}</p>
@@ -427,6 +639,11 @@ function TourBubble({
               </p>
             )}
             {awaiting && <p className={styles.live}>Waiting for the order to go through…</p>}
+            {movedDone && (
+              <p className={styles.done} role="status" aria-live="polite" {...guide('tour.moved')}>
+                Order moved.
+              </p>
+            )}
             {hoverDone && (
               <p className={styles.done} role="status" {...guide('tour.done')}>
                 Done ✓
@@ -444,6 +661,18 @@ function TourBubble({
           <button type="button" className={styles.link} onClick={onClose} {...guide('tour.skip')}>
             Skip tour
           </button>
+          {step.alt && (
+            // Always offered, never hidden behind a failure: the chart line is a canvas a keyboard
+            // or a screen reader can't reach (UX spec 2026-12-19, decision 2)
+            <button
+              type="button"
+              className={styles.link}
+              onClick={() => setAltOn((on) => !on)}
+              {...guide('tour.alt')}
+            >
+              {altOn ? 'Drag the line instead' : step.alt.label}
+            </button>
+          )}
           {step.kind === 'hover' && !hoverDone && (
             // Pointing needs a mouse; a keyboard or touch learner moves on without it
             <button
@@ -474,6 +703,13 @@ function TourBubble({
   );
 }
 
+/** A drag step's words for a touch screen, when they differ from the mouse's */
+function stepText(step: TourStep): string {
+  const coarse =
+    typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+  return coarse && step.touchText ? step.touchText : step.text;
+}
+
 const scrolls = (overflow: string) => overflow === 'auto' || overflow === 'scroll';
 
 /**
@@ -492,14 +728,96 @@ function clippedByScroller(el: Element, r: DOMRect): boolean {
   return false;
 }
 
+/**
+ * "Name your price": the guide watches the tour's own order. It filled, or left the waiting list
+ * some other way: a card replaces the step (UX spec 2026-12-19, task 9). Cancelling is the last
+ * chapter's own job, so a cancel there is no interruption. Reads the stores; changes nothing in the app
+ */
+function useOrderWatch() {
+  const activeId = useTourStore((s) => s.activeId);
+  const tourOrder = useTourStore((s) => s.tourOrder);
+  const interrupted = useTourStore((s) => s.interrupt !== null);
+  useEffect(() => {
+    if (!isNameYourPriceTour(activeId) || !tourOrder || interrupted) return;
+    const check = () => {
+      const paper = usePaperStore.getState();
+      // A snapshot being loaded is not an order leaving
+      if (paper.isSyncing || paper.pendingOrders.some((o) => o.id === tourOrder.id)) return;
+      const fate = orderFate(tourOrder.id, paper.orders);
+      if (fate === 'gone' && useTourStore.getState().activeId === 'name-your-price-cancel') return;
+      useTourStore.getState().setInterrupt(fate);
+    };
+    check();
+    return usePaperStore.subscribe(check);
+  }, [activeId, tourOrder, interrupted]);
+}
+
+const CARDS = {
+  filled:
+    'Your order filled: the price came down to your number. That is how a limit order works. The Bitcoin is in Assets now. The tour ends here.',
+  gone: 'Your order is no longer waiting. The tour ends here. You can start it again from the map.',
+  'not-seen':
+    'We could not see your order on this chart. Check the Orders tab: if it is waiting there, you can move or cancel it by hand. Choose Start again to try once more.',
+  'filled-at-once':
+    'It bought right away, because the price you named was not under the market. That is a taker order, not a waiting one. Choose Start again to try a lower price.',
+} as const;
+
+/** The card that replaces a step when the order filled, left, or filled at once */
+function InterruptCard({ kind }: { kind: keyof typeof CARDS }) {
+  const close = useTourStore((s) => s.close);
+  const [viewport] = useState({ width: window.innerWidth, height: window.innerHeight });
+  // Esc closes this card, as it does the step bubble
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [close]);
+  const placement = placeBubble(null, { width: BUBBLE_WIDTH, height: 200 }, viewport);
+  return createPortal(
+    <div
+      className={styles.bubble}
+      role="dialog"
+      aria-label="Name your price"
+      style={{ top: placement.top, left: placement.left }}
+      {...guide('tour.bubble')}
+    >
+      <p className={styles.text} role="status">
+        {CARDS[kind]}
+      </p>
+      <div className={styles.foot}>
+        <span className={styles.spacer} />
+        {(kind === 'filled-at-once' || kind === 'not-seen') && (
+          <button
+            type="button"
+            className={styles.link}
+            onClick={() => useTourStore.getState().start('name-your-price')}
+            {...guide('tour.alt')}
+          >
+            Start again
+          </button>
+        )}
+        <button type="button" className={styles.primary} onClick={close} {...guide('tour.next')}>
+          {kind === 'filled-at-once' || kind === 'not-seen' ? 'Close' : 'Done'}
+        </button>
+      </div>
+    </div>,
+    document.body
+  );
+}
+
 export function GuideOverlay() {
   const activeId = useTourStore((s) => s.activeId);
   const stepIndex = useTourStore((s) => s.stepIndex);
+  const interrupt = useTourStore((s) => s.interrupt);
   // A rotation or resize across the tours' width mid-tour: that layout's steps, from this one on
   const wide = useTourWide();
   useEffect(() => {
     if (activeId) useTourStore.getState().setWide(wide);
   }, [activeId, wide]);
+  useOrderWatch();
   if (!activeId) return null;
+  if (interrupt) return <InterruptCard kind={interrupt} />;
   return <StepView key={activeId} stepIndex={stepIndex} />;
 }
