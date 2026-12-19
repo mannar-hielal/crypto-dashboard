@@ -46,6 +46,21 @@ describe('TopBar signed out', () => {
     expect(screen.getByRole('link', { name: 'Live Chart' }).getAttribute('href')).toBe('/chart');
   });
 
+  it('should take the top safe-area inset on a marketing page, so the bar clears the phone status bar', () => {
+    // An installed phone app runs under the status bar: the bar pads for the inset itself
+    renderAt('/', true);
+    const header = document.querySelector('header') as HTMLElement;
+    expect(header.className).toContain('pt-[env(safe-area-inset-top)]');
+    expect(header.className).toContain('h-[calc(3rem+env(safe-area-inset-top))]');
+  });
+
+  it('should keep the signed-in bar free of the inset, since the dashboard pads for it', () => {
+    renderAt('/', false);
+    const header = document.querySelector('header') as HTMLElement;
+    expect(header.className).not.toContain('safe-area-inset-top');
+    expect(header.className).toContain('h-12');
+  });
+
   it('should stack the marketing bar above a page’s own sticky bar (z-index 50), so the Product dropdown opens over it', () => {
     // The How it works page's anchor nav sits at z-index 50; at 50 too, the later one covered the dropdown
     renderAt('/how-it-works', true);

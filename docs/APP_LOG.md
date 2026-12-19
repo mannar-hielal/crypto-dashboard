@@ -6053,3 +6053,94 @@ account. Visual Q&A answers, built as given. **Replaces** the 2026-11-22 "Crypto
   those pages get no button, as before; the card is at most 300 px wide with 20 px padding and 12 px gaps, its words
   centred, the link semibold and underlined as on the sign-in pages; `/path` opened itself still goes to `/login`; the
   tighter header above.
+
+### 2026-11-30 — Chapter 3 opens: Lesson 10 "Your first buy, from cash to coin"
+
+Owner, 2026-11-30: chapter 3, "From your money to your order", follows the topic order; one PR a stop. Planned: five
+lessons (a first buy, trading pairs, the order book, market and limit orders, slippage), a limit-order practical stop moved
+by dragging its chart line, and a checkpoint. Order book, spread, depth, market and limit orders, partial fills, costs and
+slippage are taught in full here; stop orders stay for a later chapter. This entry is the first stop.
+
+- **Lesson:** `lesson-first-buy`, 7 min, 16 screens, step base 60; first step 61. Cards: the sneak peek; five stops from
+  cash to coin (key, place, ID, money, order); who holds the key; picking an exchange (none recommended); the ID check;
+  paying and ordering; multiple choice (two ways to pay); the swap app route; **Do the math** ($200 by card at an example
+  $60,000: a $6 card fee, about $0.19 trading fee, about 0.00323 BTC); the way back; **Drag and drop** (Zoe cashes out); a
+  warning on hurry and copied sites; **Your call** (a countdown: leave it); **Pick the right ones**; summary and close.
+  No practice trade: chapter 1's Buy stop covers it.
+- **Title:** changed from the planned "Zoe's first buy", as Lessons 4 and 7 already show Zoe trading every week.
+- **Text:** approved by the owner after a technical-writer fact check: a loss warning; coins are often bought and then moved
+  to a wallet; registration is not protection; send from a wallet to an exchange before cashing out; selling or swapping
+  may be taxed; approve only what you understand.
+- **Chapter on the map:** amber with dark ink (owner's visual Q&A). The five lessons and stops still to write show as
+  "coming soon". It opens on chapter 2's checkpoint, whose result now says the next chapter is open.
+- **Landing walk:** a third row, left to right, with the "more chapters" dots after its last stop (they now follow the
+  last row's direction). A chapter with stops still to write counts them on its card ("1 of 7 done") and is never ticked
+  or flashed as passed.
+- **FAQ:** "Ten lessons in three chapters"; the first two chapters end with a checkpoint, chapter 3 is being written.
+- **Pictures:** six new flat drawings and the sneak peek's graphic (`LessonArt.tsx`); `walletJobs`, `cexMiddle` and
+  `swapSteps` reused. No new concept.
+- **Ids:** `lesson-first-buy` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and
+  `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** the web app alone may be rolled back. The API alone may not: an older API refuses the new lesson's saves
+  (400). A finish is kept on the device and sent again once the API is back; part-way progress can be lost on a reload.
+- **Review:** the built text was fact checked again, and `/code-review high` run. Applied: a second backup besides the
+  recovery phrase; send coins over on the right network; a real app's price timer told apart from a countdown in a
+  message; the cash-out picture shows the exchange before the sale; the order summary names its price; the warning picture
+  carries no advice, as Your call shows it too; one exclamation mark on the warning card; and on the landing walk, a
+  card starts under the row above's lowest label (at 820 px a long title ran into the third card).
+
+### 2026-12-02 — Chapter 3, Lesson 11 "BTC/USDT: what the slash tells you"
+
+Second stop of chapter 3 (owner: "start with lesson 11 all the way to PR to develop"; text and pictures approved
+2026-12-02 after a technical-writer fact check).
+
+- **Lesson:** `lesson-pairs`, 8 min, 18 screens, step base 60; first step 61. The sneak peek; two names, one market (a
+  stall-sign analogy); one price, read it right; what moves on Buy and Sell (said to be spot: on the perpetual no coins
+  change hands); multiple choice (selling LINK/USDT gets USDT); **Choose buy or sell** (Zoe's plan on real SOL/USDT
+  spot candles, close 152.72 on 24 Sep 2024); what a pair is priced in; two steady coins; every coin has its own story;
+  no direct pair; **Do the math** (ADA to LINK by USDT: two 0.1% fees, about 0.40 in all); **Drag and drop** (four
+  steps); **Do the math** (2.5 × 152.72 = 381.80; 100 ÷ 152.72 ≈ 0.655); finding a market; **Match boxes** (pair to
+  quote group); **Your call** (the one-tap "no fee" swap); summary and close. No practice trade.
+- **Chart:** SOL/USDT on the spot market (the default candles are the perpetual, which closed 152.70), 8 Sep to 7 Oct
+  2024, frozen at 24 Sep with a plan line at 150. Verified closes: none above 150 from 8 to 23 Sep; 25 Sep 147.96; 26 Sep
+  155.54; 7 Oct 143.97. Its Why says the price went both ways.
+- **Concepts:** `trading-pair`, `base-currency`, `quote-currency`.
+- **Pictures:** six new flat drawings (`pairParts`, `pairArrows`, `quoteCoins`, `steadyPair`, `twoHops`, `quoteTabs`)
+  and the opening graphic `peekPairs`, with real coin logos; `usdtPair` and `tickerBadges` reused.
+- **Map and landing:** a second stop in chapter 3 ("1 of 7" becomes "2 of 7" on the walk's card); the FAQ says "Eleven
+  lessons in three chapters".
+- **Ids:** `lesson-pairs` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and
+  `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not (an older API refuses the
+  new lesson's saves with a 400; a finish is kept on the device and sent again once the API is back).
+
+### 2026-12-03 — Chapter 3, Lesson 12 "Two queues and a price"
+
+Third stop of chapter 3 (owner: "start lesson 12"; outline and text approved 2026-12-03 after a technical-writer
+fact check; visual Q&A: side-by-side bid and ask columns, green bids and red asks, the slider widget).
+
+- **Lesson:** `lesson-order-book`, 9 min, 21 screens, step base 60; first step 61. The sneak peek; someone in the
+  middle (the exchange is the venue, not the other side); the order book (two queues, analogy); bids and asks;
+  multiple choice (an ask at 15.10 waits among the asks); **Do the math** (spread 15.00 − 14.98 = 0.02, about 0.13%);
+  the first cost of a trade; multiple choice (spread of 59,990 / 60,010 = 20); when two offers meet; the last deal is
+  the price; best price first; **Drag and drop** (the asks in the order a buyer meets them); how deep is the queue;
+  **Do the math** (buying 12 LINK walks three prices: 180.22, average about 15.018); depth is one part of liquidity;
+  same coin, different queues (says our practice market fills in full at the best price and has no depth panel);
+  **Your call** (3,000 USDT into a thin book); **Pick three** (signs of a thin market); **Try it** (the existing
+  `eat-the-queue` widget); summary and close. No practice trade.
+- **The book:** one made-up LINK/USDT book on every card: bids 14.98 × 5, 14.96 × 8, 14.92 × 12; asks 15.00 × 4,
+  15.02 × 6, 15.05 × 10.
+- **Widget change:** `eat-the-queue`'s slippage figure now measures the average price against the start, not the worst
+  deal (the Blog's definition: the gap between the price you expected and the price you got). Its test and numbers
+  moved (thin queue, 6 coins: −3.17%, was −6.00%).
+- **Concepts:** `bid`, `ask`, `market-depth`, `price-discovery`.
+- **Pictures:** seven new flat drawings (`bookSides`, `bidAsk`, `spreadGap`, `matchMeet`, `lastDeal`, `bookWalk`,
+  `twoBooks`) and the opening graphic `peekBook`; `deepThin` and `cexMiddle` reused.
+- **Map and landing:** a third stop in chapter 3 ("2 of 7" becomes "3 of 7" on the walk's card, four stops "coming
+  soon"); the FAQ says "Twelve lessons in three chapters".
+- **Ids:** `lesson-order-book` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and
+  `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.

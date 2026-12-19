@@ -90,6 +90,28 @@ const ARTS: LessonArtId[] = [
   'peekWallets',
   'peekFees',
   'peekDapps',
+  'buyRoute',
+  'idCheck',
+  'payIn',
+  'lastScreen',
+  'cashOut',
+  'hurryTrap',
+  'peekFirstBuy',
+  'pairParts',
+  'pairArrows',
+  'quoteCoins',
+  'steadyPair',
+  'twoHops',
+  'quoteTabs',
+  'peekPairs',
+  'bookSides',
+  'bidAsk',
+  'spreadGap',
+  'matchMeet',
+  'lastDeal',
+  'bookWalk',
+  'twoBooks',
+  'peekBook',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -162,6 +184,28 @@ const TELLING: LessonArtId[] = [
   'peekWallets',
   'peekFees',
   'peekDapps',
+  'buyRoute',
+  'idCheck',
+  'payIn',
+  'lastScreen',
+  'cashOut',
+  'hurryTrap',
+  'peekFirstBuy',
+  'pairParts',
+  'pairArrows',
+  'quoteCoins',
+  'steadyPair',
+  'twoHops',
+  'quoteTabs',
+  'peekPairs',
+  'bookSides',
+  'bidAsk',
+  'spreadGap',
+  'matchMeet',
+  'lastDeal',
+  'bookWalk',
+  'twoBooks',
+  'peekBook',
 ];
 
 describe('the guides', () => {
@@ -320,6 +364,22 @@ describe('LessonArt', () => {
     // Made-up addresses on the reserved .example ending, one letter apart, never colour alone
     expect(words('siteCheck')).toMatch(/swapdesk\.example.*✓.*swapdesc\.example.*✕/);
     expect(words('approveAsk')).toMatch(/Approve USDC\?.*no limit.*Reject.*Sign/);
+    // Chapter 3, Lesson 10: the route from cash to coin and back
+    expect(words('buyRoute')).toMatch(/1.*key.*2.*place.*3.*ID.*4.*money.*5.*order/);
+    expect(words('idCheck')).toMatch(
+      /ID document.*selfie.*birth date.*only in the real app or site/
+    );
+    expect(words('payIn')).toMatch(/bank.*card.*Buy.*check price.*fees first/);
+    // The math card's own figures
+    expect(words('lastScreen')).toMatch(
+      /BTC at \$60,000.*\$200.*Card fee.*\$6.*≈ \$0\.19.*≈ 0\.00323 BTC/
+    );
+    expect(words('cashOut')).toMatch(/exchange.*sell.*bank.*sell there, then withdraw/);
+    // No advice drawn: Your call shows the same picture
+    expect(words('hurryTrap')).toBe('Only 10 minutes left!Tap here now');
+    expect(words('peekFirstBuy')).toMatch(
+      /1.*Cash to.*coin.*2.*Check.*first.*3.*The way.*back.*4.*No.*hurry/
+    );
     // The sneak peek graphics: a numbered path, one stop per line of the card below it
     expect(words('peekCoins')).toMatch(
       /in this lesson.*1.*Coin or.*token.*2.*Token.*kinds.*3.*Altcoin.*swings.*4.*Check fast.*gains/
@@ -332,9 +392,27 @@ describe('LessonArt', () => {
       'peekWallets',
       'peekFees',
       'peekDapps',
+      'peekFirstBuy',
+      'peekPairs',
+      'peekBook',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
+    // Lesson 11: the pair, what moves, the quotes, the steady pair, two hops, the tabs
+    expect(words('pairParts')).toMatch(/BTC.*USDT.*base.*quote.*what you trade.*what pays/);
+    expect(words('pairArrows')).toMatch(/Buy.*you give.*you get.*Sell.*you give.*you get/);
+    expect(words('quoteCoins')).toMatch(/BTC.*USDT.*BTC.*USDC.*ETH.*BTC.*BTC.*EUR.*the quote/);
+    expect(words('steadyPair')).toMatch(/USDC\/USDT.*close to 1.*a goal, not a promise/);
+    expect(words('twoHops')).toMatch(/ADA.*USDT.*LINK.*fee.*sell.*fee.*buy.*two trades, two fees/);
+    expect(words('quoteTabs')).toMatch(/USDT.*USDC.*BTC.*ETH\/BTC.*SOL\/BTC.*LINK\/BTC/);
+    // Lesson 12: the book, its best prices, the spread, the match, the last deal, the walk
+    expect(words('bookSides')).toMatch(/Bids.*Asks.*14\.98.*15\.00/);
+    expect(words('bidAsk')).toMatch(/Bids.*Asks.*best bid.*best ask/);
+    expect(words('spreadGap')).toMatch(/14\.98.*15\.00.*0\.02.*best bid.*best ask.*spread/);
+    expect(words('matchMeet')).toMatch(/Buy.*ask 15\.00.*a deal at 15\.00/);
+    expect(words('lastDeal')).toMatch(/15\.00.*15\.02.*15\.01.*last deal.*price on the chart/);
+    expect(words('bookWalk')).toMatch(/Bids.*Asks.*buy 12.*three prices used/);
+    expect(words('twoBooks')).toMatch(/Exchange A.*Exchange B.*different book/);
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it

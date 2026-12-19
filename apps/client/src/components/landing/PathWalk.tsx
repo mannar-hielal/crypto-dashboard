@@ -16,9 +16,16 @@ import {
   wrapText,
   type RunEvent,
   type WalkKind,
+  type WalkTone,
 } from '@/lib/pathWalk';
 import styles from './PathWalk.module.css';
 
+/** Each chapter card's colours (its CSS class) */
+const CARD_CLASS: Record<WalkTone, string> = {
+  purple: styles.cardPurple,
+  green: styles.cardGreen,
+  amber: styles.cardAmber,
+};
 const SCALE = 0.62; // the guides' 64 × 92 figure, scaled
 const GUIDE_W = 64 * SCALE;
 const GUIDE_H = 92 * SCALE;
@@ -236,8 +243,9 @@ function WalkStage({ width, still }: { width: number; still: boolean }) {
         {layout.cards.map((card) => {
           const chapter = PATH_WALK_CHAPTERS[card.chapter];
           const done = doneIn(card.chapter);
-          const complete = done === chapter.stops.length;
-          const green = chapter.tone === 'green';
+          // A chapter with stops still to write counts them, and is never ticked complete
+          const total = chapter.stops.length + chapter.soon.length;
+          const complete = done === total;
           // Drawn upright around its own corner, then leaned about its centre
           const x0 = card.cx - card.w / 2;
           const y0 = card.cy - card.h / 2;
@@ -247,7 +255,7 @@ function WalkStage({ width, still }: { width: number; still: boolean }) {
           return (
             <g
               key={chapter.number}
-              className={green ? styles.cardGreen : styles.cardPurple}
+              className={CARD_CLASS[chapter.tone]}
               transform={`rotate(${card.angle} ${card.cx} ${card.cy})`}
             >
               <rect
@@ -274,7 +282,7 @@ function WalkStage({ width, still }: { width: number; still: boolean }) {
                 ))}
               </text>
               <text className={styles.cardSub} x={x0 + 16} y={subY}>
-                {`Chapter ${chapter.number} · ${done} of ${chapter.stops.length} done`}
+                {`Chapter ${chapter.number} · ${done} of ${total} done`}
               </text>
               <line
                 className={styles.cardDivider}

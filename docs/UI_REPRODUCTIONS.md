@@ -554,8 +554,71 @@ wallet, chain or paper account is touched. At 390, 820 and 1280 px. Since 2026-1
 3. Answer three wrong, seven right → [checkpoint.result] "Not yet", "7 of 10 right", a **Review Lesson N →** button for each
    lesson missed (Lessons 5 to 9; a second miss from the same lesson says "Taught in Lesson N"). [checkpoint.retry] starts again.
 4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right"; [checkpoint.done] → the map with the crown ticked and the
-   rest of chapter 2 open but not ticked; the result says "More chapters are on the way." Reload → still ticked (version 1 saved).
+   rest of chapter 2 open but not ticked; the result says "…and the next chapter is open." (2026-11-30). Reload → still ticked (version 1 saved).
 5. Phone (390 px): no sideways scroll.
+
+### Learning path — Chapter 3, Lesson 10 "Your first buy, from cash to coin" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapter 1's and chapter 2's checkpoints passed. No practice trade. Since
+2026-11-30.
+
+1. Open the map → Expect chapter 3 **From your money to your order** in amber with dark text, "0 of 7 done", Lesson 10 open
+   and six stops "coming soon" after it (with Lessons 11 and 12 built, they follow it and four are "coming soon"). [learn.card.start] it → Expect screen 1 of 16, **What you will learn**: a numbered
+   path of four stops (Cash to coin, Check first, The way back, No hurry), Berwyn pointing, and four numbered lines.
+2. **Five stops from cash to coin** (key, place, ID, money, order), **Stop 1** (_custody_ tappable), **Stop 2** (_centralized
+   exchange_ tappable), **Stop 3** (an ID document and a selfie), **Stops 4 and 5** (bank and card to a Buy button), **Two
+   ways to pay** → **The bank transfer: $1 instead of $6**.
+3. **The other door: a swap app** (_DApp_ tappable), **Read the last screen** (the order summary; Pulin's five steps ending
+   193.81 ÷ 60,000 ≈ 0.00323), **The way back** (_stablecoin_ tappable), **Zoe cashes out** (Drag and drop, four steps).
+4. **Hurry is the trick** (the guide looks worried), then **Your call** (the same picture, with no advice in it) → **Leave it, and check calmly, ignoring the timer**,
+   **Before you press confirm** (Pick, six tiles, pick three: the real address, the total with every fee, the coin and
+   amount), the summary, the journal line and the rating.
+5. Phone (390 px): no sideways scroll; the pictures sit inside the picture box.
+6. Signed out, the landing page's path walk → Expect a third row under chapter 2 running left to right, its amber card
+   "Chapter 3 · 3 of 7 done" with no check, four locked stops, and "More chapters on the way" after them.
+
+### Learning path — Chapter 3, Lesson 11 "BTC/USDT: what the slash tells you" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapter 2's checkpoint passed and Lesson 10 finished. No practice trade. Since
+2026-12-02.
+
+1. Open the map → Expect chapter 3 with Lesson 11 open after Lesson 10 and four stops "coming soon" (Lesson 12 follows it once Lesson 11 is done). [learn.card.start]
+   it → Expect screen 1 of 18, **What you will learn**: a path of four stops (Two names, Give and get, Coin to coin, The
+   price), Pulin pointing, four numbered lines.
+2. **Two names, one market** (_trading pair_ and _base currency_ tappable; Berwyn's stall-sign analogy), **One price, read
+   it right** (_quote currency_), **What moves on Buy and Sell** (Buy: USDT to BTC; Sell: BTC to USDT), **Which way does
+   it go?** → **USDT**.
+3. **Zoe's SOL plan** (real SOL/USDT candles up to 24 Sep 2024 under a dashed line at 150) → **Buy**; the chart plays on to
+   7 Oct. **What a pair is priced in** (_stablecoin_), **Two steady coins**, **Every coin has its own story**.
+4. **No direct pair**, **Two trades, two fees** (Pulin's four steps ending 199.80 − 0.20 = 199.60), **From ADA to LINK**
+   (Drag and drop, four steps), **How much is that?** (the chart with 152.72 marked; 381.80 and 0.655).
+5. **Finding a market**, **Where would you find it?** (Match boxes: ETH/BTC to BTC, SOL/USDC to USDC, BTC/EUR to EUR,
+   ADA/USDT to USDT), **Your call** → **Compare how much LINK each route would give you**, the summary, the journal line.
+6. Phone (390 px): no sideways scroll; the pictures sit inside the picture box.
+
+### Learning path — Chapter 3, Lesson 12 "Two queues and a price" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapter 2's checkpoint passed and Lessons 10 and 11 finished. No practice
+trade. Since 2026-12-03.
+
+1. Open the map → Expect chapter 3 with Lesson 12 open after Lesson 11 and four stops "coming soon". [learn.card.start]
+   it → Expect screen 1 of 21, **What you will learn**: a path of four stops (The book shows, Work out the spread,
+   Offers meet, Big orders cost more), Berwyn pointing, four numbered lines.
+2. **Someone in the middle**, **The order book** (two columns: green bids, red asks, best price on top; Berwyn's
+   two-queues analogy), **Bids and asks** (_bid_ and _ask_ tappable; the best bid and best ask ringed),
+   **Which side is Berwyn on?** → **Among the asks**.
+3. **The spread** (15.00 − 14.98 = 0.02; 0.02 ÷ 15.00 ≈ 0.00133), **The first cost of a trade**, **Work out the gap** →
+   **20 USDT**.
+4. **When two offers meet**, **The last deal is the price** (_price discovery_), **Best price first** (the asks greyed
+   out for a buy of 12), **Which offer goes first?** (Drag and drop: 15.00, 15.02, 15.05).
+5. **How deep is the queue?** (_market depth_), **Walking the book** (Berwyn's six steps ending 180.22 ÷ 12 ≈ 15.018),
+   **Depth is one part of liquidity**, **Same coin, different queues**.
+6. **Your call** → **Look at the depth first, then use a smaller order or a limit price**; **Signs of a thin market**
+   (Pick, six tiles: a wide spread, few coins near the price, big jumps between levels).
+7. **Try it** → Slide the sell size from 1 to 10: the thin queue is eaten down to 94 at 6 coins, and the figure
+   reads "slippage −3.17%" (the average, not the worst deal), the busy queue "0.00%" (no minus when it rounds to zero). The summary and the journal
+   line follow.
+8. Phone (390 px): no sideways scroll; the pictures sit inside the picture box.
 
 ### Learning path — the learning map (no Part B rows yet)
 
@@ -637,11 +700,11 @@ sideways scroll at any width:
      screen sheet on a phone); signed out it opens the locked map over the page (14.1.17), and signing in from its card lands on
      the dashboard with the map open.
      **Path walk (a check, on `/`, live):** "Short lessons, then practice, then a checkpoint" starts when it scrolls into view: Pulin and
-     Berwyn walk the open stops in order, each stop turns into a check and its title goes from dim to full, a chapter's title flashes
-     with a check at its last stop, and the road runs on as fading dots under "More chapters on the way". Pause / Play under the
-     picture (Replay at the end). With reduced motion it is drawn finished and has no button. From 760 px: two rows, the chapter cards
-     tilted 10 degrees (the second the other way); below that one column with upright cards. At 375, 412, 820 and 1440 px: no sideways
-     scroll and nothing cut off (the caption under the dots included).
+     Berwyn walk the open stops in order, each stop turns into a check and its title goes from dim to full, a finished chapter's title
+     flashes with a check at its last stop (one with stops still to write never does), and the road runs on as fading dots under "More chapters on the way". Pause / Play under the
+     picture (Replay at the end). With reduced motion it is drawn finished and has no button. From 760 px: one row a chapter (three, 2026-11-30), snaking,
+     the cards tilted 10 degrees (every second one the other way) and no label on the next card; below that one column with
+     upright cards. At 375, 412, 820 and 1440 px: no sideways scroll and nothing cut off (the dots and their caption included).
 6. With `VITE_IS_LIVE=false` the landing page is the Launching Soon hero, the coin ribbon and the newsletter form: no sign-up, chart,
    questions or table.
 

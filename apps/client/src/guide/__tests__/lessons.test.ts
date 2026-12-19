@@ -38,6 +38,7 @@ const isWidgetId = (id: string) =>
     'block-chain',
     'gossip',
     'node-jobs',
+    'eat-the-queue',
   ].includes(id);
 
 /** Hype the education reports rule out (reports/: "trust is the product") */
@@ -227,7 +228,9 @@ describe('lessons', () => {
           lesson.id === 'lesson-stablecoins' ||
           lesson.id === 'lesson-wallets' ||
           lesson.id === 'lesson-fees' ||
-          lesson.id === 'lesson-dapps'
+          lesson.id === 'lesson-dapps' ||
+          lesson.id === 'lesson-first-buy' ||
+          lesson.id === 'lesson-pairs'
         ) {
           expect([lesson.tour, lesson.tryWidget, lesson.tryIntro]).toEqual([
             undefined,
@@ -322,6 +325,9 @@ describe('lessons', () => {
       ['lesson-wallets', 7, 'Your wallet, your keys: who holds them?'],
       ['lesson-fees', 8, 'Why sending crypto costs a fee'],
       ['lesson-dapps', 9, 'Trading without a middleman: DApps and pools'],
+      ['lesson-first-buy', 10, 'Your first buy, from cash to coin'],
+      ['lesson-pairs', 11, 'BTC/USDT: what the slash tells you'],
+      ['lesson-order-book', 12, 'Two queues and a price'],
     ]);
   });
 
@@ -430,6 +436,11 @@ describe('lessons', () => {
       'Park your profit',
       'Is it worth it?',
       'Scoop a token, move the price',
+      'Read the last screen',
+      'Two trades, two fees',
+      'How much is that?',
+      'The spread',
+      'Walking the book',
     ]);
   });
 
@@ -1335,6 +1346,85 @@ describe('lessons', () => {
     ]);
     expect(math.answer).toContain(`**${fmt(needed - usdc)} USDC**`);
     expect(math.answer).toMatch(/price impact.*Fees are left out/);
+  });
+
+  it('should teach Lesson 10’s route from cash to coin and back, in order (2026-11-30)', () => {
+    const l = getLesson('lesson-first-buy');
+    expect(l.stage).toBe('From money to order');
+    expect(l.cards.map((c) => c.title)).toEqual([
+      'What you will learn',
+      'Five stops from cash to coin',
+      'Stop 1: who holds the key?',
+      'Stop 2: pick a place',
+      'Stop 3: show who you are',
+      'Stops 4 and 5: pay, then order',
+      'Two ways to pay',
+      'The other door: a swap app',
+      'Read the last screen',
+      'The way back',
+      'Zoe cashes out',
+      'Hurry is the trick',
+      'Before you press confirm',
+    ]);
+    // 16 screens: 13 cards, Your call after the warning, the summary and the close
+    expect(lessonScreens(l)).toHaveLength(16);
+    expect(l.cards[l.momentAfter!].title).toBe('Hurry is the trick');
+    expect(l.cards[l.momentAfter!].presenter?.mood).toBe('worried');
+    expect(l.moment.options[l.moment.correct]).toMatch(/^Leave it, and check calmly/);
+    const quiz = (title: string) => l.cards.find((c) => c.title === title)!.quiz!;
+    expect(quiz('Two ways to pay').options[quiz('Two ways to pay').correct]).toBe(
+      'The bank transfer: $1 instead of $6'
+    );
+    expect(quiz('Zoe cashes out').format).toBe('order');
+    expect(
+      quiz('Before you press confirm')
+        .tiles!.filter((t) => t.right)
+        .map((t) => t.icon)
+    ).toEqual(['link', 'coins', 'eye']);
+    expect(l.cards.flatMap((c) => cardTermIds(c))).toEqual([
+      'custody',
+      'exchange',
+      'dapp',
+      'stablecoin',
+    ]);
+    // No practice trade and no Try it: chapter 1's Buy stop covers the click
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    // Fact check 2026-11-30: crypto can lose everything, registered is not protected, send before
+    // cashing out of a wallet, approve only what is understood, selling may be taxed
+    const text = (title: string) => l.cards.find((c) => c.title === title)!.text!;
+    expect(text('Five stops from cash to coin')).toMatch(/can lose value, even all of it/);
+    expect(text('Stop 2: pick a place')).toMatch(
+      /does not always mean your money is protected\. We do not rank or recommend/
+    );
+    expect(text('The other door: a swap app')).toMatch(/approve only what you understand/);
+    expect(text('The way back')).toMatch(
+      /From your own wallet, you first send it.*lose its peg\. Selling or swapping may be taxed\./
+    );
+    expect(text('Hurry is the trick')).toMatch(/Real support will never ask for your password/);
+    // The sneak peek matches the summary: four lines each
+    expect(l.cards[0].preview).toHaveLength(4);
+    expect(l.recap?.points).toHaveLength(4);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: what the two names in a trading pair mean/);
+    expect(l.next).toBeUndefined();
+  });
+
+  it('should work out Lesson 10’s last screen from the card’s own example (2026-11-30)', () => {
+    const math = getLesson('lesson-first-buy').cards.find(
+      (c) => c.title === 'Read the last screen'
+    )!.math!;
+    const [paid, cardRate, tradeRate, price] = [200, 0.03, 0.001, 60_000];
+    const cardFee = paid * cardRate;
+    const left = paid - cardFee;
+    const tradeFee = Math.round(left * tradeRate * 100) / 100;
+    const spent = left - tradeFee;
+    expect(math.steps.map((s) => s.sum)).toEqual([
+      `${paid} × ${cardRate} = ${cardFee}`,
+      `${paid} − ${cardFee} = ${left}`,
+      `${left} × ${tradeRate} ≈ ${tradeFee}`,
+      `${left} − ${tradeFee} = ${spent}`,
+      `${spent} ÷ 60,000 ≈ ${(spent / price).toFixed(5)}`,
+    ]);
+    expect(math.answer).toContain(`$${(cardFee + tradeFee).toFixed(2)}`);
   });
 
   it('should keep every funnel step id within the server’s pattern, past each earlier version', () => {

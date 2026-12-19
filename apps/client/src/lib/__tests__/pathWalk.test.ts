@@ -8,6 +8,7 @@ import {
   STOP_R,
   WIDE_FROM,
   chapterEnds,
+  rowLabelsBottom,
   layoutWalk,
   measureRoad,
   pointAt,
@@ -67,13 +68,16 @@ describe('layoutWalk', () => {
         expect(c.box.x).toBeGreaterThanOrEqual(0);
         expect(c.box.x + c.box.w).toBeLessThanOrEqual(w);
       }
-      for (const d of l.dots) expect(d.x - d.r).toBeGreaterThanOrEqual(0);
+      for (const d of l.dots) {
+        expect(d.x - d.r).toBeGreaterThanOrEqual(0);
+        expect(d.x + d.r).toBeLessThanOrEqual(w);
+      }
     }
   });
 
   it('should lean the cards 10 degrees on a wide screen, the second the other way, and keep them upright on a phone', () => {
     const angles = layoutWalk(1100).cards.map((c) => c.angle);
-    expect(angles).toEqual([-10, 10]);
+    expect(angles).toEqual([-10, 10, -10]);
     for (const c of layoutWalk(1100).cards) {
       // Tilted, a card takes more room than it is: the layout leaves it
       expect(c.box.h).toBeGreaterThan(c.h);
@@ -89,6 +93,17 @@ describe('layoutWalk', () => {
     });
   });
 
+  it('should keep every row’s labels above the next chapter’s card, at any wide width', () => {
+    for (let w = WIDE_FROM; w <= 1440; w += 4) {
+      const l = layoutWalk(w);
+      for (let ci = 0; ci < l.cards.length - 1; ci++) {
+        expect(rowLabelsBottom(l.nodes, ci), `${w}: row ${ci + 1}`).toBeLessThanOrEqual(
+          l.cards[ci + 1].box.y
+        );
+      }
+    }
+  });
+
   it('should lay one column out on a phone, in walking order from the top', () => {
     const l = layoutWalk(375);
     expect(l.wide).toBe(false);
@@ -96,18 +111,31 @@ describe('layoutWalk', () => {
   });
 
   it('should walk the open stops only, and leave the coming-soon ones locked', () => {
-    // Every stop is open today: one still to write is given to chapter 2 here
-    const chapters = [
-      PATH_WALK_CHAPTERS[0],
-      { ...PATH_WALK_CHAPTERS[1], soon: [{ kind: 'lesson' as const, title: 'A lesson to come' }] },
-    ];
-    const l = layoutWalk(1100, chapters);
-    const open = chapters.reduce((n, c) => n + c.stops.length, 0);
+    const l = layoutWalk(1100);
+    const open = PATH_WALK_CHAPTERS.reduce((n, c) => n + c.stops.length, 0);
+    const soon = PATH_WALK_CHAPTERS.reduce((n, c) => n + c.soon.length, 0);
+    expect(soon).toBeGreaterThan(0); // chapter 3 is still being written
     expect(l.built).toHaveLength(open);
-    expect(l.nodes.filter((n) => n.soon)).toHaveLength(1);
+    expect(l.nodes.filter((n) => n.soon)).toHaveLength(soon);
     expect(l.nodes[l.built[l.built.length - 1] + 1].soon).toBe(true);
-    // Today's path: all open, none locked
-    expect(layoutWalk(1100).nodes.filter((n) => n.soon)).toHaveLength(0);
+  });
+
+  it('should flash only a finished chapter as passed (2026-11-30)', () => {
+    // Chapter 3 has stops still to write, so reaching its open stop ticks nothing
+    expect(Object.values(chapterEnds())).toEqual([0, 1]);
+  });
+
+  it('should carry the dots and the caption on the way the last row runs', () => {
+    // Three rows: the third runs left to right, so they sit right of its last stop
+    const three = layoutWalk(1100);
+    const end = three.nodes[three.nodes.length - 1];
+    for (const d of three.dots) expect(d.x).toBeGreaterThan(end.x + STOP_R);
+    expect(three.caption.x).toBeGreaterThan(end.x);
+    // Two rows: the second runs back, so they sit left of it
+    const two = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 2));
+    const last = two.nodes[two.nodes.length - 1];
+    for (const d of two.dots) expect(d.x).toBeLessThan(last.x - STOP_R);
+    expect(two.caption.x).toBeLessThan(last.x);
   });
 
   it('should keep the caption under the dots inside the drawing, on every width', () => {

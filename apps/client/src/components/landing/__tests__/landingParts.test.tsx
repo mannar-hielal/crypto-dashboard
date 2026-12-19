@@ -197,18 +197,19 @@ describe('Timeline', () => {
 });
 
 describe('the chapter claims on the pages', () => {
-  it('should say each chapter ends with a checkpoint, as each now has one (owner 2026-11-28)', async () => {
+  it('should say which chapters end with a checkpoint (owner 2026-11-28, chapter 3 on 2026-11-30)', async () => {
     const { CHAPTERS } = await import('@/learn/path');
     const { FEATURES_FAQ } = await import('@/lib/landingContent');
     const hasCheckpoint = CHAPTERS.map(
       (c) => c.status === 'open' && c.nodes.some((n) => n.kind === 'checkpoint')
     );
-    expect(hasCheckpoint).toEqual([true, true]);
+    // Chapter 3's checkpoint is not written yet: the answer must say which chapters have one
+    expect(hasCheckpoint).toEqual([true, true, false]);
     const answers = [...BEGINNER_FAQ, ...FEATURES_FAQ].map((q) => q.answer);
     const mentions = answers.filter((a) => /checkpoint/i.test(a));
     expect(mentions.length).toBeGreaterThan(0);
     for (const a of mentions) {
-      expect(a).toMatch(/Each chapter ends with a checkpoint/);
+      expect(a).toMatch(/The first two chapters each end with a checkpoint/);
       expect(a).not.toMatch(/Chapter 1 ends with/);
     }
   });
@@ -221,7 +222,20 @@ describe('the lesson and chapter facts on the pages', () => {
     const { FEATURES_FAQ } = await import('@/lib/landingContent');
     const built = CHAPTERS.filter((c) => c.status === 'open').length;
     const answer = FEATURES_FAQ.find((q) => q.id === 'lessons')!.answer;
-    const words = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+    const words = [
+      'One',
+      'Two',
+      'Three',
+      'Four',
+      'Five',
+      'Six',
+      'Seven',
+      'Eight',
+      'Nine',
+      'Ten',
+      'Eleven',
+      'Twelve',
+    ];
     expect(answer).toContain(
       `${words[LESSONS.length - 1]} lessons in ${words[built - 1].toLowerCase()} chapters`
     );

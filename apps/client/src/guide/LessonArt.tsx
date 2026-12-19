@@ -10,6 +10,7 @@
 
 import { useLayoutEffect, useRef, useState, type JSX } from 'react';
 import {
+  ArrowUUpLeft,
   ArrowsLeftRight,
   Bank,
   Browser,
@@ -23,6 +24,7 @@ import {
   Code,
   Coins,
   Compass,
+  CreditCard,
   Cube,
   Detective,
   DeviceMobile,
@@ -2513,6 +2515,743 @@ function ApproveAsk() {
   );
 }
 
+// ─── Chapter 3, Lesson 10: your first buy ───
+// The same flat style (owner's visual Q&A 2026-11-30). No exchange, bank or card brand is drawn, and
+// the order summary's figures are the math card's own.
+
+/** The route's five stops in a row, numbered, one icon and one word each */
+function BuyRoute() {
+  const stops: readonly { Icon: PeekIcon; word: string }[] = [
+    { Icon: Key, word: 'key' },
+    { Icon: Bank, word: 'place' },
+    { Icon: IdentificationCard, word: 'ID' },
+    { Icon: Money, word: 'money' },
+    { Icon: ListChecks, word: 'order' },
+  ];
+  return (
+    <>
+      <line
+        x1="100"
+        x2="292"
+        y1="66"
+        y2="66"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      {stops.map(({ Icon, word }, i) => {
+        const cx = 100 + i * 48;
+        return (
+          <g key={word}>
+            <circle cx={cx} cy="66" r="19" className={styles.panel} />
+            <Icon weight={DUO} x={cx - 11} y={55} size={22} className={styles.white} />
+            <circle cx={cx - 14} cy="48" r="8" className={styles.badge} />
+            <text x={cx - 14} y="52" textAnchor="middle" className={styles.badgeText}>
+              {i + 1}
+            </text>
+            <text x={cx} y="104" textAnchor="middle" className={`${styles.small} ${styles.white}`}>
+              {word}
+            </text>
+          </g>
+        );
+      })}
+      <Say x={196} y={140} tone="muted">
+        from cash to coin
+      </Say>
+    </>
+  );
+}
+
+/** An ID document and a selfie, and where they may be sent */
+function IdCheck() {
+  return (
+    <>
+      <rect x="92" y="30" width="116" height="76" rx="10" className={styles.panel} />
+      <IdentificationCard weight={DUO} x={126} y={38} size={48} className={styles.white} />
+      <Say x={150} y={98}>
+        ID document
+      </Say>
+      <rect
+        x="224"
+        y="30"
+        width="76"
+        height="76"
+        rx="10"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <User weight={DUO} x={240} y={38} size={44} className={styles.white} />
+      <Say x={262} y={98}>
+        selfie
+      </Say>
+      <Say x={196} y={128}>
+        name, birth date, address, photo
+      </Say>
+      <Say x={196} y={146} tone="amber">
+        only in the real app or site
+      </Say>
+    </>
+  );
+}
+
+/** Two ways to put money in, leading to the Buy button */
+function PayIn() {
+  return (
+    <>
+      <Bank weight={DUO} x={96} y={22} size={42} className={styles.white} />
+      <Say x={117} y={78}>
+        bank
+      </Say>
+      <CreditCard weight={DUO} x={96} y={86} size={42} className={styles.white} />
+      <Say x={117} y={142}>
+        card
+      </Say>
+      <PathArrow
+        points={[
+          [146, 46],
+          [196, 70],
+        ]}
+        className={styles.muted}
+      />
+      <PathArrow
+        points={[
+          [146, 104],
+          [196, 84],
+        ]}
+        className={styles.muted}
+      />
+      <rect x="206" y="60" width="86" height="34" rx="17" className={styles.amberFill} />
+      <text x="249" y="82" textAnchor="middle" className={styles.tagText}>
+        Buy
+      </text>
+      <Say x={249} y={122}>
+        check price
+      </Say>
+      <Say x={249} y={138}>
+        and fees first
+      </Say>
+    </>
+  );
+}
+
+/** The last screen before confirming: the math card's own figures */
+function LastScreen() {
+  const rows = [
+    { y: 50, name: 'You pay', value: '$200', tone: styles.white },
+    { y: 70, name: 'Card fee', value: '$6', tone: styles.amber },
+    { y: 90, name: 'Trading fee', value: '≈ $0.19', tone: styles.amber },
+    { y: 114, name: 'You get', value: '≈ 0.00323 BTC', tone: styles.up },
+  ];
+  return (
+    <>
+      <rect x="92" y="14" width="216" height="114" rx="8" className={styles.panel} />
+      <text x="106" y="32" className={`${styles.chipText} ${styles.white}`}>
+        BTC at $60,000
+      </text>
+      {rows.map(({ y, name, value, tone }) => (
+        <g key={name}>
+          <text x="106" y={y} className={`${styles.small} ${styles.white}`}>
+            {name}
+          </text>
+          <text x="294" y={y} textAnchor="end" className={`${styles.small} ${tone}`}>
+            {value}
+          </text>
+        </g>
+      ))}
+      <Say x={200} y={148}>
+        read it before you confirm
+      </Say>
+    </>
+  );
+}
+
+/** The way back: to an exchange, sell there, then withdraw to your bank */
+function CashOut() {
+  return (
+    <Chain
+      steps={[
+        { label: 'exchange', Icon: ArrowsLeftRight },
+        { label: 'sell', Icon: Coins },
+        { label: 'bank', Icon: Bank },
+      ]}
+      caption="sell there, then withdraw"
+    />
+  );
+}
+
+/** A pushy message with a countdown. No advice in the picture: Your call shows it too, and the
+ * answer is the learner's to find */
+function HurryTrap() {
+  return (
+    <>
+      <rect x="92" y="46" width="164" height="68" rx="12" className={styles.brokenPanel} />
+      <text x="106" y="72" className={`${styles.chipText} ${styles.white}`}>
+        Only 10 minutes left!
+      </text>
+      <text x="106" y="94" className={`${styles.small} ${styles.white}`}>
+        Tap here now
+      </text>
+      <Clock weight={DUO} x={266} y={42} size={38} className={styles.amber} />
+      <Warning weight={DUO} x={266} y={86} size={38} className={styles.amber} />
+    </>
+  );
+}
+
+// ─── Lesson 10's neighbour, Lesson 11: reading a trading pair (owner's visual Q&A 2026-11-30) ───
+
+/** One big pair tag: the first name is the base, the second the quote */
+function PairParts() {
+  return (
+    <>
+      <rect x="96" y="44" width="206" height="56" rx="28" className={styles.panel} />
+      <CoinLogo symbol="BTC" x={108} y={58} size={28} />
+      <text x="160" y="78" textAnchor="middle" className={styles.bigNumber}>
+        BTC
+      </text>
+      <text x="198" y="78" textAnchor="middle" className={`${styles.bigNumber} ${styles.muted}`}>
+        /
+      </text>
+      <rect x="212" y="50" width="84" height="44" rx="22" className={styles.badge} />
+      <CoinLogo symbol="USDT" x={218} y={58} size={28} />
+      <text x="268" y="77" textAnchor="middle" className={styles.badgeText}>
+        USDT
+      </text>
+      <Say x={146} y={36} tone="amber">
+        base
+      </Say>
+      <Say x={254} y={36} tone="up">
+        quote
+      </Say>
+      <Say x={146} y={122}>
+        what you trade
+      </Say>
+      <Say x={254} y={122}>
+        what pays
+      </Say>
+    </>
+  );
+}
+
+/** Buy gives the quote and gets the base; Sell does the reverse (spot) */
+function PairArrows() {
+  const rows = [
+    { y: 16, tag: 'Buy', from: 'USDT', to: 'BTC' },
+    { y: 82, tag: 'Sell', from: 'BTC', to: 'USDT' },
+  ] as const;
+  return (
+    <>
+      {rows.map(({ y, tag, from, to }) => (
+        <g key={tag}>
+          <rect x="92" y={y + 6} width="52" height="24" rx="12" className={styles.amberFill} />
+          <text x="118" y={y + 23} textAnchor="middle" className={styles.tagText}>
+            {tag}
+          </text>
+          <CoinLogo symbol={from} x={160} y={y} size={36} />
+          <PathArrow
+            points={[
+              [208, y + 18],
+              [244, y + 18],
+            ]}
+            className={styles.amber}
+          />
+          <CoinLogo symbol={to} x={256} y={y} size={36} />
+          <Say x={178} y={y + 52}>
+            you give
+          </Say>
+          <Say x={274} y={y + 52}>
+            you get
+          </Say>
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** Four pairs with their quote lit: the quote can be a stablecoin, a coin or ordinary money */
+function QuoteCoins() {
+  const tags = [
+    { x: 92, y: 24, base: 'BTC', quote: 'USDT' },
+    { x: 204, y: 24, base: 'BTC', quote: 'USDC' },
+    { x: 92, y: 74, base: 'ETH', quote: 'BTC' },
+    { x: 204, y: 74, base: 'BTC', quote: 'EUR' },
+  ];
+  return (
+    <>
+      {tags.map(({ x, y, base, quote }) => (
+        <g key={`${base}/${quote}`}>
+          <rect x={x} y={y} width="104" height="38" rx="19" className={styles.panel} />
+          <text x={x + 12} y={y + 24} className={`${styles.chipText} ${styles.white}`}>
+            {base}
+          </text>
+          <text x={x + 42} y={y + 24} className={`${styles.chipText} ${styles.muted}`}>
+            /
+          </text>
+          <rect x={x + 52} y={y + 6} width="46" height="26" rx="13" className={styles.badge} />
+          <text x={x + 75} y={y + 24} textAnchor="middle" className={styles.badgeText}>
+            {quote}
+          </text>
+        </g>
+      ))}
+      <Say x={198} y={140} tone="muted">
+        the lit name is the quote
+      </Say>
+    </>
+  );
+}
+
+/** USDC/USDT: two coins that both aim at $1, so the price hugs 1 (a drawn example, not real data) */
+function SteadyPair() {
+  const wiggle: readonly Point[] = [
+    [168, 66],
+    [186, 70],
+    [204, 64],
+    [222, 69],
+    [240, 65],
+    [258, 70],
+    [276, 66],
+    [292, 68],
+  ];
+  const d = wiggle.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+  return (
+    <>
+      <CoinLogo symbol="USDC" x={94} y={30} size={36} />
+      <CoinLogo symbol="USDT" x={94} y={78} size={36} />
+      <rect x="146" y="26" width="158" height="92" rx="8" className={styles.panel} />
+      <line
+        x1="160"
+        x2="296"
+        y1="68"
+        y2="68"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      <text x="156" y="42" className={`${styles.small} ${styles.muted}`}>
+        USDC/USDT
+      </text>
+      <path d={d} className={`${styles.stroke} ${styles.up}`} />
+      <text x="156" y="108" className={`${styles.small} ${styles.white}`}>
+        close to 1
+      </text>
+      <Say x={225} y={140} tone="muted">
+        a goal, not a promise
+      </Say>
+    </>
+  );
+}
+
+/** No direct pair: ADA to USDT, then USDT to LINK, a fee on each hop */
+function TwoHops() {
+  const coins = [
+    { x: 92, symbol: 'ADA', name: 'ADA' },
+    { x: 170, symbol: 'USDT', name: 'USDT' },
+    { x: 248, symbol: 'LINK', name: 'LINK' },
+  ] as const;
+  return (
+    <>
+      {coins.map(({ x, symbol, name }) => (
+        <g key={name}>
+          <CoinLogo symbol={symbol} x={x} y={40} size={44} />
+          <Say x={x + 22} y={104}>
+            {name}
+          </Say>
+        </g>
+      ))}
+      {[136, 214].map((x, i) => (
+        <g key={x}>
+          <PathArrow
+            points={[
+              [x, 62],
+              [x + 30, 62],
+            ]}
+            className={styles.muted}
+          />
+          <Say x={x + 15} y={46} tone="amber">
+            fee
+          </Say>
+          <Say x={x + 15} y={80}>
+            {i === 0 ? 'sell' : 'buy'}
+          </Say>
+        </g>
+      ))}
+      <Say x={198} y={134} tone="amber">
+        two trades, two fees
+      </Say>
+    </>
+  );
+}
+
+/** An exchange's market list, grouped by quote: the BTC tab lit */
+function QuoteTabs() {
+  const tabs = [
+    { x: 102, name: 'USDT', on: false },
+    { x: 166, name: 'USDC', on: false },
+    { x: 230, name: 'BTC', on: true },
+  ];
+  const rows = ['ETH/BTC', 'SOL/BTC', 'LINK/BTC'];
+  return (
+    <>
+      <rect x="92" y="14" width="216" height="118" rx="8" className={styles.panel} />
+      {tabs.map(({ x, name, on }) => (
+        <g key={name}>
+          <rect
+            x={x}
+            y="22"
+            width="58"
+            height="24"
+            rx="12"
+            className={on ? styles.amberFill : styles.badge}
+          />
+          <text
+            x={x + 29}
+            y="38"
+            textAnchor="middle"
+            className={on ? styles.tagText : styles.badgeText}
+          >
+            {name}
+          </text>
+        </g>
+      ))}
+      {rows.map((row, i) => (
+        <text key={row} x="108" y={72 + i * 22} className={`${styles.chipText} ${styles.white}`}>
+          {row}
+        </text>
+      ))}
+      <Say x={200} y={150} tone="muted">
+        grouped by the quote
+      </Say>
+    </>
+  );
+}
+
+// ─── Chapter 3, Lesson 12: the order book (owner's visual Q&A 2026-12-03: side-by-side columns) ───
+
+/** The made-up LINK/USDT book every card of the lesson uses: best price first */
+const BOOK_BIDS = [
+  { price: '14.98', size: 5 },
+  { price: '14.96', size: 8 },
+  { price: '14.92', size: 12 },
+] as const;
+const BOOK_ASKS = [
+  { price: '15.00', size: 4 },
+  { price: '15.02', size: 6 },
+  { price: '15.05', size: 10 },
+] as const;
+const BAR_UNIT = 5;
+const ROW_Y = [40, 66, 92] as const;
+
+/**
+ * Bids in a green column on the left, asks in a red one on the right, prices between. `litBids` and `litAsks` rows
+ * ring the best price; `eaten` greys out that many coins of the asks, best price first.
+ */
+function BookCols({
+  litBids = [],
+  litAsks = [],
+  eaten = 0,
+}: {
+  litBids?: readonly number[];
+  litAsks?: readonly number[];
+  eaten?: number;
+}) {
+  // Coins taken at each ask level, best price first
+  const goneAt = BOOK_ASKS.map((_, i) => {
+    const before = BOOK_ASKS.slice(0, i).reduce((n, l) => n + l.size, 0);
+    return Math.max(0, Math.min(BOOK_ASKS[i].size, eaten - before));
+  });
+  return (
+    <>
+      <Say x={122} y={24} tone="up">
+        Bids (buy)
+      </Say>
+      <Say x={282} y={24} tone="down">
+        Asks (sell)
+      </Say>
+      {BOOK_BIDS.map(({ price, size }, i) => (
+        <g key={`b${price}`}>
+          <g className={styles.up}>
+            <rect
+              x={152 - size * BAR_UNIT}
+              y={ROW_Y[i]}
+              width={size * BAR_UNIT}
+              height="12"
+              rx="3"
+              fill="currentColor"
+            />
+          </g>
+          <text
+            x="196"
+            y={ROW_Y[i] + 10}
+            textAnchor="end"
+            className={`${styles.small} ${styles.white}`}
+          >
+            {price}
+          </text>
+          {litBids.includes(i) && (
+            <rect
+              x="90"
+              y={ROW_Y[i] - 4}
+              width="110"
+              height="20"
+              rx="6"
+              className={`${styles.stroke} ${styles.amber}`}
+            />
+          )}
+        </g>
+      ))}
+      {BOOK_ASKS.map(({ price, size }, i) => {
+        const gone = goneAt[i];
+        return (
+          <g key={`a${price}`}>
+            <text x="208" y={ROW_Y[i] + 10} className={`${styles.small} ${styles.white}`}>
+              {price}
+            </text>
+            <g className={styles.down}>
+              <rect
+                x="252"
+                y={ROW_Y[i]}
+                width={(size - gone) * BAR_UNIT}
+                height="12"
+                rx="3"
+                fill="currentColor"
+              />
+            </g>
+            {gone > 0 && (
+              <rect
+                x={252 + (size - gone) * BAR_UNIT}
+                y={ROW_Y[i]}
+                width={gone * BAR_UNIT}
+                height="12"
+                rx="3"
+                className={styles.eaten}
+              />
+            )}
+            {litAsks.includes(i) && (
+              <rect
+                x="204"
+                y={ROW_Y[i] - 4}
+                width="108"
+                height="20"
+                rx="6"
+                className={`${styles.stroke} ${styles.amber}`}
+              />
+            )}
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+/** The two sides of a book: buyers' bids on one side, sellers' asks on the other */
+function BookSides() {
+  return (
+    <>
+      <BookCols />
+      <Say x={202} y={130} tone="muted">
+        open offers, best price on top
+      </Say>
+    </>
+  );
+}
+
+/** The best bid and the best ask are the top row of each side */
+function BidAsk() {
+  return (
+    <>
+      <BookCols litBids={[0]} litAsks={[0]} />
+      <Say x={146} y={130} tone="amber">
+        best bid
+      </Say>
+      <Say x={258} y={130} tone="amber">
+        best ask
+      </Say>
+    </>
+  );
+}
+
+/** The spread: the gap between the best bid and the best ask */
+function SpreadGap() {
+  return (
+    <>
+      <rect x="96" y="40" width="80" height="40" rx="20" className={styles.panel} />
+      <g className={styles.up}>
+        <text x="136" y="66" textAnchor="middle" className={styles.chipText} fill="currentColor">
+          14.98
+        </text>
+      </g>
+      <rect x="232" y="40" width="80" height="40" rx="20" className={styles.panel} />
+      <g className={styles.down}>
+        <text x="272" y="66" textAnchor="middle" className={styles.chipText} fill="currentColor">
+          15.00
+        </text>
+      </g>
+      <PathArrow
+        points={[
+          [182, 60],
+          [226, 60],
+        ]}
+        className={styles.amber}
+      />
+      <Say x={204} y={52} tone="amber">
+        0.02
+      </Say>
+      <Say x={136} y={102}>
+        best bid
+      </Say>
+      <Say x={272} y={102}>
+        best ask
+      </Say>
+      <Say x={204} y={130} tone="muted">
+        the spread: the gap between them
+      </Say>
+    </>
+  );
+}
+
+/** A buy order reaches the best ask: the two meet, and that is a deal */
+function MatchMeet() {
+  return (
+    <>
+      <rect x="92" y="48" width="64" height="30" rx="15" className={styles.amberFill} />
+      <text x="124" y="68" textAnchor="middle" className={styles.tagText}>
+        Buy
+      </text>
+      <PathArrow
+        points={[
+          [162, 63],
+          [206, 63],
+        ]}
+        className={styles.amber}
+      />
+      <rect x="212" y="46" width="100" height="34" rx="17" className={styles.panel} />
+      <g className={styles.down}>
+        <text x="262" y="68" textAnchor="middle" className={styles.chipText} fill="currentColor">
+          ask 15.00
+        </text>
+      </g>
+      <Say x={124} y={96} tone="muted">
+        a new order
+      </Say>
+      <Say x={262} y={96} tone="muted">
+        the best seller
+      </Say>
+      <Say x={202} y={130} tone="amber">
+        they meet: a deal at 15.00
+      </Say>
+    </>
+  );
+}
+
+/** Each deal sets a new price; the last one is the price on the chart */
+function LastDeal() {
+  const deals = [
+    { x: 96, price: '15.00' },
+    { x: 176, price: '15.02' },
+    { x: 256, price: '15.01' },
+  ];
+  return (
+    <>
+      {deals.map(({ x, price }, i) => (
+        <g key={price}>
+          <rect
+            x={x}
+            y="46"
+            width="60"
+            height="34"
+            rx="17"
+            className={i === 2 ? styles.amberFill : styles.panel}
+          />
+          <text
+            x={x + 30}
+            y="68"
+            textAnchor="middle"
+            className={i === 2 ? styles.tagText : `${styles.chipText} ${styles.white}`}
+          >
+            {price}
+          </text>
+          {i < 2 && (
+            <PathArrow
+              points={[
+                [x + 64, 63],
+                [x + 76, 63],
+              ]}
+              className={styles.muted}
+            />
+          )}
+        </g>
+      ))}
+      <Say x={126} y={96} tone="muted">
+        deal
+      </Say>
+      <Say x={206} y={96} tone="muted">
+        deal
+      </Say>
+      <Say x={286} y={96} tone="amber">
+        last deal
+      </Say>
+      <Say x={202} y={130} tone="muted">
+        the last deal is the price on the chart
+      </Say>
+    </>
+  );
+}
+
+/** A buy of 12 uses up the cheapest asks, then the next, then part of the third */
+function BookWalk() {
+  return (
+    <>
+      <BookCols eaten={12} />
+      <Say x={202} y={130} tone="amber">
+        buy 12: three prices used
+      </Say>
+    </>
+  );
+}
+
+/** Two exchanges, two books: the same coin, a different queue on each */
+function TwoBooks() {
+  const books = [
+    { x: 96, name: 'Exchange A', bids: [16, 22], asks: [14, 20] },
+    { x: 208, name: 'Exchange B', bids: [6, 8], asks: [5, 9] },
+  ];
+  return (
+    <>
+      {books.map(({ x, name, bids, asks }) => (
+        <g key={name}>
+          <rect x={x - 4} y="30" width="108" height="84" rx="10" className={styles.panel} />
+          <Say x={x + 50} y={46} tone="white">
+            {name}
+          </Say>
+          <g className={styles.up}>
+            {bids.map((w, i) => (
+              <rect
+                key={`bid-${w}`}
+                x={x + 46 - w}
+                y={58 + i * 22}
+                width={w}
+                height="12"
+                rx="3"
+                fill="currentColor"
+              />
+            ))}
+          </g>
+          <g className={styles.down}>
+            {asks.map((w, i) => (
+              <rect
+                key={`ask-${w}`}
+                x={x + 54}
+                y={58 + i * 22}
+                width={w}
+                height="12"
+                rx="3"
+                fill="currentColor"
+              />
+            ))}
+          </g>
+        </g>
+      ))}
+      <Say x={202} y={140} tone="muted">
+        the same coin, a different book
+      </Say>
+    </>
+  );
+}
+
 // ─── The sneak peek's own graphic (owner 2026-11-22) ───
 // Each lesson's "What you will learn" card carries its own picture, derived from the lesson's topics:
 // a numbered path through three or four stops, one icon and a two-line label each, in the order of the
@@ -2615,6 +3354,27 @@ const PeekDapps = peek([
   { Icon: ShieldCheck, line1: 'Stay', line2: 'safe' },
 ]);
 
+const PeekPairs = peek([
+  { Icon: Coins, line1: 'Two', line2: 'names' },
+  { Icon: ArrowsLeftRight, line1: 'Give and', line2: 'get' },
+  { Icon: Swap, line1: 'Coin to', line2: 'coin' },
+  { Icon: ChartLineUp, line1: 'The', line2: 'price' },
+]);
+
+const PeekBook = peek([
+  { Icon: Stack, line1: 'The book', line2: 'shows' },
+  { Icon: ArrowsLeftRight, line1: 'Work out', line2: 'the spread' },
+  { Icon: Swap, line1: 'Offers', line2: 'meet' },
+  { Icon: Coins, line1: 'Big orders', line2: 'cost more' },
+]);
+
+const PeekFirstBuy = peek([
+  { Icon: Money, line1: 'Cash to', line2: 'coin' },
+  { Icon: MagnifyingGlass, line1: 'Check', line2: 'first' },
+  { Icon: ArrowUUpLeft, line1: 'The way', line2: 'back' },
+  { Icon: Clock, line1: 'No', line2: 'hurry' },
+]);
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -2700,6 +3460,28 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   peekWallets: PeekWallets,
   peekFees: PeekFees,
   peekDapps: PeekDapps,
+  buyRoute: BuyRoute,
+  idCheck: IdCheck,
+  payIn: PayIn,
+  lastScreen: LastScreen,
+  cashOut: CashOut,
+  hurryTrap: HurryTrap,
+  peekFirstBuy: PeekFirstBuy,
+  pairParts: PairParts,
+  pairArrows: PairArrows,
+  quoteCoins: QuoteCoins,
+  steadyPair: SteadyPair,
+  twoHops: TwoHops,
+  quoteTabs: QuoteTabs,
+  peekPairs: PeekPairs,
+  bookSides: BookSides,
+  bidAsk: BidAsk,
+  spreadGap: SpreadGap,
+  matchMeet: MatchMeet,
+  lastDeal: LastDeal,
+  bookWalk: BookWalk,
+  twoBooks: TwoBooks,
+  peekBook: PeekBook,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

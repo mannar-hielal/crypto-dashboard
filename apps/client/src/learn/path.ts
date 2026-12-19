@@ -28,7 +28,7 @@ export interface SoonNode {
 }
 
 /** The chapter band's colour: a token in `lib/tokens.ts` (`color.*`) */
-export type ChapterTone = 'purpleDark' | 'green';
+export type ChapterTone = 'purpleDark' | 'green' | 'amber';
 
 interface ChapterBase {
   id: string;
@@ -89,6 +89,27 @@ export const CHAPTERS: readonly Chapter[] = [
       // The practical stop after DApps (owner 2026-11-28): a swap with a practice wallet, simulated
       { kind: 'tour', id: 'try-a-swap', access: FREE },
       { kind: 'checkpoint', id: 'checkpoint-ch2', access: FREE },
+    ],
+  },
+  {
+    // Chapter 3 (owner 2026-11-30): our own title and lesson titles, amber. Built stop by stop; the
+    // stops still to write show as locked "coming soon" titles
+    id: 'ch3',
+    number: 3,
+    title: 'From your money to your order',
+    tone: 'amber',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-first-buy', access: FREE },
+      { kind: 'lesson', id: 'lesson-pairs', access: FREE },
+      { kind: 'lesson', id: 'lesson-order-book', access: FREE },
+    ],
+    soon: [
+      { kind: 'lesson', title: 'Now, or at your price?' },
+      { kind: 'tour', title: 'Name your price' },
+      { kind: 'lesson', title: 'The price you saw, the price you got' },
+      { kind: 'checkpoint', title: 'Checkpoint: pairs, orders and prices' },
     ],
   },
 ];

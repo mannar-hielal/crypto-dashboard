@@ -630,6 +630,9 @@ describe('/api/learn/progress', () => {
       'lesson-wallets',
       'lesson-fees',
       'lesson-dapps',
+      'lesson-first-buy',
+      'lesson-pairs',
+      'lesson-order-book',
     ]) {
       const url = `/api/learn/progress/${id}`;
       expect((await put(url, { status: 'started', step: 21 })).statusCode, id).toBe(409);
