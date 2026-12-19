@@ -39,6 +39,8 @@ export const LESSON_IDS = [
   'lesson-too-many-coins',
   'lesson-position-size',
   'lesson-bigger-picture',
+  'lesson-quiet-hours',
+  'lesson-chain-reaction',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -213,7 +215,21 @@ export type LessonArtId =
   | 'peekHype'
   | 'peekFocus'
   | 'peekSize'
-  | 'peekPicture';
+  | 'peekPicture'
+  /** Lesson 19 (2026-12-19): Bitcoin's average volume by hour of day, spot, 3 to 30 Nov 2025 */
+  | 'hoursBars'
+  | 'weekBars'
+  /** The one wide 23:00 hour of 20 Nov 2025 (spot), drawn: the history loader reads daily candles only */
+  | 'quietCandle'
+  | 'rangeBox'
+  | 'twoRanges'
+  | 'peekQuiet'
+  /** Lesson 20 (2026-12-19): a margin under a position, a forced sell down the queue, the loop, two leverages */
+  | 'marginBar'
+  | 'forcedSell'
+  | 'cascadeLoop'
+  | 'twoLeverageSizes'
+  | 'peekChain';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -419,6 +435,28 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'A made-up post from an official-looking account saying funds are approved, marked not true: the account was hacked.',
   peekPicture:
     'The lesson’s four topics as a numbered path: the bigger picture, fear and greed, checking a headline, news that lasts.',
+  hoursBars:
+    'Twenty-four bars, one for each hour of the day in UTC, of Bitcoin’s average trading on Bybit’s spot market over 28 days in November 2025: the busiest hour, 14:00, about 740 BTC, and the quietest, 22:00, about 330.',
+  weekBars:
+    'Two bars: an average weekday traded about 13,500 BTC and an average weekend day about 7,800 BTC, about 42% less, on Bybit’s Bitcoin spot market in November 2025.',
+  quietCandle:
+    'One hourly candle, Bitcoin on Bybit’s spot market, 20 November 2025, 23:00 UTC: it opened at $88,071 and closed at $86,629, a low of $86,550, 1.6% lower, the widest 23:00 hour of the month.',
+  rangeBox:
+    'A day’s candle with its high of 104,205 and its low of 100,289: the range is the gap between them, 3,916.',
+  twoRanges:
+    'Two bars for the same day: Bitcoin’s range was about 3.9% of its close and Dogecoin’s about 6.7%.',
+  peekQuiet:
+    'The lesson’s four topics as a numbered path: busy and quiet hours, thin queues, a day’s range, costs that add up.',
+  marginBar:
+    'A 10x position of $1,000 drawn as a wide bar, with its $100 margin, a tenth of it, as a small bar under it: the cushion that losses come out of first.',
+  forcedSell:
+    'A queue of buyers waiting, best price first: a forced sell takes them one by one, the nearest two already taken, and the price slips down the queue.',
+  cascadeLoop:
+    'Four steps in a loop: the price falls, liquidations are reached, forced sells follow, the price slips lower, and round again.',
+  twoLeverageSizes:
+    'Two bars for the same 6% fall on $100 of margin each: a 2x position of $200 loses $12, a 10x position of $1,000 loses $60, which is 60% of the margin.',
+  peekChain:
+    'The lesson’s four topics as a numbered path: a big size on a small margin, a forced close, a chain reaction, your limits.',
   peekSize:
     'The lesson’s four topics as a numbered path: position size, the same move on two sizes, risk per trade, working out the size from the exit.',
   peekFocus:
@@ -4132,12 +4170,12 @@ const lessonSlippage: Lesson = {
           { label: 'A busy, fast-moving market', icon: 'lightning', right: true },
           { label: 'A tolerance set higher', icon: 'gear', right: false },
           { label: 'A big order, thin book', icon: 'pie', right: true },
-          { label: 'Swapping at a quiet hour in a big pool', icon: 'moon', right: false },
+          { label: 'Swapping in a big pool when prices are steady', icon: 'calm', right: false },
         ],
         options: [],
         correct: 0,
         explain:
-          'Slippage comes from time and size. A big order on a thin book, a small pool and a fast market all push the price further before your order runs. A higher tolerance lets more slippage through, but it does not cause it. A coin’s price alone makes no difference. A quiet hour and a big pool make slippage smaller, not bigger.',
+          'Slippage comes from time and size. A big order on a thin book, a small pool and a fast market all push the price further before your order runs. A higher tolerance lets more slippage through, but it does not cause it. A coin’s price alone makes no difference. A steady market and a big pool make slippage smaller, not bigger.',
       },
     },
   ],
@@ -5166,6 +5204,477 @@ const lessonBiggerPicture: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 19 — When the crowd goes home (chapter 5, 2026-12-19) ────────────
+// Fact-checked text note 82 (outline notes 58 with the changes of note 62). Every figure is Bybit's
+// spot market (public v5 kline API, UTC, re-fetched 2026-12-19): hourly volume of BTCUSDT averaged over
+// 3 to 30 Nov 2025 (672 candles; 14:00 739.2 BTC, 22:00 327.2), daily volume of the same 28 days
+// (8 weekend days 7,806, 20 weekdays 13,512), the 20 Nov 23:00 candle (open 88,071.4, low 86,549.8,
+// close 86,629.1), and the daily candles of 6 Nov (BTC 104,204.7 / 100,288.7 / 101,347.2; DOGE
+// 0.1678 / 0.15695 / 0.1616; 28-day average ranges BTC 4.32%, DOGE 7.48%). The lesson never says quiet
+// hours swing more (the 28 days show the opposite for the hourly range). The perpetual's figures differ,
+// so every card that cites one says "spot". No practice besides the one round trip on card 15.
+
+const lessonQuietHours: Lesson = {
+  id: 'lesson-quiet-hours',
+  number: 19,
+  title: 'When the crowd goes home',
+  stage: 'Market mechanics',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  // Your call follows "Which coin hits the stop?" (card 12)
+  momentAfter: 11,
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekQuiet',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'Why the crowd’s hours matter',
+        'Why a thin queue moves your order more',
+        'How to work out a day’s swing',
+        'What many small trades add up to',
+      ],
+    },
+    {
+      title: 'Busy hours, quiet hours',
+      art: 'hoursBars',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Crypto never closes, but the crowd comes and goes. Here is Bitcoin on Bybit’s spot market: the average amount traded in each hour of the day, in UTC (one clock for the whole world; a world-clock app shows it), over 28 days in November 2025. The busiest hour, 14:00, saw about 740 BTC. The quietest, 22:00, about 330. Hours with fewer traders are [[thin hours|thin-hours]]. It is a pattern, not a rule, and it shifts by coin and by season.',
+    },
+    {
+      title: 'Fewer people, thinner queues',
+      art: 'hoursBars',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Fewer traders usually means fewer offers waiting in the two queues you met in Lesson 12. Less is on offer near the price, and the gaps between prices often grow.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a market stall at 3 a.m. Only a few shoppers are about, so one big order is noticed by the whole street. Where it stops matching: a stall closes for the night. A crypto market never closes, it only gets quieter.',
+      },
+    },
+    {
+      title: 'Thin queue: a bigger jump, a wider gap',
+      art: 'deepThin',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Lesson 12 showed a thin book, or thin queue: few coins on offer near the price. In a thin hour, one buy can use up the nearest offers and go on to the next price, so you pay more per coin. The [[spread|spread]] is often wider too: buyers and sellers stand further apart. That is how a real exchange works. Our practice market fills at the best price and has no depth panel.',
+    },
+    {
+      title: 'Which hour costs more?',
+      quiz: {
+        question:
+          'On a real exchange you buy 10 coins with a market order. In the busy hour, 40 coins are on offer at 15.00. In the quiet hour, only 4 are at 15.00 and the next offers start at 15.05. Which hour costs more per coin?',
+        options: ['The busy hour', 'The quiet hour', 'Both cost the same'],
+        correct: 1,
+        explain:
+          'In the busy hour all 10 fill at 15.00. In the quiet hour 4 fill at 15.00 and 6 at 15.05: 60 + 90.30 = 150.30, or 15.03 a coin. Same order, thinner queue, bigger jump. These books are made up. On our practice market you would not see this.',
+      },
+    },
+    {
+      title: 'Weekends: often quieter',
+      art: 'weekBars',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      text: 'Weekends are often quiet too. On Bybit’s Bitcoin spot market in November 2025, an average Saturday or Sunday traded about 7,800 BTC. An average weekday traded about 13,500. That is 5,700 fewer, about 42% less on the weekend, so a weekend queue is often thinner. It is one month on one exchange, not a promise for every coin or every weekend.',
+    },
+    {
+      title: 'Quiet hours are not safe hours',
+      art: 'quietCandle',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: '22:00 and 23:00 UTC are usually among the quiet hours. Yet on 20 November 2025, Bitcoin opened that hour at $88,071 and closed at $86,629 on Bybit’s spot market: 1.6% lower, with a low of $86,550. It was the widest 23:00 hour of the month, an extreme case. A quiet slot can still hold a sharp hour. A stop-loss from Lesson 17 keeps working while you are away, though it can fill a little worse.',
+    },
+    {
+      title: 'Match: cause to effect',
+      quiz: {
+        format: 'match',
+        question: 'Match each cause to what often follows on a real exchange.',
+        pairs: [
+          { term: 'Fewer traders online', meaning: 'Thinner queues' },
+          { term: 'A thin queue and a big order', meaning: 'A bigger jump in price' },
+          { term: 'A wider spread', meaning: 'A costlier round trip' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Fewer traders leave fewer offers near the price. One big order then has to reach further, so the price jumps. And a wider spread means a bigger gap to cross when you buy and sell straight back (Lesson 13).',
+      },
+    },
+    {
+      title: 'One number for a day’s swing',
+      art: 'rangeBox',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'How far does a coin travel in a day? The [[daily range|daily-range]] is the day’s highest price minus its lowest. A daily candle shows both. Its close is the day’s last price. On Bybit a day runs 00:00 to 24:00 UTC. The range is one number for one day’s swing. It does not say which way the price went, only how far it travelled between its high and its low.',
+    },
+    {
+      title: 'Math: a day’s range',
+      art: 'rangeBox',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'On 6 November 2025, Bitcoin’s daily candle on Bybit’s spot market had a high of 104,205, a low of 100,289 and a close of 101,347. To compare coins fairly, write the range as a share of the close.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Range', sum: '104,205 − 100,289 = 3,916' },
+          { label: 'Share of the close', sum: '3,916 ÷ 101,347 ≈ 0.039' },
+          { label: 'As a percent', sum: '0.039 × 100 = 3.9%' },
+        ],
+        answer: 'Bitcoin’s range that day was about **$3,916**, or about **3.9%** of its close.',
+      },
+    },
+    {
+      title: 'Big coins, small coins',
+      art: 'twoRanges',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Same day, Dogecoin, a smaller coin than Bitcoin. Its candle had a high of 0.1678, a low of 0.15695 and a close of 0.1616. That is a range of 0.01085, about 6.7% of its close, against Bitcoin’s 3.9%. Smaller coins often swing wider in a day, as Lesson 1 said. Over those 28 days Dogecoin’s daily range averaged about 7.5% and Bitcoin’s about 4.3%. Often, never always.',
+    },
+    {
+      title: 'Which coin hits the stop?',
+      quiz: {
+        question:
+          'Your plan buys at the day’s open and holds for a day, with a stop-loss 3% below your entry. Two made-up coins: one moves about 2% from its day’s low to its high, the other about 7%. Which is more likely to touch your stop on an ordinary day?',
+        options: ['The coin with the 2% range', 'Both the same', 'The coin with the 7% range'],
+        correct: 2,
+        explain:
+          'A 7% range means an ordinary day often travels more than 3%, so a dip to your stop is likely. A 2% range seldom does. A wider stop, or a smaller size (Lesson 17), is how a plan makes room for a wide-ranging coin.',
+      },
+    },
+    {
+      title: 'Costs, counted again',
+      art: 'roundTrip',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'In Lesson 13 you counted one round trip: buy, then sell straight back. With 200 USDT of a made-up coin, LINK, in that book it cost about 0.67 USDT: the spread plus a fee each way. That is small. But costs come on every trade, whatever the price does. Trade ten times and you pay ten times. A limit order that waits at your price skips the spread.',
+    },
+    {
+      title: 'Math: ten round trips',
+      art: 'roundTrip',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Same made-up book as Lesson 13, 200 USDT each trip, price not moving. Ten quick round trips.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'One trip, Lesson 13', sum: '0.27 + 0.40 = 0.67' },
+          { label: 'Ten trips', sum: '0.67 × 10 = 6.70' },
+          { label: 'Share of 200', sum: '6.70 ÷ 200 = 0.0335' },
+          { label: 'As a percent', sum: '0.0335 × 100 = 3.35%' },
+        ],
+        answer:
+          'Ten trips cost about **6.70 USDT**, or about **3.35%** of 200, before the price moves at all.',
+      },
+    },
+    {
+      title: 'Try it: there and back',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      text: 'Try one round trip with practice money, nothing real. Press the button: it opens a $100 practice buy of Bitcoin, and you place the order. Then open Assets, press Sell on the Bitcoin row and place that order. Open Order History and read the fee on each order. On Bitcoin the spread is tiny, so the two fees are nearly all the cost: about $0.20 on $100, or 0.2%. The made-up LINK book cost 0.67 on 200, or 0.34%.',
+      practice: { tour: 'practice-buy', label: 'Try it on the chart' },
+    },
+    {
+      title: 'Which habits cost less?',
+      quiz: {
+        format: 'pick',
+        question: 'Which three habits cost less over a month? Pick three.',
+        tiles: [
+          { label: 'Ten quick in-and-out trades a day', icon: 'repeat', right: false },
+          {
+            label: 'A plan with two trades a week, each with a reason',
+            icon: 'calendar',
+            right: true,
+          },
+          { label: 'Selling right after every buy, “just to see”', icon: 'eye', right: false },
+          {
+            label: 'A limit buy waiting below the price, instead of a market buy every time',
+            icon: 'pin',
+            right: true,
+          },
+          { label: 'Skipping a trade when you have no reason for it', icon: 'calm', right: true },
+          { label: 'Trading on every small wiggle of the chart', icon: 'lightning', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Each trade pays a fee, and a market order also pays the spread. Fewer trades and trades with a reason cost less. On our market a limit order that waits fills at your price, pays the same 0.1% fee, and skips the spread, though it may never fill. Quick in-and-out trading, selling “just to see” and chasing wiggles add costs and rarely add a plan.',
+      },
+    },
+  ],
+  // Your call, after "Which coin hits the stop?": the 3 a.m. alert
+  moment: {
+    context:
+      'Your plan says: small size, one exit set before you buy. At 3 a.m. an alert says your coin is down 1.5% in an hour. It is a thin hour, and you are wide awake.',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Stay with the plan: check that your exit is in place and do not chase',
+      'Buy more now, before it bounces back',
+      'Sell everything in a hurry',
+    ],
+    correct: 0,
+    explain:
+      'A thin hour can jump and go back up, and nobody knows which. Your plan was made when you were calm, so it should decide, not the alert. Buying more breaks your size rule. Selling in a rush gives up the plan you set.',
+  },
+  checks: [],
+  notePrompt:
+    'Look up UTC on a world clock. When in your day would you trade, and is the crowd usually there?',
+  canDo: [],
+  recap: {
+    title: 'When the crowd goes home',
+    points: [
+      { text: 'Quiet hours and weekends are often thinner.' },
+      { text: 'A thin queue moves more for one order and gaps wider.' },
+      { text: 'A day’s range is the high minus the low.' },
+      { text: 'Many small trades add many costs.' },
+    ],
+    highlight: {
+      text: 'You can now read when the crowd is thin and count what a habit of trades costs. Next up: when selling feeds selling.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 20 charts: Bybit's BTCUSDT perpetual daily candles (public v5 kline API, UTC, re-fetched
+// 2026-12-19; fact check note 83) ───────────────────────────────────────────────────────────────────
+// 10 Oct 2025: open 121,603, high 122,490, low 101,045.9, close 112,732.5 (16.9% under the open)
+const OCT_10_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  end: '2025-10-12',
+  bars: 20,
+  markers: [{ date: '2025-10-10', text: '10 Oct', position: 'below' }],
+  label:
+    'Bitcoin perpetual daily candles on Bybit from 23 September to 12 October 2025: on 10 October the price opened at $121,603, touched $101,046 and closed at $112,733.',
+  fallback: 'swings',
+};
+
+// 13 to 16 Jun 2022 closes: 22,476.5; 22,127.5; 22,574; 20,385 (the 14 and 15 Jun lows dipped under
+// 21,000 but closed above it, so a daily-close rule first fires on 16 Jun)
+const ZOE_EXIT_2022: ChartScene = {
+  symbol: 'BTCUSDT',
+  end: '2022-06-20',
+  bars: 30,
+  markers: [],
+  freezeAt: '2022-06-16',
+  planLine: { price: 21000, label: 'Her plan' },
+  label:
+    'Bitcoin perpetual daily candles on Bybit from late May to 16 June 2022, ending under a dashed line at 21,000 USDT; once answered, on to 20 June.',
+  fallback: 'swings',
+};
+
+// ─── Lesson 20 — When selling feeds selling (chapter 5, 2026-12-19) ──────────
+// Fact-checked text note 83 (outline notes 58 with the changes of note 62). Owns liquidation for the
+// path. A made-up $100 margin and Zoe; the real day is 10 Oct 2025 (Bybit's BTCUSDT perpetual, the
+// default `linear` candles); the leveraged total is CoinGlass's, via CoinDesk Research, and no cause is
+// named. The chain is taught as a real-exchange idea: our feed is Bybit's price, so our orders never
+// move it, and our engine has no insurance fund. No practice offer: the `practice-long` tour sets no
+// leverage (default 1x), and a 1x long has no liquidation price to look at.
+
+const lessonChainReaction: Lesson = {
+  id: 'lesson-chain-reaction',
+  number: 20,
+  title: 'When selling feeds selling',
+  stage: 'Market mechanics',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekChain',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'How a big position can be closed for you',
+        'Why a forced sell can push the price down',
+        'How one fall can feed the next',
+        'What you control before it happens',
+      ],
+    },
+    {
+      title: 'Bigger size, thin cushion',
+      art: 'marginBar',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'A perpetual lets you use leverage: a position bigger than the money you put in, a bit like borrowing. You put up USDT as margin (Lesson 1). At 10x, $100 of margin holds a $1,000 position. The margin is your cushion: losses come out of it first. A fall that is small for the position can be big for the cushion. Our practice market allows up to 10x. Real exchanges often allow far more.',
+    },
+    {
+      title: 'When the exchange closes you',
+      art: 'marginBar',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'When the exchange’s fair price, the mark price, reaches your liquidation price, it closes the position for you. That is [[liquidation|liquidation]]. In isolated margin you lose only that position’s margin. Our practice account starts in cross margin, where your whole balance backs it.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a rental deposit. When damage nearly uses it up, the landlord keeps it and ends the rental. Where it stops matching: a landlord decides; an exchange follows a price rule.',
+      },
+    },
+    {
+      title: 'A real day',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      chart: OCT_10_2025,
+      text: 'On Bybit’s chart, the Bitcoin perpetual opened on 10 October 2025 at $121,603. In the day it touched $101,046, about 17% under the open, then ended the day at $112,733. A data site, CoinGlass, counted more than $19 billion of leveraged positions shut that day across exchanges. Counts differ by source, and the causes are argued about. A candle cannot show why. It shows how fast a fall can move.',
+    },
+    {
+      title: 'Math: how far can it fall?',
+      art: 'marginBar',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Let us find the line for a 10x long with $100 of margin. Loss is the position size times the fall. The exchange closes it when the loss reaches the margin, so the fall is 100 ÷ 1,000.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Position size', sum: '100 × 10 = 1,000' },
+          { label: 'Fall that uses margin', sum: '100 ÷ 1,000 = 0.1' },
+          { label: 'As a percent', sum: '0.1 × 100 = 10%' },
+        ],
+        answer:
+          'At 10x, a fall of about **10%** uses up the margin. The real line is a little closer, because the exchange also keeps a small safety margin. On Bitcoin, in isolated margin, it is about 9.7% below the entry. In cross margin the line sits further out.',
+      },
+    },
+    {
+      title: 'At 5x, about how far?',
+      quiz: {
+        question:
+          'A trader holds a long at 5x. About how far can the price fall before the margin is used up?',
+        options: ['About 5%', 'About 10%', 'About 20%', 'About 50%'],
+        correct: 2,
+        explain:
+          'At 5x, $100 of margin holds $500. 100 ÷ 500 = 0.2, so about 20%, a little less once the exchange’s safety margin counts. Lower leverage gives the price more room before the line.',
+      },
+    },
+    {
+      title: 'A forced close goes to market',
+      art: 'forcedSell',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'When a long is liquidated, the exchange must close it with a sale you did not choose. This is a [[forced sell|forced-sell]]. Like the market order of Lesson 13, it is not at a price you name. As in Lesson 12, a sell takes the best buyers first, then goes down the queue. Exchanges differ in how they run it.',
+    },
+    {
+      title: 'One falls, the next follows',
+      art: 'cascadeLoop',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Many traders have liquidation prices at different levels below the price. The first forced sell pushes the price down. That can reach the next level, and another forced sell follows. The price drops again. This loop is a chain reaction. It needs many leveraged positions close together and a book too thin to absorb the sales. Many falls never turn into a chain.',
+    },
+    {
+      title: 'Put the chain in order',
+      quiz: {
+        format: 'order',
+        question: 'Put the steps of a chain reaction in order.',
+        steps: [
+          'The price falls to some traders’ liquidation prices',
+          'The exchange closes those positions with forced sells',
+          'The sells use up the buyers waiting in the book',
+          'The price slips lower',
+          'The next traders’ liquidation prices are reached',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A fall reaches the first liquidation prices. The forced sells use up the waiting buyers and push the price lower. That reaches the next prices, and the loop goes round again.',
+      },
+    },
+    {
+      title: 'What does a forced sell do to the price?',
+      quiz: {
+        question: 'A forced sell hits a thin order book. What does it tend to do to the price?',
+        options: [
+          'It pushes the price up',
+          'It does nothing, because forced sells are not real orders',
+          'It freezes trading until buyers return',
+          'It pushes the price down',
+        ],
+        correct: 3,
+        explain:
+          'A forced sell takes the buyers on offer and goes down the queue, so the price tends to fall. It is a real sale like any other, and trading carries on.',
+      },
+    },
+    {
+      title: 'Thin queues speed it up',
+      art: 'deepThin',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Lesson 12 showed a thin book: few coins on offer near the price, so a big order goes far. In a thin book the same forced sell goes further down the queue, and the next liquidation price comes sooner. Our practice market is different. Our feed is the price of Bybit, a large exchange, so your orders never move it. Your practice positions can still be liquidated, but a chain is something to understand here, not start.',
+    },
+    {
+      title: 'Match: term to meaning',
+      quiz: {
+        format: 'match',
+        question: 'Match each term to its meaning.',
+        pairs: [
+          {
+            term: 'Liquidation',
+            meaning: 'The exchange closes your leveraged position when the price reaches your line',
+          },
+          { term: 'Margin', meaning: 'The money you put up to hold a bigger position' },
+          { term: 'Forced sell', meaning: 'A sale the exchange makes for you, not one you chose' },
+          { term: 'Chain reaction', meaning: 'One fall causing the next forced sells' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Margin is the cushion, liquidation is the close when it runs out, a forced sell is how the close is done, and a chain reaction is what many of them in a row can cause.',
+      },
+    },
+    {
+      title: 'What brakes exist',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Large exchanges add some brakes. Some keep an insurance fund, money set aside to cover a forced close that fills worse than planned. Some build the mark price from several exchanges, so one odd trade cannot liquidate you. Brakes soften a fall, they do not remove it, and a real close can still fill worse than planned. Our practice market has no fund: it closes at the bankruptcy price, where the margin is all gone.',
+    },
+    {
+      title: 'Math: same fall, two sizes',
+      art: 'twoLeverageSizes',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Two traders each put $100 of margin in, one at 2x and one at 10x. The price falls 6%. As Lesson 17 showed, the same move costs a bigger position more.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Position at 2x', sum: '100 × 2 = 200' },
+          { label: 'Loss at 2x', sum: '200 × 0.06 = 12' },
+          { label: 'Position at 10x', sum: '100 × 10 = 1,000' },
+          { label: 'Loss at 10x', sum: '1,000 × 0.06 = 60' },
+          { label: 'Share of margin at 10x', sum: '60 ÷ 100 = 0.6' },
+        ],
+        answer:
+          'The 2x trader loses **$12**. The 10x trader loses **$60**, 60% of the margin, and is not far from the line. Fees are left out.',
+      },
+    },
+    {
+      title: 'What you control',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'You cannot steer the market, but you can set four things: your size, your leverage, a stop and your plan. Lower leverage puts the liquidation price further away. A stop, as in Lesson 17, set well inside that price, lets you choose the exit; in a fast fall it can still fill worse. Read your plan before you click. Above 1x, the order form shows the estimated liquidation price. This is about limits, not a forecast.',
+    },
+    {
+      title: 'Buy or sell: the rule says exit',
+      quiz: {
+        format: 'buy-sell',
+        plan: 'Zoe holds a long. Her plan says: sell if a daily close is below $21,000. The chart stops at the close of 16 June 2022: $20,385.',
+        question: 'What does her plan say to do?',
+        options: ['Buy', 'Sell'],
+        correct: 1,
+        explain:
+          'The close is below her line, so her rule says to leave. She follows the rule she wrote, not a guess about what comes next. Her plan was made before the fall, when she could think clearly.',
+        chart: ZOE_EXIT_2022,
+      },
+    },
+  ],
+  // Your call, after the last card: everyone is long
+  moment: {
+    context:
+      'Your plan says: a small position at 5x, with a stop. Posts everywhere say everyone is long and the price must rise. A friend says: “Go to 10x, or drop the stop so a dip cannot hit it.”',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Keep the size and the stop your plan set',
+      'Go to 10x: everyone is long, so it will not fall',
+      'Drop the stop so a dip cannot hit it',
+    ],
+    correct: 0,
+    explain:
+      'A crowd that is all on one side is what a chain feeds on, and nobody knows when it ends. Higher leverage moves the liquidation price closer, and with no stop the liquidation line is your only exit. The honest answer is the plan you made, not a guess about the crowd.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of a leveraged trade you might take. How far could the price fall before it is closed for you, and where would your stop sit?',
+  canDo: [],
+  recap: {
+    title: 'When selling feeds selling',
+    points: [
+      { text: 'A big position on a small margin can be closed for you.' },
+      { text: 'A forced sell can push the price down.' },
+      { text: 'One fall can feed the next.' },
+      { text: 'Size, leverage and a stop are yours to set.' },
+    ],
+    highlight: {
+      text: 'You can now explain how a liquidation works and what lowers the chance of one. Next up: the chapter 5 checkpoint.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -5185,6 +5694,8 @@ export const LESSONS: readonly Lesson[] = [
   lessonTooManyCoins,
   lessonPositionSize,
   lessonBiggerPicture,
+  lessonQuietHours,
+  lessonChainReaction,
 ];
 
 export function getLesson(id: LessonId): Lesson {

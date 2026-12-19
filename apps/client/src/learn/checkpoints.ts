@@ -15,6 +15,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch2',
   'checkpoint-ch3',
   'checkpoint-ch4',
+  'checkpoint-ch5',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -596,11 +597,147 @@ const checkpointCh4: Checkpoint = {
   ],
 };
 
+// Chapter 5's checkpoint (owner 2026-12-19, note 107 of the topic notes, fact checked): ten
+// multiple-choice questions across Lessons 19 and 20, our own numbers and made-up books; pass at
+// eight, as the others. Each question stands alone.
+const checkpointCh5: Checkpoint = {
+  id: 'checkpoint-ch5',
+  title: 'Checkpoint: quiet hours and chain reactions',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'A big market buy reaches a real exchange while few traders are online. Why can it cost more per coin than in a busy hour?',
+      options: [
+        'The exchange adds a night surcharge',
+        'Quiet hours always swing more than busy ones',
+        'Fewer offers wait near the price, so the order reaches further down the queue',
+        'Market orders are not allowed in thin hours',
+      ],
+      correct: 2,
+      explain:
+        'Fewer traders leave fewer offers near the price, so one order goes further and pays more per coin. That is how a real book works; our practice market fills at the best price.',
+      taughtIn: { kind: 'lesson', id: 'lesson-quiet-hours' },
+    },
+    {
+      question:
+        'On Bybit’s Bitcoin spot market in November 2025, 14:00 UTC traded about 740 BTC an hour on average and 22:00 about 330. Which hour likely has thinner queues?',
+      options: [
+        '22:00: fewer traders usually mean fewer offers near the price',
+        '14:00: more traders always thin the queues',
+        'Both: volume says nothing about queues',
+        'Neither: crypto has no busy hours',
+      ],
+      correct: 0,
+      explain:
+        'Fewer traders usually means fewer offers waiting. It is a pattern from one month on one exchange, not a rule, and it shifts by coin and season.',
+      taughtIn: { kind: 'lesson', id: 'lesson-quiet-hours' },
+    },
+    {
+      question:
+        'A coin’s daily candle has a high of 120, a low of 100 and a close of 110. Written as a share of the close, about how big is its daily range?',
+      options: ['About 16.7%', 'About 18.2%', 'About 20.0%', '20 dollars'],
+      correct: 1,
+      explain:
+        'Range = high minus low = 20. As a share of the close: 20 ÷ 110 ≈ 0.182, about 18.2%. 16.7% divides by the high, 20.0% by the low, and 20 is the range, not a share.',
+      taughtIn: { kind: 'lesson', id: 'lesson-quiet-hours' },
+    },
+    {
+      question:
+        'Bitcoin and a smaller coin such as Dogecoin each have a daily range. Which is the usual picture over a few weeks?',
+      options: [
+        'Both always match',
+        'Bitcoin’s range is always the wider',
+        'The range shows which way the price went',
+        'The smaller coin’s range is often wider, though not always',
+      ],
+      correct: 3,
+      explain:
+        'In the lesson’s 28 days Dogecoin’s daily range averaged about 7.5% and Bitcoin’s about 4.3%. Often, never always. A range is a size, not a direction.',
+      taughtIn: { kind: 'lesson', id: 'lesson-quiet-hours' },
+    },
+    {
+      question:
+        'In a made-up book one round trip costs 0.45 USDT, and the price does not move. What do twelve round trips cost?',
+      options: ['0.45 USDT', '5.40 USDT', '4.50 USDT', '54.00 USDT'],
+      correct: 1,
+      explain:
+        'Costs come on every trade: 0.45 × 12 = 5.40. 4.50 is ten trips, and 54.00 shifts the decimal point.',
+      taughtIn: { kind: 'lesson', id: 'lesson-quiet-hours' },
+    },
+    {
+      question: 'What is a liquidation?',
+      options: [
+        'The exchange closes your leveraged position when the mark price reaches your liquidation price',
+        'You close it yourself at a price you name',
+        'The exchange refunds your spare margin',
+        'A coin is removed from trading',
+      ],
+      correct: 0,
+      explain:
+        'The exchange acts on its own rule, not on your order. In isolated margin you lose that position’s margin and nothing more; in cross margin your whole balance backs the position.',
+      taughtIn: { kind: 'lesson', id: 'lesson-chain-reaction' },
+    },
+    {
+      question: 'Which setup lets one fall feed the next in a chain reaction?',
+      options: [
+        'One small position on a deep book',
+        'A fall of exactly 1% on a closed market',
+        'Many leveraged positions with close liquidation prices, and a book too thin to absorb the forced sells',
+        'Traders using no leverage',
+      ],
+      correct: 2,
+      explain:
+        'Each forced sell pushes the price down and can reach the next liquidation prices. It needs crowded positions and a thin book, and many falls never turn into a chain.',
+      taughtIn: { kind: 'lesson', id: 'lesson-chain-reaction' },
+    },
+    {
+      question:
+        'Two traders each put $200 of margin in, one at 2x and one at 10x. The price falls 5%. What does each lose?',
+      options: [
+        'Both lose $10',
+        '$20 at 2x and $20 at 10x',
+        '$100 at 2x and $20 at 10x',
+        '$20 at 2x and $100 at 10x, half the margin',
+      ],
+      correct: 3,
+      explain:
+        'The same move costs a bigger position more: 200 × 2 × 0.05 = 20, and 200 × 10 × 0.05 = 100. Fees are left out.',
+      taughtIn: { kind: 'lesson', id: 'lesson-chain-reaction' },
+    },
+    {
+      question: 'Which choice lowers the chance of being liquidated on a long?',
+      options: [
+        'Raising leverage to hold a bigger position',
+        'Dropping your stop so the exchange picks the exit',
+        'Lowering your leverage, so the liquidation price sits further away',
+        'Opening only in a quiet hour',
+      ],
+      correct: 2,
+      explain:
+        'Lower leverage puts the line further from your entry. A stop you set before the line lets you choose the exit, though it can still fill worse in a fast fall. A quiet hour does not move the line.',
+      taughtIn: { kind: 'lesson', id: 'lesson-chain-reaction' },
+    },
+    {
+      question:
+        'A trader opens a long at 4x. In isolated margin, and ignoring the exchange’s small safety margin, about how far can the price fall before the margin is used up?',
+      options: ['About 4%', 'About 25%', 'About 40%', 'About 50%'],
+      correct: 1,
+      explain:
+        'At 4x, $100 of margin holds $400: 100 ÷ 400 = 0.25, about 25%. The real line is a little closer, because of the exchange’s safety margin. 50% is the answer at 2x.',
+      taughtIn: { kind: 'lesson', id: 'lesson-chain-reaction' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
   checkpointCh3,
   checkpointCh4,
+  checkpointCh5,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

@@ -42,9 +42,10 @@ export function limitBuyGuard(input: {
   // No live price yet: nothing to compare against, so nothing to refuse
   if (!last || last <= 0) return { ok: true, reason: null, suggest };
   if (price >= last) return { ok: false, reason: 'not-below', suggest };
+  // A hair of slack so a price exactly on the 1% or 10% edge is not refused by float drift
   const under = (last - price) / last;
-  if (under < BAND.min) return { ok: false, reason: 'too-close', suggest };
-  if (under > BAND.max) return { ok: false, reason: 'too-far', suggest };
+  if (under < BAND.min - 1e-9) return { ok: false, reason: 'too-close', suggest };
+  if (under > BAND.max + 1e-9) return { ok: false, reason: 'too-far', suggest };
   return { ok: true, reason: null, suggest };
 }
 

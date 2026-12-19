@@ -86,6 +86,17 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 5,
+    title: 'Market mechanics',
+    tone: 'green',
+    stops: [
+      { kind: 'lesson', title: 'When the crowd goes home' },
+      { kind: 'lesson', title: 'When selling feeds selling' },
+      { kind: 'checkpoint', title: 'Checkpoint: quiet hours and chain reactions' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────
