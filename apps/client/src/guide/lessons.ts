@@ -34,6 +34,7 @@ export const LESSON_IDS = [
   'lesson-pairs',
   'lesson-order-book',
   'lesson-orders',
+  'lesson-slippage',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -164,6 +165,14 @@ export type LessonArtId =
   | 'waitingOrder'
   | 'roundTrip'
   | 'chartOrders'
+  // Chapter 3, Lesson 14 (visual Q&A answered by the UX role 2026-12-19): slippage and tolerance
+  | 'twoJarsAgain'
+  | 'quoteVsGot'
+  | 'twoCauses'
+  | 'bookLink'
+  | 'quoteThenSwap'
+  | 'toleranceBar'
+  | 'jarsMoved'
   // The sneak peek's own graphic, one per lesson (owner 2026-11-22)
   | 'peekOwnership'
   | 'peekSwings'
@@ -176,7 +185,8 @@ export type LessonArtId =
   | 'peekFirstBuy'
   | 'peekPairs'
   | 'peekBook'
-  | 'peekOrders';
+  | 'peekOrders'
+  | 'peekSlippage';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -334,6 +344,22 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'The trading screen: a chart with a labelled line for a waiting limit order, and an order panel with Market and Limit tabs.',
   peekBook:
     'The lesson’s four topics as a numbered path: what the book shows, the spread, offers meet, big orders cost more.',
+  twoJarsAgain:
+    'The two jars of a pool, with their coins mixed: each swap moves coins between them, so the price you see is a snapshot.',
+  quoteVsGot:
+    'A price expected, 15.00, beside the price got, 15.02: the gap of 0.02 between them is slippage.',
+  twoCauses:
+    'Two causes of slippage side by side: time, the price moves while you wait, and size, a big order uses more than the best price.',
+  bookLink:
+    'A buy of 12 uses up the 15.00 asks, then the 15.02 asks, then part of the 15.05 asks: 180.22 paid, not 180.00.',
+  quoteThenSwap:
+    'A swap in three steps: you see a quote, other swaps land, then your swap runs at the price of that moment.',
+  toleranceBar:
+    'A number line for a swap: the quote 0.09901 ETH on the right, the floor 0.09802 ETH to its left. A swap that gives at least the floor goes through; below it, the swap is refused.',
+  jarsMoved:
+    'The pool before and after another trader’s 500 USDC swap: 9.76 ETH and 20,500 USDC left, so your swap gives less.',
+  peekSlippage:
+    'The lesson’s four topics as a numbered path: why the price differs, measuring it on a book, tolerance on a swap, setting it with care.',
   peekOrders:
     'The lesson’s four topics as a numbered path: market orders, limit orders, the costs of a trade, a waiting order on the chart.',
   peekOwnership:
@@ -3857,6 +3883,231 @@ const lessonOrders: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 14 — The price you saw, the price you got (chapter 3, 2026-12-19) ─────────────────────
+// Fact-checked text (guided-learning-topics notes 55, 2026-12-19). The book is the Lesson 12 one
+// (LINK/USDT, bids 14.98 × 5, 14.96 × 8, 14.92 × 12; asks 15.00 × 4, 15.02 × 6, 15.05 × 10), the pool
+// the Lesson 9 one (10 ETH and 20,000 USDC, fees left out). The practice market has no depth and no
+// tolerance setting (a fixed 0.5% floor on the swap), and the lesson says so. No Try it screen.
+
+const lessonSlippage: Lesson = {
+  id: 'lesson-slippage',
+  number: 14,
+  title: 'The price you saw, the price you got',
+  stage: 'From money to order',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  // Your call follows "Here, in practice" (index 14); the last pick quiz comes after it
+  momentAfter: 14,
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekSlippage',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'Why the price you get can differ',
+        'How to measure it on a book',
+        'What tolerance does on a swap',
+        'How to set it with care',
+      ],
+    },
+    {
+      title: 'Back to the two jars',
+      art: 'twoJarsAgain',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Remember the two jars from Lesson 9? A swap scoops one coin out and pours the other in, so the pool’s price shifts a little with every swap. That makes the price you see a snapshot.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a photo of a price tag. The tag may have changed by the time you reach the checkout. Where it stops matching: a shop tag changes only when someone decides. A jar changes with every scoop.',
+      },
+    },
+    {
+      title: 'Expected, then received',
+      art: 'quoteVsGot',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Before you trade, you see a price. When the trade is done, you got a price. The gap between them is [[slippage|slippage]], first met in Lesson 1. Often the gap is small, or zero. It can hurt you or, sometimes, help you: you may get a better price than you expected. Slippage is a difference in price, not a fee.',
+    },
+    {
+      title: 'Two causes: time and size',
+      art: 'twoCauses',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Two things can make the gap. Time: the price moves between the moment you look and the moment your order runs. Another trader’s swap can arrive first. Size: your order is bigger than the best price can fill, so it uses the next prices too. On a pool, your own swap’s size is price impact (Lesson 9). The quote already counts it, so there only others’ swaps can surprise you.',
+    },
+    {
+      title: 'Which cause?',
+      quiz: {
+        format: 'match',
+        question: 'Match each story to its cause.',
+        pairs: [
+          {
+            term: '“The price on my screen was a few seconds old when my order ran”',
+            meaning: 'Time: the quote went stale',
+          },
+          {
+            term: '“My order was bigger than the best offer, so it used the next ones”',
+            meaning: 'Size: it used the next prices',
+          },
+          {
+            term: '“A swap by another trader arrived just before mine”',
+            meaning: 'Time: another swap went first',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Time is about waiting: the world moves on before your order runs. Size is about your own order being too big for the best price. A swap that arrives before yours moves the price first, and that happens while you wait, so it is time. Either way the price differs from the one you saw.',
+      },
+    },
+    {
+      title: 'Math: on an order book',
+      art: 'bookLink',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'You buy 12 LINK with a [[market order|market-order]], from Lesson 13, on a real exchange. Our book offers 4 at 15.00, 6 at 15.02 and 10 at 15.05. At the best ask alone, 12 LINK would cost 12 × 15.00 = 180.00. Fees left out to keep it clear.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'First 4 LINK', sum: '4 × 15.00 = 60.00' },
+          { label: 'Next 6 LINK', sum: '6 × 15.02 = 90.12' },
+          { label: 'Last 2 LINK', sum: '2 × 15.05 = 30.10' },
+          { label: 'First two sums', sum: '60.00 + 90.12 = 150.12' },
+          { label: 'Total cost', sum: '150.12 + 30.10 = 180.22' },
+          { label: 'Extra 0.22 as a share', sum: '0.22 ÷ 180.00 ≈ 0.12%' },
+        ],
+        answer:
+          'You pay **180.22 USDT**, which is **0.22 USDT** more than the 180.00 the best ask showed: about **0.12%** slippage from size. On our practice market this buy would cost 180.00 before the fee, because it has no depth.',
+      },
+    },
+    {
+      title: 'A limit caps it, with a catch',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'A [[limit order|limit-order]] can stop the price from rising too far. Say you set a limit buy for 12 LINK at 15.02. It takes 4 at 15.00 and 6 at 15.02, 150.12 in all, but it will not touch 15.05. The last 2 LINK stay unfilled on the book: that is a [[partial fill|partial-fill]], from Lesson 13. So a limit guards the price. It does not promise the whole order.',
+    },
+    {
+      title: 'On a swap: in the quote or after it',
+      art: 'quoteThenSwap',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'When you swap in a pool, the app first shows a quote: how much you would receive. (Not the “quote” coin of a pair, from Lesson 11.) Then you sign, which means you confirm in your wallet, and the swap runs a moment later. In between, other people’s swaps may arrive. Your swap uses the pool as it is then. The quote is an estimate for one moment. Your swap happens at another.',
+    },
+    {
+      title: 'The tolerance setting',
+      art: 'toleranceBar',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Swap apps let you set a [[slippage tolerance|slippage-tolerance]]: the biggest drop in what you receive that you accept, as a percent of the quote. Below it, the swap is refused.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as telling a taxi driver: “If the fare goes above this, stop and let me out.” Where it stops matching: a taxi can stop mid-trip. A swap is checked at the moment it runs, and it happens all at once or not at all.',
+      },
+    },
+    {
+      title: 'Math: the least you accept',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'You swap 200 USDC for ETH in the 10 ETH and 20,000 USDC pool, with a tolerance of 1%. Fees left out to keep it clear.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Pool USDC after', sum: '20,000 + 200 = 20,200' },
+          { label: 'Keep the product', sum: '10 × 20,000 = 200,000' },
+          { label: 'ETH left in pool', sum: '200,000 ÷ 20,200 ≈ 9.90099' },
+          { label: 'Quote', sum: '10 − 9.90099 = 0.09901' },
+          { label: 'Share you accept', sum: '1 − 0.01 = 0.99' },
+          { label: 'Floor: least you accept', sum: '0.09901 × 0.99 ≈ 0.09802' },
+        ],
+        answer:
+          'The quote is **0.09901 ETH**. With 1% tolerance, the swap is completed only if you would get at least **0.09802 ETH**.',
+      },
+    },
+    {
+      title: 'Does it go through?',
+      quiz: {
+        question:
+          'Your floor is 0.09802 ETH. Just before your swap runs, other swaps arrive, and your 200 USDC would now give 0.09852 ETH. What happens?',
+        options: [
+          'The swap is refused, because it gives less than the quote of 0.09901',
+          'The swap is completed and you receive exactly 0.09802 ETH',
+          'The swap is completed and you receive 0.09852 ETH',
+        ],
+        correct: 2,
+        explain:
+          'The floor is a minimum, not a target. 0.09852 is above 0.09802, so the swap is completed and you get what the pool gives at that moment: 0.09852. It is less than the quote, and that gap is slippage you accepted. It would be refused only below the floor.',
+      },
+    },
+    {
+      title: 'Someone swaps first',
+      art: 'jarsMoved',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Say another trader swaps just before you. If they swap 50 USDC, your 200 USDC gets 0.09852 ETH. That is above your floor, so the swap is completed. If they swap 500 USDC first, you would get only 0.09426 ETH. That is below the floor, so the swap is refused. You keep your coins, but a refused swap on a real blockchain usually still pays the network fee. The fee goes to the network, not to the app.',
+    },
+    {
+      title: 'Too tight, too loose',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Both extremes cost you. Too tight, say 0.1%, and a small move can refuse your swap again and again. Too loose, and you accept almost any price. A bot can also sandwich a swap. It sees yours waiting and buys just before it, which pushes the price up, so you pay more. It sells just after. The looser your setting, the more room it has. Neither setting is safe by itself.',
+    },
+    {
+      title: 'Choosing a number',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Ask two questions. How deep is the pool? A big pool barely moves, so a small number is enough. A small pool moves a lot, so you may need more, or a smaller swap. How fast is the market? In a calm hour a small number works. In a fast one, prices jump. Some apps choose for you, usually between about 0.1% and 5%. Start low, for example 0.5%. Raise it only when you know why the swap keeps failing.',
+    },
+    {
+      title: 'Here, in practice',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Our practice market has no order book depth. A market order fills in full at the best price, whatever its size, so only time can move your price. The quote may be up to 10 seconds old. Our practice swap has a fixed floor, 0.5% under its quote. It is shown as “Minimum you get”, and you cannot change it. Real exchanges and pools do move the price with size.',
+    },
+    {
+      title: 'What makes it bigger?',
+      quiz: {
+        format: 'pick',
+        question: 'Which three things make slippage bigger? Pick three.',
+        tiles: [
+          { label: 'A small pool', icon: 'coins', right: true },
+          { label: 'A coin that costs less', icon: 'coins', right: false },
+          { label: 'A busy, fast-moving market', icon: 'lightning', right: true },
+          { label: 'A tolerance set higher', icon: 'gear', right: false },
+          { label: 'A big order, thin book', icon: 'pie', right: true },
+          { label: 'Swapping at a quiet hour in a big pool', icon: 'moon', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Slippage comes from time and size. A big order on a thin book, a small pool and a fast market all push the price further before your order runs. A higher tolerance lets more slippage through, but it does not cause it. A coin’s price alone makes no difference. A quiet hour and a big pool make slippage smaller, not bigger.',
+      },
+    },
+  ],
+  // Your call, after the practice card: a friend’s “set it to 49%”
+  moment: {
+    context:
+      'Your plan says: swap a small amount of a coin you have not used before. Your first swaps were refused. A friend says: “Just set slippage to 49%, then it always works.”',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Keep a small number, and make the swap smaller or wait for a calmer moment',
+      'Set 49%, so the swap never fails',
+      'Set the maximum, to be completely safe',
+    ],
+    correct: 0,
+    explain:
+      '49% means you would accept getting as little as about half of what you were quoted. The swap would go through, but possibly at a terrible price, and a loose setting is what a sandwich bot needs. A swap that fails is annoying. A swap that runs at a bad price costs you more. Your plan said small, so keep the number small.',
+  },
+  checks: [],
+  notePrompt: 'Think of a swap you might make. Would you set the tolerance low or high, and why?',
+  canDo: [],
+  recap: {
+    title: 'The price you saw, the price you got',
+    points: [
+      { text: 'Slippage is the gap between the price you expected and the price you got.' },
+      {
+        text: 'Time and size are the two causes: waiting, and an order bigger than the best price.',
+      },
+      {
+        text: 'Tolerance is the least you accept on a swap: below it, the swap is refused.',
+      },
+      { text: 'Too tight fails, too loose lets in bad prices, so choose it with care.' },
+    ],
+    highlight: {
+      text: 'You can now see why the price you get can differ, and set a limit on it with care. Next up: the chapter 3 checkpoint.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -3871,6 +4122,7 @@ export const LESSONS: readonly Lesson[] = [
   lessonPairs,
   lessonOrderBook,
   lessonOrders,
+  lessonSlippage,
 ];
 
 export function getLesson(id: LessonId): Lesson {

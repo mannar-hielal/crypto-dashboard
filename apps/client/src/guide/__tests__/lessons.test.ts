@@ -231,7 +231,8 @@ describe('lessons', () => {
           lesson.id === 'lesson-dapps' ||
           lesson.id === 'lesson-first-buy' ||
           lesson.id === 'lesson-pairs' ||
-          lesson.id === 'lesson-orders'
+          lesson.id === 'lesson-orders' ||
+          lesson.id === 'lesson-slippage'
         ) {
           expect([lesson.tour, lesson.tryWidget, lesson.tryIntro]).toEqual([
             undefined,
@@ -330,6 +331,7 @@ describe('lessons', () => {
       ['lesson-pairs', 11, 'BTC/USDT: what the slash tells you'],
       ['lesson-order-book', 12, 'Two queues and a price'],
       ['lesson-orders', 13, 'Now, or at your price?'],
+      ['lesson-slippage', 14, 'The price you saw, the price you got'],
     ]);
   });
 
@@ -444,6 +446,8 @@ describe('lessons', () => {
       'The spread',
       'Walking the book',
       'Math: there and back',
+      'Math: on an order book',
+      'Math: the least you accept',
     ]);
   });
 

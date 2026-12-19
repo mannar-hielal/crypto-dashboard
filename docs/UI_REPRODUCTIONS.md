@@ -563,7 +563,7 @@ wallet, chain or paper account is touched. At 390, 820 and 1280 px. Since 2026-1
 2026-11-30.
 
 1. Open the map → Expect chapter 3 **From your money to your order** in amber with dark text, "0 of 7 done", Lesson 10 open
-   and six stops "coming soon" after it (with Lessons 11, 12 and 13 built, they follow it and three are "coming soon"). [learn.card.start] it → Expect screen 1 of 16, **What you will learn**: a numbered
+   and six stops "coming soon" after it (with Lessons 11 to 14 built, they follow it and two are "coming soon"). [learn.card.start] it → Expect screen 1 of 16, **What you will learn**: a numbered
    path of four stops (Cash to coin, Check first, The way back, No hurry), Berwyn pointing, and four numbered lines.
 2. **Five stops from cash to coin** (key, place, ID, money, order), **Stop 1** (_custody_ tappable), **Stop 2** (_centralized
    exchange_ tappable), **Stop 3** (an ID document and a selfie), **Stops 4 and 5** (bank and card to a Buy button), **Two
@@ -575,7 +575,7 @@ wallet, chain or paper account is touched. At 390, 820 and 1280 px. Since 2026-1
    amount), the summary, the journal line and the rating.
 5. Phone (390 px): no sideways scroll; the pictures sit inside the picture box.
 6. Signed out, the landing page's path walk → Expect a third row under chapter 2 running left to right, its amber card
-   "Chapter 3 · 4 of 7 done" with no check, three locked stops, and "More chapters on the way" after them.
+   "Chapter 3 · 5 of 7 done" with no check, two locked stops, and "More chapters on the way" after them.
 
 ### Learning path — Chapter 3, Lesson 11 "BTC/USDT: what the slash tells you" (no Part B rows yet)
 
@@ -625,7 +625,7 @@ trade. Since 2026-12-03.
 **UI reproduction** — a new account with chapter 2's checkpoint passed and Lessons 10 to 12 finished, on
 `http://localhost:5173`. One optional practice buy (paper money). Since 2026-12-19.
 
-1. Open the map → Expect chapter 3 with Lesson 13 open after Lesson 12 and three stops "coming soon". [learn.card.start]
+1. Open the map → Expect chapter 3 with Lesson 13 open after Lesson 12 and two stops "coming soon" after Lesson 14. [learn.card.start]
    it → Expect screen 1 of 19, **What you will learn**: a path of four stops (Market now, Limit your price, Costs on a
    trade, Try it on chart), Pulin pointing, four numbered lines.
 2. **Market order: now** (_market order_ tappable; Buy now pointing at ask 15.00; **Try it on the chart** starts the
@@ -643,7 +643,35 @@ trade. Since 2026-12-03.
    **Your call** → **Leave it waiting: the plan said this price or not at all**.
 7. **Place a waiting order** (Drag and drop: Limit tab, price, amount, Buy), the summary and the journal line.
 8. Phone (390 px): no sideways scroll; the pictures sit inside the picture box.
-9. Signed out, the landing page's path walk → Expect "Chapter 3 · 4 of 7 done" and three locked stops.
+9. Signed out, the landing page's path walk → Expect "Chapter 3 · 5 of 7 done" and two locked stops (with Lesson 14 built).
+
+### Learning path — Chapter 3, Lesson 14 "The price you saw, the price you got" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapter 2's checkpoint passed and Lessons 10 to 13 finished, on
+`http://localhost:5173`. No practice trade. Since 2026-12-19.
+
+1. Open the map → Expect chapter 3 with Lesson 14 open after Lesson 13 and two stops "coming soon". [learn.card.start]
+   it → Expect screen 1 of 19, **What you will learn**: a path of four stops (Why differs, On a book, Tolerance on a
+   swap, Set it with care), Berwyn pointing, four numbered lines.
+2. **Back to the two jars** (the ETH and USDC jars, 10 and 20,000; Berwyn's photo-of-a-price-tag analogy), **Expected,
+   then received** (_slippage_ tappable; 15.00 beside 15.02 and the amber "the gap: slippage" pill), **Two causes: time
+   and size** (a Time panel and a Size panel).
+3. **Which cause?** (Match boxes: three stories to "Time: the price moved", "Size: it used the next prices", "Time:
+   someone swapped first").
+4. **Math: on an order book** (_market order_ tappable; the book with the buy of 12 marked; Berwyn's six steps, 4 × 15.00
+   = 60.00 to 0.22 ÷ 180.00 ≈ 0.12%, the answer 180.22), **A limit caps it, with a catch** (_limit order_
+   and _partial fill_ tappable).
+5. **On a swap: in the quote or after it** (quote, others, yours), **The tolerance setting** (_slippage tolerance_
+   tappable; the number line with the floor 0.09802 under the quote 0.09901; Pulin's taxi-driver analogy), **Math: the
+   least you accept** (six steps, from 10 × 20,000 = 200,000 to 0.09901 × 0.99 ≈ 0.09802).
+6. **Does it go through?** → **The swap is completed and you receive 0.09852 ETH**, then **Someone swaps first** (the pool
+   before and after a 500 USDC swap).
+7. **Too tight, too loose**, **Choosing a number**, **Here, in practice**, then **Your call** → **Keep a small number,
+   and make the swap smaller or wait for a calmer moment**.
+8. **What makes it bigger?** (Pick three: a small pool, a busy, fast-moving market, a bigger swap), the summary and the
+   journal line.
+9. Phone (390 px): no sideways scroll; the pictures sit inside the picture box.
+10. Signed out, the landing page's path walk → Expect "Chapter 3 · 5 of 7 done" and two locked stops.
 
 ### Learning path — the learning map (no Part B rows yet)
 

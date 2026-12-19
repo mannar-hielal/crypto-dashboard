@@ -3632,6 +3632,237 @@ const PeekOrders = peek([
   { Icon: CursorClick, line1: 'Try it', line2: 'on chart' },
 ]);
 
+// ─── Chapter 3, Lesson 14: slippage and tolerance (2026-12-19, UX role) ───
+// The same flat style: the Lesson 9 jars and the Lesson 12 book are drawn again with the same
+// numbers. Amber marks the gap and the floor, white the quote; green and red stay with bids and asks.
+
+/** A pool's two jars again: each swap moves coins between them, so the price you see is a snapshot */
+function TwoJarsAgain() {
+  return (
+    <>
+      <CoinJar x={120} y={26} symbol="ETH" amount="10" />
+      <CoinJar x={216} y={26} symbol="USDC" amount="20,000" />
+      <PathArrow
+        points={[
+          [96, 40],
+          [118, 54],
+        ]}
+        className={styles.amber}
+      />
+      <PathArrow
+        points={[
+          [280, 54],
+          [304, 40],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={198} y={118} tone="muted">
+        every swap moves the coins
+      </Say>
+      <Say x={198} y={136} tone="amber">
+        so the price you see is a snapshot
+      </Say>
+    </>
+  );
+}
+
+/** The price expected beside the price got: the gap between them is slippage */
+function QuoteVsGot() {
+  return (
+    <>
+      <rect x="92" y="22" width="88" height="34" rx="17" className={styles.panel} />
+      <text x="136" y="44" textAnchor="middle" className={`${styles.chipText} ${styles.white}`}>
+        15.00
+      </text>
+      <PathArrow
+        points={[
+          [186, 39],
+          [226, 39],
+        ]}
+        className={styles.muted}
+      />
+      <rect x="232" y="22" width="88" height="34" rx="17" className={styles.panel} />
+      <text x="276" y="44" textAnchor="middle" className={`${styles.chipText} ${styles.white}`}>
+        15.02
+      </text>
+      <Say x={136} y={72} tone="muted">
+        the price you saw
+      </Say>
+      <Say x={276} y={72} tone="muted">
+        the price you got
+      </Say>
+      <rect x="130" y="92" width="144" height="30" rx="15" className={styles.amberFill} />
+      <text x="202" y="112" textAnchor="middle" className={styles.tagText}>
+        the gap: slippage
+      </text>
+      <Say x={202} y={146} tone="muted">
+        here 0.02, and it can go your way too
+      </Say>
+    </>
+  );
+}
+
+/** The two causes, side by side: the price moves while you wait, or your order is big */
+function TwoCauses() {
+  const causes = [
+    { x: 94, Icon: Clock, name: 'Time', line1: 'the price moves', line2: 'while you wait' },
+    { x: 208, Icon: Stack, name: 'Size', line1: 'a big order uses', line2: 'more than the best' },
+  ];
+  return (
+    <>
+      {causes.map(({ x, Icon, name, line1, line2 }) => (
+        <g key={name}>
+          <rect x={x} y="20" width="108" height="86" rx="10" className={styles.panel} />
+          <Icon weight={DUO} x={x + 42} y={26} size={24} className={styles.amber} />
+          <Say x={x + 54} y={66} tone="white">
+            {name}
+          </Say>
+          <Say x={x + 54} y={82} tone="muted">
+            {line1}
+          </Say>
+          <Say x={x + 54} y={96} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={202} y={134} tone="amber">
+        either way, a different price
+      </Say>
+    </>
+  );
+}
+
+/** The Lesson 12 book, a buy of 12: three prices used, 180.22 paid for what 180.00 would have bought */
+function BookLink() {
+  return (
+    <>
+      <BookCols eaten={12} />
+      <Say x={202} y={130} tone="amber">
+        buy 12: 180.22 paid, not 180.00
+      </Say>
+    </>
+  );
+}
+
+/** A swap's three moments: you see a quote, other swaps land, yours runs */
+function QuoteThenSwap() {
+  const steps = [
+    { x: 96, chip: 'quote', note: 'you look' },
+    { x: 176, chip: 'others', note: 'swaps land' },
+    { x: 256, chip: 'yours', note: 'it runs' },
+  ];
+  return (
+    <>
+      {steps.map(({ x, chip, note }, i) => (
+        <g key={chip}>
+          <rect
+            x={x}
+            y="40"
+            width="60"
+            height="34"
+            rx="17"
+            className={i === 2 ? styles.amberFill : styles.panel}
+          />
+          <text
+            x={x + 30}
+            y="62"
+            textAnchor="middle"
+            className={i === 2 ? styles.tagText : `${styles.chipText} ${styles.white}`}
+          >
+            {chip}
+          </text>
+          {i < 2 && (
+            <PathArrow
+              points={[
+                [x + 64, 57],
+                [x + 76, 57],
+              ]}
+              className={styles.muted}
+            />
+          )}
+          <Say x={x + 30} y={92} tone={i === 2 ? 'amber' : 'muted'}>
+            {note}
+          </Say>
+        </g>
+      ))}
+      <Say x={202} y={130} tone="muted">
+        the quote is for one moment
+      </Say>
+    </>
+  );
+}
+
+/** A number line for a swap: the quote, and the floor under it; below the floor the swap is refused */
+function ToleranceBar() {
+  return (
+    <>
+      <line x1="100" x2="220" y1="74" y2="74" className={`${styles.stroke} ${styles.muted}`} />
+      <line x1="220" x2="286" y1="74" y2="74" className={`${styles.stroke} ${styles.amber}`} />
+      <circle cx="220" cy="74" r="6" className={styles.amberFill} />
+      <circle cx="286" cy="74" r="6" className={styles.panel} />
+      <Say x={220} y={44} tone="amber">
+        floor
+      </Say>
+      <Say x={220} y={58} tone="amber">
+        0.09802
+      </Say>
+      <Say x={286} y={44} tone="white">
+        quote
+      </Say>
+      <Say x={286} y={58} tone="white">
+        0.09901
+      </Say>
+      <Say x={160} y={98} tone="muted">
+        refused
+      </Say>
+      <Say x={254} y={98} tone="amber">
+        goes through
+      </Say>
+      <Say x={202} y={134} tone="muted">
+        the least you accept, in ETH
+      </Say>
+    </>
+  );
+}
+
+/** The pool before and after another trader’s 500 USDC swap: your 200 USDC now buys less */
+function JarsMoved() {
+  return (
+    <>
+      <Say x={134} y={18} tone="muted">
+        before
+      </Say>
+      <CoinJar x={80} y={30} width={52} symbol="ETH" amount="10" />
+      <CoinJar x={136} y={30} width={52} symbol="USDC" amount="20,000" />
+      <PathArrow
+        points={[
+          [192, 70],
+          [204, 70],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={262} y={18} tone="muted">
+        after their 500 USDC
+      </Say>
+      <CoinJar x={208} y={30} width={52} symbol="ETH" amount="9.76" />
+      <CoinJar x={264} y={30} width={52} symbol="USDC" amount="20,500" />
+      <Say x={198} y={128}>
+        your 200 USDC now buys less ETH
+      </Say>
+      <Say x={198} y={144} tone="amber">
+        below the floor: refused
+      </Say>
+    </>
+  );
+}
+
+const PeekSlippage = peek([
+  { Icon: Camera, line1: 'Why', line2: 'differs' },
+  { Icon: Stack, line1: 'On a', line2: 'book' },
+  { Icon: Jar, line1: 'Tolerance', line2: 'on a swap' },
+  { Icon: ShieldCheck, line1: 'Set it', line2: 'with care' },
+]);
+
 const PeekFirstBuy = peek([
   { Icon: Money, line1: 'Cash to', line2: 'coin' },
   { Icon: MagnifyingGlass, line1: 'Check', line2: 'first' },
@@ -3752,6 +3983,14 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   roundTrip: RoundTrip,
   chartOrders: ChartOrders,
   peekOrders: PeekOrders,
+  twoJarsAgain: TwoJarsAgain,
+  quoteVsGot: QuoteVsGot,
+  twoCauses: TwoCauses,
+  bookLink: BookLink,
+  quoteThenSwap: QuoteThenSwap,
+  toleranceBar: ToleranceBar,
+  jarsMoved: JarsMoved,
+  peekSlippage: PeekSlippage,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

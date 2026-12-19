@@ -105,10 +105,10 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'lesson', id: 'lesson-pairs', access: FREE },
       { kind: 'lesson', id: 'lesson-order-book', access: FREE },
       { kind: 'lesson', id: 'lesson-orders', access: FREE },
+      { kind: 'lesson', id: 'lesson-slippage', access: FREE },
     ],
     soon: [
       { kind: 'tour', title: 'Name your price' },
-      { kind: 'lesson', title: 'The price you saw, the price you got' },
       { kind: 'checkpoint', title: 'Checkpoint: pairs, orders and prices' },
     ],
   },

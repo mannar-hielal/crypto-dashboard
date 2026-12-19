@@ -67,7 +67,7 @@ describe('pathState', () => {
       'current',
       'open',
     ]);
-    expect(view.percent).toBe(16);
+    expect(view.percent).toBe(15);
   });
 
   it('should keep Sell locked until Buy is done, then make it the next step (owner 2026-11-17)', () => {
@@ -184,11 +184,11 @@ describe('pathState', () => {
       'lesson:lesson-pairs',
       'lesson:lesson-order-book',
       'lesson:lesson-orders',
+      'lesson:lesson-slippage',
     ]);
     expect(three.locked).toBe(false);
     expect((three.chapter as Chapter & { status: 'open' }).soon?.map((n) => n.title)).toEqual([
       'Name your price',
-      'The price you saw, the price you got',
       'Checkpoint: pairs, orders and prices',
     ]);
   });

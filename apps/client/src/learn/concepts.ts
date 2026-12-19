@@ -70,6 +70,8 @@ export const CONCEPT_IDS = [
   'limit-order',
   'partial-fill',
   'maker-taker',
+  // Chapter 3, Lesson 14 (2026-12-19)
+  'slippage-tolerance',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -215,8 +217,8 @@ export const CONCEPTS: readonly Concept[] = [
   {
     id: 'slippage',
     term: 'Slippage',
-    peek: 'The gap between the price you expected and the price you got, because your order ate into the queue.',
-    think: 'arriving late at a sale: the cheap ones are gone, so the rest cost more.',
+    peek: 'The gap between the price you expected and the price you got. It comes from time, because the price moves before your order runs, and from size, because a big order uses more than the best price.',
+    think: 'the difference between the price tag you saw and the one at the till.',
     access: FREE,
   },
   {
@@ -428,6 +430,13 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Maker and taker',
     peek: 'A maker adds an order that waits. A taker accepts an order already waiting.',
     think: 'the baker who puts bread out, and the shopper who picks it up.',
+    access: FREE,
+  },
+  {
+    id: 'slippage-tolerance',
+    term: 'Slippage tolerance',
+    peek: 'The biggest drop in what you receive that you accept on a swap, as a percent of the quote. Below it, the swap is refused.',
+    think: 'telling the driver: let me out if the fare goes above this.',
     access: FREE,
   },
 ];

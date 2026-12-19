@@ -787,18 +787,18 @@ stop or checkpoint moves a stage. Last updated 2026-12-19.
 coverage) → PR → Released. The per-lesson detail (what was built, the owner's decisions) is in the dated entries
 further down this file, and the working notes are in the git-ignored `guided-learning-topics/notes/`.
 
-| Chapter | Stop                                               | id                              | Status                                                                                                                  |
-| ------- | -------------------------------------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| 1       | Lessons 1–4 and `checkpoint-ch1`                   | `lesson-01` … `lesson-04`       | Released                                                                                                                |
-| 2       | Lessons 5–9, two practical stops, `checkpoint-ch2` | `lesson-coins` … `lesson-dapps` | Released                                                                                                                |
-| 3       | L10 "Your first buy, from cash to coin"            | `lesson-first-buy`              | Released 2026-12-19 (PR #353, release #357)                                                                             |
-| 3       | L11 "BTC/USDT: what the slash tells you"           | `lesson-pairs`                  | Released 2026-12-19 (PR #355, release #357)                                                                             |
-| 3       | L12 "Two queues and a price"                       | `lesson-order-book`             | Released 2026-12-19 (PR #356, release #357)                                                                             |
-| 3       | L13 "Now, or at your price?"                       | `lesson-orders`                 | **Built** 2026-12-19 (19 screens, fact-checked text). Reviewed (code review, second fact check, lesson-review); PR next |
-| 3       | Practical stop "Name your price" (drag a limit)    | tour `name-your-price`          | **Planned.** Needs the visual Q&A (marker ring, phone drag, price guard) and new tour code                              |
-| 3       | L14 "The price you saw, the price you got"         | `lesson-slippage`               | **Planned.** Rewrites the `slippage` concept                                                                            |
-| 3       | Checkpoint: pairs, orders and prices               | `checkpoint-ch3`                | **Planned.** After L14; needs the question-set version in the SDK and the server                                        |
-| 4–27    | The rest of the path (about 80 lessons)            | not assigned yet                | **Planned.** Schedule in the sprint plan (`notes/44-year-end-sprint-plan.md`); ids and titles are set at each outline   |
+| Chapter | Stop                                               | id                              | Status                                                                                                                                 |
+| ------- | -------------------------------------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 1       | Lessons 1–4 and `checkpoint-ch1`                   | `lesson-01` … `lesson-04`       | Released                                                                                                                               |
+| 2       | Lessons 5–9, two practical stops, `checkpoint-ch2` | `lesson-coins` … `lesson-dapps` | Released                                                                                                                               |
+| 3       | L10 "Your first buy, from cash to coin"            | `lesson-first-buy`              | Released 2026-12-19 (PR #353, release #357)                                                                                            |
+| 3       | L11 "BTC/USDT: what the slash tells you"           | `lesson-pairs`                  | Released 2026-12-19 (PR #355, release #357)                                                                                            |
+| 3       | L12 "Two queues and a price"                       | `lesson-order-book`             | Released 2026-12-19 (PR #356, release #357)                                                                                            |
+| 3       | L13 "Now, or at your price?"                       | `lesson-orders`                 | **Built** 2026-12-19 (19 screens, fact-checked text). Reviewed (code review, second fact check, lesson-review); on branch, PR with ch3 |
+| 3       | Practical stop "Name your price" (drag a limit)    | tour `name-your-price`          | **Planned.** Needs the visual Q&A (marker ring, phone drag, price guard) and new tour code                                             |
+| 3       | L14 "The price you saw, the price you got"         | `lesson-slippage`               | **Built** 2026-12-19 (19 screens, fact-checked text, rewrites the `slippage` concept). Review and PR next                              |
+| 3       | Checkpoint: pairs, orders and prices               | `checkpoint-ch3`                | **Planned.** After L14; needs the question-set version in the SDK and the server                                                       |
+| 4–27    | The rest of the path (about 80 lessons)            | not assigned yet                | **Planned.** Schedule in the sprint plan (`notes/44-year-end-sprint-plan.md`); ids and titles are set at each outline                  |
 
 - **Sprint (owner, 2026-12-19, until 31 Dec):** standing go-ahead to commit, push, merge to `develop` and release for
   lesson work (`.claude/rules/git.md`; "Who decides what" in `lesson-authoring`). Gates and review threads still apply.
@@ -806,7 +806,7 @@ further down this file, and the working notes are in the git-ignored `guided-lea
   [no, not this sprint]; keep the 0.1% maker fee or add a maker discount [keep].
 - **Reference captures:** the benchmark course's chapters 1–26 are captured as screenshots (coverage reference only,
   git-ignored, never committed); chapter 27 is in progress. Some drag-to-order screens are missing from them.
-- **Not built, listed so nobody assumes it exists:** `lesson-slippage`, `checkpoint-ch3`, the
+- **Not built, listed so nobody assumes it exists:** `checkpoint-ch3`, the
   "Name your price" tour and every chapter from 4 on. The landing page's path walk still shows them as "soon".
 
 ---
@@ -6222,6 +6222,45 @@ notes 53, built from that text).
 - **Map and landing:** a fourth stop in chapter 3 ("3 of 7" becomes "4 of 7" on the walk's card, three stops "coming
   soon"); the FAQ says "Thirteen lessons in three chapters".
 - **Ids:** `lesson-orders` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and
+  `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-19 — Chapter 3, Lesson 14 "The price you saw, the price you got"
+
+Fifth stop of chapter 3 (sprint day 1, "Who decides what" in `lesson-authoring`: outline notes 47, fact-checked text
+notes 55, built from that text).
+
+- **Lesson:** `lesson-slippage`, 10 min, 19 screens, step base 60; first step 61. The sneak peek; back to the two jars
+  (Lesson 9; Berwyn's photo-of-a-price-tag analogy); expected, then received (`slippage` defined: a gap in price, not a
+  fee, and it can help you); two causes, time and size; **Match boxes** (which cause: time, size, time); **Do the math**
+  on the Lesson 12 book (buy 12 LINK: 180.22, not 180.00, about 0.12% as 0.22 ÷ 180.00); a limit caps it, with a catch (a partial fill);
+  on a swap, in the quote or after it; the tolerance setting (Pulin's taxi-driver analogy); **Do the math** (200 USDC in
+  the 10 ETH and 20,000 USDC pool: quote 0.09901 ETH, 1% floor 0.09802); multiple choice (a floor is a minimum, not a
+  target), asked before the reveal (review 2026-12-19, so a response breaks the run of cards); someone swaps first
+  (50 USDC: completed at 0.09852; 500 USDC: refused at 0.09426); too tight, too loose (a
+  sandwich bot); choosing a number (about 0.1% to 5%); here, in practice (no depth in the practice market; the practice
+  swap has a fixed 0.5% floor, "Minimum you get", no setting); **Your call** ("set it to 49%": keep a small number);
+  **Pick three** (what makes slippage bigger); summary and close. No Try it screen and no practice trade.
+- **Concepts:** `slippage` rewritten (time and size, the price-tag-at-the-till thought); `slippage-tolerance` new, free.
+- **Pictures** (the UX role's decisions, in place of the owner's visual Q&A): eight flat drawings in the Lesson 12
+  style, always on top of the text, 320 × 160, guide corner left free: `peekSlippage` (the opening path),
+  `twoJarsAgain` (the Lesson 9 jars with 10 ETH and 20,000 USDC), `quoteVsGot` (15.00 beside 15.02 and an amber "the
+  gap: slippage" pill), `twoCauses` (Time and Size panels), `bookLink` (the Lesson 12 book, a buy of 12), `quoteThenSwap`
+  (quote, others, yours), `toleranceBar` (a number line: the floor 0.09802 under the quote 0.09901, "refused" on the
+  muted side, "goes through" in amber), `jarsMoved` (the pool before and after a 500 USDC swap, 9.76 ETH and 20,500
+  USDC). Amber marks the gap and the floor, white the quote; green and red stay with bids and asks (the book).
+  Coin symbols are text or the existing coin logos, no brand.
+- **Delegated decisions** (category, role, answer, why): (1) the match boxes need one meaning per story, so the draft's
+  Time / Time / Size became "Time: the price moved", "Size: it used the next prices", "Time: someone swapped first";
+  content, `lesson-review` role. (2) Card 13's "Worried" mood became "thinking": the lesson test keeps worried for a
+  scam or a stop, and the sandwich warning has neither word. (3) "Set 100%" became "Set the maximum": the no-hype test
+  rejects a three-digit percent. (4) "Lesson 1" and "Lesson 13" were added where the cards reuse a term an earlier
+  lesson taught (`slippage`, `market-order`); the test requires it. (5) The close says "Next up: the chapter 3
+  checkpoint" (the draft's placeholder). (6) No commit, push or PR from this build; workflow role.
+- **Map and landing:** a fifth stop in chapter 3 ("4 of 7" becomes "5 of 7" on the walk's card, two stops "coming
+  soon"); the FAQ says "Fourteen lessons in three chapters".
+- **Ids:** `lesson-slippage` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and
   `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
 - **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
 - **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
