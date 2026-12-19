@@ -2049,15 +2049,17 @@ function Say({
   x,
   y,
   tone = 'white',
+  anchor = 'middle',
   children,
 }: {
   x: number;
   y: number;
   tone?: 'white' | 'muted' | 'amber' | 'up' | 'down';
+  anchor?: 'start' | 'middle';
   children: string;
 }) {
   return (
-    <text x={x} y={y} textAnchor="middle" className={`${styles.small} ${styles[tone]}`}>
+    <text x={x} y={y} textAnchor={anchor} className={`${styles.small} ${styles[tone]}`}>
       {children}
     </text>
   );
@@ -5813,12 +5815,12 @@ function FourWindows() {
           />
         ))}
       </g>
-      {windows.map(([x, w, label, name]) => (
+      {windows.map(([x, , label, name]) => (
         <g key={label}>
-          <Say x={x + w / 2} y={118} tone="white">
+          <Say x={x} y={118} tone="white" anchor="start">
             {label}
           </Say>
-          <Say x={x + w / 2} y={132} tone="muted">
+          <Say x={x} y={132} tone="muted" anchor="start">
             {name}
           </Say>
         </g>
