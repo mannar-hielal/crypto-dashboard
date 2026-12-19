@@ -18,6 +18,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch5',
   'checkpoint-ch6',
   'checkpoint-ch7',
+  'checkpoint-ch8',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -1011,6 +1012,133 @@ const checkpointCh7: Checkpoint = {
   ],
 };
 
+// Chapter 8's checkpoint (owner 2026-12-19, note 116 of the topic notes, fact checked): ten
+// multiple-choice questions across Lessons 26 to 28; pass at eight, as the others. Each question
+// stands alone.
+const checkpointCh8: Checkpoint = {
+  id: 'checkpoint-ch8',
+  title: 'Checkpoint: trading styles and planning',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'A trader opens and closes many trades within minutes, each aiming at a very small move. Which style is this?',
+      options: ['Position trading', 'Swing trading', 'Scalping', 'Investing'],
+      correct: 2,
+      explain:
+        'Scalping is the fastest style: many trades, each held seconds to minutes. Position trading holds weeks to months, swing trading days to weeks, and investing is the long hold of Lesson 4.',
+      taughtIn: { kind: 'lesson', id: 'lesson-trading-speeds' },
+    },
+    {
+      question:
+        'On Spot, each buy and each sell costs 0.1%. You buy a coin at 200. About how far must it rise, in dollars, just to cover the fees? (Ignore the spread.)',
+      options: ['$0.40', '$0.20', '$2.00', '$4.00'],
+      correct: 0,
+      explain:
+        'The fee comes off twice, so about 0.2% in all: 200 × 0.002 = $0.40. $0.20 counts only one fee, and the others are 1% and 2%. The spread comes on top.',
+      taughtIn: { kind: 'lesson', id: 'lesson-trading-speeds' },
+    },
+    {
+      question:
+        'Compared with scalping, what is the main extra risk of a slow style such as swing or position trading?',
+      options: [
+        'More fees, because there are more trades',
+        'The exchange closes at night',
+        'The spread grows every day you hold',
+        'More hours in which news can land while you are not watching',
+      ],
+      correct: 3,
+      explain:
+        'A longer hold spends more hours asleep or at work, and news can move the price before you look. Crypto never closes, and a slow style makes fewer trades, so it pays fewer fees.',
+      taughtIn: { kind: 'lesson', id: 'lesson-trading-speeds' },
+    },
+    {
+      question:
+        'In our practice account a perpetual market order is a taker, at 0.055%. What does one such order cost on a $1,000 position?',
+      options: ['$0.20', '$0.55', '$1.00', '$5.50'],
+      correct: 1,
+      explain:
+        'The fee is a share of the whole position: 1,000 × 0.00055 = $0.55. $0.20 is the 0.02% maker rate, $1.00 the 0.1% spot rate, and $5.50 is ten times too much.',
+      taughtIn: { kind: 'lesson', id: 'lesson-trading-speeds' },
+    },
+    {
+      question:
+        'Which kind of time do the faster speeds ask for, and which kind do the slower speeds fit?',
+      options: [
+        'Check-ins for the faster, focus blocks for the slower',
+        'Both ask for focus blocks',
+        'Neither needs set time',
+        'Focus blocks for the faster, short check-ins for the slower',
+      ],
+      correct: 3,
+      explain:
+        'A focus block is time at the screen with nobody interrupting; a check-in is a short look. Slower speeds fit check-ins, but they hold through the night, so news can land while you are away.',
+      taughtIn: { kind: 'lesson', id: 'lesson-style-fit' },
+    },
+    {
+      question:
+        'A 2% gain is pictured on two made-up accounts, $800 and $8,000. What is the gain on each?',
+      options: ['$16 on both', '$1.60 and $16', '$16 and $160', '$16 and $1,600'],
+      correct: 2,
+      explain:
+        'Percent first, dollars second: 800 × 0.02 = 16 and 8,000 × 0.02 = 160. The same percent is ten times the dollars on an account ten times bigger.',
+      taughtIn: { kind: 'lesson', id: 'lesson-style-fit' },
+    },
+    {
+      question:
+        'A person with $1,000 wants to earn $500 a month. What does that goal change about how much they risk on one trade?',
+      options: [
+        'Nothing: the risk per trade still follows the rule, and the goal is a wish of 50% a month',
+        'Raise the size until the goal looks reachable',
+        'Move to the fastest speed',
+        'Drop the stop-loss so trades can run',
+      ],
+      correct: 0,
+      explain:
+        '$500 on $1,000 is 50% a month, 500 ÷ 1,000 = 0.5. A goal is a wish about the result; risk is a limit on the loss, and the size rule of Lesson 17 does not read the goal.',
+      taughtIn: { kind: 'lesson', id: 'lesson-style-fit' },
+    },
+    {
+      question: 'In a trade plan, which part is the price where the idea has failed, so you leave?',
+      options: ['The entry', 'The stop', 'The target', 'The size'],
+      correct: 1,
+      explain:
+        'The entry is where you get in, the target where you take a gain, the size how much you put in. The stop is the price that proves you wrong.',
+      taughtIn: { kind: 'lesson', id: 'lesson-trade-plan' },
+    },
+    {
+      question:
+        'Zoe buys exactly as her plan said, and the trade ends in a small loss. How does she score it?',
+      options: [
+        'A bad trade, because it lost money',
+        'A mistake in the stop',
+        'A trade that followed the plan, so the process was sound, even though it lost',
+        'Nothing to review, a loss is just a loss',
+      ],
+      correct: 2,
+      explain:
+        'Score the plan first and the result second. A loss that followed the plan is part of trading; the review looks for where she left the plan, not for the loss itself.',
+      taughtIn: { kind: 'lesson', id: 'lesson-trade-plan' },
+    },
+    {
+      question:
+        'A trader wins four of her first five trades and says her method is proven. What is the fairest view?',
+      options: [
+        'Five trades can hint but not prove; keep recording more',
+        'Proven, because most trades won',
+        'Proven once she wins the next one',
+        'Worthless, because five is too few to look at',
+      ],
+      correct: 0,
+      explain:
+        'A few trades can repeat by chance, so a hint needs more trades before you lean on it. It is still worth writing down, because records are how a pattern shows.',
+      taughtIn: { kind: 'lesson', id: 'lesson-trade-plan' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -1019,6 +1147,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh5,
   checkpointCh6,
   checkpointCh7,
+  checkpointCh8,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

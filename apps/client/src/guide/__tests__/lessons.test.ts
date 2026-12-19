@@ -48,7 +48,7 @@ const HYPE = [
   /guaranteed/i,
   /to the moon/i,
   /explode/i,
-  /\b\d{3,}%/, // "200–400% a week"
+  /(?<![\d.])\d{3,}%/, // "200–400% a week" (not the tail of a fee such as 0.055%)
   /easy money/i,
 ];
 
@@ -243,7 +243,10 @@ describe('lessons', () => {
           lesson.id === 'lesson-order-plan' ||
           lesson.id === 'lesson-total-exposure' ||
           lesson.id === 'lesson-volatility-sizing' ||
-          lesson.id === 'lesson-spread-risk'
+          lesson.id === 'lesson-spread-risk' ||
+          lesson.id === 'lesson-trading-speeds' ||
+          lesson.id === 'lesson-style-fit' ||
+          lesson.id === 'lesson-trade-plan'
         ) {
           expect([lesson.tour, lesson.tryWidget, lesson.tryIntro]).toEqual([
             undefined,
@@ -355,6 +358,9 @@ describe('lessons', () => {
       ['lesson-total-exposure', 23, 'Several trades, one account'],
       ['lesson-volatility-sizing', 24, 'Wild coins, smaller bets'],
       ['lesson-spread-risk', 25, 'Many bets, one storm'],
+      ['lesson-trading-speeds', 26, 'Four speeds of trading'],
+      ['lesson-style-fit', 27, 'Which speed fits your life?'],
+      ['lesson-trade-plan', 28, 'Plan the trade, then trade the plan'],
     ]);
   });
 
@@ -490,6 +496,8 @@ describe('lessons', () => {
       'Math: is the liquidation past the stop?',
       'Math: the two sizes',
       'Math: a bad day for the mix',
+      'Perpetuals: cheaper, not free',
+      'Math: the same goal on two account sizes',
     ]);
   });
 

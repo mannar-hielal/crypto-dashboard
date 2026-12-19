@@ -177,6 +177,23 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'checkpoint', id: 'checkpoint-ch7', access: FREE },
     ],
   },
+  {
+    // Chapter 8 (outline notes 61, 2026-12-19): our own title, green again (the tones cycle after chapter
+    // 7's purple, as chapter 5's green followed chapter 4's). Built lesson by lesson; its checkpoint closes it
+    // (2026-12-19)
+    id: 'ch8',
+    number: 8,
+    title: 'Trading styles and planning',
+    tone: 'green',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-trading-speeds', access: FREE },
+      { kind: 'lesson', id: 'lesson-style-fit', access: FREE },
+      { kind: 'lesson', id: 'lesson-trade-plan', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch8', access: FREE },
+    ],
+  },
 ];
 
 /**

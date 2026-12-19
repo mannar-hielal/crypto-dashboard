@@ -120,6 +120,18 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 8,
+    title: 'Trading styles and planning',
+    tone: 'green',
+    stops: [
+      { kind: 'lesson', title: 'Four speeds of trading' },
+      { kind: 'lesson', title: 'Which speed fits your life?' },
+      { kind: 'lesson', title: 'Plan the trade, then trade the plan' },
+      { kind: 'checkpoint', title: 'Checkpoint: trading styles and planning' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────

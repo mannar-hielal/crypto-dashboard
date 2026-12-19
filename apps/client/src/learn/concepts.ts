@@ -103,6 +103,20 @@ export const CONCEPT_IDS = [
   // Chapter 7, Lesson 25 (2026-12-19)
   'correlation',
   'rebalancing',
+  // Chapter 8, Lesson 26 (2026-12-19)
+  'time-frame',
+  'position-trading',
+  'swing-trading',
+  'day-trading',
+  'scalping',
+  'break-even',
+  // Chapter 8, Lesson 27 (2026-12-19)
+  'risk-tolerance',
+  'account-size',
+  // Chapter 8, Lesson 28 (2026-12-19)
+  'trade-plan',
+  'pre-trade-checklist',
+  'trade-journal',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -615,6 +629,83 @@ export const CONCEPTS: readonly Concept[] = [
     peek: 'Selling some of what grew and buying what shrank, to bring a mix back to the shares you chose. On spot each trade pays a fee.',
     think:
       'trimming a hedge that grew unevenly. Where it stops matching: a hedge grows back for free, while a trim costs a fee.',
+    access: FREE,
+  },
+  {
+    id: 'time-frame',
+    term: 'Time-frame',
+    peek: 'The clock a trader works by: the length of time they plan to hold, or the length of one candle they watch.',
+    think: 'the zoom on a map: close in for a street, far out for a country.',
+    access: FREE,
+  },
+  {
+    id: 'position-trading',
+    term: 'Position trading',
+    peek: 'Holding for weeks or months, looking at the daily or weekly chart.',
+    think: 'a long road trip with a map made before you leave.',
+    access: FREE,
+  },
+  {
+    id: 'swing-trading',
+    term: 'Swing trading',
+    peek: 'Holding for days to a few weeks to catch one move up or down.',
+    think: 'riding one wave of the tide, not the whole sea.',
+    access: FREE,
+  },
+  {
+    id: 'day-trading',
+    term: 'Day trading',
+    peek: 'Opening and closing trades within one day. In crypto, you choose where your day ends.',
+    think: 'a shop that you shut yourself at the hour you pick.',
+    access: FREE,
+  },
+  {
+    id: 'scalping',
+    term: 'Scalping',
+    peek: 'Many trades, each held for seconds to minutes, each aiming at a very small move.',
+    think: 'a street vendor selling many cheap items all day.',
+    access: FREE,
+  },
+  {
+    id: 'break-even',
+    term: 'Break-even',
+    peek: 'The price move that just pays both fees. On spot, with 0.1% each way, about 0.2%.',
+    think: 'the start line of a race that is a little ahead of where you stand.',
+    access: FREE,
+  },
+  {
+    id: 'risk-tolerance',
+    term: 'Risk tolerance',
+    peek: 'How big a swing in your money you can sit through and still follow your plan.',
+    think: 'how much heat you can stand in a kitchen.',
+    access: FREE,
+  },
+  {
+    id: 'account-size',
+    term: 'Account size',
+    peek: 'The money you have to trade with. The same percent move is more dollars on a larger account.',
+    think: 'the size of a tank: the same share is more water in a big one.',
+    access: FREE,
+  },
+  {
+    id: 'trade-plan',
+    term: 'Trade plan',
+    peek: 'A short note written before you click: the entry, the stop, the target and the size.',
+    think: 'a map you draw before the hike.',
+    access: FREE,
+  },
+  {
+    id: 'pre-trade-checklist',
+    term: 'Pre-trade checklist',
+    peek: 'Five yes-or-no questions you answer before you click. One “no” means wait.',
+    think: 'the list a pilot reads before takeoff.',
+    access: FREE,
+  },
+  {
+    id: 'trade-journal',
+    term: 'Trade journal',
+    peek: 'Your record of trades and notes, written so you can read it back and find what repeats.',
+    think: 'a diary for your trades.',
     access: FREE,
   },
 ];

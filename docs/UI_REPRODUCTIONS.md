@@ -1605,8 +1605,96 @@ No practice trade (no perpetual stop practice is built). Since 2026-12-19.
 2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try.
 3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons
    23 to 25). [checkpoint.retry] starts again.
-4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with no "next chapter is open" line (no chapter is
-   written after chapter 7); [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with the "next chapter is open" line (chapter 8 is
+   open since Lesson 26, 2026-12-19); [checkpoint.done] → the map with the crown ticked, chapter 8 open. Reload → still ticked
+   (version 1 saved).
 5. Signed out, the landing page's path walk → Expect chapter 7 with its checkpoint as a built stop, no locked stop, and the
    card ticked ("Chapter 7 · 4 of 4 done"); the FAQ says "Each chapter ends with a checkpoint".
+6. Phone (390 px): no sideways scroll.
+
+### Learning path — Chapter 8, Lesson 26 "Four speeds of trading" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 7's checkpoints passed, on `http://localhost:5173/dashboard/spot/BTC/USDT`.
+No practice trade (the chapter offers none). Since 2026-12-19.
+
+1. Open the map → Expect chapter 8 "Trading styles and planning" in green after chapter 7, "Chapter 8 · 0 of 4 done", Lesson 26
+   open and three stops "coming soon" (Which speed fits your life?; Plan the trade, then trade the plan; Checkpoint: trading styles
+   and planning). [learn.card.start] Lesson 26 → Expect screen 1 of 19, **What you will learn**: a path of four stops (Four/speeds,
+   Hold/time, Costs/each, Risks/of time), Pulin pointing, four numbered lines.
+2. **One chart, four ways to trade it** (one price line through four nested dashed windows: Months, Days, Hours, Minutes; _time-frame_
+   tappable), **Position trading** and **Swing trading** (real Bitcoin spot daily candles; _position trader_, _swing trader_
+   tappable) → then **Trace a swing**: draw one line from the candle for 22 September 2025 to the one for 4 October 2025; a
+   line that follows the price is right and the dotted model path shows the closes.
+3. **Day trading** (_day trader_ tappable), **Scalping** (_scalping_ and _break-even_ tappable) → then **How far must the price
+   move?** → **About 0.2%**; **Perpetuals: cheaper, not free** (0.02% maker, 0.055% taker, about 0.11% for two market orders, with a two-step sum: 1,000 × 0.00055 = 0.55; 0.55 × 2 = 1.10).
+4. **Think of it as fares** (Berwyn's bus-ticket analogy, two rows of tickets: "many rides a day: many tickets" and "2 rides a week: 2 tickets") → then **Match: speed and hold time** (four pairs)
+   and **Shortest to longest** (drag four styles: scalping, day, swing, position).
+5. **News while you are away**, **Holding a perpetual for days** (funding), then **Which risk fits the long hold?** → **News lands
+   while they are not watching**, and **Styles are not boxes**.
+6. **Your call: the busy trader earns more** → **Not by itself: every trade pays fees, and no speed promises a result**. The
+   summary ("Next up: Lesson 27") and the journal line about a trade you might make. No "Try it" screen.
+7. Phone (390 px): no sideways scroll; the pictures sit inside the picture box and the charts fit the card.
+8. Signed out, the landing page's path walk → Expect an eighth row, green card "Chapter 8 · 1 of 4 done" with no check, three
+   locked stops after the walked one; the FAQ says "Twenty-six lessons in eight chapters".
+
+### Learning path — Chapter 8, Lesson 27 "Which speed fits your life?" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 7's checkpoints passed and Lesson 26 finished, on
+`http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade (no offer). Since 2026-12-19.
+
+1. Open the map → Expect chapter 8 "Trading styles and planning" with Lessons 26 and 27 open, "Chapter 8 · 1 of 4 done", and two stops
+   "coming soon". [learn.card.start] Lesson 27 → Expect **What you will learn**: a path of four stops (Your/hours, Your/nerves,
+   Your/money, Test/on paper), Pulin pointing, four numbered lines.
+2. **Two weeks on one page** and **Hours you can really give** (two week grids, Lena's with a few amber gaps, Zoe's with a block of
+   amber mornings) → **Which speed fits short looks?** → the swing or position answer.
+3. **Think of it as a pot on the stove** (two pots, _risk tolerance_ tappable; Berwyn's analogy) → **The price moves 2% in an hour**
+   → the plan-led answer.
+4. **Math: the same goal on two account sizes** (_account size_ tappable; three steps: 500 × 2 ÷ 100 = 10; 5,000 × 2 ÷ 100 =
+   100; 100 ÷ 10 = 10; two bars, $10 and $100) → **A small account and big hopes** (_risk per trade_ tappable; fee $0.50 and $5) →
+   **The goal does not set your risk** → "Nothing: the risk per trade still follows the rule, and a smaller goal fits".
+5. **What each speed needs on your desk**, then **Match: person and fitting speed** (three pairs), **What you will keep doing**, **Test a
+   speed on paper first** (text only, no button), **Which limit is hard to move?** → the free hours, **Your life changes, so can your
+   style**, **Four questions to ask yourself** (four tiles).
+6. **Your call: the video that quit a job** → "Judge a speed by your own hours, nerves and money, and promise yourself no result". The
+   summary ("Next up: Lesson 28") and the one-line note sheet. No "Try it" screen.
+7. Phone (390 px): no sideways scroll; the pictures sit inside the picture box.
+8. Signed out, the landing page's path walk → Expect chapter 8 "Chapter 8 · 2 of 4 done" with two locked stops after the walked ones; the
+   FAQ says "Twenty-seven lessons in eight chapters".
+
+### Learning path — Chapter 8, Lesson 28 "Plan the trade, then trade the plan" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 7's checkpoints passed and Lessons 26 and 27 finished, on
+`http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade (no offer). Since 2026-12-19.
+
+1. Open the map → Expect chapter 8 with Lessons 26 to 28 open, "Chapter 8 · 2 of 4 done", and the checkpoint after them (see the next section; it was "coming soon" before 2026-12-19). [learn.card.start]
+   Lesson 28 → Expect **What you will learn**: a path of four stops (Trade/plan, Ask/first, Review/it, Few/trades), Pulin pointing.
+2. **Two trades, one result** (two trade records, both about $10 lost), **The plan and the checklist** (_trade plan_ and _pre-trade
+   checklist_ tappable) → **Match: plan part and its question** (four pairs).
+3. **Think of it as a pre-flight check** (Pulin's analogy, the five-question list) → **Which answer says "do not trade"?** → "Do not
+   place it yet: the stop is missing" → **The order of things** (drag five steps).
+4. **The Journal tab holds your plan** (the drawn Journal tab, newest line first: 11:30, 10:44, 10:42; open the real tab under the chart to compare), **After the close: review**
+   (_trade journal_ tappable) → **The win that broke the plan** → "A win, but it broke the plan".
+5. **Find the pattern in your own records**, **What can five trades tell you?** (pick three: tiles 1, 3 and 6), **Keep it small, keep it
+   going**.
+6. **Your call: the perfect setup** → "Write the plan first, even a short one". The summary ("Next up: the chapter checkpoint") and the
+   one-line note sheet ("What is the first line of my plan?"). No "Try it" screen.
+7. Phone (390 px): no sideways scroll; the pictures sit inside the picture box.
+8. Signed out, the landing page's path walk → Expect chapter 8 "Chapter 8 · 3 of 4 done", ticked once the checkpoint is built (see the next section); the FAQ says
+   "Twenty-eight lessons in eight chapters".
+
+### Learning path — Chapter 8's checkpoint "Checkpoint: trading styles and planning" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 7's checkpoints passed and Lessons 26 to 28 done, on
+`http://localhost:5173`. Since 2026-12-19.
+
+1. Open the map → Expect the crown **Checkpoint: trading styles and planning** after Lesson 28 in chapter 8, open to test out, and
+   "Chapter 8 · 3 of 4 done" (no stop is "coming soon" anywhere on the path).
+2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try.
+3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons
+   26 to 28). [checkpoint.retry] starts again.
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "More chapters are on the way." (no chapter is written
+   after chapter 8); [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
+5. Signed out, the landing page's path walk → Expect chapter 8 with its checkpoint as a built stop, no locked stop, and the card
+   ticked ("Chapter 8 · 4 of 4 done"); all eight cards ticked; the FAQ says "Twenty-eight lessons in eight chapters" and "Each
+   chapter ends with a checkpoint".
 6. Phone (390 px): no sideways scroll.

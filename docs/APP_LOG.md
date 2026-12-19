@@ -787,33 +787,37 @@ stop or checkpoint moves a stage. Last updated 2026-12-19.
 coverage) → PR → Released. The per-lesson detail (what was built, the owner's decisions) is in the dated entries
 further down this file, and the working notes are in the git-ignored `guided-learning-topics/notes/`.
 
-| Chapter | Stop                                               | id                                  | Status                                                                                                                                                                 |
-| ------- | -------------------------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1       | Lessons 1–4 and `checkpoint-ch1`                   | `lesson-01` … `lesson-04`           | Released                                                                                                                                                               |
-| 2       | Lessons 5–9, two practical stops, `checkpoint-ch2` | `lesson-coins` … `lesson-dapps`     | Released                                                                                                                                                               |
-| 3       | L10 "Your first buy, from cash to coin"            | `lesson-first-buy`                  | Released 2026-12-19 (PR #353, release #357)                                                                                                                            |
-| 3       | L11 "BTC/USDT: what the slash tells you"           | `lesson-pairs`                      | Released 2026-12-19 (PR #355, release #357)                                                                                                                            |
-| 3       | L12 "Two queues and a price"                       | `lesson-order-book`                 | Released 2026-12-19 (PR #356, release #357)                                                                                                                            |
-| 3       | L13 "Now, or at your price?"                       | `lesson-orders`                     | **Built** 2026-12-19 (19 screens, fact-checked text). Reviewed (code review, second fact check, lesson-review); on branch, PR with ch3                                 |
-| 3       | Practical stop "Name your price" (drag a limit)    | tour `name-your-price` + 3 chapters | **Built** 2026-12-19 (UX spec note 68, owner questions at the spec's defaults). Reviewed and PR next; on branch with ch3                                               |
-| 3       | L14 "The price you saw, the price you got"         | `lesson-slippage`                   | **Built** 2026-12-19 (19 screens, fact-checked text, rewrites the `slippage` concept). Review and PR next                                                              |
-| 3       | Checkpoint: pairs, orders and prices               | `checkpoint-ch3`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 69). Review and PR next                                                                              |
-| 4       | L15 "The coin everyone is talking about"           | `lesson-hype-trap`                  | **Built** 2026-12-19 (22 screens, fact-checked text, notes 74). Review and PR next                                                                                     |
-| 4       | L16 "Ten coins, no plan"                           | `lesson-too-many-coins`             | **Built** 2026-12-19 (16 screens, fact-checked text, notes 75). Review and PR next                                                                                     |
-| 4       | L17 "How much to put in"                           | `lesson-position-size`              | **Built** 2026-12-19 (20 screens, fact-checked text, notes 76). Review and PR next                                                                                     |
-| 4       | L18 "One chart is not the whole story"             | `lesson-bigger-picture`             | **Built** 2026-12-19 (17 screens, fact-checked text, notes 77). Review and PR next                                                                                     |
-| 4       | Checkpoint: beginner traps                         | `checkpoint-ch4`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 98). Chapter 4 complete. Review and PR next                                                          |
-| 5       | L19 "When the crowd goes home"                     | `lesson-quiet-hours`                | **Built** 2026-12-19 (19 screens, fact-checked text, notes 82). Review and PR next                                                                                     |
-| 5       | L20 "When selling feeds selling"                   | `lesson-chain-reaction`             | **Built** 2026-12-19 (17 screens, fact-checked text, notes 83). Review and PR next                                                                                     |
-| 5       | Checkpoint: quiet hours and chain reactions        | `checkpoint-ch5`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 107). Chapter 5 complete. Review and PR next                                                         |
-| 6       | L21 "A trigger, not a price"                       | `lesson-stop-orders`                | **Built** 2026-12-19 (20 screens, fact-checked text, notes 84). **Open: practice tour pending** (`practice-stop-loss`, card 19 left out). Review and PR next           |
-| 6       | L22 "In, out with a gain, out with a loss"         | `lesson-order-plan`                 | **Built** 2026-12-19 (17 screens, fact-checked text, notes 85). **Open: practice tour pending** (`practice-plan`, card 17 left out). Review and PR next                |
-| 6       | Checkpoint: orders and plans                       | `checkpoint-ch6`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 110). Chapter 6's built stops complete. Review and PR next                                           |
-| 7       | L23 "Several trades, one account"                  | `lesson-total-exposure`             | **Built** 2026-12-19 (16 screens, fact-checked text, notes 92). **Practice tour pending** (none in the draft; no perpetual stop practice is built). Review and PR next |
-| 7       | L24 "Wild coins, smaller bets"                     | `lesson-volatility-sizing`          | **Built** 2026-12-19 (17 screens, fact-checked text, notes 93). **Practice tour pending** (none in the draft). Review and PR next                                      |
-| 7       | L25 "Many bets, one storm"                         | `lesson-spread-risk`                | **Built** 2026-12-19 (17 screens, fact-checked text, notes 94). **Practice tour pending** (none in the draft). Review and PR next                                      |
-| 7       | Checkpoint: risk and your account                  | `checkpoint-ch7`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 113). Chapter 7's built stops complete. Review and PR next                                           |
-| 7–27    | The rest of the path (L26 on, about 80 lessons)    | not assigned yet                    | **Planned.** Schedule in the sprint plan (`notes/44-year-end-sprint-plan.md`); ids and titles are set at each outline                                                  |
+| Chapter | Stop                                               | id                                  | Status                                                                                                                                                                     |
+| ------- | -------------------------------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1       | Lessons 1–4 and `checkpoint-ch1`                   | `lesson-01` … `lesson-04`           | Released                                                                                                                                                                   |
+| 2       | Lessons 5–9, two practical stops, `checkpoint-ch2` | `lesson-coins` … `lesson-dapps`     | Released                                                                                                                                                                   |
+| 3       | L10 "Your first buy, from cash to coin"            | `lesson-first-buy`                  | Released 2026-12-19 (PR #353, release #357)                                                                                                                                |
+| 3       | L11 "BTC/USDT: what the slash tells you"           | `lesson-pairs`                      | Released 2026-12-19 (PR #355, release #357)                                                                                                                                |
+| 3       | L12 "Two queues and a price"                       | `lesson-order-book`                 | Released 2026-12-19 (PR #356, release #357)                                                                                                                                |
+| 3       | L13 "Now, or at your price?"                       | `lesson-orders`                     | **Built** 2026-12-19 (19 screens, fact-checked text). Reviewed (code review, second fact check, lesson-review); on branch, PR with ch3                                     |
+| 3       | Practical stop "Name your price" (drag a limit)    | tour `name-your-price` + 3 chapters | **Built** 2026-12-19 (UX spec note 68, owner questions at the spec's defaults). Reviewed and PR next; on branch with ch3                                                   |
+| 3       | L14 "The price you saw, the price you got"         | `lesson-slippage`                   | **Built** 2026-12-19 (19 screens, fact-checked text, rewrites the `slippage` concept). Review and PR next                                                                  |
+| 3       | Checkpoint: pairs, orders and prices               | `checkpoint-ch3`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 69). Review and PR next                                                                                  |
+| 4       | L15 "The coin everyone is talking about"           | `lesson-hype-trap`                  | **Built** 2026-12-19 (22 screens, fact-checked text, notes 74). Review and PR next                                                                                         |
+| 4       | L16 "Ten coins, no plan"                           | `lesson-too-many-coins`             | **Built** 2026-12-19 (16 screens, fact-checked text, notes 75). Review and PR next                                                                                         |
+| 4       | L17 "How much to put in"                           | `lesson-position-size`              | **Built** 2026-12-19 (20 screens, fact-checked text, notes 76). Review and PR next                                                                                         |
+| 4       | L18 "One chart is not the whole story"             | `lesson-bigger-picture`             | **Built** 2026-12-19 (17 screens, fact-checked text, notes 77). Review and PR next                                                                                         |
+| 4       | Checkpoint: beginner traps                         | `checkpoint-ch4`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 98). Chapter 4 complete. Review and PR next                                                              |
+| 5       | L19 "When the crowd goes home"                     | `lesson-quiet-hours`                | **Built** 2026-12-19 (19 screens, fact-checked text, notes 82). Review and PR next                                                                                         |
+| 5       | L20 "When selling feeds selling"                   | `lesson-chain-reaction`             | **Built** 2026-12-19 (17 screens, fact-checked text, notes 83). Review and PR next                                                                                         |
+| 5       | Checkpoint: quiet hours and chain reactions        | `checkpoint-ch5`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 107). Chapter 5 complete. Review and PR next                                                             |
+| 6       | L21 "A trigger, not a price"                       | `lesson-stop-orders`                | **Built** 2026-12-19 (20 screens, fact-checked text, notes 84). **Open: practice tour pending** (`practice-stop-loss`, card 19 left out). Review and PR next               |
+| 6       | L22 "In, out with a gain, out with a loss"         | `lesson-order-plan`                 | **Built** 2026-12-19 (17 screens, fact-checked text, notes 85). **Open: practice tour pending** (`practice-plan`, card 17 left out). Review and PR next                    |
+| 6       | Checkpoint: orders and plans                       | `checkpoint-ch6`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 110). Chapter 6's built stops complete. Review and PR next                                               |
+| 7       | L23 "Several trades, one account"                  | `lesson-total-exposure`             | **Built** 2026-12-19 (16 screens, fact-checked text, notes 92). **Practice tour pending** (none in the draft; no perpetual stop practice is built). Review and PR next     |
+| 7       | L24 "Wild coins, smaller bets"                     | `lesson-volatility-sizing`          | **Built** 2026-12-19 (17 screens, fact-checked text, notes 93). **Practice tour pending** (none in the draft). Review and PR next                                          |
+| 7       | L25 "Many bets, one storm"                         | `lesson-spread-risk`                | **Built** 2026-12-19 (17 screens, fact-checked text, notes 94). **Practice tour pending** (none in the draft). Review and PR next                                          |
+| 7       | Checkpoint: risk and your account                  | `checkpoint-ch7`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 113). Chapter 7's built stops complete. Review and PR next                                               |
+| 8       | L26 "Four speeds of trading"                       | `lesson-trading-speeds`             | **Built** 2026-12-19 (19 screens, fact-checked text, notes 95). **Practice tour pending** (none in the draft; the chapter offers no practice trade). Review and PR next    |
+| 8       | L27 "Which speed fits your life?"                  | `lesson-style-fit`                  | **Built** 2026-12-19 (20 screens, fact-checked text, notes 96). **Practice tour pending** (none in the draft; no practice offer, note 62). Review and PR next              |
+| 8       | L28 "Plan the trade, then trade the plan"          | `lesson-trade-plan`                 | **Built** 2026-12-19 (17 screens, fact-checked text, notes 97). **Practice tour pending** (none in the draft; "do it again in Lesson 22" is text only). Review and PR next |
+| 8       | Checkpoint: trading styles and planning            | `checkpoint-ch8`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 116). Chapter 8 complete: Lessons 1–28 of the guided path are built. Review and PR next                  |
+| 9–27    | The rest of the path (L29 on, about 80 lessons)    | not assigned yet                    | **Planned.** Schedule in the sprint plan (`notes/44-year-end-sprint-plan.md`); ids and titles are set at each outline                                                      |
 
 - **Sprint (owner, 2026-12-19, until 31 Dec):** standing go-ahead to commit, push, merge to `develop` and release for
   lesson work (`.claude/rules/git.md`; "Who decides what" in `lesson-authoring`). Gates and review threads still apply.
@@ -821,9 +825,9 @@ further down this file, and the working notes are in the git-ignored `guided-lea
   [no, not this sprint]; keep the 0.1% maker fee or add a maker discount [keep].
 - **Reference captures:** the benchmark course's chapters 1–26 are captured as screenshots (coverage reference only,
   git-ignored, never committed); chapter 27 is in progress. Some drag-to-order screens are missing from them.
-- **Not built, listed so nobody assumes it exists:** every chapter from 8 on; the
+- **Not built, listed so nobody assumes it exists:** every chapter from 9 on; the
   `practice-stop-loss` tour and its review (Lesson 21's card 19) and the `practice-plan` tour and its `review-plan` (Lesson 22's
-  card 17). The landing page's path walk shows chapters 1 to 7 (chapter 7 with Lessons 23 to 25 and its checkpoint) and the "More chapters" dots.
+  card 17). The landing page's path walk shows chapters 1 to 8 (chapter 7 with Lessons 23 to 25 and its checkpoint; chapter 8 with Lessons 26 to 28 and its checkpoint) and the "More chapters" dots.
 
 ---
 
@@ -6194,6 +6198,37 @@ fact check; visual Q&A: side-by-side bid and ask columns, green bids and red ask
 - **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
 - **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
 
+### 2026-12-19 — Lesson 28 "Plan the trade, then trade the plan" (chapter 8, third stop)
+
+Built from the fact-checked text note 97 (outline notes 61 with the changes of note 62). Owns the routine around the plan: the checklist,
+the review after the close, patterns and small samples. Plan parts are Lesson 22's, size Lesson 17's, market first Lesson 18's (callbacks
+only). LINK at a made-up 15.00; Zoe is the learner of Lessons 21 to 23.
+
+- **Lesson:** `lesson-trade-plan`, 8 min, 13 cards plus the Your call, the summary and the close (the note sheet is the 17th screen),
+  step base 60; first step 61. The sneak peek; two trades, one result; the plan and the checklist (`trade-plan`, `pre-trade-checklist`
+  new); **Match boxes** (four plan parts); Pulin's pre-flight analogy; multiple choice (no stop, do not trade); **Drag and drop** (five
+  steps); the Journal tab; after the close (`trade-journal` new); multiple choice (the win that broke the plan); the pattern in your
+  records; **Pick three of six** (five trades); keep it small; **Your call** (the perfect setup); summary ("Next up: the chapter
+  checkpoint") and close. No "Try it" screen, no practice offer, no sum card.
+- **Concepts:** `trade-plan`, `pre-trade-checklist`, `trade-journal` new, free. Reused: none as a link.
+- **Chapter 8:** Lesson 28 is the third open stop; only the checkpoint stays a locked "coming soon" title. The walk reads "Chapter 8 · 3
+  of 4 done". The FAQ says "Twenty-eight lessons in eight chapters".
+- **Pictures** (the UX role's decisions, in place of the owner's visual Q&A): six flat drawings, 320 x 160, guide corner free, our tokens
+  only: `peekTradePlan` (Trade/plan, Ask/first, Review/it, Few/trades), `twoReceipts` (Mia's and Leo's receipts, both about $10 lost),
+  `tradePlanCard` (four numbered lines: entry, stop, target, size), `checklist` (five questions, "one no means wait"), `journalTab` (a drawn
+  Journal tab: Time and Text, a pencil, three lines; not a screenshot), `journalPattern` (five days, the repeated slip in amber).
+  Guides: Pulin `tick`, Berwyn `tock`; no worried mood.
+- **Delegated decisions** (category, role, answer, why): (1) **Practice tour pending:** none in the draft; workflow role. (2) The draft's
+  "Your call" is the moment, after the last card; the questions sit in cards, so `checks` stays empty; answer positions as in the draft
+  (card 6 second, card 10 third, Your call first, pick tiles 1, 3, 6). (3) The journal-tab picture is drawn, not a real screen capture;
+  UX. (4) The draft's journal-line and can-do lines are not shown (no such field; the close shows the recap and the note sheet);
+  content. (5) Callbacks checked against built lessons: 17, 18, 21, 22; "Next up" names the checkpoint, a coming-soon title. (6) No cap
+  violations. (7) No commit, push or PR from this build; workflow role.
+- **Ids:** `lesson-trade-plan` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and `LESSON_FIRST_STEP`, and
+  the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
 ### 2026-12-19 — A learning review for written lessons
 
 - **New skill** `.claude/skills/lesson-review` (owner 2026-12-19): five checks on a written lesson (concept breakdown,
@@ -6933,3 +6968,130 @@ checked by the technical-writer role), used as written; built in the shape of ch
 - **Percent:** the map's percent does not move (the checkpoint replaces its locked "coming soon" title in the count).
 - **Rollback:** the web app alone may be rolled back. The API alone may not: an older API refuses the new checkpoint's pass
   (400), which the app keeps on the device and sends again once the API is back.
+
+### 2026-12-19 — Chapter 8 opens with Lesson 26 "Four speeds of trading"
+
+First stop of chapter 8, "Trading styles and planning" (outline notes 61 with the changes of note 62, fact-checked text note 95,
+built from that text). Owns the four speeds by hold time, the time-frame, what each speed costs and the risk that grows with time.
+Its sums are Lessons 13 and 19's (callbacks only, no Do-the-math card).
+
+- **Lesson:** `lesson-trading-speeds`, 9 min, 16 cards plus the Your call, the summary and the close (19 screens), step base 60; first step 61.
+  The sneak peek; one chart, four ways (`time-frame` new); position trading and swing trading (real Bitcoin spot daily charts);
+  **Draw a line** (a swing, 22 Sep to 4 Oct 2025, Bybit spot closes 112,650.9 and 122,397.8, +8.65%, fetched 2026-12-19); day
+  trading; scalping (`scalping`, `break-even`); multiple choice (break-even about 0.2%, "ignore the spread"); perpetual fees
+  (0.02% maker, 0.055% taker, `FEE_RATES`); Berwyn's bus-fare analogy; **Match boxes** (four pairs); **Drag and drop** (shortest
+  to longest); news while you are away; funding on a held perpetual (one short card, outside the quiz; owner may drop it);
+  multiple choice (the risk that grows with a long hold: news); styles are not boxes; **Your call** (Zoe and Lena, the busy trader
+  does not earn more by itself); summary ("Next up: Lesson 27") and close. No "Try it" screen.
+- **Concepts:** `time-frame`, `position-trading`, `swing-trading`, `day-trading`, `scalping`, `break-even` new, free. Reused (not
+  marked): spread, stop-loss.
+- **Chapter 8:** a new chapter, title "Trading styles and planning" (the outline's), the green band (the tones cycle after chapter
+  7's purple, as chapter 5's green followed chapter 4's). Lesson 26 is open; "Which speed fits your life?", "Plan the trade, then
+  trade the plan" and "Checkpoint: trading styles and planning" show as locked "coming soon" titles (the outline's titles for
+  Lessons 27 and 28; the checkpoint's is ours). Chapter 7's checkpoint now opens it (its pass screen reads "the next chapter is
+  open"). The walk gets an eighth row ("Chapter 8 · 1 of 4 done", no check; it runs right to left, so the dots sit left of its
+  last stop). The FAQ says "Twenty-six lessons in eight chapters"; "Each chapter ends with a checkpoint" holds in the plan
+  (chapter 8's is a coming-soon stop).
+- **Pictures** (the UX role's decisions, in place of the owner's visual Q&A): three flat drawings in the Lesson 25 style, 320 x 160,
+  guide corner free, our tokens only: `peekSpeeds` (Four/speeds, Hold/time, Costs/each, Risks/of time), `fourWindows` (one price
+  line through four nested dashed amber windows: Months/position, Days/swing, Hours/day, Minutes/scalp; card 2), `fares` (two
+  rows of tickets, 40 rides a day against 2 a week; card 10). The cards 3 and 4 show real Bitcoin spot daily candles
+  (`ChartScene`, no markers). Guides: Pulin `tick`, Berwyn `tock`; analogy by Berwyn; no worried mood.
+- **Delegated decisions** (category, role, answer, why): (1) **Practice tour pending:** the draft offers none (note 62 removed
+  the old practice-buy offers on Lessons 27 and 28); workflow role. (2) The outline's "hourly or minute chart" for the four
+  windows is a drawn picture, not a `ChartScene` (daily only); UX role. (3) The hype rule `\d{3,}%` matched the tail of "0.055%"
+  (the fee the draft needs); the test's pattern now skips a digit run that follows a decimal point; workflow role. (4) The fares
+  card has a one-line text ("A fee comes with every trade, big or small.") because a card must have a text, lines, a quiz or a
+  peek; content. (5) Answer positions as in the draft (card 8 second, card 15 fourth, Your call third); the questions sit inside
+  cards, so `checks` stays empty. (6) Callbacks checked against built lessons: Lesson 4 (investing: months or years), Lesson 12
+  (spread), Lesson 13 (round trip), Lesson 19 (costs on every trade), Lesson 21 (a stop can fill below its price); "Next up: Lesson
+  27" is a coming-soon title on the map. (7) No cap violations (longest card 80 words, two terms a card at most). (8) The chapter
+  checkpoint test now counts a coming-soon checkpoint; the path walk tests take eight rows. (9) No commit, push or PR from this
+  build; workflow role.
+- **Ids:** `lesson-trading-speeds` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and
+  `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-19 — Lesson 27 "Which speed fits your life?" (chapter 8, second stop)
+
+Built from the fact-checked text note 96 (outline notes 61 with the changes of note 62). Owns fit by hours, nerves, money and tools,
+and the one sum, a 2% gain on $500 and on $5,000. Lena (a nurse) and Zoe (designs apps) are Lesson 4's; every figure is made up.
+
+- **Lesson:** `lesson-style-fit`, 10 min, 16 cards plus the Your call, the summary and the close (the note sheet is the 20th screen),
+  step base 60; first step 61. The sneak peek; two weeks on one page; hours you can give; multiple choice (short looks); Berwyn's
+  pot-on-the-stove analogy (`risk-tolerance` new); multiple choice (a 2% move in an hour); **Do the math** (four steps, `account-size` new);
+  a small account and big hopes (Lesson 17 callback, spot fee 0.1%: $0.50 and $5); multiple choice (the goal does not set your
+  risk); the desk; **Match boxes** (three pairs); what you will keep doing; test a speed on paper (text only, Lesson 13's buy);
+  multiple choice (the hard-to-move limit: free hours); life changes; four questions; **Your call** (the video that quit a job);
+  summary ("Next up: Lesson 28") and close. No "Try it" screen and no practice offer.
+- **Concepts:** `risk-tolerance`, `account-size` new, free. Reused: `risk-per-trade`.
+- **Chapter 8:** Lesson 27 is the second open stop; "Plan the trade, then trade the plan" and the checkpoint stay locked "coming soon"
+  titles. The walk reads "Chapter 8 · 2 of 4 done". The FAQ says "Twenty-seven lessons in eight chapters".
+- **Pictures** (the UX role's decisions, in place of the owner's visual Q&A): six flat drawings in the Lesson 26 style, 320 x 160, guide
+  corner free, our tokens only: `peekFit` (Your/hours, Your/nerves, Your/money, Test/on paper), `weekGrids` (Lena's and Zoe's weeks as
+  7 x 4 grids, dark busy, amber free; cards 2 and 3), `pot` (a simmer and a fast boil; card 5), `twoAccounts` ($10 and $100 bars, ten
+  times the length; card 7), `desk` (screen and link against phone and alarm; card 10), `fourQuestions` (hours, nerves, money, tools;
+  card 16). Guides: Pulin `tick`, Berwyn `tock`; analogy by Berwyn; no worried mood.
+- **Delegated decisions** (category, role, answer, why): (1) **Practice tour pending:** none in the draft; workflow role. (2) The
+  Do-the-math card is built as the draft's four `label | sum` steps. (3) Explanation of card 9 said "100% a month"; the hype test
+  bars three-digit percents, so it reads "the whole account every month: 300 ÷ 300 = 1"; workflow role. (4) The outline's "journal line"
+  has no field in `lessons.ts` (lessons since Lesson 23 keep `canDo` empty and use the recap and `notePrompt`), so the close shows the recap
+  and the note sheet; the draft's journal line and can-do lines are not shown; content. (5) Answer positions as in the draft (card 4
+  third, card 6 first, card 9 second, card 14 fourth, Your call second); the questions sit in cards, so `checks` stays empty. (6)
+  Callbacks checked against built lessons: Lesson 4 (Lena, Zoe), 13 (the practice buy), 17 (risk first, size from the stop), 26 (news
+  while you are away); "Next up: Lesson 28" is a coming-soon title. (7) No cap violations. (8) No commit, push or PR from this build;
+  workflow role.
+- **Ids:** `lesson-style-fit` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and `LESSON_FIRST_STEP`, and
+  the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-19 — Chapter 8's checkpoint "Checkpoint: trading styles and planning"
+
+`checkpoint-ch8`: ten multiple-choice questions across Lessons 26 to 28 (4, 3 and 3), pass at eight, question-set **version 1**,
+no context blocks, four options each, no right-answer position over three (0 x3, 1 x2, 2 x3, 3 x2). Text from note 116 (fact
+checked by the technical-writer role), used as written; built in the shape of chapter 7's checkpoint.
+
+- **Questions** (`learn/checkpoints.ts`): which style is many trades within minutes (scalping), the dollar break-even of 0.1% a
+  side on a coin at 200 ($0.40), the extra risk of a slow style (news while you are away), what a perpetual taker order costs on
+  $1,000 at 0.055% ($0.55) (26); which time the faster and slower speeds ask for, 2% of $800 and $8,000 ($16 and $160), what a
+  $500-a-month goal changes about risk per trade (nothing: it is a wish of 50%) (27); which plan part is the stop, how to score a
+  loss that followed the plan, what five trades can tell you (28). Sums rechecked by script in the note.
+- **Ids:** `checkpoint-ch8` in the client's `CHECKPOINT_IDS`, the map, the landing walk, the server's `LEARN_ITEM_IDS`,
+  `LEARN_CHECKPOINT_IDS` and `CHECKPOINT_VERSION`, and the SDK's `LEARN_ITEM_IDS` and `CHECKPOINT_VERSIONS`. No migration.
+- **The map and the pages:** the checkpoint closes chapter 8 and no stop is "coming soon" on the whole path; the walk's chapter 8
+  card reads "Chapter 8 · 4 of 4 done" and is ticked (all eight cards carry the check). Passing it opens no chapter (none is
+  written after it), so its result says "More chapters are on the way". The FAQ says "Twenty-eight lessons in eight chapters"
+  and "Each chapter ends with a checkpoint" holds; its list of lessons got its comma fixed (the speeds and planning lessons are
+  separate items now).
+- **Delegated decisions:** (1) Q4 keeps the perpetual fee (Lesson 26 card 9 is built), so no replacement question was needed.
+  (2) The test that no question repeats a lesson quiz passes (Q8 and Q10 are new stems). (3) The note's "Q8 shares the idea of
+  the match pair" is accepted as written. (4) Version 1, as the other chapters. (5) No commit, push or PR from this build;
+  workflow role.
+- **Percent:** the map's percent moves down by a point for everyone who had finished what was there (the checkpoint is a new
+  counted stop; chapter 8 had it as a locked title before, which does not count).
+- **Rollback:** the web app alone may be rolled back. The API alone may not: an older API refuses the new checkpoint's pass
+  (400), which the app keeps on the device and sends again once the API is back.
+
+### 2026-12-19 — Chapter 8 second fact check and review applied (Lessons 26 to 28)
+
+Notes 117 (second fact check) and 118 (review) applied as string changes; no screen moved, so no step count, `stepBase` or
+checkpoint question changed, and no quiz answer changed (right answers and positions as before).
+
+- **Fixed (117):** L26 funding card lost "Not in the quiz."; L28 Your call and the code comment no longer say Lesson 22 has a
+  practice tour ("Write your own plan the same way, as Lesson 22 showed"); the Journal tab picture lists newest first (11:30,
+  10:44, 10:42); L28 Journal card: pencil in the header, or the Add a note link on an empty journal, row pencil on hover; the
+  fares picture says "many rides a day: many tickets" (it drew 19, not 40); the `position-trading` peek no longer says exits are
+  written in advance; the L28 checklist asks about "the bigger picture" (Lesson 18) in the card, the order quiz, the picture and
+  the alt text.
+- **Applied (118):** L26: math (1,000 x 0.00055 = 0.55; 0.55 x 2 = 1.10) on the perpetual card, "flat" explained, "close"
+  explained in the draw stem, position trader "plans each trade with a target and an exit", "four speeds, or styles", the fares
+  analogy split. L27: fast and slow speeds named on card 3, the match pair "no trade open by night", peek line 3 "How a percent
+  turns into dollars", math without the "percent as a number" step, quiz 4 option D "because she can watch on her phone", quiz 14
+  option C "How much money she has to trade with" (explain: money can be added; free hours cannot be bought), "the percent does
+  not change", plainer idioms, card 13 points to Lesson 28. L28: the order quiz Why (the stop sets the size, the target is
+  weighed against the stop), one lesson number on card 3, the loss-that-followed-the-plan sentence on the review card, "a few
+  trades prove little", "trade records", "her stop was hit", Your call option B more tempting, Journal card shortened.
+- **Not applied:** funding stays on card 14 (moving it breaks the Why of card 15); 26.6, 27.2 practice offer, 27.4 merges, 27.6,
+  28.8 (they move or add screens or need a tour); 28.3 as a points list.
