@@ -778,6 +778,39 @@ partial fills, ADL, insurance fund · VIP tiers, fee coupons, USDC / inverse con
 
 ---
 
+## 🎓 Guided learning path — progress tracker
+
+The one place to see what is done, pending and not yet built. **Update it in the same change** whenever a lesson,
+stop or checkpoint moves a stage. Last updated 2026-12-19.
+
+**Stages:** Planned → Outlined → Drafted → Fact-checked → Owner OK → Built → Reviewed (`/code-review`, second fact check,
+coverage) → PR → Released. The per-lesson detail (what was built, the owner's decisions) is in the dated entries
+further down this file, and the working notes are in the git-ignored `guided-learning-topics/notes/`.
+
+| Chapter | Stop                                               | id                              | Status                                                                                                                |
+| ------- | -------------------------------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 1       | Lessons 1–4 and `checkpoint-ch1`                   | `lesson-01` … `lesson-04`       | Released                                                                                                              |
+| 2       | Lessons 5–9, two practical stops, `checkpoint-ch2` | `lesson-coins` … `lesson-dapps` | Released                                                                                                              |
+| 3       | L10 "Your first buy, from cash to coin"            | `lesson-first-buy`              | Released 2026-12-19 (PR #353, release #357)                                                                           |
+| 3       | L11 "BTC/USDT: what the slash tells you"           | `lesson-pairs`                  | Released 2026-12-19 (PR #355, release #357)                                                                           |
+| 3       | L12 "Two queues and a price"                       | `lesson-order-book`             | Released 2026-12-19 (PR #356, release #357)                                                                           |
+| 3       | L13 "Now, or at your price?"                       | `lesson-orders`                 | **Outlined** (19 screens). Next: fact check (card 11, maker fees), draft, owner OK, build                             |
+| 3       | Practical stop "Name your price" (drag a limit)    | tour `name-your-price`          | **Planned.** Needs the visual Q&A (marker ring, phone drag, price guard) and new tour code                            |
+| 3       | L14 "The price you saw, the price you got"         | `lesson-slippage`               | **Planned.** Rewrites the `slippage` concept                                                                          |
+| 3       | Checkpoint: pairs, orders and prices               | `checkpoint-ch3`                | **Planned.** After L14; needs the question-set version in the SDK and the server                                      |
+| 4–27    | The rest of the path (about 80 lessons)            | not assigned yet                | **Planned.** Schedule in the sprint plan (`notes/44-year-end-sprint-plan.md`); ids and titles are set at each outline |
+
+- **Sprint (owner, 2026-12-19, until 31 Dec):** standing go-ahead to commit, push, merge to `develop` and release for
+  lesson work (`.claude/rules/git.md`; "Who decides what" in `lesson-authoring`). Gates and review threads still apply.
+- **Open questions for the owner** (L13 outline, defaults in brackets): build partial fills into the paper engine later
+  [no, not this sprint]; keep the 0.1% maker fee or add a maker discount [keep].
+- **Reference captures:** the benchmark course's chapters 1–26 are captured as screenshots (coverage reference only,
+  git-ignored, never committed); chapter 27 is in progress. Some drag-to-order screens are missing from them.
+- **Not built, listed so nobody assumes it exists:** `lesson-orders`, `lesson-slippage`, `checkpoint-ch3`, the
+  "Name your price" tour and every chapter from 4 on. The landing page's path walk still shows them as "soon".
+
+---
+
 ## 🗺️ Phase Roadmap
 
 ### ✅ Completed
@@ -6144,3 +6177,13 @@ fact check; visual Q&A: side-by-side bid and ask columns, green bids and red ask
   `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
 - **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
 - **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-19 — A learning review for written lessons
+
+- **New skill** `.claude/skills/lesson-review` (owner 2026-12-19): five checks on a written lesson (concept breakdown,
+  sequence of delivery, engagement, language and terms, and a blind beginner simulation run by a separate agent). It
+  reports only, into the git-ignored `guided-learning-topics/notes/`; fixes go through `lesson-authoring`.
+- **lesson-authoring:** a concept and sequence review of the outline (step 2), and a new step 8, the learning review of
+  the built lesson, before the coverage check (now step 9).
+- **Honest limit:** the simulated beginner is an AI, so its findings count most when checks 1–4 agree; the learn funnel
+  and real beginners are the real test.
