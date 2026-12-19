@@ -238,7 +238,9 @@ describe('lessons', () => {
           lesson.id === 'lesson-position-size' ||
           lesson.id === 'lesson-bigger-picture' ||
           lesson.id === 'lesson-quiet-hours' ||
-          lesson.id === 'lesson-chain-reaction'
+          lesson.id === 'lesson-chain-reaction' ||
+          lesson.id === 'lesson-stop-orders' ||
+          lesson.id === 'lesson-order-plan'
         ) {
           expect([lesson.tour, lesson.tryWidget, lesson.tryIntro]).toEqual([
             undefined,
@@ -345,6 +347,8 @@ describe('lessons', () => {
       ['lesson-bigger-picture', 18, 'One chart is not the whole story'],
       ['lesson-quiet-hours', 19, 'When the crowd goes home'],
       ['lesson-chain-reaction', 20, 'When selling feeds selling'],
+      ['lesson-stop-orders', 21, 'A trigger, not a price'],
+      ['lesson-order-plan', 22, 'In, out with a gain, out with a loss'],
     ]);
   });
 
@@ -473,6 +477,9 @@ describe('lessons', () => {
       'Math: ten round trips',
       'Math: how far can it fall?',
       'Math: same fall, two sizes',
+      'Math: where a 5% stop sits',
+      'Math: a real-exchange case',
+      'Math: 2 to 1',
     ]);
   });
 

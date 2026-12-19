@@ -88,6 +88,14 @@ export const CONCEPT_IDS = [
   // Chapter 5, Lesson 20 (2026-12-19)
   'liquidation',
   'forced-sell',
+  // Chapter 6, Lesson 21 (2026-12-19)
+  'stop-order',
+  'trigger-price',
+  'stop-limit',
+  // Chapter 6, Lesson 22 (2026-12-19)
+  'take-profit',
+  'risk-reward',
+  'oco-pair',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -527,6 +535,48 @@ export const CONCEPTS: readonly Concept[] = [
     peek: 'A sale the exchange makes for you to close a position, not one you chose. On a thin book it can push the price down.',
     think:
       'a pawn shop selling an item when the loan is not repaid: it sells at once, with no waiting period.',
+    access: FREE,
+  },
+  {
+    id: 'stop-order',
+    term: 'Stop order',
+    peek: 'An order that waits until the last price reaches a level you pick, then becomes a market order. Its price is a trigger, not the price you get.',
+    think: 'an alarm clock for your order.',
+    access: FREE,
+  },
+  {
+    id: 'trigger-price',
+    term: 'Trigger price',
+    peek: 'The price that wakes a stop order. The sale or buy then happens at the best price on offer, which can differ from it.',
+    think: 'the time you set on an alarm.',
+    access: FREE,
+  },
+  {
+    id: 'stop-limit',
+    term: 'Stop-limit',
+    peek: 'On real exchanges, a stop that places a limit order, not a market one, when triggered. You keep a price limit, but it may never fill. Not available here.',
+    think: 'a door that opens only at your price: you may be left outside.',
+    access: FREE,
+  },
+  {
+    id: 'take-profit',
+    term: 'Take-profit',
+    peek: 'An order that sells your coins when the price rises to a level you pick. It can fill a little away from that level.',
+    think: 'a sale sign you put up before you leave.',
+    access: FREE,
+  },
+  {
+    id: 'risk-reward',
+    term: 'Reward against risk',
+    peek: 'The gap from your entry to the target, set against the gap to the stop. A target twice as far as the stop is 2 to 1.',
+    think: 'a seesaw with the gain you hope for on one side and the loss you accept on the other.',
+    access: FREE,
+  },
+  {
+    id: 'oco-pair',
+    term: 'Linked exits (OCO)',
+    peek: 'A take-profit and a stop-loss placed together on the same coins: when one fires, the other is cancelled.',
+    think: 'one parcel and two doors.',
     access: FREE,
   },
 ];

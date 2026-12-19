@@ -387,7 +387,7 @@ Bybit feed for the LINK charts). Pass chapter 1's checkpoint first, or open the 
 1. Open the map ([nav.learn]) → Expect chapter 2 **Your crypto toolbox: coins, wallets and the networks behind them**: the
    lessons **Coins and tokens: who has their own road** and **Stablecoins: the coins that try to sit still** (open after the
    checkpoint, one after the other), then the chapter's later stops, ending on its checkpoint.
-2. [learn.card.start] the lesson → Expect screen 1 of 18, **What you will learn**: a numbered path of four stops (Coin or token, Token kinds, Altcoins and swings, Check fast gains), Pulin pointing, and four numbered lines (since 2026-11-22; it was the guides' chat). Continue → **A coin has its own road** (a coin on a road, a signpost "Its blockchain"; the
+2. [learn.card.start] the lesson → Expect screen 1 of 17, **What you will learn**: a numbered path of four stops (Coin or token, Token kinds, Altcoins and swings, Check fast gains), Pulin pointing, and four numbered lines (since 2026-11-22; it was the guides' chat). Continue → **A coin has its own road** (a coin on a road, a signpost "Its blockchain"; the
    word _coin_ is a tappable term opening a peek), **The road needs upkeep** (a coin at a toll booth, "paid in the coin"),
    **The coins in our market** (eight purple ticker badges BTC ETH SOL BNB XRP ADA AVAX DOGE; LINK in an amber ring, "a token").
 3. **What does a coin have?** (Pick the right ones, six tiles): pick the three right ones (**Its own blockchain**, **Pays for its
@@ -583,7 +583,7 @@ wallet, chain or paper account is touched. At 390, 820 and 1280 px. Since 2026-1
 2026-12-02.
 
 1. Open the map → Expect chapter 3 with Lesson 11 open after Lesson 10 and three stops "coming soon" (Lessons 12 and 13 follow it once Lesson 11 is done). [learn.card.start]
-   it → Expect screen 1 of 18, **What you will learn**: a path of four stops (Two names, Give and get, Coin to coin, The
+   it → Expect screen 1 of 17, **What you will learn**: a path of four stops (Two names, Give and get, Coin to coin, The
    price), Pulin pointing, four numbered lines.
 2. **Two names, one market** (_trading pair_ and _base currency_ tappable; Berwyn's stall-sign analogy), **One price, read
    it right** (_quote currency_), **What moves on Buy and Sell** (Buy: USDT to BTC; Sell: BTC to USDT), **Which way does
@@ -1451,8 +1451,75 @@ ignored.
 2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try.
 3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons
    19 and 20). [checkpoint.retry] starts again.
-4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with no "next chapter is open" line (none is written
-   after chapter 5); [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with the "next chapter is open" line (chapter 6 is
+   written since Lesson 21, 2026-12-19); [checkpoint.done] → the map with the crown ticked, chapter 6 open. Reload → still
+   ticked (version 1 saved).
 5. Signed out, the landing page's path walk → Expect chapter 5 with its checkpoint as a built stop, no locked stop, and the
    card ticked ("Chapter 5 · 3 of 3 done").
+6. Phone (390 px): no sideways scroll.
+
+### Learning path — Chapter 6, Lesson 21 "A trigger, not a price" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 5's checkpoints passed, on `http://localhost:5173/dashboard/spot/BTC/USDT`.
+No practice trade (the `practice-stop-loss` tour is pending). Since 2026-12-19.
+
+1. Open the map → Expect chapter 6 "Order types" in amber after chapter 5, "Chapter 6 · 0 of 3 done", Lesson 21 open and two
+   stops "coming soon" (In, out with a gain, out with a loss; Checkpoint: orders and plans). [learn.card.start] Lesson 21 → Expect
+   screen 1 of 20, **What you will learn**: a path of four stops (Trigger/not price, Stop/loss, Jump/past it, Where to/find it),
+   Pulin pointing, four numbered lines.
+2. **A plan for when you are away** (a moon and a sliding price), **The stop price is a trigger** (_stop order_ and _trigger price_
+   tappable, Berwyn's alarm-clock analogy), **A stop turns into a market order** → then **Does it wake up?** → **Nothing yet: the
+   price has not reached 76.00**.
+3. **Stop-loss: the one you will use most** (_stop-loss_ tappable, "Lesson 17"), **Where to find it here** (Exits and Enable stop
+   loss on a Spot buy, the TP/SL button in Assets, the Stop tab on USDT Perpetual), **Math: where a 5% stop sits** (Berwyn's three
+   steps, 5 ÷ 100 = 0.05, 4.00, 76.00) → then **Which side of the price?** → **Sell**.
+4. **Limit against stop**, then **Match: the order for the job** (four pairs: market, limit, stop sell, stop buy on Perpetual).
+5. **A stop is not a promise** (Berwyn worried, "Lesson 14"), **What our practice market does** (live bid, the spread, a jump lands well below) → then **Why can the fill be lower?** → **The price fell fast, so the market sale met only lower bids**.
+6. **Math: a real-exchange case** (Pulin's three steps, 190.00, 189.00, 1.00, made-up), **A jump past the stop** (the drawn hour
+   of 8 Nov 2022, 19:00 UTC, open 18,591.5, low 16,800, close 18,250.5; the text says "a market sale can land well under it"),
+   **The other kind: stop-limit** (_stop-limit_ tappable, "You cannot place a stop-limit here").
+7. **Your call: how will you cover the night?** → **Set a stop-loss at the level your plan gave you**. The summary ("Next up:
+   Lesson 22") and the journal line about a coin held overnight. No "Try it" screen.
+8. Phone (390 px): no sideways scroll; the pictures sit inside the picture box.
+9. Signed out, the landing page's path walk → Expect a sixth row, amber card "Chapter 6 · 1 of 3 done" with no check, two locked
+   stops after the walked one (since Lesson 22: "2 of 3 done", one locked stop).
+
+### Learning path — Chapter 6, Lesson 22 "In, out with a gain, out with a loss" (no Part B rows yet)
+
+**UI reproduction** — the same account as Lesson 21, after finishing it, on `http://localhost:5173/dashboard/spot/BTC/USDT`. No
+practice trade (the `practice-plan` tour is pending). Since 2026-12-19.
+
+1. Open the map → Expect chapter 6 "Order types" with Lessons 21 and 22 open and one stop "coming soon" (Checkpoint: orders and
+   plans); "Chapter 6 · 0 of 3 done" until Lesson 21 is done. [learn.card.start] Lesson 22 → Expect screen 1 of 17, **What you will
+   learn**: a path of four stops (Three/parts, Worth/the risk?, Exits/together, Plan/and buy), four numbered lines.
+2. **Three decisions before you click** (Zoe's note: In, Out up, Out down), **The way out up: take-profit** (_take-profit_ tappable),
+   **The way out down: stop-loss** (_stop-loss_ and _stop order_ tappable, "Lesson 21" and "Lesson 17") → **How much to buy**
+   ("Lesson 17", 10 ÷ 4 = 2.5 coins, estimates leave fees out) → then **Put the plan in order**
+   (drag five steps: the way in, the stop, the amount, the take-profit with the estimates, place the order).
+3. **Reward against risk** (_reward against risk_
+   tappable), **Math: 2 to 1** (Berwyn's five steps: 4.00, 8.00, 2, 10.00, 20.00; the answer "2 to 1", $20 for each $10 risked, before fees) → then **Is it worth it?** → **It aims for half of what it risks, so it must win twice as often as it loses just to break
+   even**.
+4. **Two exits, one coin** (_linked exits_ tappable, Berwyn's parcel-and-two-doors analogy), **Our exits attach to the buy**
+   → then **Which exit fired?** → **It is cancelled, because the pair is linked and the coins are gone**.
+5. **Exits cover all the coins they lock**, **A waiting order does not retire** → **Your call: the report is in 20 minutes** →
+   **Keep the plan as set** → **Pick three: the note has** (way in, a price for the gain, a price for the loss).
+6. The summary ("Next up: the chapter 6 checkpoint") and the journal line about a coin you might buy. No "Try it" screen.
+7. Phone (390 px): no sideways scroll; the pictures sit inside the picture box.
+8. Signed out, the landing page's path walk → Expect chapter 6 "Chapter 6 · 2 of 3 done" with no check and one locked stop after
+   the walked ones.
+
+### Learning path — Chapter 6's checkpoint "Checkpoint: orders and plans" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 5's checkpoints passed, on `http://localhost:5173`. Since 2026-12-19.
+
+1. Open the map → Expect the crown **Checkpoint: orders and plans** after Lesson 22 in chapter 6, open to test out, and
+   "Chapter 6 · 0 of 3 done" on a fresh chapter (no stop is "coming soon"; this replaces the locked title in the Lesson 21 and 22
+   steps above).
+2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try.
+3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons
+   21 and 22). [checkpoint.retry] starts again.
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with no "next chapter is open" line (none is written
+   after chapter 6); [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
+5. Signed out, the landing page's path walk → Expect chapter 6 with its checkpoint as a built stop, no locked stop, and the
+   card ticked ("Chapter 6 · 3 of 3 done"); all six cards ticked.
 6. Phone (390 px): no sideways scroll.

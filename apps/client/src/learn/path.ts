@@ -145,6 +145,22 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'checkpoint', id: 'checkpoint-ch5', access: FREE },
     ],
   },
+  {
+    // Chapter 6 (outline notes 59, 2026-12-19): our own title, amber again (the tones cycle after chapter
+    // 5's green, and amber is the one furthest from it). Built lesson by lesson; its checkpoint closes it
+    // (2026-12-19)
+    id: 'ch6',
+    number: 6,
+    title: 'Order types',
+    tone: 'amber',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-stop-orders', access: FREE },
+      { kind: 'lesson', id: 'lesson-order-plan', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch6', access: FREE },
+    ],
+  },
 ];
 
 /**
