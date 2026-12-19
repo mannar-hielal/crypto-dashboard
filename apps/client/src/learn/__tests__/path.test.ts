@@ -67,7 +67,7 @@ describe('pathState', () => {
       'current',
       'open',
     ]);
-    expect(view.percent).toBe(9);
+    expect(view.percent).toBe(8);
   });
 
   it('should keep Sell locked until Buy is done, then make it the next step (owner 2026-11-17)', () => {
@@ -255,6 +255,22 @@ describe('pathState', () => {
     ]);
     expect(six.locked).toBe(false);
     expect((six.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
+  });
+
+  it('should open chapter 7 on chapter 6’s checkpoint, with Lessons 23 to 25 and the checkpoint closing it (2026-12-19)', () => {
+    const upTo = (n: number) =>
+      Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
+    expect(pathState({ ...empty(), checkpoints: upTo(5) }).chapters[6].locked).toBe(true);
+    const seven = pathState({ ...empty(), checkpoints: upTo(6) }).chapters[6];
+    expect(seven.chapter).toMatchObject({ title: 'Risk and your account', tone: 'purple' });
+    expect(seven.nodes.map((n) => n.key)).toEqual([
+      'lesson:lesson-total-exposure',
+      'lesson:lesson-volatility-sizing',
+      'lesson:lesson-spread-risk',
+      'checkpoint:checkpoint-ch7',
+    ]);
+    expect(seven.locked).toBe(false);
+    expect((seven.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
   });
 
   it('should count a chapter’s unwritten stops after its built ones, for the zig-zag', () => {

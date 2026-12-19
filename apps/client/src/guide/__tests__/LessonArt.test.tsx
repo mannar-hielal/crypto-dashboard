@@ -173,6 +173,19 @@ const ARTS: LessonArtId[] = [
   'exitPair',
   'staleOrder',
   'peekOrderPlan',
+  'threeTrades',
+  'liqBeyondStop',
+  'peekExposure',
+  'rangeBand',
+  'stopNoise',
+  'twoCoinSizes',
+  'quietThenWild',
+  'peekWildCoins',
+  'sameWeek',
+  'togetherApart',
+  'mixBars',
+  'driftPie',
+  'peekSpreadRisk',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -328,6 +341,19 @@ const TELLING: LessonArtId[] = [
   'exitPair',
   'staleOrder',
   'peekOrderPlan',
+  'threeTrades',
+  'liqBeyondStop',
+  'peekExposure',
+  'rangeBand',
+  'stopNoise',
+  'twoCoinSizes',
+  'quietThenWild',
+  'peekWildCoins',
+  'sameWeek',
+  'togetherApart',
+  'mixBars',
+  'driftPie',
+  'peekSpreadRisk',
 ];
 
 describe('the guides', () => {
@@ -527,6 +553,9 @@ describe('LessonArt', () => {
       'peekChain',
       'peekStops',
       'peekOrderPlan',
+      'peekExposure',
+      'peekWildCoins',
+      'peekSpreadRisk',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -649,6 +678,27 @@ describe('LessonArt', () => {
     );
     expect(words('staleOrder')).toMatch(
       /weeks later.*2 waiting sells.*still locked.*Orders tab now and then/
+    );
+    // Lesson 23: three trades on one account, and the stop against the liquidation line
+    expect(words('threeTrades')).toMatch(
+      /Zoe’s account: \$2,000.*Trade 1.*risks \$20.*Trade 2.*Trade 3.*3 × \$20 = \$60 at risk.*3% of the account.*all three at once/
+    );
+    expect(words('liqBeyondStop')).toMatch(
+      /SunCoin 80\.00, 10x long.*stop 76\.00.*liquidation about 72\.00.*a stop at 70\.00 comes too late.*the stop must sit before the liquidation/
+    );
+    // Lesson 24: two coins' bands, the stop past the noise, the two sizes, Bitcoin's real ranges
+    expect(words('rangeBand')).toMatch(/CalmCoin.*about 3 a day.*StormCoin.*about 9 a day/);
+    expect(words('stopNoise')).toMatch(/stop 95: inside the noise.*stop 88: past the noise/);
+    expect(words('twoCoinSizes')).toMatch(/5 coins.*gap 4.*1\.67 coins.*gap 12.*smaller size/);
+    expect(words('quietThenWild')).toMatch(/11 to 13 Dec.*about 3\.2%.*14 to 18 Dec.*about 5\.9%/);
+    // Lesson 25: the red week, the two ways to move, the 50 / 30 / 20 mix and the drifted one
+    expect(words('sameWeek')).toMatch(/29 July to 5 August 2024.*BTC.*−19\.1%.*LINK.*−29\.9%/);
+    expect(words('togetherApart')).toMatch(/together.*two boats, one rope.*apart.*one bet/);
+    expect(words('mixBars')).toMatch(
+      /large coin.*50%.*30%.*20%.*−10%.*−20%.*0%.*loses 11%.*\$1,000 × 0\.11 = \$110/
+    );
+    expect(words('driftPie')).toMatch(
+      /before: \$1,000.*50%.*30%.*20%.*after: \$1,300.*\$500.*\$600.*\$200.*about 46%/
     );
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);

@@ -108,6 +108,18 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 7,
+    title: 'Risk and your account',
+    tone: 'violet',
+    stops: [
+      { kind: 'lesson', title: 'Several trades, one account' },
+      { kind: 'lesson', title: 'Wild coins, smaller bets' },
+      { kind: 'lesson', title: 'Many bets, one storm' },
+      { kind: 'checkpoint', title: 'Checkpoint: risk and your account' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────

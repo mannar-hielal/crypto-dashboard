@@ -161,6 +161,22 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'checkpoint', id: 'checkpoint-ch6', access: FREE },
     ],
   },
+  {
+    // Chapter 7 (outline notes 60, 2026-12-19): our own title, purple again (the tones cycle; purple is the
+    // one furthest from chapter 6's amber). Built lesson by lesson; its checkpoint closes it (2026-12-19)
+    id: 'ch7',
+    number: 7,
+    title: 'Risk and your account',
+    tone: 'purple',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-total-exposure', access: FREE },
+      { kind: 'lesson', id: 'lesson-volatility-sizing', access: FREE },
+      { kind: 'lesson', id: 'lesson-spread-risk', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch7', access: FREE },
+    ],
+  },
 ];
 
 /**
