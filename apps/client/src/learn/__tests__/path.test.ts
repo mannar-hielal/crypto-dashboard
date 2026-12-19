@@ -48,7 +48,7 @@ describe('pathState', () => {
       'open',
     ]);
     expect(view.chapters[0].done).toBe(1);
-    expect(view.percent).toBe(3);
+    expect(view.percent).toBe(2);
   });
 
   it('should let a tour skipped on a phone stop blocking the path, without counting it as done', () => {
@@ -67,7 +67,7 @@ describe('pathState', () => {
       'current',
       'open',
     ]);
-    expect(view.percent).toBe(8);
+    expect(view.percent).toBe(7);
   });
 
   it('should keep Sell locked until Buy is done, then make it the next step (owner 2026-11-17)', () => {
@@ -124,7 +124,7 @@ describe('pathState', () => {
     expect(view.chapters[0].done).toBe(1);
     // Passing the checkpoint opens chapter 2: its first lesson is the next step (owner 2026-11-19)
     expect(view.current).toBe('lesson:lesson-coins');
-    expect(view.percent).toBe(3);
+    expect(view.percent).toBe(2);
   });
 
   it('should keep a chapter that is coming soon inert', () => {
@@ -271,6 +271,22 @@ describe('pathState', () => {
     ]);
     expect(seven.locked).toBe(false);
     expect((seven.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
+  });
+
+  it('should open chapter 8 on chapter 7’s checkpoint, with Lessons 26 to 28 and the checkpoint closing it (2026-12-19)', () => {
+    const upTo = (n: number) =>
+      Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
+    expect(pathState({ ...empty(), checkpoints: upTo(6) }).chapters[7].locked).toBe(true);
+    const eight = pathState({ ...empty(), checkpoints: upTo(7) }).chapters[7];
+    expect(eight.chapter).toMatchObject({ title: 'Trading styles and planning', tone: 'green' });
+    expect(eight.nodes.map((n) => n.key)).toEqual([
+      'lesson:lesson-trading-speeds',
+      'lesson:lesson-style-fit',
+      'lesson:lesson-trade-plan',
+      'checkpoint:checkpoint-ch8',
+    ]);
+    expect((eight.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
+    expect(eight.locked).toBe(false);
   });
 
   it('should count a chapter’s unwritten stops after its built ones, for the zig-zag', () => {

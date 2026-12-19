@@ -5775,6 +5775,480 @@ const PeekSpreadRisk = peek([
   { Icon: HandPalm, line1: 'Brakes', line2: 'for a week' },
 ]);
 
+// ─── Chapter 8, Lesson 26: four speeds of trading (2026-12-19, UX role) ───
+// One price line seen through four nested windows (a drawn picture, not candles: the real charts sit on the
+// cards before it) and a row of bus tickets for the fares analogy. Flat shapes in the Lesson 25 style;
+// amber marks the windows and what the card points at.
+
+/** One price line, four windows from months down to minutes, the same coin through each */
+function FourWindows() {
+  const windows: readonly [number, number, string, string][] = [
+    [100, 196, 'Months', 'position'],
+    [150, 146, 'Days', 'swing'],
+    [200, 96, 'Hours', 'day'],
+    [250, 46, 'Minutes', 'scalp'],
+  ];
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        one coin, four clocks
+      </Say>
+      <g className={styles.white}>
+        <path
+          d="M100 90 L124 64 L148 80 L172 52 L196 70 L220 44 L244 62 L268 40 L296 56"
+          className={styles.stroke}
+        />
+      </g>
+      <g className={styles.amber}>
+        {windows.map(([x, w], i) => (
+          <rect
+            key={x}
+            x={x}
+            y={28 + i * 4}
+            width={w}
+            height={74 - i * 8}
+            rx="3"
+            className={`${styles.stroke} ${styles.dashed}`}
+            strokeWidth="1.5"
+          />
+        ))}
+      </g>
+      {windows.map(([x, w, label, name]) => (
+        <g key={label}>
+          <Say x={x + w / 2} y={118} tone="white">
+            {label}
+          </Say>
+          <Say x={x + w / 2} y={132} tone="muted">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={202} y={152} tone="amber">
+        the clock sets the style
+      </Say>
+    </>
+  );
+}
+
+/** Bus tickets: forty rides a day pay forty, two rides a week pay two */
+function Fares() {
+  const row = (y: number, n: number, filled: boolean) =>
+    Array.from({ length: n }, (_, i) => (
+      <rect
+        key={`${y}-${i}`}
+        x={104 + i * 10}
+        y={y}
+        width="7"
+        height="14"
+        rx="1.5"
+        className={filled ? styles.amberFill : styles.panel}
+      />
+    ));
+  return (
+    <>
+      <Say x={202} y={18} tone="muted">
+        a ticket for every ride
+      </Say>
+      <Say x={202} y={44} tone="white">
+        many rides a day: many tickets
+      </Say>
+      {row(50, 19, false)}
+      <Say x={202} y={96} tone="white">
+        2 rides a week: 2 tickets
+      </Say>
+      {row(102, 2, true)}
+      <Say x={202} y={146} tone="amber">
+        every trade pays its fee, like a ticket
+      </Say>
+    </>
+  );
+}
+
+const PeekSpeeds = peek([
+  { Icon: Clock, line1: 'Four', line2: 'speeds' },
+  { Icon: Stack, line1: 'Hold', line2: 'time' },
+  { Icon: Receipt, line1: 'Costs', line2: 'each' },
+  { Icon: Warning, line1: 'Risks', line2: 'of time' },
+]);
+
+// ─── Chapter 8, Lesson 27: which speed fits your life (2026-12-19, UX role) ───
+// Two blank weeks (made-up Lena and Zoe), a pot on the stove, the same 2% on two account sizes, a desk, and
+// four questions. Flat shapes in the Lesson 26 style; amber marks free time and what the card points at.
+
+/** Two weeks as grids: seven days across, four parts of the day down; dark is busy, amber is free */
+function WeekGrids() {
+  const busy = (free: ReadonlySet<string>, x0: number) =>
+    Array.from({ length: 28 }, (_, n) => {
+      const col = n % 7;
+      const row = Math.floor(n / 7);
+      return (
+        <rect
+          key={n}
+          x={x0 + col * 13}
+          y={34 + row * 13}
+          width="11"
+          height="11"
+          rx="2"
+          className={free.has(`${col}-${row}`) ? styles.amberFill : styles.panel}
+        />
+      );
+    });
+  const lena = new Set(['1-2', '4-2', '6-1']);
+  const zoe = new Set(['0-0', '1-0', '2-0', '3-0', '4-0', '5-2']);
+  return (
+    <>
+      <Say x={146} y={24} tone="white">
+        Lena’s week
+      </Say>
+      {busy(lena, 100)}
+      <Say x={146} y={98} tone="muted">
+        a few small gaps
+      </Say>
+      <Say x={258} y={24} tone="white">
+        Zoe’s week
+      </Say>
+      {busy(zoe, 212)}
+      <Say x={258} y={98} tone="muted">
+        long blocks, most mornings
+      </Say>
+      <Say x={202} y={124} tone="muted">
+        dark: busy · amber: free
+      </Say>
+      <Say x={202} y={148} tone="amber">
+        the week decides what is possible
+      </Say>
+    </>
+  );
+}
+
+/** Two pots: a simmer needs a glance, a fast boil needs you at the pot */
+function Pot() {
+  const pot = (x: number) => (
+    <g className={styles.white}>
+      <rect x={x} y={58} width="64" height="36" rx="5" className={styles.panel} />
+      <line x1={x - 8} x2={x + 72} y1={58} y2={58} className={styles.stroke} />
+      <line x1={x - 8} x2={x - 2} y1={70} y2={70} className={styles.stroke} />
+      <line x1={x + 66} x2={x + 72} y1={70} y2={70} className={styles.stroke} />
+    </g>
+  );
+  const flame = (x: number, h: number) => (
+    <path
+      key={`${x}-${h}`}
+      d={`M${x} 118 Q${x - 6} ${118 - h / 2} ${x} ${118 - h} Q${x + 6} ${118 - h / 2} ${x} 118 Z`}
+      className={styles.amberFill}
+    />
+  );
+  return (
+    <>
+      <Say x={146} y={22} tone="white">
+        simmer
+      </Say>
+      {pot(114)}
+      {flame(138, 12)}
+      {flame(154, 12)}
+      <Say x={146} y={140} tone="muted">
+        a glance now and then
+      </Say>
+      <Say x={258} y={22} tone="white">
+        fast boil
+      </Say>
+      {pot(226)}
+      {[238, 250, 262, 274].map((x) => flame(x, 24))}
+      <g className={styles.amber}>
+        <path d="M242 46 Q250 36 258 46 Q266 36 274 46" className={styles.stroke} />
+      </g>
+      <Say x={258} y={140} tone="muted">
+        you at the pot, stirring
+      </Say>
+    </>
+  );
+}
+
+/** The same 2% gain as dollars on $500 and on $5,000: ten times the length */
+function TwoAccounts() {
+  return (
+    <>
+      <Say x={202} y={20} tone="muted">
+        the same 2% gain
+      </Say>
+      <Say x={146} y={44} tone="white">
+        on $500
+      </Say>
+      <rect x="96" y="50" width="20" height="16" rx="3" className={styles.amberFill} />
+      <text x="124" y="62" textAnchor="start" className={`${styles.small} ${styles.amber}`}>
+        $10
+      </text>
+      <Say x={158} y={88} tone="white">
+        on $5,000
+      </Say>
+      <rect x="96" y="94" width="200" height="16" rx="3" className={styles.amberFill} />
+      <text x="196" y="106" textAnchor="middle" className={styles.chipText}>
+        $100
+      </text>
+      <Say x={202} y={146} tone="amber">
+        same percent, ten times the dollars
+      </Say>
+    </>
+  );
+}
+
+/** What each speed asks of the desk: a screen and a steady link, or a phone and your own alarm */
+function Desk() {
+  return (
+    <>
+      <Say x={146} y={22} tone="white">
+        faster speeds
+      </Say>
+      <Browser weight={DUO} x={110} y={34} size={34} className={styles.white} />
+      <WifiHigh weight={DUO} x={150} y={34} size={34} className={styles.white} />
+      <Say x={146} y={92} tone="muted">
+        a screen, a steady link
+      </Say>
+      <Say x={146} y={106} tone="muted">
+        no interruptions
+      </Say>
+      <Say x={262} y={22} tone="white">
+        slower speeds
+      </Say>
+      <DeviceMobile weight={DUO} x={226} y={34} size={34} className={styles.white} />
+      <BellRinging weight={DUO} x={266} y={34} size={34} className={styles.amber} />
+      <Say x={262} y={92} tone="muted">
+        a phone
+      </Say>
+      <Say x={262} y={106} tone="muted">
+        an alarm you set
+      </Say>
+      <Say x={202} y={140} tone="amber">
+        tools are the easiest limit to fix
+      </Say>
+    </>
+  );
+}
+
+/** Four questions, four tiles: hours, nerves, money, tools */
+function FourQuestions() {
+  const tiles = [
+    { x: 98, y: 24, Icon: Clock, name: 'Hours', ask: 'how many can I give?' },
+    { x: 208, y: 24, Icon: Waves, name: 'Nerves', ask: 'how do I feel?' },
+    { x: 98, y: 80, Icon: Money, name: 'Money', ask: 'how big is it?' },
+    { x: 208, y: 80, Icon: Browser, name: 'Tools', ask: 'what do I have?' },
+  ];
+  return (
+    <>
+      {tiles.map(({ x, y, Icon, name, ask }) => (
+        <g key={name}>
+          <rect x={x} y={y} width="104" height="48" rx="6" className={styles.panel} />
+          <Icon weight={DUO} x={x + 8} y={y + 8} size={24} className={styles.amber} />
+          <Say x={x + 66} y={y + 24} tone="white">
+            {name}
+          </Say>
+          <Say x={x + 52} y={y + 40} tone="muted">
+            {ask}
+          </Say>
+        </g>
+      ))}
+      <Say x={202} y={148} tone="amber">
+        four answers point to a speed
+      </Say>
+    </>
+  );
+}
+
+const PeekFit = peek([
+  { Icon: Clock, line1: 'Your', line2: 'hours' },
+  { Icon: Waves, line1: 'Your', line2: 'nerves' },
+  { Icon: Money, line1: 'Your', line2: 'money' },
+  { Icon: Note, line1: 'Test', line2: 'on paper' },
+]);
+
+// ─── Chapter 8, Lesson 28: plan the trade, then trade the plan (2026-12-19, UX role) ───
+// The same flat style, our tokens only. Prices are made up (LINK at 15.00); amber marks the plan.
+
+/** Two receipts that look alike: Mia wrote a plan first, Leo bought on a feeling */
+function TwoReceipts() {
+  const mia = ['entry 15.00', 'stop written', 'target written', 'size written'];
+  const leo = ['bought on a feeling', 'no stop', 'sold in a hurry'];
+  return (
+    <>
+      <rect x="92" y="14" width="108" height="124" rx="8" className={styles.panel} />
+      <Say x={146} y={32} tone="amber">
+        Mia
+      </Say>
+      {mia.map((l, i) => (
+        <Say key={l} x={146} y={54 + i * 16} tone="white">
+          {l}
+        </Say>
+      ))}
+      <Say x={146} y={128} tone="down">
+        lost about $10
+      </Say>
+      <rect x="212" y="14" width="108" height="124" rx="8" className={styles.panel} />
+      <Say x={266} y={32} tone="muted">
+        Leo
+      </Say>
+      {leo.map((l, i) => (
+        <Say key={l} x={266} y={54 + i * 16} tone="muted">
+          {l}
+        </Say>
+      ))}
+      <Say x={266} y={128} tone="down">
+        lost about $10
+      </Say>
+      <Say x={202} y={154} tone="amber">
+        only Mia can say what to change
+      </Say>
+    </>
+  );
+}
+
+/** A trade plan card: entry, stop, target and size, written before the click */
+function TradePlanCard() {
+  const lines = ['Entry', 'Stop', 'Target', 'Size'];
+  return (
+    <>
+      <rect x="104" y="14" width="196" height="132" rx="12" className={styles.panel} />
+      <Note weight={DUO} x={116} y={22} size={22} className={styles.amber} />
+      <Say x={222} y={38} tone="amber">
+        trade plan, before the click
+      </Say>
+      {lines.map((l, i) => (
+        <g key={l}>
+          <circle cx={124} cy={62 + i * 24} r="9" className={styles.badge} />
+          <text x="124" y={66 + i * 24} textAnchor="middle" className={styles.badgeText}>
+            {i + 1}
+          </text>
+          <text x="142" y={66 + i * 24} className={`${styles.small} ${styles.white}`}>
+            {l}
+          </text>
+          <line
+            x1="196"
+            x2="284"
+            y1={68 + i * 24}
+            y2={68 + i * 24}
+            className={`${styles.dashed} ${styles.muted}`}
+          />
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** The pre-flight check: five yes-or-no questions, one "no" means wait */
+function Checklist() {
+  const rows = [
+    'bigger picture looked at?',
+    'entry set?',
+    'stop set?',
+    'target set?',
+    'size from my loss?',
+  ];
+  return (
+    <>
+      <rect x="104" y="12" width="196" height="136" rx="12" className={styles.panel} />
+      <ListChecks weight={DUO} x={114} y={18} size={22} className={styles.amber} />
+      <Say x={226} y={32} tone="amber">
+        before the click
+      </Say>
+      {rows.map((l, i) => (
+        <g key={l}>
+          <circle cx={124} cy={52 + i * 20} r="7" className={styles.badge} />
+          <text x="124" y={55 + i * 20} textAnchor="middle" className={styles.badgeText}>
+            ?
+          </text>
+          <text x="140" y={56 + i * 20} className={`${styles.small} ${styles.white}`}>
+            {l}
+          </text>
+        </g>
+      ))}
+      <Say x={226} y={146} tone="amber">
+        one no means wait
+      </Say>
+    </>
+  );
+}
+
+/** The Journal tab under the chart: Time and Text columns, a pencil in the header */
+function JournalTab() {
+  const rows = [
+    { t: '11:30', x: 'stop sold, as written' },
+    { t: '10:44', x: 'order filled' },
+    { t: '10:42', x: 'my plan: buy LINK at 15.00' },
+  ];
+  return (
+    <>
+      <rect x="92" y="14" width="224" height="132" rx="8" className={styles.panel} />
+      <Say x={122} y={32} tone="amber">
+        Journal
+      </Say>
+      <line x1="92" x2="316" y1="40" y2="40" className={styles.muted} />
+      <text x="104" y="56" className={`${styles.small} ${styles.muted}`}>
+        Time
+      </text>
+      <text x="152" y="56" className={`${styles.small} ${styles.muted}`}>
+        Text
+      </text>
+      <PencilSimple weight={DUO} x={288} y={44} size={18} className={styles.amber} />
+      {rows.map((r, i) => (
+        <g key={r.t}>
+          <text x="104" y={80 + i * 24} className={`${styles.small} ${styles.muted}`}>
+            {r.t}
+          </text>
+          <text
+            x="152"
+            y={80 + i * 24}
+            className={`${styles.small} ${i === 2 ? styles.amber : styles.white}`}
+          >
+            {r.x}
+          </text>
+        </g>
+      ))}
+      <Say x={204} y={138} tone="muted">
+        newest line first · you add your own
+      </Say>
+    </>
+  );
+}
+
+/** A week of journal lines: the same slip shows up again and again */
+function JournalPattern() {
+  const rows = [
+    { d: 'Mon', x: 'bought above my price', hit: true },
+    { d: 'Tue', x: 'followed the plan', hit: false },
+    { d: 'Wed', x: 'bought above my price', hit: true },
+    { d: 'Thu', x: 'skipped the stop', hit: false },
+    { d: 'Fri', x: 'bought above my price', hit: true },
+  ];
+  return (
+    <>
+      <rect x="92" y="12" width="224" height="132" rx="8" className={styles.panel} />
+      {rows.map((r, i) => (
+        <g key={r.d}>
+          <text x="104" y={34 + i * 22} className={`${styles.small} ${styles.muted}`}>
+            {r.d}
+          </text>
+          <text
+            x="140"
+            y={34 + i * 22}
+            className={`${styles.small} ${r.hit ? styles.amber : styles.white}`}
+          >
+            {r.x}
+          </text>
+        </g>
+      ))}
+      <Say x={204} y={158} tone="amber">
+        read what repeats, then test it
+      </Say>
+    </>
+  );
+}
+
+const PeekTradePlan = peek([
+  { Icon: Note, line1: 'Trade', line2: 'plan' },
+  { Icon: ListChecks, line1: 'Ask', line2: 'first' },
+  { Icon: Notebook, line1: 'Review', line2: 'it' },
+  { Icon: Stack, line1: 'Few', line2: 'trades' },
+]);
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -5956,6 +6430,21 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   mixBars: MixBars,
   driftPie: DriftPie,
   peekSpreadRisk: PeekSpreadRisk,
+  fourWindows: FourWindows,
+  fares: Fares,
+  peekSpeeds: PeekSpeeds,
+  weekGrids: WeekGrids,
+  pot: Pot,
+  twoAccounts: TwoAccounts,
+  desk: Desk,
+  fourQuestions: FourQuestions,
+  peekFit: PeekFit,
+  twoReceipts: TwoReceipts,
+  tradePlanCard: TradePlanCard,
+  checklist: Checklist,
+  journalTab: JournalTab,
+  journalPattern: JournalPattern,
+  peekTradePlan: PeekTradePlan,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

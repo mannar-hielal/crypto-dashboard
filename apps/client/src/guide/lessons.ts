@@ -46,6 +46,9 @@ export const LESSON_IDS = [
   'lesson-total-exposure',
   'lesson-volatility-sizing',
   'lesson-spread-risk',
+  'lesson-trading-speeds',
+  'lesson-style-fit',
+  'lesson-trade-plan',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -269,7 +272,25 @@ export type LessonArtId =
   | 'togetherApart'
   | 'mixBars'
   | 'driftPie'
-  | 'peekSpreadRisk';
+  | 'peekSpreadRisk'
+  /** Lesson 26 (2026-12-19): one chart through four windows, and bus fares */
+  | 'fourWindows'
+  | 'fares'
+  | 'peekSpeeds'
+  /** Lesson 27 (2026-12-19): two weeks, a pot, two account sizes, a desk, four questions */
+  | 'weekGrids'
+  | 'pot'
+  | 'twoAccounts'
+  | 'desk'
+  | 'fourQuestions'
+  | 'peekFit'
+  /** Lesson 28 (2026-12-19): two receipts, the plan card, the checklist, the Journal tab, a pattern */
+  | 'twoReceipts'
+  | 'tradePlanCard'
+  | 'checklist'
+  | 'journalTab'
+  | 'journalPattern'
+  | 'peekTradePlan';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -555,6 +576,34 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'Zoe’s $1,000 as one bar: 50% a large coin, 30% a smaller coin, 20% a stablecoin. On a bad day they fall 10%, 20% and 0%, and the mix loses 11%, which is $110.',
   driftPie:
     'Two bars of Zoe’s mix: before, $500, $300 and $200 of $1,000, which is 50%, 30% and 20%; after the smaller coin doubled, $500, $600 and $200 of $1,300, so the smaller coin is about 46% of the money.',
+  fourWindows:
+    'One price line seen through four nested dashed windows, from the widest to the narrowest: months for a position trader, days for a swing trader, hours for a day trader and minutes for a scalper. The same coin, a different clock.',
+  fares:
+    'Two rows of bus tickets: many rides a day pay many tickets, two rides a week pay two. Every trade pays its fee like a ticket, whatever the move.',
+  peekSpeeds:
+    'The lesson’s four topics as a numbered path: what the four speeds are, how long each one holds, what each speed costs, and which risk grows with time.',
+  weekGrids:
+    'Two blank weeks as grids, seven days across and four parts of the day down. Lena’s week is dark with a few small amber gaps. Zoe’s has long amber blocks on most mornings. The week decides what is possible.',
+  pot: 'Two pots on the stove. A simmer needs a glance now and then. A fast boil needs you at the pot, stirring.',
+  twoAccounts:
+    'The same 2% gain as two bars: $10 on a $500 account, a short bar, and $100 on a $5,000 account, a bar ten times as long. Same percent, ten times the dollars.',
+  desk: 'What each speed asks of the desk. Faster speeds want a screen, a steady link and no interruptions. Slower speeds fit a phone and an alarm you set yourself. Tools are the easiest limit to fix.',
+  fourQuestions:
+    'Four tiles, four questions: hours, how many can I give; nerves, how do I feel; money, how big is it; tools, what do I have. Four answers point to a speed.',
+  peekFit:
+    'The lesson’s four topics as a numbered path: your hours, your nerves, your money, and testing a speed on paper.',
+  twoReceipts:
+    'Two receipts that look alike, both a loss of about $10. Mia’s lists an entry at 15.00 and a stop, a target and a size written first. Leo’s says he bought on a feeling, had no stop and sold in a hurry. Only Mia can say what to change.',
+  tradePlanCard:
+    'A trade plan card with four numbered lines to fill in before the click: entry, stop, target and size.',
+  checklist:
+    'A pre-trade checklist of five yes-or-no questions: bigger picture looked at, entry set, stop set, target set, size from my loss. One no means wait.',
+  journalTab:
+    'The Journal tab under the chart: two columns, Time and Text, newest line first, and a pencil in the header to add your own line. Three lines are shown: the plan, the fill and the stop.',
+  journalPattern:
+    'Five days of journal lines, three of them the same slip, bought above my price, marked in amber. Read what repeats, then test it.',
+  peekTradePlan:
+    'The lesson’s four topics as a numbered path: the trade plan, what you ask first, how to review the trade, and why a few trades prove little.',
   stopLimitFork:
     'A trigger forking in two: a plain stop fills at once with no fixed price, and a stop-limit places a limit order, which gives your price or no fill. A stop-limit is not available here.',
   peekSize:
@@ -6832,6 +6881,653 @@ const lessonSpreadRisk: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 26 — Four speeds of trading (chapter 8, 2026-12-19) ──────────────
+// Fact-checked text note 95 (outline notes 61 with the changes of note 62). Owns the four speeds by hold
+// time, the time-frame, what each costs and what grows with time. Sums are Lessons 13 and 19's (callbacks
+// only, no math card). The one real chart is Bitcoin spot daily, Bybit v5 kline fetched 2026-12-19 (UTC
+// days): the swing bought at the 22 Sep 2025 close 112,650.9 and sold at the 4 Oct 2025 close 122,397.8
+// (12 days, +8.65%), with the 25 Sep close at 108,986.7, 3.81% under the day before. Fees are the engine's
+// (`FEE_RATES`: spot 0.1%, perpetual maker 0.02% and taker 0.055%). No practice offer: the chapter has none.
+
+const SWING_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-10-06',
+  bars: 16,
+  markers: [],
+  label:
+    'Bitcoin spot daily candles from 21 September to 6 October 2025: a dip to 25 September, then a rise to 4 October.',
+  fallback: 'fourWindows',
+};
+
+const POSITION_VIEW: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-10-06',
+  bars: 180,
+  markers: [],
+  label:
+    'Bitcoin spot daily candles, about six months to 6 October 2025: the long view a position trader works from, one candle a day.',
+  fallback: 'fourWindows',
+};
+
+const SWING_VIEW: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-10-06',
+  bars: 45,
+  markers: [],
+  label:
+    'Bitcoin spot daily candles, about six weeks to 6 October 2025, one candle a day: the scale a swing trader works on, a few days at a time.',
+  fallback: 'fourWindows',
+};
+
+const lessonTradingSpeeds: Lesson = {
+  id: 'lesson-trading-speeds',
+  number: 26,
+  title: 'Four speeds of trading',
+  stage: 'Trading styles and planning',
+  minutes: 9,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekSpeeds',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What the four speeds are',
+        'How long each one holds',
+        'What each speed costs',
+        'Which risk grows with time',
+      ],
+    },
+    {
+      title: 'One chart, four ways to trade it',
+      art: 'fourWindows',
+      presenter: { who: 'tock', mood: 'curious', pose: 'point' },
+      text: 'Four traders look at the same coin. One holds for months, one for days, one for hours, one for minutes. They do not disagree about the coin. They choose a different [[time-frame|time-frame]]: the clock a trader works by. Each clock gives a style its own name, its own habits and its own costs. These are the four speeds, or styles. This lesson walks through all four, from slowest to fastest.',
+    },
+    {
+      title: 'Position trading: weeks to months',
+      chart: POSITION_VIEW,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A [[position trader|position-trading]] holds for weeks or months and looks at the daily or weekly chart, not the minute chart. In Lesson 4 you met investing: buying and holding for months or years. A position trader holds nearly as long, but plans each trade with a target and an exit. Few trades means few fees.',
+    },
+    {
+      title: 'Swing trading: days to weeks',
+      chart: SWING_VIEW,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A [[swing trader|swing-trading]] holds for days up to a few weeks. The aim is one move of a swing: the price climbs for a few days, then slips back. A swing trade crosses many nights, so the price can change while you sleep. That is a cost of the speed, and a later card comes back to it.',
+    },
+    {
+      title: 'Trace a swing',
+      quiz: {
+        format: 'draw',
+        chart: SWING_2025,
+        draw: {
+          buy: { date: '2025-09-22', price: 112_650.9, label: 'Buy' },
+          sell: { date: '2025-10-04', price: 122_397.8, label: 'Sell' },
+          hint: 'Start at the candle for 22 September 2025 and end at the candle for 4 October 2025. The price is the day’s close.',
+        },
+        question:
+          'Here is a real stretch of Bitcoin, about 12 days. A swing trader bought at the close (the price at the end of the day) on the first marked day and sold at the close on the last. Draw one line from the buy to the sell, following the price.',
+        options: [],
+        correct: 0,
+        explain:
+          'A swing is a path of days: the buy, the days between, and the sell. The price may dip and recover on the way, and holding through the dip is part of the style. A swing found afterwards looks easy; at the time nobody knew how it would end.',
+      },
+    },
+    {
+      title: 'Day trading: in and out the same day',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'A [[day trader|day-trading]] opens and closes trades within one day and holds nothing overnight. The name comes from stock markets, which close each evening. Crypto has no closing bell, so a crypto day trader picks their own end: “I am flat by 23:00,” which means nothing is left open. One day trader may trade a few times a day, another twenty. Two of them can still hold for very different times.',
+    },
+    {
+      title: 'Scalping: many tiny trades',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: '[[Scalping|scalping]] is the fastest style: many trades, each held from seconds to minutes, each hoping for a very small move. The price must first travel far enough to pay the fees. That distance is the [[break-even|break-even]] move. On spot, with 0.1% charged on the buy and 0.1% on the sell, it is about 0.2%. As Lesson 19 showed, costs come on every trade, so a scalper meets them most often.',
+    },
+    {
+      title: 'How far must the price move?',
+      quiz: {
+        question:
+          'You buy on Spot and sell soon after. Each trade has a 0.1% fee. Roughly how far must the price rise just so that you get back what you paid? (Ignore the spread.)',
+        options: ['0.1%', 'About 0.2%', 'Any rise at all is profit', '1%'],
+        correct: 1,
+        explain:
+          'The 0.1% comes off on the buy and again on the sell, so about 0.2% in all (the round trip of Lesson 13). The spread you met in Lesson 12 sits on top of that. “Any rise is profit” skips the fees: a rise smaller than the fees is still a loss.',
+      },
+    },
+    {
+      title: 'Perpetuals: cheaper, not free',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A perpetual is a contract that tracks a coin’s price and has no end date. In our practice account its fees are lower: 0.02% for a maker (a limit order that waits) and 0.055% for a taker (a market order). Two market orders, in and out, cost about 0.11% together, against about 0.2% on Spot. Lower is not free: the fee is a share of the whole position, not of your margin.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'One order on $1,000', sum: '1,000 × 0.00055 = 0.55' },
+          { label: 'In and out, two orders', sum: '0.55 × 2 = 1.10' },
+        ],
+        answer:
+          'About **$1.10** for the round trip on a $1,000 position, against about $2 on Spot.',
+      },
+    },
+    {
+      title: 'Think of it as fares',
+      art: 'fares',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      text: 'A fee comes with every trade, big or small.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as bus fares. Every ride costs a ticket, whether you go ten stops or one. Someone who rides forty times a day pays forty tickets, and someone who rides twice a week pays two. Where it stops matching: a bus ticket has one fixed price. A trade’s fee is a share of the amount.',
+      },
+    },
+    {
+      title: 'Match: speed and hold time',
+      quiz: {
+        format: 'match',
+        question: 'Match each style to how long it usually holds.',
+        pairs: [
+          { term: 'Position trading', meaning: 'Weeks to months' },
+          { term: 'Swing trading', meaning: 'Days to weeks' },
+          { term: 'Day trading', meaning: 'Within one day' },
+          { term: 'Scalping', meaning: 'Seconds to minutes' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The four styles are the same craft at four speeds. The speed is set by how long you hold, not by the coin or the amount.',
+      },
+    },
+    {
+      title: 'Shortest to longest',
+      quiz: {
+        format: 'order',
+        question: 'Drag the four styles into order, from the shortest hold to the longest.',
+        steps: ['Scalping', 'Day trading', 'Swing trading', 'Position trading'],
+        options: [],
+        correct: 0,
+        explain:
+          'Minutes, then hours within a day, then days to weeks, then weeks to months. A longer hold means fewer trades.',
+      },
+    },
+    {
+      title: 'News while you are away',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'The longer you hold, the more hours you spend asleep or at work. News can land in those hours, such as a report, a rule change or a hack, and the price can jump before you look. That is the cost of a slow style. A scalper is out within minutes. A stop-loss (Lesson 21) is a waiting sell that acts while you are away, though in a fast jump it can fill below its price.',
+    },
+    {
+      title: 'Holding a perpetual for days',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'A perpetual has no end date, so something keeps its price close to the coin’s price: at set times, one side of the market pays the other a small amount. It is called funding. The rate changes and can favour either side, so you may pay or receive. Our practice account books it, with Bybit’s real rate, on a perpetual position held open at a funding time. A trade closed before then never meets it.',
+    },
+    {
+      title: 'Which risk fits the long hold?',
+      quiz: {
+        question:
+          'A trader holds a spot coin for three weeks. Which risk grows most because of how long they hold?',
+        options: [
+          'The exchange closes for the weekend',
+          'The spread vanishes after a day',
+          'A new trading fee for every day they hold it',
+          'News lands while they are not watching',
+        ],
+        correct: 3,
+        explain:
+          'The longer the hold, the more time for news to arrive while you are not looking. Crypto does not close for the weekend, and a spot fee comes only when a trade fills, so holding longer adds none. (A perpetual differs: funding, on the card before.) The spread is a cost of each trade, whatever the speed.',
+      },
+    },
+    {
+      title: 'Styles are not boxes',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Nobody has to be one style forever. The same person can hold a long position for months and make a quick trade on a quiet afternoon. What matters is that each trade has a plan that fits its speed: how long you expect to hold, what it costs and what you do if news lands. Decide before you click, not while the price is moving.',
+    },
+  ],
+  // Your call, after the last card: the busy trader who must earn more
+  moment: {
+    context:
+      'Zoe makes forty small trades a day. Lena makes two trades a month. Zoe says: “I trade the most, so I must earn the most.” (Made-up traders, no real results.)',
+    question: 'What is the honest answer?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Zoe earns more, because every trade is another chance',
+      'Lena earns more, because slow always beats fast',
+      'Not by itself: every trade pays fees, and no speed promises a result',
+    ],
+    correct: 2,
+    explain:
+      'More trades means more fees to cover before any profit, as Lessons 13 and 19 showed. It does not mean more profit. A slow style has fewer fees but more time with news you cannot watch. Neither speed promises a result. The one that fits is the one you can follow with a plan.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of a trade you might make. How long would you hold it, and what would the fees and the news risk be at that speed?',
+  canDo: [],
+  recap: {
+    title: 'Four speeds of trading',
+    points: [
+      { text: 'There are four speeds, set by how long you hold.' },
+      { text: 'Faster means more trades and more fees.' },
+      { text: 'Slower means more time with news you cannot watch.' },
+      { text: 'A style is a choice, not a label.' },
+    ],
+    highlight: {
+      text: 'You can now tell the four speeds apart, and name what each one costs and risks. Next up: Lesson 27.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 27 — Which speed fits your life? (chapter 8, 2026-12-19) ─────────
+// Fact-checked text note 96 (outline notes 61 with the changes of note 62). Lena (a nurse, calm) and Zoe
+// (designs apps, active) are Lesson 4's; all figures are made up. Owns fit by hours, nerves, money and
+// tools, and the one sum: a 2% gain on $500 and on $5,000. No practice offer (note 62): card 13 sends the
+// learner to Lesson 13's buy in text only. The spot fee is the engine's 0.1% (`FEE_RATES`).
+
+const lessonStyleFit: Lesson = {
+  id: 'lesson-style-fit',
+  number: 27,
+  title: 'Which speed fits your life?',
+  stage: 'Trading styles and planning',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekFit',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'How many hours each speed needs',
+        'How you handle watching a position',
+        'How a percent turns into dollars',
+        'How to test a speed on paper',
+      ],
+    },
+    {
+      title: 'Two weeks on one page',
+      art: 'weekGrids',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Lena and Zoe each lay their own blank week on one page. Lena marks her shifts, sleep and family time. Zoe marks her work and her evenings out. What is left is different. Lena finds a few small gaps, Zoe long blocks on most mornings. Before anyone picks a trading speed, the week has already decided what is possible.',
+    },
+    {
+      title: 'Hours you can really give',
+      art: 'weekGrids',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Count the hours you can give without strain, not the hours you hope for. A focus block is time at the screen with nobody interrupting you. A check-in is a short look, then back to your day. Scalping and day trading are the fast speeds; swing and position are the slow ones (Lesson 26). Fast speeds ask for focus blocks. Slow speeds fit check-ins, but the trade stays open overnight, so news can land while you are away.',
+    },
+    {
+      title: 'Which speed fits short looks?',
+      quiz: {
+        question:
+          'After a long shift, Lena has about twenty minutes a day, in short looks of a few minutes between other tasks. Which style fits her hours best?',
+        options: [
+          'Scalping, with many quick trades through the evening',
+          'Day trading, watching the screen for hours',
+          'A swing or position style, with a plan made in advance and a short look each evening',
+          'Any speed, because she can watch on her phone',
+        ],
+        correct: 2,
+        explain:
+          'Her free time is a set of short check-ins, not a focus block. Scalping and day trading ask for long, steady time at the screen, and watching on a phone does not make a focus block. A slower speed leans on a plan made earlier, a short look, then waiting. It still holds through the night, so she needs a plan for news while she is away. This is a fit of hours, not a promise of results.',
+      },
+    },
+    {
+      title: 'Think of it as a pot on the stove',
+      art: 'pot',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'How big a swing you can sit through, and still follow your plan, is your [[risk tolerance|risk-tolerance]]. It differs from person to person, and each speed asks for some.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a pot on the stove. A simmer needs a glance now and then. A fast boil needs you at the pot, stirring. Where it stops matching: you can turn a stove down, but not the market, and a pot never costs money.',
+      },
+    },
+    {
+      title: 'The price moves 2% in an hour',
+      quiz: {
+        question:
+          'A coin you hold falls 2% in one hour, and your plan has not changed. Which reaction does a faster speed need, again and again?',
+        options: [
+          'Look at the plan, check the stop is where you set it, and change nothing unless the plan says so',
+          'Sell at once so the worry stops',
+          'Double the size to win it back',
+          'Stop looking at the screen for a week',
+        ],
+        correct: 0,
+        explain:
+          'A fast speed means watching moves like this live, hour after hour. What it asks for is a calm, plan-led reaction, and that is a skill you can practise, not a personality label. Selling in a hurry or doubling down is acting on the feeling, not on the plan. This says nothing about whether a faster speed pays: it only says what it needs.',
+      },
+    },
+    {
+      title: 'Math: the same goal on two account sizes',
+      art: 'twoAccounts',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Lena has $500, Zoe has $5,000, both made up. Your [[account size|account-size]] is the money you have to trade with. Each pictures a 2% gain on it. Percent first, dollars second.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Gain on $500', sum: '500 × 2 ÷ 100 = 10' },
+          { label: 'Gain on $5,000', sum: '5,000 × 2 ÷ 100 = 100' },
+          { label: 'How many times more', sum: '100 ÷ 10 = 10' },
+        ],
+        answer:
+          'The same 2% is **$10** on $500 and **$100** on $5,000: the same percent, ten times the dollars. Fees are a percent too, so in dollars they grow the same way.',
+      },
+    },
+    {
+      title: 'A small account and big hopes',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A small account makes a big hope loud. On $500 a 2% gain is $10, and some people make the trade bigger than their rule allows. Lesson 17’s rule stands at any size: decide the [[risk per trade|risk-per-trade]] first, then size from the stop. Fees follow the same rule. Our spot fee is 0.1% on each buy or sell: $0.50 on a $500 trade, $5 on a $5,000 one. The dollars change, the percent does not.',
+    },
+    {
+      title: 'The goal does not set your risk',
+      quiz: {
+        question:
+          'A person has $300 and wants to earn $300 a month. What does the goal change about how much they risk on one trade?',
+        options: [
+          'Raise the risk until the goal looks reachable',
+          'Nothing: the risk per trade still follows the rule, and a smaller goal fits',
+          'Move to a faster speed to fit more trades in',
+          'Drop the stop-loss so a trade can run to the goal',
+        ],
+        correct: 1,
+        explain:
+          '$300 a month on a $300 account is the whole account every month: 300 ÷ 300 = 1. A goal is a wish about the result, and risk is a limit on the loss. The size rule from Lesson 17 does not read the goal. More trades also mean more fees, and a missing stop leaves no limit at all.',
+      },
+    },
+    {
+      title: 'What each speed needs on your desk',
+      art: 'desk',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Each speed asks for tools. Faster speeds want a steady connection, a chart you can read at a glance, and time with no interruptions. Slower speeds can live on a phone and an alarm you set yourself for your own check-in. Our app works on a phone too. Tools are the limit easiest to fix: a better screen is a purchase, not a change of life.',
+    },
+    {
+      title: 'Match: person and fitting speed',
+      quiz: {
+        format: 'match',
+        question: 'Match each person to the speed that fits their hours and nerves best.',
+        pairs: [
+          {
+            term: 'Twenty minutes each evening, happy to hold for a few days',
+            meaning: 'Swing trading',
+          },
+          {
+            term: 'A free morning every day, wants no trade open by night',
+            meaning: 'Day trading',
+          },
+          { term: 'Two quick looks a day, happy to wait for months', meaning: 'Position trading' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Each pair lines up hours, nerves and the time held. A short evening check fits a hold of days. A free morning and a wish to be flat by night fit trades opened and closed in one day. Two glances a day fit a hold of months. These are fits, not boxes: one person can mix, and a fit can change.',
+      },
+    },
+    {
+      title: 'What you will keep doing',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A style you dislike is a style you drop. Ask what you would still study next month on an ordinary dull day: charts all evening, one short weekly review, or a slow read about a coin? Enjoying the work is not a luxury. A speed you quit after a week teaches you little, however well it fits on paper.',
+    },
+    {
+      title: 'Test a speed on paper first',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Before you commit your time, try a speed with practice money. Lesson 13 had you place a small practice buy. The same buy works here: keep it as long as your speed would, then sell it. The Journal tab keeps a line for each fill (Lesson 28 shows it). Add one of your own: what you did, what you felt, what the clock cost you. A calm practice week does not promise a calm real one.',
+    },
+    {
+      title: 'Which limit is hard to move?',
+      quiz: {
+        question:
+          'Lena wants a faster speed. Which of her limits can she not change this week by buying, learning or choosing?',
+        options: [
+          'The size of her screen',
+          'What she knows about charts',
+          'How much money she has to trade with',
+          'The number of free hours in her week',
+        ],
+        correct: 3,
+        explain:
+          'A week has 168 hours, and shifts, sleep and family fill most of Lena’s. A new screen is a purchase, knowledge grows with study, and money can be added. Free hours cannot be bought, so they set the speed first.',
+      },
+    },
+    {
+      title: 'Your life changes, so can your style',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A new job, a baby, an exam month: free hours move, and the speed that fit last spring may not fit now. Look at the choice again when something big changes, and now and then when nothing has. Moving to a slower speed is not a failure. It is the fit moving. Lena and Zoe may even swap places one day.',
+    },
+    {
+      title: 'Four questions to ask yourself',
+      art: 'fourQuestions',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Four questions give you a profile. Hours: how many can I give, in blocks or check-ins? Nerves: how do I feel when a 2% move goes against me? Money: how big is my account, and what loss can I accept per trade? Tools: what is in front of me? Four honest answers point to a speed. They do not promise a result.',
+    },
+  ],
+  // Your call, after the last card: the video that quit a job
+  moment: {
+    context:
+      'A made-up video says: “I quit my job and now I scalp full time.” It shows a calm trader and a large account. (No real channel, no real person.)',
+    question: 'What do you take from it?',
+    presenter: { who: 'tick', mood: 'thinking' },
+    options: [
+      'Copy the speed in the video',
+      'Judge a speed by your own hours, nerves and money, and promise yourself no result',
+      'Trust it, because the video shows real money',
+    ],
+    correct: 1,
+    explain:
+      'A video shows one person’s week, not yours. It may show the best days, and it cannot show the hours, nerves and money you have. Your four answers pick the speed. No speed comes with a promise of income, and fast trading costs fees on every trade.',
+  },
+  checks: [],
+  notePrompt:
+    'Which speed fits my week? Write your free hours, how you feel about a 2% drop, and the speed you would test on paper first.',
+  canDo: [],
+  recap: {
+    title: 'Which speed fits your life?',
+    points: [
+      { text: 'Your hours, nerves and money pick the speed.' },
+      { text: 'Think percent first, dollars second.' },
+      { text: 'A goal never sets how much you risk.' },
+      { text: 'Try a speed on paper, then choose.' },
+    ],
+    highlight: {
+      text: 'You can now check a speed against your own week. Next up: Lesson 28.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 28 — Plan the trade, then trade the plan (chapter 8, 2026-12-19) ─
+// Fact-checked text note 97 (outline notes 61 with the changes of note 62). Owns the routine around the plan:
+// the checklist, the review after the close, patterns and small samples. The plan's parts are Lesson 22's,
+// size is Lesson 17's, the market-first look is Lesson 18's: callbacks only, no sum card. LINK at the made-up
+// 15.00 (Zoe is the learner of Lessons 21 to 23). No practice offer: card 14 says "write your own plan, as Lesson 22 showed"
+// in text only (that lesson has no practice offer). The Journal tab picture is drawn, not a screenshot.
+
+const lessonTradePlan: Lesson = {
+  id: 'lesson-trade-plan',
+  number: 28,
+  title: 'Plan the trade, then trade the plan',
+  stage: 'Trading styles and planning',
+  minutes: 8,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekTradePlan',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What goes into a trade plan',
+        'What you ask before the click',
+        'How to review a trade you took',
+        'Why a few trades prove little',
+      ],
+    },
+    {
+      title: 'Two trades, one result',
+      art: 'twoReceipts',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Mia and Leo each buy LINK at a made-up price of 15.00, and each lose about $10. Mia wrote an entry, a stop, a target and a size before she clicked, and her stop was hit at the price she had written. Leo bought on a feeling, had no stop, and sold in a hurry. The two trade records look alike. Only Mia can say what went as planned and what to change next time.',
+    },
+    {
+      title: 'The plan and the checklist',
+      art: 'tradePlanCard',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A [[trade plan|trade-plan]] is a short note, written before you click: the entry, the stop, the target and the size. A [[pre-trade checklist|pre-trade-checklist]] is five yes-or-no questions you answer first. Did I look at the bigger picture (Lesson 18)? Is my entry set? Is my stop set? Is my size from the loss I accept? Is my target set? One “no” means wait.',
+    },
+    {
+      title: 'Match: plan part and its question',
+      quiz: {
+        format: 'match',
+        question: 'Each part of a plan answers one question. Match them.',
+        pairs: [
+          { term: 'Entry', meaning: 'Where do I buy?' },
+          { term: 'Stop', meaning: 'Which price proves me wrong?' },
+          { term: 'Target', meaning: 'Where do I take a profit?' },
+          { term: 'Size', meaning: 'How much do I put in?' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The entry is where you get in. The stop is the price where the idea has failed, so you leave. The target is where you take a gain. The size is the amount, and it comes from the loss you accept and the stop distance (Lesson 17).',
+      },
+    },
+    {
+      title: 'Think of it as a pre-flight check',
+      art: 'checklist',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A checklist is short, and you read it in the same order every time, before the click.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a pilot’s pre-flight check. The pilot reads the same list before every takeoff, even on the thousandth flight, so a small thing is not missed. Where it stops matching: a check cannot change the weather. Your checklist cannot change the market. It only shows whether you have done your part.',
+      },
+    },
+    {
+      title: 'Which answer says “do not trade”?',
+      quiz: {
+        question:
+          'Zoe’s checklist for a LINK buy: bigger picture looked at, yes. Entry 15.00, yes. Target 16.50, yes. Size from her loss, yes. Stop price: none yet. What does the list say?',
+        options: [
+          'Place a small order now and add a stop later',
+          'Do not place it yet: the stop is missing',
+          'Place it, because four of five answers are yes',
+          'Place it, because the target is set',
+        ],
+        correct: 1,
+        explain:
+          'One “no” means wait, and here the “no” is the stop. A stop is where you decided the idea has failed, so without it you have not chosen where the loss ends. Four out of five is not a pass. “Small now, stop later” skips the list: the point is to answer it before the click, not after.',
+      },
+    },
+    {
+      title: 'The order of things',
+      quiz: {
+        format: 'order',
+        question: 'Zoe prepares one trade. Drag the steps into the order she does them.',
+        steps: [
+          'Look at the bigger picture',
+          'Write the entry and the stop',
+          'Size it from the loss she accepts',
+          'Set the target',
+          'Place the order with its stop',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Looking comes first, because the plan answers what you see. The entry comes first among the parts, because the stop is measured from it. The stop sets the size (Lesson 17): size is the loss you accept divided by the stop distance. The target is then weighed against the stop and the amount (Lesson 22). The order is last: nothing is placed until every part is set.',
+      },
+    },
+    {
+      title: 'The Journal tab holds your plan',
+      art: 'journalTab',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Open the bottom panel under the chart and pick the Journal tab. It lists your lines, newest first. Click the pencil in the header (with an empty journal, the Add a note link), type your plan, press Enter. A line you wrote can be edited with the pencil that shows when you point at its row. Lines the app adds itself, when an order fills or a trade closes, cannot be edited. Write your plan here before the order.',
+    },
+    {
+      title: 'After the close: review',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Right after a trade closes, take a minute. Open your note and compare it with what happened. Did you enter where you wrote? Was the stop where you wrote it? Was the size the one you planned? Then add one line to your [[trade journal|trade-journal]], the Journal tab or any notebook: what you did, not only how much you made or lost. A loss that followed the plan is a trade done right; a win that broke it is not.',
+    },
+    {
+      title: 'The win that broke the plan',
+      quiz: {
+        question:
+          'Zoe’s plan said to buy LINK only under 14.90. The price ran, she bought at 15.30 instead, and the trade closed with a gain. How does she score it?',
+        options: [
+          'A good trade, because it made money',
+          'A bad trade, because only losses count',
+          'A win, but it broke the plan',
+          'Nothing to review, a win is a win',
+        ],
+        correct: 2,
+        explain:
+          'A result and a process are two things. The plan said under 14.90, and she bought above it, so the process broke even though the money came. Her stop and size were also worked out from 14.90, so they no longer fit. Score the plan first, and the result second.',
+      },
+    },
+    {
+      title: 'Find the pattern in your own records',
+      art: 'journalPattern',
+      presenter: { who: 'tock', mood: 'curious', pose: 'point' },
+      text: 'Once a week, read your last journal lines in one go. Look for what repeats in what you did, not in what the coin did. Do you buy above the price you wrote? Do you skip the stop after a loss? Do you plan well on calm days and not on busy ones? A pattern is only a hint. A few lines can repeat by chance, so a hint needs more trades before you lean on it.',
+    },
+    {
+      title: 'What can five trades tell you?',
+      quiz: {
+        format: 'pick',
+        question:
+          'Sam lost on five Mondays in a row and says “Monday trades lose, so I will skip Mondays.” Which three statements are true? Pick three.',
+        tiles: [
+          {
+            label: 'Five trades are too few to show that Mondays really differ',
+            icon: 'eye',
+            right: true,
+          },
+          { label: 'Mondays are unlucky, so skip them for good', icon: 'moon', right: false },
+          { label: 'Chance alone could produce five losses in a row', icon: 'repeat', right: true },
+          { label: 'Five trades are plenty to be sure', icon: 'certificate', right: false },
+          { label: 'The next five will go the same way', icon: 'road', right: false },
+          { label: 'More trades could change the picture', icon: 'pie', right: true },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Five trades can hint, not prove. Chance can give a run of losses, and a few more trades could change the picture, so the three honest tiles stay open. The others treat a hint as a fact, or guess the future. Ten trades is still few. Keep recording, and let the notes pile up before you change a habit.',
+      },
+    },
+    {
+      title: 'Keep it small, keep it going',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'A routine you keep is worth more than a big system you drop in a week. Keep three small things. Before the click: a few lines of plan and five questions. After the close: one line of review. Once a week: one read of the pattern. That is a few minutes a trade, and it gives you records, not results. A routine helps you notice what you do. It does not promise a gain.',
+    },
+  ],
+  // Your call, after the last card: the perfect setup
+  moment: {
+    context:
+      'Zoe watches LINK at a made-up 15.00, right where she hoped it would be. It looks perfect, and writing the plan feels like a waste of time.',
+    question: 'What does she do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Write the plan first, even a short one',
+      'Skip the plan this once: the setup is exactly the one on my list',
+      'Buy a small amount now and write the plan after',
+    ],
+    correct: 0,
+    explain:
+      'If the setup is as good as it looks, it will still be there after a minute of writing. If it has gone, she only missed a trade. A trade with no stop can cost money. Feeling sure is a reason to write the plan, not to skip it. Write your own plan the same way, as Lesson 22 showed.',
+  },
+  checks: [],
+  notePrompt: 'What is the first line of my plan?',
+  canDo: [],
+  recap: {
+    title: 'Plan the trade, then trade the plan',
+    points: [
+      { text: 'A plan has an entry, a stop, a target and a size.' },
+      { text: 'Ask your questions before the click.' },
+      { text: 'Judge a trade by the plan, not the result.' },
+      { text: 'A few trades prove little, so keep recording.' },
+    ],
+    highlight: {
+      text: 'You can now write a plan, check it before the click and review it after. Next up: the chapter checkpoint.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -6858,6 +7554,9 @@ export const LESSONS: readonly Lesson[] = [
   lessonTotalExposure,
   lessonVolatilitySizing,
   lessonSpreadRisk,
+  lessonTradingSpeeds,
+  lessonStyleFit,
+  lessonTradePlan,
 ];
 
 export function getLesson(id: LessonId): Lesson {

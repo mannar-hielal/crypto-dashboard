@@ -186,6 +186,21 @@ const ARTS: LessonArtId[] = [
   'mixBars',
   'driftPie',
   'peekSpreadRisk',
+  'fourWindows',
+  'fares',
+  'peekSpeeds',
+  'weekGrids',
+  'pot',
+  'twoAccounts',
+  'desk',
+  'fourQuestions',
+  'peekFit',
+  'twoReceipts',
+  'tradePlanCard',
+  'checklist',
+  'journalTab',
+  'journalPattern',
+  'peekTradePlan',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -354,6 +369,21 @@ const TELLING: LessonArtId[] = [
   'mixBars',
   'driftPie',
   'peekSpreadRisk',
+  'fourWindows',
+  'fares',
+  'peekSpeeds',
+  'weekGrids',
+  'pot',
+  'twoAccounts',
+  'desk',
+  'fourQuestions',
+  'peekFit',
+  'twoReceipts',
+  'tradePlanCard',
+  'checklist',
+  'journalTab',
+  'journalPattern',
+  'peekTradePlan',
 ];
 
 describe('the guides', () => {
@@ -556,6 +586,9 @@ describe('LessonArt', () => {
       'peekExposure',
       'peekWildCoins',
       'peekSpreadRisk',
+      'peekSpeeds',
+      'peekFit',
+      'peekTradePlan',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -700,6 +733,39 @@ describe('LessonArt', () => {
     expect(words('driftPie')).toMatch(
       /before: \$1,000.*50%.*30%.*20%.*after: \$1,300.*\$500.*\$600.*\$200.*about 46%/
     );
+    // Lesson 26: one coin through four clocks, and the bus fares
+    expect(words('fourWindows')).toMatch(
+      /one coin, four clocks.*Months.*position.*Days.*swing.*Hours.*day.*Minutes.*scalp.*the clock sets the style/
+    );
+    expect(words('fares')).toMatch(
+      /many rides a day: many tickets.*2 rides a week: 2 tickets.*like a ticket/
+    );
+    // Lesson 27: two weeks, a pot, the same 2% on two accounts, a desk, four questions
+    expect(words('weekGrids')).toMatch(
+      /Lena.s week.*a few small gaps.*Zoe.s week.*long blocks, most mornings.*dark: busy.*amber: free.*the week decides/
+    );
+    expect(words('pot')).toMatch(
+      /simmer.*a glance now and then.*fast boil.*you at the pot, stirring/
+    );
+    expect(words('twoAccounts')).toMatch(
+      /the same 2% gain.*on \$500.*\$10.*on \$5,000.*\$100.*ten times the dollars/
+    );
+    expect(words('desk')).toMatch(
+      /faster speeds.*steady link.*slower speeds.*an alarm you set.*easiest limit to fix/
+    );
+    expect(words('fourQuestions')).toMatch(
+      /Hours.*Nerves.*Money.*Tools.*four answers point to a speed/
+    );
+    // Lesson 28: two receipts, the plan card, the checklist, the Journal tab, a pattern
+    expect(words('twoReceipts')).toMatch(
+      /Mia.*entry 15.00.*lost about \$10.*Leo.*no stop.*lost about \$10.*only Mia can say/
+    );
+    expect(words('tradePlanCard')).toMatch(/trade plan.*Entry.*Stop.*Target.*Size/);
+    expect(words('checklist')).toMatch(
+      /bigger picture looked at.*entry set.*stop set.*target set.*size.*one no means wait/
+    );
+    expect(words('journalTab')).toMatch(/Journal.*Time.*Text.*my plan.*newest line first/);
+    expect(words('journalPattern')).toMatch(/bought above my price.*read what repeats/);
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it
