@@ -31,6 +31,7 @@ import {
 } from '@/lib/tradeLines';
 import { createOrderLineMarkers, pickMarkerIds } from '@/lib/orderLineMarker';
 import { useTourStore } from '@/guide/tourStore';
+import { isNameYourPriceTour } from '@/guide/tours';
 
 const LINE_STYLE: Record<TradeLineStyle, LineStyle> = {
   solid: LineStyle.Solid,
@@ -200,7 +201,16 @@ export function useTradeLines({
         if (spec.drag) anyDraggable = true;
         if (spec.drag?.kind === 'orderPrice') allIds.push(spec.drag.orderId);
       }
-      marked = new Set(pickMarkerIds(allIds, useTourStore.getState().tourOrder?.id ?? null));
+      // Only while the Name your price tour runs, and only on the active pane: the anchor key is the
+      // order id, so a second pane on the same symbol would duplicate it (the first in DOM order wins)
+      const markersWanted =
+        // (the e2e build, VITE_E2E, always has them: its scenario drags the line with no tour running)
+        (isNameYourPriceTour(useTourStore.getState().activeId) ||
+          import.meta.env.VITE_E2E === '1') &&
+        useLayoutStore.getState().activePane === paneIndex;
+      marked = new Set(
+        markersWanted ? pickMarkerIds(allIds, useTourStore.getState().tourOrder?.id ?? null) : []
+      );
       for (const id of markers.ids()) if (!marked.has(id)) markers.remove(id);
       placeMarkers();
       // 🔐 A chart a finger can drag a line on must not scroll the page under it: only CSS
@@ -299,7 +309,7 @@ export function useTradeLines({
       useLayoutStore.subscribe(sync),
       // The tour's order is always marked, however many older ones rest
       useTourStore.subscribe((s, prev) => {
-        if (s.tourOrder?.id !== prev.tourOrder?.id) sync();
+        if (s.tourOrder?.id !== prev.tourOrder?.id || s.activeId !== prev.activeId) sync();
       }),
       paneStores[paneIndex].subscribe((s, prev) => {
         if (s.markPrice !== prev.markPrice) sync();

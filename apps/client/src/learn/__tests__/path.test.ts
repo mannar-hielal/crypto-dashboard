@@ -48,7 +48,7 @@ describe('pathState', () => {
       'open',
     ]);
     expect(view.chapters[0].done).toBe(1);
-    expect(view.percent).toBe(5);
+    expect(view.percent).toBe(4);
   });
 
   it('should let a tour skipped on a phone stop blocking the path, without counting it as done', () => {
@@ -67,7 +67,7 @@ describe('pathState', () => {
       'current',
       'open',
     ]);
-    expect(view.percent).toBe(14);
+    expect(view.percent).toBe(11);
   });
 
   it('should keep Sell locked until Buy is done, then make it the next step (owner 2026-11-17)', () => {
@@ -124,7 +124,7 @@ describe('pathState', () => {
     expect(view.chapters[0].done).toBe(1);
     // Passing the checkpoint opens chapter 2: its first lesson is the next step (owner 2026-11-19)
     expect(view.current).toBe('lesson:lesson-coins');
-    expect(view.percent).toBe(5);
+    expect(view.percent).toBe(4);
   });
 
   it('should keep a chapter that is coming soon inert', () => {
@@ -191,6 +191,29 @@ describe('pathState', () => {
     expect(three.locked).toBe(false);
     // Nothing in it is still to write
     expect((three.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
+  });
+
+  it('should open chapter 4 on chapter 3’s checkpoint, with Lessons 15 to 18 and its checkpoint built (2026-12-19)', () => {
+    const locked = pathState({
+      ...empty(),
+      checkpoints: { 'checkpoint-ch1': true, 'checkpoint-ch2': true },
+    }).chapters[3];
+    expect(locked.locked).toBe(true);
+    const view = pathState({
+      ...empty(),
+      checkpoints: { 'checkpoint-ch1': true, 'checkpoint-ch2': true, 'checkpoint-ch3': true },
+    });
+    const four = view.chapters[3];
+    expect(four.chapter).toMatchObject({ title: 'Avoiding beginner traps', tone: 'purple' });
+    expect(four.nodes.map((n) => n.key)).toEqual([
+      'lesson:lesson-hype-trap',
+      'lesson:lesson-too-many-coins',
+      'lesson:lesson-position-size',
+      'lesson:lesson-bigger-picture',
+      'checkpoint:checkpoint-ch4',
+    ]);
+    expect(four.locked).toBe(false);
+    expect((four.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
   });
 
   it('should count a chapter’s unwritten stops after its built ones, for the zig-zag', () => {
@@ -264,7 +287,10 @@ describe('the map', () => {
       // A chapter built lesson by lesson ends on its checkpoint among the titles still to write
       // (chapter 3 has its checkpoint built while its practice stop is still a title to write)
       const stops: { kind: string }[] = [...c.nodes, ...(c.soon ?? [])];
-      expect(c.nodes.at(-1)?.kind).toBe('checkpoint');
+      // Built last, so it closes `nodes`; still to write, so it closes `soon`
+      expect((c.soon ?? []).length > 0 ? c.soon!.at(-1)?.kind : c.nodes.at(-1)?.kind).toBe(
+        'checkpoint'
+      );
       expect(stops.filter((n) => n.kind === 'checkpoint')).toHaveLength(1);
     }
   });

@@ -10,7 +10,12 @@ import { FREE, type Entitlement } from './access';
 import type { LessonId, LessonQuestion } from '@/guide/lessons';
 import type { TourId } from '@/guide/tours';
 
-export const CHECKPOINT_IDS = ['checkpoint-ch1', 'checkpoint-ch2', 'checkpoint-ch3'] as const;
+export const CHECKPOINT_IDS = [
+  'checkpoint-ch1',
+  'checkpoint-ch2',
+  'checkpoint-ch3',
+  'checkpoint-ch4',
+] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
 export function isCheckpointId(value: string): value is CheckpointId {
@@ -446,7 +451,157 @@ const checkpointCh3: Checkpoint = {
   ],
 };
 
-export const CHECKPOINTS: readonly Checkpoint[] = [checkpointCh1, checkpointCh2, checkpointCh3];
+// Chapter 4's checkpoint (owner 2026-12-19, note 98 of the topic notes, fact checked): ten
+// multiple-choice questions across Lessons 15 to 18, our own situations (Zoe, a made-up token, a
+// $3,000 account); pass at eight, as the others. Each question stands alone.
+const checkpointCh4: Checkpoint = {
+  id: 'checkpoint-ch4',
+  title: 'Checkpoint: beginner traps',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'A new token’s team uses only cartoon pictures and nicknames, and its “app” says “Launching soon”. Which two checks does it fail?',
+      options: [
+        'What it does, and who holds the coins',
+        'Whether the pool is locked, and how they treat questions',
+        'Who is behind it, and whether it works today',
+        'None: a website and a nickname are enough',
+      ],
+      correct: 2,
+      explain:
+        'Nobody can be named or looked up, and nothing can be used today. A website is only a page, and a name alone is not proof.',
+      taughtIn: { kind: 'lesson', id: 'lesson-hype-trap' },
+    },
+    {
+      question: 'In a pump-and-dump, what usually happens to the people who buy late?',
+      options: [
+        'The group sells its coins to them, and they are left with the loss',
+        'They gain most, because they join a rising price',
+        'They are paid back when the price falls',
+        'Nothing: the price returns to where it started',
+      ],
+      correct: 0,
+      explain:
+        'A group buys quietly, spreads buzz, then sells into the newcomers, so the group usually gains and the latecomers pay.',
+      taughtIn: { kind: 'lesson', id: 'lesson-hype-trap' },
+    },
+    {
+      question:
+        'A new token’s creators say its pool is locked until next year. What does a lock do?',
+      options: [
+        'It guarantees the price will not fall',
+        'It stops the creators pulling their share out of the pool until the date, and nothing more',
+        'It stops insiders selling their own coins',
+        'It proves the team is real',
+      ],
+      correct: 1,
+      explain:
+        'A lock blocks one trick only. Insiders can still sell their own coins, and “locked” can be a false claim, so check the lock yourself. Passing a check is a sign, not proof.',
+      taughtIn: { kind: 'lesson', id: 'lesson-hype-trap' },
+    },
+    {
+      question: 'Zoe follows ten coins every day. Which is a real cost?',
+      options: [
+        'The exchange charges a fee for each coin on her watchlist',
+        'Her account locks after ten coins',
+        'Her coins stop moving when she looks away',
+        'She misses moves and understands each coin less',
+      ],
+      correct: 3,
+      explain:
+        'Attention is the cost: missed moves, hurried sales and less understanding of each coin. Watching is free, and the market keeps moving whether you look or not.',
+      taughtIn: { kind: 'lesson', id: 'lesson-too-many-coins' },
+    },
+    {
+      question:
+        'Zoe holds eight different coins. Then the whole market falls for a week. What is most likely?',
+      options: [
+        'Only one falls, because they are different',
+        'Seven fall and one rises, to balance them out',
+        'Many of the eight fall at about the same time',
+        'None fall, because she spread her money',
+      ],
+      correct: 2,
+      explain:
+        'Coins often move together, so a market-wide fall tends to pull many down at once, not always by the same amount. Spreading helps against one coin failing, much less against a fall of the whole market.',
+      taughtIn: { kind: 'lesson', id: 'lesson-too-many-coins' },
+    },
+    {
+      question: 'What is the main danger of putting your whole account into one trade?',
+      options: [
+        'One bad fall can take most or all of it, leaving nothing to try again with',
+        'The fee grows past 0.1%',
+        'You cannot set an exit',
+        'The exchange refuses the order',
+      ],
+      correct: 0,
+      explain:
+        'A small fall hurts a lot, a big fall takes most, and a coin that goes to zero takes all. A trader still in the game can learn from a loss. A bigger trade does not raise the 0.1% rate.',
+      taughtIn: { kind: 'lesson', id: 'lesson-position-size' },
+    },
+    {
+      question:
+        'Your account is $3,000, your risk is 2% and your stop is 5% below your entry. What position size fits?',
+      options: ['$60', '$1,200', '$150', '$3,000'],
+      correct: 1,
+      explain:
+        '2% of $3,000 is $60, the risk. Size is the risk divided by the stop distance: 60 ÷ 0.05 = 1,200. $60 is the risk, not the size. $150 is 5% of the account, a mix-up of two numbers. $3,000 is the whole account.',
+      taughtIn: { kind: 'lesson', id: 'lesson-position-size' },
+    },
+    {
+      question:
+        'You bought at 100 and set a stop at 95. The price falls fast through 95. What can happen?',
+      options: [
+        'It always sells at exactly 95',
+        'It is cancelled because the price moved too fast',
+        'It sells at a higher price than 95',
+        'It sells for you, and can fill a little worse than 95',
+      ],
+      correct: 3,
+      explain:
+        'A stop-loss sells for you when the price reaches your level, but it can fill a little worse than that level. Leave room for it, and for the fees that come on top.',
+      taughtIn: { kind: 'lesson', id: 'lesson-position-size' },
+    },
+    {
+      question:
+        'On the same days Bitcoin closed about 11% lower and Solana about 24% lower. What does seeing both charts tell you?',
+      options: [
+        'Only Solana has a problem',
+        'Bitcoin caused the fall in Solana',
+        'The market fell, and the smaller coin fell about twice as far',
+        'Solana will rise next',
+      ],
+      correct: 2,
+      explain:
+        'Both fell over the same days, so the move was bigger than one coin, and the smaller coin swung harder. A look at the market first can stop you blaming, or selling, the wrong thing. It says nothing about the next move.',
+      taughtIn: { kind: 'lesson', id: 'lesson-bigger-picture' },
+    },
+    {
+      question:
+        'A headline says a regulator has just approved something big, and your friends are buying. What is the best first step?',
+      options: [
+        'Buy a little now, before it rises more',
+        'Pause, then check who posted it and find a second source you reach yourself',
+        'Ask the person who posted it if it is true',
+        'Sell what you hold, in case it is bad news',
+      ],
+      correct: 1,
+      explain:
+        'A hurry is how a false story wins, so pause first. Who posted it only rules out copies: a real account can be hacked. A second source you reach yourself comes before you decide with your plan. The poster gains if you act.',
+      taughtIn: { kind: 'lesson', id: 'lesson-bigger-picture' },
+    },
+  ],
+};
+
+export const CHECKPOINTS: readonly Checkpoint[] = [
+  checkpointCh1,
+  checkpointCh2,
+  checkpointCh3,
+  checkpointCh4,
+];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {
   const checkpoint = CHECKPOINTS.find((c) => c.id === id);

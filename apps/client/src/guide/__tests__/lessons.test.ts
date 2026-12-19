@@ -232,7 +232,11 @@ describe('lessons', () => {
           lesson.id === 'lesson-first-buy' ||
           lesson.id === 'lesson-pairs' ||
           lesson.id === 'lesson-orders' ||
-          lesson.id === 'lesson-slippage'
+          lesson.id === 'lesson-slippage' ||
+          lesson.id === 'lesson-hype-trap' ||
+          lesson.id === 'lesson-too-many-coins' ||
+          lesson.id === 'lesson-position-size' ||
+          lesson.id === 'lesson-bigger-picture'
         ) {
           expect([lesson.tour, lesson.tryWidget, lesson.tryIntro]).toEqual([
             undefined,
@@ -284,7 +288,8 @@ describe('lessons', () => {
             ...lesson.cards.flatMap((c) => (c.quiz ? [c.quiz] : [])),
           ].flatMap((q) => (q.chart ? [q.chart] : [])),
         ];
-        for (const scene of scenes) {
+        // A scene with a chart beside it (Lesson 18) holds both to the same rules
+        for (const scene of scenes.flatMap((s) => (s.beside ? [s, s.beside] : [s]))) {
           const end = daySeconds(scene.end);
           const start = end - (scene.bars - 1) * 86_400;
           expect(scene.bars, scene.label).toBeGreaterThan(0);
@@ -332,6 +337,10 @@ describe('lessons', () => {
       ['lesson-order-book', 12, 'Two queues and a price'],
       ['lesson-orders', 13, 'Now, or at your price?'],
       ['lesson-slippage', 14, 'The price you saw, the price you got'],
+      ['lesson-hype-trap', 15, 'The coin everyone is talking about'],
+      ['lesson-too-many-coins', 16, 'Ten coins, no plan'],
+      ['lesson-position-size', 17, 'How much to put in'],
+      ['lesson-bigger-picture', 18, 'One chart is not the whole story'],
     ]);
   });
 
@@ -448,6 +457,14 @@ describe('lessons', () => {
       'Math: there and back',
       'Math: on an order book',
       'Math: the least you accept',
+      'What a late buyer loses',
+      'Fees follow the money, not the count',
+      'Same move, two sizes',
+      'A bad run',
+      'One percent of $1,000',
+      'Size from your risk',
+      'Fees come on top',
+      'Which fell more?',
     ]);
   });
 

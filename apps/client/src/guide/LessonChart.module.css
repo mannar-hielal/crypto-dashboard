@@ -14,3 +14,30 @@
 .tall {
   height: 240px;
 }
+
+/* Two charts side by side (Lesson 18, 2026-12-19): each takes half the picture slot's width */
+.pair {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 360px; /* the LessonArt picture's width */
+  margin: 0 auto;
+}
+
+.pairItem {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.half {
+  max-width: none;
+  margin: 0;
+}
+
+.pairName {
+  margin-top: 4px;
+  color: var(--color-brand-muted);
+  font-size: 13px; /* fontSize.xs11 */
+  text-align: center;
+}

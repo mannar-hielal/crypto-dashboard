@@ -538,12 +538,31 @@ describe('GuideOverlay', () => {
       render(<GuideOverlay />);
       await frame();
       fireEvent.click(submit);
+      usePaperStore.setState({
+        orders: [
+          { id: 'f1', category: 'spot', symbol: 'BTCUSDT', status: 'filled' } as HistoricalOrder,
+        ],
+      });
       amount.value = '';
       await waitFor(() => expect(screen.getByText(/It bought right away/)).toBeTruthy());
       expect(useTourStore.getState().tourOrder).toBeNull();
       fireEvent.click(screen.getByRole('button', { name: 'Start again' }));
       expect(useTourStore.getState().activeId).toBe('name-your-price');
       expect(useTourStore.getState().interrupt).toBeNull();
+    });
+
+    it('should not count a finish when the order is simply not found (no filled row)', async () => {
+      const amount = addControl('trade.amount', { tag: 'input', value: '100' });
+      const submit = addControl('trade.submit');
+      startAt('name-your-price', 4);
+      render(<GuideOverlay />);
+      await frame();
+      fireEvent.click(submit);
+      usePaperStore.setState({ orders: [] });
+      amount.value = '';
+      await waitFor(() => expect(screen.getByText(/could not see your order/)).toBeTruthy());
+      expect(useTourStore.getState().completed['name-your-price']).toBeUndefined();
+      expect(useTourStore.getState().finishes).toBe(0);
     });
 
     it('should ring the order’s own line, by its id, and not an older order’s', async () => {

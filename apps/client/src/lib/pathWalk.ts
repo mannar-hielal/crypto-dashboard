@@ -7,7 +7,7 @@
  */
 
 export type WalkKind = 'lesson' | 'practice' | 'checkpoint';
-export type WalkTone = 'purple' | 'green' | 'amber';
+export type WalkTone = 'purple' | 'green' | 'amber' | 'violet';
 
 export interface WalkStop {
   kind: WalkKind;
@@ -70,6 +70,19 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
       { kind: 'practice', title: 'Name your price' },
       { kind: 'lesson', title: 'The price you saw, the price you got' },
       { kind: 'checkpoint', title: 'Checkpoint: pairs, orders and prices' },
+    ],
+    soon: [],
+  },
+  {
+    number: 4,
+    title: 'Avoiding beginner traps',
+    tone: 'violet',
+    stops: [
+      { kind: 'lesson', title: 'The coin everyone is talking about' },
+      { kind: 'lesson', title: 'Ten coins, no plan' },
+      { kind: 'lesson', title: 'How much to put in' },
+      { kind: 'lesson', title: 'One chart is not the whole story' },
+      { kind: 'checkpoint', title: 'Checkpoint: beginner traps' },
     ],
     soon: [],
   },

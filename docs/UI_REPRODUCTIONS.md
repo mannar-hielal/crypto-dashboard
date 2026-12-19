@@ -715,6 +715,95 @@ Steps 1–6 are the scenario `spot-limit-name-your-price` (`apps/client/src/guid
 - M-8 An edit the server refuses (a buy dragged above the market fills it on Confirm) shows its message, or fills, and the tour
   does not advance on a refusal.
 
+### Learning path — Chapter 4, Lesson 15 "The coin everyone is talking about" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 3's checkpoints passed, on `http://localhost:5173`. No practice
+trade. Since 2026-12-19.
+
+1. Open the map → Expect chapter 4 **Avoiding beginner traps** in violet with dark text, "0 of 5 done", Lessons 15 and 16 open
+   and three stops "coming soon". [learn.card.start] it → Expect screen 1 of 22, **What you will learn**: a path of four stops
+   (Surge warning, Pump and dump, Six checks, Still no proof), Pulin pointing, four numbered lines.
+2. **Up ten times in a week** (SunCoin, "made-up example", no logo), **Rising is not value** (Berwyn's auction analogy),
+   **Pump-and-dump** (_pump-and-dump_ tappable; the plot in four beats).
+3. **Put the plot in order** (Drag and drop, six steps), **What a late buyer loses** (Pulin's five steps, 8.00 − 1.00 =
+   7.00 to 7.00 × 100 = 700%; the answer 87.5% lost and 700% to win back).
+4. **Pump-and-dump or rug pull?** (_rug pull_ tappable), **It has happened for real** (the 30 March 2026 indictment,
+   worded as an accusation; two have pleaded guilty), **Which trick is this?** → **A pump-and-dump**.
+5. **Check 1**, **Check 2**, **Check 3** (the six numbered tiles), **Which checks does it fail?** → **Checks 2 and 3**.
+6. **Check 4** (the bar with three wallets at 80%), **Check 5** (_liquidity pool_ tappable), **Check 6**, **Pick three
+   safer signs** (a product you can use today, a team you can check, coins spread across many wallets).
+7. **Checks do not prove safety** (_hindsight_ tappable), **Spot the trap** → **Run the checks first**, then **Your call**
+   → **An amount you could lose without harm**, the summary and the journal line.
+8. Phone (390 px): no sideways scroll; the pictures sit inside the picture box.
+9. Signed out, the landing page's path walk → Expect a fourth row under chapter 3 running right to left, its violet card
+   "Chapter 4 · 2 of 5 done" with no check, three locked stops, and "More chapters on the way" after them.
+
+### Learning path — Chapter 4, Lesson 16 "Ten coins, no plan" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 3's checkpoints and Lesson 15 done, on `http://localhost:5173`. No
+practice trade. Since 2026-12-19.
+
+1. Open the map → Expect Lesson 16 next in chapter 4. [learn.card.start] it → Expect screen 1 of 16, **What you will learn**: a
+   path of four stops (Split focus, Costs of trades, Spreading risk, A plan of three), Berwyn pointing.
+2. **Zoe's watchlist of ten** and **One week, two coins in focus** (ten letter tiles A to J, no logos; _volatility_ tappable),
+   **The panic sale** (_hindsight_ tappable).
+3. **Pick three real problems** (six tiles; the right ones: missed move, hurried sale, less time to understand a coin).
+4. **Fees follow the money, not the count** (Berwyn's five steps, 500 × 0.001 = 0.50 to 0.20 × 5 = 1.00; the answer says
+   about $1.00 for one coin and for five), **Costs you do not see**.
+5. **Match the habit and its cost** (four pairs), **Spreading, honestly** (_diversification_ tappable; Pulin's eggs analogy),
+   **Eight coins, one bad week** → **Many of the eight fall at about the same time**.
+6. **Fewer coins, understood**, **A plan of three lines**, **Plan before the click** (Drag and drop, four steps), then **Your
+   call** → **Stay with your plan**, the summary, and the journal line asking for three lines for a coin.
+7. Phone (390 px): no sideways scroll; the pictures sit inside the picture box.
+
+### Learning path — Chapter 4, Lesson 17 "How much to put in" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 3's checkpoints and Lessons 15 and 16 done, on
+`http://localhost:5173`. No practice trade. Since 2026-12-19.
+
+1. Open the map → Expect Lesson 17 next in chapter 4, with one stop and the checkpoint "coming soon" after it. [learn.card.start]
+   it → Expect screen 1 of 20, **What you will learn**: a path of four stops (Position size, Same move two sizes, Risk per
+   trade, Size from exit), Pulin pointing, four numbered lines.
+2. **One drop, two accounts** (a real Bitcoin chart of 1 to 14 November 2022 with $20,583 and $15,892 marked),
+   **Position size, plainly** (_position size_ tappable; Pulin's ladder analogy), **Same move, two sizes** (Berwyn's four steps,
+   20,583 − 15,892 = 4,691 to 2,000 × 0.228 ≈ 456; two bars, Lena's and Zoe's).
+3. **Check the size** → **$60 and $6**. **Too much: all in**. **A bad run** (Pulin's six steps, 100 × 0.9 = 90 to 100 ÷ 59.05
+   ≈ 1.69; six shrinking bars). **Pick the signs of too big** → the whole account with no exit, a single loss would cost
+   most of the account, keeps checking the price and loses sleep.
+4. **Too little, and borrowed size**, **Decide the loss first** (_risk per trade_ tappable; Berwyn's budget analogy),
+   **One percent of $1,000** (1,000 × 0.01 = 10), **Risk or size?** → **The most you accept to lose if the trade fails**.
+5. **Where the exit goes** (_stop-loss_ tappable; the dashed buy and stop lines; ends "Lesson 21 lets you place one"), **Size from your risk** (10 ÷ 0.05 = 200;
+   the answer says $200 and $10), **Wider stop, smaller size** (Match boxes, three pairs), **Which size?** → **$500**.
+6. **Fees come on top** (Berwyn's four steps; the answer says about $10.40), then **Your call** → **Keep the size the plan
+   gives you**, the summary and the journal line asking for the loss, the exit and the size of the next trade.
+7. The Fees card says to find **Exits**. In the order form of a spot buy, **Exits** holds a **Stop loss** field (the card's claim); its estimate leaves fees out.
+8. Phone (390 px): no sideways scroll; the pictures sit inside the picture box.
+9. Signed out, the landing page's path walk → Expect chapter 4's violet card "Chapter 4 · 3 of 5 done" with no check.
+
+### Learning path — Chapter 4, Lesson 18 "One chart is not the whole story" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 3's checkpoints and Lessons 15 to 17 done, on
+`http://localhost:5173`. No practice trade. Since 2026-12-19.
+
+1. Open the map → Expect Lesson 18 next in chapter 4, with only the checkpoint "coming soon" after it. [learn.card.start] it →
+   Expect screen 1 of 17, **What you will learn**: a path of four stops (Bigger picture, Fear and greed, Check a headline,
+   Lasting news), Berwyn pointing, four numbered lines.
+2. **Two charts, one week** → Expect two small charts side by side, Solana (left) and Bitcoin (right), each named under it, with
+   $232.39 and $177.58, and $124,662 and $110,631 marked. With the network blocked → Expect the drawn picture of two falling
+   lines instead.
+3. **The bigger picture**, **Which fell more?** (Berwyn's six steps, 124,662.3 − 110,630.7 = 14,031.6 to 0.236 × 100 = 23.6%;
+   the answer says 11.3% and 23.6%), then **Check first** → **Look at Bitcoin and a few other coins**.
+4. **Fear and greed** (_fear and greed_ tappable), **Notice, then pause** (Pulin's smoke-alarm analogy), **Your plan or the
+   headline?** → Expect a frozen Bitcoin chart under a dashed line at 115,000, the plan text, Buy and Sell; **Sell** → the chart
+   plays on to 14 Oct, the price back near the line.
+5. **News or buzz?**, **A headline that was not true** (Pulin worried, a generic post card stamped "not true", no logo),
+   **Check a headline in order** (Drag and drop, four steps: pause, who posted, second source, decide).
+6. **News that lasts**, **Lasts or fades?** → **A rule every exchange in a country must follow**, **Pick three hype headlines**
+   → the three that promise or push (sure 10x, insider, next big coin), then **Your call** → **Check who reported it and what
+   the text says, then stay with my plan until Sunday**, the summary and the journal line about the last headline.
+7. Phone (390 px): no sideways scroll; the two charts and the pictures sit inside the picture box.
+8. Signed out, the landing page's path walk → Expect chapter 4's violet card "Chapter 4 · 4 of 5 done" with no check.
+
 ### Learning path — the learning map (no Part B rows yet)
 
 **UI reproduction** — a new account on `http://localhost:5173/dashboard/spot/BTC/USDT`. The map is
@@ -1281,4 +1370,19 @@ ignored.
 4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with no "next chapter is open" line (none is written
    after chapter 3); [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
 5. Signed out, the landing page's path walk → Expect chapter 3 with its checkpoint as a built stop and no locked stop.
+6. Phone (390 px): no sideways scroll.
+
+### Learning path — Chapter 4's checkpoint "Checkpoint: beginner traps" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 3's checkpoints passed, on `http://localhost:5173`. Since 2026-12-19.
+
+1. Open the map → Expect the crown **Checkpoint: beginner traps** after Lesson 18 in chapter 4, open to test out, and
+   "Chapter 4 · 0 of 5 done" on a fresh chapter (no stop is "coming soon").
+2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try.
+3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons
+   15 to 18). [checkpoint.retry] starts again.
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with no "next chapter is open" line (none is written
+   after chapter 4); [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
+5. Signed out, the landing page's path walk → Expect chapter 4 with its checkpoint as a built stop, no locked stop, and the
+   card ticked.
 6. Phone (390 px): no sideways scroll.

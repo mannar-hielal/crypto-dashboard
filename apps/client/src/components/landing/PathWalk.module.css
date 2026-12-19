@@ -60,6 +60,12 @@
   --card-ink: var(--color-bg-page); /* dark text on amber, as on green */
 }
 
+.cardViolet {
+  --card-top: var(--color-brand-purple);
+  --card-edge: color-mix(in srgb, var(--color-brand-purple) 70%, black);
+  --card-ink: var(--color-bg-page); /* dark text on violet, as on green and amber */
+}
+
 .cardEdge {
   fill: var(--card-edge);
 }
