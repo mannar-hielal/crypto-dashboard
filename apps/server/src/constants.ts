@@ -42,6 +42,7 @@ export const LEARN_ITEM_IDS = [
   'sell-and-review',
   'find-the-fee',
   'try-a-swap',
+  'name-your-price',
   'welcome-card',
   'fill-email-offer',
   'lesson-01',
@@ -71,6 +72,7 @@ export const LEARN_TOUR_IDS = [
   'sell-and-review',
   'find-the-fee',
   'try-a-swap',
+  'name-your-price',
 ] as const;
 
 /**

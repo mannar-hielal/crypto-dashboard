@@ -78,6 +78,9 @@ export const GUIDE_ANCHORS = [
   'symbolbar.price',
   'symbolbar.symbol-option',
   'symbolbar.trade-toggle',
+  // The time frame menu of the symbol bar (single-chart layouts have no pane header): its button, and an option (key = the interval, e.g. 1d)
+  'symbolbar.interval-picker',
+  'symbolbar.interval',
   'symbolbar.funding',
   'symbolbar.mark',
   'symbolbar.index',
@@ -89,6 +92,12 @@ export const GUIDE_ANCHORS = [
   // chart
   'chart.type-menu',
   'chart.mark-line',
+  // A resting order's line on the chart (key = the order id): an invisible, pointer-transparent marker
+  // on it, for the guide and the tests (lib/orderLineMarker.ts); and the confirmation after a drag
+  'chart.order-line',
+  'chart.amend',
+  'chart.amend.confirm',
+  'chart.amend.cancel',
   // toolbar (drawing tools, left of the chart; key = the tool group id)
   'toolbar.tool',
   // a tool in a group's menu (key = the tool id, e.g. horizontal-line, eraser)
@@ -289,6 +298,9 @@ export const GUIDE_ANCHORS = [
   'tour.skip-step',
   'tour.done',
   'tour.quiz-option',
+  // A step's other way to the same goal ("Use the pencil instead"), and the line announcing a move
+  'tour.alt',
+  'tour.moved',
   // learn (the welcome card; the Route button and its learning map, whose second tab holds the habits)
   'nav.learn',
   'learn.card',

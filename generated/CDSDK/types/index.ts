@@ -111,6 +111,7 @@ export const LEARN_ITEM_IDS = [
   'sell-and-review',
   'find-the-fee',
   'try-a-swap',
+  'name-your-price',
   'welcome-card',
   'fill-email-offer',
   'lesson-01',

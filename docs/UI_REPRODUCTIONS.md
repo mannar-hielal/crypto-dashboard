@@ -673,6 +673,48 @@ trade. Since 2026-12-03.
 9. Phone (390 px): no sideways scroll; the pictures sit inside the picture box.
 10. Signed out, the landing page's path walk → Expect "Chapter 3 · 5 of 7 done" and two locked stops.
 
+### Learning path — Chapter 3, practical stop "Name your price" (14.6.11–14.6.17)
+
+**UI reproduction** — local dev with the fake feed, signed in, account reset, a chapter 3 reached (Lesson 13 done). Since 2026-12-19.
+Steps 1–6 are the scenario `spot-limit-name-your-price` (`apps/client/src/guide/scenarios/spotLimitName.ts`, rows 14.6.11 to
+14.6.13, `@full`); the code is the reference when the two differ. The fake feed's daily candles span only about 49,880 to
+50,120, so the run places at 49,900, not 3% under.
+
+1. `feed quote spot BTCUSDT bid=49999.9 ask=50000` **(fake feed)**. Open the map → Expect the stop **Name your price** after
+   Lesson 13, read out as "on the real chart", about 4 minutes. [path.node `tour:name-your-price`].
+2. Chapter 1: [trade.mobile.buy] (phone) or [trade.side.buy] → [trade.type.limit] → [trade.price] (Next is off for the prefilled
+   bid, for the last price, for under 1% and over 10% below, each with its line; on at 3% under) → [trade.amount-unit `usdt`] and
+   [trade.amount] `100` (Next is off until both hold) → [trade.submit] → Expect the amount field clears, and the order rests
+   (Orders row). The guide hands over to chapter 2. (A price at or above the market buys at once: a card says so, with Start again.)
+3. Chapter 2: [symbolbar.interval-picker] → [symbolbar.interval `1d`] (both skipped when the chart is already on 1d) → Expect
+   the order's line (dotted purple) and [chart.order-line `<order id>`] ringed → [account.tab `assets`] → Expect USDT Locked about
+   100 ([assets.row.locked `USDT`]).
+4. Chapter 3: drag [chart.order-line] down (mouse, or a finger) and let go → Expect [chart.amend] with the new price → [chart.amend.confirm]
+   → Expect the Orders row at the lower price, the same quantity. [chart.amend.cancel] instead → the line returns. "Use the pencil
+   instead" is shown on the first step: the ring goes to the Orders tab, then the pencil [orders.row.edit `<order id>`], then the edit
+   panel; confirming there passes the step ("Order moved.").
+5. Chapter 4: [orders.row.cancel `<order id>`] → Expect the row gone → [account.tab `assets`] → Expect USDT Locked gone, Available
+   back. The last card says waiting is normal; **Done** closes the stop.
+6. Another order made before the tour (or by a previous run) is never ringed, keyed or cancelled by the guide.
+7. `feed quote spot BTCUSDT bid=48400 ask=48500` during chapter 2 or 3 **(fake feed)** → Expect the card "Your order filled…" and the
+   tour ends; Assets holds the BTC (14.6.14, by hand).
+8. Phone (390 px) and desktop (1280 px): no sideways scroll; the bubble never covers the confirm box.
+
+**Manual checks (M)**, undated until run; re-run on a release that touches `useTradeLines.ts`, `GuideOverlay.tsx` or
+`TradeLineAmend.tsx`:
+
+- M-1 (14.6.17) A real phone, iOS Safari and Android Chrome: touch, hold and drag the line; the page does not scroll and the chart
+  does not pan; Confirm works.
+- M-2 The pencil route with the keyboard only: Tab to "Use the pencil instead", the Orders tab, the pencil, the edit panel, Confirm.
+- M-3 VoiceOver or TalkBack reads the bubble, the Done line and "Order moved."
+- M-4 On 1d a line about 3% under the last price is on screen; on 1m it is hidden and the hint says the line is off the chart.
+  (Not yet seen on the real feed.)
+- M-5 Dev StrictMode: no second marker, and the ring lands on the line after a hot reload.
+- M-6 Rotate a phone mid-tour on chapter 1 and on the drag step.
+- M-7 The finger covers the line: the axis label and the popover's price stay readable.
+- M-8 An edit the server refuses (a buy dragged above the market fills it on Confirm) shows its message, or fills, and the tour
+  does not advance on a refusal.
+
 ### Learning path — the learning map (no Part B rows yet)
 
 **UI reproduction** — a new account on `http://localhost:5173/dashboard/spot/BTC/USDT`. The map is
@@ -842,7 +884,7 @@ service worker takes control, and an offline reload still opens the app with the
 
 ## Stage 1 — Spot basics
 
-### 14.6 — Spot (14.6.1–14.6.10)
+### 14.6 — Spot (14.6.1–14.6.17)
 
 **UI reproduction** — local dev with the fake feed, signed in, account reset, `/dashboard/spot/BTC/USDT`. Steps 1–6
 are the scenario `spot-market-buy` (`apps/client/src/guide/scenarios/spotMarketBuy.ts`, the PR smoke and the first
@@ -1232,11 +1274,11 @@ ignored.
 **UI reproduction** — a new account with chapter 2's checkpoint passed, on `http://localhost:5173`. Since 2026-12-19.
 
 1. Open the map → Expect the crown **Checkpoint: pairs, orders and prices** after Lesson 14 in chapter 3, open to test out, and
-   one stop still "coming soon" ("Name your price"); "Chapter 3 · 0 of 6 done" on a fresh chapter.
+   "Chapter 3 · 0 of 7 done" on a fresh chapter (since "Name your price", 2026-12-19: no stop is "coming soon").
 2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try.
 3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons
    10 to 14). [checkpoint.retry] starts again.
 4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with no "next chapter is open" line (none is written
    after chapter 3); [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
-5. Signed out, the landing page's path walk → Expect chapter 3 with its checkpoint as a built stop and one locked stop.
+5. Signed out, the landing page's path walk → Expect chapter 3 with its checkpoint as a built stop and no locked stop.
 6. Phone (390 px): no sideways scroll.

@@ -3,7 +3,14 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { buildTradeLines, hitTestTradeLine, roundToTick } from '../tradeLines';
+import {
+  buildTradeLines,
+  effectiveTolerance,
+  HIT_TOLERANCE,
+  hitTestTradeLine,
+  roundToTick,
+  toleranceFor,
+} from '../tradeLines';
 import type { PendingOrder, Position } from '@/store/paperStore';
 
 const long: Position = {
@@ -116,6 +123,39 @@ describe('hitTestTradeLine()', () => {
   it('ignores lines that can not be dragged, and lines too far away', () => {
     expect(hitTestTradeLine([at('pos:p1:entry', 100)], 100)).toBeNull();
     expect(hitTestTradeLine([at('pos:p1:tp', 100)], 110)).toBeNull();
+  });
+
+  it('[14.6.16] grabs a line 20 px away with the touch tolerance, not with the mouse one', () => {
+    const one = [at('pos:p1:tp', 100)];
+    expect(hitTestTradeLine(one, 120, HIT_TOLERANCE.touch)?.id).toBe('pos:p1:tp');
+    expect(hitTestTradeLine(one, 120, HIT_TOLERANCE.mouse)).toBeNull();
+    expect(hitTestTradeLine(one, 123, HIT_TOLERANCE.touch)).toBeNull();
+  });
+});
+
+describe('toleranceFor() and effectiveTolerance()', () => {
+  const lines = buildTradeLines(base);
+  const at = (id: string, y: number) => ({ spec: lines.find((l) => l.id === id)!, y });
+
+  it('is wider for a finger than for a pen than for a mouse', () => {
+    expect(toleranceFor('touch')).toBe(22);
+    expect(toleranceFor('pen')).toBe(12);
+    expect(toleranceFor('mouse')).toBe(6);
+    expect(toleranceFor('')).toBe(6);
+  });
+
+  it('cuts the reach to half the gap when two draggable lines are 20 px apart', () => {
+    const two = [at('pos:p1:tp', 100), at('pos:p1:sl', 120)];
+    expect(effectiveTolerance(two, 105, 22)).toBe(10);
+    // So a touch near the lower line does not pick the upper one
+    expect(hitTestTradeLine(two, 112, effectiveTolerance(two, 112, 22))?.id).toBe('pos:p1:sl');
+  });
+
+  it('keeps the full reach for one line, and never goes below the mouse reach', () => {
+    expect(effectiveTolerance([at('pos:p1:tp', 100)], 100, 22)).toBe(22);
+    expect(effectiveTolerance([at('pos:p1:tp', 100), at('pos:p1:sl', 102)], 101, 22)).toBe(6);
+    // Lines that can not be dragged do not count as neighbours
+    expect(effectiveTolerance([at('pos:p1:tp', 100), at('pos:p1:entry', 105)], 100, 22)).toBe(22);
   });
 });
 

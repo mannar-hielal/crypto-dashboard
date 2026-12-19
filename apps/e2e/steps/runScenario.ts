@@ -80,6 +80,18 @@ async function act(page: Page, step: ScenarioStep, ctx: ScenarioContext): Promis
       break;
     case 'observe':
       break;
+    case 'drag': {
+      // The centre of the anchor (the order line's marker), pressed, moved down in steps, released
+      const box = await target().boundingBox();
+      if (!box) throw new Error(`${step.id}: nothing to drag, the anchor has no box`);
+      const x = box.x + box.width / 2;
+      const y = box.y + box.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x, y + Number(step.value ?? '0'), { steps: 10 });
+      await page.mouse.up();
+      break;
+    }
     case 'control': {
       // "<control> <json body>", e.g. `quote {"category":"spot",...}`
       const [path, ...rest] = (step.value ?? '').split(' ');

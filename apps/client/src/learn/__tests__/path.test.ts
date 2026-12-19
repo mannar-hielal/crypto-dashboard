@@ -167,7 +167,7 @@ describe('pathState', () => {
     expect(opened.nodes.at(-1)).toMatchObject({ key: 'checkpoint:checkpoint-ch2', state: 'open' });
   });
 
-  it('should open chapter 3 on chapter 2’s checkpoint, its unwritten stops coming soon (2026-11-30)', () => {
+  it('should open chapter 3 on chapter 2’s checkpoint, with “Name your price” after Lesson 13 (2026-12-19)', () => {
     const locked = pathState({ ...empty(), checkpoints: { 'checkpoint-ch1': true } }).chapters[2];
     expect(locked.locked).toBe(true);
     const view = pathState({
@@ -184,13 +184,13 @@ describe('pathState', () => {
       'lesson:lesson-pairs',
       'lesson:lesson-order-book',
       'lesson:lesson-orders',
+      'tour:name-your-price',
       'lesson:lesson-slippage',
       'checkpoint:checkpoint-ch3',
     ]);
     expect(three.locked).toBe(false);
-    expect((three.chapter as Chapter & { status: 'open' }).soon?.map((n) => n.title)).toEqual([
-      'Name your price',
-    ]);
+    // Nothing in it is still to write
+    expect((three.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
   });
 
   it('should count a chapter’s unwritten stops after its built ones, for the zig-zag', () => {

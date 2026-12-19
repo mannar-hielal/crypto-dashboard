@@ -111,18 +111,27 @@ describe('layoutWalk', () => {
   });
 
   it('should walk the open stops only, and leave the coming-soon ones locked', () => {
-    const l = layoutWalk(1100);
-    const open = PATH_WALK_CHAPTERS.reduce((n, c) => n + c.stops.length, 0);
-    const soon = PATH_WALK_CHAPTERS.reduce((n, c) => n + c.soon.length, 0);
-    expect(soon).toBeGreaterThan(0); // chapter 3 is still being written
+    // Every chapter is written today, so a stop still to write is added to chapter 3 here
+    const chapters = PATH_WALK_CHAPTERS.map((c, i) =>
+      i === 2 ? { ...c, soon: [{ kind: 'practice' as const, title: 'Later' }] } : c
+    );
+    const l = layoutWalk(1100, chapters);
+    const open = chapters.reduce((n, c) => n + c.stops.length, 0);
+    const soon = chapters.reduce((n, c) => n + c.soon.length, 0);
+    expect(soon).toBeGreaterThan(0);
     expect(l.built).toHaveLength(open);
     expect(l.nodes.filter((n) => n.soon)).toHaveLength(soon);
     expect(l.nodes[l.built[l.built.length - 1] + 1].soon).toBe(true);
   });
 
   it('should flash only a finished chapter as passed (2026-11-30)', () => {
-    // Chapter 3 has stops still to write, so reaching its open stop ticks nothing
-    expect(Object.values(chapterEnds())).toEqual([0, 1]);
+    // Chapter 3 is written in full since "Name your price" (2026-12-19): all three flash
+    expect(Object.values(chapterEnds())).toEqual([0, 1, 2]);
+    // One with a stop still to write does not: reaching its last open stop ticks nothing
+    const partly = PATH_WALK_CHAPTERS.map((c, i) =>
+      i === 2 ? { ...c, soon: [{ kind: 'practice' as const, title: 'Later' }] } : c
+    );
+    expect(Object.values(chapterEnds(partly))).toEqual([0, 1]);
   });
 
   it('should carry the dots and the caption on the way the last row runs', () => {
@@ -267,6 +276,6 @@ describe('PathRun', () => {
   });
 
   it('should end a chapter at its last open stop', () => {
-    expect(chapterEnds()).toEqual({ 6: 0, 14: 1 });
+    expect(chapterEnds()).toEqual({ 6: 0, 14: 1, 21: 2 });
   });
 });

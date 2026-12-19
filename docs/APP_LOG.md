@@ -787,18 +787,18 @@ stop or checkpoint moves a stage. Last updated 2026-12-19.
 coverage) → PR → Released. The per-lesson detail (what was built, the owner's decisions) is in the dated entries
 further down this file, and the working notes are in the git-ignored `guided-learning-topics/notes/`.
 
-| Chapter | Stop                                               | id                              | Status                                                                                                                                 |
-| ------- | -------------------------------------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| 1       | Lessons 1–4 and `checkpoint-ch1`                   | `lesson-01` … `lesson-04`       | Released                                                                                                                               |
-| 2       | Lessons 5–9, two practical stops, `checkpoint-ch2` | `lesson-coins` … `lesson-dapps` | Released                                                                                                                               |
-| 3       | L10 "Your first buy, from cash to coin"            | `lesson-first-buy`              | Released 2026-12-19 (PR #353, release #357)                                                                                            |
-| 3       | L11 "BTC/USDT: what the slash tells you"           | `lesson-pairs`                  | Released 2026-12-19 (PR #355, release #357)                                                                                            |
-| 3       | L12 "Two queues and a price"                       | `lesson-order-book`             | Released 2026-12-19 (PR #356, release #357)                                                                                            |
-| 3       | L13 "Now, or at your price?"                       | `lesson-orders`                 | **Built** 2026-12-19 (19 screens, fact-checked text). Reviewed (code review, second fact check, lesson-review); on branch, PR with ch3 |
-| 3       | Practical stop "Name your price" (drag a limit)    | tour `name-your-price`          | **Planned.** Needs the visual Q&A (marker ring, phone drag, price guard) and new tour code                                             |
-| 3       | L14 "The price you saw, the price you got"         | `lesson-slippage`               | **Built** 2026-12-19 (19 screens, fact-checked text, rewrites the `slippage` concept). Review and PR next                              |
-| 3       | Checkpoint: pairs, orders and prices               | `checkpoint-ch3`                | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 69). Review and PR next                                              |
-| 4–27    | The rest of the path (about 80 lessons)            | not assigned yet                | **Planned.** Schedule in the sprint plan (`notes/44-year-end-sprint-plan.md`); ids and titles are set at each outline                  |
+| Chapter | Stop                                               | id                                  | Status                                                                                                                                 |
+| ------- | -------------------------------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 1       | Lessons 1–4 and `checkpoint-ch1`                   | `lesson-01` … `lesson-04`           | Released                                                                                                                               |
+| 2       | Lessons 5–9, two practical stops, `checkpoint-ch2` | `lesson-coins` … `lesson-dapps`     | Released                                                                                                                               |
+| 3       | L10 "Your first buy, from cash to coin"            | `lesson-first-buy`                  | Released 2026-12-19 (PR #353, release #357)                                                                                            |
+| 3       | L11 "BTC/USDT: what the slash tells you"           | `lesson-pairs`                      | Released 2026-12-19 (PR #355, release #357)                                                                                            |
+| 3       | L12 "Two queues and a price"                       | `lesson-order-book`                 | Released 2026-12-19 (PR #356, release #357)                                                                                            |
+| 3       | L13 "Now, or at your price?"                       | `lesson-orders`                     | **Built** 2026-12-19 (19 screens, fact-checked text). Reviewed (code review, second fact check, lesson-review); on branch, PR with ch3 |
+| 3       | Practical stop "Name your price" (drag a limit)    | tour `name-your-price` + 3 chapters | **Built** 2026-12-19 (UX spec note 68, owner questions at the spec's defaults). Reviewed and PR next; on branch with ch3               |
+| 3       | L14 "The price you saw, the price you got"         | `lesson-slippage`                   | **Built** 2026-12-19 (19 screens, fact-checked text, rewrites the `slippage` concept). Review and PR next                              |
+| 3       | Checkpoint: pairs, orders and prices               | `checkpoint-ch3`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 69). Review and PR next                                              |
+| 4–27    | The rest of the path (about 80 lessons)            | not assigned yet                    | **Planned.** Schedule in the sprint plan (`notes/44-year-end-sprint-plan.md`); ids and titles are set at each outline                  |
 
 - **Sprint (owner, 2026-12-19, until 31 Dec):** standing go-ahead to commit, push, merge to `develop` and release for
   lesson work (`.claude/rules/git.md`; "Who decides what" in `lesson-authoring`). Gates and review threads still apply.
@@ -806,8 +806,8 @@ further down this file, and the working notes are in the git-ignored `guided-lea
   [no, not this sprint]; keep the 0.1% maker fee or add a maker discount [keep].
 - **Reference captures:** the benchmark course's chapters 1–26 are captured as screenshots (coverage reference only,
   git-ignored, never committed); chapter 27 is in progress. Some drag-to-order screens are missing from them.
-- **Not built, listed so nobody assumes it exists:** the
-  "Name your price" tour and every chapter from 4 on. The landing page's path walk still shows them as "soon".
+- **Not built, listed so nobody assumes it exists:** every chapter from 4 on. The landing page's path walk shows chapters 1
+  to 3 in full and nothing after them but the "More chapters" dots.
 
 ---
 
@@ -6284,3 +6284,71 @@ built from the fact-checked note 69. Four options a question (chapters 1 and 2 u
   it). The FAQ now says each chapter ends with a checkpoint.
 - **Rollback:** the web app alone may be rolled back. The API alone may not: an older API refuses the new checkpoint's pass
   (400), which the app keeps on the device and sends again once the API is back.
+
+### 2026-12-19 — Chapter 3's practical stop "Name your price" (drag a limit order)
+
+Built to the UX spec (`guided-learning-topics/notes/68-name-your-price-spec.md`, role: senior UX designer, which replaces the
+owner's visual Q&A for lesson work). One saved, reported stop, `name-your-price`, that chains three more chapters never
+started alone: `name-your-price-see`, `-move`, `-cancel` (`PATH_REVIEW_IDS`, as `review-swap`). Spot BTC/USDT, phones too.
+Place a limit buy of $100 about 3% under the price, see it wait as a line on the chart and as Locked USDT, move it, cancel
+it, and end on "waiting is normal". It sits between Lesson 13 and Lesson 14 on the map, minutes 4.
+
+- **The tour** (`guide/tours.ts`): a new step kind `drag` and the fields `valid`, `placesOrder`, `skipIf`, `doneWhenVisible`,
+  `doneWhenOrderMoved`, `doneWhenOrderGone`, `touchText`, `alt`; the `ORDER_KEY` sentinel (`'@order'`), resolved by `stepKey`
+  only. The guide changes nothing in the app. **Place** takes the resting order ids first, then keys only the order made in
+  this run (`guide/tourOrder.ts`): an older resting order stays an ordinary line, never ringed. `tourOrder` is in memory,
+  cleared by start, close and the end of the stop.
+- **The line's marker** (`lib/orderLineMarker.ts`, `hooks/useTradeLines.ts`): the order's line is a canvas price line, so an
+  invisible `chart.order-line` box (key = the order id, `pointer-events: none`, `aria-hidden`) sits on the last 140 px of it,
+  by plain DOM writes (no React render), at most 5, one animation-frame loop only while one exists, cleared on cleanup
+  (StrictMode safe). It hides when the line is off the visible range: the step then shows its hint.
+- **Touch, and a bug fixed first:** `pointercancel` used to run `pointerup`, so a browser takeover (a scroll) opened a Confirm
+  box at a random price; it now drops the drag and puts the line back. Grab tolerance by pointer: mouse 6, pen 12, touch 22 px,
+  cut to half the gap to a neighbouring draggable line. The chart container gets `touch-action: none` while any draggable line
+  exists (an order price or a TP/SL; it must be set before a touch starts, so it cannot wait for the hit; the trade-off is no page
+  scroll by swiping on the chart then, and a chart with none still scrolls). The amend box's buttons are 36 px tall on a coarse
+  pointer; the Orders pencil and cross show on touch (`pointer-coarse`) and are bigger.
+- **Price guard** (`guide/priceGuard.ts`): Next waits until the limit price is 1% to 10% under the last price (the form's
+  prefilled bid is never accepted) and the amount step has USDT pressed and 100. The suggestion (about 3% under, to the tick) is
+  shown as digits to type, never filled in; the price field takes no thousands separators. `trade.warning` now sits on the
+  form's amber box.
+- **Edge cases:** order refused (the step stays, its note says what to do); filled at once (the stop counts as done and a card
+  offers Start again); an edit refused (Confirm does not advance on the click, only when the price changed); filled mid-tour
+  (a card: "Your order filled…", Done); gone another way (a card, or in the last chapter the cancel step passes); restart with
+  an older order (`start()` forgets the old one; only the new order is keyed); closed or reloaded mid-chain (the order stays
+  waiting, the learner cancels it by hand).
+- **Always a second route:** the drag step always shows "Use the pencil instead" (the chart line is a canvas, so a keyboard or a
+  screen reader cannot reach it): the ring goes to the edit panel, else the pencil, else the Orders tab. "Order moved." is
+  announced politely.
+- **Time frame:** a short time frame can hide the line, so chapter 2 opens the time menu and picks 1d (skipped when already on
+  1d). The tour found there is **no pane header in a single-chart layout** (the spec's `pane.header.interval*` anchors exist
+  only with two or more panes), so the symbol bar's dropdown got `symbolbar.interval-picker` and `symbolbar.interval` (key = 1d).
+- **Review fixes (2026-12-19):** the marker cap keeps the tour's order (`pickMarkerIds`: it first, then newest first); the move
+  chapter's baseline price is taken when its drag step mounts (a pencil move in "see" no longer finishes it); the filled-at-once
+  card says "Choose Start again" and closes on Escape; `symbolNow` is a selector, not a `getState()` read in render.
+- **Ids:** `name-your-price` in the client's `TOUR_IDS`, the server's `LEARN_ITEM_IDS` and `LEARN_TOUR_IDS`, and the SDK's
+  `LEARN_ITEM_IDS`; the chapters in `PATH_REVIEW_IDS` only. `ALL_TOURS_BADGE_IDS` unchanged. No migration. New anchors:
+  `chart.order-line`, `chart.amend`, `.confirm`, `.cancel`, `tour.alt`, `tour.moved`, `symbolbar.interval-picker`,
+  `symbolbar.interval`; `orders.row.edit` and `orders.row.cancel` are keyed by the order id.
+- **Map and landing:** the stop is a built node of chapter 3 after Lesson 13 (the path's own order holds it until Lesson 13 is
+  done; `NEEDS_DONE` is tour-to-tour only, so no extra lock); chapter 3 has no "coming soon" stop now, so the landing walk
+  shows 7 of 7 and all three chapters flash a check; the FAQ says chapter 3 has a practice stop where you place a limit order,
+  move it and cancel it.
+- **Owner questions, answered with the spec's defaults (UX role):** Q1 does not count toward the "all tours" or "whole path"
+  badge (`ALL_TOURS_BADGE_IDS` unchanged). Q2 band 1% to 10% under the last price, suggestion 3%. Q3 a learner whose order filled
+  mid-tour counts as finished (completed is set at the end of chapter 1; the card says it worked). Q4 "Use the pencil instead"
+  is always shown. Q5 the line is not offset above the finger on touch (decide after the M-7 check). Q6 the stop is locked
+  until Lesson 13 by its place on the path, no separate rule. Q7 chapter 4 says nothing about an older order.
+- **Tests:** Vitest for the tolerance helpers, marker, hook (touch, cancel, marker lifecycle), guard, order tracking, tours,
+  store (skip, order, interrupt), the overlay (drag, pencil route, guard, cards, cancel) and the map and landing counts; the
+  scenario `spot-limit-name-your-price` with a new `drag` step action in the Playwright runner covers rows 14.6.11 to 14.6.13
+  (the run places at 49,900, since the fake feed's daily candles span only about 49,880 to 50,120, so a line 3% under is off
+  its chart). 14.6.14 (a feed-driven fill) and 14.6.17 (a real phone) stay ⬜: the card is unit-tested, the phone is by hand.
+- **Deviations from the spec:** the interval anchors above; the cancel step is done by the order leaving the waiting list, not
+  the click; the Confirm step is done by the price changing, not the click; a fill of the tour's order is told apart by the
+  engine's `o-<order id>` history row.
+- **Risks:** a real-phone drag (browser takeover, a finger over the line) is settled only by the manual checks in
+  `UI_REPRODUCTIONS.md`; on the real feed a line 3% under on 1d is expected on the chart but has not been seen there; the
+  suggestion falls back to 2% if not.
+- **Rollback:** the web app alone may be rolled back; the API alone may not (an older API refuses the new tour id's progress, 400,
+  which the app keeps and sends again once the API is back).

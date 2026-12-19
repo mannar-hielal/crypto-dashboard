@@ -162,6 +162,7 @@ describe('LearningEvent (Postgres)', () => {
       'sell-and-review',
       'find-the-fee',
       'try-a-swap',
+      'name-your-price',
     ]);
   });
 

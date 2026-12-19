@@ -3757,7 +3757,7 @@ const lessonOrders: Lesson = {
     {
       title: 'Part now, part later',
       presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
-      text: 'On a real exchange an order can fill in pieces. On a real exchange, with a book like ours, a limit buy for 10 LINK at 15.00 meets only 4 are offered at 15.00, so you get 4 now, and the other 6 wait as a buy order. That is a [[partial fill|partial-fill]]. Our practice market does not do this: a waiting order fills all at once, when the price reaches it.',
+      text: 'On a real exchange an order can fill in pieces. With a book like ours, a limit buy for 10 LINK at 15.00 meets only 4 on offer at 15.00, so you get 4 now, and the other 6 wait as a buy order. That is a [[partial fill|partial-fill]]. Our practice market does not do this: a waiting order fills all at once, when the price reaches it.',
     },
     {
       title: 'It stays until you cancel',
@@ -3826,7 +3826,7 @@ const lessonOrders: Lesson = {
       title: 'Where it sits on screen',
       art: 'chartOrders',
       presenter: { who: 'tick', mood: 'smile', pose: 'point' },
-      text: 'Our dashboard has a chart and an order panel, but no order-book panel. The panel shows the best bid, the best ask and the spread. From the top it has the Market and Limit tabs, the price, the amount, then the Buy button. A waiting limit order draws a labelled line on the chart, at its price. It also shows in the Orders tab as Working (it is waiting), with a Cancel button, until it fills or you cancel.',
+      text: 'Our dashboard has a chart and an order panel, but no order-book panel. The panel shows the best bid, the best ask and the spread. From the top it has the Market and Limit tabs, the price, the amount, then the Buy button. A waiting limit order draws a labelled line on the chart. It also shows in the Orders tab as Working, with a small cross (x) to cancel it.',
     },
     {
       title: 'Place a waiting order',

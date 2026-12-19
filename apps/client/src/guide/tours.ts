@@ -2,7 +2,9 @@
  * The guided tours (docs/GUIDED_TRADE_MVP.md, reshaped 2026-10-11): short chapters of at most five
  * steps — a primer of three small tasks on the live chart (Lesson 3's "Try it", guide/lessons.ts),
  * then buying a first coin, (its own map stop, owner 2026-11-17) selling it back, and chapter 2's
- * practice buy that finds its fee and its swap with a practice wallet (owner 2026-11-28); each ends
+ * practice buy that finds its fee and its swap with a practice wallet (owner 2026-11-28), and chapter
+ * 3's "Name your price" (a limit order placed, seen waiting, moved and cancelled: four chained
+ * chapters, UX spec 2026-12-19, guided-learning-topics/notes/68); each ends
  * with a look at what it changed (in the account panel, or the practice wallet). Research (reports/) says completion falls fast
  * past five steps.
  *
@@ -24,6 +26,7 @@ export const TOUR_IDS = [
   'sell-and-review',
   'find-the-fee',
   'try-a-swap',
+  'name-your-price',
 ] as const;
 /**
  * Practice trades started from a lesson card (owner 2026-11-16): a guided arrow on the real chart,
@@ -53,6 +56,10 @@ export const PATH_REVIEW_IDS = [
   'review-fee',
   'review-swap',
   'review-swap-clean',
+  // "Name your price" (chapter 3): it chains see -> move -> cancel, the last ending the stop
+  'name-your-price-see',
+  'name-your-price-move',
+  'name-your-price-cancel',
 ] as const;
 export type PathReviewId = (typeof PATH_REVIEW_IDS)[number];
 /** The path's tours: saved, reported and counted (a practice trade is none of these) */
@@ -64,7 +71,49 @@ export function isTourId(value: string): value is PathTourId {
   return (TOUR_IDS as readonly string[]).includes(value);
 }
 
-export type TourStepKind = 'observe' | 'click' | 'type' | 'quiz' | 'hover';
+/** `drag`: the learner drags something on the chart (the order's line); a ring, then done when it shows */
+export type TourStepKind = 'observe' | 'click' | 'type' | 'quiz' | 'hover' | 'drag';
+
+/**
+ * A `key` that means "the order this run placed" (guide/tourOrder.ts), resolved by `stepKey` and
+ * nowhere else. 🔐 Never user data in an anchor: the id is the order's, as `orders.row` already keys it
+ */
+export const ORDER_KEY = '@order';
+
+/** A `type` step's guard on what was typed (guide/priceGuard.ts): Next stays off until it holds */
+export type StepValid = 'limit-buy-below' | 'usdt-100';
+
+/** A step's other way to the same goal: a footer link that re-aims the ring, and says what to do */
+export interface StepAlt {
+  label: string;
+  text: string;
+  /** The controls to ring, in order: the first one on screen */
+  anchors: Array<{ anchor: GuideAnchor; key?: string }>;
+}
+
+/** The key to look an anchor up by: the tour's own order for `ORDER_KEY`, else the step's key */
+export function stepKey(step: { key?: string }, orderId: string | null): string | undefined {
+  return step.key === ORDER_KEY ? (orderId ?? '') : step.key;
+}
+
+/** A step to jump over, given what the app shows now (pane 1's interval) */
+export function stepSkipped(step: TourStep, ctx: { interval: string }): boolean {
+  return step.skipIf === 'interval-1d' && ctx.interval === '1d';
+}
+
+/**
+ * The first step from `from` on that isn't skipped; never past the last one (a tour always ends on
+ * a step the learner sees)
+ */
+export function firstShownFrom(
+  steps: readonly TourStep[],
+  from: number,
+  ctx: { interval: string }
+) {
+  let i = from;
+  while (i < steps.length - 1 && stepSkipped(steps[i], ctx)) i++;
+  return i;
+}
 
 export interface TourQuiz {
   question: string;
@@ -112,6 +161,22 @@ export interface TourStep {
    * chart. Absent = everywhere.
    */
   screen?: 'phone' | 'desktop';
+  /** `type`: Next waits until this guard holds (the price is under the market, the amount is right) */
+  valid?: StepValid;
+  /** `click` on the order form's Place: take the resting orders before it, to find the new one after */
+  placesOrder?: true;
+  /** Jump over this step when it already holds (the chart is on 1d) */
+  skipIf?: 'interval-1d';
+  /** `drag` / `click`: also done when this control appears (the confirm box after a drop) */
+  doneWhenVisible?: GuideAnchor;
+  /** Done when the tour's order is at another price (moved by the chart, or by the edit panel) */
+  doneWhenOrderMoved?: true;
+  /** Done when the tour's order is no longer waiting (cancelled): replaces the click as the signal */
+  doneWhenOrderGone?: true;
+  /** `drag`: the words for a touch screen, when they differ (chosen by `(pointer: coarse)`) */
+  touchText?: string;
+  /** Always offered: another route to the same goal, for a keyboard or a screen reader */
+  alt?: StepAlt;
 }
 
 export interface Tour {
@@ -193,13 +258,15 @@ export function isWideScreen(): boolean {
 export function backIndex(
   steps: readonly TourStep[],
   stepIndex: number,
-  passed: readonly string[]
+  passed: readonly string[],
+  /** Steps the run jumped over (`skipIf`): Back never lands on one */
+  skipped?: (step: TourStep) => boolean
 ): number | null {
   let to = stepIndex - 1;
   while (
     to >= 0 &&
-    (steps[to].screen === 'phone' || steps[to].once) &&
-    passed.includes(steps[to].id)
+    (((steps[to].screen === 'phone' || steps[to].once) && passed.includes(steps[to].id)) ||
+      skipped?.(steps[to]))
   ) {
     to--;
   }
@@ -515,8 +582,229 @@ const reviewSwapClean: Tour = {
   ]),
 };
 
+// ─── 6. Name your price (chapter 3, UX spec 2026-12-19) ──────────────────────
+
+/**
+ * One job: a limit order that waits for the learner's price, placed, seen, moved and cancelled. Four
+ * chapters of at most five steps: this one is saved and reported; the others chain from it and are
+ * never started alone (not in `TOUR_IDS`), so a reload ends the run and the order stays waiting
+ */
+const nameYourPrice: Tour = {
+  id: 'name-your-price',
+  title: 'Name your price',
+  blurb: 'Place an order that waits for your price, move it, cancel it.',
+  minutes: 4,
+  startUrl: '/dashboard/spot/BTC/USDT',
+  next: 'name-your-price-see',
+  phoneReady: true,
+  steps: numbered('name-your-price', [
+    {
+      kind: 'click',
+      anchor: 'trade.mobile.buy',
+      text: 'Tap Buy / Long to open the order form. You will buy Bitcoin, but at a price you choose.',
+      missingHint: PHONE_BAR_HINT,
+      screen: 'phone',
+    },
+    {
+      kind: 'click',
+      anchor: 'trade.side.buy',
+      text: 'Choose Buy. You will buy Bitcoin, but at a price you choose.',
+      missingHint: FORM_HINT,
+      screen: 'desktop',
+    },
+    {
+      kind: 'click',
+      anchor: 'trade.type.limit',
+      text: 'Choose Limit. A limit order waits until the price reaches the number you name. A market order buys right now, at whatever it costs.',
+      missingHint: FORM_HINT,
+    },
+    {
+      kind: 'type',
+      anchor: 'trade.price',
+      text: 'Type a price a little under today’s price, about 3% lower. The market has to fall to it before you buy.',
+      valid: 'limit-buy-below',
+      missingHint: FORM_HINT,
+    },
+    {
+      kind: 'type',
+      anchor: 'trade.amount',
+      text: 'Pick USDT, then type 100. That is $100 of practice money. It is held until your price comes.',
+      suggest: '100',
+      valid: 'usdt-100',
+      missingHint: FORM_HINT,
+    },
+    {
+      kind: 'click',
+      anchor: 'trade.submit',
+      text: 'Place the order. It does not buy yet: it waits for your price. The form empties when the order is accepted.',
+      doneWhenEmpty: 'trade.amount',
+      placesOrder: true,
+      liveNote:
+        'The form empties, or on a small screen it closes. If it shows a message, read it. Not enough USDT? Press Skip tour, free some, and start again.',
+      missingHint: FORM_HINT,
+    },
+  ]),
+};
+
+const nameYourPriceSee: Tour = {
+  id: 'name-your-price-see',
+  title: 'See it waiting',
+  blurb: 'Your order is a line on the chart.',
+  minutes: 1,
+  startUrl: '/dashboard/spot/BTC/USDT',
+  next: 'name-your-price-move',
+  phoneReady: true,
+  steps: numbered('name-your-price-see', [
+    {
+      kind: 'click',
+      anchor: 'symbolbar.interval-picker',
+      text: 'Open the time menu. Your order is a line on the chart, and a short time frame can hide it.',
+      skipIf: 'interval-1d',
+    },
+    {
+      kind: 'click',
+      anchor: 'symbolbar.interval',
+      key: '1d',
+      text: 'Pick 1d. Each candle is now a whole day, so the chart is zoomed out far enough to show your line.',
+      skipIf: 'interval-1d',
+      missingHint: 'Open the time menu first.',
+    },
+    {
+      kind: 'observe',
+      anchor: 'chart.order-line',
+      key: ORDER_KEY,
+      text: 'This dotted purple line is your order. It sits under the price and waits. If the price falls to it, you buy.',
+      missingHint:
+        'The line is off the chart. Pick 1d in the time menu, or scroll the chart back to today.',
+    },
+    {
+      kind: 'click',
+      anchor: 'account.tab',
+      key: 'assets',
+      text: 'Open Assets. The money for your order is set aside.',
+      missingHint: PANEL_HINT,
+    },
+    {
+      kind: 'observe',
+      anchor: 'assets.row.locked',
+      key: 'USDT',
+      text: 'The USDT row shows about $100 as Locked. It is not spent. It is held for your order, so you cannot use it for something else.',
+      missingHint: `${PANEL_HINT} Then its Assets tab.`,
+      nextLabel: 'Next →',
+    },
+  ]),
+};
+
+const nameYourPriceMove: Tour = {
+  id: 'name-your-price-move',
+  title: 'Move it',
+  blurb: 'Drag the line to a lower price.',
+  minutes: 1,
+  startUrl: '/dashboard/spot/BTC/USDT',
+  next: 'name-your-price-cancel',
+  phoneReady: true,
+  steps: numbered('name-your-price-move', [
+    {
+      kind: 'drag',
+      anchor: 'chart.order-line',
+      key: ORDER_KEY,
+      text: 'Press the line, drag it down a little, and let go. A lower price is cheaper, but the market has further to fall.',
+      touchText:
+        'Touch the line, hold, and drag it down a little. Let go. A lower price is cheaper, but the market has further to fall.',
+      doneWhenVisible: 'chart.amend',
+      doneWhenOrderMoved: true,
+      missingHint:
+        'The line is off the chart. Pick 1d in the time menu, or scroll the chart back to today.',
+      alt: {
+        label: 'Use the pencil instead',
+        text: 'Open Orders, press the pencil on your order, type a lower price, and confirm.',
+        // The first on screen: the edit panel once it is open, else the pencil, else the tab
+        anchors: [
+          { anchor: 'order-edit.price' },
+          { anchor: 'orders.row.edit', key: ORDER_KEY },
+          { anchor: 'account.tab', key: 'orders' },
+        ],
+      },
+    },
+    {
+      kind: 'click',
+      anchor: 'chart.amend',
+      clickAnchor: 'chart.amend.confirm',
+      text: 'The chart asks you to confirm the new price. Press Confirm. Nothing changes until you do.',
+      liveNote: 'If the box shows a message, read it, then press Cancel and try again.',
+      doneWhenOrderMoved: true,
+      missingHint: 'Drag the line first.',
+    },
+    {
+      kind: 'click',
+      anchor: 'account.tab',
+      key: 'orders',
+      text: 'Open Orders. It lists orders that are still waiting.',
+      missingHint: PANEL_HINT,
+    },
+    {
+      kind: 'observe',
+      anchor: 'orders.row',
+      key: ORDER_KEY,
+      text: 'Your order now shows the new price. The amount of Bitcoin is the same, so it now costs a little less. Moving it was free.',
+      missingHint: 'Open the Orders tab to find your order.',
+      nextLabel: 'Next →',
+    },
+  ]),
+};
+
+const nameYourPriceCancel: Tour = {
+  id: 'name-your-price-cancel',
+  title: 'Cancel it',
+  blurb: 'Take the order back.',
+  minutes: 1,
+  startUrl: '/dashboard/spot/BTC/USDT',
+  phoneReady: true,
+  steps: numbered('name-your-price-cancel', [
+    {
+      kind: 'click',
+      anchor: 'orders.row.cancel',
+      key: ORDER_KEY,
+      text: 'Press the cross on your order’s row to cancel it. You can cancel any time before it fills.',
+      doneWhenOrderGone: true,
+      missingHint: 'Open the Orders tab.',
+    },
+    {
+      kind: 'click',
+      anchor: 'account.tab',
+      key: 'assets',
+      text: 'Open Assets again.',
+      missingHint: PANEL_HINT,
+    },
+    {
+      kind: 'observe',
+      anchor: 'assets.row.free',
+      key: 'USDT',
+      text: 'The money is back under Available. Nothing was spent and nothing was bought.',
+      missingHint: `${PANEL_HINT} Then its Assets tab.`,
+    },
+    {
+      kind: 'observe',
+      text: 'Waiting is normal. A limit order can sit for a long time, or never fill, if the price never comes down to it. Cancel it whenever you change your mind.',
+      nextLabel: 'Done',
+    },
+  ]),
+};
+
 /** The practice swap's chapters: while one runs, its panel is docked on the dashboard */
 const SWAP_TOUR_IDS: readonly TourId[] = ['try-a-swap', 'review-swap', 'review-swap-clean'];
+
+/** The chapters of "Name your price": the guide watches the tour's order while one runs */
+const NAME_YOUR_PRICE_IDS: readonly TourId[] = [
+  'name-your-price',
+  'name-your-price-see',
+  'name-your-price-move',
+  'name-your-price-cancel',
+];
+
+export function isNameYourPriceTour(id: TourId | null): boolean {
+  return id !== null && NAME_YOUR_PRICE_IDS.includes(id);
+}
 
 export function isSwapTour(id: TourId | null): boolean {
   return id !== null && SWAP_TOUR_IDS.includes(id);
@@ -890,7 +1178,14 @@ const reviewFee: Tour = {
   ]),
 };
 
-export const TOURS: readonly Tour[] = [primer, buyFirstCoin, sellAndReview, findTheFee, trySwap];
+export const TOURS: readonly Tour[] = [
+  primer,
+  buyFirstCoin,
+  sellAndReview,
+  findTheFee,
+  trySwap,
+  nameYourPrice,
+];
 export const PRACTICE_TOURS: readonly Tour[] = [practiceBuy, practiceLong, practiceShort];
 export const PRACTICE_REVIEWS: readonly Tour[] = [reviewBuy, reviewLong, reviewShort];
 export const PATH_REVIEWS: readonly Tour[] = [
@@ -900,6 +1195,9 @@ export const PATH_REVIEWS: readonly Tour[] = [
   reviewFee,
   reviewSwap,
   reviewSwapClean,
+  nameYourPriceSee,
+  nameYourPriceMove,
+  nameYourPriceCancel,
 ];
 
 export function getTour(id: TourId): Tour {
