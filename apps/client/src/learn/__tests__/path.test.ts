@@ -67,7 +67,7 @@ describe('pathState', () => {
       'current',
       'open',
     ]);
-    expect(view.percent).toBe(15);
+    expect(view.percent).toBe(14);
   });
 
   it('should keep Sell locked until Buy is done, then make it the next step (owner 2026-11-17)', () => {
@@ -185,11 +185,11 @@ describe('pathState', () => {
       'lesson:lesson-order-book',
       'lesson:lesson-orders',
       'lesson:lesson-slippage',
+      'checkpoint:checkpoint-ch3',
     ]);
     expect(three.locked).toBe(false);
     expect((three.chapter as Chapter & { status: 'open' }).soon?.map((n) => n.title)).toEqual([
       'Name your price',
-      'Checkpoint: pairs, orders and prices',
     ]);
   });
 
@@ -262,8 +262,9 @@ describe('the map', () => {
     for (const c of CHAPTERS) {
       if (c.status !== 'open') continue;
       // A chapter built lesson by lesson ends on its checkpoint among the titles still to write
+      // (chapter 3 has its checkpoint built while its practice stop is still a title to write)
       const stops: { kind: string }[] = [...c.nodes, ...(c.soon ?? [])];
-      expect(stops.at(-1)?.kind).toBe('checkpoint');
+      expect(c.nodes.at(-1)?.kind).toBe('checkpoint');
       expect(stops.filter((n) => n.kind === 'checkpoint')).toHaveLength(1);
     }
   });

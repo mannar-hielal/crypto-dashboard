@@ -4034,7 +4034,7 @@ const lessonSlippage: Lesson = {
       title: 'Someone swaps first',
       art: 'jarsMoved',
       presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
-      text: 'Say another trader swaps just before you. If they swap 50 USDC, your 200 USDC gets 0.09852 ETH. That is above your floor, so the swap is completed. If they swap 500 USDC first, you would get only 0.09426 ETH. That is below the floor, so the swap is refused. You keep your coins, but a refused swap on a real blockchain usually still pays the network fee. The fee goes to the network, not to the app.',
+      text: 'Say another trader swaps just before you. If they swap 50 USDC, your 200 USDC gets 0.09852 ETH. That is above your floor, so the swap is completed. If they swap 500 USDC first, you would get only 0.09426 ETH. That is below the floor, so the swap is refused. You keep your coins, but a refused swap on a real blockchain usually still pays the network fee. The network fee goes to the network, not to the app.',
     },
     {
       title: 'Too tight, too loose',

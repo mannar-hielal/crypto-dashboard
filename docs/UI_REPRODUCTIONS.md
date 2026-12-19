@@ -1226,3 +1226,17 @@ the TP, start it → one "Auto-closed" journal line.
 `fly logs -a <app>` while opening the dashboard → connect / close lines carry `reqId`, `clientIp` (your IP, not a Fly
 address), `userId` on the private WS, close code and duration; a forged `Fly-Client-IP` header from outside is
 ignored.
+
+### Learning path — Chapter 3's checkpoint "Checkpoint: pairs, orders and prices" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapter 2's checkpoint passed, on `http://localhost:5173`. Since 2026-12-19.
+
+1. Open the map → Expect the crown **Checkpoint: pairs, orders and prices** after Lesson 14 in chapter 3, open to test out, and
+   one stop still "coming soon" ("Name your price"); "Chapter 3 · 0 of 6 done" on a fresh chapter.
+2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try.
+3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons
+   10 to 14). [checkpoint.retry] starts again.
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with no "next chapter is open" line (none is written
+   after chapter 3); [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
+5. Signed out, the landing page's path walk → Expect chapter 3 with its checkpoint as a built stop and one locked stop.
+6. Phone (390 px): no sideways scroll.

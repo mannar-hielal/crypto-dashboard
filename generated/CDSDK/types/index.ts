@@ -130,6 +130,7 @@ export const LEARN_ITEM_IDS = [
   // A chapter's checkpoint on the learning path: passed, it opens the next chapter
   'checkpoint-ch1',
   'checkpoint-ch2',
+  'checkpoint-ch3',
 ] as const;
 export type LearnItemId = (typeof LEARN_ITEM_IDS)[number];
 
@@ -143,6 +144,7 @@ export type LearnItemId = (typeof LEARN_ITEM_IDS)[number];
 export const CHECKPOINT_VERSIONS = {
   'checkpoint-ch1': 3,
   'checkpoint-ch2': 1,
+  'checkpoint-ch3': 1,
 } as const;
 
 /**

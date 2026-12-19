@@ -797,7 +797,7 @@ further down this file, and the working notes are in the git-ignored `guided-lea
 | 3       | L13 "Now, or at your price?"                       | `lesson-orders`                 | **Built** 2026-12-19 (19 screens, fact-checked text). Reviewed (code review, second fact check, lesson-review); on branch, PR with ch3 |
 | 3       | Practical stop "Name your price" (drag a limit)    | tour `name-your-price`          | **Planned.** Needs the visual Q&A (marker ring, phone drag, price guard) and new tour code                                             |
 | 3       | L14 "The price you saw, the price you got"         | `lesson-slippage`               | **Built** 2026-12-19 (19 screens, fact-checked text, rewrites the `slippage` concept). Review and PR next                              |
-| 3       | Checkpoint: pairs, orders and prices               | `checkpoint-ch3`                | **Planned.** After L14; needs the question-set version in the SDK and the server                                                       |
+| 3       | Checkpoint: pairs, orders and prices               | `checkpoint-ch3`                | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 69). Review and PR next                                              |
 | 4–27    | The rest of the path (about 80 lessons)            | not assigned yet                | **Planned.** Schedule in the sprint plan (`notes/44-year-end-sprint-plan.md`); ids and titles are set at each outline                  |
 
 - **Sprint (owner, 2026-12-19, until 31 Dec):** standing go-ahead to commit, push, merge to `develop` and release for
@@ -806,7 +806,7 @@ further down this file, and the working notes are in the git-ignored `guided-lea
   [no, not this sprint]; keep the 0.1% maker fee or add a maker discount [keep].
 - **Reference captures:** the benchmark course's chapters 1–26 are captured as screenshots (coverage reference only,
   git-ignored, never committed); chapter 27 is in progress. Some drag-to-order screens are missing from them.
-- **Not built, listed so nobody assumes it exists:** `checkpoint-ch3`, the
+- **Not built, listed so nobody assumes it exists:** the
   "Name your price" tour and every chapter from 4 on. The landing page's path walk still shows them as "soon".
 
 ---
@@ -6264,3 +6264,23 @@ notes 55, built from that text).
   `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
 - **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
 - **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-19 — Chapter 3's checkpoint "Checkpoint: pairs, orders and prices"
+
+`checkpoint-ch3`: ten multiple-choice questions across Lessons 10 to 14 (two each), pass at eight, question-set **version 1**,
+built from the fact-checked note 69. Four options a question (chapters 1 and 2 use three), which the sheet already handles.
+
+- **Questions** (`learn/checkpoints.ts`), our own situations: what to check before a buy and a "hurry" message (10), what
+  Sell gives and gets, and the cost of two trades ADA to LINK (11), the spread and a market buy walking the book (12), a
+  limit buy that never fills and a partial fill (13), which cause of slippage and a swap under its tolerance's floor (14).
+  Each stands alone. Where a real exchange and our practice market differ the stem says which ("On a real exchange",
+  "On our practice market"); the partial-fill question says "ordinary limit buy", as an exchange also offers fill-or-kill
+  and immediate-or-cancel. Right answers by position: 0 x3, 1 x3, 2 x2, 3 x2.
+- **Ids:** `checkpoint-ch3` in the client's `CHECKPOINT_IDS`, the map, the landing walk, the server's `LEARN_ITEM_IDS`,
+  `LEARN_CHECKPOINT_IDS` and `CHECKPOINT_VERSION`, and the SDK's `LEARN_ITEM_IDS` and `CHECKPOINT_VERSIONS`. No migration.
+- **The map and the pages:** the checkpoint is a built stop of chapter 3. The "Name your price" tour is still a "coming
+  soon" title, so it shows after the checkpoint until the tour is built and moved into `nodes` ahead of it
+  (`path.test.ts` holds the checkpoint last among the built stops). Passing it opens no chapter (none is written after
+  it). The FAQ now says each chapter ends with a checkpoint.
+- **Rollback:** the web app alone may be rolled back. The API alone may not: an older API refuses the new checkpoint's pass
+  (400), which the app keeps on the device and sends again once the API is back.
