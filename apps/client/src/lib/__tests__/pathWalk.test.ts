@@ -77,7 +77,7 @@ describe('layoutWalk', () => {
 
   it('should lean the cards 10 degrees on a wide screen, the second the other way, and keep them upright on a phone', () => {
     const angles = layoutWalk(1100).cards.map((c) => c.angle);
-    expect(angles).toEqual([-10, 10, -10]);
+    expect(angles).toEqual([-10, 10, -10, 10]);
     for (const c of layoutWalk(1100).cards) {
       // Tilted, a card takes more room than it is: the layout leaves it
       expect(c.box.h).toBeGreaterThan(c.h);
@@ -111,9 +111,9 @@ describe('layoutWalk', () => {
   });
 
   it('should walk the open stops only, and leave the coming-soon ones locked', () => {
-    // Every chapter is written today, so a stop still to write is added to chapter 3 here
+    // Every chapter is written today, so a stop still to write is added to the last chapter here
     const chapters = PATH_WALK_CHAPTERS.map((c, i) =>
-      i === 2 ? { ...c, soon: [{ kind: 'practice' as const, title: 'Later' }] } : c
+      i === 3 ? { ...c, soon: [{ kind: 'practice' as const, title: 'Later' }] } : c
     );
     const l = layoutWalk(1100, chapters);
     const open = chapters.reduce((n, c) => n + c.stops.length, 0);
@@ -125,18 +125,23 @@ describe('layoutWalk', () => {
   });
 
   it('should flash only a finished chapter as passed (2026-11-30)', () => {
-    // Chapter 3 is written in full since "Name your price" (2026-12-19): all three flash
-    expect(Object.values(chapterEnds())).toEqual([0, 1, 2]);
+    // Every chapter is written in full (chapter 4 on 2026-12-19)
+    expect(Object.values(chapterEnds())).toEqual([0, 1, 2, 3]);
     // One with a stop still to write does not: reaching its last open stop ticks nothing
     const partly = PATH_WALK_CHAPTERS.map((c, i) =>
-      i === 2 ? { ...c, soon: [{ kind: 'practice' as const, title: 'Later' }] } : c
+      i === 3 ? { ...c, soon: [{ kind: 'practice' as const, title: 'Later' }] } : c
     );
-    expect(Object.values(chapterEnds(partly))).toEqual([0, 1]);
+    expect(Object.values(chapterEnds(partly))).toEqual([0, 1, 2]);
   });
 
   it('should carry the dots and the caption on the way the last row runs', () => {
+    // Four rows: the fourth runs back, so they sit left of its last stop
+    const four = layoutWalk(1100);
+    const after = four.nodes[four.nodes.length - 1];
+    for (const d of four.dots) expect(d.x).toBeLessThan(after.x - STOP_R);
+    expect(four.caption.x).toBeLessThan(after.x);
     // Three rows: the third runs left to right, so they sit right of its last stop
-    const three = layoutWalk(1100);
+    const three = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 3));
     const end = three.nodes[three.nodes.length - 1];
     for (const d of three.dots) expect(d.x).toBeGreaterThan(end.x + STOP_R);
     expect(three.caption.x).toBeGreaterThan(end.x);
@@ -276,6 +281,6 @@ describe('PathRun', () => {
   });
 
   it('should end a chapter at its last open stop', () => {
-    expect(chapterEnds()).toEqual({ 6: 0, 14: 1, 21: 2 });
+    expect(chapterEnds()).toEqual({ 6: 0, 14: 1, 21: 2, 26: 3 });
   });
 });

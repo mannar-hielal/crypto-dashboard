@@ -1,0 +1,21 @@
+Lesson 13, Now, or at your price?: Now, or at your price?
+- A market order trades now at the best price, but you do not know the exact price in advance.
+- A limit order trades only at your price or better, and it may never fill.
+- Makers wait in the book, takers take what is there, and each trade has costs.
+- A waiting order stays until it fills or you cancel it.
+You can now choose between speed and your own price. Next up: place a waiting order on the chart.
+
+Lesson 14, The price you saw, the price you got: The price you saw, the price you got
+- Slippage is the gap between the price you expected and the price you got.
+- Time and size are the two causes: waiting, and an order bigger than the best price.
+- Tolerance is the least you accept on a swap: below it, the swap is refused.
+- Too tight fails, too loose lets in bad prices, so choose it with care.
+You can now see why the price you get can differ, and set a limit on it with care. Next up: the chapter 3 checkpoint.
+
+Lesson 15, The coin everyone is talking about: The coin everyone is talking about
+- A fast surge is not a reason to buy.
+- A pump-and-dump sells to late buyers.
+- Run six checks before you buy a new token.
+- Passing the checks is not proof of safety.
+You can now tell a hype surge from a coin worth a look, and you know six checks to run first. Next up: why ten coins and no plan is its own trap.
+

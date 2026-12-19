@@ -231,6 +231,7 @@ describe('useTradeLines, touch and the order marker (UX spec 2026-12-19)', () =>
     const { container, hook } = setup();
     Object.defineProperty(container, 'clientHeight', { value: 800 });
     Object.defineProperty(container, 'clientWidth', { value: 600 });
+    act(() => useTourStore.setState({ activeId: 'name-your-price-move' }));
     act(() => usePaperStore.setState({ pendingOrders: [order] }));
     const marker = () => document.querySelector('[data-guide="chart.order-line"]');
     expect(marker()?.getAttribute('data-guide-key')).toBe('o1');
@@ -262,6 +263,7 @@ describe('useTradeLines, touch and the order marker (UX spec 2026-12-19)', () =>
       id,
       triggerPrice: 49_000 - i * 100,
     }));
+    act(() => useTourStore.setState({ activeId: 'name-your-price-move' }));
     act(() => useTourStore.getState().setTourOrder({ id: 'tour', price: 48_500 }));
     act(() => usePaperStore.setState({ pendingOrders: many.slice().reverse() }));
     const keys = [...document.querySelectorAll('[data-guide="chart.order-line"]')].map((e) =>
@@ -275,9 +277,37 @@ describe('useTradeLines, touch and the order marker (UX spec 2026-12-19)', () =>
   it('leaves no marker behind an unmount, or a StrictMode double mount', () => {
     const { container, hook } = setup();
     Object.defineProperty(container, 'clientHeight', { value: 800 });
+    act(() => useTourStore.setState({ activeId: 'name-your-price-move' }));
     act(() => usePaperStore.setState({ pendingOrders: [order] }));
     expect(document.querySelectorAll('[data-guide="chart.order-line"]')).toHaveLength(1);
     hook.unmount();
     expect(document.querySelectorAll('[data-guide="chart.order-line"]')).toHaveLength(0);
+  });
+
+  it('makes no marker and runs no frame loop when no Name your price tour is active', () => {
+    act(() => useTourStore.getState().reset());
+    const raf = vi.spyOn(window, 'requestAnimationFrame');
+    const { container } = setup();
+    Object.defineProperty(container, 'clientHeight', { value: 800 });
+    act(() => usePaperStore.setState({ pendingOrders: [order] }));
+    expect(document.querySelectorAll('[data-guide="chart.order-line"]')).toHaveLength(0);
+    expect(raf).not.toHaveBeenCalled();
+    // The tour starts: the marker appears; it ends: gone again
+    act(() => useTourStore.setState({ activeId: 'name-your-price-move' }));
+    expect(document.querySelectorAll('[data-guide="chart.order-line"]')).toHaveLength(1);
+    act(() => useTourStore.setState({ activeId: null }));
+    expect(document.querySelectorAll('[data-guide="chart.order-line"]')).toHaveLength(0);
+    raf.mockRestore();
+  });
+
+  it('marks only the active pane, so two panes on one symbol never share an anchor', () => {
+    const { container } = setup();
+    Object.defineProperty(container, 'clientHeight', { value: 800 });
+    act(() => useTourStore.setState({ activeId: 'name-your-price-move' }));
+    act(() => useLayoutStore.setState({ activePane: 1 }));
+    act(() => usePaperStore.setState({ pendingOrders: [order] }));
+    expect(document.querySelectorAll('[data-guide="chart.order-line"]')).toHaveLength(0);
+    act(() => useLayoutStore.setState({ activePane: 0 }));
+    expect(document.querySelectorAll('[data-guide="chart.order-line"]')).toHaveLength(1);
   });
 });

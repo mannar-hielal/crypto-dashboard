@@ -72,6 +72,16 @@ export const CONCEPT_IDS = [
   'maker-taker',
   // Chapter 3, Lesson 14 (2026-12-19)
   'slippage-tolerance',
+  // Chapter 4, Lesson 15 (2026-12-19)
+  'pump-and-dump',
+  // Chapter 4, Lesson 16 (2026-12-19)
+  'diversification',
+  // Chapter 4, Lesson 17 (2026-12-19)
+  'position-size',
+  'risk-per-trade',
+  'stop-loss',
+  // Chapter 4, Lesson 18 (2026-12-19)
+  'fear-and-greed',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -437,6 +447,50 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Slippage tolerance',
     peek: 'The biggest drop in what you receive that you accept on a swap, as a percent of the quote. Below it, the swap is refused.',
     think: 'telling the driver: let me out if the fare goes above this.',
+    access: FREE,
+  },
+  {
+    id: 'pump-and-dump',
+    term: 'Pump-and-dump',
+    peek: 'A group buys a small coin cheaply, spreads buzz so newcomers buy and the price jumps, then sells to them as the price falls. The latecomers take the loss.',
+    think:
+      'a seller who fills a shop window with cheering friends, sells to the crowd that gathers, then shuts up the shop.',
+    access: FREE,
+  },
+  {
+    id: 'diversification',
+    term: 'Diversification',
+    peek: 'Spreading your money over several coins, so one coin failing does not take everything. It does not protect you when the whole market falls, because coins often move together.',
+    think: 'eggs in two baskets: a trip breaks one, not both.',
+    access: FREE,
+  },
+  {
+    id: 'position-size',
+    term: 'Position size',
+    peek: 'How much money you put into one trade. The same move gains or loses more money on a bigger size.',
+    think: 'how high you climb a ladder: the same slip hurts more from the top.',
+    access: FREE,
+  },
+  {
+    id: 'risk-per-trade',
+    term: 'Risk per trade',
+    peek: 'The loss you accept if one trade goes wrong, often written as a share of your account. Many traders keep it small, often 1% to 2%.',
+    think: 'a budget for one trip: you set it before you leave.',
+    access: FREE,
+  },
+  {
+    id: 'stop-loss',
+    term: 'Stop-loss',
+    peek: 'An order that sells for you when the price falls to a level you pick. It can fill a little worse than that level.',
+    think: 'an alarm you set before you leave.',
+    access: FREE,
+  },
+  {
+    id: 'fear-and-greed',
+    term: 'Fear and greed',
+    peek: 'The two feelings that push a crowd: fear, which makes people sell, and greed, which makes them buy for fear of missing out. A crowd can push a price further than the news deserves.',
+    think:
+      'a tide in people’s moods: it can come in and go out even when the news has not changed.',
     access: FREE,
   },
 ];

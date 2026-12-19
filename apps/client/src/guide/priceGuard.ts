@@ -22,7 +22,8 @@ export interface PriceGuard {
 /** A typed number, commas allowed (react.md): NaN when it isn't one */
 export function parseTyped(text: string): number {
   const clean = text.replace(/,/g, '').trim();
-  return clean === '' ? NaN : Number(clean);
+  // Plain decimals only: Number() would take '4.9e4', '0x10' and 'Infinity'
+  return /^(\d+\.?\d*|\.\d+)$/.test(clean) ? Number(clean) : NaN;
 }
 
 /** A limit buy waits for the market only when its price is 1% to 10% under the last price */

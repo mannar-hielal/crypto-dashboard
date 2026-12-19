@@ -10,6 +10,15 @@ describe('limitBuyGuard()', () => {
     expect(limitBuyGuard({ value: '63,500', last }).reason).toBe('not-below');
   });
 
+  it('should refuse exponent, hex and Infinity spellings, and accept commas', () => {
+    for (const v of ['4.9e4', '0x10', 'Infinity', '-5', '1 2', '1e5']) {
+      expect(parseTyped(v)).toBeNaN();
+      expect(limitBuyGuard({ value: v, last }).reason).toBe('empty');
+    }
+    expect(parseTyped('61,207.5')).toBe(61207.5);
+    expect(parseTyped('.5')).toBe(0.5);
+  });
+
   it('should refuse an empty or unreadable price', () => {
     expect(limitBuyGuard({ value: '', last }).reason).toBe('empty');
     expect(limitBuyGuard({ value: 'abc', last }).reason).toBe('empty');

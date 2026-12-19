@@ -28,7 +28,7 @@ export interface SoonNode {
 }
 
 /** The chapter band's colour: a token in `lib/tokens.ts` (`color.*`) */
-export type ChapterTone = 'purpleDark' | 'green' | 'amber';
+export type ChapterTone = 'purpleDark' | 'green' | 'amber' | 'purple';
 
 interface ChapterBase {
   id: string;
@@ -110,6 +110,23 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'tour', id: 'name-your-price', access: FREE },
       { kind: 'lesson', id: 'lesson-slippage', access: FREE },
       { kind: 'checkpoint', id: 'checkpoint-ch3', access: FREE },
+    ],
+  },
+  {
+    // Chapter 4 (owner 2026-11-30, outline notes 57): our own title and lesson titles, violet. Built
+    // lesson by lesson; its checkpoint closes it (2026-12-19)
+    id: 'ch4',
+    number: 4,
+    title: 'Avoiding beginner traps',
+    tone: 'purple',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-hype-trap', access: FREE },
+      { kind: 'lesson', id: 'lesson-too-many-coins', access: FREE },
+      { kind: 'lesson', id: 'lesson-position-size', access: FREE },
+      { kind: 'lesson', id: 'lesson-bigger-picture', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch4', access: FREE },
     ],
   },
 ];

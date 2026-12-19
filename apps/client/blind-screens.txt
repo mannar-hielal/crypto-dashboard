@@ -1,0 +1,71 @@
+LESSON 16: Ten coins, no plan (8 min)
+
+--- Screen 1: What you will learn [picture: peekFocus]
+- What too many coins costs your attention
+- What costs follow the number of trades
+- What spreading really does for risk
+- A three-line plan before you buy
+
+--- Screen 2: Zoe’s watchlist of ten [picture: watchlist]
+Zoe has a watchlist of ten coins. Every morning she checks all of them: ten prices, ten charts, ten stories on her phone. By lunch she has looked at a lot and decided nothing. It feels like careful work. But does it help her? In this lesson we look at what ten coins really cost, and what helps instead.
+
+--- Screen 3: One week, five coins [picture: watchlist]
+Here is Zoe’s week with five coins. On Monday she watches coin A, and coin B jumps while she is not looking. On Wednesday she turns to B, and A has dropped. On Friday she sees both moves, too late to use either. Your attention is limited. The more coins you follow, the less you know about each one, and the more moves you miss. Fast-swinging coins, the volatility of Lesson 1, ask for even more of your eyes.
+
+--- Screen 4: The panic sale
+On Friday night a coin Zoe barely knows falls fast. She had no reason to own it, so she has no reason to stay. She sells in a hurry. It may not come back to her price, and she no longer holds it. In hindsight (Lesson 15) it looks easy. On the night it did not. Lesson 3 showed that a plan beats panic. Many coins with no plan give many chances to panic.
+
+--- Screen 5: Pick three real problems
+QUESTION (pick): Following or holding too many coins causes some real problems. Pick the three.
+  Tiles (pick 3): You miss a move on a coin you were not watching | You sell in a hurry, with no reason to hold | The exchange charges a fee for every coin on your watchlist | You have less time to understand any one coin | Your coins stop moving when you look away | Your account locks after ten coins
+
+--- Screen 6: Fees follow the money, not the count [picture: feesStack]
+Does more coins mean more fees? Let’s test it. Spot costs 0.1% of the money moved, each time you buy and each time you sell. Prices stay still, to keep it simple.
+MATH (tock): $500, one side: 500 × 0.001 = 0.50 ; $500, in and out: 0.50 + 0.50 = 1.00 ; $100, one side: 100 × 0.001 = 0.10 ; $100, in and out: 0.10 + 0.10 = 0.20 ; Five coins: 0.20 × 5 = 1.00 => $500 in one coin costs about **$1.00** in fees to buy and sell. The same $500 split into five coins of $100 also costs about **$1.00**. The fee follows the money moved, not the number of coins. (Exactly, the buy fee comes out of the coins you receive, so each total is $0.9995; we round.) What raises the bill is more trades and more money moved.
+
+--- Screen 7: Costs you do not see
+Fees are not the real price of ten coins. The costs hide elsewhere. Thin, small coins often have a wider spread (Lesson 12), so each trade starts further behind. Chasing a new coin is another round trip: a buy, a sell, two fees. Time goes too, and so do your records, which grow with every trade. On a real blockchain, each move between wallets also pays a network fee (Lesson 8). Rules on records differ by place, so check yours.
+
+--- Screen 8: Match the habit and its cost
+QUESTION (match): Match each habit to its cost.
+  Terms: Chasing a new coin | Trading a thin, small coin | Ten screens open at once | No plan for the coin
+  Meanings (shuffled): A panic sale | A missed move | A wider spread | Another round trip of fees
+
+--- Screen 9: Spreading, honestly [picture: eggsBasket]
+Diversification means spreading your money over several coins. It helps when one coin fails for its own reason: you lose a part, not the whole. It does not protect you when the whole market falls, because coins often move together (Lesson 4).
+ANALOGY (tick): Think of it as eggs in two baskets. If you trip, one basket breaks, not both. Where it stops matching: if a flood hits the whole street, both baskets get wet.
+
+--- Screen 10: Eight coins, one bad week
+QUESTION (choice): Zoe holds eight different coins. One week the whole market falls. What is most likely?
+  A. Only one coin falls, because they are different
+  B. Many of the eight fall at about the same time
+  C. Seven fall and one rises, to balance them out
+
+--- Screen 11: Fewer coins, understood
+Try this test before you hold a coin. Can you say, in one sentence, what it does and why you own it? If you cannot, wait. There is no perfect number of coins. It depends on how much time you have. A short list you can explain is easier to watch than a long one you cannot. And if you add a coin, add it for a reason.
+
+--- Screen 12: A plan of three lines [picture: planCardThree]
+A plan can be three short lines, written before you click, in this order. Line one: why you buy this coin. Line two: what makes you sell, either a price that proves you wrong or a goal you reached. Line three: how much you put in, an amount you could watch fall and stay calm. Later lessons teach each line in depth. For now, one rule: the reason comes first.
+
+--- Screen 13: Plan before the click
+QUESTION (order): Put the steps in the order a careful trader takes them.
+  Steps to put in order (shown shuffled): Place the buy | Decide how much to put in | Decide what makes you sell | Write why you want the coin
+
+--- Screen 14: YOUR CALL
+Context: Your plan says: hold three coins you understand. Today a coin you never heard of is everywhere. A chat says: “Everyone is in. Do not miss it.”
+QUESTION (choice): What do you do?
+  A. Buy a little now, so you do not miss out
+  B. Sell one of your three coins to make room
+  C. Stay with your plan, and add the new coin only if you can write its three lines
+
+--- Screen 15: SUMMARY: Ten coins, no plan
+- Too many coins costs your attention: missed moves and hurried sales.
+- Fees follow the money and the trades, not the number of coins.
+- Spreading limits what one coin can do to you, not a fall of the whole market.
+- Write the reason before you buy.
+You can now say what ten coins really cost, what spreading really does, and how to start with three lines. Next up: how much to put in.
+
+--- Screen 16: CLOSE
+Journal prompt: Pick a coin you might buy one day. Write three short lines: why you would buy it, what would make you sell, and how much you would put in.
+You can now: 
+Next: 

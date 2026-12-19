@@ -35,6 +35,10 @@ export const LESSON_IDS = [
   'lesson-order-book',
   'lesson-orders',
   'lesson-slippage',
+  'lesson-hype-trap',
+  'lesson-too-many-coins',
+  'lesson-position-size',
+  'lesson-bigger-picture',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -173,6 +177,25 @@ export type LessonArtId =
   | 'quoteThenSwap'
   | 'toleranceBar'
   | 'jarsMoved'
+  // Chapter 4, Lesson 15 (visual Q&A answered by the UX role 2026-12-19): the hype trap and six checks
+  | 'hypeSurge'
+  | 'crowdLast'
+  | 'pumpPlot'
+  | 'fallClimb'
+  | 'checkTile'
+  | 'holdersBar'
+  // Chapter 4, Lesson 16 (visual Q&A answered by the UX role 2026-12-19): ten coins, no plan
+  | 'watchlist'
+  | 'feesStack'
+  | 'eggsBasket'
+  | 'planCardThree'
+  // Chapter 4, Lesson 17 (visual Q&A answered by the UX role 2026-12-19): how much to put in
+  | 'sameDrop'
+  | 'badRun'
+  | 'exitLine'
+  // Chapter 4, Lesson 18 (visual Q&A answered by the UX role 2026-12-19): one chart is not the whole story
+  | 'twoCharts'
+  | 'fakeHeadline'
   // The sneak peek's own graphic, one per lesson (owner 2026-11-22)
   | 'peekOwnership'
   | 'peekSwings'
@@ -186,7 +209,11 @@ export type LessonArtId =
   | 'peekPairs'
   | 'peekBook'
   | 'peekOrders'
-  | 'peekSlippage';
+  | 'peekSlippage'
+  | 'peekHype'
+  | 'peekFocus'
+  | 'peekSize'
+  | 'peekPicture';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -360,6 +387,44 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'The pool before and after another trader’s 500 USDC swap: 9.76 ETH and 20,500 USDC left, so your swap gives less.',
   peekSlippage:
     'The lesson’s four topics as a numbered path: why the price differs, measuring it on a book, tolerance on a swap, setting it with care.',
+  hypeSurge:
+    'A made-up coin, SunCoin, climbing from 1.00 to 10.00 in a week: up 900%. Labelled made-up example.',
+  crowdLast:
+    'A rising price line: a few early buyers at the bottom, and a crowd arriving last, near the top.',
+  pumpPlot:
+    'A price line in four beats: quiet buying, buzz, the group sells at the top, then the crash.',
+  fallClimb:
+    'A bar falling from 8.00 to 1.00, a loss of 87.5%, and the climb back to 8.00 that needs a gain of 700%.',
+  checkTile:
+    'Six numbered tiles, one for each of the six checks, asked one at a time before you buy.',
+  holdersBar:
+    'One bar of all the coins: three wallets hold 30%, 30% and 20%, 80% together, and the rest holds 20%.',
+  watchlist:
+    'A watchlist of ten made-up coins, A to J, each with a small line, and one pair of eyes trying to follow them all.',
+  feesStack:
+    'The same $500 in one coin or in five coins of $100: both cost about $1.00 in fees to buy and sell.',
+  eggsBasket:
+    'Eggs in two baskets: one basket breaks, the other stays whole; a flood would wet both.',
+  planCardThree:
+    'A plan card with three numbered lines: why I buy, what makes me sell, how much I put in.',
+  sameDrop:
+    'The same 22.8% fall on two accounts: Lena’s $200 loses about $45.60, Zoe’s $2,000 loses about $456. Same percent, ten times the money.',
+  badRun:
+    'Six bars from 100 down to about 59, one for each of five losses of 10% in a row, with the climb back to 100 needing about 69%.',
+  exitLine:
+    'A price line falling to a stop-loss 5% under the buy price: buy at 100, stop at 95, and a risk of $10 divided by 0.05 gives a $200 position.',
+  twoCharts:
+    'Two small charts side by side, Bitcoin and Solana, both falling over the same days, 6 to 11 October.',
+  fakeHeadline:
+    'A made-up post from an official-looking account saying funds are approved, marked not true: the account was hacked.',
+  peekPicture:
+    'The lesson’s four topics as a numbered path: the bigger picture, fear and greed, checking a headline, news that lasts.',
+  peekSize:
+    'The lesson’s four topics as a numbered path: position size, the same move on two sizes, risk per trade, working out the size from the exit.',
+  peekFocus:
+    'The lesson’s four topics as a numbered path: split focus, the costs of trades, what spreading does for risk, a plan of three lines.',
+  peekHype:
+    'The lesson’s four topics as a numbered path: why a fast surge is a warning, how a pump-and-dump works, six checks, why passing proves nothing.',
   peekOrders:
     'The lesson’s four topics as a numbered path: market orders, limit orders, the costs of a trade, a waiting order on the chart.',
   peekOwnership:
@@ -459,6 +524,11 @@ export interface ChartScene {
   label: string;
   /** The drawn picture shown instead when the history can't be loaded */
   fallback: LessonArtId;
+  /**
+   * A second scene drawn beside this one, each with its coin's name (Lesson 18's two charts). Its
+   * `end`, `bars` and markers follow the same rules; it has no `beside` of its own
+   */
+  beside?: ChartScene;
 }
 
 /**
@@ -4108,6 +4178,994 @@ const lessonSlippage: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 15 — The coin everyone is talking about (chapter 4, 2026-12-19) ────────────────────────
+// Fact-checked text (guided-learning-topics notes 74, 2026-12-19). SunCoin and MoonPaw are made up
+// (no logo, labelled "made-up example"); the one real case is the 30 March 2026 US indictment on
+// "It has happened for real", worded as an accusation. Spot, USDT only, fees left out of the sums.
+// No engine or order-form claim, no practice trade, no Try it screen.
+
+const lessonHypeTrap: Lesson = {
+  id: 'lesson-hype-trap',
+  number: 15,
+  title: 'The coin everyone is talking about',
+  stage: 'Beginner traps',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  // Your call follows "Spot the trap" (index 18)
+  momentAfter: 18,
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekHype',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'Why a fast surge is a warning',
+        'How a pump-and-dump works',
+        'Six checks before you buy',
+        'Why passing them still proves nothing',
+      ],
+    },
+    {
+      title: 'Up ten times in a week',
+      art: 'hypeSurge',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'SunCoin is a made-up coin. In one week it went from 1.00 to 10.00 USDT: ten times the price. Every chat says “Still early!” Videos show people smiling at their phones. You have 100 USDT, and the line to join keeps growing. Is it too late, or just in time?',
+    },
+    {
+      title: 'Rising is not value',
+      art: 'crowdLast',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A price rises when buyers will pay more than sellers ask. It does not mean the coin became worth more. Early buyers push the price up, and the crowd often hears last, so it buys near the top.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as an auction where bids climb because more hands go up, not because the painting changed. Where it stops matching: a painting stays a painting, but a coin without its crowd can fall to almost nothing.',
+      },
+    },
+    {
+      title: 'Pump-and-dump',
+      art: 'pumpPlot',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Some coins are pushed up on purpose. A group buys a small coin quietly. Then it spreads excitement: posts, videos, big promises. Newcomers rush in and the price jumps. That is the pump. Then the group sells its coins to the newcomers, often within minutes. That is the dump, and the price falls. The whole trick is a [[pump-and-dump]]. The group usually gains. The latecomers pay.',
+    },
+    {
+      title: 'Put the plot in order',
+      quiz: {
+        format: 'order',
+        question: 'Put a pump-and-dump in order.',
+        steps: [
+          'A group buys a small coin quietly',
+          'Posts and videos spread the buzz',
+          'The price jumps and newcomers buy',
+          'The group sells its coins to them',
+          'The price crashes',
+          'The newcomers are left holding the loss',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The group sells while the buzz is loud, and the crash comes after the selling, not before. That is why the first steps are quiet and the last is not. Newcomers arrive in step 3, so they buy near the top and meet the crash in step 5.',
+      },
+    },
+    {
+      title: 'What a late buyer loses',
+      art: 'fallClimb',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Zoe, from Lesson 4, buys SunCoin at 8.00, late in the surge. Then the price falls back to 1.00. Fees left out to keep it clear.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Price lost', sum: '8.00 − 1.00 = 7.00' },
+          { label: 'Share lost', sum: '7.00 ÷ 8.00 = 0.875' },
+          { label: 'Lost, as a percent', sum: '0.875 × 100 = 87.5%' },
+          { label: 'Share to win back', sum: '7.00 ÷ 1.00 = 7.00' },
+          { label: 'Win back, as a percent', sum: '7.00 × 100 = 700%' },
+        ],
+        answer:
+          'Zoe lost **87.5%** of her money. To get back to 8.00, SunCoin must rise **700%**. A loss and the gain to repair it are not the same size.',
+      },
+    },
+    {
+      title: 'Pump-and-dump or rug pull?',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Two tricks, one result: late buyers lose. In a [[rug pull|rug-pull]], from Lessons 1 and 3, insiders take the money out of the pool or make selling impossible, so you cannot get out. In a pump-and-dump, insiders sell their own coins into the buzz. You can still sell, but far below what you paid. The two overlap, and some schemes do both. Ask: where did the money go, and could I still sell?',
+    },
+    {
+      title: 'It has happened for real',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'This is not only a story. On 30 March 2026, US prosecutors announced charges against ten people at four crypto market-making firms. They are accused of inflating token prices with fake trading, then selling at the inflated prices. Two have already pleaded guilty. An indictment is an accusation: anyone not yet convicted is presumed innocent until proven guilty in court. It is the pattern you just saw.',
+    },
+    {
+      title: 'Which trick is this?',
+      quiz: {
+        question:
+          'A new token’s price triples in two days after paid posts. Then the people behind the posts sell all their coins to the buyers, and the price falls 90%. The pool stays full, and buyers can still sell, but only at a loss. Which trick is this?',
+        options: [
+          'A rug pull, because the pool was drained or selling was blocked',
+          'A pump-and-dump',
+          'Nothing wrong, because buyers could still sell',
+        ],
+        correct: 1,
+        explain:
+          'What happened to the money tells you. Here the price was pushed up, then the group sold into the buyers, and the buyers could still sell, only at a loss. That is a pump-and-dump. In a rug pull the money is taken out of the pool, or selling is blocked.',
+      },
+    },
+    {
+      title: 'Check 1: what does it do?',
+      art: 'checkTile',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Six checks come next, one at a time. First: what is the coin for? Lesson 5 showed the jobs a token can have: credits inside an app, a share in something real, a vote. “It will go up” is not a job. A good answer is one sentence you can repeat, such as “You spend it to do this.”',
+    },
+    {
+      title: 'Check 2: who is behind it?',
+      art: 'checkTile',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Look for named people whose history you can check, not just a logo. A name alone is not proof, because profiles and photos can be faked. Bitcoin’s creator is unknown (Lesson 2), yet Bitcoin has open code and years of public scrutiny. A new coin with a hidden team usually has little of that, so be more careful.',
+    },
+    {
+      title: 'Check 3: does it work today?',
+      art: 'checkTile',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'A slide deck is not a product. Can you use it now? An app you can open, a swap that runs, a payment that goes through. “Coming soon” is fine for a plan, but it is not a reason to buy today. Ask: if the team left tomorrow, would anything still work?',
+    },
+    {
+      title: 'Which checks does it fail?',
+      quiz: {
+        question:
+          'MoonPaw, a made-up token, has a slick website. Its team uses only cartoon pictures and nicknames. Its “app” is a page that says “Launching soon”. It does state a clear use: you spend it to join fan events. Which checks does it fail?',
+        options: [
+          'Check 1 only: what does it do?',
+          'Checks 1, 2 and 3',
+          'Checks 2 and 3: who is behind it, and does it work today?',
+        ],
+        correct: 2,
+        explain:
+          'It passes check 1, since it states a clear use. It fails check 2, because nobody can be named or looked up, and check 3, because nothing can be used today. A website is only a page.',
+      },
+    },
+    {
+      title: 'Check 4: who holds the coins?',
+      art: 'holdersBar',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'On many blockchains, anyone can see which wallets hold a token. Say three wallets hold 80% of all the coins. If just one of them sells, the price can crash. Some big holders are harmless, such as an exchange’s wallet or the pool itself, so look at who they are, not only how big. Spread across many wallets is a better sign, but one person can own many wallets.',
+    },
+    {
+      title: 'Check 5: is the pool locked?',
+      art: 'checkTile',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A new token usually trades in a [[liquidity pool|liquidity-pool]], like the one in Lesson 9, and its creators can often take their money out of it. A lock puts the creators’ share of the pool in a program that refuses withdrawals until a set date. That blocks one trick only. Insiders can still sell their own coins, and “locked” can be a false claim. Look for who locked it, how much of the pool, and until when.',
+    },
+    {
+      title: 'Check 6: how do they treat questions?',
+      art: 'checkTile',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Healthy projects usually answer questions in the open, even sharp ones. Warning signs: a countdown, as in Lesson 10’s hurry trick; a promise of sure gains; deleted questions and banned askers; no help desk when something goes wrong, as in Lesson 9. A good project can wait a day. A tip that cannot survive one day of questions is not worth buying.',
+    },
+    {
+      title: 'Pick three safer signs',
+      quiz: {
+        format: 'pick',
+        question: 'Which three are safer signs in a new token? Pick three.',
+        tiles: [
+          { label: 'A countdown: “last chance to get in”', icon: 'lightning', right: false },
+          { label: 'A product you can use today', icon: 'gear', right: true },
+          { label: 'A famous face posted about it', icon: 'eye', right: false },
+          {
+            label: 'A team with names and a history you can check',
+            icon: 'people',
+            right: true,
+          },
+          { label: 'Coins spread across many wallets', icon: 'pie', right: true },
+          { label: 'A promised 10x return', icon: 'coins', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A working product, a team you can look up and coins spread across many holders are things you can check. They are signs, not proof. A countdown, a famous face and a promised return are pushes. Anyone can post, and anyone can promise.',
+      },
+    },
+    {
+      title: 'Checks do not prove safety',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'The six checks lower your odds of a trap. They do not remove them. A team can be real, a product can work, and the price can still fall. Clever scams can also pass checks, and a coin that rose looks safe only in [[hindsight]]. So checks tell you when to say no. They never promise a yes. When unsure, put in less than you could bear to lose, or nothing.',
+    },
+    {
+      title: 'Spot the trap',
+      quiz: {
+        question:
+          'A token has gone up twenty times this week. Nobody knows who runs it. A video says “Still early!” What do you do first?',
+        options: [
+          'Run the checks first, starting with who is behind it',
+          'Buy a small amount fast, before it rises more',
+          'Ask the video’s author if it is safe',
+        ],
+        correct: 0,
+        explain:
+          'A big rise and a hidden team are exactly when check 2 matters. Run the checks before any money moves: who is behind it, does it work today, who holds the coins. The video’s author gains if you buy, so their answer is not a check.',
+      },
+    },
+  ],
+  // Your call, after the checks: a tip from a group chat
+  moment: {
+    context:
+      'You ran all six checks on SunCoin. It has a clear use, a named team, a working app, spread-out holders, a locked pool and open answers. It is still rising. What do you do?',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Put in all you can, since it passed every check',
+      'Put in only an amount you could lose without harm',
+      'Treat it as safe from now on',
+    ],
+    correct: 1,
+    explain:
+      'Passing the checks lowers the odds of a trap. It does not remove them, and a price can still fall. So size the risk, not the hope: only money you could lose without harm. Safe is a word for looking back.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of a coin you have heard people talking about. Which of the six checks could you run on it today, and what would worry you?',
+  canDo: [],
+  recap: {
+    title: 'The coin everyone is talking about',
+    points: [
+      { text: 'A fast surge is not a reason to buy.' },
+      { text: 'A pump-and-dump sells to late buyers.' },
+      { text: 'Six checks: use, team, product, holders, lock, questions.' },
+      { text: 'Passing the checks is not proof of safety.' },
+    ],
+    highlight: {
+      text: 'You can now tell a hype surge from a coin worth a look, and you know six checks to run first. Next up: why ten coins and no plan is its own trap.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 16 — Ten coins, no plan (chapter 4, 2026-12-19) ────────────────────────────────────────
+// Fact-checked text (guided-learning-topics notes 75, 2026-12-19). Zoe's coins are letters (made up,
+// no logos). The one real case is Lesson 1's week to 5 August 2024, with no figure repeated. Spot,
+// USDT only; the fee sums use the 0.1% spot fee (`FEE_RATES`), rounded. No practice trade (owner
+// 2026-12-19: `practice-buy` stays in Lesson 13), no Try it screen. The draft's "Write your three
+// lines" card is folded into the close prompt, as the draft recommends (no card type takes a note).
+
+const lessonTooManyCoins: Lesson = {
+  id: 'lesson-too-many-coins',
+  number: 16,
+  title: 'Ten coins, no plan',
+  stage: 'Beginner traps',
+  minutes: 8,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  // Your call follows "Plan before the click" (index 12)
+  momentAfter: 12,
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekFocus',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'What too many coins costs your attention',
+        'What costs follow the number of trades',
+        'What spreading really does for risk',
+        'A three-line plan before you buy',
+      ],
+    },
+    {
+      title: 'Zoe’s watchlist of ten',
+      art: 'watchlist',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Zoe has a watchlist of ten coins. Every morning she checks all of them: ten prices, ten charts, ten stories on her phone. By lunch she has looked at a lot and decided nothing. It feels like careful work. But does it help her? In this lesson we look at what ten coins really cost, and what helps instead.',
+    },
+    {
+      title: 'One week, two coins in focus',
+      art: 'watchlist',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Zoe’s week, with two of her ten coins in focus. On Monday she watches coin A, and coin B jumps while she is not looking. On Wednesday she turns to B, and A has dropped. On Friday she sees both moves, too late to use either. Your attention is limited. Follow more coins and you know each less, and miss more moves. Coins that swing a lot, their [[volatility]] from Lesson 1, ask for even more of your eyes.',
+    },
+    {
+      title: 'The panic sale',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'On Friday night a coin Zoe barely knows falls fast. She had no reason to own it, so she has no reason to stay. She sells in a hurry. It may not come back to her price, and she no longer holds it. In [[hindsight]] (Lesson 15) it looks easy. On the night it did not. Lesson 3 showed that a plan beats panic. Many coins with no plan give many chances to panic.',
+    },
+    {
+      title: 'Pick three real problems',
+      quiz: {
+        format: 'pick',
+        question: 'Following or holding too many coins causes some real problems. Pick the three.',
+        tiles: [
+          { label: 'You miss a move on a coin you were not watching', icon: 'eye', right: true },
+          { label: 'You sell in a hurry, with no reason to hold', icon: 'lightning', right: true },
+          {
+            label: 'The exchange charges a fee for every coin on your watchlist',
+            icon: 'coins',
+            right: false,
+          },
+          { label: 'You have less time to understand any one coin', icon: 'calendar', right: true },
+          {
+            label: 'The more coins you hold, the safer you are',
+            icon: 'safe',
+            right: false,
+          },
+          { label: 'Your account locks after ten coins', icon: 'safe', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Attention is the cost. With many coins you miss moves, you sell in a hurry because you never had a reason to hold, and you understand each coin less. Watching is free: no exchange charges for a watchlist. And more coins is not safer by itself, since you understand each one less.',
+      },
+    },
+    {
+      title: 'Fees follow the money, not the count',
+      art: 'feesStack',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Does more coins mean more fees? Let’s test it. Spot (buying coins outright) costs 0.1% of the money moved, each time you buy and each time you sell. Prices stay still, to keep it simple.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: '$500, one side', sum: '500 × 0.001 = 0.50' },
+          { label: '$500, in and out', sum: '0.50 + 0.50 = 1.00' },
+          { label: '$100, one side', sum: '100 × 0.001 = 0.10' },
+          { label: '$100, in and out', sum: '0.10 + 0.10 = 0.20' },
+          { label: 'Five coins', sum: '0.20 × 5 = 1.00' },
+        ],
+        answer:
+          '$500 in one coin costs about **$1.00** in fees to buy and sell. The same $500 split into five coins of $100 also costs about **$1.00**. The fee follows the money moved, not the number of coins. (Rounded.) What raises the bill is more trades and more money moved.',
+      },
+    },
+    {
+      title: 'Costs you do not see',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Fees are not the real price of ten coins. The costs hide elsewhere. A thin coin has few offers, so the gap between bid and ask, the spread (Lesson 12), is wider and each trade starts further behind. Chasing a new coin is another round trip: a buy, a sell, two fees. Time goes too, and so do your records, which grow with every trade.',
+    },
+    {
+      title: 'Match the habit and its cost',
+      quiz: {
+        format: 'match',
+        question: 'Match each habit to its cost.',
+        pairs: [
+          { term: 'Chasing a new coin', meaning: 'Another round trip of fees' },
+          { term: 'Trading a thin, small coin', meaning: 'A wider spread' },
+          { term: 'Ten screens open at once', meaning: 'A missed move' },
+          { term: 'No plan for the coin', meaning: 'A panic sale' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Each habit has its own bill. A new coin means another buy and sell, so two more fees. A thin coin has few offers, so the gap between bid and ask is wider. Watching too much means you miss a move. And with no plan, a fall feels like an emergency. None of these is a fee that grows with the number of coins you own.',
+      },
+    },
+    {
+      title: 'Spreading, honestly',
+      art: 'eggsBasket',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: '[[Diversification|diversification]] means spreading your money over several coins. It helps when one coin fails: you lose a part, not the whole. A few coins you understand help; ten you cannot follow do not. It fails when the whole market falls, because coins often move together (Lesson 4).',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as eggs in two baskets. If you trip, one basket breaks, not both. Where it stops matching: if a flood hits the whole street, both baskets get wet.',
+      },
+    },
+    {
+      title: 'Eight coins, one bad week',
+      quiz: {
+        question:
+          'Zoe holds eight different coins. One week the whole market falls. What is most likely?',
+        options: [
+          'Only one coin falls, because they are different',
+          'Many of the eight fall at about the same time',
+          'Seven fall and one rises, to balance them out',
+        ],
+        correct: 1,
+        explain:
+          'Coins often move together, so a market-wide fall tends to pull many of them down at once. Not always, and not by the same amount: in the week to 5 August 2024 (Lesson 1), Bitcoin and Solana both fell hard, Solana more. Eight coins help against one coin failing. They help much less against a market fall.',
+      },
+    },
+    {
+      title: 'Fewer coins, understood',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Try this test before you hold a coin. Can you say, in one sentence, what it does and why you own it? If you cannot, wait. There is no perfect number of coins. It depends on how much time you have. A short list you can explain is easier to watch than a long one you cannot. And if you add a coin, add it for a reason.',
+    },
+    {
+      title: 'A plan of three lines',
+      art: 'planCardThree',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A plan can be three short lines, written before you click, in this order. Line one: why you buy this coin. Line two: what makes you sell, either a price that shows your reason was wrong or a goal you reached. Line three: how much you put in, an amount you could watch fall and stay calm. Example: I buy X because I can explain it; I sell if it falls below my line; I put in $50.',
+    },
+    {
+      title: 'Plan before the click',
+      quiz: {
+        format: 'order',
+        question: 'Put the steps in the order a careful trader takes them.',
+        steps: [
+          'Write why you want the coin',
+          'Decide what makes you sell',
+          'Decide how much to put in',
+          'Place the buy',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The reason comes first, because without it nothing else makes sense. Then the exit and the amount, in the order of the three lines, while you are calm. The buy comes last, when the decisions are already made. Doing it the other way round means you decide in the middle of a price move.',
+      },
+    },
+  ],
+  // Your call, after the plan: a coin that is trending
+  moment: {
+    context:
+      'Your plan says: hold a few coins you understand. Today a coin you never heard of is everywhere. A chat says: “Everyone is in. Do not miss it.”',
+    question: 'What do you do?',
+    presenter: { who: 'tick', mood: 'thinking' },
+    options: [
+      'Buy a little now, so you do not miss out',
+      'Sell one of your coins to buy it too',
+      'Stay with your plan, and add the new coin only if you can write its three lines',
+    ],
+    correct: 2,
+    explain:
+      'A coin that is trending is a reason to look, not a reason to buy. If you cannot write why you would hold it, when you would sell and how much you would put in, you do not have a plan for it yet. A plan can say yes to a new coin later. It says no to a rush today. (An exercise: it says nothing about where any price goes.)',
+  },
+  checks: [],
+  // The draft's "Write your three lines" card, folded into the close (no card type takes a note)
+  notePrompt:
+    'Pick a coin you might buy one day. Write three short lines: why you would buy it, what would make you sell, and how much you would put in.',
+  canDo: [],
+  recap: {
+    title: 'Ten coins, no plan',
+    points: [
+      { text: 'Too many coins costs your attention: missed moves and hurried sales.' },
+      { text: 'Fees follow the money and the trades, not the number of coins.' },
+      { text: 'Spreading limits what one coin can do to you, not a fall of the whole market.' },
+      { text: 'Write the reason before you buy.' },
+    ],
+    highlight: {
+      text: 'You can now say what ten coins really cost, what spreading really does, and how to start with three lines. Next up: how much to put in.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 17 — How much to put in (chapter 4, 2026-12-19) ────────────────────────────────────────
+// Fact-checked text (guided-learning-topics notes 76, 2026-12-19). Lena ($200) and Zoe ($2,000) and the
+// $1,000 and $2,000 accounts are made up. The one real figure is Bybit's BTCUSDT daily closes of 7 and
+// 9 Nov 2022 (the perpetual's, as Lesson 3). Spot, USDT only; the fee sums use the 0.1% spot fee. No
+// practice trade (Lesson 21 owns the stop-loss practice), no Try it screen. This lesson owns sizing
+// for the path: later lessons call back to it and never repeat the formula.
+
+// 7 Nov 2022 closed 20,582.5 and 9 Nov 15,891.5 (the same closes as Lesson 3's FTX card)
+const SAME_DROP_2022: ChartScene = {
+  symbol: 'BTCUSDT',
+  end: '2022-11-14',
+  bars: 14,
+  markers: [
+    { date: '2022-11-07', text: '$20,583', position: 'above' },
+    { date: '2022-11-09', text: '$15,892', position: 'below' },
+  ],
+  label:
+    'Bitcoin daily candles from 1 to 14 November 2022: a fall from $20,583 on 7 November to $15,892 on 9 November.',
+  fallback: 'sameDrop',
+};
+
+const lessonPositionSize: Lesson = {
+  id: 'lesson-position-size',
+  number: 17,
+  title: 'How much to put in',
+  stage: 'Beginner traps',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  // Your call follows "Fees come on top" (index 16)
+  momentAfter: 16,
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekSize',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What position size is',
+        'Why the same move hurts two sizes differently',
+        'How much to risk on one trade',
+        'How to work out the size from your exit',
+      ],
+    },
+    {
+      title: 'One drop, two accounts',
+      chart: SAME_DROP_2022,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'On Bybit’s chart, Bitcoin closed at $20,583 on 7 November 2022 and at $15,892 on 9 November, as FTX stopped paying people out. Lena held $200 of it. Her friend Zoe held $2,000. Same coin, same fall. One of them lost ten times more money. Why? Because of how much each one put in.',
+    },
+    {
+      title: 'Position size, plainly',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Your [[position size|position-size]] is how much money you put into one trade. Buy $200 of a coin, and your position size is $200. You choose it before the trade, and it matters as much as the coin you pick.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as how high you climb a ladder. The same slip hurts more from the top than from the second rung. Where it stops matching: a ladder has one height, but you choose your position size every time.',
+      },
+    },
+    {
+      title: 'Same move, two sizes',
+      art: 'sameDrop',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Let us put numbers on it. Lena and Zoe faced the same fall.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Fall in price', sum: '20,583 − 15,892 = 4,691' },
+          { label: 'Fall as a share', sum: '4,691 ÷ 20,583 ≈ 0.228' },
+          { label: 'Lena’s loss on $200', sum: '200 × 0.228 ≈ 45.60' },
+          { label: 'Zoe’s loss on $2,000', sum: '2,000 × 0.228 ≈ 456' },
+        ],
+        answer:
+          'The coin fell about **22.8%**. Lena lost about **$45.60** and Zoe about **$456**: the same percent, ten times the money.',
+      },
+    },
+    {
+      title: 'Check the size',
+      quiz: {
+        question:
+          'Two traders each see a coin fall 6%. One had put in $1,000, the other $100. How much did each lose?',
+        options: ['$6 and $60', '$60 and $6', '$6 each', '$60 each'],
+        correct: 1,
+        explain:
+          '6% of $1,000 is $60, and 6% of $100 is $6. The percent is the same, so the money lost follows the size. That is why size is a choice worth making on purpose.',
+      },
+    },
+    {
+      title: 'Too much: all in',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'The biggest beginner mistake is putting in too much. Say you put your whole account into one trade. A small fall hurts. A big fall takes most of it, and a coin that goes to zero takes all of it. Then nothing is left to try again with. A safer plan sets an exit first: a price where you sell if the trade falls.',
+    },
+    {
+      title: 'A bad run',
+      art: 'badRun',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Losses also pile up. Say you lose 10% of what is left, five trades in a row, starting from 100. Each loss takes a tenth of a smaller amount. The climb back works as in Lesson 15.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'After loss 1', sum: '100 × 0.9 = 90' },
+          { label: 'After loss 2', sum: '90 × 0.9 = 81' },
+          { label: 'After loss 3', sum: '81 × 0.9 = 72.9' },
+          { label: 'After loss 4', sum: '72.9 × 0.9 = 65.61' },
+          { label: 'After loss 5', sum: '65.61 × 0.9 ≈ 59.05' },
+          { label: 'Climb back to 100', sum: '100 ÷ 59.05 ≈ 1.69' },
+        ],
+        answer:
+          'Five losses of 10% leave about **59** of 100, not 50. To get back to 100 you need a gain of about **69%**, because the climb starts from less.',
+      },
+    },
+    {
+      title: 'Pick the signs of too big',
+      quiz: {
+        format: 'pick',
+        question: 'Which three are signs a position is too big? Pick three.',
+        tiles: [
+          {
+            label: 'Your whole account is in one trade, with no exit set',
+            icon: 'coins',
+            right: true,
+          },
+          { label: 'A loss would be a small share of your account', icon: 'pie', right: false },
+          {
+            label: 'A single loss would cost most of your account',
+            icon: 'lightning',
+            right: true,
+          },
+          { label: 'You set an exit before you bought', icon: 'pin', right: false },
+          {
+            label: 'You keep checking the price, and it ruins your sleep',
+            icon: 'eye',
+            right: true,
+          },
+          {
+            label: 'You decided the most you can lose before you started',
+            icon: 'note',
+            right: false,
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A position is too big when one trade can hurt the whole account, or when the worry runs your day. A small planned loss, an exit set early and a loss decided in advance are signs of a size you chose with care.',
+      },
+    },
+    {
+      title: 'Too little, and borrowed size',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Too small has a cost too. A $10 trade that gains 5% earns 50 cents, so even a good call changes little. A flat network fee (Lesson 8) is the same for a small trade, so it takes a bigger share of it.',
+    },
+    {
+      title: 'Decide the loss first',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      text: 'Before a trade, decide how much you accept to lose if it goes wrong. That is your [[risk per trade|risk-per-trade]]. Many traders keep it small, often 1% to 2% of the account. That is a rule of thumb, not advice.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a budget for one trip. You set it before you leave. Where it stops matching: a budget is spent on purpose, but risk is lost only if the price falls to your exit.',
+      },
+    },
+    {
+      title: 'One percent of $1,000',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Say your account is $1,000 and your risk per trade is 1%.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Percent as a number', sum: '1 ÷ 100 = 0.01' },
+          { label: 'Your risk', sum: '1,000 × 0.01 = 10' },
+        ],
+        answer:
+          'Your risk is **$10**: the most you accept to lose on this trade. It is not the money you put in.',
+      },
+    },
+    {
+      title: 'Risk or size?',
+      quiz: {
+        question: 'You plan to risk $10 on a trade. What does the $10 mean?',
+        options: [
+          'The most you accept to lose if the trade fails',
+          'The money you put into the trade',
+          'The profit you hope to make',
+          'The fee you will pay',
+        ],
+        correct: 0,
+        explain:
+          'Risk is the loss you accept, not the money you put in. The money you put in is the position size, and it can be much bigger than the risk. The next cards show how the two connect.',
+      },
+    },
+    {
+      title: 'Where the exit goes',
+      art: 'exitLine',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'The loss you accept needs an exit. A [[stop-loss|stop-loss]] is an order that sells for you when the price falls to a level you pick. Buy at 100 and set the stop at 95, and your stop distance is 5%. Lesson 21 lets you place one.',
+    },
+    {
+      title: 'Size from your risk',
+      art: 'exitLine',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Now join the two. Size is the loss you accept divided by the stop distance. A wide stop means a smaller size. Try a $10 risk and a stop 5% below your entry.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Stop as a number', sum: '5 ÷ 100 = 0.05' },
+          { label: 'Size', sum: '10 ÷ 0.05 = 200' },
+          { label: 'Check the loss', sum: '200 × 0.05 = 10' },
+        ],
+        answer:
+          'Put in **$200**. If the price falls 5% and the stop is hit, you lose **$10**, the loss you chose (fees aside, next cards).',
+      },
+    },
+    {
+      title: 'Wider stop, smaller size',
+      quiz: {
+        format: 'match',
+        question: 'Each stop keeps the loss at $10. Match the stop distance to the position size.',
+        pairs: [
+          { term: 'Stop 2% below', meaning: '$500' },
+          { term: 'Stop 5% below', meaning: '$200' },
+          { term: 'Stop 10% below', meaning: '$100' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Size is the risk divided by the distance: 10 ÷ 0.02 = 500, 10 ÷ 0.05 = 200, 10 ÷ 0.10 = 100. The wider the stop, the smaller the position. The loss stays $10 each time.',
+      },
+    },
+    {
+      title: 'Which size?',
+      quiz: {
+        question:
+          'Your account is $2,000, your risk is 1% and your stop is 4% below your entry. What position size fits?',
+        options: ['$80', '$2,000', '$500', '$20'],
+        correct: 2,
+        explain:
+          '1% of $2,000 is $20, the risk. Then $20 ÷ 0.04 = $500. $20 is the risk, not the size. $2,000 is the whole account. $80 is 4% of the account, a mix-up of two numbers.',
+      },
+    },
+    {
+      title: 'Fees come on top',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Fees come on top. The spot fee here is 0.1% of the money moved, on the buy and on the sell. So a stop that hits costs a little more than your $10, and the stop estimate in the order form (find Exits) leaves fees out. Leave room for them. Take the $200 position, stopped out 5% lower.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Fee on the buy', sum: '200 × 0.001 = 0.20' },
+          { label: 'Value at the stop', sum: '200 × 0.95 = 190' },
+          { label: 'Fee on the sell', sum: '190 × 0.001 = 0.19' },
+          { label: 'Both fees', sum: '0.20 + 0.19 = 0.39' },
+        ],
+        answer:
+          'The loss is **$10** plus about **$0.39** in fees: about **$10.40**. A stop that fills a little worse costs a bit more.',
+      },
+    },
+  ],
+  // Your call, after the sums: size up after two wins
+  moment: {
+    context:
+      'Your plan says: risk 1% a trade, sized from the stop. You win twice in a row and feel sure. You want to put in three times the size on the next one.',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Raise the size, you are on a roll',
+      'Keep the size the plan gives you',
+      'Move the stop wider and keep the bigger size',
+    ],
+    correct: 1,
+    explain:
+      'Two wins do not change the market, and a win does not make the next trade safer. The plan sets the size from the loss you accept, not from your mood. A wider stop at the same size raises the loss you accept. Size up after wins and one loss can undo the wins.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of your next trade. How much would you accept to lose, where would the exit go, and what size does that give?',
+  canDo: [],
+  recap: {
+    title: 'How much to put in',
+    points: [
+      { text: 'Size is how much money goes into one trade.' },
+      { text: 'Decide the loss you accept before the trade.' },
+      { text: 'Size = the loss you accept ÷ the stop distance.' },
+      { text: 'Fees come on top, so leave room.' },
+    ],
+    highlight: {
+      text: 'You can now work out how much to put in from the loss you accept. Next up: why one chart is not the whole story.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 18 — One chart is not the whole story (chapter 4, 2026-12-19) ─────────────────────────
+// Fact-checked text (guided-learning-topics notes 77, 2026-12-19). Closes are Bybit spot USDT daily
+// candles (UTC), fetched again at the build: BTC 6 Oct 2025 124,662.3, 10 Oct 112,738.6, 11 Oct
+// 110,630.7 (12 Oct 114,973.9, 13 Oct 115,168.8); SOL 6 Oct 232.39, 11 Oct 177.58. Sums: BTC 14,031.6
+// = 11.26%, SOL 54.81 = 23.59%, ratio 2.09. The cause of the October 2025 fall is not named. The one
+// real case on card 10 is the 9 January 2024 takeover of the US SEC's X account (SEC statement,
+// TechCrunch), drawn as a generic post with no logo or name; card 12 names the Ethereum Merge (Sep 2022) only as an example of lasting news, no figures. No engine claim, no practice trade, no Try it screen.
+
+const TWO_CHARTS_2025: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2025-10-14',
+  bars: 10,
+  markers: [
+    { date: '2025-10-06', text: '$232.39', position: 'above' },
+    { date: '2025-10-11', text: '$177.58', position: 'below' },
+  ],
+  beside: {
+    symbol: 'BTCUSDT',
+    category: 'spot',
+    end: '2025-10-14',
+    bars: 10,
+    markers: [
+      { date: '2025-10-06', text: '$124,662', position: 'above' },
+      { date: '2025-10-11', text: '$110,631', position: 'below' },
+    ],
+    label: 'Bitcoin daily candles on the spot market from 5 to 14 October 2025.',
+    fallback: 'twoCharts',
+  },
+  label:
+    'Solana beside Bitcoin, daily candles on the spot market from 5 to 14 October 2025: Solana closed at $232.39 on 6 October and $177.58 on 11 October; Bitcoin at $124,662 and $110,631.',
+  fallback: 'twoCharts',
+};
+
+// Spot BTC/USDT: 10 Oct 2025 closed 112,738.6, under the plan line at 115,000; then 11 Oct 110,630.7,
+// 12 Oct 114,973.9, 13 Oct 115,168.8, 14 Oct 113,038.4
+const PLAN_OR_HEADLINE_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-10-14',
+  bars: 30,
+  markers: [],
+  freezeAt: '2025-10-10',
+  planLine: { price: 115000, label: 'Your plan' },
+  label:
+    'Bitcoin daily candles on the spot market from mid September to 10 October 2025, falling under a dashed line at 115,000 USDT; once answered, on to 14 October.',
+  fallback: 'swings',
+};
+
+const lessonBiggerPicture: Lesson = {
+  id: 'lesson-bigger-picture',
+  number: 18,
+  title: 'One chart is not the whole story',
+  stage: 'Beginner traps',
+  minutes: 9,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  // Your call follows "Pick three hype headlines" (the last card)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekPicture',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'Why one chart can mislead you',
+        'How fear and greed move prices',
+        'How to check a headline before you act',
+        'Which news lasts and which fades',
+      ],
+    },
+    {
+      title: 'Two charts, one week',
+      chart: TWO_CHARTS_2025,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Look at the same six days on two charts, daily closes (the last price of each day). On 6 October 2025 Bitcoin closed at $124,662 and Solana at $232.39. On 11 October Bitcoin closed at $110,631 and Solana at $177.58. Both lines fall, over the same days. If you only had the Solana chart, you might think something is wrong with Solana. What changes when you see both?',
+    },
+    {
+      title: 'The bigger picture',
+      art: 'twoCharts',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A coin does not live alone. It sits in a market, and the market reacts to news, to new rules, and to mood. Coins often move together, as Lesson 4 said. Bitcoin is the biggest by value, so a look at Bitcoin is a quick check on the market. Often, never always: a coin can rise on its own news on a day the market falls. Look at the market first: on our chart, open Bitcoin next to your coin.',
+    },
+    {
+      title: 'Which fell more?',
+      art: 'twoCharts',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Same dates, two coins. Which fell more, in percent? Closes from our two charts, with their decimals.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Bitcoin fall', sum: '124,662.3 − 110,630.7 = 14,031.6' },
+          { label: 'Fall as a part of start', sum: '14,031.6 ÷ 124,662.3 ≈ 0.113' },
+          { label: 'Solana fall', sum: '232.39 − 177.58 = 54.81' },
+          { label: 'Fall as a part of start', sum: '54.81 ÷ 232.39 ≈ 0.236' },
+          { label: 'Bitcoin in percent', sum: '0.113 × 100 = 11.3%' },
+          { label: 'Solana in percent', sum: '0.236 × 100 = 23.6%' },
+        ],
+        answer:
+          'Bitcoin fell about **11.3%** and Solana about **23.6%**: roughly twice as far, in the same days. Both fell, and the smaller coin fell harder, as in Lesson 1. The market moved, and Solana moved with it, only more.',
+      },
+    },
+    {
+      title: 'Check first',
+      quiz: {
+        question:
+          'Your coin fell 8% today and you do not know why. What is the most useful first step?',
+        options: [
+          'Decide your coin is broken and sell it',
+          'Look at Bitcoin and a few other coins: did they fall today too?',
+          'Wait for a post to tell you why',
+        ],
+        correct: 1,
+        explain:
+          'When the whole market falls, the reason is often bigger than your coin. Looking at the market first costs a minute and can stop you blaming, or selling, the wrong thing. A post may or may not be right, so it is not the first place to look.',
+      },
+    },
+    {
+      title: 'Fear and greed',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+      text: 'When a price falls fast, many people feel fear and sell. When it jumps, many feel greed and buy, worried they will miss out. Together, [[fear and greed|fear-and-greed]] can move a crowd the same way at the same time. Then a price can move further than the news deserves. You saw hype and shock in Lesson 3. You do not have to follow the crowd. You only have to notice it.',
+    },
+    {
+      title: 'Notice, then pause',
+      presenter: { who: 'tick', mood: 'calm', pose: 'stand' },
+      text: 'The skill is the pause. Notice the feeling, wait a little, then open your plan (Lesson 16) and ask what it says. A plan made when calm is usually a better guide than a rushed choice.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a smoke alarm. It tells you to look, not to leave. You check for fire first. Where it stops matching: an alarm is built to detect smoke, but a feeling is not built to read price.',
+      },
+    },
+    {
+      title: 'Your plan or the headline?',
+      quiz: {
+        format: 'buy-sell',
+        plan: 'This is an exercise: the plan and the line are made up, but the prices are real. You hold some Bitcoin. Like the stop in Lesson 17, your plan says: sell if a day closes below the dashed line, 115,000. Today Bitcoin closed at 112,738.6. A headline says: “Smart money is buying this fall. Buy more!”',
+        question: 'Buy or sell?',
+        options: ['Buy', 'Sell'],
+        correct: 1,
+        explain:
+          'Your plan has a rule, and today closed below the line. The headline gives no rule, no name and no source. The plan decides, not the headline and not the mood of the crowd. The chart then shows the next days. The price came back near the line. Still, a plan is judged by its rule, not by one outcome seen afterwards.',
+        chart: PLAN_OR_HEADLINE_2025,
+      },
+    },
+    {
+      title: 'News or buzz?',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A price can move for two kinds of reasons. A source: a new rule, an upgrade, a company statement, with a date and a name you can check. Or a crowd: posts, videos, “everyone is buying”. A source can matter for months or years. Buzz mostly changes how many people are posting. Those who buy when the most people are posting can end up paying the most.',
+    },
+    {
+      title: 'A headline that was not true',
+      art: 'fakeHeadline',
+      presenter: { who: 'tick', mood: 'worried', pose: 'point' },
+      text: 'On 9 January 2024 someone got into the official X account of the US SEC, the body that watches the markets. A post said a fund holding real Bitcoin was approved. It was not, and the SEC said so the same afternoon. Nothing but the post said so; a second source you reach yourself, like the project’s own site, did not. A scam can wear a real name: this account was hacked. A name you trust is not proof.',
+    },
+    {
+      title: 'Check a headline in order',
+      quiz: {
+        format: 'order',
+        question: 'Put the checks in order.',
+        steps: [
+          'Pause: do not act yet',
+          'Look at who posted it (a quick filter)',
+          'Find a second source you reach yourself',
+          'Decide, with your plan',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A hurry is how a false story wins, so pause first. Who posted takes seconds, but it only rules out copies: a real account can be hacked, as the hacked account showed. So look for a second source, reached yourself, such as the project’s own site. Only then decide, and let your plan decide, not the hurry.',
+      },
+    },
+    {
+      title: 'News that lasts',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Some news changes things for years. A rule exchanges must follow. An upgrade to how a network works, like Ethereum’s Merge in September 2022. Real news has a date, a name and a document you can open. It rarely tells you to hurry.',
+    },
+    {
+      title: 'Lasts or fades?',
+      quiz: {
+        question: 'Which of these is more likely to last?',
+        options: [
+          'A post from a famous account with many likes',
+          'A rumour from an unnamed insider',
+          'A new rule with its text published',
+        ],
+        correct: 2,
+        explain:
+          'A published rule keeps applying after the posts stop, and you can read it. A viral post usually fades within days, and a rumour with no name behind it can be denied within hours. Lasting news has a source you can check.',
+      },
+    },
+    {
+      title: 'Pick three hype headlines',
+      quiz: {
+        format: 'pick',
+        question: 'Which three are hype and not news? Pick three.',
+        tiles: [
+          {
+            label: 'Developers publish notes for an upgrade going live next month',
+            icon: 'note',
+            right: false,
+          },
+          { label: '“Sure 10x by Friday!”', icon: 'coins', right: true },
+          {
+            label: 'Regulator posts a new rule, with a link to the text',
+            icon: 'certificate',
+            right: false,
+          },
+          { label: '“Insider says: buy before it is too late!”', icon: 'lightning', right: true },
+          {
+            label: '“Analyst says: Bitcoin will hit 200,000 this year”',
+            icon: 'people',
+            right: true,
+          },
+          {
+            label: 'Exchange announces it will list a big new coin on 20 March',
+            icon: 'calendar',
+            right: false,
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Hype promises a result and pushes you to hurry: “sure”, “before it is too late”, or a big prediction with no source. News tells you what happened, who did it, and where to read it. The three news items each name who did what and give something you can open or check. Even then, check who posted it.',
+      },
+    },
+  ],
+  // Your call, after the last card: a headline against a plan
+  moment: {
+    context:
+      'Your plan says: keep a small amount of Bitcoin and review it every Sunday. On Wednesday a headline says: “Country to ban crypto trading!” Friends are selling.',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Check who reported it and what the text says, then stay with my plan until Sunday',
+      'Sell everything now, before it falls',
+      'Buy more, a fall is always a chance to buy',
+    ],
+    correct: 0,
+    explain:
+      'No one knows how the market will move, as in Lesson 3’s ETF news, and it looks easy afterwards. A real ban has details: which activities, from when, written by an official source. Your plan came first, and a headline is a reason to check, not a reason to rush. If the check shows a real rule that affects you, review the plan on purpose, not in a rush.',
+  },
+  checks: [],
+  notePrompt: 'Think of a headline that made you want to act. What would you check first?',
+  canDo: [],
+  recap: {
+    title: 'One chart is not the whole story',
+    points: [
+      { text: 'Look at the market before the coin: coins often move together.' },
+      { text: 'Fear and greed push the crowd. Your plan does not follow it.' },
+      {
+        text: 'Check a headline before you act: pause, see who posted it, find a second source.',
+      },
+      { text: 'Lasting news changes rules or how a network works. Buzz fades.' },
+    ],
+    highlight: {
+      text: 'You can now look past one chart and check a headline before acting. Next up: the chapter 4 checkpoint.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -4123,6 +5181,10 @@ export const LESSONS: readonly Lesson[] = [
   lessonOrderBook,
   lessonOrders,
   lessonSlippage,
+  lessonHypeTrap,
+  lessonTooManyCoins,
+  lessonPositionSize,
+  lessonBiggerPicture,
 ];
 
 export function getLesson(id: LessonId): Lesson {

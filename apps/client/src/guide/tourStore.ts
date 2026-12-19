@@ -21,7 +21,7 @@ import {
 } from './tours';
 
 /** How "Name your price" ended early, when a card replaces the step (UX spec 2026-12-19, task 9) */
-export type TourInterrupt = 'filled' | 'gone' | 'filled-at-once';
+export type TourInterrupt = 'filled' | 'gone' | 'filled-at-once' | 'not-seen';
 
 /** What the app shows that decides which steps are jumped over: pane 1's time frame */
 export function skipContext(): { interval: string } {
@@ -241,7 +241,12 @@ export const useTourStore = create<TourState>()((set, get) => ({
     }
     const shown = tourSteps(tour, next).map((s) => all.indexOf(s.id));
     const at = shown.findIndex((i) => i >= start);
-    const stepIndexNow = at === -1 ? shown.length - 1 : at;
+    // A step the learner's time frame skips is not shown after the rotation either
+    const stepIndexNow = firstShownFrom(
+      tourSteps(tour, next),
+      at === -1 ? shown.length - 1 : at,
+      skipContext()
+    );
     // (another step: an answer given on the last one never shows on this one; the same step keeps it)
     const sameStep = all[current] === tourSteps(tour, next)[stepIndexNow]?.id;
     set({ wide: next, stepIndex: stepIndexNow, quizAnswer: sameStep ? get().quizAnswer : null });

@@ -108,6 +108,38 @@ describe('LessonChart', () => {
     );
   });
 
+  it('should draw two charts side by side, each with its coin’s name, when a scene has one beside it (Lesson 18)', async () => {
+    const pair: ChartScene = {
+      ...scene,
+      symbol: 'SOLUSDT',
+      freezeAt: undefined,
+      beside: { ...scene, freezeAt: undefined, label: 'Bitcoin beside' },
+    };
+    render(<LessonChart scene={pair} revealed={false} fallback={<p>picture</p>} />);
+    await waitFor(() => expect(h.createChart).toHaveBeenCalledTimes(2));
+    expect(screen.getByRole('group', { name: 'A test chart' })).toBeTruthy();
+    expect(screen.getByText('Solana')).toBeTruthy();
+    expect(screen.getByText('Bitcoin')).toBeTruthy();
+    expect(h.getCandles.mock.calls.map((c) => c[0]).sort()).toEqual(['BTCUSDT', 'SOLUSDT']);
+  });
+
+  it('should not rebuild a pair’s charts or reload on a re-render of the same scene', async () => {
+    const pair: ChartScene = { ...scene, symbol: 'SOLUSDT', beside: { ...scene, label: 'B' } };
+    const { rerender } = render(<LessonChart scene={pair} revealed={false} fallback={null} />);
+    await waitFor(() => expect(h.createChart).toHaveBeenCalledTimes(2));
+    const loads = h.getCandles.mock.calls.length;
+    rerender(<LessonChart scene={pair} revealed={false} fallback={null} />);
+    expect(h.createChart).toHaveBeenCalledTimes(2);
+    expect(h.getCandles.mock.calls.length).toBe(loads);
+  });
+
+  it('should keep the drawn picture for a pair when either history fails to load', async () => {
+    h.getCandles.mockRejectedValue(new Error('down'));
+    const pair: ChartScene = { ...scene, beside: { ...scene, symbol: 'SOLUSDT' } };
+    render(<LessonChart scene={pair} revealed={false} fallback={<p>picture</p>} />);
+    await screen.findByText('picture');
+  });
+
   it('should stop on the freeze day, with only the markers so far, until the answer', async () => {
     const { rerender } = render(
       <LessonChart scene={scene} revealed={false} fallback={<p>picture</p>} />

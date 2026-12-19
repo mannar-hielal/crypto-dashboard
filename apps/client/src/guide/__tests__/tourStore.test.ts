@@ -324,6 +324,16 @@ describe('tourStore', () => {
       expect(s().finishes).toBe(1);
     });
 
+    it('should not show a skipped step after a rotation', () => {
+      setInterval('1d');
+      s().start('name-your-price-see');
+      const first = tourSteps(getTour('name-your-price-see'), true)[s().stepIndex];
+      expect(first.skipIf).toBeUndefined();
+      s().setWide(false);
+      const steps = tourSteps(getTour('name-your-price-see'), false);
+      expect(steps[s().stepIndex].skipIf).toBeUndefined();
+    });
+
     it('should skip the time menu steps when the chart is already on 1d, and not otherwise', () => {
       setInterval('1d');
       s().start('name-your-price-see');

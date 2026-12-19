@@ -126,6 +126,25 @@ const ARTS: LessonArtId[] = [
   'toleranceBar',
   'jarsMoved',
   'peekSlippage',
+  'hypeSurge',
+  'crowdLast',
+  'pumpPlot',
+  'fallClimb',
+  'checkTile',
+  'holdersBar',
+  'peekHype',
+  'watchlist',
+  'feesStack',
+  'eggsBasket',
+  'planCardThree',
+  'peekFocus',
+  'sameDrop',
+  'badRun',
+  'exitLine',
+  'peekSize',
+  'twoCharts',
+  'fakeHeadline',
+  'peekPicture',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -234,6 +253,25 @@ const TELLING: LessonArtId[] = [
   'toleranceBar',
   'jarsMoved',
   'peekSlippage',
+  'hypeSurge',
+  'crowdLast',
+  'pumpPlot',
+  'fallClimb',
+  'checkTile',
+  'holdersBar',
+  'peekHype',
+  'watchlist',
+  'feesStack',
+  'eggsBasket',
+  'planCardThree',
+  'peekFocus',
+  'sameDrop',
+  'badRun',
+  'exitLine',
+  'peekSize',
+  'twoCharts',
+  'fakeHeadline',
+  'peekPicture',
 ];
 
 describe('the guides', () => {
@@ -425,6 +463,10 @@ describe('LessonArt', () => {
       'peekBook',
       'peekOrders',
       'peekSlippage',
+      'peekHype',
+      'peekFocus',
+      'peekSize',
+      'peekPicture',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -459,6 +501,33 @@ describe('LessonArt', () => {
       /floor.*0\.09802.*quote.*0\.09901.*refused.*goes through/
     );
     expect(words('jarsMoved')).toMatch(/before.*10.*20,000.*500 USDC.*9\.76.*20,500.*refused/);
+    // Lesson 15: the surge, the crowd, the plot, the fall and the climb, the six checks, the holders
+    expect(words('hypeSurge')).toMatch(/SunCoin.*made-up example.*ten times/);
+    expect(words('crowdLast')).toMatch(/early buyers.*the crowd.*arrives last/);
+    expect(words('pumpPlot')).toMatch(/quiet buying.*buzz.*group sells.*crash/);
+    expect(words('fallClimb')).toMatch(/8\.00.*1\.00.*87\.5%.*700%/);
+    expect(words('checkTile')).toMatch(/six checks, one at a time/);
+    expect(words('holdersBar')).toMatch(/30%.*30%.*20%.*3 wallets hold 80%.*the rest/);
+    // Lesson 16: the watchlist, the fee that follows the money, the eggs, the plan card
+    expect(words('watchlist')).toMatch(/ten.*made-up coins.*one pair of eyes/);
+    expect(words('feesStack')).toMatch(
+      /\$500 in one coin.*0\.50 \+ 0\.50.*five times 0\.20.*\$1\.00.*\$1\.00/
+    );
+    expect(words('eggsBasket')).toMatch(/one basket breaks.*the other is whole.*a flood wets both/);
+    expect(words('planCardThree')).toMatch(
+      /my plan.*why I buy.*what makes me sell.*how much I put in/
+    );
+    // Lesson 17: the same fall on two sizes, the bad run, the stop and the size it gives
+    expect(words('sameDrop')).toMatch(
+      /same fall.*22\.8%.*Lena.*\$200.*lost \$45\.60.*Zoe.*\$2,000.*lost \$456.*ten times the money/
+    );
+    expect(words('badRun')).toMatch(/five losses of 10%.*100.*90.*81.*73.*66.*59.*needs \+69%/);
+    expect(words('exitLine')).toMatch(/buy at 100.*stop at 95.*5%.*\$10 ÷ 0\.05 = \$200/);
+    // Lesson 18: two coins over the same days, and a post that was not true
+    expect(words('twoCharts')).toMatch(
+      /Bitcoin.*6 Oct to 11 Oct.*Solana.*6 Oct to 11 Oct.*the same days/
+    );
+    expect(words('fakeHeadline')).toMatch(/official.*Funds approved.*not true.*hacked/);
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it

@@ -289,6 +289,8 @@ function TourBubble({
   const [movedDone, setMovedDone] = useState(false);
   /** The orders resting when Place was pressed: what makes the new one findable (`placesOrder`) */
   const beforeRef = useRef<string[]>([]);
+  /** The history rows there were then: a fill at once is a new filled row, not just a missing order */
+  const beforeHistoryRef = useRef<string[]>([]);
 
   const onScreen = tracked.rect !== null;
   const hasTarget = step.anchor !== undefined;
@@ -351,6 +353,7 @@ function TourBubble({
         const input = document.querySelector<HTMLInputElement>(guideSelector(step.doneWhenEmpty));
         if (step.placesOrder) {
           beforeRef.current = usePaperStore.getState().pendingOrders.map((o) => o.id);
+          beforeHistoryRef.current = usePaperStore.getState().orders.map((o) => o.id);
         }
         setAwaiting({ since: Date.now(), hadValue: !!input && input.value !== '' });
       } else {
@@ -401,8 +404,19 @@ function TourBubble({
           symbol
         );
         if (!found) {
-          // It filled at once (the price crossed the market between typing and Place)
-          useTourStore.getState().finishWith('filled-at-once');
+          // Only a new filled row on this symbol proves it filled at once (the price crossed the
+          // market between typing and Place); a snapshot sync or a symbol change proves nothing
+          const filled = usePaperStore
+            .getState()
+            .orders.some(
+              (o) =>
+                !beforeHistoryRef.current.includes(o.id) &&
+                o.category === 'spot' &&
+                o.symbol === symbol &&
+                o.status === 'filled'
+            );
+          if (filled) useTourStore.getState().finishWith('filled-at-once');
+          else useTourStore.getState().setInterrupt('not-seen');
           return;
         }
         useTourStore.getState().setTourOrder({ id: found.id, price: found.triggerPrice });
@@ -742,6 +756,8 @@ const CARDS = {
   filled:
     'Your order filled: the price came down to your number. That is how a limit order works. The Bitcoin is in Assets now. The tour ends here.',
   gone: 'Your order is no longer waiting. The tour ends here. You can start it again from the map.',
+  'not-seen':
+    'We could not see your order on this chart. Check the Orders tab: if it is waiting there, you can move or cancel it by hand. Choose Start again to try once more.',
   'filled-at-once':
     'It bought right away, because the price you named was not under the market. That is a taker order, not a waiting one. Choose Start again to try a lower price.',
 } as const;
@@ -772,7 +788,7 @@ function InterruptCard({ kind }: { kind: keyof typeof CARDS }) {
       </p>
       <div className={styles.foot}>
         <span className={styles.spacer} />
-        {kind === 'filled-at-once' && (
+        {(kind === 'filled-at-once' || kind === 'not-seen') && (
           <button
             type="button"
             className={styles.link}
@@ -783,7 +799,7 @@ function InterruptCard({ kind }: { kind: keyof typeof CARDS }) {
           </button>
         )}
         <button type="button" className={styles.primary} onClick={close} {...guide('tour.next')}>
-          {kind === 'filled-at-once' ? 'Close' : 'Done'}
+          {kind === 'filled-at-once' || kind === 'not-seen' ? 'Close' : 'Done'}
         </button>
       </div>
     </div>,
