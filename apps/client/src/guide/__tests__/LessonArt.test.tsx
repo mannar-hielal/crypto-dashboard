@@ -145,6 +145,17 @@ const ARTS: LessonArtId[] = [
   'twoCharts',
   'fakeHeadline',
   'peekPicture',
+  'hoursBars',
+  'weekBars',
+  'quietCandle',
+  'rangeBox',
+  'twoRanges',
+  'peekQuiet',
+  'marginBar',
+  'forcedSell',
+  'cascadeLoop',
+  'twoLeverageSizes',
+  'peekChain',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -272,6 +283,17 @@ const TELLING: LessonArtId[] = [
   'twoCharts',
   'fakeHeadline',
   'peekPicture',
+  'hoursBars',
+  'weekBars',
+  'quietCandle',
+  'rangeBox',
+  'twoRanges',
+  'peekQuiet',
+  'marginBar',
+  'forcedSell',
+  'cascadeLoop',
+  'twoLeverageSizes',
+  'peekChain',
 ];
 
 describe('the guides', () => {
@@ -467,6 +489,8 @@ describe('LessonArt', () => {
       'peekFocus',
       'peekSize',
       'peekPicture',
+      'peekQuiet',
+      'peekChain',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -528,6 +552,23 @@ describe('LessonArt', () => {
       /Bitcoin.*6 Oct to 11 Oct.*Solana.*6 Oct to 11 Oct.*the same days/
     );
     expect(words('fakeHeadline')).toMatch(/official.*Funds approved.*not true.*hacked/);
+    // Lesson 19: the hours, the week, the quiet candle, a day's range, two coins' ranges
+    expect(words('hoursBars')).toMatch(
+      /each UTC hour.*0.*6.*12.*18.*busiest 14:00 about 740.*quietest 22:00 about 330/
+    );
+    expect(words('weekBars')).toMatch(/a weekday.*13,500.*a weekend day.*7,800.*about 42% less/);
+    expect(words('quietCandle')).toMatch(
+      /20 Nov 2025.*23:00 UTC.*open \$88,071.*close \$86,629.*low \$86,550.*1\.6% lower/
+    );
+    expect(words('rangeBox')).toMatch(/6 Nov 2025.*high 104,205.*range 3,916.*low 100,289/);
+    expect(words('twoRanges')).toMatch(/3\.9%.*Bitcoin.*6\.7%.*Dogecoin.*never always/);
+    // Lesson 20: the margin, the forced sell, the loop, two leverages
+    expect(words('marginBar')).toMatch(/10x.*\$1,000.*\$100.*cushion/);
+    expect(words('forcedSell')).toMatch(/buyers waiting.*one by one.*slips down the queue/);
+    expect(words('cascadeLoop')).toMatch(
+      /price falls.*liquidations.*forced sells.*price slips.*round again/
+    );
+    expect(words('twoLeverageSizes')).toMatch(/6% fall.*\$12.*2x.*\$60.*10x.*60% of the margin/);
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it

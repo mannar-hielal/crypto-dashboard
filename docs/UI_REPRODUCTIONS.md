@@ -804,6 +804,59 @@ practice trade. Since 2026-12-19.
 7. Phone (390 px): no sideways scroll; the two charts and the pictures sit inside the picture box.
 8. Signed out, the landing page's path walk → Expect chapter 4's violet card "Chapter 4 · 4 of 5 done" with no check.
 
+### Learning path — Chapter 5, Lesson 19 "When the crowd goes home" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 4's checkpoints passed, on `http://localhost:5173/dashboard/spot/BTC/USDT`.
+One practice trade (card 16, paper money). Since 2026-12-19.
+
+1. Open the map → Expect chapter 5 "Market mechanics" in green after chapter 4, "Chapter 5 · 0 of 3 done", Lesson 19 open and
+   two stops "coming soon" (When selling feeds selling, Checkpoint: quiet hours and chain reactions). [learn.card.start] it →
+   Expect screen 1 of 19, **What you will learn**: a path of four stops (Busy/quiet hours, Thin queues, Daily range, Costs add
+   up), Pulin pointing, four numbered lines.
+2. **Busy hours, quiet hours** (_thin hours_ tappable) → Expect 24 bars, 14:00 and 22:00 in amber, the line "busiest 14:00 about
+   740 · quietest 22:00 about 330". **Fewer people, thinner queues** (Berwyn's market-stall analogy), **Thin queue: a bigger
+   jump, a wider gap** (_spread_ tappable, "Lesson 12"), then **Which hour costs more?** → **The quiet hour** (the answer says
+   60 + 90.30 = 150.30 and that the books are made up).
+3. **Weekends: often quieter** (two bars, 13,500 and 7,800, about 42% less), **Quiet hours are not safe hours** (one red hourly candle,
+   20 Nov 2025 23:00 UTC: open $88,071, close $86,629, low $86,550; the text says "an extreme case"),
+   **Match: cause to effect** (three pairs).
+4. **One number for a day's swing** (_daily range_ tappable), **Math: a day's range** (Berwyn's three steps, 104,205 − 100,289 =
+   3,916 to 3.9%), **Big coins, small coins** (3.9% against 6.7%), **Which coin hits the stop?** → **The coin with the 7% range**.
+5. **Your call: the 3 a.m. alert** (after the stop question) → **Stay with the plan: check that your exit is in place and do
+   not chase**.
+6. **Costs, counted again**, **Math: ten round trips** (Pulin's four steps, 0.67 × 10 = 6.70, the answer says 6.70 USDT and
+   3.35%), then **Try it: there and back** → [learn.card.practice] opens the practice buy on the chart; after the buy, open
+   Assets, press Sell on the Bitcoin row and place the order, then read the fee on each order in Order History (about
+   $0.20 in all).
+7. **Which habits cost less?** (Pick three) → the plan with two trades a week, the limit buy waiting below the price, and
+   skipping a trade with no reason. The summary and the journal line about when the crowd is there.
+8. Phone (390 px): no sideways scroll; the 24 bars and the pictures sit inside the picture box.
+9. Signed out, the landing page's path walk → Expect a fifth row, green card "Chapter 5 · 2 of 3 done" with no check, one
+   locked stop (the checkpoint) after the walked ones.
+
+### Learning path — Chapter 5, Lesson 20 "When selling feeds selling" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 4's checkpoints passed, on `http://localhost:5173/dashboard/spot/BTC/USDT`.
+No practice trade. Since 2026-12-19.
+
+1. Open the map → Expect chapter 5 with Lessons 19 and 20 open and one stop "coming soon" (Checkpoint: quiet hours and chain
+   reactions). [learn.card.start] Lesson 20 → Expect screen 1 of 17, **What you will learn**: a path of four stops (Big size, small
+   margin; Forced close; Chain reaction; Your limits), Pulin pointing.
+2. **Bigger size, thin cushion** (a $1,000 position bar over a $100 margin bar), **When the exchange closes you** (_liquidation_
+   tappable, Berwyn's rental-deposit analogy), **A real day** (the chart of Bitcoin's perpetual from 23 Sep to 12 Oct 2025 with the marker "10 Oct"; the text gives $121,603, $101,046 and $112,733 and CoinGlass's total, no cause named), **Math: how far can it fall?** (Pulin's three steps, 100 × 10 = 1,000, 10%, the
+   answer names about 9.7% on Bitcoin in isolated margin; cross sits further out) → then **At 5x, about how far?** → **About 20%**.
+3. **A forced close goes to market** (_forced sell_ tappable; a queue of buyers, a red arrow), **One falls, the next follows** (the
+   four-box loop), **Put the chain in order** (five steps) → drag into order, then **What does a forced sell do to the price?** →
+   **It pushes the price down**.
+4. **Thin queues speed it up** (the thin book; the text says our orders never move the price). **Match: term to meaning** (four pairs).
+5. **What brakes exist**, **Math: same fall, two sizes** (Pulin's five steps, $12 against $60, 60%), **What you control**.
+6. **Buy or sell: the rule says exit** → the chart stops at 16 Jun 2022 under a dashed line at 21,000; **Sell**; after the answer
+   the chart runs on to 20 Jun.
+7. **Your call: everyone is long** → **Keep the size and the stop your plan set**. The summary ("Next up: the chapter 5 checkpoint") and the journal
+   line about a leveraged trade.
+8. Phone (390 px): no sideways scroll; the pictures and both charts sit inside the picture box.
+9. Signed out, the landing page's path walk → Expect chapter 5's card "Chapter 5 · 2 of 3 done" with no check.
+
 ### Learning path — the learning map (no Part B rows yet)
 
 **UI reproduction** — a new account on `http://localhost:5173/dashboard/spot/BTC/USDT`. The map is
@@ -1381,8 +1434,25 @@ ignored.
 2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try.
 3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons
    15 to 18). [checkpoint.retry] starts again.
-4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with no "next chapter is open" line (none is written
-   after chapter 4); [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with the "next chapter is open" line (chapter 5 is
+   written since Lesson 19, 2026-12-19); [checkpoint.done] → the map with the crown ticked, chapter 5 open. Reload → still
+   ticked (version 1 saved).
 5. Signed out, the landing page's path walk → Expect chapter 4 with its checkpoint as a built stop, no locked stop, and the
    card ticked.
+6. Phone (390 px): no sideways scroll.
+
+### Learning path — Chapter 5's checkpoint "Checkpoint: quiet hours and chain reactions" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 4's checkpoints passed, on `http://localhost:5173`. Since 2026-12-19.
+
+1. Open the map → Expect the crown **Checkpoint: quiet hours and chain reactions** after Lesson 20 in chapter 5, open to test
+   out, and "Chapter 5 · 0 of 3 done" on a fresh chapter (no stop is "coming soon"; this replaces the locked title in the
+   Lesson 19 and 20 steps above).
+2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try.
+3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons
+   19 and 20). [checkpoint.retry] starts again.
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with no "next chapter is open" line (none is written
+   after chapter 5); [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
+5. Signed out, the landing page's path walk → Expect chapter 5 with its checkpoint as a built stop, no locked stop, and the
+   card ticked ("Chapter 5 · 3 of 3 done").
 6. Phone (390 px): no sideways scroll.

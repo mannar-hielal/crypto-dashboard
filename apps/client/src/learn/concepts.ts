@@ -82,6 +82,12 @@ export const CONCEPT_IDS = [
   'stop-loss',
   // Chapter 4, Lesson 18 (2026-12-19)
   'fear-and-greed',
+  // Chapter 5, Lesson 19 (2026-12-19)
+  'thin-hours',
+  'daily-range',
+  // Chapter 5, Lesson 20 (2026-12-19)
+  'liquidation',
+  'forced-sell',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -491,6 +497,36 @@ export const CONCEPTS: readonly Concept[] = [
     peek: 'The two feelings that push a crowd: fear, which makes people sell, and greed, which makes them buy for fear of missing out. A crowd can push a price further than the news deserves.',
     think:
       'a tide in people’s moods: it can come in and go out even when the news has not changed.',
+    access: FREE,
+  },
+  {
+    id: 'thin-hours',
+    term: 'Thin hours',
+    peek: 'The hours when fewer people trade, so fewer offers wait near the price. One order can move the price further then.',
+    think: 'a market stall at 3 a.m.: one big order is noticed by the whole street.',
+    access: FREE,
+  },
+  {
+    id: 'daily-range',
+    term: 'Daily range',
+    peek: 'A day’s highest price minus its lowest: one number for how far a coin travelled that day.',
+    think: 'a tide mark: the gap between the day’s high water and low water.',
+    access: FREE,
+  },
+  {
+    id: 'liquidation',
+    term: 'Liquidation',
+    peek: 'When the mark price reaches your liquidation price, the exchange closes your leveraged position and, in isolated margin, that position’s margin is lost.',
+    think:
+      'a rental deposit the landlord keeps when damage nearly uses it up, and ends the rental.',
+    access: FREE,
+  },
+  {
+    id: 'forced-sell',
+    term: 'Forced sell',
+    peek: 'A sale the exchange makes for you to close a position, not one you chose. On a thin book it can push the price down.',
+    think:
+      'a pawn shop selling an item when the loan is not repaid: it sells at once, with no waiting period.',
     access: FREE,
   },
 ];

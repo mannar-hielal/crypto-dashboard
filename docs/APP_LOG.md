@@ -803,7 +803,10 @@ further down this file, and the working notes are in the git-ignored `guided-lea
 | 4       | L17 "How much to put in"                           | `lesson-position-size`              | **Built** 2026-12-19 (20 screens, fact-checked text, notes 76). Review and PR next                                                     |
 | 4       | L18 "One chart is not the whole story"             | `lesson-bigger-picture`             | **Built** 2026-12-19 (17 screens, fact-checked text, notes 77). Review and PR next                                                     |
 | 4       | Checkpoint: beginner traps                         | `checkpoint-ch4`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 98). Chapter 4 complete. Review and PR next                          |
-| 4–27    | The rest of the path (L19 on, about 80 lessons)    | not assigned yet                    | **Planned.** Schedule in the sprint plan (`notes/44-year-end-sprint-plan.md`); ids and titles are set at each outline                  |
+| 5       | L19 "When the crowd goes home"                     | `lesson-quiet-hours`                | **Built** 2026-12-19 (19 screens, fact-checked text, notes 82). Review and PR next                                                     |
+| 5       | L20 "When selling feeds selling"                   | `lesson-chain-reaction`             | **Built** 2026-12-19 (17 screens, fact-checked text, notes 83). Review and PR next                                                     |
+| 5       | Checkpoint: quiet hours and chain reactions        | `checkpoint-ch5`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 107). Chapter 5 complete. Review and PR next                         |
+| 5–27    | The rest of the path (L21 on, about 80 lessons)    | not assigned yet                    | **Planned.** Schedule in the sprint plan (`notes/44-year-end-sprint-plan.md`); ids and titles are set at each outline                  |
 
 - **Sprint (owner, 2026-12-19, until 31 Dec):** standing go-ahead to commit, push, merge to `develop` and release for
   lesson work (`.claude/rules/git.md`; "Who decides what" in `lesson-authoring`). Gates and review threads still apply.
@@ -811,8 +814,8 @@ further down this file, and the working notes are in the git-ignored `guided-lea
   [no, not this sprint]; keep the 0.1% maker fee or add a maker discount [keep].
 - **Reference captures:** the benchmark course's chapters 1–26 are captured as screenshots (coverage reference only,
   git-ignored, never committed); chapter 27 is in progress. Some drag-to-order screens are missing from them.
-- **Not built, listed so nobody assumes it exists:** every chapter from 5 on (Lesson 19 on). The landing page's path walk shows chapters 1
-  to 4 in full and nothing after them but the "More chapters" dots.
+- **Not built, listed so nobody assumes it exists:** every chapter from 6 on. The landing page's path walk shows chapters 1
+  to 5 in full and the "More chapters" dots.
 
 ---
 
@@ -6536,5 +6539,114 @@ built from the fact-checked note 98. Four options a question. Chapter 4 is now c
 - **The map and the pages:** the checkpoint closes chapter 4's built stops and no stop is "coming soon" there; the walk's
   chapter 4 card reads "Chapter 4 · 5 of 5 done" and is ticked. Passing it opens no chapter (none is written after it). The
   FAQ now says each chapter ends with a checkpoint.
+- **Rollback:** the web app alone may be rolled back. The API alone may not: an older API refuses the new checkpoint's pass
+  (400), which the app keeps on the device and sends again once the API is back.
+
+### 2026-12-19 — Chapter 5 opens with Lesson 19 "When the crowd goes home"
+
+First stop of chapter 5, "Market mechanics" (outline notes 58 with the changes of note 62, fact-checked text note 82, built
+from that text).
+
+- **Lesson:** `lesson-quiet-hours`, 10 min, 19 screens, step base 60; first step 61. The sneak peek; busy and quiet hours
+  (`thin-hours` new; Bitcoin's average volume by UTC hour, Bybit spot, 3 to 30 Nov 2025: 14:00 about 740 BTC, 22:00 about 330);
+  fewer people, thinner queues (Berwyn's 3 a.m. market-stall analogy); thin queue, bigger jump, wider gap ("Lesson 12");
+  multiple choice (which hour costs more: 150.30 for 10 coins, 15.03 a coin, made-up books); weekends (13,500 against 7,800
+  BTC, about 42% less); quiet hours are not safe hours (the 20 Nov 2025 23:00 hour, 1.6% lower, "an extreme case");
+  **Match boxes** (cause to effect); the daily range (`daily-range` new); **Do the math** by Berwyn (104,205 − 100,289 = 3,916, 3.9%, 6 Nov
+  2025); Dogecoin against Bitcoin (6.7% against 3.9%, 28-day averages 7.5% and 4.3%); multiple choice (which coin hits a 3%
+  stop); **Your call** (the 3 a.m. alert, after that question: stay with the plan); costs counted again ("Lesson 13"); **Do
+  the math** by Pulin (ten round trips: 0.67 x 10 = 6.70, 3.35%); **Try it: there and back** (the one practice offer,
+  `practice-buy`, then the Assets sell-back as text; about $0.20 on Bitcoin); **Pick three** habits that cost less; summary
+  and close. The lesson never says quiet hours swing more: the 28 days show the opposite for the hourly range (0.67% against 1.20%).
+- **Concepts:** `thin-hours` and `daily-range` new, free. Reused: `spread` (Lesson 12).
+- **Chapter 5:** title "Market mechanics" (the sprint plan's name), the green band (the tones cycle after chapter 4's violet;
+  green sits furthest from it, and its walk card and ink exist), Lesson 19 open and "When selling feeds selling" and "Checkpoint:
+  quiet hours and chain reactions" shown as locked "coming soon" titles. Chapter 4's checkpoint now opens it. The walk gets a
+  fifth row ("Chapter 5 · 1 of 3 done", no check, it runs left to right so the dots sit right of it); the FAQ says "Nineteen
+  lessons in five chapters" and "The first four chapters each end with a checkpoint".
+- **Pictures** (the UX role's decisions, in place of the owner's visual Q&A): six flat drawings in the Lesson 12 style, on top of
+  the text, 320 x 160, guide corner free: `peekQuiet` (the opening path: Busy/quiet hours, Thin queues, Daily range, Costs add
+  up; "Busy/quiet" keeps the 10-character line), `hoursBars` (24 bars from our own hourly volume, 14:00 and 22:00 amber; cards 2
+  and 3), `weekBars` (two bars, a weekday and a weekend day), `quietCandle` (one red hourly candle with open, close and low),
+  `rangeBox` (a candle with its high, low and the range between; cards 9 and 10), `twoRanges` (3.9% and 6.7%). Reused: `deepThin`
+  (card 4), `roundTrip` (cards 14 and 15). Amber marks what the card points at; green and red keep to up and down. Guides
+  unchanged (Pulin `tick`, Berwyn `tock`), analogy by Berwyn (card 3), math by Berwyn (card 10) and Pulin (card 15), the worried
+  mood unused.
+- **Delegated decisions** (category, role, answer, why): (1) Card 7's picture is a drawn candle, not a `ChartScene`: the lesson
+  charts read daily candles only (`loadScene` asks for `1d`), and a one-hour candle needs a new interval; the figures are the
+  draft's, checked by script; UX. (2) The hour bars and the two weekday bars hold figures re-fetched from the public Bybit v5
+  kline API on 2026-12-19 (hourly averages by script; 739.2 and 327.2 match the draft); content. (3) The questions sit inside
+  cards as quizzes, so `checks` stays empty, as in Lessons 13 to 18; 5 questions in all (5, 8, 12, 17 and the moment). (4) The
+  draft's "Next up: Lesson 20" reads "Next up: when selling feeds selling", as Lesson 17's close names its next by topic; content.
+  (5) The pick tiles' icons: repeat, eye, lightning for the three costly habits; calendar, pin, calm for the three that cost less;
+  UX. (6) Lesson 14's pick tile "Swapping at a quiet hour in a big pool" now reads "Swapping in a big pool when prices are steady"
+  (icon calm) and its Why "A steady market and a big pool make slippage smaller, not bigger", so it does not clash with Lesson 19's
+  thin hour (answer unchanged: still not a cause of slippage); content, technical-writer role (recommended in note 82). (7) Callbacks
+  checked: Lesson 1 "smaller coins swing harder", Lesson 12 queues, thin book and spread, Lesson 13 round trip 0.67, Lesson 17
+  stop-loss and a smaller size. (8) No commit, push or PR from this build; workflow role.
+- **Ids:** `lesson-quiet-hours` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and
+  `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-19 — Lesson 20 "When selling feeds selling" (chapter 5)
+
+Second stop of chapter 5, "Market mechanics" (outline notes 58 with the changes of note 62, fact-checked text note 83, built
+from that text). Owns liquidation for the path.
+
+- **Lesson:** `lesson-chain-reaction`, 10 min, 17 screens, step base 60; first step 61. The sneak peek; bigger size, thin cushion
+  (a made-up $100 margin, 10x holds $1,000, "Lesson 1"); when the exchange closes you (`liquidation` new, Berwyn's rental-deposit
+  analogy, isolated margin and our cross-margin start, the mark price); **Do the math** by Pulin (100 x 10 = 1,000, 100 / 1,000 = 0.1, 10%; about 9.7% on
+  Bitcoin in isolated margin; cross margin sits further out); multiple choice (at 5x, about 20%); a forced close goes to market (`forced-sell` new, "Lesson 12" and "Lesson 13");
+  one falls, the next follows (the loop); **Drag and drop** (the chain, five steps); multiple choice (what a forced sell does to the
+  price); thin queues speed it up ("Lesson 12", our feed is Bybit's price so our orders never move it); a real day (**chart**,
+  Bybit's BTCUSDT perpetual daily candles, 10 Oct 2025: open $121,603, low $101,046, close $112,733; CoinGlass's total above $19
+  billion, no cause named); **Match boxes** (liquidation, margin, forced sell, chain reaction); what brakes exist (insurance fund,
+  mark price; our engine has no fund and closes at the bankruptcy price); what you control ("Lesson 17" stop; Est. liq. price on the
+  perpetual order form above 1x); **Do the math** by Pulin (a 6% fall on 2x against 10x: $12 against $60, 60% of the margin);
+  **Choose buy or sell** (Zoe's plan, the 16 Jun 2022 close of $20,385 under 21,000: Sell); **Your call** (everyone is long: keep the
+  plan's size and stop); summary and close. No practice offer (below).
+- **Concepts:** `liquidation` and `forced-sell` new, free. The `peek` of each is the draft's line; the `think` lines are the rental
+  deposit and the pawn shop. Reused without a term: leverage (explained in plain words on card 2, no `leverage` concept yet: the
+  owner may want one for Lessons 21 and 23), `market-depth`, `stop-loss`.
+- **Chapter 5:** Lesson 20 added to the open stops; "Chapter 5 · 2 of 3 done" on the walk; only the checkpoint shows as a locked
+  "coming soon" title. The FAQ says "Twenty lessons in five chapters".
+- **Pictures** (the UX role's decisions, in place of the owner's visual Q&A): five flat drawings in the same style, on top of the
+  text, 320 x 160, guide corner free, our tokens only: `peekChain` (Big size, small margin; Forced close; Chain reaction; Your
+  limits), `marginBar` (a wide $1,000 position bar over a small $100 margin bar; cards 2 to 4), `forcedSell` (a queue of buyers, the
+  two nearest dashed as taken, a red forced-sell arrow), `cascadeLoop` (four boxes in a loop with arrows, "and round again"),
+  `twoLeverageSizes` (the same 6% fall: 2x loses $12, 10x loses $60). Reused: `deepThin` (card 10). Red marks a sale or a loss, amber
+  what the card points at. Guides unchanged (Pulin `tick`, Berwyn `tock`); the worried mood unused (no scam, no stop).
+- **Delegated decisions** (category, role, answer, why): (1) The draft's practice long offer on card 3 is dropped: the
+  `practice-long` tour sets no leverage (default 1x) and a 1x long has no liquidation price; a later tour with a leverage step and a
+  `positions.row.liq` anchor is an owner/UX decision; UX. (2) The questions sit inside cards, so `checks` stays empty, as in
+  Lessons 13 to 19; six questions in all (5, 8, 9, 12, 16, and the moment); content. (3) The real-day card is a `ChartScene` on the
+  default `linear` candles (the text says "Bybit's chart" and "Bitcoin's contract"); the buy-or-sell chart is frozen at 16 Jun 2022
+  and runs to 20 Jun after the answer; UX. (4) Right-answer positions: card 5 third, card 9 fourth, buy-or-sell second, Your call
+  first; content. (5) Lesson 14's pick tile "Swapping at a quiet hour in a big pool" was already reworded when Lesson 19 was built; no
+  change. (6) Callbacks checked against built lessons: Lesson 1 (margin, USDT, the perpetual borrows nothing), Lesson 12 (a seller
+  meets the highest bid first; a thin book), Lesson 13 (market order), Lesson 17 (stop-loss, same move on two sizes). (7) No cap
+  violations found (longest teaching card 78 words with its analogy; longest math label 24 characters). (8) No commit, push or PR
+  from this build; workflow role.
+- **Ids:** `lesson-chain-reaction` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and
+  `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-19 — Chapter 5's checkpoint "Checkpoint: quiet hours and chain reactions"
+
+`checkpoint-ch5`: ten multiple-choice questions across Lessons 19 and 20 (5 and 5), pass at eight, question-set **version 1**,
+built from the fact-checked note 107. Four options a question. Chapter 5 is now complete.
+
+- **Questions** (`learn/checkpoints.ts`), our own numbers and made-up books: why a big buy costs more in a thin hour, which hour
+  is thinner (Bybit spot, Nov 2025, "usually"), a daily range as a share of the close (20 ÷ 110 = 18.2%), big and small coins'
+  ranges, twelve round trips (0.45 x 12 = 5.40) (19); what a liquidation is, what feeds a chain reaction, the same 5% fall on
+  2x and 10x ($20 and $100), what lowers the chance of liquidation, the fall at 4x (100 ÷ 400 = 25%) (20). All sums rechecked by
+  script. Right answers by position: 0 x2, 1 x3, 2 x3, 3 x2.
+- **Ids:** `checkpoint-ch5` in the client's `CHECKPOINT_IDS`, the map, the landing walk, the server's `LEARN_ITEM_IDS`,
+  `LEARN_CHECKPOINT_IDS` and `CHECKPOINT_VERSION`, and the SDK's `LEARN_ITEM_IDS` and `CHECKPOINT_VERSIONS`. No migration.
+- **The map and the pages:** the checkpoint closes chapter 5's built stops and none is "coming soon"; the walk's chapter 5 card
+  reads "Chapter 5 · 3 of 3 done" and is ticked. Passing it opens no chapter (none is written after it). The FAQ says
+  "Twenty lessons in five chapters" and "Each chapter ends with a checkpoint" again.
 - **Rollback:** the web app alone may be rolled back. The API alone may not: an older API refuses the new checkpoint's pass
   (400), which the app keeps on the device and sends again once the API is back.

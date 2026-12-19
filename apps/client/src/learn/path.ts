@@ -129,6 +129,22 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'checkpoint', id: 'checkpoint-ch4', access: FREE },
     ],
   },
+  {
+    // Chapter 5 (outline notes 58, 2026-12-19): the sprint plan's "Market mechanics". Green again: the
+    // tones cycle after chapter 4's violet, and green sits furthest from it. Built lesson by lesson; its
+    // checkpoint closes it (2026-12-19)
+    id: 'ch5',
+    number: 5,
+    title: 'Market mechanics',
+    tone: 'green',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-quiet-hours', access: FREE },
+      { kind: 'lesson', id: 'lesson-chain-reaction', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch5', access: FREE },
+    ],
+  },
 ];
 
 /**

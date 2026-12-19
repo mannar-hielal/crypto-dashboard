@@ -4411,6 +4411,339 @@ const PeekPicture = peek([
   { Icon: Newspaper, line1: 'Lasting', line2: 'news' },
 ]);
 
+// ─── Chapter 5, Lesson 19: when the crowd goes home (2026-12-19, UX role) ───
+// The same flat style. The figures are Bybit's spot BTCUSDT (public v5 kline API, UTC, November 2025;
+// fact check note 82). Amber marks what the card points at; green and red keep to up and down.
+
+/** Bitcoin's average volume in each hour of the day, spot, 3 to 30 Nov 2025 (BTC, rounded) */
+const HOURLY_VOLUME = [
+  521, 534, 543, 481, 459, 403, 476, 550, 461, 437, 331, 345, 471, 527, 739, 720, 697, 620, 569,
+  449, 494, 386, 327, 342,
+];
+
+/** 24 bars, one a UTC hour: 14:00 the busiest, 22:00 the quietest */
+function HoursBars() {
+  const top = Math.max(...HOURLY_VOLUME);
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        average trading in each UTC hour
+      </Say>
+      {HOURLY_VOLUME.map((v, h) => {
+        const height = Math.round((v / top) * 84);
+        return (
+          <rect
+            key={h}
+            x={96 + h * 9}
+            y={116 - height}
+            width="6"
+            height={height}
+            rx="1.5"
+            className={h === 14 || h === 22 ? styles.amberFill : styles.panel}
+          />
+        );
+      })}
+      {[0, 6, 12, 18].map((h) => (
+        <Say key={h} x={99 + h * 9} y={130} tone="muted">
+          {String(h)}
+        </Say>
+      ))}
+      <Say x={202} y={150} tone="amber">
+        busiest 14:00 about 740 · quietest 22:00 about 330
+      </Say>
+    </>
+  );
+}
+
+/** A weekday against a weekend day: about 13,500 and about 7,800 BTC */
+function WeekBars() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        average a day, Bitcoin spot, November 2025
+      </Say>
+      <rect x="122" y="30" width="56" height="86" rx="4" className={styles.panel} />
+      <Say x={150} y={130} tone="white">
+        a weekday
+      </Say>
+      <Say x={150} y={72} tone="white">
+        13,500
+      </Say>
+      <rect x="226" y="68" width="56" height="48" rx="4" className={styles.amberFill} />
+      <Say x={254} y={130} tone="white">
+        a weekend day
+      </Say>
+      <Say x={254} y={60} tone="white">
+        7,800
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        about 42% less on the weekend
+      </Say>
+    </>
+  );
+}
+
+/** The 20 Nov 2025 23:00 hour: open 88,071, low 86,550, close 86,629 (the widest 23:00 hour of the month) */
+function QuietCandle() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        20 Nov 2025 · 23:00 UTC · spot
+      </Say>
+      <g className={styles.down}>
+        <line x1="202" x2="202" y1="30" y2="112" className={styles.stroke} />
+        <rect x="190" y="35" width="24" height="71" rx="2" fill="currentColor" />
+      </g>
+      <Say x={134} y={42} tone="white">
+        open $88,071
+      </Say>
+      <Say x={270} y={110} tone="white">
+        close $86,629
+      </Say>
+      <Say x={202} y={126} tone="down">
+        low $86,550
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        1.6% lower in one quiet hour
+      </Say>
+    </>
+  );
+}
+
+/** A day's candle with its high and low: the range is the gap between them */
+function RangeBox() {
+  return (
+    <>
+      <Say x={202} y={14} tone="muted">
+        one day, Bitcoin spot, 6 Nov 2025
+      </Say>
+      <g className={styles.muted}>
+        <line x1="160" x2="160" y1="28" y2="124" className={styles.stroke} />
+      </g>
+      <rect x="148" y="52" width="24" height="46" rx="2" className={styles.panel} />
+      <g className={styles.amber}>
+        <line x1="196" x2="196" y1="28" y2="124" className={styles.stroke} />
+        <line x1="190" x2="202" y1="28" y2="28" className={styles.stroke} />
+        <line x1="190" x2="202" y1="124" y2="124" className={styles.stroke} />
+      </g>
+      <Say x={256} y={32} tone="white">
+        high 104,205
+      </Say>
+      <Say x={256} y={80} tone="amber">
+        range 3,916
+      </Say>
+      <Say x={256} y={128} tone="white">
+        low 100,289
+      </Say>
+    </>
+  );
+}
+
+/** The same day for two coins: the range as a share of the close, Bitcoin 3.9% and Dogecoin 6.7% */
+function TwoRanges() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        6 Nov 2025: range as a share of the close
+      </Say>
+      <rect x="122" y="68" width="56" height="48" rx="4" className={styles.panel} />
+      <Say x={150} y={60} tone="white">
+        3.9%
+      </Say>
+      <Say x={150} y={130} tone="white">
+        Bitcoin
+      </Say>
+      <rect x="226" y="36" width="56" height="80" rx="4" className={styles.amberFill} />
+      <Say x={254} y={28} tone="white">
+        6.7%
+      </Say>
+      <Say x={254} y={130} tone="white">
+        Dogecoin
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        often, never always
+      </Say>
+    </>
+  );
+}
+
+const PeekQuiet = peek([
+  { Icon: Clock, line1: 'Busy/quiet', line2: 'hours' },
+  { Icon: Stack, line1: 'Thin', line2: 'queues' },
+  { Icon: ArrowsLeftRight, line1: 'Daily', line2: 'range' },
+  { Icon: Receipt, line1: 'Costs', line2: 'add up' },
+]);
+
+// ─── Chapter 5, Lesson 20: when selling feeds selling (2026-12-19, UX role) ───
+// The same flat style, made-up accounts (a $100 margin). Red is a sale (a forced sell, a loss) and
+// amber what the card points at. Fact check note 83.
+
+/** A $100 margin under a $1,000 position at 10x: the margin is the cushion, a tenth of the size */
+function MarginBar() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        a 10x position
+      </Say>
+      <rect x="96" y="28" width="200" height="30" rx="4" className={styles.panel} />
+      <Say x={196} y={48} tone="white">
+        position $1,000
+      </Say>
+      <rect x="96" y="72" width="20" height="30" rx="4" className={styles.amberFill} />
+      <Say x={196} y={92} tone="white">
+        margin $100: the cushion
+      </Say>
+      <Say x={202} y={130} tone="muted">
+        losses come out of the margin first
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        10x: $100 holds $1,000
+      </Say>
+    </>
+  );
+}
+
+/** A forced sell meets the buyers waiting, best price first, and the price slips down the queue */
+function ForcedSell() {
+  const bids = [
+    { y: 34, w: 84, eaten: true },
+    { y: 54, w: 72, eaten: true },
+    { y: 74, w: 60, eaten: false },
+    { y: 94, w: 48, eaten: false },
+  ];
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        buyers waiting, best price first
+      </Say>
+      {bids.map((b) => (
+        <rect
+          key={b.y}
+          x="112"
+          y={b.y}
+          width={b.w}
+          height="14"
+          rx="3"
+          className={b.eaten ? styles.eaten : styles.offer}
+        />
+      ))}
+      <PathArrow
+        points={[
+          [292, 52],
+          [214, 52],
+        ]}
+        className={styles.down}
+      />
+      <Say x={256} y={42} tone="down">
+        forced sell
+      </Say>
+      <Say x={256} y={78} tone="white">
+        takes them
+      </Say>
+      <Say x={256} y={92} tone="white">
+        one by one
+      </Say>
+      <Say x={202} y={130} tone="muted">
+        dashed: already taken
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        the price slips down the queue
+      </Say>
+    </>
+  );
+}
+
+/** The loop: a fall reaches some liquidation prices, the forced sells push the price lower, and round again */
+function CascadeLoop() {
+  const boxes = [
+    { x: 96, y: 24, text: 'price falls' },
+    { x: 218, y: 24, text: 'liquidations' },
+    { x: 218, y: 92, text: 'forced sells' },
+    { x: 96, y: 92, text: 'price slips' },
+  ];
+  return (
+    <>
+      {boxes.map((b) => (
+        <g key={b.text}>
+          <rect x={b.x} y={b.y} width="90" height="28" rx="6" className={styles.panel} />
+          <Say x={b.x + 45} y={b.y + 18} tone="white">
+            {b.text}
+          </Say>
+        </g>
+      ))}
+      <PathArrow
+        points={[
+          [190, 38],
+          [214, 38],
+        ]}
+        className={styles.down}
+      />
+      <PathArrow
+        points={[
+          [263, 56],
+          [263, 88],
+        ]}
+        className={styles.down}
+      />
+      <PathArrow
+        points={[
+          [214, 106],
+          [190, 106],
+        ]}
+        className={styles.down}
+      />
+      <PathArrow
+        points={[
+          [141, 88],
+          [141, 56],
+        ]}
+        className={styles.down}
+      />
+      <Say x={202} y={76} tone="amber">
+        and round again
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        one fall feeds the next
+      </Say>
+    </>
+  );
+}
+
+/** The same 6% fall, $100 of margin each: a 2x position loses $12, a 10x position $60 */
+function TwoLeverageSizes() {
+  return (
+    <>
+      <Say x={202} y={16} tone="muted">
+        the same 6% fall, $100 margin each
+      </Say>
+      <rect x="122" y="99" width="56" height="17" rx="4" className={styles.panel} />
+      <Say x={150} y={91} tone="down">
+        loses $12
+      </Say>
+      <Say x={150} y={130} tone="white">
+        2x: $200
+      </Say>
+      <rect x="226" y="32" width="56" height="84" rx="4" className={styles.amberFill} />
+      <Say x={254} y={26} tone="down">
+        loses $60
+      </Say>
+      <Say x={254} y={130} tone="white">
+        10x: $1,000
+      </Say>
+      <Say x={202} y={150} tone="amber">
+        60% of the margin at 10x
+      </Say>
+    </>
+  );
+}
+
+const PeekChain = peek([
+  { Icon: Coins, line1: 'Big size,', line2: 'small margin' },
+  { Icon: Prohibit, line1: 'Forced', line2: 'close' },
+  { Icon: Waves, line1: 'Chain', line2: 'reaction' },
+  { Icon: ShieldCheck, line1: 'Your', line2: 'limits' },
+]);
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -4551,6 +4884,17 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   twoCharts: TwoCharts,
   fakeHeadline: FakeHeadline,
   peekPicture: PeekPicture,
+  hoursBars: HoursBars,
+  weekBars: WeekBars,
+  quietCandle: QuietCandle,
+  rangeBox: RangeBox,
+  twoRanges: TwoRanges,
+  peekQuiet: PeekQuiet,
+  marginBar: MarginBar,
+  forcedSell: ForcedSell,
+  cascadeLoop: CascadeLoop,
+  twoLeverageSizes: TwoLeverageSizes,
+  peekChain: PeekChain,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */
