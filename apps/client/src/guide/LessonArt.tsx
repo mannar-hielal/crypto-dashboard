@@ -11,6 +11,7 @@
 import { useLayoutEffect, useRef, useState, type JSX } from 'react';
 import {
   ArrowUUpLeft,
+  ArrowsClockwise,
   ArrowsVertical,
   BellRinging,
   CalendarBlank,
@@ -8525,6 +8526,668 @@ function SlopingFloor() {
   );
 }
 
+// ─── Lesson 41 — Dips in a climb, bounces in a fall (chapter 12, 2026-12-21) ───
+// Made-up drawings only (the real candles are on the cards' charts; the count's numbers are the card text's).
+// Colours: white, muted and amber; never green or red (neither is a candle or a profit here).
+
+const PeekDips = peek([
+  { Icon: ArrowUUpLeft, line1: 'Dip', line2: 'or turn' },
+  { Icon: ArrowsVertical, line1: 'Bounce', line2: 'in a fall' },
+  { Icon: Ruler, line1: 'Last', line2: 'swing' },
+  { Icon: Prohibit, line1: 'Not an', line2: 'all clear' },
+]);
+
+/** Two made-up panels: a climb whose dip stays above a dashed fence, and a fall whose bounce stays under one */
+function DipOrTurn() {
+  const climb: readonly Point[] = [
+    [104, 122],
+    [118, 98],
+    [130, 108],
+    [146, 64],
+    [160, 80],
+    [176, 44],
+  ];
+  const fall: readonly Point[] = [
+    [216, 40],
+    [230, 66],
+    [242, 56],
+    [258, 92],
+    [272, 80],
+    [288, 116],
+  ];
+  const d = (pts: readonly Point[]) =>
+    pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+  return (
+    <>
+      <rect x="92" y="8" width="108" height="132" rx="10" className={styles.panel} />
+      <rect x="208" y="8" width="108" height="132" rx="10" className={styles.panel} />
+      <Say x={146} y={22} tone="muted">
+        a dip in a climb
+      </Say>
+      <Say x={262} y={22} tone="muted">
+        a bounce in a fall
+      </Say>
+      <line
+        x1="100"
+        y1="108"
+        x2="196"
+        y2="108"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <line
+        x1="212"
+        y1="56"
+        x2="312"
+        y2="56"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <path d={d(climb)} className={`${styles.stroke} ${styles.white}`} />
+      <path d={d(fall)} className={`${styles.stroke} ${styles.white}`} />
+      <circle cx="160" cy="80" r="4" className={styles.amberFill} />
+      <circle cx="272" cy="80" r="4" className={styles.amberFill} />
+      <PathArrow
+        points={[
+          [188, 90],
+          [188, 126],
+        ]}
+        className={styles.muted}
+      />
+      <PathArrow
+        points={[
+          [304, 80],
+          [304, 44],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={168} y={120} tone="amber">
+        fence
+      </Say>
+      <Say x={284} y={52} tone="amber">
+        fence
+      </Say>
+      <Say x={146} y={136} tone="white">
+        a close beyond
+      </Say>
+      <Say x={262} y={34} tone="white">
+        a close beyond
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        the fence: the last swing point
+      </Say>
+    </>
+  );
+}
+
+/** Our count of big bounces: three bars out of 40, under the low again, past the old peak, neither */
+function CountBarsBounce() {
+  const base = 108;
+  const k = 1.3;
+  const bars: [number, number, string, string, boolean][] = [
+    [140, 19, 'under again', 'u', true],
+    [204, 9, 'past peak', 'p', true],
+    [268, 12, 'neither', 'n', false],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        40 big bounces, 60 days after
+      </Say>
+      {bars.map(([cx, n, name, key, amber]) => (
+        <g key={key}>
+          <rect
+            x={cx - 22}
+            y={base - (n / 40) * 100 * k}
+            width="44"
+            height={(n / 40) * 100 * k}
+            rx="2"
+            className={`${styles.body} ${amber ? styles.amber : styles.muted}`}
+          />
+          <Say x={cx} y={base - (n / 40) * 100 * k - 5} tone="white">
+            {`${n} of 40`}
+          </Say>
+          <Say x={cx} y={base + 14} tone="white">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={152} tone="amber">
+        our recipe: small, overlapping
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 42 — Four seasons of a market (chapter 12, 2026-12-21) ───
+// Made-up drawings, and two bars drawn from the real numbers on the cards. White, muted and amber only: green and
+// red stay for up and down candles and for profit and loss.
+
+const PeekCycle = peek([
+  { Icon: ArrowsClockwise, line1: 'Four', line2: 'phases' },
+  { Icon: ChartLineUp, line1: 'Base', line2: 'and climb' },
+  { Icon: ArrowsLeftRight, line1: 'Stall', line2: 'and fall' },
+  { Icon: Clock, line1: 'Labels', line2: 'come late' },
+]);
+
+/** Four parts in a loop, the base lit: base, climb, stall, fall */
+function CycleLoop() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <rect
+        x="114"
+        y="30"
+        width="62"
+        height="28"
+        rx="8"
+        className={`${styles.stroke} ${styles.amber}`}
+        fill="none"
+      />
+      <Say x={145} y={48} tone="amber">
+        base
+      </Say>
+      <Say x={262} y={48} tone="white">
+        climb
+      </Say>
+      <Say x={262} y={98} tone="white">
+        stall
+      </Say>
+      <Say x={145} y={98} tone="white">
+        fall
+      </Say>
+      <PathArrow
+        points={[
+          [184, 44],
+          [230, 44],
+        ]}
+        className={styles.muted}
+      />
+      <PathArrow
+        points={[
+          [262, 56],
+          [262, 84],
+        ]}
+        className={styles.muted}
+      />
+      <PathArrow
+        points={[
+          [230, 94],
+          [184, 94],
+        ]}
+        className={styles.muted}
+      />
+      <PathArrow
+        points={[
+          [145, 84],
+          [145, 62],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={204} y={128} tone="amber">
+        Bitcoin, 5 July to 18 August 2026:
+      </Say>
+      <Say x={204} y={144} tone="amber">
+        61,308.80 to 66,968.50
+      </Say>
+    </>
+  );
+}
+
+/** Winter, spring, summer, autumn, each tied by an arrow to its part and a small line of its shape */
+function Seasons() {
+  const cols: { cx: number; season: string; part: string; shape: readonly number[] }[] = [
+    { cx: 120, season: 'winter', part: 'base', shape: [96, 92, 98, 93, 97] },
+    { cx: 176, season: 'spring', part: 'climb', shape: [100, 94, 90, 84, 78] },
+    { cx: 232, season: 'summer', part: 'stall', shape: [80, 76, 82, 77, 81] },
+    { cx: 288, season: 'autumn', part: 'fall', shape: [78, 84, 90, 94, 100] },
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {cols.map(({ cx, season, part, shape }) => (
+        <g key={season}>
+          <Say x={cx} y={30} tone="white">
+            {season}
+          </Say>
+          <PathArrow
+            points={[
+              [cx, 36],
+              [cx, 52],
+            ]}
+            className={styles.muted}
+          />
+          <Say x={cx} y={68} tone="amber">
+            {part}
+          </Say>
+          <path
+            d={shape.map((y, i) => `${i ? 'L' : 'M'}${cx - 20 + i * 10} ${y}`).join(' ')}
+            className={`${styles.stroke} ${styles.white}`}
+          />
+        </g>
+      ))}
+      <Say x={204} y={132} tone="muted">
+        a map, not a calendar
+      </Say>
+    </>
+  );
+}
+
+/** Median daily volume per part, drawn from the real numbers on the card */
+function PhaseBars() {
+  const base = 98;
+  const k = 56 / 14490;
+  const bars: [number, number, string, boolean][] = [
+    [128, 6938, 'base', false],
+    [176, 7236, 'climb', false],
+    [224, 7308, 'stall', false],
+    [272, 14490, 'fall', true],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        typical day, Bitcoin traded
+      </Say>
+      {bars.map(([cx, n, name, hot]) => (
+        <g key={name}>
+          <rect
+            x={cx - 18}
+            y={base - n * k}
+            width="36"
+            height={n * k}
+            rx="2"
+            className={`${styles.body} ${hot ? styles.amber : styles.muted}`}
+          />
+          <Say x={cx} y={base - n * k - 5} tone="white">
+            {n.toLocaleString('en-US')}
+          </Say>
+          <Say x={cx} y={base + 14} tone="white">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={130} tone="muted">
+        drawn from real numbers; the app
+      </Say>
+      <Say x={204} y={146} tone="muted">
+        draws no volume bars
+      </Say>
+    </>
+  );
+}
+
+/** How many days each part lasted: no two alike, and the last still open */
+function CycleLengths() {
+  const base = 98;
+  const k = 56 / 53;
+  const bars: [number, number, string, boolean][] = [
+    [128, 45, 'base', false],
+    [176, 34, 'climb', false],
+    [224, 37, 'stall', false],
+    [272, 53, 'fall', true],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        days each part lasted
+      </Say>
+      {bars.map(([cx, n, name, open]) => (
+        <g key={name}>
+          <rect
+            x={cx - 18}
+            y={base - n * k}
+            width="36"
+            height={n * k}
+            rx="2"
+            className={`${styles.body} ${open ? styles.amber : styles.muted}`}
+          />
+          <Say x={cx} y={base - n * k - 5} tone="white">
+            {open ? `${n} so far` : `${n}`}
+          </Say>
+          <Say x={cx} y={base + 14} tone="white">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={138} tone="amber">
+        no calendar, no fixed length
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 43 — Which way do you lean? (chapter 12, 2026-12-21) ───
+// Made-up drawings, and two pairs of bars drawn from our count (the card's numbers). White, muted and amber only:
+// green and red stay for up and down candles and for profit and loss.
+
+const PeekLean = peek([
+  { Icon: Compass, line1: 'Your', line2: 'lean' },
+  { Icon: ChartLineUp, line1: 'Set by', line2: 'swings' },
+  { Icon: Target, line1: 'Flip', line2: 'price' },
+  { Icon: Ruler, line1: 'A line', line2: 'helps' },
+]);
+
+/** A road with one bend and a figure leaning into it, a dotted marker where the road straightens */
+function LeanBend() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <path
+        d="M104 118 L170 118 Q226 118 226 76 L226 30"
+        className={`${styles.stroke} ${styles.muted}`}
+      />
+      <path
+        d="M104 142 L176 142 Q252 142 252 80 L252 30"
+        className={`${styles.stroke} ${styles.muted}`}
+      />
+      <circle cx="158" cy="101" r="5" className={`${styles.body} ${styles.white}`} />
+      <g className={`${styles.stroke} ${styles.white}`}>
+        <line x1="146" y1="128" x2="155" y2="108" />
+        <line x1="146" y1="128" x2="140" y2="138" />
+        <line x1="146" y1="128" x2="152" y2="138" />
+      </g>
+      <line
+        x1="212"
+        y1="54"
+        x2="262"
+        y2="54"
+        className={`${styles.stroke} ${styles.amber} ${styles.guideLine}`}
+      />
+      <Say x={168} y={58} tone="amber">
+        flip price
+      </Say>
+      <Say x={204} y={150} tone="amber">
+        a lean, until the flip price
+      </Say>
+    </>
+  );
+}
+
+/** Up, neutral and down in a row; what moves the lean from one to the next */
+function FlipSteps() {
+  const boxes: [number, string][] = [
+    [130, 'Up'],
+    [204, 'Neutral'],
+    [278, 'Down'],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {boxes.map(([cx, name]) => (
+        <g key={name}>
+          <rect
+            x={cx - 28}
+            y="18"
+            width="56"
+            height="26"
+            rx="8"
+            className={`${styles.stroke} ${styles.white}`}
+          />
+          <Say x={cx} y={35} tone="white">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <PathArrow
+        points={[
+          [160, 31],
+          [172, 31],
+        ]}
+        className={styles.muted}
+      />
+      <PathArrow
+        points={[
+          [236, 31],
+          [246, 31],
+        ]}
+        className={styles.muted}
+      />
+      <PathArrow
+        points={[
+          [278, 48],
+          [278, 58],
+          [204, 58],
+          [204, 49],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={204} y={82} tone="amber">
+        up to neutral
+      </Say>
+      <Say x={204} y={95} tone="white">
+        first close under the last low
+      </Say>
+      <Say x={204} y={111} tone="amber">
+        neutral to down
+      </Say>
+      <Say x={204} y={124} tone="white">
+        a lower high and a lower low
+      </Say>
+      <Say x={204} y={140} tone="amber">
+        down to neutral
+      </Say>
+      <Say x={204} y={152} tone="white">
+        close over the last lower high
+      </Say>
+    </>
+  );
+}
+
+/** A falling zigzag, a dashed line over two of its tops and a third top just under it */
+function DownLine() {
+  const zig: readonly Point[] = [
+    [104, 52],
+    [116, 34],
+    [136, 78],
+    [162, 52],
+    [182, 96],
+    [208, 60],
+    [232, 112],
+    [254, 86],
+    [284, 128],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <line
+        x1="108"
+        y1="31.7"
+        x2="300"
+        y2="86"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <path
+        d={zig.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ')}
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <circle cx="116" cy="34" r="4" className={styles.amberFill} />
+      <circle cx="208" cy="60" r="4" className={styles.amberFill} />
+      <Say x={136} y={26} tone="white">
+        first high
+      </Say>
+      <Say x={236} y={48} tone="white">
+        second high
+      </Say>
+      <Say x={204} y={148} tone="amber">
+        two highs draw the line
+      </Say>
+    </>
+  );
+}
+
+/** Our count: 32 first closes under the last swing low, 14 and 18, and the looser count, 37 and 35 of 73 */
+function CountBarsLean() {
+  const base = 112;
+  const bars: [number, number, number, string, string, boolean][] = [
+    [128, 14, 32, '5% up first', 'a', true],
+    [196, 18, 32, '5% down first', 'b', true],
+    [260, 37, 73, 'last two', 'c', false],
+    [296, 35, 73, 'highs, lows', 'd', false],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        first closes under the last low
+      </Say>
+      {bars.map(([cx, n, of, name, key, main]) => {
+        const h = (n / of) * 100;
+        const w = main ? 40 : 22;
+        return (
+          <g key={key}>
+            <rect
+              x={cx - w / 2}
+              y={base - h}
+              width={w}
+              height={h}
+              rx="2"
+              className={`${styles.body} ${main ? styles.amber : styles.muted}`}
+            />
+            <Say x={cx} y={base - h - 5} tone="white">
+              {main ? `${n} of ${of}` : `${n}`}
+            </Say>
+            {main && (
+              <Say x={cx} y={base + 14} tone="white">
+                {name}
+              </Say>
+            )}
+          </g>
+        );
+      })}
+      <Say x={278} y={base + 14} tone="white">
+        37, 35 of 73
+      </Say>
+      <Say x={278} y={base + 26} tone="white">
+        last two
+      </Say>
+      <Say x={204} y={150} tone="amber">
+        small, overlapping sample
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 44 — Three charts, one read (chapter 12, 2026-12-21) ───
+// Made-up drawings: three small charts and the three questions the chapter added. White, muted and amber only:
+// green and red stay for up and down candles and for profit and loss.
+
+const PeekFullRead = peek([
+  { Icon: Stack, line1: 'Three', line2: 'charts' },
+  { Icon: ArrowsClockwise, line1: 'Name', line2: 'the part' },
+  { Icon: ArrowsVertical, line1: 'Dip or', line2: 'turn' },
+  { Icon: Compass, line1: 'Your', line2: 'lean' },
+]);
+
+/** Three small charts side by side, each with its question: a falling staircase, a bounce under a line, a dip above a floor */
+function AddedThree() {
+  const charts: {
+    cx: number;
+    key: string;
+    line1: string;
+    line2: string;
+    path: readonly Point[];
+    guide: readonly [Point, Point];
+  }[] = [
+    {
+      cx: 130,
+      key: 'part',
+      line1: 'Which',
+      line2: 'part?',
+      // Highs and lows both step down
+      path: [
+        [0, 6],
+        [8, 20],
+        [14, 12],
+        [24, 34],
+        [30, 26],
+        [42, 50],
+        [48, 42],
+        [56, 58],
+      ],
+      guide: [
+        [0, 8],
+        [56, 40],
+      ],
+    },
+    {
+      cx: 204,
+      key: 'dip',
+      line1: 'Dip or',
+      line2: 'turn?',
+      // A bounce that stops under a flat line
+      path: [
+        [0, 44],
+        [12, 30],
+        [22, 14],
+        [30, 36],
+        [38, 56],
+        [46, 40],
+        [56, 32],
+      ],
+      guide: [
+        [0, 14],
+        [56, 14],
+      ],
+    },
+    {
+      cx: 278,
+      key: 'lean',
+      line1: 'My',
+      line2: 'lean?',
+      // A small dip that stays above a floor
+      path: [
+        [0, 54],
+        [12, 40],
+        [22, 28],
+        [30, 36],
+        [40, 18],
+        [56, 8],
+      ],
+      guide: [
+        [18, 46],
+        [56, 46],
+      ],
+    },
+  ];
+  const draw = (pts: readonly Point[], left: number) =>
+    pts.map(([x, y], i) => `${i ? 'L' : 'M'}${left + x} ${24 + y}`).join(' ');
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {charts.map(({ cx, key, line1, line2, path, guide }) => {
+        const left = cx - 28;
+        return (
+          <g key={key}>
+            <rect
+              x={cx - 31}
+              y="18"
+              width="62"
+              height="70"
+              rx="6"
+              className={`${styles.stroke} ${styles.muted}`}
+            />
+            <path
+              d={`M${left + guide[0][0]} ${24 + guide[0][1]} L${left + guide[1][0]} ${24 + guide[1][1]}`}
+              className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+            />
+            <path d={draw(path, left)} className={`${styles.stroke} ${styles.white}`} />
+            <Say x={cx} y={104} tone="white">
+              {line1}
+            </Say>
+            <Say x={cx} y={117} tone="white">
+              {line2}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={146} tone="amber">
+        the same read, three times
+      </Say>
+    </>
+  );
+}
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -8785,6 +9448,21 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   peekLevelPlan: PeekLevelPlan,
   levelTrade: LevelTrade,
   slopingFloor: SlopingFloor,
+  peekDips: PeekDips,
+  dipOrTurn: DipOrTurn,
+  countBarsBounce: CountBarsBounce,
+  peekCycle: PeekCycle,
+  cycleLoop: CycleLoop,
+  seasons: Seasons,
+  phaseBars: PhaseBars,
+  cycleLengths: CycleLengths,
+  peekLean: PeekLean,
+  leanBend: LeanBend,
+  flipSteps: FlipSteps,
+  downLine: DownLine,
+  countBarsLean: CountBarsLean,
+  peekFullRead: PeekFullRead,
+  addedThree: AddedThree,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

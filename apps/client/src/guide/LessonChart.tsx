@@ -36,6 +36,12 @@ const REVEAL_STEP_MS = 150;
 const EDGE_ROOM = 4;
 /** More room on the right: a marker's label on the last candle is centred on it and needs the width */
 const RIGHT_ROOM = 12;
+/** A label on one of the first candles is centred on it and needs more room on the left (2026-12-21) */
+const LEFT_LABEL_ROOM = 12;
+/** A label on the last candles of a long scene needs a share of the width, not a fixed slot count */
+const LAST_LABEL_SHARE = 0.11;
+/** Three or more flat levels stack wide axis tags over the right side: that many slots more room */
+const LEVELS_ROOM = 6;
 /** Two charts side by side are half as wide, so their end labels need more slots each side */
 const HALF_ROOM = 11;
 
@@ -335,9 +341,18 @@ function SingleChart({
       }))
     );
     // A frozen scene keeps its full width, so the candles still to come have room
+    const first = bars[0]?.time ?? 0;
+    const last = bars[bars.length - 1]?.time ?? 0;
+    const nearFirst = scene.markers.some((m) => daySeconds(m.date) <= first + 2 * 86_400);
+    const nearLast = scene.markers.some((m) => daySeconds(m.date) >= last - 2 * 86_400);
+    const leftRoom = half ? HALF_ROOM : nearFirst ? LEFT_LABEL_ROOM : EDGE_ROOM;
+    const rightRoom = half
+      ? HALF_ROOM
+      : Math.max(RIGHT_ROOM, nearLast ? Math.ceil(bars.length * LAST_LABEL_SHARE) : 0) +
+        ((scene.levels?.length ?? 0) > 2 ? LEVELS_ROOM : 0);
     chartRef.current?.timeScale().setVisibleLogicalRange({
-      from: -(half ? HALF_ROOM : EDGE_ROOM),
-      to: bars.length - 1 + (half ? HALF_ROOM : RIGHT_ROOM),
+      from: -leftRoom,
+      to: bars.length - 1 + rightRoom,
     });
     if (chartRef.current) onReady?.({ chart: chartRef.current, series, bars });
   }, [bars, count, scene, onReady, half]);

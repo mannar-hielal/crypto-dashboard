@@ -156,6 +156,17 @@ export const CONCEPT_IDS = [
   'breakout',
   'false-breakout',
   'retest',
+  // Chapter 12, Lesson 41 (2026-12-21)
+  'pullback',
+  'relief-rally',
+  // Chapter 12, Lesson 42 (2026-12-21)
+  'market-cycle',
+  'accumulation',
+  'markup',
+  'distribution',
+  'markdown',
+  // Chapter 12, Lesson 43 (2026-12-21)
+  'bias',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -949,6 +960,64 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Retest',
     peek: 'After a break, price comes back to the old level to see whether it holds. It can hold or give way.',
     think: 'testing a new floorboard before putting your whole weight on it.',
+    access: FREE,
+  },
+  {
+    id: 'pullback',
+    term: 'Pullback',
+    peek: 'A dip inside a climb that stays above the last swing low. Many traders call a dip under 10% a pullback and a deeper one a correction; that line is habit, not law.',
+    think:
+      'a runner slowing on a hill, still on the path. Where it stops matching: a runner chooses to go on, a price does not.',
+    access: FREE,
+  },
+  {
+    id: 'relief-rally',
+    term: 'Relief rally',
+    peek: 'A rise inside a fall that stops under the last lower high. Also called a bear-market rally. The fall is only in question once a close goes beyond that high.',
+    think: 'a ball bouncing down a staircase: it rises each time and still ends lower.',
+    access: FREE,
+  },
+  {
+    id: 'market-cycle',
+    term: 'Market cycle',
+    peek: 'A common order of four parts: a base, a climb, a stall and a fall. It is a map drawn afterwards: it describes, it cannot promise.',
+    think: 'the four seasons of a year. Where it stops matching: a market follows no calendar.',
+    access: FREE,
+  },
+  {
+    id: 'accumulation',
+    term: 'Accumulation',
+    peek: 'The chart name for a base: a sideways stretch after a fall. The name guesses that buyers are quietly collecting. A chart cannot show who buys.',
+    think: 'a hiker resting at the foot of a hill: you see the rest, not what the hiker plans.',
+    access: FREE,
+  },
+  {
+    id: 'markup',
+    term: 'Markup',
+    peek: 'The chart name for a climb. It starts at the first close above the base, and the highs mostly step up.',
+    think: 'spring after a quiet winter: growth, with a few cold days on the way.',
+    access: FREE,
+  },
+  {
+    id: 'distribution',
+    term: 'Distribution',
+    peek: 'The chart name for a stall: a sideways stretch after a climb. The name guesses that sellers are quietly unloading. A chart cannot show who sells.',
+    think: 'the last warm days of summer: the end of the heat, or only a warm spell.',
+    access: FREE,
+  },
+  {
+    id: 'markdown',
+    term: 'Markdown',
+    peek: 'The chart name for a fall. It starts at the first close under the stall’s floor, and swing highs step down.',
+    think: 'autumn after a long summer: leaves come down, a few at first.',
+    access: FREE,
+  },
+  {
+    id: 'bias',
+    term: 'Bias',
+    peek: 'The way you lean while the swing points say so: up, down or neutral, with one flip price that changes your mind. It is a way of looking, not a forecast.',
+    think:
+      'leaning into a bend in the road: you lean while it curves and sit up when it straightens.',
     access: FREE,
   },
 ];

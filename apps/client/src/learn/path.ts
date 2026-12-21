@@ -248,6 +248,23 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'checkpoint', id: 'checkpoint-ch11', access: FREE },
     ],
   },
+  {
+    // Chapter 12 (outline notes 147, 2026-12-21): our own title, amber again (the tones cycle after chapter 11's
+    // green). Built lesson by lesson; its checkpoint closes it (2026-12-21)
+    id: 'ch12',
+    number: 12,
+    title: 'Dips, bounces and cycles',
+    tone: 'amber',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-dip-bounce', access: FREE },
+      { kind: 'lesson', id: 'lesson-market-cycle', access: FREE },
+      { kind: 'lesson', id: 'lesson-lean', access: FREE },
+      { kind: 'lesson', id: 'lesson-three-charts', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch12', access: FREE },
+    ],
+  },
 ];
 
 /**

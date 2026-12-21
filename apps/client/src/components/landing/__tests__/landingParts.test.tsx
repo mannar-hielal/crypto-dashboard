@@ -203,8 +203,8 @@ describe('the chapter claims on the pages', () => {
     const hasCheckpoint = CHAPTERS.map(
       (c) => c.status === 'open' && c.nodes.some((n) => n.kind === 'checkpoint')
     );
-    // Every open chapter has its checkpoint built (chapter 11 on 2026-12-21)
-    expect(hasCheckpoint).toEqual(Array(11).fill(true));
+    // Every open chapter has its checkpoint built (chapter 12 on 2026-12-21)
+    expect(hasCheckpoint).toEqual(Array(12).fill(true));
     const answers = [...BEGINNER_FAQ, ...FEATURES_FAQ].map((q) => q.answer);
     const mentions = answers.filter((a) => /checkpoint/i.test(a));
     expect(mentions.length).toBeGreaterThan(0);
@@ -263,6 +263,10 @@ describe('the lesson and chapter facts on the pages', () => {
       'Thirty-eight',
       'Thirty-nine',
       'Forty',
+      'Forty-one',
+      'Forty-two',
+      'Forty-three',
+      'Forty-four',
     ];
     expect(answer).toContain(
       `${words[LESSONS.length - 1]} lessons in ${words[built - 1].toLowerCase()} chapters`

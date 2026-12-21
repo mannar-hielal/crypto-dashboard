@@ -265,6 +265,21 @@ const ARTS: LessonArtId[] = [
   'peekLevelPlan',
   'levelTrade',
   'slopingFloor',
+  'peekDips',
+  'dipOrTurn',
+  'countBarsBounce',
+  'peekCycle',
+  'cycleLoop',
+  'seasons',
+  'phaseBars',
+  'cycleLengths',
+  'peekLean',
+  'leanBend',
+  'flipSteps',
+  'downLine',
+  'countBarsLean',
+  'peekFullRead',
+  'addedThree',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -512,6 +527,21 @@ const TELLING: LessonArtId[] = [
   'peekLevelPlan',
   'levelTrade',
   'slopingFloor',
+  'peekDips',
+  'dipOrTurn',
+  'countBarsBounce',
+  'peekCycle',
+  'cycleLoop',
+  'seasons',
+  'phaseBars',
+  'cycleLengths',
+  'peekLean',
+  'leanBend',
+  'flipSteps',
+  'downLine',
+  'countBarsLean',
+  'peekFullRead',
+  'addedThree',
 ];
 
 describe('the guides', () => {
@@ -728,6 +758,10 @@ describe('LessonArt', () => {
       'peekFloors',
       'peekZones',
       'peekBreakouts',
+      'peekDips',
+      'peekCycle',
+      'peekLean',
+      'peekFullRead',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -1025,6 +1059,39 @@ describe('LessonArt', () => {
       /\?.*out.*in.*stop.*ceiling zone.*floor zone.*in, stop and out from the zones/
     );
     expect(words('slopingFloor')).toMatch(/close under.*a rising floor is still a band/);
+    // Lesson 41: a dip against a turn and a bounce in a fall, behind one fence, and our count
+    expect(words('dipOrTurn')).toMatch(
+      /a dip in a climb.*a bounce in a fall.*fence.*a close beyond.*the fence: the last swing point/
+    );
+    expect(words('countBarsBounce')).toMatch(
+      /40 big bounces.*19 of 40.*under again.*9 of 40.*past peak.*12 of 40.*neither.*our recipe: small, overlapping/
+    );
+    // Lesson 42: the four-part loop, the seasons, volume per part and the parts' lengths
+    expect(words('cycleLoop')).toMatch(
+      /base.*climb.*stall.*fall.*Bitcoin, 5 July to 18 August 2026:.*61,308.80 to 66,968.50/
+    );
+    expect(words('seasons')).toMatch(
+      /winter.*base.*spring.*climb.*summer.*stall.*autumn.*fall.*a map, not a calendar/
+    );
+    expect(words('phaseBars')).toMatch(
+      /6,938.*base.*7,236.*climb.*7,308.*stall.*14,490.*fall.*drawn from real numbers.*no volume bars/
+    );
+    expect(words('cycleLengths')).toMatch(
+      /45.*base.*34.*climb.*37.*stall.*53 so far.*fall.*no calendar, no fixed length/
+    );
+    // Lesson 43: the lean's road and flip price, its three leans, the falling line and our count
+    expect(words('leanBend')).toMatch(/flip price.*a lean, until the flip price/);
+    expect(words('flipSteps')).toMatch(
+      /Up.*Neutral.*Down.*up to neutral.*first close under the last low.*neutral to down.*a lower high and a lower low.*down to neutral.*close over the last lower high/
+    );
+    expect(words('downLine')).toMatch(/first high.*second high.*two highs draw the line/);
+    expect(words('countBarsLean')).toMatch(
+      /14 of 32.*5% up first.*18 of 32.*5% down first.*37.*35.*37, 35 of 73.*last two.*small, overlapping sample/
+    );
+    // Lesson 44: the three small charts and the three questions under them
+    expect(words('addedThree')).toMatch(
+      /Which\s*part\?Dip or\s*turn\?My\s*lean\?the same read, three times/
+    );
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it
