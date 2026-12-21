@@ -437,7 +437,7 @@ function DeepThin() {
         <g key={b.name}>
           <rect x={b.cx - 48} y="16" width="96" height="98" rx="6" className={styles.panel} />
           {/* The price now: the line the buyers wait under */}
-          <line x1={b.cx - 40} x2={b.cx + 40} y1="28" y2="28" className={styles.priceLine} />
+          <line x1={b.cx - 40} x2={b.cx + 40} y1="30" y2="30" className={styles.priceLine} />
           <text x={b.cx - 38} y="25" className={styles.label}>
             price
           </text>
@@ -452,7 +452,7 @@ function DeepThin() {
               className={styles.offer}
             />
           ))}
-          <path d={`M${b.cx + 26} 29 L${b.cx + 26} ${b.stop}`} className={styles.moveLine} />
+          <path d={`M${b.cx + 26} 31 L${b.cx + 26} ${b.stop}`} className={styles.moveLine} />
           {/* Neutral colours: green and red mean profit/loss and buy/sell (design.md) */}
           <text x={b.cx} y="132" textAnchor="middle" className={styles.chipText}>
             {b.name}: {b.note}
@@ -3558,7 +3558,7 @@ function RoundTrip() {
   return (
     <>
       <rect x="92" y="22" width="88" height="34" rx="17" className={styles.panel} />
-      <g className={styles.down}>
+      <g className={styles.white}>
         <text x="136" y="44" textAnchor="middle" className={styles.chipText} fill="currentColor">
           buy 15.00
         </text>
@@ -3571,7 +3571,7 @@ function RoundTrip() {
         className={styles.muted}
       />
       <rect x="232" y="22" width="88" height="34" rx="17" className={styles.panel} />
-      <g className={styles.up}>
+      <g className={styles.white}>
         <text x="276" y="44" textAnchor="middle" className={styles.chipText} fill="currentColor">
           sell 14.98
         </text>
@@ -4452,8 +4452,11 @@ function HoursBars() {
           {String(h)}
         </Say>
       ))}
-      <Say x={202} y={150} tone="amber">
-        busiest 14:00 about 740 · quietest 22:00 about 330
+      <Say x={202} y={143} tone="amber">
+        busiest 14:00, about 740
+      </Say>
+      <Say x={202} y={155} tone="amber">
+        quietest 22:00, about 330
       </Say>
     </>
   );
@@ -4717,7 +4720,7 @@ function CascadeLoop() {
 function TwoLeverageSizes() {
   return (
     <>
-      <Say x={202} y={16} tone="muted">
+      <Say x={202} y={11} tone="muted">
         the same 6% fall, $100 margin each
       </Say>
       <rect x="122" y="99" width="56" height="17" rx="4" className={styles.panel} />
@@ -4728,7 +4731,7 @@ function TwoLeverageSizes() {
         2x: $200
       </Say>
       <rect x="226" y="32" width="56" height="84" rx="4" className={styles.amberFill} />
-      <Say x={254} y={26} tone="down">
+      <Say x={254} y={28} tone="down">
         loses $60
       </Say>
       <Say x={254} y={130} tone="white">
@@ -5256,7 +5259,7 @@ function RewardRisk() {
         4.00
       </Say>
       <Say x={202} y={140} tone="muted">
-        the gain you hope for against the loss you accept
+        gain hoped for vs loss accepted
       </Say>
       <Say x={202} y={156} tone="amber">
         2 to 1
@@ -5480,20 +5483,20 @@ function RangeBand() {
 function StopNoise() {
   return (
     <>
-      <Say x={202} y={14} tone="muted">
+      <Say x={202} y={9} tone="muted">
         StormCoin, a usual day about 9
       </Say>
       <rect x="110" y="30" width="180" height="36" rx="4" className={styles.panel} />
       <g className={styles.white}>
         <line x1="110" x2="290" y1="30" y2="30" className={styles.priceLine} />
       </g>
-      <Say x={142} y={24} tone="white">
+      <Say x={142} y={27} tone="white">
         entry 100
       </Say>
       <g className={styles.down}>
         <line x1="110" x2="290" y1="52" y2="52" className={`${styles.stroke} ${styles.dashed}`} />
       </g>
-      <Say x={202} y={47} tone="down">
+      <Say x={202} y={45} tone="down">
         stop 95: inside the noise
       </Say>
       <g className={styles.amber}>
@@ -5911,7 +5914,7 @@ function WeekGrids() {
       </Say>
       {busy(zoe, 212)}
       <Say x={258} y={98} tone="muted">
-        long blocks, most mornings
+        long morning blocks
       </Say>
       <Say x={202} y={124} tone="muted">
         dark: busy · amber: free
@@ -5948,8 +5951,11 @@ function Pot() {
       {pot(114)}
       {flame(138, 12)}
       {flame(154, 12)}
-      <Say x={146} y={140} tone="muted">
-        a glance now and then
+      <Say x={146} y={136} tone="muted">
+        a glance
+      </Say>
+      <Say x={146} y={148} tone="muted">
+        now and then
       </Say>
       <Say x={258} y={22} tone="white">
         fast boil
@@ -5959,8 +5965,11 @@ function Pot() {
       <g className={styles.amber}>
         <path d="M242 46 Q250 36 258 46 Q266 36 274 46" className={styles.stroke} />
       </g>
-      <Say x={258} y={140} tone="muted">
-        you at the pot, stirring
+      <Say x={258} y={136} tone="muted">
+        you at the pot,
+      </Say>
+      <Say x={258} y={148} tone="muted">
+        stirring
       </Say>
     </>
   );
@@ -6030,21 +6039,21 @@ function Desk() {
 /** Four questions, four tiles: hours, nerves, money, tools */
 function FourQuestions() {
   const tiles = [
-    { x: 98, y: 24, Icon: Clock, name: 'Hours', ask: 'how many can I give?' },
+    { x: 98, y: 24, Icon: Clock, name: 'Hours', ask: 'how many hours?' },
     { x: 208, y: 24, Icon: Waves, name: 'Nerves', ask: 'how do I feel?' },
-    { x: 98, y: 80, Icon: Money, name: 'Money', ask: 'how big is it?' },
-    { x: 208, y: 80, Icon: Browser, name: 'Tools', ask: 'what do I have?' },
+    { x: 98, y: 82, Icon: Money, name: 'Money', ask: 'how much?' },
+    { x: 208, y: 82, Icon: Browser, name: 'Tools', ask: 'what do I have?' },
   ];
   return (
     <>
       {tiles.map(({ x, y, Icon, name, ask }) => (
         <g key={name}>
-          <rect x={x} y={y} width="104" height="48" rx="6" className={styles.panel} />
+          <rect x={x} y={y} width="104" height="52" rx="6" className={styles.panel} />
           <Icon weight={DUO} x={x + 8} y={y + 8} size={24} className={styles.amber} />
           <Say x={x + 66} y={y + 24} tone="white">
             {name}
           </Say>
-          <Say x={x + 52} y={y + 40} tone="muted">
+          <Say x={x + 52} y={y + 43} tone="muted">
             {ask}
           </Say>
         </g>
@@ -6141,28 +6150,28 @@ function Checklist() {
     'bigger picture looked at?',
     'entry set?',
     'stop set?',
-    'target set?',
     'size from my loss?',
+    'target set?',
   ];
   return (
     <>
-      <rect x="104" y="12" width="196" height="136" rx="12" className={styles.panel} />
+      <rect x="104" y="12" width="196" height="122" rx="12" className={styles.panel} />
       <ListChecks weight={DUO} x={114} y={18} size={22} className={styles.amber} />
       <Say x={226} y={32} tone="amber">
         before the click
       </Say>
       {rows.map((l, i) => (
         <g key={l}>
-          <circle cx={124} cy={52 + i * 20} r="7" className={styles.badge} />
-          <text x="124" y={55 + i * 20} textAnchor="middle" className={styles.badgeText}>
+          <circle cx={124} cy={52 + i * 18} r="7" className={styles.badge} />
+          <text x="124" y={55 + i * 18} textAnchor="middle" className={styles.badgeText}>
             ?
           </text>
-          <text x="140" y={56 + i * 20} className={`${styles.small} ${styles.white}`}>
+          <text x="140" y={56 + i * 18} className={`${styles.small} ${styles.white}`}>
             {l}
           </text>
         </g>
       ))}
-      <Say x={226} y={146} tone="amber">
+      <Say x={226} y={150} tone="amber">
         one no means wait
       </Say>
     </>
@@ -6178,7 +6187,7 @@ function JournalTab() {
   ];
   return (
     <>
-      <rect x="92" y="14" width="224" height="132" rx="8" className={styles.panel} />
+      <rect x="92" y="14" width="224" height="114" rx="8" className={styles.panel} />
       <Say x={122} y={32} tone="amber">
         Journal
       </Say>
@@ -6192,19 +6201,19 @@ function JournalTab() {
       <PencilSimple weight={DUO} x={288} y={44} size={18} className={styles.amber} />
       {rows.map((r, i) => (
         <g key={r.t}>
-          <text x="104" y={80 + i * 24} className={`${styles.small} ${styles.muted}`}>
+          <text x="104" y={76 + i * 20} className={`${styles.small} ${styles.muted}`}>
             {r.t}
           </text>
           <text
             x="152"
-            y={80 + i * 24}
+            y={76 + i * 20}
             className={`${styles.small} ${i === 2 ? styles.amber : styles.white}`}
           >
             {r.x}
           </text>
         </g>
       ))}
-      <Say x={204} y={138} tone="muted">
+      <Say x={204} y={146} tone="muted">
         newest line first · you add your own
       </Say>
     </>
