@@ -145,6 +145,17 @@ export const CONCEPT_IDS = [
   // Chapter 10, Lesson 36 (2026-12-21)
   'volume',
   'relative-volume',
+  // Chapter 11, Lesson 37 (2026-12-21)
+  'resistance',
+  'support',
+  // Chapter 11, Lesson 38 (2026-12-21)
+  'price-zone',
+  'role-flip',
+  'round-number',
+  // Chapter 11, Lesson 39 (2026-12-21)
+  'breakout',
+  'false-breakout',
+  'retest',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -879,6 +890,65 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Relative volume',
     peek: 'A candle’s volume divided by the average of the same coin’s five days before. About 1 is usual; 2 is twice usual.',
     think: 'a corner shop’s busy day, judged against that shop’s own usual.',
+    access: FREE,
+  },
+  {
+    id: 'resistance',
+    term: 'Resistance',
+    peek: 'A price where it has turned down before. Many traders call it a ceiling. It is a tendency, not a promise, and it can give way.',
+    think:
+      'a low ceiling in an attic: you have bumped your head on it before, and a ceiling can still be raised.',
+    access: FREE,
+  },
+  {
+    id: 'support',
+    term: 'Support',
+    peek: 'A price where it has turned up before. Many traders call it a floor. It is a tendency, not a promise, and it can give way.',
+    think: 'a shelf: things have rested on it before, but a shelf can still break.',
+    access: FREE,
+  },
+  {
+    id: 'price-zone',
+    term: 'Price zone',
+    peek: 'A level drawn as a band, from the lowest to the highest of its touches, because price rarely turns at one exact number. It is our rule: other traders draw zones other ways.',
+    think: 'a doormat: you do not step on one thread, you step on the mat.',
+    access: FREE,
+  },
+  {
+    id: 'role-flip',
+    term: 'Flip',
+    peek: 'When price closes beyond a level, the old floor may act as a ceiling, or the old ceiling as a floor, for a while. It is a tendency: in our one case it lasted three days.',
+    think:
+      'one slab between two flats: the floor of the upper flat, the ceiling of the lower one. A level, unlike a slab, can fade.',
+    access: FREE,
+  },
+  {
+    id: 'round-number',
+    term: 'Round number',
+    peek: 'A price people like to name, such as 60,000 or 100. Traders watch them. In our count of Bitcoin swing points they sat near round numbers about as often as luck gives.',
+    think: 'a milestone on a road: drivers notice it, but the road does not change there.',
+    access: FREE,
+  },
+  {
+    id: 'breakout',
+    term: 'Breakout',
+    peek: 'A close beyond the zone around a level: above a ceiling’s top, or under a floor’s bottom. A wick that pokes out and closes back inside is not one.',
+    think:
+      'crossing a river: you are across when both feet are on the far bank, not when one toe is wet.',
+    access: FREE,
+  },
+  {
+    id: 'false-breakout',
+    term: 'False breakout',
+    peek: 'A breakout that closes back under a ceiling’s top (or over a floor’s bottom) within a few days (three, in our rule). It shows a break is a clue, not a promise.',
+    think: 'a swing door: you push through and it swings back.',
+    access: FREE,
+  },
+  {
+    id: 'retest',
+    term: 'Retest',
+    peek: 'After a break, price comes back to the old level to see whether it holds. It can hold or give way.',
+    think: 'testing a new floorboard before putting your whole weight on it.',
     access: FREE,
   },
 ];

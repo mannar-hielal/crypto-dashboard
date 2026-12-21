@@ -67,7 +67,7 @@ describe('pathState', () => {
       'current',
       'open',
     ]);
-    expect(view.percent).toBe(6);
+    expect(view.percent).toBe(5); // 3 finished of the built stops (Lesson 40 added one, 2026-12-21)
   });
 
   it('should keep Sell locked until Buy is done, then make it the next step (owner 2026-11-17)', () => {
@@ -321,6 +321,23 @@ describe('pathState', () => {
     ]);
     expect((ten.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
     expect(ten.locked).toBe(false);
+  });
+
+  it('should open chapter 11 on chapter 10’s checkpoint, with Lessons 37 to 40 and the checkpoint closing it (2026-12-21)', () => {
+    const upTo = (n: number) =>
+      Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
+    expect(pathState({ ...empty(), checkpoints: upTo(9) }).chapters[10].locked).toBe(true);
+    const eleven = pathState({ ...empty(), checkpoints: upTo(10) }).chapters[10];
+    expect(eleven.chapter).toMatchObject({ title: 'Floors and ceilings', tone: 'green' });
+    expect(eleven.nodes.map((n) => n.key)).toEqual([
+      'lesson:lesson-floors-ceilings',
+      'lesson:lesson-level-bands',
+      'lesson:lesson-breakouts',
+      'lesson:lesson-level-plan',
+      'checkpoint:checkpoint-ch11',
+    ]);
+    expect((eleven.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
+    expect(eleven.locked).toBe(false);
   });
 
   it('should count a chapter’s unwritten stops after its built ones, for the zig-zag', () => {

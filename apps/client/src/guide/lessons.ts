@@ -57,6 +57,10 @@ export const LESSON_IDS = [
   'lesson-hammer-star',
   'lesson-engulfing',
   'lesson-volume-check',
+  'lesson-floors-ceilings',
+  'lesson-level-bands',
+  'lesson-breakouts',
+  'lesson-level-plan',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -351,7 +355,30 @@ export type LessonArtId =
   | 'volumeVsAverage'
   | 'countBarsVolume'
   | 'venueBars'
-  | 'symbolBarStat';
+  | 'symbolBarStat'
+  /** Lesson 37 (2026-12-21, chapter 11): a price bouncing between a floor and a ceiling, the orders that wait at a remembered price */
+  | 'peekFloors'
+  | 'floorCeiling'
+  | 'memoryOrders'
+  /** Lesson 38 (2026-12-21): a level drawn as a band, round numbers, a flipped floor and our two counts */
+  | 'peekZones'
+  | 'levelBand'
+  | 'roundNumber'
+  | 'flipZone'
+  | 'countBarsRound'
+  | 'countBarsHold'
+  /** Lesson 39 (2026-12-21): a close over the line, through and back, a retest, the stops past a level and our two counts */
+  | 'peekBreakouts'
+  | 'closeAbove'
+  | 'breakBack'
+  | 'breakRetest'
+  | 'stopsBeyond'
+  | 'countBarsBreak'
+  | 'volumeBreaks'
+  /** Lesson 40 (2026-12-21): a plan read off two zones, and a rising floor */
+  | 'peekLevelPlan'
+  | 'levelTrade'
+  | 'slopingFloor';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -755,6 +782,44 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'Three made-up bars of different heights for one coin on Exchange A, Exchange B and Exchange C, with the label one coin, three volumes and the caption made up: each place counts its own.',
   symbolBarStat:
     'A drawn copy of the symbol bar’s Volume (base) stat with a made-up total, an arrow from a row of candles up to it, and the caption a sum for the candles loaded.',
+  peekFloors:
+    'The lesson’s four topics as a numbered path: what a floor and a ceiling are, why price turns at the same place, how to find one from swing points, and why a level can still give way.',
+  floorCeiling:
+    'A made-up price bouncing between a dashed floor and a dashed ceiling, three bounce marks on each, with the labels ceiling and floor and the caption bounces, but a level can break.',
+  memoryOrders:
+    'A made-up price turning at a dashed ceiling, small order tags stacked at the line and just above it, and a thought bubble of that price, with the caption orders often wait near it.',
+  peekZones:
+    'The lesson’s four topics as a numbered path: a band, not a line, round numbers, roles that can flip, and did it hold.',
+  levelBand:
+    'Three made-up candles whose highs sit at about the same height, a dashed band across their tops, with the label zone and the caption a band, not a line.',
+  roundNumber:
+    'A made-up price falling to a dashed line at a big round number and hovering around it, with the label round number and the caption price near a round number.',
+  flipZone:
+    'A made-up price falling under a dashed band, climbing back up to its underside without passing it, then rising above it, with the label old floor and the caption a floor can turn into a ceiling.',
+  countBarsRound:
+    'Two bars of swing points near a round number: 12.2% within 50 of a multiple of 1,000 and 9.9% within 250 of a multiple of 5,000, each against a dashed line at 10.0% that luck gives, with the caption dashed: what luck gives, 10.0%.',
+  countBarsHold:
+    'Four bars in two pairs. Held three days: levels 53% against spots 3% away 52%. Held five days: levels 37% against spots 3% away 44%, with the caption a small, overlapping sample.',
+  peekBreakouts:
+    'The lesson’s four topics as a numbered path: close beyond, false breaks, our count, retest holds.',
+  closeAbove:
+    'A made-up price climbing in steps to a dashed line labelled ceiling and ending just over it, with the label close and the caption a close beyond the line.',
+  breakBack:
+    'A made-up price pushing up through a dashed ceiling, labelled through, then falling back under it, labelled back under, with the caption through, then back under.',
+  breakRetest:
+    'A made-up price breaking above a dashed level, coming back down to touch it, labelled retest, then rising again, with the caption a return to the old level.',
+  stopsBeyond:
+    'A flat dashed ceiling line with several small stop tags just above it and an arrow of price pushing up through them, the next tags tipping over, with the caption made up: stops wait past a level.',
+  countBarsBreak:
+    'Two bars of false breakouts, closed back under the top. Under 1% beyond the level: 25 of 40 false. 1% or more beyond: 20 of 55 false. A dashed line at all: 45 of 95 (47%), with the caption our recipe: small, overlapping.',
+  volumeBreaks:
+    'Two bars, Solana on 18 September at 2.60x and Bitcoin on 13 August at 1.42x, each against one dashed line at the usual, 1x, with the caption usual = the five days before.',
+  peekLevelPlan:
+    'The lesson’s four topics as a numbered path: bounce or break, the stop beyond, the target at the next level, skip the middle.',
+  levelTrade:
+    'A floor zone and a ceiling zone as two dashed bands, with three dashed plan lines: in at the top of the floor zone, stop just under it, out just under the ceiling zone, and a faded dot with a question mark between the zones, with the caption in, stop and out from the zones.',
+  slopingFloor:
+    'Five candles climbing a rising dashed band, the last one closing under it, with the label close under and the caption a rising floor is still a band.',
   stopLimitFork:
     'A trigger forking in two: a plain stop fills at once with no fixed price, and a stop-limit places a limit order, which gives your price or no fill. A stop-limit is not available here.',
   peekSize:
@@ -863,6 +928,11 @@ export interface ChartScene {
    * another, drawn in green
    */
   trendLine?: { from: { date: string; price: number }; to: { date: string; price: number } };
+  /**
+   * Flat levels across the candles (Lesson 38, 2026-12-21): up to 6 dashed horizontal lines, each at
+   * one price with a label. Two of them make a band. `planLine` stays for a single plan price
+   */
+  levels?: { price: number; label: string }[];
   /** What the chart shows, for screen readers */
   label: string;
   /** The drawn picture shown instead when the history can't be loaded */
@@ -10037,6 +10107,1137 @@ const lessonVolumeCheck: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 37 — Where price keeps turning back (chapter 11, 2026-12-21) ──────
+// Fact-checked text note 156 (outline notes 146). Owns `support` and `resistance`. No practice (the mark-levels
+// tour is pending), so no Try it. Real figures, Bybit public v5 kline, spot, daily, UTC, re-fetched and
+// recomputed 2026-12-21 (swing points by Lesson 31's two-each-side rule): swing highs 14 Jul 123,260.20 (close
+// 119,844.50), 17 Jul 120,957.70, 22 Jul 120,236.80, 28 Jul 119,800.00 (spread of the last three
+// 1,157.70 / 119,800.00 = 0.97%); swing lows 15 Jul 115,735.50, 22 Jul 116,100.10, 25 Jul 114,711.90 (spread
+// 1,388.20 / 114,711.90 = 1.21%); no July close at or above 120,000 (highest 119,950.50, 22 Jul); the room
+// 120,957.70 - 114,711.90 = 6,245.80, / 114,711.90 = 0.0544 (5.44%); 1 Aug close 113,296.40, 1,415.50 under
+// 114,711.90 = 1.23%. The 20 Jul candle (high 118,862.10, low 116,473.00) is neither a swing high nor a low.
+// The scene's own `levels` drawing is not needed: markers carry the cards (Lesson 38 adds `levels`).
+
+const BTC_RANGE_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-07-31',
+  bars: 24,
+  markers: [],
+  label:
+    'Bitcoin spot daily candles from 8 to 31 July 2025: price turns back near 120,000 and near 115,500 again and again.',
+  fallback: 'floorCeiling',
+};
+
+const BTC_CEILING_2025: ChartScene = {
+  ...BTC_RANGE_2025,
+  markers: [
+    { date: '2025-07-17', text: '120,957.70', position: 'above' },
+    { date: '2025-07-22', text: '', position: 'above' },
+    { date: '2025-07-28', text: '119,800.00', position: 'above' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 8 to 31 July 2025: swing highs on 17, 22 and 28 July at 120,957.70, 120,236.80 and 119,800.00, all near 120,000.',
+};
+
+const BTC_FLOOR_2025: ChartScene = {
+  ...BTC_RANGE_2025,
+  markers: [
+    { date: '2025-07-15', text: '115,735.50', position: 'below' },
+    { date: '2025-07-22', text: '', position: 'below' },
+    { date: '2025-07-25', text: '114,711.90', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 8 to 31 July 2025: swing lows on 15, 22 and 25 July at 115,735.50, 116,100.10 and 114,711.90, all near 115,500.',
+};
+
+const BTC_WHICH_2025: ChartScene = {
+  ...BTC_RANGE_2025,
+  markers: [
+    { date: '2025-07-15', text: 'A', position: 'below' },
+    { date: '2025-07-17', text: 'B', position: 'above' },
+    { date: '2025-07-20', text: 'C', position: 'above' },
+    { date: '2025-07-25', text: 'D', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 8 to 31 July 2025 with four marked candles: A on 15 July, B on 17 July, C on 20 July and D on 25 July.',
+};
+
+const BTC_FINDING_2025: ChartScene = {
+  ...BTC_RANGE_2025,
+  markers: [
+    { date: '2025-07-15', text: 'Low', position: 'below' },
+    { date: '2025-07-17', text: 'High', position: 'above' },
+    { date: '2025-07-22', text: 'High', position: 'above' },
+    { date: '2025-07-22', text: '', position: 'below' },
+    { date: '2025-07-25', text: 'Low', position: 'below' },
+    { date: '2025-07-28', text: 'High', position: 'above' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 8 to 31 July 2025 with the swing highs of 17, 22 and 28 July and the swing lows of 15, 22 and 25 July marked.',
+};
+
+const BTC_ROOM_2025: ChartScene = {
+  ...BTC_RANGE_2025,
+  markers: [
+    { date: '2025-07-17', text: 'Ceiling top', position: 'above' },
+    { date: '2025-07-25', text: 'Floor bottom', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 8 to 31 July 2025: the ceiling’s top, the high of 17 July at 120,957.70, and the floor’s bottom, the low of 25 July at 114,711.90.',
+};
+
+const BTC_FLIP_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-08-01',
+  bars: 25,
+  markers: [
+    { date: '2025-07-25', text: '', position: 'below' },
+    { date: '2025-08-01', text: '113,296.40', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 8 July to 1 August 2025: the day of 1 August closes under the floor.',
+  fallback: 'floorCeiling',
+};
+
+const lessonFloorsCeilings: Lesson = {
+  id: 'lesson-floors-ceilings',
+  number: 37,
+  title: 'Where price keeps turning back',
+  stage: 'Floors and ceilings',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Three weeks, two prices',
+      chart: BTC_RANGE_2025,
+      presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
+      text: 'Zoe opens Bitcoin’s daily candles for July 2025. She marks nothing. She only looks. Again and again, price climbs to nearly the same height, turns, and sinks to nearly the same depth. Nobody told it where to stop. Why would a price keep turning back at the same two places? And could Zoe count on it?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekFloors',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What a floor and a ceiling are on a chart',
+        'Why price turns at the same place',
+        'How to find one from swing points',
+        'Why a level can still give way',
+      ],
+    },
+    {
+      title: 'A ceiling',
+      chart: BTC_CEILING_2025,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Price keeps turning down at about the same height. The swing highs (from Lesson 31) of 17, 22 and 28 July were 120,957.70, 120,236.80 and 119,800.00, all within 1% of each other. A price where it has turned down before is [[resistance|resistance]]: a ceiling. Each time price reaches it and turns away counts as a touch. The 14 July high, 123,260.20, was a lone peak 1.9% above the top one, so we leave it out; that day closed at 119,844.50.',
+    },
+    {
+      title: 'A floor',
+      chart: BTC_FLOOR_2025,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'The lows tell the same story from below. The swing lows of 15, 22 and 25 July were 115,735.50, 116,100.10 and 114,711.90, within about 1.2% of each other. A price where it has turned up before is [[support|support]]: a floor. Floors and ceilings are both called levels. It is not a help desk, as in Lesson 7’s fake wallet-support messages: here it means a price where price has turned up before. Held before, not promised.',
+    },
+    {
+      title: 'Which candle is it?',
+      quiz: {
+        question: 'One marked candle is a swing high at the ceiling. Which one?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        chart: BTC_WHICH_2025,
+        options: ['A (15 July)', 'B (17 July)', 'C (20 July)', 'D (25 July)'],
+        correct: 1,
+        explain:
+          'B is the 17 July candle. Its high, 120,957.70, is above the highs of the two days on each side, and it sits at the ceiling. A and D are swing lows at the floor. C is neither: a higher high (18 July) and a lower low (22 July) sit within two days of it.',
+      },
+    },
+    {
+      title: 'Think of it as a room',
+      art: 'floorCeiling',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A floor and a ceiling together make a room for price to move in. From Lesson 31, when swing highs and swing lows each stay at about the same level, price is moving sideways.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a ball bouncing in a room. The floor sends it up, the ceiling sends it down. Where it stops matching: a room’s walls never move, but a price level can give way.',
+      },
+    },
+    {
+      title: 'Why does price turn in the same place?',
+      art: 'memoryOrders',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Many traders look at the same charts and remember the same prices. Some leave [[limit orders|limit-order]] (from Lesson 13) waiting there, in the [[order book|order-book]] (from Lesson 12). Others put stops just beyond it (from Lesson 21): under a floor, over a ceiling. Studies of currency and stock markets found orders bunch up at round numbers and near such levels. That is a tendency, not a law, and those studies are not about crypto.',
+    },
+    {
+      title: 'Match: word to meaning',
+      quiz: {
+        format: 'match',
+        question: 'Match each word to its meaning.',
+        presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+        pairs: [
+          { term: 'Resistance', meaning: 'A price where it has turned down before' },
+          { term: 'Support', meaning: 'A price where it has turned up before' },
+          { term: 'Sideways', meaning: 'Price bouncing between a floor and a ceiling' },
+          { term: 'One touch', meaning: 'Too early to call it a level' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Resistance is a ceiling, support is a floor. Sideways (Lesson 31) is what price does between them. One touch is only one turn: it could be luck, so it is too early to call it a level.',
+      },
+    },
+    {
+      title: 'Finding one',
+      chart: BTC_FINDING_2025,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Start from Lesson 31’s swing highs. When two or more sit at about the same price, you have a candidate level. Each later turn is one more touch. The highs of 17 and 22 July were two touches, and 28 July made three; each was only sure two days later. On a computer, the Horizontal Line tool in the left toolbar’s Trend Lines group draws a flat line at that price, so you can see it.',
+    },
+    {
+      title: 'Math: how much room',
+      chart: BTC_ROOM_2025,
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'How much space did that room have? Take the ceiling’s top (the 17 July high, the highest of the three) and the floor’s bottom (the 25 July low). Both are candles you have seen.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Top minus bottom', sum: '120,957.70 − 114,711.90 = 6,245.80' },
+          { label: 'Divide by the bottom', sum: '6,245.80 ÷ 114,711.90 ≈ 0.0544' },
+          { label: 'As a percent', sum: '0.0544 × 100 = 5.44' },
+        ],
+        answer:
+          'The room between that floor and that ceiling was about **5.4%** of the floor’s price: the most a bounce from the floor could earn before fees. Lesson 40 plans with it.',
+      },
+    },
+    {
+      title: 'What is worth marking?',
+      quiz: {
+        format: 'pick',
+        question: 'Which three signs make a price worth marking as a level? Pick three.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        tiles: [
+          { label: 'Price turned there at least twice', icon: 'repeat', right: true },
+          { label: 'The turns sit at about the same price', icon: 'pin', right: true },
+          { label: 'The turns were swing points', icon: 'eye', right: true },
+          { label: 'One candle there, long ago', icon: 'calendar', right: false },
+          { label: 'It is a number you like', icon: 'vote', right: false },
+          { label: 'A friend says it is a level', icon: 'people', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A level is earned by turns: at least two, at about the same price, each a real swing point. One old candle is one touch, a number you like says nothing about the chart, and a friend’s word is not on the chart.',
+      },
+    },
+    {
+      title: 'A floor can give way',
+      chart: BTC_FLIP_2025,
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Then came 1 August 2025. Bitcoin closed at 113,296.40. The floor’s lowest low was 114,711.90, so the close was 1,415.50 under it, 1.23%. From Lesson 31, a close under the last swing low is a break. This floor gave way. The chart cannot say why, and it was one day, not a rule for the next.',
+    },
+    {
+      title: 'What did that close tell you?',
+      quiz: {
+        question: 'Bitcoin closed under the floor on 1 August. What does that tell you?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'Price will keep falling now',
+          'Floors never work',
+          'This floor failed this time, and nothing more',
+          'The chart must be wrong',
+        ],
+        correct: 2,
+        explain:
+          'One close under the floor says this floor failed this time. It does not say price will keep falling, and one failure does not mean floors never hold. The chart is not wrong: it recorded what happened. A level is a tendency, and a tendency can fail.',
+      },
+    },
+    {
+      title: 'Put the steps in order',
+      quiz: {
+        format: 'order',
+        question: 'Put the steps for finding a level in order.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'point' },
+        steps: [
+          'Find the swing highs (or lows) on the chart',
+          'Look for two that sit at about the same price',
+          'Draw a flat line at that price',
+          'Watch whether price turns there again',
+          'Count the new touches after your line is drawn',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'You cannot compare swing points before you find them. Only two at the same price give you a line worth drawing. The line has to exist before you can watch it, and you can only count the turns after you have watched.',
+      },
+    },
+  ],
+  // Your call, after the last card: a friend says the floor always holds
+  momentAfter: 13,
+  moment: {
+    context:
+      'Zoe’s friend Max says the floor has held three times, so it will hold a fourth. Zoe wants to buy near it.',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Buy a big amount and skip the stop, because it always holds',
+      'Buy a small amount and set a stop just under the floor first',
+      'Skip it: floors never hold',
+    ],
+    correct: 1,
+    explain:
+      'Three turns are a hint, not a law, so the floor can break. From Lesson 32, a stop just beyond a swing point lets her try the idea and survive being wrong. A big amount with no stop treats a tendency as a promise, and “never” throws away what the chart does show.',
+  },
+  checks: [],
+  notePrompt:
+    'Open any chart you know. Find two swing lows at about the same price. Write down what you would do if price closed under them.',
+  canDo: [],
+  recap: {
+    title: 'Where price keeps turning back',
+    points: [
+      {
+        text: 'A ceiling is a price where it has turned down before. A floor is where it has turned up.',
+      },
+      { text: 'Many people remember the price, and orders often wait near it.' },
+      { text: 'Two or more swing points at about the same price make a level.' },
+      { text: 'A level is a tendency: it can give way, so plan for that.' },
+    ],
+    highlight: {
+      text: 'You can now say what a floor and a ceiling are, find one, and treat it as a tendency. Next up: Lesson 38.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 38 — A level is a band, not a line (chapter 11, 2026-12-21) ──────
+// Fact-checked text note 157 (outline notes 146). Owns `price-zone`, `role-flip` and `round-number`. No Try it:
+// the practice tour `mark-a-zone` is pending. Real figures, Bybit public v5 kline, spot, daily, UTC, re-fetched
+// 2026-12-21: highs 17, 22, 28 Jul 2025 120,957.70, 120,236.80, 119,800.00 (band 1,157.70 / 119,800.00 =
+// 0.0097 = 0.97%); 14 Jul 2025 high 123,260.20 (123,260.20 - 120,957.70 = 2,302.50 = 1.90% of 120,957.70),
+// close 119,844.50; 6 Feb 2026 low exactly 60,000.00; closes 25 Jun to 1 Jul 2026 59,796.00, 60,103.90,
+// 60,023.70, 59,575.10, 60,259.60, 58,631.00, 60,027.70 (five of seven within 0.5% of 60,000); the floor zone
+// 114,711.90 to 116,100.10, 1 Aug close 113,296.40, highs 4, 5, 6 Aug 115,715.10, 115,125.30, 115,708.70, 7 Aug
+// close 117,456.70. The counts (525 swing points; 92 tests) come from the fact check's scripts, same day.
+
+const BTC_HAIR_2025: ChartScene = {
+  ...BTC_RANGE_2025,
+  markers: [
+    { date: '2025-07-17', text: '120,957.70', position: 'above' },
+    { date: '2025-07-22', text: '', position: 'above' },
+    { date: '2025-07-28', text: '119,800.00', position: 'above' },
+  ],
+  planLine: { price: 120_000, label: 'Zoe’s line' },
+  label:
+    'Bitcoin spot daily candles from 8 to 31 July 2025 with a dashed line at 120,000: the highs of 17, 22 and 28 July are 120,957.70, 120,236.80 and 119,800.00, two over the line and one under it.',
+  fallback: 'levelBand',
+};
+
+const BTC_BAND_2025: ChartScene = {
+  ...BTC_RANGE_2025,
+  markers: BTC_HAIR_2025.markers,
+  levels: [
+    { price: 120_957.7, label: 'Zone top' },
+    { price: 119_800, label: 'Zone bottom' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 8 to 31 July 2025 with two dashed lines at 120,957.70 and 119,800.00, the band that holds the highs of 17, 22 and 28 July.',
+  fallback: 'levelBand',
+};
+
+const BTC_WICK_2025: ChartScene = {
+  ...BTC_BAND_2025,
+  markers: [{ date: '2025-07-14', text: 'Wick 123,260.20', position: 'above' }],
+  label:
+    'Bitcoin spot daily candles from 8 to 31 July 2025 with the band from 119,800.00 to 120,957.70: the wick of 14 July reached 123,260.20 and the day closed at 119,844.50, inside the band.',
+};
+
+const BTC_60K_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-07-02',
+  bars: 36,
+  markers: [
+    { date: '2026-06-25', text: 'Near 60,000', position: 'below' },
+    { date: '2026-06-26', text: '', position: 'below' },
+    { date: '2026-06-27', text: '', position: 'below' },
+    { date: '2026-06-29', text: '', position: 'below' },
+    { date: '2026-07-01', text: '', position: 'below' },
+  ],
+  planLine: { price: 60_000, label: 'Round number' },
+  label:
+    'Bitcoin spot daily candles from 28 May to 2 July 2026 with a dashed line at 60,000: price fell toward it and closed near it on 25, 26, 27 and 29 June and 1 July.',
+  fallback: 'roundNumber',
+};
+
+const BTC_FLIP_FULL_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-08-08',
+  bars: 32,
+  markers: [
+    { date: '2025-08-01', text: '', position: 'below' },
+    { date: '2025-08-04', text: '', position: 'above' },
+    { date: '2025-08-05', text: '', position: 'above' },
+    { date: '2025-08-06', text: '', position: 'above' },
+    { date: '2025-08-07', text: 'Close 117,456.70', position: 'above' },
+  ],
+  levels: [
+    { price: 116_100.1, label: 'Zone top' },
+    { price: 114_711.9, label: 'Zone bottom' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 8 July to 8 August 2025 with the old floor zone from 114,711.90 to 116,100.10: price closes under it on 1 August, climbs back to it without passing 116,100.10 on 4, 5 and 6 August, then closes above it on 7 August.',
+  fallback: 'flipZone',
+};
+
+const lessonLevelBands: Lesson = {
+  id: 'lesson-level-bands',
+  number: 38,
+  title: 'A level is a band, not a line',
+  stage: 'Floors and ceilings',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Exactly 120,000?',
+      chart: BTC_HAIR_2025,
+      presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
+      text: 'Zoe studies July 2025’s Bitcoin candles from Lesson 37. She draws a thin line at 120,000 for the ceiling. Then she reads the three highs: 120,957.70 on 17 July, 120,236.80 on 22 July and 119,800.00 on 28 July. Two went over her line and one fell short. So which price is the ceiling? Is it any of them, or none?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekZones',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'Why a level is a band, not a line',
+        'How much round numbers matter',
+        'How a floor becomes a ceiling',
+        'How often a level held in our count',
+      ],
+    },
+    {
+      title: 'A band, not a line',
+      chart: BTC_BAND_2025,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Three touches, three prices. So draw the ceiling as a [[zone|price-zone]]: a band from the lowest touch to the highest, here 119,800.00 to 120,957.70. Zoe’s thin line sits inside it. A touch is price reaching the level and turning away, as in Lesson 37, and each one reaches a slightly different price. This is our rule, one of several. Other traders draw zones other ways.',
+    },
+    {
+      title: 'Math: how wide is the band',
+      chart: BTC_BAND_2025,
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Real candles again. The highest touch was 120,957.70 and the lowest 119,800.00. How wide is the band, as a share of the price?',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Width of the band', sum: '120,957.70 − 119,800.00 = 1,157.70' },
+          { label: 'As a share', sum: '1,157.70 ÷ 119,800.00 ≈ 0.0097' },
+          { label: 'As a percent', sum: '0.0097 × 100 = 0.97' },
+        ],
+        answer:
+          'The band is about **1%** of the price wide. That is why a stop (Lesson 32) sits just beyond the band, not on the line: for a buy at a floor, just under its band.',
+      },
+    },
+    {
+      title: 'Which zone holds all three?',
+      quiz: {
+        question:
+          'SunCoin (made up) has three highs: 49.60, then 50.40, then 50.10. Which zone holds all three?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'A line at 49.60',
+          'A line at 50.40',
+          'A band from 49.60 to 50.40',
+          'No zone can hold all three',
+        ],
+        correct: 2,
+        explain:
+          'The lowest high is 49.60 and the highest is 50.40, so the band between them holds all three. It is 0.80 wide. A line at either end leaves two of the highs on the same side of it, and a zone can always be drawn around touches that differ a little.',
+      },
+    },
+    {
+      title: 'Wicks cross, closes decide',
+      chart: BTC_WICK_2025,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 30, a wick shows where price went and came back. Look back at 14 July 2025, the peak from Lesson 37: Bitcoin reached 123,260.20, 1.9% over the band’s top. But the day closed at 119,844.50, inside it. In Lesson 32 a wick under a line was no break; a close was. So our rule: a level breaks only when a day closes beyond its zone. A wick can cross it without breaking it.',
+    },
+    {
+      title: 'Round numbers: one striking case',
+      chart: BTC_60K_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Traders watch round prices, so a [[round number|round-number]] like 60,000 may draw orders to it. Research on currency markets found orders do bunch at round prices; crypto is untested here. Here is a striking case. From 25 June to 1 July 2026, five of seven daily closes sat within 0.5% of it. We picked this case because it looked striking. The next card checks it.',
+    },
+    {
+      title: 'We counted: round numbers',
+      art: 'countBarsRound',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'One case can mislead, so we counted. Bitcoin had 525 swing points at prices above 20,000 between July 2021 and 20 December 2026. 12.2% sat within 50 of a multiple of 1,000. Luck alone gives about 10%: grids moved off the round numbers gave 7% to 12%. 9.9% sat within 250 of a multiple of 5,000. Gaps that small are weak evidence, and 12.2% is just above the luck range. A reason to look, not a rule.',
+    },
+    {
+      title: 'What does the count say?',
+      quiz: {
+        question: 'In our count, how often did swing points land near round numbers?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'Always, so round numbers always hold',
+          'About as often as luck gives',
+          'Far less often than luck gives',
+        ],
+        correct: 1,
+        explain:
+          '12.2% against the 10.0% luck gives, and 9.9% against 10.0%, are close enough that luck explains them. Grids moved off the round numbers gave between 7% and 12%. So watching round prices is fine, but the count shows no rule. The 60,000 case was one case we picked because it looked striking.',
+      },
+    },
+    {
+      title: 'A floor becomes a ceiling',
+      chart: BTC_FLIP_FULL_2025,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'When a level breaks, it may switch jobs: a [[flip|role-flip]]. Bitcoin’s floor zone, 114,711.90 to 116,100.10, closed under on 1 August 2025. On 4, 5 and 6 August price climbed back into it, but no high passed 116,100.10: a ceiling for three days. On 7 August a close of 117,456.70 ended it. One case, seen in hindsight (Lesson 15).',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as one slab: the floor above is the ceiling below. Unlike a slab, a level can fade.',
+      },
+    },
+    {
+      title: 'Match: description to name',
+      quiz: {
+        format: 'match',
+        question: 'Match each description to its name.',
+        presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+        pairs: [
+          { term: 'Zone', meaning: 'A band around three highs' },
+          { term: 'Round number', meaning: 'A price like 60,000.00' },
+          { term: 'Flip', meaning: 'A broken floor that now acts as a ceiling' },
+          { term: 'Too early to call', meaning: 'A single touch' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A zone is a band around the touches. A round number is a price people like to name. A flip is a broken level switching jobs. One touch is only one turn, so from Lesson 37 it is too early to call it a level.',
+      },
+    },
+    {
+      title: 'Draw a zone, in order',
+      quiz: {
+        format: 'order',
+        question: 'Put the steps for drawing a zone in order.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        steps: [
+          'List the prices of every touch',
+          'Find the lowest and the highest of them',
+          'Draw the band between those two',
+          'Watch where each day closes',
+          'Call it broken only after a close beyond the band',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'You need the touches before you can find the lowest and highest. The band comes from those two prices. Only a drawn band can be watched, and by our rule a close, not a wick, decides whether it broke (Lesson 32: a wick is no break).',
+      },
+    },
+    {
+      title: 'We counted: did the level hold?',
+      art: 'countBarsHold',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'We counted 92 times price came back to a level with three or more touches (Bitcoin, Solana, Chainlink, 2021 to 2026). Three days on, 53% had no close beyond it; five days on, 37%. At ordinary prices 3% above and below each level, with no turn marked: 52% and 44%. So levels held about as often as ordinary prices. Small sample. A level is a place to look and plan from, not a promise (Lessons 39 and 40).',
+    },
+  ],
+  // Your call, after the last card: "it must bounce at exactly 60.00"
+  momentAfter: 12,
+  moment: {
+    context:
+      'SunCoin (made up) has fallen toward 60.00, and its zone runs from 59.50 to 60.50. Zoe’s friend Max says: “It is a round number, so it must bounce at exactly 60.00.” Zoe could buy at 60.00 with a stop at 59.90.',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Treat 60.00 as a place to watch, with a small size and a stop beyond the zone',
+      'Buy at 60.00 with the stop at 59.90, because round numbers must hold',
+      'Skip it, because round numbers never matter',
+    ],
+    correct: 0,
+    explain:
+      'Our counts found swing points near round numbers about as often as luck gives, and levels holding about as often as spots 3% away, so 60.00 is a place to watch, not a promise. A stop at 59.90 sits inside that zone, only 0.17% from 60.00, and Bitcoin’s 14 July peak went 1.9% over the band’s top. “Never matter” throws away that people do watch round prices.',
+  },
+  checks: [],
+  notePrompt: 'In your own words: why is a level a band and not a line?',
+  canDo: [],
+  recap: {
+    title: 'A level is a band, not a line',
+    points: [
+      { text: 'Draw a level as a band, from its lowest touch to its highest.' },
+      { text: 'A wick can cross a band. A close decides.' },
+      {
+        text: 'Round numbers get watched, but turns near them showed up about as often as luck gives.',
+      },
+      { text: 'A broken floor can become a ceiling for a while.' },
+      { text: 'In our count, levels held about as often as ordinary prices: a place to look.' },
+    ],
+    highlight: {
+      text: 'You can now draw a level as a band and say what a break needs. Next up: Lesson 39.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 39 — Through the level, or back again? (chapter 11, 2026-12-21) ──────
+// Fact-checked text note 158 (outline notes 146). Owns `breakout`, `false-breakout` and `retest`. No practice
+// (a "mark the break" tour is not built: practice tour pending), so no Try it. Real figures, Bybit public v5
+// kline, spot, daily, UTC, re-fetched 2026-12-21: the zone 119,800.00 to 120,957.70 (Lesson 38); closes 12 Aug
+// 2025 120,146.40 (0.122% over 120,000, the first close at or above 120,000 in our data, which starts 5 Jul
+// 2021), 13 Aug 123,319.00 (2,361.30 over the top, / 120,957.70 = 0.019522 = 1.95%), 14 Aug 118,292.80
+// (-2,664.90 against the top; against the 13 Aug close -5,026.20, / 123,319.00 = -4.08%), 19 Aug 112,871.80
+// (-8.47% against 13 Aug). Solana spot: highs 3, 6, 11 Sep 2026 105.92, 107.37, 105.78; 18 Sep close 112.74
+// (5.37 over, 5.00%), 20 Sep low 107.42 (0.05 over the top) close 111.17, 21 Sep close 118.92. Volumes over the
+// mean of the five days before: SOL 18 Sep 1,208,858 / 464,450.8 = 2.60x; BTC 13 Aug 9,927.5 / 6,993.9 = 1.42x.
+// The counts (95 breakouts, 45 false; 25 of 40 under 1% beyond, 20 of 55 the rest; volume 19 of 53, 17 of 27,
+// 9 of 15) come from the fact check's script (`cnt.py`, same day); the p-values stay in the notes. The SOL scene
+// starts 31 Aug (its highs then are under the ceiling's top), so Lesson 40 can share it.
+
+const BTC_FAKE_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-08-12',
+  bars: 16,
+  markers: [{ date: '2025-08-12', text: 'Close 120,146.40', position: 'above' }],
+  planLine: { price: 120_000, label: 'Zoe’s line' },
+  label:
+    'Bitcoin spot daily candles from 28 July to 12 August 2025, the last one closing just above a line at 120,000.',
+  fallback: 'closeAbove',
+};
+
+const BTC_ZONE_TOP_2025: ChartScene = {
+  ...BTC_FAKE_2025,
+  planLine: { price: 120_957.7, label: 'Top of the zone' },
+  label:
+    'Bitcoin spot daily candles from 28 July to 12 August 2025, the last one closing just above 120,000 and still under 120,957.70, the top of the zone.',
+};
+
+const BTC_FALSE_2025: ChartScene = {
+  ...BTC_ZONE_TOP_2025,
+  end: '2025-08-14',
+  bars: 18,
+  markers: [
+    { date: '2025-08-13', text: 'Close 123,319.00', position: 'above' },
+    { date: '2025-08-14', text: 'Close 118,292.80', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 28 July to 14 August 2025: a close above the ceiling on 13 August, then a close back under it on 14 August.',
+  fallback: 'breakBack',
+};
+
+const BTC_BUY_2025: ChartScene = {
+  ...BTC_ZONE_TOP_2025,
+  end: '2025-08-22',
+  bars: 26,
+  markers: [],
+  freezeAt: '2025-08-13',
+  label:
+    'Bitcoin spot daily candles from 28 July to 13 August 2025 under a dashed line at 120,957.70, the top of the zone, the last day closing above it; once answered, on to 22 August.',
+  fallback: 'breakBack',
+};
+
+const BTC_SELL_2025: ChartScene = { ...BTC_BUY_2025, freezeAt: '2025-08-14' };
+
+const SOL_RETEST_2026: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2026-09-21',
+  bars: 22,
+  markers: [
+    { date: '2026-09-18', text: 'Close 112.74', position: 'above' },
+    { date: '2026-09-20', text: 'Retest', position: 'below' },
+    { date: '2026-09-21', text: '', position: 'above' },
+  ],
+  planLine: { price: 107.37, label: 'Top of the zone' },
+  label:
+    'Solana spot daily candles from 31 August to 21 September 2026: a close above a ceiling on 18 September, a return to it on 20 September, then a higher close.',
+  fallback: 'breakRetest',
+};
+
+const lessonBreakouts: Lesson = {
+  id: 'lesson-breakouts',
+  number: 39,
+  title: 'Through the level, or back again?',
+  stage: 'Floors and ceilings',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'A close above the line',
+      chart: BTC_FAKE_2025,
+      presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
+      text: 'On 12 August 2025, Bitcoin’s daily candle closed at 120,146.40 on Bybit’s spot market. Zoe’s line from Lesson 38 sat at 120,000. It was the first daily close above 120,000 in our data, which starts in 2021. Her phone fills with messages saying “It’s through!” Is it? And how could she tell a real break from a fake one before she puts money in?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekBreakouts',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What counts as a break through a level',
+        'What a false break is',
+        'How often breaks failed in our count',
+        'What a retest shows',
+      ],
+    },
+    {
+      title: 'What counts as a break',
+      chart: BTC_ZONE_TOP_2025,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 38, the ceiling is a zone: 119,800.00 to 120,957.70. A [[breakout|breakout]] is a close beyond the zone, not a wick poking out of it. The 12 August close was only 0.12% over Zoe’s line and still inside the zone, so it is not a break yet. Through the bottom of a floor zone, the same idea is called a breakdown.',
+    },
+    {
+      title: 'Why a break can run',
+      art: 'stopsBeyond',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Why can a price run once through? Many traders park a stop just beyond a level (Lesson 21: a stop is a trigger). Above a ceiling, the stops waiting are buys: a short seller’s way out. When price reaches them, they trigger and buy at market. That pushes price further up, which can trigger the next ones: a loop like Lesson 20’s. A study of currency orders found stops bunched beyond round numbers. Not crypto, and a tendency.',
+    },
+    {
+      title: 'Which day is a break?',
+      quiz: {
+        context:
+          'SunCoin is made up. Its ceiling line sits at 40.00 and its zone runs from 39.60 to 40.40.',
+        question: 'Which of these days is a break?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'A wick to 41.20 that closes at 39.90',
+          'A close at 40.30',
+          'A close at 40.90',
+          'A high of 41.00 that closes at 40.10',
+        ],
+        correct: 2,
+        explain:
+          'A break needs a close beyond the zone’s top, 40.40. Only 40.90 is over it. The wick to 41.20 and the high of 41.00 went out and closed back inside. The close at 40.30 passed the 40.00 line but is still inside the zone.',
+      },
+    },
+    {
+      title: 'Through the door, and back',
+      chart: BTC_FALSE_2025,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'On 13 August the close was 123,319.00, a break. On 14 August it was 118,292.80, back under the whole zone. A break that closes back under the top (for a floor, back over the bottom) within three days is a [[false breakout|false-breakout]], in our rule.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a swing door: you push through, and it can swing back before you are clear. It stops matching here: a door has a spring, and a price has none.',
+      },
+    },
+    {
+      title: 'Math: how far, and back',
+      chart: BTC_FALSE_2025,
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Let’s do the math: how far over the top was the 13 August close, and how far back was the next one?',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Beyond the top', sum: '123,319.00 − 120,957.70 = 2,361.30' },
+          { label: 'As a share', sum: '2,361.30 ÷ 120,957.70 ≈ 0.0195' },
+          { label: 'As a percent', sum: '0.0195 × 100 ≈ 1.95' },
+          { label: 'Next close vs the top', sum: '118,292.80 − 120,957.70 = −2,664.90' },
+        ],
+        answer:
+          'The 13 August close was about **1.95%** over the top. The next close was 2,664.90 back under it.',
+      },
+    },
+    {
+      title: 'Buy or sell: 13 August',
+      quiz: {
+        format: 'buy-sell',
+        plan: 'Your plan: buy on the first close above 120,957.70, the top of the zone. Today, 13 August, closed at 123,319.00.',
+        question: 'What does your plan say to do?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: ['Buy', 'Sell'],
+        correct: 0,
+        explain:
+          'The plan said buy on a close above 120,957.70, and today closed 2,361.30 above it. You do not have to guess what happens next: the rule was written before today, and it says buy. Nothing here says the break will hold.',
+        chart: BTC_BUY_2025,
+      },
+    },
+    {
+      title: 'Buy or sell: 14 August',
+      quiz: {
+        format: 'buy-sell',
+        plan: 'You bought at about 123,319.00 by that plan. Your plan: sell if a later close is back under 120,957.70, a rule on the close, not a stop that fires on a touch. Today, 14 August, closed at 118,292.80.',
+        question: 'What does your plan say to do?',
+        presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+        options: ['Buy', 'Sell'],
+        correct: 1,
+        explain:
+          'Today closed 2,664.90 under 120,957.70, so the plan says sell. That is a loss of about 5,026.20 a coin, 4.1%, before fees. A rule can be wrong and still do its job: it sets how far a loss may run. On 19 August the close was 112,871.80, 8.5% under 13 August’s. That is hindsight (Lesson 15): on the day, nobody knew.',
+        chart: BTC_SELL_2025,
+      },
+    },
+    {
+      title: 'We counted: breakouts',
+      art: 'countBarsBreak',
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'We counted breakouts on Bitcoin, Solana and Chainlink daily candles since 2021. A level here is three or more turns at about the same price. False: a close back under the top within three days. Of 95 breakouts, 45 were false (47%). Of the 40 that closed under 1% beyond the level, 25 were (63%). Of the other 55, 20 were (36%). We tried several cuts, so a gap this size can be luck. Our recipe, overlapping days.',
+    },
+    {
+      title: 'The retest',
+      chart: SOL_RETEST_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'After a spike in late August, Solana’s highs on 3, 6 and 11 September 2026 made a ceiling zone, 105.78 to 107.37. On 18 September it closed at 112.74, 5.00% over the top. On 20 September it came back down to the old level: low 107.42, only 0.05 over the top, close 111.17. A [[retest|retest]] is a return to the old level to see if it holds. This one held, and 21 September closed at 118.92. Another can fail.',
+    },
+    {
+      title: 'A loud candle: one input',
+      art: 'volumeBreaks',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'From Lesson 36, [[relative volume|relative-volume]] sets a day against the five days before. Solana’s break traded 2.60 times its usual, Bitcoin’s false break 1.42 times. In our count, breaks at 1.5 times or more were false 19 of 53 times (36%); all the rest, 26 of 42 (62%). Louder breaks failed less often, but the sample is small and a gap this size can be luck. Like the size of the close, volume is a clue, one input.',
+    },
+    {
+      title: 'Which signs make a break more believable?',
+      quiz: {
+        format: 'pick',
+        question: 'Which three signs make a break more believable? Pick three.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        tiles: [
+          { label: 'A close well beyond the zone', icon: 'pin', right: true },
+          { label: 'Later closes stayed beyond', icon: 'repeat', right: true },
+          { label: 'A retest held the old level', icon: 'link', right: true },
+          { label: 'A wick went through', icon: 'lightning', right: false },
+          { label: 'A friend is sure', icon: 'people', right: false },
+          { label: 'The volume bar is green', icon: 'pie', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A close well beyond the zone, later closes that stay beyond and a retest that holds can all be read on the chart. In our count, closes under 1% beyond failed more often (25 of 40 against 20 of 55): a clue, not proof. A wick is not a close. A friend’s certainty is not evidence. A bar’s colour copies its candle (Lesson 36), so green says nothing about the next day.',
+      },
+    },
+    {
+      title: 'Handle a break, in order',
+      quiz: {
+        format: 'order',
+        question: 'Put the steps in order for handling a break.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        steps: [
+          'Write your rule before the break',
+          'Wait for a close beyond the zone',
+          'Put the stop just back inside the zone',
+          'Size the trade from that stop distance',
+          'Place the order, only if your rule says go',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The rule comes first (Lesson 32: choose it before). The close is the trigger. The stop and the size need an entry price, which exists only after the close. The stop comes first of the two, because its distance sets the size (Lesson 17); just under the zone’s top is the plan’s rule. A stop fires when the price touches it, a close rule only at the day’s end, so a retest wick can trigger a stop: that is its cost. The order is last, and only if the rule says go.',
+      },
+    },
+  ],
+  // Your call, after the last card: a thin Sunday break and a friend who says buy everything
+  momentAfter: 13,
+  moment: {
+    context:
+      'SunCoin is made up. The top of its ceiling zone is 52.00. On a quiet Sunday it closes at 52.16, 0.3% over the top. A friend texts: “It broke out! Buy everything now.”',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Buy with all her money at once, before it runs away',
+      'Wait for later closes beyond the zone, put the stop back inside it, and size small from that distance',
+      'Sell short, because a Sunday break always fails',
+    ],
+    correct: 1,
+    explain:
+      'A close 0.3% over is a thin break, on a day when fewer people trade (Lesson 19). It is a clue, not proof. Waiting costs part of the move, and it buys a clearer sign (Lesson 32). Buying all at once with no stop treats a clue as a promise. “Always fails” turns a tendency into a law: in our count small breaks failed more often, not always.',
+  },
+  checks: [],
+  notePrompt:
+    'Open a daily chart and find a ceiling that price closed above. Did it close back under the top within three days? Write the rule you would have used.',
+  canDo: [],
+  recap: {
+    title: 'A break is a clue, not a promise',
+    points: [
+      { text: 'A break is a close beyond the zone, not a wick poking out.' },
+      { text: 'A false breakout closes back under the top, within three days in our rule.' },
+      { text: 'In our count, many breaks closed back under the top, so a break is a clue.' },
+      { text: 'A retest is a return to the old level: it holds or it does not.' },
+    ],
+    highlight: {
+      text: 'You can now say what counts as a break, and why the plan comes before it. Next up: a plan built on a level (Lesson 40).',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 40 — A plan built on a level (chapter 11, 2026-12-21) ──────
+// Fact-checked text note 159 (outline notes 146). Adds no new term. No practice (a "plan on a level" tour is not
+// built: practice tour pending), so no Try it. Real figures, Bybit public v5 kline, spot, daily, UTC, re-fetched
+// 2026-12-21: floor zone 114,711.90 to 116,100.10 and ceiling zone 119,800.00 to 120,957.70 (Lesson 37's swing
+// points); 21 Jul close 117,373.80; the plan 116,000.00 / 114,500.00 / 119,500.00 filled 15, 25 and 30 Jul (+3,500.00,
+// +3,500.00, -1,500.00 a coin, stop hit 1 Aug); Solana ceiling top 107.37, 18 Sep close 112.74, 20 Sep low 107.42 and
+// close 111.17, 21 Sep close 118.92; Bitcoin 13 Dec 2022 close 17,778.49 (2.08% over 17,415.91, 2.40x the five days
+// before, back inside 15 Dec) and 8 Jan 2023 close 17,126.05 (0.42% over 17,054.50, 0.68x, 14 Jan 20,949.31, +22.3%).
+// The Solana scene starts 31 Aug (28 and 30 Aug had highs over 107.37), as in Lesson 39.
+
+const BTC_TWO_ZONES_2025: ChartScene = {
+  ...BTC_RANGE_2025,
+  markers: [{ date: '2025-07-21', text: 'Close 117,373.80', position: 'below' }],
+  levels: [
+    { price: 120_957.7, label: 'Ceiling top' },
+    { price: 119_800, label: 'Ceiling bottom' },
+    { price: 116_100.1, label: 'Floor top' },
+    { price: 114_711.9, label: 'Floor bottom' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 8 to 31 July 2025 with a floor zone from 114,711.90 to 116,100.10 and a ceiling zone from 119,800.00 to 120,957.70, the last July days closing in the open space between them.',
+  fallback: 'levelTrade',
+};
+
+const BTC_PLAN_2025: ChartScene = {
+  ...BTC_TWO_ZONES_2025,
+  end: '2025-08-02',
+  bars: 26,
+  markers: [
+    { date: '2025-07-15', text: '1st', position: 'below' },
+    { date: '2025-07-25', text: '2nd', position: 'below' },
+    { date: '2025-07-30', text: '3rd', position: 'below' },
+    { date: '2025-08-01', text: 'Stop', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 8 July to 2 August 2025 with the floor zone and the ceiling zone, three fills of a limit buy near 116,000 on 15, 25 and 30 July, and the stop hit on 1 August as price fell under the floor.',
+};
+
+const SOL_BREAK_2026: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2026-09-27',
+  bars: 28,
+  markers: [{ date: '2026-09-18', text: 'Close 112.74', position: 'above' }],
+  freezeAt: '2026-09-18',
+  planLine: { price: 107.37, label: 'Old ceiling top' },
+  label:
+    'Solana spot daily candles from 31 August to 18 September 2026 under a dashed line at 107.37, the last day closing above it; once answered, on to 27 September.',
+  fallback: 'breakRetest',
+};
+
+const SOL_RETEST_PLAN_2026: ChartScene = {
+  ...SOL_BREAK_2026,
+  markers: [
+    { date: '2026-09-18', text: 'Close 112.74', position: 'above' },
+    { date: '2026-09-20', text: 'Low 107.42', position: 'below' },
+  ],
+  freezeAt: '2026-09-20',
+  label:
+    'Solana spot daily candles from 31 August to 20 September 2026 over a dashed line at 107.37: a close above it on 18 September, then a low of 107.42 on 20 September; once answered, on to 27 September.',
+};
+
+const BTC_DEC_2022: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2022-12-17',
+  bars: 17,
+  markers: [{ date: '2022-12-13', text: '', position: 'above' }],
+  planLine: { price: 17_415.91, label: 'Ceiling top' },
+  label:
+    'Bitcoin daily candles, 1 to 17 December 2022: a close over a ceiling at 17,415.91, back under it two days later.',
+  fallback: 'breakBack',
+  beside: {
+    symbol: 'BTCUSDT',
+    category: 'spot',
+    end: '2023-01-14',
+    bars: 28,
+    markers: [{ date: '2023-01-08', text: '', position: 'above' }],
+    planLine: { price: 17_054.5, label: 'Ceiling top' },
+    label:
+      'Bitcoin daily candles, 18 December 2022 to 14 January 2023: a close just over a ceiling at 17,054.50, then a climb.',
+    fallback: 'closeAbove',
+  },
+};
+
+const lessonLevelPlan: Lesson = {
+  id: 'lesson-level-plan',
+  number: 40,
+  title: 'A plan built on a level',
+  stage: 'Floors and ceilings',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Between the two zones',
+      chart: BTC_TWO_ZONES_2025,
+      presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
+      text: 'Three weeks of Bitcoin, with two zones drawn on them: a floor near 115,000 and a ceiling near 120,000. On 21 July 2025 the price closed at 117,373.80, in the open space between them. A friend texts Zoe: “Buy now, it looks cheap!” She is tempted. Before she clicks, the zones can answer one question: is this a good place to buy, or only a crowded one?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekLevelPlan',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'Two plans for one level',
+        'Where the stop goes',
+        'Where the target goes',
+        'Why the middle of the room is a poor place',
+      ],
+    },
+    {
+      title: 'Two plans for one level',
+      art: 'levelTrade',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A level is a place to look; a plan says what you do there, chosen before, as in Lesson 28. A bounce plan: buy near the floor and aim for the ceiling. A break plan, from Lesson 39: wait for a close beyond the ceiling and buy then, with the stop back inside the zone. Use one plan for each sum you set aside, never both on the same coins. Start with the bounce plan: its stop is close.',
+    },
+    {
+      title: 'Build the bounce plan',
+      art: 'levelTrade',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Three prices, all read off the zones. Entry: a limit order (Lesson 13) just under the floor zone’s top, 116,000.00. Stop: just under the zone’s bottom, 114,500.00; from Lesson 32, a stop sits just beyond the level, and on Spot it goes in the Exits section (Lesson 21). Target: just under the ceiling zone’s bottom, 119,500.00 (Lesson 22). A turn can come a little early, so the target sits just short.',
+    },
+    {
+      title: 'Match: job to place',
+      quiz: {
+        format: 'match',
+        question: 'Match each part of the bounce plan to its place.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        pairs: [
+          { term: 'Entry', meaning: 'A limit buy near the floor' },
+          { term: 'Stop', meaning: 'Just beyond the zone’s far edge' },
+          { term: 'Target', meaning: 'Just short of the next ceiling' },
+          { term: 'Price in the middle of the room', meaning: 'Wait for a better price, or skip' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The entry waits near the floor, where the stop can sit close. The stop goes just beyond the zone’s far edge, so a dip into the zone does not fire it and a real break does. The target sits just short of the ceiling zone, because a turn can come a little early. In the middle, the stop is far and the target near: the next card puts numbers on that.',
+      },
+    },
+    {
+      title: 'Math: floor against middle',
+      art: 'rewardRisk',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      text: 'Same chart, same stop, same target. Only the entry changes: 116,000.00 at the floor, 117,500.00 about where 21 July closed. Stop 114,500.00, target 119,500.00. Fees (0.1% each way on Spot) and a worse fill are left out.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Risk at the floor', sum: '116,000.00 − 114,500.00 = 1,500.00' },
+          { label: 'Reward at the floor', sum: '119,500.00 − 116,000.00 = 3,500.00' },
+          { label: 'Reward ÷ risk, floor', sum: '3,500.00 ÷ 1,500.00 ≈ 2.33' },
+          { label: 'Risk in the middle', sum: '117,500.00 − 114,500.00 = 3,000.00' },
+          { label: 'Reward in the middle', sum: '119,500.00 − 117,500.00 = 2,000.00' },
+          { label: 'Reward ÷ risk, middle', sum: '2,000.00 ÷ 3,000.00 ≈ 0.67' },
+        ],
+        answer:
+          '**2.33 to 1** at the floor, **0.67 to 1** in the middle: same chart, same stop, same target.',
+      },
+    },
+    {
+      title: 'Where would you rather buy?',
+      quiz: {
+        context:
+          'Made-up SunCoin has a floor zone of 39.00 to 40.00 and a ceiling zone of 49.00 to 50.00. Your plan: stop 38.50, target 48.50.',
+        question: 'Where do you want to enter?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          '44.50, in the middle of the room',
+          '48.00, near the ceiling',
+          '40.00, with a limit order at the top of the floor zone',
+          'It makes no difference, because the stop and target are the same',
+        ],
+        correct: 2,
+        explain:
+          'At 40.00 the risk is 1.50 and the reward 8.50, about 5.7 to 1. At 44.50 the risk is 6.00 and the reward 4.00, 0.67 to 1. At 48.00 the risk is 9.50 for a reward of 0.50. The stop and target stay put, but the entry sets how far each one is. A good ratio is not a promise that the floor holds.',
+      },
+    },
+    {
+      title: 'The same plan on three real days',
+      chart: BTC_PLAN_2025,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'With [[hindsight|hindsight]], from Lesson 15. The plan: limit buy 116,000.00, stop 114,500.00, target 119,500.00, for one whole Bitcoin. Three fills: not a test. 15 July: filled, target reached by 16 July, +3,500.00. 25 July: filled, target reached 27 July, +3,500.00. 30 July: filled, stop hit 1 August, −1,500.00. Per coin, before fees. The first two fills came before both zones could be drawn. The third came on the day the second zone was confirmed, and it lost.',
+    },
+    {
+      title: 'A level that slopes',
+      art: 'slopingFloor',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 32, a [[trend line|trend-line]] joins swing lows; the Trend Line tool in the left toolbar draws one. A rising line works like a floor that climbs, with the same cautions: a tendency, a zone and not a thin line, and a close under it is a warning. More on trends later.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as the floor of a rising elevator. It stops matching here: that floor is solid, and a price can fall straight through.',
+      },
+    },
+    {
+      title: 'What is 107.37 now?',
+      quiz: {
+        question:
+          'Solana’s ceiling zone reached its top at 107.37. On 18 September 2026 the day closed at 112.74, above it. What can 107.37 be now?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        options: [
+          'A floor, for a while',
+          'Still only a ceiling',
+          'A floor that cannot fail',
+          'Nothing: a broken level is gone',
+        ],
+        correct: 0,
+        explain:
+          'From Lesson 38, a ceiling that price has closed above can act as a floor, for a while: that is a flip. It can also fail. “Still only a ceiling” ignores the close above it, “cannot fail” turns a tendency into a law, and “gone” ignores that traders still look at the old price.',
+        chart: SOL_BREAK_2026,
+      },
+    },
+    {
+      title: 'Buy or sell: the retest',
+      quiz: {
+        format: 'buy-sell',
+        plan: 'Your plan: buy when a day’s low comes within 1% of the old ceiling’s top and it still closes above 107.37. Sell (close your coins) if a close is back under it. Today, 20 September, the low was 107.42 and the close 111.17.',
+        question: 'What does the plan say?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: ['Buy', 'Sell'],
+        correct: 0,
+        explain:
+          'The low of 107.42 came back to within 0.05 of the old top, 107.37: a retest, from Lesson 39. The day then closed above it, at 111.17, so the plan says buy and keeps the sell rule for a close back under 107.37. What happened next: 21 September closed at 118.92, 7.0% above that day’s close. The plan does not depend on it, and another retest can fail. No plan promises this.',
+        chart: SOL_RETEST_PLAN_2026,
+      },
+    },
+    {
+      title: 'Two breaks, two endings',
+      chart: BTC_DEC_2022,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'One pair, picked after the fact: not a test. Left, 13 December 2022: a close 2.08% over the top, on 2.40 times its usual volume, back under the top two days later. Right, 8 January 2023: a close only 0.42% over, on 0.68 times, then 22.3% higher in six days. Lesson 39’s count found small margins failed more often; this pair went the other way. Neither ending could be read in advance: a stop and a small size protect you.',
+    },
+    {
+      title: 'Put the plan together',
+      quiz: {
+        format: 'order',
+        question: 'Drag the five steps of a level plan into the order you do them.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        steps: [
+          'Find the level',
+          'Draw it as a zone',
+          'Pick bounce or break',
+          'Write entry, stop, target and size',
+          'Check reward against risk',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The zone comes first, because every price of the plan is read off its edges. The choice of bounce or break comes before the prices, since each plan has its own entry. Size comes from the stop distance (Lesson 17), so it follows the stop. The reward against risk check needs all three prices, so it is last, and the order button comes only after it (Lesson 28).',
+      },
+    },
+  ],
+  // Your call, after the last card: a level with a ceiling just above it
+  momentAfter: 12,
+  moment: {
+    context:
+      'Made-up SunCoin sits at its floor zone, 39.00 to 40.00. Zoe would buy at 40.00 with a stop at 38.50. But an old ceiling sits at 41.50, just above, so her target can only be 41.50. The risk is 1.50 and the reward is 1.50. A friend says: “It always bounces here, buy.”',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Buy anyway, because the floor is right there',
+      'Wait for a better price, or skip this one',
+      'Widen the stop to 36.00 so it feels safer',
+    ],
+    correct: 1,
+    explain:
+      'At 1 to 1 she has to win half the time just to break even, before fees, and more than half once fees count. Waiting for a price closer to the floor, or skipping, keeps the plan honest; skipping is a choice, not a failure. Widening the stop to 36.00 makes the risk 4.00 against a reward of 1.50, worse than before, and “always” is a feeling, not a count.',
+  },
+  checks: [],
+  notePrompt:
+    'Open any chart. Mark a floor and a ceiling as zones, then write an entry, a stop and a target for a bounce. What is the reward against risk?',
+  canDo: [],
+  recap: {
+    title: 'A plan built on a level',
+    points: [
+      { text: 'A bounce plan reads its entry, stop and target off the zones.' },
+      { text: 'Check reward against risk before the click.' },
+      { text: 'The middle of the room is a poor place to buy.' },
+      { text: 'A break is a clue, not a sure sign.' },
+    ],
+    highlight: {
+      text: 'You can now build a plan from a floor and a ceiling and say where not to buy. Next up: the checkpoint on floors and ceilings.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -10074,6 +11275,10 @@ export const LESSONS: readonly Lesson[] = [
   lessonHammerStar,
   lessonEngulfing,
   lessonVolumeCheck,
+  lessonFloorsCeilings,
+  lessonLevelBands,
+  lessonBreakouts,
+  lessonLevelPlan,
 ];
 
 export function getLesson(id: LessonId): Lesson {

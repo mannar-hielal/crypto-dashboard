@@ -158,6 +158,19 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 11,
+    title: 'Floors and ceilings',
+    tone: 'green',
+    stops: [
+      { kind: 'lesson', title: 'Where price keeps turning back' },
+      { kind: 'lesson', title: 'A level is a band, not a line' },
+      { kind: 'lesson', title: 'Through the level, or back again?' },
+      { kind: 'lesson', title: 'A plan built on a level' },
+      { kind: 'checkpoint', title: 'Checkpoint: floors and ceilings' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────

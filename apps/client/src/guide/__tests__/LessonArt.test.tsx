@@ -246,6 +246,25 @@ const ARTS: LessonArtId[] = [
   'countBarsVolume',
   'venueBars',
   'symbolBarStat',
+  'peekFloors',
+  'floorCeiling',
+  'memoryOrders',
+  'peekZones',
+  'levelBand',
+  'roundNumber',
+  'flipZone',
+  'countBarsRound',
+  'countBarsHold',
+  'peekBreakouts',
+  'closeAbove',
+  'breakBack',
+  'breakRetest',
+  'stopsBeyond',
+  'countBarsBreak',
+  'volumeBreaks',
+  'peekLevelPlan',
+  'levelTrade',
+  'slopingFloor',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -474,6 +493,25 @@ const TELLING: LessonArtId[] = [
   'countBarsVolume',
   'venueBars',
   'symbolBarStat',
+  'peekFloors',
+  'floorCeiling',
+  'memoryOrders',
+  'peekZones',
+  'levelBand',
+  'roundNumber',
+  'flipZone',
+  'countBarsRound',
+  'countBarsHold',
+  'peekBreakouts',
+  'closeAbove',
+  'breakBack',
+  'breakRetest',
+  'stopsBeyond',
+  'countBarsBreak',
+  'volumeBreaks',
+  'peekLevelPlan',
+  'levelTrade',
+  'slopingFloor',
 ];
 
 describe('the guides', () => {
@@ -687,6 +725,9 @@ describe('LessonArt', () => {
       'peekHammer',
       'peekEngulf',
       'peekVolume',
+      'peekFloors',
+      'peekZones',
+      'peekBreakouts',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -957,6 +998,33 @@ describe('LessonArt', () => {
       /one coin, three volumes.*Exchange A.*Exchange B.*Exchange C.*made up/
     );
     expect(words('symbolBarStat')).toMatch(/Volume \(base\).*12,345.*a sum for the candles loaded/);
+    // Lesson 37: a price between a floor and a ceiling, the orders that wait at a remembered price
+    expect(words('floorCeiling')).toMatch(/ceiling.*floor.*bounces, but a level can break/);
+    expect(words('memoryOrders')).toMatch(/orders.*that price.*orders often wait near it/);
+    // Lesson 38: a band, a round number, a flipped floor and the two counts
+    expect(words('levelBand')).toMatch(/zone.*a band, not a line/);
+    expect(words('roundNumber')).toMatch(/round number.*price near a round number/);
+    expect(words('flipZone')).toMatch(/old floor.*a floor can turn into a ceiling/);
+    expect(words('countBarsRound')).toMatch(/12\.2%.*9\.9%.*what luck gives, 10\.0%/);
+    expect(words('countBarsHold')).toMatch(/53%.*52%.*37%.*44%.*a small, overlapping sample/);
+    // Lesson 39: a close over the line, through and back, a retest, stops past a level and our two counts
+    expect(words('closeAbove')).toMatch(/close.*ceiling.*a close beyond the line/);
+    expect(words('breakBack')).toMatch(/through.*back under.*through, then back under/);
+    expect(words('breakRetest')).toMatch(/retest.*a return to the old level/);
+    expect(words('stopsBeyond')).toMatch(/stop.*made up: stops wait past a level/);
+    expect(words('countBarsBreak')).toMatch(
+      /25 of 40 false.*under 1% beyond.*20 of 55 false.*1% or more beyond.*All: 45 of 95 \(47%\).*our recipe: small, overlapping/
+    );
+    expect(words('volumeBreaks')).toMatch(
+      /2\.60x.*Solana.*1\.42x.*Bitcoin.*usual: 1x.*the five days before/
+    );
+    expect(words('peekLevelPlan')).toMatch(
+      /Bounce.*or break.*Stop.*beyond.*Target.*at next.*Skip.*the middle/
+    );
+    expect(words('levelTrade')).toMatch(
+      /\?.*out.*in.*stop.*ceiling zone.*floor zone.*in, stop and out from the zones/
+    );
+    expect(words('slopingFloor')).toMatch(/close under.*a rising floor is still a band/);
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it
