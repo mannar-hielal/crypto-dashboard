@@ -132,6 +132,19 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 9,
+    title: 'Reading the chart',
+    tone: 'amber',
+    stops: [
+      { kind: 'lesson', title: 'What a chart can and cannot tell you' },
+      { kind: 'lesson', title: 'Reading one candle' },
+      { kind: 'lesson', title: 'Highs, lows and which way it is going' },
+      { kind: 'lesson', title: 'Read first, then act' },
+      { kind: 'checkpoint', title: 'Checkpoint: reading the chart' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────

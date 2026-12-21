@@ -201,6 +201,26 @@ const ARTS: LessonArtId[] = [
   'journalTab',
   'journalPattern',
   'peekTradePlan',
+  'chartRecord',
+  'peekChartIdeas',
+  'footprints',
+  'knownNews',
+  'crowdSame',
+  'chartCannot',
+  'peekReadCandle',
+  'twoCandles',
+  'bodyWick',
+  'candleShapes',
+  'hoursToDay',
+  'candleChain',
+  'peekSwingPoints',
+  'zigzag',
+  'swingLate',
+  'stairs',
+  'peekReadChart',
+  'trendRamp',
+  'stopFromLow',
+  'fiveSteps',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -384,6 +404,26 @@ const TELLING: LessonArtId[] = [
   'journalTab',
   'journalPattern',
   'peekTradePlan',
+  'chartRecord',
+  'peekChartIdeas',
+  'footprints',
+  'knownNews',
+  'crowdSame',
+  'chartCannot',
+  'peekReadCandle',
+  'twoCandles',
+  'bodyWick',
+  'candleShapes',
+  'hoursToDay',
+  'candleChain',
+  'peekSwingPoints',
+  'zigzag',
+  'swingLate',
+  'stairs',
+  'peekReadChart',
+  'trendRamp',
+  'stopFromLow',
+  'fiveSteps',
 ];
 
 describe('the guides', () => {
@@ -589,6 +629,10 @@ describe('LessonArt', () => {
       'peekSpeeds',
       'peekFit',
       'peekTradePlan',
+      'peekChartIdeas',
+      'peekReadCandle',
+      'peekSwingPoints',
+      'peekReadChart',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -766,6 +810,42 @@ describe('LessonArt', () => {
     );
     expect(words('journalTab')).toMatch(/Journal.*Time.*Text.*my plan.*newest line first/);
     expect(words('journalPattern')).toMatch(/bought above my price.*read what repeats/);
+    // Lesson 29: a record of candles, footprints, a known date, three people, what a candle cannot show
+    expect(words('chartRecord')).toMatch(/\?.*a record, not a crystal ball/);
+    expect(words('footprints')).toMatch(
+      /footprints in sand.*\?.*where it went and which way.*not where it will stop/
+    );
+    expect(words('knownNews')).toMatch(
+      /the day.*weeks of buying.*a known date is mostly priced in/
+    );
+    expect(words('crowdSame')).toMatch(
+      /one feeling, three people.*similar feelings, similar shapes.*a tendency, not a rule/
+    );
+    expect(words('chartCannot')).toMatch(
+      /why\?.*what next\?.*how much\?.*a candle shows what happened/
+    );
+    // Lesson 30: two real days, a candle's parts, four shapes, hours into a day, a chain of days
+    expect(words('twoCandles')).toMatch(
+      /20 Aug.*23 Jan.*far from the open.*near the open.*same coin/
+    );
+    expect(words('bodyWick')).toMatch(/upper wick.*body: open to close.*lower wick.*the lengths/);
+    expect(words('candleShapes')).toMatch(/20 Aug.*21 Nov.*23 Jan.*14 Apr.*own range/);
+    expect(words('hoursToDay')).toMatch(/24 hourly.*1 daily.*the same four prices, one day/);
+    expect(words('candleChain')).toMatch(/17 Nov.*23 Nov.*each opens where the last closed/);
+    // Lesson 31: a zigzag, five real highs, two steps of made-up prices
+    expect(words('zigzag')).toMatch(/tops and bottoms both climb/);
+    expect(words('swingLate')).toMatch(/swing high.*stay lower.*Today:.*not yet.*two days later/);
+    expect(words('stairs')).toMatch(
+      /swing highs.*swing lows.*70.00.*74.00.*\+4.00.*62.00.*65.00.*\+3.00.*above zero/
+    );
+    // Lesson 32: a ramp under two lows, a stop under a swing low, the five steps
+    expect(words('trendRamp')).toMatch(/16 Apr low.*29 Apr low.*two lows draw the line/);
+    expect(words('stopFromLow')).toMatch(
+      /bought 80.00.*swing low 76.00.*stop 75.50.*room.*the stop sits just under the low/
+    );
+    expect(words('fiveSteps')).toMatch(
+      /in this order.*clock.*swings.*direction.*stop.*wait.*skipping is a choice/
+    );
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it

@@ -9,6 +9,7 @@ const h = vi.hoisted(() => ({
   getCandles: vi.fn(),
   createPriceLine: vi.fn(),
   removePriceLine: vi.fn(),
+  removeSeries: vi.fn(),
   seriesOptions: vi.fn(),
   applyOptions: vi.fn(),
   createChart: vi.fn(),
@@ -16,6 +17,7 @@ const h = vi.hoisted(() => ({
 
 vi.mock('lightweight-charts', () => ({
   CandlestickSeries: {},
+  LineSeries: {},
   LineStyle: { Dashed: 2 },
   TickMarkType: { Year: 0, Month: 1, DayOfMonth: 2, Time: 3, TimeWithSeconds: 4 },
   createChart: () => {
@@ -30,6 +32,7 @@ vi.mock('lightweight-charts', () => ({
           applyOptions: h.applyOptions,
         };
       },
+      removeSeries: h.removeSeries,
       timeScale: () => ({ setVisibleLogicalRange: h.range }),
       remove: h.remove,
     };
@@ -207,6 +210,54 @@ describe('LessonChart', () => {
     expect(h.createPriceLine).toHaveBeenCalledWith(
       expect.objectContaining({ price: 41_000, title: 'Your plan', lineStyle: 2 })
     );
+  });
+
+  it('should draw a trend line as a two-point line series over the candles, and take it off with the chart', async () => {
+    const withLine: ChartScene = {
+      ...scene,
+      trendLine: {
+        from: { date: '2024-01-05', price: 95 },
+        to: { date: '2024-01-20', price: 105 },
+      },
+    };
+    const view = render(<LessonChart scene={withLine} revealed fallback={<p>picture</p>} />);
+    await waitFor(() => expect(h.setData.mock.calls.length).toBeGreaterThan(1));
+    const two = h.setData.mock.calls
+      .map((c) => c[0] as { time: number; value?: number }[])
+      .find((d) => d.length === 2 && d[0].value === 95);
+    expect(two?.map((p) => [p.time, p.value])).toEqual([
+      [Date.UTC(2024, 0, 5) / 1000, 95],
+      [Date.UTC(2024, 0, 20) / 1000, 105],
+    ]);
+    // Unmounting removes the chart itself: the line is not removed from a chart that is gone
+    view.unmount();
+    expect(h.remove).toHaveBeenCalled();
+    expect(h.removeSeries).not.toHaveBeenCalled();
+  });
+
+  it('should take the old trend line off a live chart when the scene’s line changes', async () => {
+    const line = (price: number): ChartScene => ({
+      ...scene,
+      trendLine: {
+        from: { date: '2024-01-05', price },
+        to: { date: '2024-01-20', price: 105 },
+      },
+    });
+    const view = render(<LessonChart scene={line(95)} revealed fallback={<p>picture</p>} />);
+    await waitFor(() => expect(h.setData.mock.calls.length).toBeGreaterThan(1));
+    expect(h.removeSeries).not.toHaveBeenCalled();
+    view.rerender(<LessonChart scene={line(96)} revealed fallback={<p>picture</p>} />);
+    await waitFor(() => expect(h.removeSeries).toHaveBeenCalledTimes(1));
+    const drawn = h.setData.mock.calls
+      .map((c) => c[0] as { value?: number }[])
+      .filter((d) => d.length === 2);
+    expect(drawn.at(-1)?.[0].value).toBe(96);
+  });
+
+  it('should add no line series on a scene without a trend line', async () => {
+    render(<LessonChart scene={scene} revealed={false} fallback={<p>picture</p>} />);
+    await waitFor(() => expect(h.setData).toHaveBeenCalled());
+    expect(h.seriesOptions).toHaveBeenCalledTimes(1);
   });
 
   it('should draw no price line on a scene without a plan', async () => {

@@ -44,8 +44,9 @@ describe('PathWalk, drawn finished (no observer: a still browser, or reduced mot
     expect(text).toContain('Chapter 6 · 3 of 3 done');
     expect(text).toContain('Chapter 7 · 4 of 4 done');
     expect(text).toContain('Chapter 8 · 4 of 4 done');
-    // Every chapter is written in full (chapter 8 on 2026-12-19), so all eight carry the check
-    expect(container.querySelectorAll('[class*="cardCheck"] circle')).toHaveLength(8);
+    expect(text).toContain('Chapter 9 · 5 of 5 done');
+    // Every chapter is written in full (chapter 9 on 2026-12-21), so all nine carry the check
+    expect(container.querySelectorAll('[class*="cardCheck"] circle')).toHaveLength(9);
   });
 
   it('should draw both guides, Pulin and Berwyn', async () => {
@@ -130,7 +131,7 @@ describe('PathWalk, played when it scrolls into view', () => {
     const early = done(container).length;
     expect(early).toBeGreaterThan(0);
     expect(early).toBeLessThan(OPEN);
-    play(60000);
+    play(90000);
     expect(done(container)).toHaveLength(OPEN);
     expect(container.querySelector('svg')?.textContent).toContain('Chapter 2 · 8 of 8 done');
     expect(screen.getByRole('button', { name: 'Replay' })).not.toBeNull();
@@ -156,11 +157,11 @@ describe('PathWalk, played when it scrolls into view', () => {
   it('should play again from the start when Replay is pressed', async () => {
     const { container } = await renderWalk();
     await scrollIntoView();
-    play(60000);
+    play(90000);
     fireEvent.click(screen.getByRole('button', { name: 'Replay' }));
     expect(done(container)).toHaveLength(0);
     expect(screen.queryByRole('button', { name: 'Replay' })).toBeNull();
-    play(60000);
+    play(90000);
     expect(done(container)).toHaveLength(OPEN);
   });
 
@@ -175,7 +176,7 @@ describe('PathWalk, played when it scrolls into view', () => {
     expect(done(container)).toHaveLength(before);
     expect(screen.queryByRole('button', { name: 'Pause' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Play' }));
-    play(60000);
+    play(90000);
     expect(done(container)).toHaveLength(OPEN);
   });
 
@@ -190,7 +191,7 @@ describe('PathWalk, played when it scrolls into view', () => {
   it('should swap Pause for Replay at the end, and Replay plays it again even if it was paused', async () => {
     await renderWalk();
     await scrollIntoView();
-    play(60000);
+    play(90000);
     expect(screen.queryByRole('button', { name: 'Pause' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Replay' }));
     expect(screen.getByRole('button', { name: 'Pause' })).not.toBeNull();
@@ -205,7 +206,7 @@ describe('PathWalk, played when it scrolls into view', () => {
     play(20000);
     expect(done(container)).toHaveLength(before);
     await scrollIntoView();
-    play(60000);
+    play(90000);
     expect(done(container)).toHaveLength(OPEN);
   });
 });

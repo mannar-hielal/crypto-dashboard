@@ -1692,9 +1692,120 @@ No practice trade (the chapter offers none). Since 2026-12-19.
 2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try.
 3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons
    26 to 28). [checkpoint.retry] starts again.
-4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "More chapters are on the way." (no chapter is written
-   after chapter 8); [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "the next chapter is open." (chapter 9 opens, since
+   2026-12-21; it said "More chapters are on the way." before); [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
 5. Signed out, the landing page's path walk → Expect chapter 8 with its checkpoint as a built stop, no locked stop, and the card
    ticked ("Chapter 8 · 4 of 4 done"); all eight cards ticked; the FAQ says "Twenty-eight lessons in eight chapters" and "Each
    chapter ends with a checkpoint".
+6. Phone (390 px): no sideways scroll.
+
+### Learning path — Chapter 9, Lesson 29 "What a chart can and cannot tell you" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 8's checkpoints passed, on `http://localhost:5173/dashboard/spot/BTC/USDT`.
+No practice trade (no offer). Since 2026-12-21.
+
+1. Open the map → Expect chapter 9 "Reading the chart" in amber after chapter 8, "Chapter 9 · 0 of 5 done", Lesson 29 open and (before Lesson 30's
+   build) four stops "coming soon" (Reading one candle; Highs, lows and which way it is going; Read first, then act; Checkpoint: reading the
+   chart). [learn.card.start] Lesson 29 → Expect screen 1 of 20, **A record, not a crystal ball** (a page of candles and a "?" tag),
+   then **What you will learn**: a path of four stops (Chart/reading, Known/news, Trends/carry on, Not a/promise), Pulin pointing.
+2. **Reading what price did** (_technical analysis_ tappable), **Think of it as footprints** (Berwyn's analogy, footprints fading
+   toward a "?") → **What does it study?** → "The past prices on a chart".
+3. **Idea 1: known news is in the price** (_priced in_ tappable), **Math: expected, then a surprise** (made-up SunCoin, five steps,
+   0.5% and 10%) → **What does a quiet day say?** → "Many people expected it, so it was mostly in the price already".
+4. **Idea 2: trends tend to carry on** (real Solana spot candles, 18 August to 27 September 2026, markers $77.05 and $121.99; _trend_
+   tappable), **Math: how far did it climb** (about 58%), **Trends end too** (the same coin to 20 November, marker $68.87; _hindsight_
+   tappable; a three-step sum, about 43.5%) → **Which sentence is honest?** → the first.
+5. **Idea 3: people react alike** (_fear and greed_ tappable) → **Match: idea to meaning** (four pairs), **What a chart cannot show**
+   (a candle with three faded tags) → **What can a chart show?** (pick three: tiles 1, 2 and 3), **Where the chart fits your plan**
+   (Lesson 22's three-box note; the card now points to the stop, Lesson 32, and names no button).
+6. **Your call: a shape that always works** → "Treat it as a tendency: keep her size small and her stop in place". The summary ("Next up:
+   Lesson 30") and the one-line note sheet. No "Try it" screen.
+7. Phone (390 px): no sideways scroll; the pictures sit inside the picture box and the charts fit the card.
+8. Signed out, the landing page's path walk → Expect a ninth row, amber card "Chapter 9 · 2 of 5 done" with no check, three locked
+   stops after the walked ones; the FAQ says "Thirty lessons in nine chapters".
+
+### Learning path — Chapter 9, Lesson 30 "Reading one candle" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 8's checkpoints passed and Lesson 29 finished, on
+`http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade (the "Try it" card is left out: practice tour pending). Since 2026-12-21.
+
+1. Open the map → Expect chapter 9 "Reading the chart" with Lessons 29 and 30 open and three stops "coming soon", "Chapter 9 · 1 of 5
+   done" after Lesson 29. [learn.card.start] Lesson 30 → Expect screen 1 of 18, **Two days, two stories** (two real candles, 20 Aug
+   and 23 Jan), then **What you will learn**: a path of four stops (Body/size, Wick/reach, Candle/lengths, Close/in range).
+2. **The body: how far, which way** (_candle body_ tappable), **The wicks** (_wicks_ tappable, Pulin's thrown-ball analogy) →
+   **Read a candle** → "It is green, and it closed near its high". **Math: body and wicks** (six steps, ends 50).
+3. **Match: shape to reading** (four pairs), **A long body** (20 Aug, about 82% and 91%), **A long wick** (21 Nov, 06:00 UTC),
+   **Math: the wick as a share** (about 65%) → **Which day travelled further?** → the third option (21 November).
+4. **Hours build the day** (24 hourly candles, an arrow, one daily candle; no tappable term) → **Which hour is the daily
+   high?** → "61,000.00, the highest of the 24 hourly highs". **Candles join up**: a real Bitcoin chart, 17 to 23 November 2026, marker
+   "closed $58,951.60" on 20 November (with no history, the drawn chain).
+5. **Pick 3: what a long upper wick tells** (tiles 1, 2 and 3), then **Your call: three green in a row** → "A colour records the day
+   that is over; it does not promise the next one". The summary ("Next up: Lesson 31") and the one-line note sheet. No "Try it" screen.
+6. Phone (390 px): no sideways scroll; the pictures sit inside the picture box and the chart fits the card.
+7. Signed out, the landing page's path walk → Expect the ninth row's card "Chapter 9 · 2 of 5 done" with three locked stops; the FAQ
+   says "Thirty lessons in nine chapters".
+
+### Learning path — Chapter 9, Lesson 31 "Highs, lows and which way it is going" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 8's checkpoints passed and Lessons 29 and 30 finished, on
+`http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade (no offer). Since 2026-12-21.
+
+1. Open the map → Expect chapter 9 "Reading the chart" with Lessons 29 to 31 open and two stops "coming soon", "Chapter 9 · 2 of 5
+   done" after Lesson 30. [learn.card.start] Lesson 31 → Expect screen 1 of 19, **Zigs and zags** (a zigzag whose tops and bottoms
+   climb, two dashed guides), then **What you will learn**: a path of four stops (Swing/points, Higher/or lower, Up, down/sideways,
+   Late/signs).
+2. **Swing highs and swing lows** (a real Bitcoin chart, 14 to 23 April 2026, markers "Swing high" on 17 April and "Swing low" on 20
+   April; _swing high_ and _swing low_ tappable), **A swing is known late** (five real candles, "stay lower", "Today: not yet") →
+   **Which marked candle is a swing high?** (chart with A to D) → C.
+3. **Higher highs, higher lows: an uptrend** (10 April to 10 May, six High/Low markers; _uptrend_ tappable, Berwyn's staircase
+   analogy), **Math: is each step higher?** (4.00 and 3.00) → **Label the points** (numbers 1 to 4) → the second option.
+4. **Lower highs, lower lows: a downtrend** (12 January to 2 February 2026; _downtrend_ tappable), **Level highs and lows: sideways**
+   (5 July to 16 August; _sideways_ tappable) → **Match: pattern to name** (four pairs).
+5. **The first sign: a lower high** (to 12 May), **The break** (to 20 May, so the 18 May swing low has two later candles; markers "Lower high" and "Lower swing low"; the labels are kept apart so none overlaps) →
+   **Put the warnings in order** (drag and drop: climb, lower high, close under, lower swing low).
+6. **Same coin, two clocks** (two charts side by side, both ending 18 May: 45 bars and 7 bars) → **Who is right?** → the fourth option.
+   **Your call: the first lower high** → "Keep the plan and watch: your sell sign has not come". The summary ("Next up: Lesson 32") and the one-line note
+   sheet. No "Try it" screen.
+7. Phone (390 px): no sideways scroll; the pictures sit inside the picture box, the charts and the two-chart pair fit the card.
+8. Signed out, the landing page's path walk → Expect the ninth row's card "Chapter 9 · 3 of 5 done" with two locked stops; the FAQ
+   says "Thirty-one lessons in nine chapters".
+
+### Learning path — Chapter 9, Lesson 32 "Read first, then act" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 8's checkpoints passed and Lessons 29 to 31 finished, on
+`http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade (the "Try it" card is left out: practice tour pending). Since 2026-12-21.
+
+1. Open the map → Expect chapter 9 "Reading the chart" with Lessons 29 to 32 open and the checkpoint after them (see the next section; it was "coming soon" before 2026-12-21), "Chapter 9 · 3 of 5
+   done" after Lesson 31. [learn.card.start] Lesson 32 → Expect screen 1 of 16, **It looks cheap** (a real Bitcoin chart that stops on 25
+   January), then **What you will learn**: a path of four stops (Trend/line, Wait for/a sign, Stop/from chart, Five/steps).
+2. **Draw a trend line** (_trend line_ tappable; a ramp under a price line, Pulin's analogy) → **Draw the line**: draw one straight line
+   from the low of 16 April to the low of 29 April (10 April to 10 May) → "Right." with a straight green line; a bowed line is "Not quite."
+3. **When the line breaks** (10 April to 18 May with a green line through the two lows; markers "73,292.00", "74,936.60", "Wick
+   under", "Close 76,999.40") → **What does the plan say?** (a dashed line at 79,179.80; the chart stops on 15 May) → Sell;
+   the chart plays on to 18 May.
+4. **Wait for a sign** (_confirmation_ tappable; 12 January to 4 March, three markers) → **A stop from the chart** (three levels, 80.00,
+   76.00, 75.50) → **Math: stop, distance, size** (five steps, ends "2 coins" and "9.00") → **Where does the stop go?** → the third
+   option (75.50).
+5. **Five steps to read a chart** (five numbered icons) → **Put the steps in order** (drag and drop) → **Ready to act when** (pick tiles
+   2, 4 and 6) → **Your call: the cheap-looking fall** → "Wait for a sign, and write the stop before any buy"; the chart plays on to 6
+   February. The summary ("Next up: the chapter checkpoint") and the one-line note sheet. No "Try it" screen.
+6. Phone (390 px): no sideways scroll; the pictures sit inside the picture box, the charts fit the card, and a finger can draw the line.
+7. Signed out, the landing page's path walk → Expect the ninth row's card "Chapter 9 · 4 of 5 done" with one locked stop; the FAQ says
+   "Thirty-two lessons in nine chapters".
+
+### Learning path — Chapter 9's checkpoint "Checkpoint: reading the chart" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 8's checkpoints passed and Lessons 29 to 32 done, on
+`http://localhost:5173`. Since 2026-12-21.
+
+1. Open the map → Expect the crown **Checkpoint: reading the chart** after Lesson 32 in chapter 9, open to test out, and
+   "Chapter 9 · 4 of 5 done" (no stop is "coming soon" anywhere on the path).
+2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try, and no chart.
+3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons
+   29 to 32). [checkpoint.retry] starts again.
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "More chapters are on the way." (no chapter follows);
+   [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
+5. Signed out, the landing page's path walk → Expect chapter 9 with its checkpoint as a built stop, no locked stop, and the card
+   ticked ("Chapter 9 · 5 of 5 done"); all nine cards ticked; the FAQ says "Thirty-two lessons in nine chapters" and "Each chapter
+   ends with a checkpoint".
 6. Phone (390 px): no sideways scroll.
