@@ -290,6 +290,34 @@ describe('LessonChart', () => {
     expect(drawn.at(-1)?.[0].value).toBe(96);
   });
 
+  it('should draw two sloped lines from `trendLines`, keep `trendLine` first, cap them at two, and take both off a live chart on a change', async () => {
+    const pt = (date: string, price: number) => ({ date, price });
+    const two = (low: number): ChartScene => ({
+      ...scene,
+      trendLine: { from: pt('2024-01-05', 95), to: pt('2024-01-20', 105) },
+      trendLines: [
+        { from: pt('2024-01-06', 120), to: pt('2024-01-21', low) },
+        { from: pt('2024-01-07', 130), to: pt('2024-01-22', 100) },
+      ],
+    });
+    const view = render(<LessonChart scene={two(110)} revealed fallback={<p>picture</p>} />);
+    await waitFor(() => expect(h.setData.mock.calls.length).toBeGreaterThan(2));
+    // The candle series plus two lines: the third line is not drawn
+    expect(h.seriesOptions).toHaveBeenCalledTimes(3);
+    const lines = h.setData.mock.calls
+      .map((c) => c[0] as { time: number; value?: number }[])
+      .filter((d) => d.length === 2);
+    expect(lines.map((d) => d[0].value)).toEqual([95, 120]);
+    // A changed line takes both old ones off (no stale series), then draws two again
+    view.rerender(<LessonChart scene={two(111)} revealed fallback={<p>picture</p>} />);
+    await waitFor(() => expect(h.removeSeries).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(h.seriesOptions).toHaveBeenCalledTimes(5));
+    // Unmounting removes the chart itself, not the lines one by one
+    view.unmount();
+    expect(h.remove).toHaveBeenCalled();
+    expect(h.removeSeries).toHaveBeenCalledTimes(2);
+  });
+
   it('should add no line series on a scene without a trend line', async () => {
     render(<LessonChart scene={scene} revealed={false} fallback={<p>picture</p>} />);
     await waitFor(() => expect(h.setData).toHaveBeenCalled());

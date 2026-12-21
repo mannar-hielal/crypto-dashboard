@@ -72,6 +72,7 @@ import {
   Target,
   Ticket,
   Tray,
+  TrendDown,
   Usb,
   User,
   UsersThree,
@@ -9188,6 +9189,725 @@ function AddedThree() {
   );
 }
 
+// ─── Lesson 45 — Tops, bottoms and shoulders (chapter 13, 2026-12-21) ───
+// Made-up drawings (SunCoin, made up) and one count drawn from the card's own numbers. White, muted and amber only:
+// green and red stay for up and down candles and for profit and loss.
+
+const PeekTurnShapes = peek([
+  { Icon: ArrowsVertical, line1: 'Double', line2: 'tops' },
+  { Icon: User, line1: 'Head and', line2: 'shoulders' },
+  { Icon: Ruler, line1: 'The', line2: 'neckline' },
+  { Icon: Target, line1: 'Measured', line2: 'target' },
+]);
+
+/**
+ * A made-up double top (tops 60.00 and 59.00, a dip to 52.00, a dotted target at 44.00) or its mirror, a double
+ * bottom (lows 44.00 and 45.00, a rally to 52.00, a target at 60.00): a dashed neckline at 52.00 and the 8.00
+ * height measured twice, from the extreme to the neckline and again past it
+ */
+function MeasuredShape({ up }: { up: boolean }) {
+  const sy = scaleTo(42, 62, 22, 124);
+  const prices = up ? [50, 44, 52, 45, 54, 60] : [54, 60, 52, 59, 50, 44];
+  const xs = [108, 140, 176, 212, 240, 252];
+  const line: readonly Point[] = prices.map((p, i) => [xs[i], sy(p)]);
+  const d = line.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+  const [first, second] = up ? [44, 45] : [60, 59];
+  const target = up ? 60 : 44;
+  const near = (sy(first) + sy(52)) / 2;
+  const far = (sy(52) + sy(target)) / 2;
+  const arrow = (from: number, to: number) => (
+    <PathArrow
+      points={[
+        [276, from],
+        [276, to],
+      ]}
+      className={styles.muted}
+    />
+  );
+  // The labels of a top sit above it, of a bottom under it
+  const tag = (y: number) => (up ? y + 14 : y - 6);
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <line
+        x1="100"
+        x2="308"
+        y1={sy(52)}
+        y2={sy(52)}
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <line
+        x1="100"
+        x2="308"
+        y1={sy(target)}
+        y2={sy(target)}
+        className={`${styles.stroke} ${styles.muted}`}
+        strokeDasharray="2 4"
+      />
+      <path d={d} className={`${styles.stroke} ${styles.white}`} />
+      <Say x={140} y={tag(sy(first))} tone="white">
+        {`${up ? 'low' : 'top'} ${first}.00`}
+      </Say>
+      <Say x={212} y={tag(sy(second))} tone="white">
+        {`${up ? 'low' : 'top'} ${second}.00`}
+      </Say>
+      <Say x={142} y={up ? sy(52) - 6 : sy(52) + 14} tone="amber">
+        neckline 52.00
+      </Say>
+      <Say x={142} y={up ? sy(target) - 6 : sy(target) + 14} tone="muted">
+        {`target ${target}.00`}
+      </Say>
+      {arrow(near, sy(first) + (up ? -1 : 1))}
+      {arrow(near, sy(52) + (up ? 1 : -1))}
+      {arrow(far, sy(52) + (up ? -1 : 1))}
+      {arrow(far, sy(target) + (up ? 1 : -1))}
+      <Say x={298} y={near + 4} tone="white">
+        8.00
+      </Say>
+      <Say x={298} y={far + 4} tone="white">
+        8.00
+      </Say>
+      <Say x={204} y={148} tone="muted">
+        SunCoin, made up
+      </Say>
+    </>
+  );
+}
+
+const MeasuredMove = () => <MeasuredShape up={false} />;
+const MeasuredMoveUp = () => <MeasuredShape up />;
+
+/** A made-up head and shoulders: shoulders 40.00 and 40.50, a head at 46.00, a flat dashed neckline at 36.00 */
+function HeadShoulders() {
+  const sy = scaleTo(33, 48, 24, 126);
+  const line: readonly Point[] = [
+    [104, sy(37.5)],
+    [136, sy(40)],
+    [162, sy(36)],
+    [196, sy(46)],
+    [232, sy(36.5)],
+    [262, sy(40.5)],
+    [296, sy(34.5)],
+  ];
+  const d = line.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <line
+        x1="100"
+        x2="308"
+        y1={sy(36)}
+        y2={sy(36)}
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <path d={d} className={`${styles.stroke} ${styles.white}`} />
+      <Say x={134} y={sy(40) - 8} tone="white">
+        left shoulder
+      </Say>
+      <Say x={196} y={sy(46) - 8} tone="white">
+        head
+      </Say>
+      <Say x={264} y={sy(40.5) - 8} tone="white">
+        right shoulder
+      </Say>
+      <Say x={198} y={sy(36) + 15} tone="amber">
+        neckline
+      </Say>
+      <Say x={204} y={148} tone="muted">
+        SunCoin, made up
+      </Say>
+    </>
+  );
+}
+
+/** Our count of necklines: reached the target 47 of 85 against random days 56%; 20 days later 41 of 85 against any day 50% */
+function CountBarsNecklines() {
+  const base = 104;
+  const k = 1.05;
+  const bars: [number, number, string, string, boolean][] = [
+    [122, 55.3, '47 of 85', 'ours', true],
+    [168, 56, '56%', 'random', false],
+    [248, 48.2, '41 of 85', 'ours', true],
+    [294, 50, '50%', 'any day', false],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        85 closes beyond a neckline
+      </Say>
+      {bars.map(([cx, pct, value, name, ours]) => (
+        <g key={cx}>
+          <rect
+            x={cx - 17}
+            y={base - pct * k}
+            width="34"
+            height={pct * k}
+            rx="2"
+            className={`${styles.body} ${ours ? styles.amber : styles.muted}`}
+          />
+          <Say x={cx} y={base - pct * k - 5} tone="white">
+            {value}
+          </Say>
+          <Say x={cx} y={base + 13} tone="white">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={145} y={base + 28} tone="muted">
+        reached the target
+      </Say>
+      <Say x={271} y={base + 28} tone="muted">
+        20 days later
+      </Say>
+      <Say x={204} y={148} tone="amber">
+        our recipe: small, overlapping
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 46 — Boxes and wedges: a pause in the move (chapter 13, 2026-12-21) ───
+// Made-up drawings (SunCoin, made up) and two counts drawn from their cards' own numbers. White, muted and amber
+// only: green and red stay for up and down candles and for profit and loss.
+
+const PeekPauseShapes = peek([
+  { Icon: Package, line1: 'The', line2: 'box' },
+  { Icon: ChartLineUp, line1: 'Rising', line2: 'wedge' },
+  { Icon: TrendDown, line1: 'Falling', line2: 'wedge' },
+  { Icon: MagnifyingGlass, line1: 'Do pauses', line2: 'go on?' },
+]);
+
+/** A price line through the points, white, in the colour of its class */
+const pricePath = (points: readonly Point[]) =>
+  points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+
+/** Two amber lines (dashed) from their end points: [x1, y1, x2, y2] each */
+function PairLines({ a, b }: { a: readonly number[]; b: readonly number[] }) {
+  return (
+    <>
+      {[a, b].map(([x1, y1, x2, y2]) => (
+        <line
+          key={`${x1}-${y1}`}
+          x1={x1}
+          y1={y1}
+          x2={x2}
+          y2={y2}
+          className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+        />
+      ))}
+    </>
+  );
+}
+
+/** A made-up box and the two wedges side by side: the fallback for the three real scenes of the lesson */
+function PauseShapes() {
+  const box: readonly Point[] = [
+    [108, 84],
+    [120, 54],
+    [134, 86],
+    [148, 56],
+    [160, 72],
+  ];
+  const rising: readonly Point[] = [
+    [178, 96],
+    [190, 68],
+    [202, 74],
+    [214, 56],
+    [224, 52],
+    [232, 48],
+  ];
+  const falling: readonly Point[] = [
+    [248, 48],
+    [258, 68],
+    [266, 62],
+    [278, 78],
+    [286, 76],
+    [298, 86],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <PairLines a={[104, 50, 164, 50]} b={[104, 90, 164, 90]} />
+      <PairLines a={[176, 64, 232, 44]} b={[176, 100, 232, 52]} />
+      <PairLines a={[246, 40, 302, 82]} b={[246, 70, 302, 92]} />
+      <path d={pricePath(box)} className={`${styles.stroke} ${styles.white}`} />
+      <path d={pricePath(rising)} className={`${styles.stroke} ${styles.white}`} />
+      <path d={pricePath(falling)} className={`${styles.stroke} ${styles.white}`} />
+      <Say x={134} y={118} tone="white">
+        box
+      </Say>
+      <Say x={204} y={118} tone="white">
+        rising
+      </Say>
+      <Say x={204} y={131} tone="white">
+        wedge
+      </Say>
+      <Say x={274} y={118} tone="white">
+        falling
+      </Say>
+      <Say x={274} y={131} tone="white">
+        wedge
+      </Say>
+      <Say x={204} y={148} tone="muted">
+        SunCoin, made up
+      </Say>
+    </>
+  );
+}
+
+/** A channel (price held between two parallel lines) and a flag (a short tilted box after a steep climb), drawn */
+function ChannelFlag() {
+  const line = (x: number) => 118 - 0.587 * (x - 104);
+  const channel: readonly Point[] = (
+    [
+      [108, 0.7],
+      [128, 0.2],
+      [144, 0.8],
+      [164, 0.25],
+      [180, 0.75],
+      [194, 0.3],
+    ] as const
+  ).map(([x, f]) => [x, line(x) - f * 26] as const);
+  const flag: readonly Point[] = [
+    [218, 126],
+    [240, 46],
+    [252, 64],
+    [258, 56],
+    [270, 72],
+    [276, 64],
+    [284, 76],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <PairLines
+        a={[104, line(104), 196, line(196)]}
+        b={[104, line(104) - 26, 196, line(196) - 26]}
+      />
+      <path d={pricePath(channel)} className={`${styles.stroke} ${styles.white}`} />
+      <PairLines a={[240, 46, 286, 64.8]} b={[240, 66, 286, 84.8]} />
+      <path d={pricePath(flag)} className={`${styles.stroke} ${styles.white}`} />
+      <Say x={150} y={134} tone="white">
+        channel
+      </Say>
+      <Say x={262} y={134} tone="white">
+        flag
+      </Say>
+      <Say x={204} y={148} tone="muted">
+        drawn, not a real chart
+      </Say>
+    </>
+  );
+}
+
+/** Our count of pauses: broke the same way as the move before, 22 of 42 against 1,802 of 3,390 for any day */
+function CountBarsPause() {
+  const base = 108;
+  const k = 1.2;
+  const bars: [number, number, string, string, string, boolean][] = [
+    [150, 52.4, '22 of 42', 'a pause', '52%', true],
+    [262, 53.2, '1,802 of 3,390', 'any day', '53%', false],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        broke the same way as the move before
+      </Say>
+      {bars.map(([cx, pct, count, name, share, ours]) => (
+        <g key={cx}>
+          <rect
+            x={cx - 20}
+            y={base - pct * k}
+            width="40"
+            height={pct * k}
+            rx="2"
+            className={`${styles.body} ${ours ? styles.amber : styles.muted}`}
+          />
+          <Say x={cx} y={base - pct * k - 5} tone="white">
+            {count}
+          </Say>
+          <Say x={cx} y={base + 13} tone="white">
+            {name}
+          </Say>
+          <Say x={cx} y={base + 26} tone="white">
+            {share}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={150} tone="amber">
+        our recipe, overlapping days
+      </Say>
+    </>
+  );
+}
+
+/** Our count of wedges: four measures, each of ours (amber) beside the random-day figure (grey) */
+function CountBarsWedges() {
+  const rows: [string, number, number][] = [
+    ['Rising wedge broke down: 17 of 22', 77.3, 65],
+    ['Falling wedge broke up: 12 of 18', 66.7, 60],
+    ['Reached the target: 23 of 40', 57.5, 63],
+    ['20 days on, textbook way: 15 of 40', 37.5, 50],
+  ];
+  const left = 100;
+  const scale = 1.3;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {rows.map(([name, ours, random], i) => {
+        const y = 30 + i * 29;
+        return (
+          <g key={name}>
+            <Say x={left} y={y} tone="white" anchor="start">
+              {name}
+            </Say>
+            <rect
+              x={left}
+              y={y + 4}
+              width={ours * scale}
+              height="6"
+              rx="2"
+              className={`${styles.body} ${styles.amber}`}
+            />
+            <Say x={left + ours * scale + 5} y={y + 11} tone="white" anchor="start">
+              {`${Math.round(ours)}%`}
+            </Say>
+            <rect
+              x={left}
+              y={y + 12}
+              width={random * scale}
+              height="6"
+              rx="2"
+              className={`${styles.body} ${styles.muted}`}
+            />
+            <Say x={left + random * scale + 5} y={y + 19} tone="muted" anchor="start">
+              {`${random}%`}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={148} tone="muted">
+        ours amber, a random day grey
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 47 — Squeezed between two lines (chapter 13, 2026-12-21) ───
+// Made-up drawings (SunCoin, made up) and one count drawn from its card's own numbers. White, muted and amber
+// only: green and red stay for up and down candles and for profit and loss.
+
+const PeekTriangles = peek([
+  { Icon: ChartLineUp, line1: 'Three', line2: 'triangles' },
+  { Icon: Ruler, line1: 'Measure', line2: 'the target' },
+  { Icon: MagnifyingGlass, line1: 'Which way?', line2: 'our count' },
+  { Icon: ListChecks, line1: 'A usable', line2: 'triangle' },
+]);
+
+/** Two solid amber lines from their end points: [x1, y1, x2, y2] each */
+function SolidPair({ a, b }: { a: readonly number[]; b: readonly number[] }) {
+  return (
+    <>
+      {[a, b].map(([x1, y1, x2, y2]) => (
+        <line
+          key={`${x1}-${y1}`}
+          x1={x1}
+          y1={y1}
+          x2={x2}
+          y2={y2}
+          className={`${styles.stroke} ${styles.amber}`}
+        />
+      ))}
+    </>
+  );
+}
+
+/** Three made-up triangles side by side, each a zig-zag held between its two lines: the fallback of the real scenes */
+function TriangleTrio() {
+  const ascending: readonly Point[] = [
+    [104, 88],
+    [114, 50],
+    [124, 78],
+    [136, 50],
+    [146, 64],
+    [158, 50],
+  ];
+  const descending: readonly Point[] = [
+    [175, 54],
+    [184, 92],
+    [194, 66],
+    [205, 91],
+    [214, 76],
+    [226, 90],
+  ];
+  const symmetrical: readonly Point[] = [
+    [246, 47],
+    [258, 91],
+    [270, 56],
+    [282, 84],
+    [292, 64],
+    [300, 76],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <SolidPair a={[102, 48, 164, 48]} b={[102, 92, 164, 52]} />
+      <SolidPair a={[173, 52, 235, 90]} b={[173, 92, 235, 92]} />
+      <SolidPair a={[244, 46, 306, 70]} b={[244, 96, 306, 74]} />
+      <path d={pricePath(ascending)} className={`${styles.stroke} ${styles.white}`} />
+      <path d={pricePath(descending)} className={`${styles.stroke} ${styles.white}`} />
+      <path d={pricePath(symmetrical)} className={`${styles.stroke} ${styles.white}`} />
+      <Say x={133} y={118} tone="white">
+        Ascending
+      </Say>
+      <Say x={204} y={118} tone="white">
+        Descending
+      </Say>
+      <Say x={275} y={118} tone="white">
+        Symmetrical
+      </Say>
+      <Say x={204} y={146} tone="muted">
+        Made up: the lines decide the name
+      </Say>
+    </>
+  );
+}
+
+/** One drawn triangle: its flat side, its sloped side and the way out, each marked with the lesson that taught it */
+function TriangleLines() {
+  const zigzag: readonly Point[] = [
+    [112, 104],
+    [124, 60],
+    [138, 98],
+    [154, 61],
+    [170, 88],
+    [188, 62],
+    [204, 76],
+    [216, 61],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <SolidPair a={[108, 60, 230, 60]} b={[108, 108, 230, 66]} />
+      <path d={pricePath(zigzag)} className={`${styles.stroke} ${styles.white}`} />
+      <PathArrow
+        points={[
+          [234, 58],
+          [274, 42],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={170} y={28} tone="white">
+        floor or ceiling
+      </Say>
+      <Say x={170} y={41} tone="muted">
+        Lessons 37 and 38
+      </Say>
+      <Say x={150} y={128} tone="white">
+        trend line
+      </Say>
+      <Say x={150} y={141} tone="muted">
+        Lesson 32
+      </Say>
+      <Say x={268} y={90} tone="white">
+        a close beyond
+      </Say>
+      <Say x={268} y={103} tone="muted">
+        Lesson 39
+      </Say>
+    </>
+  );
+}
+
+/** Our count of triangles: three measures, each of ours (amber) beside the random-day figure (grey) */
+function CountBarsTriangles() {
+  const rows: [string, number, number][] = [
+    ['Ascending went up: 8 of 19', 42.1, 46],
+    ['Descending went down: 4 of 10', 40, 49],
+    ['Target reached: 23 of 36', 63.9, 56],
+  ];
+  const left = 100;
+  const scale = 1.3;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {rows.map(([name, ours, random], i) => {
+        const y = 32 + i * 32;
+        return (
+          <g key={name}>
+            <Say x={left} y={y} tone="white" anchor="start">
+              {name}
+            </Say>
+            <rect
+              x={left}
+              y={y + 4}
+              width={ours * scale}
+              height="6"
+              rx="2"
+              className={`${styles.body} ${styles.amber}`}
+            />
+            <Say x={left + ours * scale + 5} y={y + 11} tone="white" anchor="start">
+              {`${Math.round(ours)}%`}
+            </Say>
+            <rect
+              x={left}
+              y={y + 12}
+              width={random * scale}
+              height="6"
+              rx="2"
+              className={`${styles.body} ${styles.muted}`}
+            />
+            <Say x={left + random * scale + 5} y={y + 19} tone="muted" anchor="start">
+              {`${random}%`}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={134} tone="amber">
+        our rule, three coins:
+      </Say>
+      <Say x={204} y={147} tone="amber">
+        small, overlapping samples
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 48 (chapter 13, 2026-12-21): when a shape does not play out ───
+
+const PeekPatternFails = peek([
+  { Icon: ArrowUUpLeft, line1: 'Back', line2: 'inside' },
+  { Icon: ListChecks, line1: 'Rules', line2: 'first' },
+  { Icon: ArrowsLeftRight, line1: 'With or', line2: 'against' },
+  { Icon: Stack, line1: 'One chart,', line2: 'two shapes' },
+]);
+
+/** Our count of shape breaks: 26 of 43 thin ones came back inside within five days, 39 of 122 others, 65 of 165 in all */
+function CountBarsFailed() {
+  const base = 104;
+  const k = 0.9;
+  const bars: [number, number, string, string, string][] = [
+    [156, 60.5, '26 of 43', 'under 1% beyond', 'u'],
+    [252, 32, '39 of 122', '1% or more beyond', 'm'],
+  ];
+  const all = 39.4;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        back inside within five days
+      </Say>
+      {bars.map(([cx, pct, count, name, key]) => (
+        <g key={key}>
+          <rect
+            x={cx - 22}
+            y={base - pct * k}
+            width="44"
+            height={pct * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={base + 12} tone="white">
+            {count}
+          </Say>
+          <Say x={cx} y={base + 24} tone="white">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <line
+        x1="104"
+        x2="304"
+        y1={base - all * k}
+        y2={base - all * k}
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+        strokeWidth="1.5"
+      />
+      <Say x={252} y={base - all * k - 5} tone="white">
+        All: 65 of 165 (39%)
+      </Say>
+      <Say x={204} y={141} tone="muted">
+        plain 20-day: 723 of 1,304 back across
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        ours: small, overlapping days
+      </Say>
+    </>
+  );
+}
+
+/** Our count of shape breaks by the 90 days before: with them 31 of 87 came back inside, against them 33 of 75 */
+function CountBarsShapeLean() {
+  const base = 104;
+  const k = 1.3;
+  const bars: [number, number, string, string, string][] = [
+    [156, 35.6, '31 of 87', 'with the 90 days', 'w'],
+    [252, 44, '33 of 75', 'against them', 'a'],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        back inside within five days
+      </Say>
+      {bars.map(([cx, pct, count, name, key]) => (
+        <g key={key}>
+          <rect
+            x={cx - 22}
+            y={base - pct * k}
+            width="44"
+            height={pct * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={base + 12} tone="white">
+            {count}
+          </Say>
+          <Say x={cx} y={base + 24} tone="white">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={150} tone="amber">
+        a small gap: a question, not a rule
+      </Say>
+    </>
+  );
+}
+
+/** Three clouds, the middle one with a face and a question mark over it: easy to see once you look for it */
+function CloudFaces() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {[146, 204, 262].map((cx) => (
+        <Cloud key={cx} weight={DUO} x={cx - 26} y={52} size={52} className={styles.white} />
+      ))}
+      <circle cx="198" cy="76" r="2.5" className={styles.white} />
+      <circle cx="210" cy="76" r="2.5" className={styles.white} />
+      <path d="M197 85 Q204 91 211 85" className={`${styles.stroke} ${styles.white}`} />
+      <circle cx="204" cy="34" r="9" className={styles.badge} />
+      <text x="204" y="38" textAnchor="middle" className={styles.badgeText}>
+        ?
+      </text>
+      <Say x={146} y={124} tone="muted">
+        a cloud
+      </Say>
+      <Say x={204} y={124} tone="white">
+        a face?
+      </Say>
+      <Say x={262} y={124} tone="muted">
+        a cloud
+      </Say>
+      <Say x={204} y={146} tone="amber">
+        the cloud never promised one
+      </Say>
+    </>
+  );
+}
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -9463,6 +10183,24 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   countBarsLean: CountBarsLean,
   peekFullRead: PeekFullRead,
   addedThree: AddedThree,
+  peekTurnShapes: PeekTurnShapes,
+  measuredMove: MeasuredMove,
+  measuredMoveUp: MeasuredMoveUp,
+  headShoulders: HeadShoulders,
+  countBarsNecklines: CountBarsNecklines,
+  peekPauseShapes: PeekPauseShapes,
+  pauseShapes: PauseShapes,
+  channelFlag: ChannelFlag,
+  countBarsPause: CountBarsPause,
+  countBarsWedges: CountBarsWedges,
+  peekTriangles: PeekTriangles,
+  triangleTrio: TriangleTrio,
+  triangleLines: TriangleLines,
+  countBarsTriangles: CountBarsTriangles,
+  peekPatternFails: PeekPatternFails,
+  countBarsFailed: CountBarsFailed,
+  countBarsShapeLean: CountBarsShapeLean,
+  cloudFaces: CloudFaces,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

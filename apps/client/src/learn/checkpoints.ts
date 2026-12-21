@@ -23,6 +23,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch10',
   'checkpoint-ch11',
   'checkpoint-ch12',
+  'checkpoint-ch13',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -1654,6 +1655,131 @@ const checkpointCh12: Checkpoint = {
   ],
 };
 
+// Chapter 13's checkpoint (owner 2026-12-21, note 190 of the topic notes, fact checked against the
+// built Lessons 45 to 48): ten multiple-choice questions; pass at eight, as the others. Each question
+// stands alone, with made-up numbers (none repeats a lesson's sums).
+const checkpointCh13: Checkpoint = {
+  id: 'checkpoint-ch13',
+  title: 'Checkpoint: chart patterns',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'A made-up coin makes two tops at about the same height, with a dip between them. What is the neckline?',
+      options: [
+        'The line across the higher top',
+        'The line across the lowest low of the whole chart',
+        'The line across the right-hand top',
+        'The line across the low of the dip between the tops',
+      ],
+      correct: 3,
+      explain:
+        'The neckline is drawn across the low of the dip between the two tops. A close under it is the signal our rule waits for. Until then it is only two bumps.',
+      taughtIn: { kind: 'lesson', id: 'lesson-turn-shapes' },
+    },
+    {
+      question:
+        'Made-up case: a double top has both tops at 30.00 and a neckline at 25.00. A day closes at 24.00. Using Lesson 45’s rule, where is the measured target?',
+      options: ['15.00', '20.00', '30.00', '35.00'],
+      correct: 1,
+      explain:
+        'The height is 30.00 − 25.00 = 5.00. Measured again from the neckline, the way price broke, the target is 25.00 − 5.00 = 20.00. 15.00 takes the height off twice, 30.00 is the top, and 35.00 adds the height upward. It is a rule of thumb, not a promise.',
+      taughtIn: { kind: 'lesson', id: 'lesson-turn-shapes' },
+    },
+    {
+      question: 'Which is true of a head and shoulders top?',
+      options: [
+        'Its middle peak is the highest of the three',
+        'Its first peak is the highest of the three',
+        'Its three peaks are all the same height',
+        'Its last peak is the highest of the three',
+      ],
+      correct: 0,
+      explain:
+        'A head and shoulders has three peaks in a row, and the middle one, the head, is the highest. The two shoulders are lower. Its neckline is drawn through the two lows between the peaks.',
+      taughtIn: { kind: 'lesson', id: 'lesson-turn-shapes' },
+    },
+    {
+      question:
+        'A made-up coin’s highs and lows both rise on two lines, the lower line rising faster, so the gap between them closes. What is the shape called?',
+      options: ['An ascending triangle', 'A rectangle', 'A rising wedge', 'A double top'],
+      correct: 2,
+      explain:
+        'Both lines rise and squeeze together: a rising wedge. An ascending triangle has a flat top, a rectangle has two flat sides, and a double top is two peaks, not two lines.',
+      taughtIn: { kind: 'lesson', id: 'lesson-pause-shapes' },
+    },
+    {
+      question:
+        'In Lesson 46’s count of pauses that came after a move of 10% or more, how often did the break go the same way as that move?',
+      options: ['Almost always', 'Rarely', 'Never', 'About half the time'],
+      correct: 3,
+      explain:
+        '22 of 42 pauses (52%) broke the same way, and after any such move the next big exit went the same way about half the time too. A pause did not carry the move on more than chance. It is our count, with overlapping days: not a rule.',
+      taughtIn: { kind: 'lesson', id: 'lesson-pause-shapes' },
+    },
+    {
+      question: 'Which description fits an ascending triangle?',
+      options: [
+        'A flat top and rising lows',
+        'A flat floor and falling tops',
+        'Two parallel rising lines',
+        'Falling tops and rising lows',
+      ],
+      correct: 0,
+      explain:
+        'Ascending means a flat top with lows that climb. A flat floor with falling tops is descending, and falling tops with rising lows is symmetrical. Two parallel lines are a channel.',
+      taughtIn: { kind: 'lesson', id: 'lesson-triangles' },
+    },
+    {
+      question:
+        'In a symmetrical triangle neither side is flat. What is the fairest thing to say about the way out?',
+      options: [
+        'It always breaks up, since both lines lean in',
+        'It can break up or down, so wait for a close outside a line',
+        'It always breaks down',
+        'It never leaves the triangle',
+      ],
+      correct: 1,
+      explain:
+        'With both lines leaning in, neither side says which way. It can break up or down, and in our count a triangle’s name did not give the way out. A close outside a line is the sign you can check.',
+      taughtIn: { kind: 'lesson', id: 'lesson-triangles' },
+    },
+    {
+      question:
+        'Made-up case: a coin’s triangle is 4.00 tall at its widest, its flat top is at 24.00, and a day closes at 25.00. Using Lesson 47’s rule, where is the measured target?',
+      options: ['20.00', '25.00', '29.00', '28.00'],
+      correct: 3,
+      explain:
+        'The widest height, 4.00, is added to the broken line, the top at 24.00: 24.00 + 4.00 = 28.00. 20.00 takes it away, 25.00 is only the close, and 29.00 adds it to the close instead of the line.',
+      taughtIn: { kind: 'lesson', id: 'lesson-triangles' },
+    },
+    {
+      question:
+        'A made-up coin closes just under its neckline. Two days later it closes back over it. In Lesson 39’s rule, what is that called?',
+      options: ['A retest', 'A double bottom', 'A false breakout', 'A confirmation'],
+      correct: 2,
+      explain:
+        'A false breakout is a close beyond a line that comes back inside within a few days. A retest is a return to the old level to see if it holds, a double bottom is a shape, and a confirmation is a second sign, not a failure.',
+      taughtIn: { kind: 'lesson', id: 'lesson-pattern-fails' },
+    },
+    {
+      question: 'Before acting on a shape, which is a fair first step?',
+      options: [
+        'Write the price that proves it wrong, and size from that distance',
+        'Buy before the break to get a better price',
+        'Wait for a friend to agree',
+        'Drop the plan if the break fails',
+      ],
+      correct: 0,
+      explain:
+        'The price that proves the shape wrong goes down before you look at the next candle (Lesson 28), and its distance sets the size (Lesson 17). Buying early treats a guess as a signal, a friend’s agreement is not on the chart, and the plan is the part that stays.',
+      taughtIn: { kind: 'lesson', id: 'lesson-pattern-fails' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -1667,6 +1793,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh10,
   checkpointCh11,
   checkpointCh12,
+  checkpointCh13,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

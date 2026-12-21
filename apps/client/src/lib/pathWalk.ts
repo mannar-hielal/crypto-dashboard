@@ -184,6 +184,19 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 13,
+    title: 'Chart patterns',
+    tone: 'purple',
+    stops: [
+      { kind: 'lesson', title: 'Tops, bottoms and shoulders' },
+      { kind: 'lesson', title: 'Boxes and wedges: a pause in the move' },
+      { kind: 'lesson', title: 'Squeezed between two lines' },
+      { kind: 'lesson', title: 'When a shape does not play out' },
+      { kind: 'checkpoint', title: 'Checkpoint: chart patterns' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────

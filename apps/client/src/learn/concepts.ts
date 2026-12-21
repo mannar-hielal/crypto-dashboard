@@ -167,6 +167,20 @@ export const CONCEPT_IDS = [
   'markdown',
   // Chapter 12, Lesson 43 (2026-12-21)
   'bias',
+  // Chapter 13, Lesson 45 (2026-12-21)
+  'double-top',
+  'double-bottom',
+  'neckline',
+  'head-and-shoulders',
+  'measured-move',
+  // Chapter 13, Lesson 46 (2026-12-21)
+  'rectangle',
+  'rising-wedge',
+  'falling-wedge',
+  // Chapter 13, Lesson 47 (2026-12-21)
+  'ascending-triangle',
+  'descending-triangle',
+  'symmetrical-triangle',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -1018,6 +1032,83 @@ export const CONCEPTS: readonly Concept[] = [
     peek: 'The way you lean while the swing points say so: up, down or neutral, with one flip price that changes your mind. It is a way of looking, not a forecast.',
     think:
       'leaning into a bend in the road: you lean while it curves and sit up when it straightens.',
+    access: FREE,
+  },
+  {
+    id: 'double-top',
+    term: 'Double top',
+    peek: 'Two peaks at about the same height with a dip between them. A close under the dip’s low, the neckline, is the signal our rule waits for.',
+    think: 'two bumps on the same low ceiling: until you step under the line, it is only bumps.',
+    access: FREE,
+  },
+  {
+    id: 'double-bottom',
+    term: 'Double bottom',
+    peek: 'Two lows at about the same height with a rally between them. A close over the rally’s high, the neckline, is the signal.',
+    think: 'a ball dropped twice that stops at the same floor.',
+    access: FREE,
+  },
+  {
+    id: 'neckline',
+    term: 'Neckline',
+    peek: 'The line across the dip between two peaks (or the rally between two lows), or through the two lows of a head and shoulders. A close beyond it is the signal.',
+    think: 'a shelf the price stands on.',
+    access: FREE,
+  },
+  {
+    id: 'head-and-shoulders',
+    term: 'Head and shoulders',
+    peek: 'Three peaks in a row with the middle one highest, and a neckline through the two lows between them. Upside down it is an inverse head and shoulders.',
+    think: 'a person seen from behind: two shoulders and a head in the middle.',
+    access: FREE,
+  },
+  {
+    id: 'measured-move',
+    term: 'Measured move',
+    peek: 'A rule of thumb: measure the shape’s height, then measure it again from the neckline the way price broke. It gives a target, not a promise.',
+    think: 'marking a ruler’s length, then stepping the same distance once more.',
+    access: FREE,
+  },
+  {
+    id: 'rectangle',
+    term: 'Rectangle',
+    peek: 'A sideways stretch once its floor and ceiling are drawn as two flat lines. Its height is the gap between them. From Lessons 31 and 37; here it gets a name and a measure.',
+    think: 'a window frame: price moves inside it until a close lands outside.',
+    access: FREE,
+  },
+  {
+    id: 'rising-wedge',
+    term: 'Rising wedge',
+    peek: 'Highs and lows both rise on two lines that squeeze together, the lower one faster. Textbooks read it as a warning of a fall. In our count it leaned that way, within what luck gives.',
+    think: 'climbing steps that get shorter: still up, with less room each time.',
+    access: FREE,
+  },
+  {
+    id: 'falling-wedge',
+    term: 'Falling wedge',
+    peek: 'Highs and lows both fall on two lines that squeeze together, the upper one faster. Textbooks read it as a hint of a rise. In our count it leaned that way, within what luck gives.',
+    think: 'a funnel narrowing toward its spout: still down, with less room each time.',
+    access: FREE,
+  },
+  {
+    id: 'ascending-triangle',
+    term: 'Ascending triangle',
+    peek: 'A flat top with rising lows: price keeps stopping at one ceiling, but each dip is higher. Its name says up; in our count it did not call the way out.',
+    think: 'a staircase under a low ceiling: each step is higher, the ceiling stays put.',
+    access: FREE,
+  },
+  {
+    id: 'descending-triangle',
+    term: 'Descending triangle',
+    peek: 'A flat floor with falling tops: price keeps landing on one floor, but each rally is lower. Its name says down; in our count it did not call the way out.',
+    think: 'a ball bouncing under a sloping roof: each bounce has less room.',
+    access: FREE,
+  },
+  {
+    id: 'symmetrical-triangle',
+    term: 'Symmetrical triangle',
+    peek: 'Falling tops and rising lows, so both lines lean in. Neither side is flat, and it can break up or down.',
+    think: 'a spring pressed from both sides.',
     access: FREE,
   },
 ];

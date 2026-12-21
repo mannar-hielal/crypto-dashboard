@@ -48,6 +48,9 @@ const HALF_ROOM = 11;
 /** The most flat levels one scene draws (a band is two) */
 const MAX_LEVELS = 6;
 
+/** The most sloped lines one scene draws (chapter 13's wedges and triangles use two) */
+const MAX_TREND_LINES = 2;
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** Axis dates as a reader says them: "2024", "Feb", "8 Feb" */
@@ -283,39 +286,37 @@ function SingleChart({
     };
   }, [ready, levelsKey]);
 
-  // ── A trend line over the candles (Lesson 32, 2026-12-21): two dated prices, drawn straight ──
-  const trend = scene.trendLine;
-  const trendFrom = trend?.from.date;
-  const trendFromPrice = trend?.from.price;
-  const trendTo = trend?.to.date;
-  const trendToPrice = trend?.to.price;
+  // ── Trend lines over the candles (Lesson 32, 2026-12-21; two of them from chapter 13, 2026-12-21): two dated
+  // prices each, drawn straight. `trendLine` is the single one; `trendLines` adds more, at most two in all ──
+  const trendKey = JSON.stringify(
+    [...(scene.trendLine ? [scene.trendLine] : []), ...(scene.trendLines ?? [])].slice(
+      0,
+      MAX_TREND_LINES
+    )
+  );
   useEffect(() => {
     const chart = chartRef.current;
-    if (
-      !ready ||
-      !chart ||
-      trendFrom === undefined ||
-      trendTo === undefined ||
-      trendFromPrice === undefined ||
-      trendToPrice === undefined
-    )
-      return;
-    const line = chart.addSeries(LineSeries, {
-      color: chartColors.candleUp,
-      lineWidth: 2,
-      priceLineVisible: false,
-      lastValueVisible: false,
-      crosshairMarkerVisible: false,
+    if (!ready || !chart || trendKey === '[]') return;
+    const trends = JSON.parse(trendKey) as NonNullable<ChartScene['trendLine']>[];
+    const drawn = trends.map((trend) => {
+      const line = chart.addSeries(LineSeries, {
+        color: chartColors.candleUp,
+        lineWidth: 2,
+        priceLineVisible: false,
+        lastValueVisible: false,
+        crosshairMarkerVisible: false,
+      });
+      line.setData([
+        { time: daySeconds(trend.from.date) as UTCTimestamp, value: trend.from.price },
+        { time: daySeconds(trend.to.date) as UTCTimestamp, value: trend.to.price },
+      ]);
+      return line;
     });
-    line.setData([
-      { time: daySeconds(trendFrom) as UTCTimestamp, value: trendFromPrice },
-      { time: daySeconds(trendTo) as UTCTimestamp, value: trendToPrice },
-    ]);
     return () => {
       // The chart may already be gone (the creating effect's cleanup runs too)
-      if (chartRef.current === chart) chart.removeSeries(line);
+      if (chartRef.current === chart) for (const line of drawn) chart.removeSeries(line);
     };
-  }, [ready, trendFrom, trendFromPrice, trendTo, trendToPrice]);
+  }, [ready, trendKey]);
 
   // ── Push what's shown, and the markers on it ───────────────────────────────
   useEffect(() => {
