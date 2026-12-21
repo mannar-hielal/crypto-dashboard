@@ -12,6 +12,7 @@ import {
   CandlestickSeries,
   createChart,
   createSeriesMarkers,
+  LineSeries,
   LineStyle,
   TickMarkType,
 } from 'lightweight-charts';
@@ -33,6 +34,19 @@ import styles from './LessonChart.module.css';
 const REVEAL_STEP_MS = 150;
 /** Empty candle slots either side, so a marker's label on the first or last days isn't cut off */
 const EDGE_ROOM = 4;
+/** More room on the right: a marker's label on the last candle is centred on it and needs the width */
+const RIGHT_ROOM = 12;
+/** A label on one of the first candles is centred on it and needs more room on the left (2026-12-21) */
+const LEFT_LABEL_ROOM = 12;
+/** A label on the last candles of a long scene needs a share of the width, not a fixed slot count */
+const LAST_LABEL_SHARE = 0.11;
+/** Three or more flat levels stack wide axis tags over the right side: that many slots more room */
+const LEVELS_ROOM = 6;
+/** Two charts side by side are half as wide, so their end labels need more slots each side */
+const HALF_ROOM = 11;
+
+/** The most flat levels one scene draws (a band is two) */
+const MAX_LEVELS = 6;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -247,6 +261,62 @@ function SingleChart({
     };
   }, [ready, planPrice, planLabel]);
 
+  // ── Flat levels across the candles (Lesson 38, 2026-12-21): dashed lines, two make a band ──
+  const levelsKey = scene.levels ? JSON.stringify(scene.levels.slice(0, MAX_LEVELS)) : '';
+  useEffect(() => {
+    const series = seriesRef.current;
+    if (!ready || !series || levelsKey === '') return;
+    const levels = JSON.parse(levelsKey) as { price: number; label: string }[];
+    const lines = levels.map((l) =>
+      series.createPriceLine({
+        price: l.price,
+        color: chartColors.lessonMarker,
+        lineStyle: LineStyle.Dashed,
+        lineWidth: 1,
+        axisLabelVisible: true,
+        title: l.label,
+      })
+    );
+    return () => {
+      // The series may already be gone with its chart (the creating effect's cleanup runs too)
+      if (seriesRef.current === series) for (const line of lines) series.removePriceLine(line);
+    };
+  }, [ready, levelsKey]);
+
+  // ── A trend line over the candles (Lesson 32, 2026-12-21): two dated prices, drawn straight ──
+  const trend = scene.trendLine;
+  const trendFrom = trend?.from.date;
+  const trendFromPrice = trend?.from.price;
+  const trendTo = trend?.to.date;
+  const trendToPrice = trend?.to.price;
+  useEffect(() => {
+    const chart = chartRef.current;
+    if (
+      !ready ||
+      !chart ||
+      trendFrom === undefined ||
+      trendTo === undefined ||
+      trendFromPrice === undefined ||
+      trendToPrice === undefined
+    )
+      return;
+    const line = chart.addSeries(LineSeries, {
+      color: chartColors.candleUp,
+      lineWidth: 2,
+      priceLineVisible: false,
+      lastValueVisible: false,
+      crosshairMarkerVisible: false,
+    });
+    line.setData([
+      { time: daySeconds(trendFrom) as UTCTimestamp, value: trendFromPrice },
+      { time: daySeconds(trendTo) as UTCTimestamp, value: trendToPrice },
+    ]);
+    return () => {
+      // The chart may already be gone (the creating effect's cleanup runs too)
+      if (chartRef.current === chart) chart.removeSeries(line);
+    };
+  }, [ready, trendFrom, trendFromPrice, trendTo, trendToPrice]);
+
   // ── Push what's shown, and the markers on it ───────────────────────────────
   useEffect(() => {
     const series = seriesRef.current;
@@ -271,11 +341,21 @@ function SingleChart({
       }))
     );
     // A frozen scene keeps its full width, so the candles still to come have room
-    chartRef.current
-      ?.timeScale()
-      .setVisibleLogicalRange({ from: -EDGE_ROOM, to: bars.length - 1 + EDGE_ROOM });
+    const first = bars[0]?.time ?? 0;
+    const last = bars[bars.length - 1]?.time ?? 0;
+    const nearFirst = scene.markers.some((m) => daySeconds(m.date) <= first + 2 * 86_400);
+    const nearLast = scene.markers.some((m) => daySeconds(m.date) >= last - 2 * 86_400);
+    const leftRoom = half ? HALF_ROOM : nearFirst ? LEFT_LABEL_ROOM : EDGE_ROOM;
+    const rightRoom = half
+      ? HALF_ROOM
+      : Math.max(RIGHT_ROOM, nearLast ? Math.ceil(bars.length * LAST_LABEL_SHARE) : 0) +
+        ((scene.levels?.length ?? 0) > 2 ? LEVELS_ROOM : 0);
+    chartRef.current?.timeScale().setVisibleLogicalRange({
+      from: -leftRoom,
+      to: bars.length - 1 + rightRoom,
+    });
     if (chartRef.current) onReady?.({ chart: chartRef.current, series, bars });
-  }, [bars, count, scene, onReady]);
+  }, [bars, count, scene, onReady, half]);
 
   if (failed) return <>{fallback}</>;
   return (

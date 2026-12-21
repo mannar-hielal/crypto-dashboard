@@ -201,6 +201,85 @@ const ARTS: LessonArtId[] = [
   'journalTab',
   'journalPattern',
   'peekTradePlan',
+  'chartRecord',
+  'peekChartIdeas',
+  'footprints',
+  'knownNews',
+  'crowdSame',
+  'chartCannot',
+  'peekReadCandle',
+  'twoCandles',
+  'bodyWick',
+  'candleShapes',
+  'hoursToDay',
+  'candleChain',
+  'peekSwingPoints',
+  'zigzag',
+  'swingLate',
+  'stairs',
+  'peekReadChart',
+  'trendRamp',
+  'stopFromLow',
+  'fiveSteps',
+  'peekDoji',
+  'tugOfWar',
+  'dojiFamily',
+  'forming',
+  'peekHammer',
+  'hammerShape',
+  'starShape',
+  'threeCandles',
+  'placeMatters',
+  'confirmStep',
+  'hammerStop',
+  'countBars',
+  'peekEngulf',
+  'bullEngulf',
+  'bearEngulf',
+  'engulfStop',
+  'countBarsEngulf',
+  'peekVolume',
+  'volumeBars',
+  'volumeUsual',
+  'volumeColour',
+  'volumeVsAverage',
+  'countBarsVolume',
+  'venueBars',
+  'symbolBarStat',
+  'peekFloors',
+  'floorCeiling',
+  'memoryOrders',
+  'peekZones',
+  'levelBand',
+  'roundNumber',
+  'flipZone',
+  'countBarsRound',
+  'countBarsHold',
+  'peekBreakouts',
+  'closeAbove',
+  'breakBack',
+  'breakRetest',
+  'stopsBeyond',
+  'countBarsBreak',
+  'volumeBreaks',
+  'peekLevelPlan',
+  'levelTrade',
+  'slopingFloor',
+  'peekDips',
+  'dipOrTurn',
+  'countBarsBounce',
+  'peekCycle',
+  'cycleLoop',
+  'seasons',
+  'phaseBars',
+  'cycleLengths',
+  'peekLean',
+  'leanBend',
+  'flipSteps',
+  'downLine',
+  'countBarsLean',
+  'peekFullRead',
+  'addedThree',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -384,6 +463,85 @@ const TELLING: LessonArtId[] = [
   'journalTab',
   'journalPattern',
   'peekTradePlan',
+  'chartRecord',
+  'peekChartIdeas',
+  'footprints',
+  'knownNews',
+  'crowdSame',
+  'chartCannot',
+  'peekReadCandle',
+  'twoCandles',
+  'bodyWick',
+  'candleShapes',
+  'hoursToDay',
+  'candleChain',
+  'peekSwingPoints',
+  'zigzag',
+  'swingLate',
+  'stairs',
+  'peekReadChart',
+  'trendRamp',
+  'stopFromLow',
+  'fiveSteps',
+  'peekDoji',
+  'tugOfWar',
+  'dojiFamily',
+  'forming',
+  'peekHammer',
+  'hammerShape',
+  'starShape',
+  'threeCandles',
+  'placeMatters',
+  'confirmStep',
+  'hammerStop',
+  'countBars',
+  'peekEngulf',
+  'bullEngulf',
+  'bearEngulf',
+  'engulfStop',
+  'countBarsEngulf',
+  'peekVolume',
+  'volumeBars',
+  'volumeUsual',
+  'volumeColour',
+  'volumeVsAverage',
+  'countBarsVolume',
+  'venueBars',
+  'symbolBarStat',
+  'peekFloors',
+  'floorCeiling',
+  'memoryOrders',
+  'peekZones',
+  'levelBand',
+  'roundNumber',
+  'flipZone',
+  'countBarsRound',
+  'countBarsHold',
+  'peekBreakouts',
+  'closeAbove',
+  'breakBack',
+  'breakRetest',
+  'stopsBeyond',
+  'countBarsBreak',
+  'volumeBreaks',
+  'peekLevelPlan',
+  'levelTrade',
+  'slopingFloor',
+  'peekDips',
+  'dipOrTurn',
+  'countBarsBounce',
+  'peekCycle',
+  'cycleLoop',
+  'seasons',
+  'phaseBars',
+  'cycleLengths',
+  'peekLean',
+  'leanBend',
+  'flipSteps',
+  'downLine',
+  'countBarsLean',
+  'peekFullRead',
+  'addedThree',
 ];
 
 describe('the guides', () => {
@@ -589,6 +747,21 @@ describe('LessonArt', () => {
       'peekSpeeds',
       'peekFit',
       'peekTradePlan',
+      'peekChartIdeas',
+      'peekReadCandle',
+      'peekSwingPoints',
+      'peekReadChart',
+      'peekDoji',
+      'peekHammer',
+      'peekEngulf',
+      'peekVolume',
+      'peekFloors',
+      'peekZones',
+      'peekBreakouts',
+      'peekDips',
+      'peekCycle',
+      'peekLean',
+      'peekFullRead',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -652,7 +825,7 @@ describe('LessonArt', () => {
     expect(words('fakeHeadline')).toMatch(/official.*Funds approved.*not true.*hacked/);
     // Lesson 19: the hours, the week, the quiet candle, a day's range, two coins' ranges
     expect(words('hoursBars')).toMatch(
-      /each UTC hour.*0.*6.*12.*18.*busiest 14:00 about 740.*quietest 22:00 about 330/
+      /each UTC hour.*0.*6.*12.*18.*busiest 14:00, about 740.*quietest 22:00, about 330/
     );
     expect(words('weekBars')).toMatch(/a weekday.*13,500.*a weekend day.*7,800.*about 42% less/);
     expect(words('quietCandle')).toMatch(
@@ -742,10 +915,10 @@ describe('LessonArt', () => {
     );
     // Lesson 27: two weeks, a pot, the same 2% on two accounts, a desk, four questions
     expect(words('weekGrids')).toMatch(
-      /Lena.s week.*a few small gaps.*Zoe.s week.*long blocks, most mornings.*dark: busy.*amber: free.*the week decides/
+      /Lena.s week.*a few small gaps.*Zoe.s week.*long morning blocks.*dark: busy.*amber: free.*the week decides/
     );
     expect(words('pot')).toMatch(
-      /simmer.*a glance now and then.*fast boil.*you at the pot, stirring/
+      /simmer.*a glance.*now and then.*fast boil.*you at the pot,.*stirring/
     );
     expect(words('twoAccounts')).toMatch(
       /the same 2% gain.*on \$500.*\$10.*on \$5,000.*\$100.*ten times the dollars/
@@ -762,10 +935,163 @@ describe('LessonArt', () => {
     );
     expect(words('tradePlanCard')).toMatch(/trade plan.*Entry.*Stop.*Target.*Size/);
     expect(words('checklist')).toMatch(
-      /bigger picture looked at.*entry set.*stop set.*target set.*size.*one no means wait/
+      /bigger picture looked at.*entry set.*stop set.*size from my loss.*target set.*one no means wait/
     );
     expect(words('journalTab')).toMatch(/Journal.*Time.*Text.*my plan.*newest line first/);
     expect(words('journalPattern')).toMatch(/bought above my price.*read what repeats/);
+    // Lesson 29: a record of candles, footprints, a known date, three people, what a candle cannot show
+    expect(words('chartRecord')).toMatch(/\?.*a record, not a crystal ball/);
+    expect(words('footprints')).toMatch(
+      /footprints in sand.*\?.*where it went and which way.*not where it will stop/
+    );
+    expect(words('knownNews')).toMatch(
+      /the day.*weeks of buying.*a known date is mostly priced in/
+    );
+    expect(words('crowdSame')).toMatch(
+      /one feeling, three people.*similar feelings, similar shapes.*a tendency, not a rule/
+    );
+    expect(words('chartCannot')).toMatch(
+      /why\?.*what next\?.*how much\?.*a candle shows what happened/
+    );
+    // Lesson 30: two real days, a candle's parts, four shapes, hours into a day, a chain of days
+    expect(words('twoCandles')).toMatch(
+      /20 Aug.*23 Jan.*far from the open.*near the open.*same coin/
+    );
+    expect(words('bodyWick')).toMatch(/upper wick.*body: open to close.*lower wick.*the lengths/);
+    expect(words('candleShapes')).toMatch(/20 Aug.*21 Nov.*23 Jan.*14 Apr.*own range/);
+    expect(words('hoursToDay')).toMatch(/24 hourly.*1 daily.*the same four prices, one day/);
+    expect(words('candleChain')).toMatch(/17 Nov.*23 Nov.*each opens where the last closed/);
+    // Lesson 31: a zigzag, five real highs, two steps of made-up prices
+    expect(words('zigzag')).toMatch(/tops and bottoms both climb/);
+    expect(words('swingLate')).toMatch(/swing high.*stay lower.*Today:.*not yet.*two days later/);
+    expect(words('stairs')).toMatch(
+      /swing highs.*swing lows.*70.00.*74.00.*\+4.00.*62.00.*65.00.*\+3.00.*above zero/
+    );
+    // Lesson 32: a ramp under two lows, a stop under a swing low, the five steps
+    expect(words('trendRamp')).toMatch(/16 Apr low.*29 Apr low.*two lows draw the line/);
+    expect(words('stopFromLow')).toMatch(
+      /bought 80.00.*swing low 76.00.*stop 75.50.*room.*the stop sits just under the low/
+    );
+    expect(words('fiveSteps')).toMatch(
+      /in this order.*clock.*swings.*direction.*stop.*wait.*skipping is a choice/
+    );
+    // Lesson 33: a rope pulled both ways, the three doji shapes, one candle at three moments of a day
+    expect(words('tugOfWar')).toMatch(/far this way.*far that way.*a lot of effort, no winner/);
+    expect(words('dojiFamily')).toMatch(/plus.*T.*flipped T.*open and close nearly equal/);
+    expect(words('forming')).toMatch(
+      /06:00.*long body.*14:00.*lower line.*24:00.*a T.*the shape can change all day/
+    );
+    // Lesson 34: the hammer and its mirror, three made-up candles, one shape in two places, a wait, a stop, a count
+    expect(words('hammerShape')).toMatch(
+      /run of falls.*little or no.*wick above.*small body.*lower wick at.*least 2x the body.*long tail below, after falls/
+    );
+    expect(words('starShape')).toMatch(
+      /run of rises.*upper wick at.*least 2x the body.*small body.*little or no.*wick below.*long tail above, after rises/
+    );
+    expect(words('threeCandles')).toMatch(/A.*B.*C.*made-up SunCoin, one scale/);
+    expect(words('placeMatters')).toMatch(/after falls.*after rises.*same shape, another place/);
+    expect(words('confirmStep')).toMatch(
+      /its high.*the pattern.*next close.*a close above its high is a sign/
+    );
+    expect(words('hammerStop')).toMatch(
+      /the hammer.*confirming close.*stop, a little under the low.*the stop sits under the low/
+    );
+    expect(words('countBars')).toMatch(
+      /next close higher.*next close lower.*42\.1%.*hammers.*49\.3%.*any day.*61\.1%.*stars.*50\.4%.*a clue, not a promise/
+    );
+    // Lesson 35: the engulfing pair drawn both ways, a stop under the pair, the count in bars
+    expect(words('bullEngulf')).toMatch(
+      /new close 101.*old open 100.*new open 96.*the new body covers the old one/
+    );
+    expect(words('bearEngulf')).toMatch(
+      /new open 104.*old open 100.*new close 99.*the new body covers the old one/
+    );
+    expect(words('engulfStop')).toMatch(
+      /its high.*the pair.*next close.*stop, just under the pair’s low.*the stop sits under the pair/
+    );
+    expect(words('countBarsEngulf')).toMatch(
+      /next close higher.*next close lower.*51\.5%.*bullish.*49\.3%.*any day.*41\.5%.*bearish.*50\.4%.*a clue, not a promise/
+    );
+    // Lesson 36: volume bars drawn from real numbers, their colour, a coin against its usual, the count, three exchanges, the stat
+    expect(words('volumeBars')).toMatch(
+      /Bitcoin traded each day.*10 Mar.*real numbers; the app draws no bars/
+    );
+    expect(words('volumeUsual')).toMatch(
+      /10 Mar.*the five days: usual 3,824.*the app draws no bars/
+    );
+    expect(words('volumeColour')).toMatch(
+      /same height, same amount traded.*up candle.*down candle.*colour = the candle; height = amount/
+    );
+    expect(words('volumeVsAverage')).toMatch(
+      /both about 2x their usual.*800.*small coin.*8,000.*Bitcoin.*judge a coin against itself/
+    );
+    expect(words('countBarsVolume')).toMatch(
+      /next close higher.*next close lower.*crowd.*58\.8%.*thin.*51\.7%.*crowd.*33\.3%.*thin.*42\.6%.*49\.3% and 50\.4%/
+    );
+    expect(words('venueBars')).toMatch(
+      /one coin, three volumes.*Exchange A.*Exchange B.*Exchange C.*made up/
+    );
+    expect(words('symbolBarStat')).toMatch(/Volume \(base\).*12,345.*a sum for the candles loaded/);
+    // Lesson 37: a price between a floor and a ceiling, the orders that wait at a remembered price
+    expect(words('floorCeiling')).toMatch(/ceiling.*floor.*bounces, but a level can break/);
+    expect(words('memoryOrders')).toMatch(/orders.*that price.*orders often wait near it/);
+    // Lesson 38: a band, a round number, a flipped floor and the two counts
+    expect(words('levelBand')).toMatch(/zone.*a band, not a line/);
+    expect(words('roundNumber')).toMatch(/round number.*price near a round number/);
+    expect(words('flipZone')).toMatch(/old floor.*a floor can turn into a ceiling/);
+    expect(words('countBarsRound')).toMatch(/12\.2%.*9\.9%.*what luck gives, 10\.0%/);
+    expect(words('countBarsHold')).toMatch(/53%.*52%.*37%.*44%.*a small, overlapping sample/);
+    // Lesson 39: a close over the line, through and back, a retest, stops past a level and our two counts
+    expect(words('closeAbove')).toMatch(/close.*ceiling.*a close beyond the line/);
+    expect(words('breakBack')).toMatch(/through.*back under.*through, then back under/);
+    expect(words('breakRetest')).toMatch(/retest.*a return to the old level/);
+    expect(words('stopsBeyond')).toMatch(/stop.*made up: stops wait past a level/);
+    expect(words('countBarsBreak')).toMatch(
+      /25 of 40 false.*under 1% beyond.*20 of 55 false.*1% or more beyond.*All: 45 of 95 \(47%\).*our recipe: small, overlapping/
+    );
+    expect(words('volumeBreaks')).toMatch(
+      /2\.60x.*Solana.*1\.42x.*Bitcoin.*usual: 1x.*the five days before/
+    );
+    expect(words('peekLevelPlan')).toMatch(
+      /Bounce.*or break.*Stop.*beyond.*Target.*at next.*Skip.*the middle/
+    );
+    expect(words('levelTrade')).toMatch(
+      /\?.*out.*in.*stop.*ceiling zone.*floor zone.*in, stop and out from the zones/
+    );
+    expect(words('slopingFloor')).toMatch(/close under.*a rising floor is still a band/);
+    // Lesson 41: a dip against a turn and a bounce in a fall, behind one fence, and our count
+    expect(words('dipOrTurn')).toMatch(
+      /a dip in a climb.*a bounce in a fall.*fence.*a close beyond.*the fence: the last swing point/
+    );
+    expect(words('countBarsBounce')).toMatch(
+      /40 big bounces.*19 of 40.*under again.*9 of 40.*past peak.*12 of 40.*neither.*our recipe: small, overlapping/
+    );
+    // Lesson 42: the four-part loop, the seasons, volume per part and the parts' lengths
+    expect(words('cycleLoop')).toMatch(
+      /base.*climb.*stall.*fall.*Bitcoin, 5 July to 18 August 2026:.*61,308.80 to 66,968.50/
+    );
+    expect(words('seasons')).toMatch(
+      /winter.*base.*spring.*climb.*summer.*stall.*autumn.*fall.*a map, not a calendar/
+    );
+    expect(words('phaseBars')).toMatch(
+      /6,938.*base.*7,236.*climb.*7,308.*stall.*14,490.*fall.*drawn from real numbers.*no volume bars/
+    );
+    expect(words('cycleLengths')).toMatch(
+      /45.*base.*34.*climb.*37.*stall.*53 so far.*fall.*no calendar, no fixed length/
+    );
+    // Lesson 43: the lean's road and flip price, its three leans, the falling line and our count
+    expect(words('leanBend')).toMatch(/flip price.*a lean, until the flip price/);
+    expect(words('flipSteps')).toMatch(
+      /Up.*Neutral.*Down.*up to neutral.*first close under the last low.*neutral to down.*a lower high and a lower low.*down to neutral.*close over the last lower high/
+    );
+    expect(words('downLine')).toMatch(/first high.*second high.*two highs draw the line/);
+    expect(words('countBarsLean')).toMatch(
+      /14 of 32.*5% up first.*18 of 32.*5% down first.*37.*35.*37, 35 of 73.*last two.*small, overlapping sample/
+    );
+    // Lesson 44: the three small charts and the three questions under them
+    expect(words('addedThree')).toMatch(
+      /Which\s*part\?Dip or\s*turn\?My\s*lean\?the same read, three times/
+    );
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it

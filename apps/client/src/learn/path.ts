@@ -194,6 +194,77 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'checkpoint', id: 'checkpoint-ch8', access: FREE },
     ],
   },
+  {
+    // Chapter 9 (outline notes 122, 2026-12-21): our own title, amber again (the tones cycle after chapter
+    // 8's green, as chapter 6's amber followed chapter 5's green). Built lesson by lesson; its checkpoint
+    // closes it (2026-12-21)
+    id: 'ch9',
+    number: 9,
+    title: 'Reading the chart',
+    tone: 'amber',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-chart-ideas', access: FREE },
+      { kind: 'lesson', id: 'lesson-read-candle', access: FREE },
+      { kind: 'lesson', id: 'lesson-swings-trends', access: FREE },
+      { kind: 'lesson', id: 'lesson-read-chart', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch9', access: FREE },
+    ],
+  },
+  {
+    // Chapter 10 (outline notes 123, 2026-12-21): our own title, purple again (the tones cycle after chapter
+    // 9's amber, as chapter 7's purple followed chapter 6's amber). Built lesson by lesson; its checkpoint
+    // closes it (2026-12-21)
+    id: 'ch10',
+    number: 10,
+    title: 'Candle patterns',
+    tone: 'purple',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-doji-pause', access: FREE },
+      { kind: 'lesson', id: 'lesson-hammer-star', access: FREE },
+      { kind: 'lesson', id: 'lesson-engulfing', access: FREE },
+      { kind: 'lesson', id: 'lesson-volume-check', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch10', access: FREE },
+    ],
+  },
+  {
+    // Chapter 11 (outline notes 146, 2026-12-21): our own title, green again (the tones cycle after chapter
+    // 10's purple, as chapter 8's green followed chapter 7's purple). Built lesson by lesson; its checkpoint
+    // closes it (2026-12-21)
+    id: 'ch11',
+    number: 11,
+    title: 'Floors and ceilings',
+    tone: 'green',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-floors-ceilings', access: FREE },
+      { kind: 'lesson', id: 'lesson-level-bands', access: FREE },
+      { kind: 'lesson', id: 'lesson-breakouts', access: FREE },
+      { kind: 'lesson', id: 'lesson-level-plan', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch11', access: FREE },
+    ],
+  },
+  {
+    // Chapter 12 (outline notes 147, 2026-12-21): our own title, amber again (the tones cycle after chapter 11's
+    // green). Built lesson by lesson; its checkpoint closes it (2026-12-21)
+    id: 'ch12',
+    number: 12,
+    title: 'Dips, bounces and cycles',
+    tone: 'amber',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-dip-bounce', access: FREE },
+      { kind: 'lesson', id: 'lesson-market-cycle', access: FREE },
+      { kind: 'lesson', id: 'lesson-lean', access: FREE },
+      { kind: 'lesson', id: 'lesson-three-charts', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch12', access: FREE },
+    ],
+  },
 ];
 
 /**

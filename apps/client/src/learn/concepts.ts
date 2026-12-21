@@ -117,6 +117,56 @@ export const CONCEPT_IDS = [
   'trade-plan',
   'pre-trade-checklist',
   'trade-journal',
+  // Chapter 9, Lesson 29 (2026-12-21)
+  'technical-analysis',
+  'priced-in',
+  'trend',
+  // Chapter 9, Lesson 30 (2026-12-21)
+  'candle-body',
+  'wick',
+  // Chapter 9, Lesson 31 (2026-12-21)
+  'swing-high',
+  'swing-low',
+  'uptrend',
+  'downtrend',
+  'sideways',
+  // Chapter 9, Lesson 32 (2026-12-21)
+  'trend-line',
+  'confirmation',
+  // Chapter 10, Lesson 33 (2026-12-21)
+  'indecision',
+  'doji',
+  'closed-candle',
+  // Chapter 10, Lesson 34 (2026-12-21)
+  'hammer',
+  'shooting-star',
+  // Chapter 10, Lesson 35 (2026-12-21)
+  'engulfing',
+  // Chapter 10, Lesson 36 (2026-12-21)
+  'volume',
+  'relative-volume',
+  // Chapter 11, Lesson 37 (2026-12-21)
+  'resistance',
+  'support',
+  // Chapter 11, Lesson 38 (2026-12-21)
+  'price-zone',
+  'role-flip',
+  'round-number',
+  // Chapter 11, Lesson 39 (2026-12-21)
+  'breakout',
+  'false-breakout',
+  'retest',
+  // Chapter 12, Lesson 41 (2026-12-21)
+  'pullback',
+  'relief-rally',
+  // Chapter 12, Lesson 42 (2026-12-21)
+  'market-cycle',
+  'accumulation',
+  'markup',
+  'distribution',
+  'markdown',
+  // Chapter 12, Lesson 43 (2026-12-21)
+  'bias',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -706,6 +756,268 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Trade journal',
     peek: 'Your record of trades and notes, written so you can read it back and find what repeats.',
     think: 'a diary for your trades.',
+    access: FREE,
+  },
+  {
+    id: 'technical-analysis',
+    term: 'Technical analysis',
+    peek: 'Studying a chart of past prices: where price has been, how far it moved and which way it was heading. It describes the past. It cannot promise the future.',
+    think: 'footprints in sand: they show where someone walked, not where they will stop.',
+    access: FREE,
+  },
+  {
+    id: 'priced-in',
+    term: 'Priced in',
+    peek: 'News many people already know has mostly moved the price before it arrives. A surprise can still move it.',
+    think: 'a wedding date everyone knows: guests have booked their trips long before the day.',
+    access: FREE,
+  },
+  {
+    id: 'trend',
+    term: 'Trend',
+    peek: 'A direction a price has held over a stretch: up, down or sideways. A trend tends to carry on for a while, and it can end at any time.',
+    think: 'a river’s current: a boat drifts along it until the river bends.',
+    access: FREE,
+  },
+  {
+    id: 'candle-body',
+    term: 'Candle body',
+    peek: 'The block between a candle’s open and its close. A long body means price ended far from where it began; a short one means it ended near where it began.',
+    think: 'the distance between where a walk began and where it ended, with the detours left out.',
+    access: FREE,
+  },
+  {
+    id: 'wick',
+    term: 'Wick',
+    peek: 'The thin line past a candle’s body, up to the high or down to the low. A long wick means price went that far, then came back.',
+    think: 'the top of a tossed ball’s flight: it really got that high, even though it came down.',
+    access: FREE,
+  },
+  {
+    id: 'swing-high',
+    term: 'Swing high',
+    peek: 'A candle whose high is above the highs of the two candles on each side of it. It is a turning point, and it is only known two days later on a daily chart.',
+    think: 'the top of a hill, which you can only be sure of once the path has started down.',
+    access: FREE,
+  },
+  {
+    id: 'swing-low',
+    term: 'Swing low',
+    peek: 'A candle whose low is under the lows of the two candles on each side of it. A turning point, known late.',
+    think: 'the bottom of a valley, which you only see once the path climbs again.',
+    access: FREE,
+  },
+  {
+    id: 'uptrend',
+    term: 'Uptrend',
+    peek: 'A stretch where each swing high and each swing low is higher than the one before.',
+    think: 'a staircase going up. Where it stops matching: a price staircase can break.',
+    access: FREE,
+  },
+  {
+    id: 'downtrend',
+    term: 'Downtrend',
+    peek: 'A stretch where each swing high and each swing low is lower than the one before.',
+    think: 'a staircase going down. A falling trend can end, too.',
+    access: FREE,
+  },
+  {
+    id: 'sideways',
+    term: 'Sideways',
+    peek: 'A stretch where swing highs and swing lows stay at about the same levels, so the price moves in a band.',
+    think: 'a ball rolling to and fro in a shallow dish.',
+    access: FREE,
+  },
+  {
+    id: 'trend-line',
+    term: 'Trend line',
+    peek: 'A straight line through two swing lows (in a climb) or two swing highs (in a slide), pushed forward. A close beyond it is a warning.',
+    think: 'a ramp under a rolling ball: the ball can still leave it.',
+    access: FREE,
+  },
+  {
+    id: 'confirmation',
+    term: 'Confirmation',
+    peek: 'A second sign you wait for before you act, so one move does not fool you. Waiting can cost the first part of a real turn.',
+    think: 'asking a second witness before you believe a story.',
+    access: FREE,
+  },
+  {
+    id: 'indecision',
+    term: 'Indecision',
+    peek: 'A day when price travelled far and closed near where it opened: a tiny body in a big range.',
+    think: 'a rope pulled both ways: the flag ends where it began.',
+    access: FREE,
+  },
+  {
+    id: 'doji',
+    term: 'Doji',
+    peek: 'A candle whose open and close are equal or very close, so its body is a thin line. It reports a pause, not a turn.',
+    think:
+      'a held breath: the day stopped where it started. Where it stops matching: a held breath ends in a move, and a doji promises none.',
+    access: FREE,
+  },
+  {
+    id: 'closed-candle',
+    term: 'Closed candle',
+    peek: 'A candle whose time has ended, so its open, high, low and close are final. Until then its close is just the latest price.',
+    think: 'a drawing that is not dry yet: wait before you judge it.',
+    access: FREE,
+  },
+  {
+    id: 'hammer',
+    term: 'Hammer',
+    peek: 'A candle with a small body near its top, a lower wick at least twice the body and little or no wick above, after a run of falls. It describes a day. It does not promise a turn.',
+    think:
+      'a diver who touched the bottom and came back up: the dive happened. Where it stops matching: it does not say where the swim goes next.',
+    access: FREE,
+  },
+  {
+    id: 'shooting-star',
+    term: 'Shooting star',
+    peek: 'The mirror of the hammer: a small body low in the range, an upper wick at least twice the body and little or no wick below, after a run of rises. A clue, not a promise.',
+    think:
+      'a rocket that shot up and came back down near its launch pad. Where it stops matching: a rocket falls by physics, a price by choices.',
+    access: FREE,
+  },
+  {
+    id: 'engulfing',
+    term: 'Engulfing',
+    peek: 'Two candles in a row where the second body covers the whole first body. Bullish after a fall, bearish after a rise. It describes what happened; it is a clue, not a promise.',
+    think:
+      'a big wave washing over a small one. It shows the wave rolled, not what the next one does.',
+    access: FREE,
+  },
+  {
+    id: 'volume',
+    term: 'Volume',
+    peek: 'How much of a coin traded in one candle, counted in the coin. It says how busy the candle was, not who won.',
+    think:
+      'a shop’s till that counts every item sold in a day: it shows how busy the day was, not whether shoppers were happy.',
+    access: FREE,
+  },
+  {
+    id: 'relative-volume',
+    term: 'Relative volume',
+    peek: 'A candle’s volume divided by the average of the same coin’s five days before. About 1 is usual; 2 is twice usual.',
+    think: 'a corner shop’s busy day, judged against that shop’s own usual.',
+    access: FREE,
+  },
+  {
+    id: 'resistance',
+    term: 'Resistance',
+    peek: 'A price where it has turned down before. Many traders call it a ceiling. It is a tendency, not a promise, and it can give way.',
+    think:
+      'a low ceiling in an attic: you have bumped your head on it before, and a ceiling can still be raised.',
+    access: FREE,
+  },
+  {
+    id: 'support',
+    term: 'Support',
+    peek: 'A price where it has turned up before. Many traders call it a floor. It is a tendency, not a promise, and it can give way.',
+    think: 'a shelf: things have rested on it before, but a shelf can still break.',
+    access: FREE,
+  },
+  {
+    id: 'price-zone',
+    term: 'Price zone',
+    peek: 'A level drawn as a band, from the lowest to the highest of its touches, because price rarely turns at one exact number. It is our rule: other traders draw zones other ways.',
+    think: 'a doormat: you do not step on one thread, you step on the mat.',
+    access: FREE,
+  },
+  {
+    id: 'role-flip',
+    term: 'Flip',
+    peek: 'When price closes beyond a level, the old floor may act as a ceiling, or the old ceiling as a floor, for a while. It is a tendency: in our one case it lasted three days.',
+    think:
+      'one slab between two flats: the floor of the upper flat, the ceiling of the lower one. A level, unlike a slab, can fade.',
+    access: FREE,
+  },
+  {
+    id: 'round-number',
+    term: 'Round number',
+    peek: 'A price people like to name, such as 60,000 or 100. Traders watch them. In our count of Bitcoin swing points they sat near round numbers about as often as luck gives.',
+    think: 'a milestone on a road: drivers notice it, but the road does not change there.',
+    access: FREE,
+  },
+  {
+    id: 'breakout',
+    term: 'Breakout',
+    peek: 'A close beyond the zone around a level: above a ceiling’s top, or under a floor’s bottom. A wick that pokes out and closes back inside is not one.',
+    think:
+      'crossing a river: you are across when both feet are on the far bank, not when one toe is wet.',
+    access: FREE,
+  },
+  {
+    id: 'false-breakout',
+    term: 'False breakout',
+    peek: 'A breakout that closes back under a ceiling’s top (or over a floor’s bottom) within a few days (three, in our rule). It shows a break is a clue, not a promise.',
+    think: 'a swing door: you push through and it swings back.',
+    access: FREE,
+  },
+  {
+    id: 'retest',
+    term: 'Retest',
+    peek: 'After a break, price comes back to the old level to see whether it holds. It can hold or give way.',
+    think: 'testing a new floorboard before putting your whole weight on it.',
+    access: FREE,
+  },
+  {
+    id: 'pullback',
+    term: 'Pullback',
+    peek: 'A dip inside a climb that stays above the last swing low. Many traders call a dip under 10% a pullback and a deeper one a correction; that line is habit, not law.',
+    think:
+      'a runner slowing on a hill, still on the path. Where it stops matching: a runner chooses to go on, a price does not.',
+    access: FREE,
+  },
+  {
+    id: 'relief-rally',
+    term: 'Relief rally',
+    peek: 'A rise inside a fall that stops under the last lower high. Also called a bear-market rally. The fall is only in question once a close goes beyond that high.',
+    think: 'a ball bouncing down a staircase: it rises each time and still ends lower.',
+    access: FREE,
+  },
+  {
+    id: 'market-cycle',
+    term: 'Market cycle',
+    peek: 'A common order of four parts: a base, a climb, a stall and a fall. It is a map drawn afterwards: it describes, it cannot promise.',
+    think: 'the four seasons of a year. Where it stops matching: a market follows no calendar.',
+    access: FREE,
+  },
+  {
+    id: 'accumulation',
+    term: 'Accumulation',
+    peek: 'The chart name for a base: a sideways stretch after a fall. The name guesses that buyers are quietly collecting. A chart cannot show who buys.',
+    think: 'a hiker resting at the foot of a hill: you see the rest, not what the hiker plans.',
+    access: FREE,
+  },
+  {
+    id: 'markup',
+    term: 'Markup',
+    peek: 'The chart name for a climb. It starts at the first close above the base, and the highs mostly step up.',
+    think: 'spring after a quiet winter: growth, with a few cold days on the way.',
+    access: FREE,
+  },
+  {
+    id: 'distribution',
+    term: 'Distribution',
+    peek: 'The chart name for a stall: a sideways stretch after a climb. The name guesses that sellers are quietly unloading. A chart cannot show who sells.',
+    think: 'the last warm days of summer: the end of the heat, or only a warm spell.',
+    access: FREE,
+  },
+  {
+    id: 'markdown',
+    term: 'Markdown',
+    peek: 'The chart name for a fall. It starts at the first close under the stall’s floor, and swing highs step down.',
+    think: 'autumn after a long summer: leaves come down, a few at first.',
+    access: FREE,
+  },
+  {
+    id: 'bias',
+    term: 'Bias',
+    peek: 'The way you lean while the swing points say so: up, down or neutral, with one flip price that changes your mind. It is a way of looking, not a forecast.',
+    think:
+      'leaning into a bend in the road: you lean while it curves and sit up when it straightens.',
     access: FREE,
   },
 ];

@@ -19,6 +19,10 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch6',
   'checkpoint-ch7',
   'checkpoint-ch8',
+  'checkpoint-ch9',
+  'checkpoint-ch10',
+  'checkpoint-ch11',
+  'checkpoint-ch12',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -1139,6 +1143,517 @@ const checkpointCh8: Checkpoint = {
   ],
 };
 
+// Chapter 9's checkpoint (owner 2026-12-21, note 140 of the topic notes, fact checked): ten
+// multiple-choice questions across Lessons 29 to 32; pass at eight, as the others. Each question
+// stands alone, with made-up numbers.
+const checkpointCh9: Checkpoint = {
+  id: 'checkpoint-ch9',
+  title: 'Checkpoint: reading the chart',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question: 'Which of these news items is most likely to move a coin’s price at once?',
+      options: [
+        'An upgrade date announced a month ago',
+        'A delay announced with no warning',
+        'A launch everyone has expected for weeks',
+        'A plan the team has repeated often',
+      ],
+      correct: 1,
+      explain:
+        'News people already know has mostly moved the price before it arrives. A surprise is different: nobody planned for it, so it can move the price at once. Priced in is a tendency, not a rule.',
+      taughtIn: { kind: 'lesson', id: 'lesson-chart-ideas' },
+    },
+    {
+      question:
+        'A trader says a pattern “never fails” because it worked on the last four coins she checked. Which view is fairest?',
+      options: [
+        'A law, so the stop is not needed',
+        'Worthless, so charts should never be read',
+        'Proof, once it works a fifth time',
+        'A tendency that can fail, so keep a stop and a small size',
+      ],
+      correct: 3,
+      explain:
+        'Four times is a hint, not a law, and the same shape can end either way. A stop and a small size let her try the idea and survive being wrong. Dropping charts throws away what a chart does show.',
+      taughtIn: { kind: 'lesson', id: 'lesson-chart-ideas' },
+    },
+    {
+      question:
+        'A made-up candle opened at 60.00, reached a high of 70.00 and a low of 58.00, and closed at 68.00. How long is its body?',
+      options: ['8.00', '12.00', '10.00', '2.00'],
+      correct: 0,
+      explain:
+        'The body runs from the open to the close: 68.00 − 60.00 = 8.00. 12.00 is the whole high-to-low range, 10.00 is open to high, and 2.00 is low to open.',
+      taughtIn: { kind: 'lesson', id: 'lesson-read-candle' },
+    },
+    {
+      question:
+        'A daily candle has a long lower wick and closed near its high. What did price do that day?',
+      options: [
+        'Rose all day without dipping',
+        'Fell all day and closed at its low',
+        'Fell far, then came back up before the close',
+        'Did not move',
+      ],
+      correct: 2,
+      explain:
+        'A long wick means price went that far and came back. The close near the high shows the recovery. It describes the day that is over, not the next one.',
+      taughtIn: { kind: 'lesson', id: 'lesson-read-candle' },
+    },
+    {
+      question:
+        'A daily candle is built from 24 hourly candles. Where does the daily candle’s close come from?',
+      options: [
+        'The close of the last hourly candle',
+        'The average of the 24 hourly closes',
+        'The highest of the 24 hourly closes',
+        'The close of the first hourly candle',
+      ],
+      correct: 0,
+      explain:
+        'The close is where the day ended, so it is the last hour’s close. The open is the first hour’s open, the high the highest hourly high and the low the lowest hourly low. An average is a price nobody traded at the end.',
+      taughtIn: { kind: 'lesson', id: 'lesson-read-candle' },
+    },
+    {
+      question: 'On our rule for a daily chart, what makes a candle a swing high?',
+      options: [
+        'Its close is the highest of the week',
+        'Its high is under the highs of the two candles on each side',
+        'It is green and has the longest body',
+        'Its high is above the highs of the two candles on each side',
+      ],
+      correct: 3,
+      explain:
+        'A swing high is a turning point: higher than the two candles before it and the two after. It is our rule, and other traders count differently. Colour and body size do not decide it.',
+      taughtIn: { kind: 'lesson', id: 'lesson-swings-trends' },
+    },
+    {
+      question:
+        'A made-up coin’s swing highs were 70.00, 68.00 and 66.00, and its swing lows 60.00, 58.00 and 56.00. Which name fits?',
+      options: ['Uptrend', 'Downtrend', 'Sideways', 'No name fits'],
+      correct: 1,
+      explain:
+        'Each swing high and each swing low is lower than the one before, which is a downtrend. A rise in both would be an uptrend, and level highs and lows would be sideways. A downtrend can still end.',
+      taughtIn: { kind: 'lesson', id: 'lesson-swings-trends' },
+    },
+    {
+      question: 'On a daily chart, why can the newest candle never be a swing high yet?',
+      options: [
+        'Swing highs only form at the weekend',
+        'A swing high must be a red candle',
+        'Two later candles must stay under its high, and they have not formed yet',
+        'The newest candle is always the highest',
+      ],
+      correct: 2,
+      explain:
+        'A swing high is known only after two later candles stay under it, so the newest two candles are never swing points yet. It is a sign that arrives late, not a forecast.',
+      taughtIn: { kind: 'lesson', id: 'lesson-swings-trends' },
+    },
+    {
+      question:
+        'A day closes just under a rising trend line you drew through two swing lows. Which reading is fairest?',
+      options: [
+        'A warning to look again, not proof, so keep the plan you wrote',
+        'Proof the climb is over, so sell everything',
+        'Nothing, since a line is only a drawing',
+        'A sign to buy more',
+      ],
+      correct: 0,
+      explain:
+        'A close beyond a line is a warning, and a line with two touches is a judgement. Choose your rule before you trade and act on that plan, not on one close.',
+      taughtIn: { kind: 'lesson', id: 'lesson-read-chart' },
+    },
+    {
+      question:
+        'Made-up case: the last swing low is 150.00. You buy at 160.00 with a stop 1.00 under that low, and accept a loss of 22.00. How many coins do you buy? (Fees and any gap left out.)',
+      options: ['0.5', '11', '22', '2'],
+      correct: 3,
+      explain:
+        'The stop is 150.00 − 1.00 = 149.00, so the distance is 160.00 − 149.00 = 11.00, and 22.00 ÷ 11.00 = 2 coins (Lesson 17). 0.5 turns the division over, 11 is the distance, and 22 is the loss.',
+      taughtIn: { kind: 'lesson', id: 'lesson-read-chart' },
+    },
+  ],
+};
+
+// Chapter 10's checkpoint (owner 2026-12-21, note 141 of the topic notes, fact checked): ten
+// multiple-choice questions across Lessons 33 to 36; pass at eight, as the others. Each question
+// stands alone, with made-up numbers.
+const checkpointCh10: Checkpoint = {
+  id: 'checkpoint-ch10',
+  title: 'Checkpoint: candle patterns',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'On one day a made-up coin opened at 50.00, closed at 50.10, and traded between 48.00 and 52.00. What is this candle?',
+      options: ['A candle with a long body', 'A doji', 'A hammer', 'An engulfing pair'],
+      correct: 1,
+      explain:
+        'The body is 0.10 in a range of 4.00, only 2.5% of it, so open and close are almost equal: a doji. A hammer needs little or no wick above, and an engulfing is two candles.',
+      taughtIn: { kind: 'lesson', id: 'lesson-doji-pause' },
+    },
+    {
+      question: 'A candle has a tiny body but a large range. What can you say about that day?',
+      options: [
+        'Very few trades took place that day',
+        'Buyers beat sellers that day',
+        'The price must turn around tomorrow',
+        'Price travelled far and came back near its start',
+      ],
+      correct: 3,
+      explain:
+        'A tiny body in a big range is a standoff: price travelled far and ended near its start. Plenty of trades happened, every deal has a buyer and a seller, and a candle never says what comes next.',
+      taughtIn: { kind: 'lesson', id: 'lesson-doji-pause' },
+    },
+    {
+      question:
+        'You watch 1-hour candles. At 13:20 UTC the current candle looks like a doji. When is its shape final?',
+      options: [
+        'At 14:00 UTC, when that hour’s candle closes',
+        'Now, because 13:20 is already past the middle of it',
+        'At 00:00 UTC, when the day closes',
+        'Never, because a candle keeps changing',
+      ],
+      correct: 0,
+      explain:
+        'Until its time ends, a candle’s close is only the latest price. A 1-hour candle closes every hour (Lesson 26), so this one ends at 14:00 UTC. Midnight is for daily candles.',
+      taughtIn: { kind: 'lesson', id: 'lesson-doji-pause' },
+    },
+    {
+      question: 'Which description fits a hammer?',
+      options: [
+        'A body that fills most of the day, with very short wicks on both sides',
+        'A small body low in the range with a wick above at least twice the body, after a rise',
+        'A small body high in the range with a wick below at least twice the body, after falls',
+        'A tiny body with wicks of equal length on both sides, in the middle of a range',
+      ],
+      correct: 2,
+      explain:
+        'A hammer is a small body near the top, a wick below at least twice the body and little wick above, after a run of falls. The second option is its mirror, the shooting star; the last is a doji (Lesson 33).',
+      taughtIn: { kind: 'lesson', id: 'lesson-hammer-star' },
+    },
+    {
+      question:
+        'A made-up coin rose for five days. Today it opened at 80.00, reached 90.00, dipped to 79.90 and closed at 81.60. What is this candle?',
+      options: ['A hammer', 'A shooting star', 'A doji', 'A bullish engulfing'],
+      correct: 1,
+      explain:
+        'The body is 1.60 and sits at the bottom of a 10.10 range, the wick above is 8.40 (over 5 times the body), the wick below only 0.10, and a rise came before: a shooting star. A hammer has its tail below, after falls.',
+      taughtIn: { kind: 'lesson', id: 'lesson-hammer-star' },
+    },
+    {
+      question:
+        'A hammer has a high of 40.00 and a low of 36.00. Which next close meets the common, strict rule for acting on it?',
+      options: [
+        '38.00, above its low',
+        '37.00, close to its low',
+        '39.50, just under its high',
+        '41.00, above its high',
+      ],
+      correct: 3,
+      explain:
+        'The rule asks for a next close above the hammer’s high, 40.00. A close above the low is no sign (almost any next close is), and 39.50 stays under the high. Even then it is a clue, not a promise.',
+      taughtIn: { kind: 'lesson', id: 'lesson-hammer-star' },
+    },
+    {
+      question:
+        'On Bybit a candle opens where the last one closed. After a fall, a red candle goes from 70 down to 66, and the next candle opens at 66 and is green. Which close makes it a bullish engulfing?',
+      options: ['71', '69', '67', '66.50'],
+      correct: 0,
+      explain:
+        'To cover the red body, the green close must pass the red open, 70. Only 71 does; at 69, 67 or 66.50 part of the red body still shows. Green alone is not enough.',
+      taughtIn: { kind: 'lesson', id: 'lesson-engulfing' },
+    },
+    {
+      question:
+        'A trader accepts a $20 loss. Her stop sits 5% under her entry, just under an engulfing pair’s low. About how many dollars of coin should she buy, before fees?',
+      options: ['$1', '$4', '$400', '$4,000'],
+      correct: 2,
+      explain:
+        'Size is the loss you accept divided by the stop distance: 20 ÷ 0.05 = 400, and 5% of $400 is the $20 (Lesson 17). $1 multiplies instead, $4 divides by 5, $4,000 slips a decimal. The farther the stop, the smaller the size.',
+      taughtIn: { kind: 'lesson', id: 'lesson-engulfing' },
+    },
+    {
+      question:
+        'A day’s volume is 6,000 coins. The five days before traded 1,800, 2,200, 1,600, 2,400 and 2,000. How many times its usual volume was the day?',
+      options: ['0.6 times', '2 times', '4 times', '3 times'],
+      correct: 3,
+      explain:
+        'The five days add to 10,000, so their usual is 10,000 ÷ 5 = 2,000, and 6,000 ÷ 2,000 = 3. 0.6 forgets to divide by five, and 2 is not a ratio: the usual is 2,000 coins.',
+      taughtIn: { kind: 'lesson', id: 'lesson-volume-check' },
+    },
+    {
+      question:
+        'On a chart that colours volume bars like its candles, one bar is red. What does that tell you?',
+      options: [
+        'More coins were sold than bought that day',
+        'The candle closed below its open, and nothing more',
+        'Price will keep falling tomorrow',
+        'The day’s volume was under its usual',
+      ],
+      correct: 1,
+      explain:
+        'The colour copies the candle: red when it closed below its open. Every deal has a buyer and a seller, so as many coins were bought as sold; the height shows how much traded, and no bar says what comes next.',
+      taughtIn: { kind: 'lesson', id: 'lesson-volume-check' },
+    },
+  ],
+};
+
+// Chapter 11's checkpoint (owner 2026-12-21, note 164 of the topic notes, fact checked against the
+// built Lessons 37 to 40): ten multiple-choice questions; pass at eight, as the others. Each question
+// stands alone, with made-up numbers.
+const checkpointCh11: Checkpoint = {
+  id: 'checkpoint-ch11',
+  title: 'Checkpoint: floors and ceilings',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'Made-up SunCoin turned down near 30.00 on 3 March, 17 March and 2 April, closing under it each time. What do traders call 30.00?',
+      options: ['Support', 'A breakout', 'Resistance', 'A retest'],
+      correct: 2,
+      explain:
+        'A price where it has turned down before is resistance, a ceiling. Support is a price where it has turned up. A breakout is a close beyond a level, and a retest is a return to a level after a break. It is a tendency, not a promise.',
+      taughtIn: { kind: 'lesson', id: 'lesson-floors-ceilings' },
+    },
+    {
+      question:
+        'Which reason is the most likely for a price to turn at the same place more than once?',
+      options: [
+        'Many traders remember it, and some leave orders waiting there',
+        'The exchange blocks trades beyond it',
+        'The coin remembers its old prices',
+        'A line drawn on a chart stops trades',
+      ],
+      correct: 0,
+      explain:
+        'Many traders look at the same charts and remember the same prices, and some leave orders waiting near them. Studies of currency and stock markets found orders bunch near such levels. It is a tendency, and not shown for crypto here. A drawn line has no power over trades.',
+      taughtIn: { kind: 'lesson', id: 'lesson-floors-ceilings' },
+    },
+    {
+      question:
+        'A made-up coin turned down at 40.00, 40.60 and 41.00. You draw the ceiling as a band from the lowest touch to the highest. How wide is it, as a share of the lowest touch?',
+      options: ['2.4%', '1.0%', '1.5%', '2.5%'],
+      correct: 3,
+      explain:
+        'The band runs from 40.00 to 41.00, so it is 1.00 wide. 1.00 ÷ 40.00 = 0.025, which is 2.5% of the lowest touch. 2.4% divides by the top instead, 1.0% reads the width as a percent, and 1.5% uses only the first two touches.',
+      taughtIn: { kind: 'lesson', id: 'lesson-level-bands' },
+    },
+    {
+      question:
+        'A made-up floor zone had its bottom at 20.00. Price closed under it and stayed under for a week, then rose to 19.80 and turned down. What is the most useful reading?',
+      options: [
+        'The floor must still hold, since floors never fail',
+        'The old floor may now act as a ceiling, for a while',
+        'Price will now fall without end',
+        'The price 20.00 no longer matters to anyone',
+      ],
+      correct: 1,
+      explain:
+        'A broken floor can switch jobs and act as a ceiling for a while: a flip. It can also fade. “Never fail” and “without end” turn a tendency into a law, and traders still look at an old price.',
+      taughtIn: { kind: 'lesson', id: 'lesson-level-bands' },
+    },
+    {
+      question:
+        'A trader says price will bounce at 500.00 because it is a round number. Which reply is the fairest?',
+      options: [
+        'It is certain to bounce, so no stop is needed',
+        'Round numbers never matter, so ignore it',
+        'Our count showed round numbers hold far more often than luck gives',
+        'People do watch round prices, so it is a place to look, not a promise',
+      ],
+      correct: 3,
+      explain:
+        'Round prices get watched, so a level there is worth a look. In our count, swing points near round numbers showed up about as often as luck gives, so it is no rule. “Never matter” throws away that people do watch them.',
+      taughtIn: { kind: 'lesson', id: 'lesson-level-bands' },
+    },
+    {
+      question:
+        'Made-up SunCoin closes 1% above the top of its ceiling zone on Monday, then closes back inside the zone on Tuesday. On our rule, what is this called?',
+      options: ['A false breakout', 'A retest', 'A flip', 'A breakdown'],
+      correct: 0,
+      explain:
+        'A close beyond the zone is a break, and a close back inside within three days makes it a false breakout in our rule. A retest is a return to the old level, a flip is a broken level changing jobs, and a breakdown is a close under a floor zone.',
+      taughtIn: { kind: 'lesson', id: 'lesson-breakouts' },
+    },
+    {
+      question:
+        'A day has just closed above a ceiling zone. Which is the better sign that the break may hold?',
+      options: [
+        'A wick went higher during the day',
+        'Later closes stay beyond the zone, and a return to the old level holds',
+        'A friend is sure it will run',
+        'It happened on a quiet Sunday',
+      ],
+      correct: 1,
+      explain:
+        'Later closes that stay beyond the zone, and a return to the old level that holds, can both be read on the chart. A wick is not a close, a friend’s certainty is not evidence, and a quiet day with fewer traders makes a break thinner. It is still a clue, not proof.',
+      taughtIn: { kind: 'lesson', id: 'lesson-breakouts' },
+    },
+    {
+      question:
+        'Made-up SunCoin closes at 33.00 above a ceiling zone whose top is 31.00. Two days later it dips to 31.10, then closes at 34.00. What is the dip to 31.10?',
+      options: ['A false breakout', 'A breakdown', 'A retest', 'A new ceiling'],
+      correct: 2,
+      explain:
+        'A retest is a return to the old level to see if it holds. The dip came back near 31.00 and the day closed higher, so this one held. It never closed back inside the zone, so it is not a false breakout. Another retest can fail.',
+      taughtIn: { kind: 'lesson', id: 'lesson-breakouts' },
+    },
+    {
+      question:
+        'A made-up plan: limit buy at 62.00, stop at 59.00 just under the floor zone, target at 71.00 just under the ceiling zone. Before fees, what is reward ÷ risk?',
+      options: ['0.33 to 1', '4 to 1', '9 to 1', '3 to 1'],
+      correct: 3,
+      explain:
+        'Risk is 62.00 − 59.00 = 3.00 and reward is 71.00 − 62.00 = 9.00, so 9.00 ÷ 3.00 = 3, or 3 to 1. 0.33 turns the division over, 4 measures the reward from the stop, and 9 is the reward alone.',
+      taughtIn: { kind: 'lesson', id: 'lesson-level-plan' },
+    },
+    {
+      question:
+        'Made-up SunCoin has a floor zone of 20.00 to 21.00 and a ceiling zone of 30.00 to 31.00. Your plan has a stop at 19.00 and a target at 29.00, and price is now 25.50. What does the plan say?',
+      options: [
+        'Buy now with a bigger size, to make up for the weak ratio',
+        'Wait for a price nearer the floor, or skip this one',
+        'Buy now and move the stop to 25.00',
+        'Buy now, because price sits between the zones',
+      ],
+      correct: 1,
+      explain:
+        'At 25.50 the risk is 6.50 for a reward of 3.50, about 0.54 to 1. At 21.00 it would be 2.00 for 8.00, 4 to 1. A bigger size adds risk, a stop at 25.00 sits only 0.50 from the entry, and between the zones is no safe place. Skipping is a choice, not a failure.',
+      taughtIn: { kind: 'lesson', id: 'lesson-level-plan' },
+    },
+  ],
+};
+
+// Chapter 12's checkpoint (owner 2026-12-21, note 165 of the topic notes, fact checked against the
+// built Lessons 41 to 44): ten multiple-choice questions; pass at eight, as the others. Each question
+// stands alone, with made-up numbers.
+const checkpointCh12: Checkpoint = {
+  id: 'checkpoint-ch12',
+  title: 'Checkpoint: dips, bounces and cycles',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'A coin has been climbing, and its last swing low is 80.00. After a high of 100.00 it dips to 94.00 and turns up again, never closing under 80.00. What is the best name for that dip?',
+      options: ['A relief rally', 'A turn in the trend', 'A pullback', 'A false breakout'],
+      correct: 2,
+      explain:
+        'A dip inside a climb that stays above the last swing low is a pullback. A relief rally is a rise inside a fall, and a turn needs a close beyond the last swing low. A false breakout is a different thing: a break that closes back under the top.',
+      taughtIn: { kind: 'lesson', id: 'lesson-dip-bounce' },
+    },
+    {
+      question:
+        'After a big fall, a coin bounces 15% and stops under its last lower high. What is the fairest reading?',
+      options: [
+        'A bounce inside the fall: a turn is not shown yet',
+        'The fall is over, because 15% is a lot',
+        'A pullback, so a new climb has started',
+        'A sure sign that the fall will go on',
+      ],
+      correct: 0,
+      explain:
+        'The last swing point decides, not the size: a rise that stops under the last lower high is a relief rally. A close above that high would be a first sign of a change. A bounce is no all clear and no sure failure either: in our count about half of the big bounces fell again.',
+      taughtIn: { kind: 'lesson', id: 'lesson-dip-bounce' },
+    },
+    {
+      question:
+        'Made-up SunCoin climbs from 30.00 to 50.00, then dips to 44.00. What share of the climb did the dip give back?',
+      options: ['12%', '14%', '20%', '30%'],
+      correct: 3,
+      explain:
+        'The climb is 50.00 − 30.00 = 20.00 and the dip 50.00 − 44.00 = 6.00, so 6.00 ÷ 20.00 = 0.30, or 30%. 12% divides by the high, 14% by the dip’s low, and 20% by the start.',
+      taughtIn: { kind: 'lesson', id: 'lesson-dip-bounce' },
+    },
+    {
+      question:
+        'A coin fell for weeks, then moved sideways for six weeks. Today it closes above the top of that sideways stretch for the first time. By the four-part map, which part is likely starting?',
+      options: ['A fall', 'A climb', 'A stall', 'A base'],
+      correct: 1,
+      explain:
+        'Sideways after a fall is a base, and the first close above its top starts a climb. A stall follows a climb, and a fall follows a stall. It is the usual order, not a promise: real markets can skip a part.',
+      taughtIn: { kind: 'lesson', id: 'lesson-market-cycle' },
+    },
+    {
+      question:
+        'A coin climbed for weeks and has since moved sideways between two prices. What can the chart honestly say today?',
+      options: [
+        'It is a base, because it is sideways',
+        'It is a stall, so a fall will come',
+        'It is a pause, so the climb will resume',
+        'It is a stall or a pause, and only a close beyond an edge shows which',
+      ],
+      correct: 3,
+      explain:
+        'A stall and a pause look the same inside the sideways stretch, so until a close breaks an edge a label is a guess. A base follows a fall, and this stretch follows a climb.',
+      taughtIn: { kind: 'lesson', id: 'lesson-market-cycle' },
+    },
+    {
+      question:
+        'A coin’s last three swing highs are 90, 86 and 82, and its last three swing lows are 70, 66 and 62. Which lean fits?',
+      options: ['Down', 'Up', 'Neutral', 'The chart cannot say'],
+      correct: 0,
+      explain:
+        'Each swing high and each swing low is under the one before, a downtrend (Lesson 31), so the lean is down. Neutral is for mixed or level swing points. A lean is a way of looking, not a forecast.',
+      taughtIn: { kind: 'lesson', id: 'lesson-lean' },
+    },
+    {
+      question:
+        'You have been leaning up in a climb, and its last swing low is 46.00. Today it closes at 45.50. By the lesson’s rule, what is your lean now?',
+      options: ['Up', 'Down', 'Neutral, and look again', 'No lean can be named'],
+      correct: 2,
+      explain:
+        'A first close under the last swing low turns a climb neutral, not down: down needs a lower high and a lower low as well. Up no longer fits, because the staircase just stepped down.',
+      taughtIn: { kind: 'lesson', id: 'lesson-lean' },
+    },
+    {
+      question:
+        'Your flip price is 80.00 (made up). A day closes at 78.40. How far under the flip price is that close, as a share of 80.00?',
+      options: ['1.6%', '2%', '0.2%', '20%'],
+      correct: 1,
+      explain:
+        'The gap is 80.00 − 78.40 = 1.60, and 1.60 ÷ 80.00 = 0.02, or 2%. 1.6% reads the gap in price as a percent, and 0.2% and 20% slip the decimal point.',
+      taughtIn: { kind: 'lesson', id: 'lesson-lean' },
+    },
+    {
+      question: 'Lesson 44 adds three questions to the chart read. Which of these is one of them?',
+      options: [
+        'Who is buying right now?',
+        'Where will the price be in a week?',
+        'How green was the last candle?',
+        'Which part of the cycle is it in?',
+      ],
+      correct: 3,
+      explain:
+        'The three are the part (where price came from), dip or turn (the last swing point) and your lean. Who is buying, a price a week out and a candle’s colour are not on the chart, or say nothing about the swing points.',
+      taughtIn: { kind: 'lesson', id: 'lesson-three-charts' },
+    },
+    {
+      question:
+        'In a climb, a first close under the last swing low is followed two weeks later by a new high. What does that show?',
+      options: [
+        'A rule can give a false alarm, so the lean goes neutral first',
+        'Closes under a swing low never matter',
+        'The close was a data mistake',
+        'The lean should have been down at once',
+      ],
+      correct: 0,
+      explain:
+        'A rule can be wrong, so the plan is for that. Neutral first commits you to nothing, and the flip price says where you change your mind. A first break is close to half and half in our count, so neither “never” nor “down at once” fits.',
+      taughtIn: { kind: 'lesson', id: 'lesson-three-charts' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -1148,6 +1663,10 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh6,
   checkpointCh7,
   checkpointCh8,
+  checkpointCh9,
+  checkpointCh10,
+  checkpointCh11,
+  checkpointCh12,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

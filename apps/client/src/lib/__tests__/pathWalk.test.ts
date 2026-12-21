@@ -77,7 +77,7 @@ describe('layoutWalk', () => {
 
   it('should lean the cards 10 degrees on a wide screen, the second the other way, and keep them upright on a phone', () => {
     const angles = layoutWalk(1100).cards.map((c) => c.angle);
-    expect(angles).toEqual([-10, 10, -10, 10, -10, 10, -10, 10]);
+    expect(angles).toEqual([-10, 10, -10, 10, -10, 10, -10, 10, -10, 10, -10, 10]);
     for (const c of layoutWalk(1100).cards) {
       // Tilted, a card takes more room than it is: the layout leaves it
       expect(c.box.h).toBeGreaterThan(c.h);
@@ -113,7 +113,7 @@ describe('layoutWalk', () => {
   it('should walk the open stops only, and leave the coming-soon ones locked', () => {
     // Every chapter is written today, so a stop still to write is added to the last chapter here
     const chapters = PATH_WALK_CHAPTERS.map((c, i) =>
-      i === 7 ? { ...c, soon: [{ kind: 'practice' as const, title: 'Later' }] } : c
+      i === 11 ? { ...c, soon: [{ kind: 'practice' as const, title: 'Later' }] } : c
     );
     const l = layoutWalk(1100, chapters);
     const open = chapters.reduce((n, c) => n + c.stops.length, 0);
@@ -125,18 +125,38 @@ describe('layoutWalk', () => {
   });
 
   it('should flash only a finished chapter as passed (2026-11-30)', () => {
-    // Every chapter is written in full (chapter 8 on 2026-12-19)
-    expect(Object.values(chapterEnds())).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+    // Every chapter is written in full (chapter 12 on 2026-12-21)
+    expect(Object.values(chapterEnds())).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
     // One with a stop still to write does not: reaching its last open stop ticks nothing
     const partly = PATH_WALK_CHAPTERS.map((c, i) =>
-      i === 7 ? { ...c, soon: [{ kind: 'practice' as const, title: 'Later' }] } : c
+      i === 11 ? { ...c, soon: [{ kind: 'practice' as const, title: 'Later' }] } : c
     );
-    expect(Object.values(chapterEnds(partly))).toEqual([0, 1, 2, 3, 4, 5, 6]);
+    expect(Object.values(chapterEnds(partly))).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   });
 
   it('should carry the dots and the caption on the way the last row runs', () => {
+    // Twelve rows: the twelfth runs back, so they sit left of its last stop
+    const twelve = layoutWalk(1100);
+    const twelfth = twelve.nodes[twelve.nodes.length - 1];
+    for (const d of twelve.dots) expect(d.x).toBeLessThan(twelfth.x - STOP_R);
+    expect(twelve.caption.x).toBeLessThan(twelfth.x);
+    // Eleven rows: the eleventh runs left to right, so they sit right of its last stop
+    const eleven = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 11));
+    const eleventh = eleven.nodes[eleven.nodes.length - 1];
+    for (const d of eleven.dots) expect(d.x).toBeGreaterThan(eleventh.x + STOP_R);
+    expect(eleven.caption.x).toBeGreaterThan(eleventh.x);
+    // Ten rows: the tenth runs back, so they sit left of its last stop
+    const ten = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 10));
+    const tenth = ten.nodes[ten.nodes.length - 1];
+    for (const d of ten.dots) expect(d.x).toBeLessThan(tenth.x - STOP_R);
+    expect(ten.caption.x).toBeLessThan(tenth.x);
+    // Nine rows: the ninth runs left to right, so they sit right of its last stop
+    const nine = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 9));
+    const ninth = nine.nodes[nine.nodes.length - 1];
+    for (const d of nine.dots) expect(d.x).toBeGreaterThan(ninth.x + STOP_R);
+    expect(nine.caption.x).toBeGreaterThan(ninth.x);
     // Eight rows: the eighth runs back, so they sit left of its last stop
-    const eight = layoutWalk(1100);
+    const eight = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 8));
     const eighth = eight.nodes[eight.nodes.length - 1];
     for (const d of eight.dots) expect(d.x).toBeLessThan(eighth.x - STOP_R);
     expect(eight.caption.x).toBeLessThan(eighth.x);
@@ -301,6 +321,19 @@ describe('PathRun', () => {
   });
 
   it('should end a chapter at its last open stop', () => {
-    expect(chapterEnds()).toEqual({ 6: 0, 14: 1, 21: 2, 26: 3, 29: 4, 32: 5, 36: 6, 40: 7 });
+    expect(chapterEnds()).toEqual({
+      6: 0,
+      14: 1,
+      21: 2,
+      26: 3,
+      29: 4,
+      32: 5,
+      36: 6,
+      40: 7,
+      45: 8,
+      50: 9,
+      55: 10,
+      60: 11,
+    });
   });
 });

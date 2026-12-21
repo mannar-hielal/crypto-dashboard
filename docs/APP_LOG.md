@@ -781,53 +781,88 @@ partial fills, ADL, insurance fund · VIP tiers, fee coupons, USDC / inverse con
 ## 🎓 Guided learning path — progress tracker
 
 The one place to see what is done, pending and not yet built. **Update it in the same change** whenever a lesson,
-stop or checkpoint moves a stage. Last updated 2026-12-19.
+stop or checkpoint moves a stage. Last updated 2026-12-21: chapters 3 to 8 (Lessons 10 to 28) released to production 2026-12-19 (release #365); picture and funnel fixes merged to `develop` 2026-12-21 (#366, #367), unreleased. Chapters 9 and 10 are merged to `develop` (#369, #370), chapter 11 is in review (#371, open), chapter 12 is being built; all unreleased.
 
 **Stages:** Planned → Outlined → Drafted → Fact-checked → Owner OK → Built → Reviewed (`/code-review`, second fact check,
 coverage) → PR → Released. The per-lesson detail (what was built, the owner's decisions) is in the dated entries
 further down this file, and the working notes are in the git-ignored `guided-learning-topics/notes/`.
 
-| Chapter | Stop                                               | id                                  | Status                                                                                                                                                                     |
-| ------- | -------------------------------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1       | Lessons 1–4 and `checkpoint-ch1`                   | `lesson-01` … `lesson-04`           | Released                                                                                                                                                                   |
-| 2       | Lessons 5–9, two practical stops, `checkpoint-ch2` | `lesson-coins` … `lesson-dapps`     | Released                                                                                                                                                                   |
-| 3       | L10 "Your first buy, from cash to coin"            | `lesson-first-buy`                  | Released 2026-12-19 (PR #353, release #357)                                                                                                                                |
-| 3       | L11 "BTC/USDT: what the slash tells you"           | `lesson-pairs`                      | Released 2026-12-19 (PR #355, release #357)                                                                                                                                |
-| 3       | L12 "Two queues and a price"                       | `lesson-order-book`                 | Released 2026-12-19 (PR #356, release #357)                                                                                                                                |
-| 3       | L13 "Now, or at your price?"                       | `lesson-orders`                     | **Built** 2026-12-19 (19 screens, fact-checked text). Reviewed (code review, second fact check, lesson-review); on branch, PR with ch3                                     |
-| 3       | Practical stop "Name your price" (drag a limit)    | tour `name-your-price` + 3 chapters | **Built** 2026-12-19 (UX spec note 68, owner questions at the spec's defaults). Reviewed and PR next; on branch with ch3                                                   |
-| 3       | L14 "The price you saw, the price you got"         | `lesson-slippage`                   | **Built** 2026-12-19 (19 screens, fact-checked text, rewrites the `slippage` concept). Review and PR next                                                                  |
-| 3       | Checkpoint: pairs, orders and prices               | `checkpoint-ch3`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 69). Review and PR next                                                                                  |
-| 4       | L15 "The coin everyone is talking about"           | `lesson-hype-trap`                  | **Built** 2026-12-19 (22 screens, fact-checked text, notes 74). Review and PR next                                                                                         |
-| 4       | L16 "Ten coins, no plan"                           | `lesson-too-many-coins`             | **Built** 2026-12-19 (16 screens, fact-checked text, notes 75). Review and PR next                                                                                         |
-| 4       | L17 "How much to put in"                           | `lesson-position-size`              | **Built** 2026-12-19 (20 screens, fact-checked text, notes 76). Review and PR next                                                                                         |
-| 4       | L18 "One chart is not the whole story"             | `lesson-bigger-picture`             | **Built** 2026-12-19 (17 screens, fact-checked text, notes 77). Review and PR next                                                                                         |
-| 4       | Checkpoint: beginner traps                         | `checkpoint-ch4`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 98). Chapter 4 complete. Review and PR next                                                              |
-| 5       | L19 "When the crowd goes home"                     | `lesson-quiet-hours`                | **Built** 2026-12-19 (19 screens, fact-checked text, notes 82). Review and PR next                                                                                         |
-| 5       | L20 "When selling feeds selling"                   | `lesson-chain-reaction`             | **Built** 2026-12-19 (17 screens, fact-checked text, notes 83). Review and PR next                                                                                         |
-| 5       | Checkpoint: quiet hours and chain reactions        | `checkpoint-ch5`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 107). Chapter 5 complete. Review and PR next                                                             |
-| 6       | L21 "A trigger, not a price"                       | `lesson-stop-orders`                | **Built** 2026-12-19 (20 screens, fact-checked text, notes 84). **Open: practice tour pending** (`practice-stop-loss`, card 19 left out). Review and PR next               |
-| 6       | L22 "In, out with a gain, out with a loss"         | `lesson-order-plan`                 | **Built** 2026-12-19 (17 screens, fact-checked text, notes 85). **Open: practice tour pending** (`practice-plan`, card 17 left out). Review and PR next                    |
-| 6       | Checkpoint: orders and plans                       | `checkpoint-ch6`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 110). Chapter 6's built stops complete. Review and PR next                                               |
-| 7       | L23 "Several trades, one account"                  | `lesson-total-exposure`             | **Built** 2026-12-19 (16 screens, fact-checked text, notes 92). **Practice tour pending** (none in the draft; no perpetual stop practice is built). Review and PR next     |
-| 7       | L24 "Wild coins, smaller bets"                     | `lesson-volatility-sizing`          | **Built** 2026-12-19 (17 screens, fact-checked text, notes 93). **Practice tour pending** (none in the draft). Review and PR next                                          |
-| 7       | L25 "Many bets, one storm"                         | `lesson-spread-risk`                | **Built** 2026-12-19 (17 screens, fact-checked text, notes 94). **Practice tour pending** (none in the draft). Review and PR next                                          |
-| 7       | Checkpoint: risk and your account                  | `checkpoint-ch7`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 113). Chapter 7's built stops complete. Review and PR next                                               |
-| 8       | L26 "Four speeds of trading"                       | `lesson-trading-speeds`             | **Built** 2026-12-19 (19 screens, fact-checked text, notes 95). **Practice tour pending** (none in the draft; the chapter offers no practice trade). Review and PR next    |
-| 8       | L27 "Which speed fits your life?"                  | `lesson-style-fit`                  | **Built** 2026-12-19 (20 screens, fact-checked text, notes 96). **Practice tour pending** (none in the draft; no practice offer, note 62). Review and PR next              |
-| 8       | L28 "Plan the trade, then trade the plan"          | `lesson-trade-plan`                 | **Built** 2026-12-19 (17 screens, fact-checked text, notes 97). **Practice tour pending** (none in the draft; "do it again in Lesson 22" is text only). Review and PR next |
-| 8       | Checkpoint: trading styles and planning            | `checkpoint-ch8`                    | **Built** 2026-12-19 (ten questions, version 1, fact-checked note 116). Chapter 8 complete: Lessons 1–28 of the guided path are built. Review and PR next                  |
-| 9–27    | The rest of the path (L29 on, about 80 lessons)    | not assigned yet                    | **Planned.** Schedule in the sprint plan (`notes/44-year-end-sprint-plan.md`); ids and titles are set at each outline                                                      |
+| Chapter | Stop                                                     | id                                  | Status                                                                                                                                                                                                                                                                                        |
+| ------- | -------------------------------------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1       | Lessons 1–4 and `checkpoint-ch1`                         | `lesson-01` … `lesson-04`           | Released                                                                                                                                                                                                                                                                                      |
+| 2       | Lessons 5–9, two practical stops, `checkpoint-ch2`       | `lesson-coins` … `lesson-dapps`     | Released                                                                                                                                                                                                                                                                                      |
+| 3       | L10 "Your first buy, from cash to coin"                  | `lesson-first-buy`                  | Released 2026-12-19 (PR #353, release #357)                                                                                                                                                                                                                                                   |
+| 3       | L11 "BTC/USDT: what the slash tells you"                 | `lesson-pairs`                      | Released 2026-12-19 (PR #355, release #357)                                                                                                                                                                                                                                                   |
+| 3       | L12 "Two queues and a price"                             | `lesson-order-book`                 | Released 2026-12-19 (PR #356, release #357)                                                                                                                                                                                                                                                   |
+| 3       | L13 "Now, or at your price?"                             | `lesson-orders`                     | Released 2026-12-19 (release #365) (19 screens, fact-checked text).                                                                                                                                                                                                                           |
+| 3       | Practical stop "Name your price" (drag a limit)          | tour `name-your-price` + 3 chapters | Released 2026-12-19 (release #365) (UX spec note 68, owner questions at the spec's defaults).                                                                                                                                                                                                 |
+| 3       | L14 "The price you saw, the price you got"               | `lesson-slippage`                   | Released 2026-12-19 (release #365) (19 screens, fact-checked text, rewrites the `slippage` concept).                                                                                                                                                                                          |
+| 3       | Checkpoint: pairs, orders and prices                     | `checkpoint-ch3`                    | Released 2026-12-19 (release #365) (ten questions, version 1, fact-checked note 69).                                                                                                                                                                                                          |
+| 4       | L15 "The coin everyone is talking about"                 | `lesson-hype-trap`                  | Released 2026-12-19 (release #365) (22 screens, fact-checked text, notes 74).                                                                                                                                                                                                                 |
+| 4       | L16 "Ten coins, no plan"                                 | `lesson-too-many-coins`             | Released 2026-12-19 (release #365) (16 screens, fact-checked text, notes 75).                                                                                                                                                                                                                 |
+| 4       | L17 "How much to put in"                                 | `lesson-position-size`              | Released 2026-12-19 (release #365) (20 screens, fact-checked text, notes 76).                                                                                                                                                                                                                 |
+| 4       | L18 "One chart is not the whole story"                   | `lesson-bigger-picture`             | Released 2026-12-19 (release #365) (17 screens, fact-checked text, notes 77).                                                                                                                                                                                                                 |
+| 4       | Checkpoint: beginner traps                               | `checkpoint-ch4`                    | Released 2026-12-19 (release #365) (ten questions, version 1, fact-checked note 98). Chapter 4 complete.                                                                                                                                                                                      |
+| 5       | L19 "When the crowd goes home"                           | `lesson-quiet-hours`                | Released 2026-12-19 (release #365) (19 screens, fact-checked text, notes 82).                                                                                                                                                                                                                 |
+| 5       | L20 "When selling feeds selling"                         | `lesson-chain-reaction`             | Released 2026-12-19 (release #365) (17 screens, fact-checked text, notes 83).                                                                                                                                                                                                                 |
+| 5       | Checkpoint: quiet hours and chain reactions              | `checkpoint-ch5`                    | Released 2026-12-19 (release #365) (ten questions, version 1, fact-checked note 107). Chapter 5 complete.                                                                                                                                                                                     |
+| 6       | L21 "A trigger, not a price"                             | `lesson-stop-orders`                | Released 2026-12-19 (release #365) (20 screens, fact-checked text, notes 84). **Open: practice tour pending** (`practice-stop-loss`, card 19 left out).                                                                                                                                       |
+| 6       | L22 "In, out with a gain, out with a loss"               | `lesson-order-plan`                 | Released 2026-12-19 (release #365) (17 screens, fact-checked text, notes 85). **Open: practice tour pending** (`practice-plan`, card 17 left out).                                                                                                                                            |
+| 6       | Checkpoint: orders and plans                             | `checkpoint-ch6`                    | Released 2026-12-19 (release #365) (ten questions, version 1, fact-checked note 110). Chapter 6's built stops complete.                                                                                                                                                                       |
+| 7       | L23 "Several trades, one account"                        | `lesson-total-exposure`             | Released 2026-12-19 (release #365) (16 screens, fact-checked text, notes 92). **Practice tour pending** (none in the draft; no perpetual stop practice is built).                                                                                                                             |
+| 7       | L24 "Wild coins, smaller bets"                           | `lesson-volatility-sizing`          | Released 2026-12-19 (release #365) (17 screens, fact-checked text, notes 93). **Practice tour pending** (none in the draft).                                                                                                                                                                  |
+| 7       | L25 "Many bets, one storm"                               | `lesson-spread-risk`                | Released 2026-12-19 (release #365) (17 screens, fact-checked text, notes 94). **Practice tour pending** (none in the draft).                                                                                                                                                                  |
+| 7       | Checkpoint: risk and your account                        | `checkpoint-ch7`                    | Released 2026-12-19 (release #365) (ten questions, version 1, fact-checked note 113). Chapter 7's built stops complete.                                                                                                                                                                       |
+| 8       | L26 "Four speeds of trading"                             | `lesson-trading-speeds`             | Released 2026-12-19 (release #365) (19 screens, fact-checked text, notes 95). **Practice tour pending** (none in the draft; the chapter offers no practice trade).                                                                                                                            |
+| 8       | L27 "Which speed fits your life?"                        | `lesson-style-fit`                  | Released 2026-12-19 (release #365) (20 screens, fact-checked text, notes 96). **Practice tour pending** (none in the draft; no practice offer, note 62).                                                                                                                                      |
+| 8       | L28 "Plan the trade, then trade the plan"                | `lesson-trade-plan`                 | Released 2026-12-19 (release #365) (17 screens, fact-checked text, notes 97). **Practice tour pending** (none in the draft; "do it again in Lesson 22" is text only).                                                                                                                         |
+| 8       | Checkpoint: trading styles and planning                  | `checkpoint-ch8`                    | Released 2026-12-19 (release #365) (ten questions, version 1, fact-checked note 116). Chapter 8 complete: Lessons 1–28 of the guided path are built.                                                                                                                                          |
+| 9       | L29 "What a chart can and cannot tell you"               | `lesson-chart-ideas`                | **Built** 2026-12-21, not yet released (20 screens, fact-checked text, notes 132). **Practice tour pending** (none in the draft; no trade action is taught).                                                                                                                                  |
+| 9       | L30 "Reading one candle"                                 | `lesson-read-candle`                | **Built** 2026-12-21, not yet released (19 screens, 18 built, fact-checked text, notes 133). **Practice tour pending** (`read-candle-clocks`: card 15 left out until it exists).                                                                                                              |
+| 9       | L31 "Highs, lows and which way it is going"              | `lesson-swings-trends`              | **Built** 2026-12-21, not yet released (19 screens, fact-checked text, notes 134). **Practice tour pending** (none in the draft; no practice offer).                                                                                                                                          |
+| 9       | L32 "Read first, then act"                               | `lesson-read-chart`                 | **Built** 2026-12-21, not yet released (16 screens, fact-checked text, notes 135). **Practice tour pending** (`draw-trend-line`: card 13 left out until it exists).                                                                                                                           |
+| 9       | Checkpoint: reading the chart                            | `checkpoint-ch9`                    | **Built** 2026-12-21, not yet released (ten questions, version 1, fact-checked note 140). Chapter 9 complete: Lessons 1–32 of the guided path are built.                                                                                                                                      |
+| 10      | L33 "When a candle stands still"                         | `lesson-doji-pause`                 | **Built** 2026-12-21, not yet released (15 screens, fact-checked text, notes 136, outline notes 123). **Practice tour pending** (none in the draft; no practice offer). Chapter 10 opens with it.                                                                                             |
+| 10      | L34 "Long tails at a turn"                               | `lesson-hammer-star`                | **Built** 2026-12-21, not yet released (19 screens, fact-checked text, notes 137, outline notes 123). **Practice tour pending** (none in the draft; no practice offer).                                                                                                                       |
+| 10      | L35 "Two candles, one story"                             | `lesson-engulfing`                  | **Built** 2026-12-21, not yet released (17 screens, fact-checked text, notes 138, outline notes 123). **Practice tour pending** (none in the draft; no practice offer).                                                                                                                       |
+| 10      | L36 "Did the crowd show up?"                             | `lesson-volume-check`               | **Built** 2026-12-21, not yet released (19 screens, fact-checked text, notes 139, outline notes 123). **Practice tour pending** (none in the draft; no practice offer). The app has no volume bars: its pictures are drawn.                                                                   |
+| 10      | Checkpoint: candle patterns                              | `checkpoint-ch10`                   | **Built** 2026-12-21, not yet released (ten questions, version 1, fact-checked note 141). Chapter 10 complete: Lessons 1–36 of the guided path are built.                                                                                                                                     |
+| 11      | L37 "Where price keeps turning back"                     | `lesson-floors-ceilings`            | **Built** 2026-12-21, not yet released (17 screens, fact-checked text, notes 156, outline notes 146). **Practice tour pending** (`mark-levels`: the draft's card 18 left out until it exists). Chapter 11 opens with it; L39, L40 and its checkpoint were locked "coming soon" titles.        |
+| 11      | L38 "A level is a band, not a line"                      | `lesson-level-bands`                | **Built** 2026-12-21, not yet released (16 screens, fact-checked text, notes 157, outline notes 146). **Practice tour pending** (`mark-a-zone`: the draft's card 17 left out until it exists). Adds `ChartScene.levels`. Chapter 11 now shows two built stops and three locked titles.        |
+| 11      | L39 "Through the level, or back again?"                  | `lesson-breakouts`                  | **Built** 2026-12-21, not yet released (17 screens, fact-checked text, notes 158, outline notes 146). **Practice tour pending** (none in the draft; no practice offer). Chapter 11 now shows three built stops and two locked titles (L40 and its checkpoint).                                |
+| 11      | L40 "A plan built on a level"                            | `lesson-level-plan`                 | **Built** 2026-12-21, not yet released (16 screens, fact-checked text, notes 159, outline notes 146). **Practice tour pending** (none in the draft; no practice offer). Chapter 11 is closed by its checkpoint.                                                                               |
+| 11      | Checkpoint: floors and ceilings                          | `checkpoint-ch11`                   | **Built** 2026-12-21, not yet released (ten questions, version 1, fact-checked note 164). Chapter 11 complete: Lessons 1–40 of the guided path are built.                                                                                                                                     |
+| 12      | L41 "Dips in a climb, bounces in a fall"                 | `lesson-dip-bounce`                 | **Built** 2026-12-21, not yet released (17 screens, fact-checked text, notes 160, outline notes 147). **Practice tour pending** (none in the draft; no practice offer). Chapter 12 opens with it; L42 to L44 and its checkpoint are locked "coming soon" titles.                              |
+| 12      | L42 "Four seasons of a market"                           | `lesson-market-cycle`               | **Built** 2026-12-21, not yet released (17 screens, fact-checked text, notes 161, outline notes 147). **Practice tour pending** (none in the draft; no practice offer). Chapter 12 now shows two built stops and three locked titles.                                                         |
+| 12      | L43 "Which way do you lean?"                             | `lesson-lean`                       | **Built** 2026-12-21, not yet released (17 screens, fact-checked text, notes 162, outline notes 147). **Practice tour pending** (`draw-trend-line`: the draft's on-chart Try it left out until it exists; the draw card stays). Chapter 12 now shows three built stops and two locked titles. |
+| 12      | L44 "Three charts, one read"                             | `lesson-three-charts`               | **Built** 2026-12-21, not yet released (16 screens, fact-checked text, notes 163, outline notes 147). **Practice tour pending**: none needed (a practice lesson; no trade action, no Try it, no practice offer). Chapter 12 now shows four built stops and one locked title.                  |
+| 12      | Checkpoint: dips, bounces and cycles                     | `checkpoint-ch12`                   | **Built** 2026-12-21, not yet released (ten questions, version 1, fact-checked note 165). Chapter 12 complete: Lessons 1–44 of the guided path are built.                                                                                                                                     |
+| 13      | Lessons 45–48 and checkpoint (Chart patterns)            | not assigned yet                    | **Fact-checked text**, not built (drafts v2 in notes, git-ignored).                                                                                                                                                                                                                           |
+| 14      | Lessons 49–51 and checkpoint (Indicators in plain words) | not assigned yet                    | **Fact-checked text**, not built.                                                                                                                                                                                                                                                             |
+| 15      | Lessons 52–54 and checkpoint (Fibonacci levels)          | not assigned yet                    | **Fact-checked text**, not built.                                                                                                                                                                                                                                                             |
+| 16      | Lessons 55–57 and checkpoint (How fast is price moving?) | not assigned yet                    | **Fact-checked text**, not built.                                                                                                                                                                                                                                                             |
+| 17      | Lessons 58–60 and checkpoint (How wide are the swings?)  | not assigned yet                    | **Fact-checked text**, not built.                                                                                                                                                                                                                                                             |
+| 18      | Lessons 61–64 and checkpoint (Choosing your entry)       | not assigned yet                    | **Fact-checked text**, not built.                                                                                                                                                                                                                                                             |
+| 19      | Lessons 65–67 and checkpoint (Choosing your exit)        | not assigned yet                    | **Fact-checked text**, not built.                                                                                                                                                                                                                                                             |
+| 20      | Lessons 68–71 and checkpoint (When clues agree)          | not assigned yet                    | **Fact-checked text**, not built (Lesson 71 draft in notes).                                                                                                                                                                                                                                  |
+| 21      | Lessons 72–75 and checkpoint (Crypto fundamentals)       | not assigned yet                    | **Text in progress.**                                                                                                                                                                                                                                                                         |
+| 22      | Lessons 76–78 and checkpoint (On-chain)                  | not assigned yet                    | **Text in progress.**                                                                                                                                                                                                                                                                         |
+| 23      | Lessons 79–82 and checkpoint (Journaling and review)     | not assigned yet                    | **Planned**, not started (4 lessons).                                                                                                                                                                                                                                                         |
+| 24      | Lessons 83–86 and checkpoint (Build your system)         | not assigned yet                    | **Planned**, not started (4 lessons).                                                                                                                                                                                                                                                         |
+| 25      | Lessons 87–90 and checkpoint (Trade psychology)          | not assigned yet                    | **Planned**, not started (4 lessons).                                                                                                                                                                                                                                                         |
+| 26      | Lessons 91–94 and checkpoint (Live readiness)            | not assigned yet                    | **Planned**, not started (4 lessons).                                                                                                                                                                                                                                                         |
+| 27      | Lessons 95–97 and final challenge                        | not assigned yet                    | **Planned**, not started (3 lessons). Last chapter of the path.                                                                                                                                                                                                                               |
 
+- **Next steps (2026-12-21):** merge #371, finish chapter 12, then build chapters 13 to 20 (text is fact-checked), finish the text of chapters 21 and 22, start 23 to 27. **Daily release rule:** release `develop` to `main` at the end of each day, so chapters 9 to 12 go out tonight if they are merged.
 - **Sprint (owner, 2026-12-19, until 31 Dec):** standing go-ahead to commit, push, merge to `develop` and release for
   lesson work (`.claude/rules/git.md`; "Who decides what" in `lesson-authoring`). Gates and review threads still apply.
 - **Open questions for the owner** (L13 outline, defaults in brackets): build partial fills into the paper engine later
   [no, not this sprint]; keep the 0.1% maker fee or add a maker discount [keep].
 - **Reference captures:** the benchmark course's chapters 1–26 are captured as screenshots (coverage reference only,
   git-ignored, never committed); chapter 27 is in progress. Some drag-to-order screens are missing from them.
-- **Not built, listed so nobody assumes it exists:** every chapter from 9 on; the
+- **Not built, listed so nobody assumes it exists:** the `read-candle-clocks` practice tour (Lesson 30's left-out Try it card), the `draw-trend-line` practice tour (Lesson 32's) and every chapter after it; the
   `practice-stop-loss` tour and its review (Lesson 21's card 19) and the `practice-plan` tour and its `review-plan` (Lesson 22's
-  card 17). The landing page's path walk shows chapters 1 to 8 (chapter 7 with Lessons 23 to 25 and its checkpoint; chapter 8 with Lessons 26 to 28 and its checkpoint) and the "More chapters" dots.
+  card 17). The `mark-levels` practice tour (Lesson 37's left-out Try it card) and the `mark-a-zone` practice tour (Lesson 38's). The landing page's path walk shows chapters 1 to 11 (chapter 8 with Lessons 26 to 28 and its checkpoint; chapter 9 with Lessons 29 to 32 and its checkpoint; chapter 10 with Lessons 33 to 36 and its checkpoint; chapter 11 with Lessons 37 to 40 and its checkpoint) and the "More chapters" dots.
 
 ---
 
@@ -7095,3 +7130,1000 @@ checkpoint question changed, and no quiz answer changed (right answers and posit
   trades prove little", "trade records", "her stop was hit", Your call option B more tempting, Journal card shortened.
 - **Not applied:** funding stays on card 14 (moving it breaks the Why of card 15); 26.6, 27.2 practice offer, 27.4 merges, 27.6,
   28.8 (they move or add screens or need a tour); 28.3 as a points list.
+
+### 2026-12-21 — Chapter 9 opens with Lesson 29 "What a chart can and cannot tell you"
+
+First stop of chapter 9, "Reading the chart" (outline notes 122, fact-checked text note 132, built from that text). Owns
+`technical-analysis`, `priced-in` and `trend` as ideas: a chart describes what price did, traders use it to weigh what may come
+next, and it cannot promise it. Lesson 4's technical against fundamental stays plain text ("From Lesson 4").
+
+- **Lesson:** `lesson-chart-ideas`, 10 min, 17 cards plus the Your call, the summary and the close (20 screens), step base 60; first
+  step 61. A record, not a crystal ball (hook); the sneak peek; reading what price did (`technical-analysis`, `checkCoin` reused);
+  Berwyn's footprints analogy; multiple choice (what it studies); idea 1, known news is in the price (`priced-in`); **Do the math**
+  (SunCoin, made up, says so: 80.40 − 80.00 = 0.40, 0.005, 0.5%, a 10% surprise, 72.36); multiple choice (a quiet day); idea 2,
+  trends tend to carry on (`trend`, real SOL chart); **Do the math** (121.99 − 77.05 = 44.94, 0.5833, 58.3%); trends end too (real SOL
+  chart to 20 November, with a three-step sum: −53.12, −0.4354, −43.5%); multiple choice (which sentence is honest); idea 3, people
+  react alike (Lesson 18); **Match boxes** (four pairs); what a chart cannot show (Lesson 3); **Pick three of six**; where the chart
+  fits your plan (Lesson 28, `planThree` reused, the Indicators button above the chart); **Your call** (a shape that "always works":
+  a tendency, keep the size small and the stop in place); summary ("Next up: Lesson 30") and close with the note sheet. No "Try it"
+  screen.
+- **Real charts** (`ChartScene`, Bybit spot SOLUSDT daily candles, UTC, refetched and checked 2026-12-21): `SOL_CLIMB_2026` (end 27 Sep
+  2026, 41 bars; close 18 Aug 77.05, close 27 Sep 121.99) and `SOL_TURN_2026` (end 20 Nov 2026, 95 bars; markers 27 Sep and 20 Nov, close
+  68.87). The 27 Sep high 124.96 is the highest of the stretch; the highest close is 25 Sep (122.14), so card 11 says "highest price".
+  No cause is given for the fall. Both fall back to `swings` if the history cannot load.
+- **Concepts:** `technical-analysis`, `priced-in`, `trend` new, free. Reused (not marked): `hindsight`, `fear-and-greed`.
+- **Chapter 9:** a new chapter, title "Reading the chart" (the outline's), the amber band (the tones cycle after chapter 8's green, as
+  chapter 6's amber followed chapter 5's green). Lesson 29 is open; "Reading one candle", "Highs, lows and which way it is going",
+  "Read first, then act" and "Checkpoint: reading the chart" show as locked "coming soon" titles. Chapter 8's checkpoint now opens
+  it (its pass screen reads "the next chapter is open"). The walk gets a ninth row ("Chapter 9 · 1 of 5 done", no check; it runs left
+  to right, so the dots sit right of its last stop). The FAQ says "Twenty-nine lessons in nine chapters" and "The first eight chapters
+  each end with a checkpoint" (chapter 9's is a coming-soon stop, as chapter 3's was).
+- **Pictures** (the UX role's decisions, in place of the owner's visual Q&A): six flat drawings in the Lesson 28 style, 320 x 160, guide
+  corner free, our tokens only, every caption short enough to sit inside the frame: `chartRecord` (a page of candles and a "?" tag;
+  card 1), `peekChartIdeas` (Chart/reading, Known/news, Trends/carry on, Not a/promise), `footprints` (footprints in sand, the last
+  fading, a "?"; card 4), `knownNews` (a price line bending toward a circled calendar date; cards 6 and 7), `crowdSame` (three
+  people, a similar fall-pause-bounce curve each; card 13), `chartCannot` (a candle and three faded tags: why, what next, how
+  much; card 15). `checkCoin` (Lesson 4) and `planThree` (Lesson 22) are reused. Guides: Pulin `tick`, Berwyn `tock`; analogy by
+  Berwyn; no worried mood.
+- **Delegated decisions** (category, role, answer, why): (1) **Practice tour pending:** the draft offers none; workflow role. (2) The
+  FAQ's checkpoint sentence names the first eight chapters, as it did for chapter 3, and its test pins that; workflow role. (3)
+  Answer positions as in the draft (card 5 second, card 8 third, card 12 first, Your call second); the questions sit in cards, so
+  `checks` stays empty. (4) Callbacks checked against built lessons: Lesson 1 (climbs, slides, sideways), 3 (candle, "never what comes
+  next"), 4 (traders and investors), 15 (hindsight), 18 (fear and greed), 22 (`planThree`), 28 (a plan has an entry, a stop, a target and
+  a size); "Next up: Lesson 30" is a coming-soon title. (5) No cap violations (checked by the lessons test). (6) The Lesson 29 card
+  that says "a later chapter teaches them" does not name RSI or Bollinger (the app has neither). (7) No commit, push or PR from
+  this build; workflow role.
+- **Ids:** `lesson-chart-ideas` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and `LESSON_FIRST_STEP`, and
+  the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-21 — Lesson 30 "Reading one candle" (chapter 9)
+
+Second stop of chapter 9 (outline notes 122, fact-checked text note 133, built from that text). Owns `candle-body` and `wick` as
+reading entries: Lesson 3 names the parts of a candle, this lesson teaches what their lengths say, how 24 hourly candles make
+one daily candle, and that on Bybit's daily candles each one opens at the previous close.
+
+- **Lesson:** `lesson-read-candle`, 10 min, 15 cards plus the Your call, the summary and the close (18 screens built, the draft's
+  19th, "Try it: one move, two clocks", left out), step base 60; first step 61. Two days, two stories (hook, real 20 Aug and
+  23 Jan 2026 candles); the sneak peek; the body; the wicks (Pulin's thrown-ball analogy, with where it stops matching); multiple
+  choice (read a made-up SunCoin candle); **Do the math** (SunCoin, 8.00, 4.00, 2.00, 2.00, 0.5, 50); **Match boxes** (four
+  shapes); a long body (20 Aug); a long wick (21 Nov, low in the 06:00 UTC hour); **Do the math** (the lower wick, 5,880.00,
+  3,831.60, 0.6516, 65.16); multiple choice (which day travelled further: 21 Nov by its high-to-low gap); hours build the day;
+  multiple choice (the daily high is the highest hourly high); candles join up (real chart); **Pick three of six**; **Your
+  call** (three green days: a colour records the day that is over); summary ("Next up: Lesson 31") and a one-line note sheet.
+- **Real chart** (`ChartScene`, Bybit spot BTCUSDT daily candles, UTC, refetched and checked 2026-12-21): `CANDLE_CHAIN_2026`,
+  17 to 23 Nov 2026, 7 bars, one marker (20 Nov closed 58,951.60; 21 Nov opened there). It falls back to the drawn
+  `candleChain` if the history cannot load. "Open equals the previous close" holds for 353 of 353 day pairs in 2026 for BTCUSDT,
+  SOLUSDT and LINKUSDT spot (script), so the card says it for Bybit's daily candles only. Every other figure recomputed:
+  20 Aug body 3,683.70 of a 4,499.20 range (81.9%, close at 91.5% of the range), 21 Nov range 5,880.00 and body 1,263.10, and the 24 hourly candles
+  of 21 Nov aggregate exactly to the daily one (high 61,000.00 in the 14:00 UTC hour, low 55,120.00 in the 06:00 UTC hour).
+- **Concepts:** `candle-body`, `wick` new, free. Reused (not marked): `candle` (Lesson 3), `daily-range` and the UTC day (Lesson 19),
+  `time-frame` (Lesson 26, marked on its card with "From Lesson 26").
+- **Chapter 9:** Lesson 30 opens after Lesson 29; "Highs, lows and which way it is going", "Read first, then act" and the
+  checkpoint stay locked "coming soon" titles. The walk's ninth row reads "Chapter 9 · 2 of 5 done". The FAQ says "Thirty lessons in
+  nine chapters". The landing walk test now lets the walk play 90 s (the longer last row needed more than 60 s).
+- **Pictures** (the UX role's decisions, in place of the owner's visual Q&A): six flat drawings in the Lesson 29 style, 320 x 160,
+  guide corner free, our tokens only, every caption short enough to sit inside the frame and every pair of labels kept apart:
+  `peekReadCandle` (Body/size, Wick/reach, Candle/lengths, Close/in range), `twoCandles` (the real 20 Aug and 23 Jan candles, each
+  to its own range), `bodyWick` (one candle with upper wick, body and lower wick named), `candleShapes` (four real days: 20 Aug,
+  21 Nov, 23 Jan, 14 Apr, each to its own range), `hoursToDay` (the 24 hourly candles of 21 Nov on one scale, an arrow, the daily
+  candle), `candleChain` (seven real days with a dashed amber line from each close to the next open; the real chart's fallback).
+  Guides: Pulin `tick`, Berwyn `tock`; the analogy is Pulin's; no worried mood.
+- **Delegated decisions** (category, role, answer, why): (1) **Practice tour pending:** `read-candle-clocks` does not exist, so the
+  Try it card is left out (the peek and the recap promise no practice); workflow role. (2) The close uses the recap and the note
+  prompt only (`canDo` empty), as Lesson 29; the draft's three "can do" lines are covered by the four recap lines; workflow role.
+  (3) Answer positions as in the draft (card 5 second, card 11 third, card 13 first, Your call second); the questions sit in
+  cards, so `checks` stays empty. (4) Callbacks checked against built lessons: Lesson 1 (crypto never closes), 3, 19, 26, 28.
+  "Next up: Lesson 31" is a coming-soon title. (5) No cap violations (checked by the lessons test). (6) No commit, push or PR from
+  this build; workflow role.
+- **Ids:** `lesson-read-candle` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and
+  `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-21 — Lesson 31 "Highs, lows and which way it is going" (chapter 9)
+
+Third stop of chapter 9 (outline notes 122, fact-checked text note 134, built from that text). Owns `swing-high`, `swing-low`,
+`uptrend`, `downtrend` and `sideways`: our rule (a candle's high is above the highs of the two candles on each side; a low likewise),
+that a swing is only known two days late, and the first warnings of a broken climb. "Swing" in Lessons 3 and 26 stays informal; card 3
+says in one clause that here it is a turning point.
+
+- **Lesson:** `lesson-swings-trends`, 10 min, 16 cards plus the Your call, the summary and the close (19 screens), step base 60; first
+  step 61. Zigs and zags (hook); the sneak peek; swing highs and lows (real chart, two terms); a swing is known late; multiple choice
+  (which marked candle is a swing high: C); the uptrend (Berwyn's staircase analogy with where it stops matching); **Do the math**
+  (SunCoin, 74.00 − 70.00 = 4.00 and 65.00 − 62.00 = 3.00); multiple choice (label four numbered points: second option); the
+  downtrend; sideways; **Match boxes** (four pairs); the first sign, a lower high; the break; **Drag and drop** (the four warnings in
+  order); same coin, two clocks (two panes); multiple choice (who is right: fourth option); **Your call** (the first lower high:
+  keep the plan); summary ("Next up: Lesson 32") and the note sheet. No "Try it" screen.
+- **Real charts** (`ChartScene`, Bybit spot BTCUSDT daily candles, UTC): all 354 bars of 2026 were refetched 2026-12-21 and every swing
+  point, bar count and percent recomputed by script (no difference from the fact check): `BTC_SWING_A` (14 to 23 Apr, 10 bars),
+  `BTC_SWING_B_LETTERS` and `BTC_SWING_B_NUMBERS` (12 to 22 Apr, 11 bars), `BTC_UP_2026` (10 Apr to 10 May, 31), `BTC_DOWN_2026`
+  (12 Jan to 2 Feb, 22), `BTC_SIDE_2026` (5 Jul to 16 Aug, 43), `BTC_BREAK_FIRST` (to 12 May, 33), `BTC_BREAK_2026` (to 18 May, 39) and
+  `BTC_CLOCKS_2026` (45 bars from 4 Apr and, beside it, 7 bars from 12 May, both to 18 May); each falls back to `zigzag`. Figures: swing
+  highs 76,050.00, 78,347.90, 79,472.20, 79,500.00, 82,853.00, then 82,478.10 (374.90, 0.452% lower, known 12 May) and 82,056.20;
+  swing lows 70,504.40, 73,292.00, 73,711.30, 74,936.60, 79,179.80, then 76,028.10; the 15 May close 79,110.40 is 69.40 under 79,179.80
+  (the 13 May wick, 78,759.10, closed at 79,322.00); the 5 Jun close 61,060.80 is 22.8% under it; 45-day +14.41%, 7-day −4.34%. The
+  panes of the last scene carry the coin's name and no "45 days" or "7 days" caption (the existing `beside` layout), so card 15 and
+  its alt text name the two clocks.
+- **Concepts:** `swing-high`, `swing-low`, `uptrend`, `downtrend`, `sideways` new, free. `trend` (Lesson 29) and `time-frame`
+  (Lesson 26) are named in plain text, not marked (two terms a card at most).
+- **Chapter 9:** Lesson 31 opens after Lesson 30; "Read first, then act" and the checkpoint stay locked "coming soon" titles. The
+  walk's ninth row reads "Chapter 9 · 3 of 5 done". The FAQ says "Thirty-one lessons in nine chapters".
+- **Pictures** (the UX role's decisions, in place of the owner's visual Q&A): four flat drawings in the Lesson 30 style, tokens only,
+  every caption inside its frame, labels kept apart: `peekSwingPoints` (Swing/points, Higher/or lower, Up, down/sideways, Late/signs;
+  not `peekSwings`, which is Lesson 3's), `zigzag` (made-up line, dotted tops and bottoms, two dashed rising guides), `swingLate` (the
+  real 15 to 19 Apr days, the 17 Apr candle ringed, "stay lower", an empty "Today: not yet" slot), `stairs` (two made-up staircases,
+  +4.00 and +3.00). Guides: Pulin `tick`, Berwyn `tock`; no worried mood.
+- **Delegated decisions** (category, role, answer, why): (1) **Practice tour pending:** the draft offers none; workflow role. (2) The
+  close uses the recap and the note prompt only (`canDo` empty, no `teaser`), as Lessons 29 and 30; workflow role. (3) Answer positions
+  as in the draft (card 5 third, card 8 second, card 16 fourth, Your call first); the questions sit in cards, so `checks` stays empty.
+  (4) Callbacks checked against built lessons: Lesson 1 (drifts sideways), 3 (hindsight), 26 (time-frame, swing trader), 29 ("a trend
+  (Lesson 29)"); "Next up: Lesson 32" is a coming-soon title. (5) No cap violations (checked by the lessons test). (6) No commit, push
+  or PR from this build; workflow role.
+- **Ids:** `lesson-swings-trends` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and
+  `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-21 — Lesson 32 "Read first, then act" (chapter 9)
+
+Fourth stop of chapter 9 (outline notes 122, fact-checked text note 135, built from that text). Owns `trend-line` and
+`confirmation`, a stop from the chart ("just under the last swing low, a little room") and the five-step read. Lesson 17 still owns
+size = loss ÷ stop distance, Lesson 21 the stop as a trigger, Lesson 28 the plan; all are called back, not re-taught.
+
+- **Lesson:** `lesson-read-chart`, 11 min, 13 cards plus the Your call, the summary and the close (16 screens), step base 60; first
+  step 61. It looks cheap (hook, real chart frozen at 25 Jan); the sneak peek; draw a trend line (Pulin's ramp analogy); **Draw a
+  line** (the lows of 16 and 29 Apr); when the line breaks (the line over the chart, three marked days); **Choose buy or sell** (the
+  plan sells under the 8 May swing low: Sell); wait for a sign (`confirmation`, chart to 4 Mar); a stop from the chart; **Do the math**
+  (SunCoin, made up: 75.50, 4.50, 2, 160.00, 9.00); multiple choice (where the stop goes: the third option, 75.50); the five steps;
+  **Drag and drop** (the five steps in order); **Pick three of six** (the right three are tiles 2, 4 and 6); **Your call** (the
+  cheap-looking fall: wait for a sign and write the stop; the chart plays on to 6 Feb); summary ("Next up: the chapter checkpoint") and
+  the note sheet. The questions sit in cards, so `checks` stays empty. No "Try it" screen.
+- **Real charts** (`ChartScene`, Bybit spot BTCUSDT daily candles, UTC): 12 Jan to 4 Mar 2026 refetched 2026-12-21 and every figure
+  recomputed by script (no difference from the fact check): the fall (end 6 Feb, 26 bars, `freezeAt` 25 Jan, shared by card 1 and the
+  Your call), the climb (10 Apr to 10 May, 31 bars), the break (to 18 May, 39), the plan chart (same, `freezeAt` 15 May, dashed line at
+  79,179.80) and the sign chart (to 4 Mar, 52 bars). Each falls back to `zigzag`. Line: 1,644.60 ÷ 13 = 126.5077 a day, 77,340.25 on
+  18 May, close 76,999.40 is 340.85 (0.44%) under it; the 17 May wick went 500.64 under and closed 246.96 above; the 20 Apr wick 86.73
+  under; 15 May closed 69.40 (0.09%) under 79,179.80; 4 Mar closed 72,668.20, 21.1% over the 6 Feb low; the 6 Feb low is 30.3% under the
+  25 Jan low. No cause is given for the fall.
+- **Concepts:** `trend-line`, `confirmation` new, free. Reused (not marked): `swing-low`, `trend`, `time-frame`, `stop-loss`,
+  `position-size`, `stop-order`, `trade-plan`, `hindsight`.
+- **Chapter 9:** Lesson 32 opens after Lesson 31; only "Checkpoint: reading the chart" stays a locked "coming soon" title. The walk's
+  ninth row reads "Chapter 9 · 4 of 5 done". The FAQ says "Thirty-two lessons in nine chapters".
+- **Two UI additions the draft's build notes called for** (the UX role's decisions, in place of the owner's visual Q&A):
+  (1) `ChartScene.trendLine` (two dated prices): a straight green line series over the candles, used by card 5 to draw the line the
+  learner drew on card 4, from 16 Apr to 18 May. (2) `draw.straight`: a Draw a line card whose two points are **lows**, not closes.
+  The freehand grader measured a line against the closes between the points, and those sit about 20% of the price range above a line
+  through the lows, so a correct line could have failed. With `straight` the line is graded against the straight line between the two
+  points (sampled at each candle), and the green model line is that straight line. Keyboard placement and the end tolerance are
+  unchanged. Tests: `DrawQuiz.test`, `LessonChart.test`, the lesson's figures in `lessons.test`.
+- **Pictures** (the UX role's decisions): four flat drawings in the Lesson 31 style, 320 x 160, guide corner free, tokens only, every
+  caption inside its frame and labels kept apart: `peekReadChart` (Trend/line, Wait for/a sign, Stop/from chart, Five/steps),
+  `trendRamp` (a price line above an amber ramp joining two dots, "16 Apr low" and "29 Apr low"), `stopFromLow` (made-up SunCoin levels:
+  bought 80.00, swing low 76.00, stop 75.50 with a small "room" arrow) and `fiveSteps` (five numbered icons: clock, swings, direction,
+  stop, act or wait). Guides: Pulin `tick`, Berwyn `tock`; no worried mood.
+- **Delegated decisions** (category, role, answer, why): (1) **Practice tour pending:** the draft's card 13 needs the new tour
+  `draw-trend-line`, so it is left out; workflow role. (2) The draw card's question and hint drop "and on toward 10 May" and "keep
+  going in the same direction": the grader's end tolerance (2.5 candles) would mark a line pushed on to 10 May wrong; workflow role.
+  (3) The buy-or-sell card keeps no reveal caption (the draft's note 8 allows dropping it): the card has no place for one and the
+  chart plays on by itself; workflow role. (4) Answer positions as in the draft (card 6 second, card 10 third, Your call second); the
+  pick's tiles are shuffled so the right ones are 2, 4 and 6. (5) Callbacks checked against built lessons: Lessons 3 (hindsight), 16
+  (a trending coin is a reason to look), 17, 21, 26, 28, 31; "Next up: the chapter checkpoint" is a coming-soon title. (6) No cap
+  violations (checked by the lessons test). (7) No commit, push or PR from this build; workflow role.
+- **Ids:** `lesson-read-chart` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and
+  `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-21 — Chapter 9's checkpoint "Checkpoint: reading the chart"
+
+`checkpoint-ch9`: ten multiple-choice questions across Lessons 29 to 32 (2, 3, 3 and 2), pass at eight, question-set **version 1**,
+no context blocks, four options each, no right-answer position over three (0 x3, 1 x2, 2 x2, 3 x3). Text from note 140 (fact
+checked by the technical-writer role), used as written; built in the shape of chapter 8's checkpoint. No question has a chart: every
+number is made up.
+
+- **Questions** (`learn/checkpoints.ts`): which news moves a price at once (a surprise), a "never fails" pattern (a tendency: keep a
+  stop and a small size) (29); a candle's body (68.00 − 60.00 = 8.00), what a long lower wick with a close near the high shows, where a
+  daily close comes from (the last hourly close) (30); what makes a swing high on our rule, which name fits falling highs and lows,
+  why the newest candle is never a swing high yet (31); a close just under a trend line (a warning, not proof), the size from a stop
+  under the swing low (150.00 − 1.00 = 149.00, 11.00 away, 22.00 ÷ 11.00 = 2 coins) (32). Sums rechecked by script in the note.
+- **Checked against the built lessons** (as the note asked): Lesson 31 card 3 states the two-candles-each-side rule as "our rule"
+  and card 4 "the newest two candles are never swing points yet"; Lesson 30 states the daily close as the last hour's close; Lesson 32
+  calls a close beyond a line "a warning and not proof"; Lesson 29 calls priced in and a trend "a tendency, never a law". No change
+  to the note's text was needed.
+- **Ids:** `checkpoint-ch9` in the client's `CHECKPOINT_IDS`, the map, the landing walk, the server's `LEARN_ITEM_IDS`,
+  `LEARN_CHECKPOINT_IDS` and `CHECKPOINT_VERSION`, and the SDK's `LEARN_ITEM_IDS` and `CHECKPOINT_VERSIONS`. No migration.
+- **The map and the pages:** the checkpoint closes chapter 9 and no stop is "coming soon" on the whole path; the walk's chapter 9 card
+  reads "Chapter 9 · 5 of 5 done" and is ticked (all nine cards carry the check). Passing it opens no chapter (none is written after
+  it), so its result says "More chapters are on the way". The FAQ says "Each chapter ends with a checkpoint" again (the "first eight
+  chapters" wording is gone); the lesson count stays "Thirty-two lessons in nine chapters".
+- **Delegated decisions:** (1) Q5 asks for the daily close, as the note changed it from the outline's high; kept. (2) The test that no
+  question repeats a lesson quiz passes. (3) Version 1, as the other chapters. (4) No commit, push or PR from this build; workflow
+  role.
+- **Percent:** the map's percent moves down by a point for everyone who had finished what was there (the checkpoint is a new counted
+  stop; chapter 9 had it as a locked title before, which does not count).
+- **Rollback:** the web app alone may be rolled back. The API alone may not: an older API refuses the new checkpoint's pass (400),
+  which the app keeps on the device and sends again once the API is back.
+
+### 2026-12-21 — Chapter 10 second fact check and review applied (Lessons 33 to 36, checkpoint)
+
+Notes 210 (second fact check of the built text) and 211 (review) applied; no screens added, moved or cut, so the screen counts above
+(15, 19, 17, 19) and every `stepBase` stand. Changed strings and facts:
+
+- **L33:** "tiny body in a big range" now reads "price travelled far and ended near where it began" (a dragonfly or gravestone goes far one
+  way only); the doji card says "wicks (the lines above and below)" and gives a rule of thumb, a body of about 5% of the day's range or
+  less (the dragonfly's is 5.3%); the gravestone is said to be only a shape name; the Heikin Ashi sentence is gone (the 1-hour candle
+  stays, checkpoint question 3 relies on it); the place card says a pause after a fall is a place to wait for a sign (Lesson 34).
+- **L34:** "the kind Lesson 31's downtrend begins with"; hindsight points to Lesson 15 (as Lessons 31 and 32 do); the stop card no
+  longer names the Horizontal Line tool; the Your call option reads "with a stop in mind", so it no longer clashes with the order quiz;
+  the count says it tested the next close, not the wait, and that a hammer is a place to look, then wait, set a stop, size small. The
+  window ends 19 December 2026 ("each judged by the next close"; 20 December is only an outcome day).
+- **L35:** the bearish engulfing gets its action (next close below its low, stop just above its high); the Pick 3 option reads "A clear
+  run of falls or rises before it" and its Why names the 7%-in-five-days move of the count; the count has the same bridge and date.
+- **L36:** "crowd" means 1.5 times its usual or more (stated once); the count card is one set with the 24 in between named, the bearish
+  figures in one line and the same bridge; hindsight points to Lesson 15; the biggest-moves sentence is split in two; the last card
+  says the chart draws no volume bars, that the wide-screen stat is hidden on a phone, and drops "hover" and "legend"; "loud/quiet"
+  gone from the text and from the count picture (labels now "crowd" and "thin"). Wash-trading source (Cong, Li, Tang and Yang, 2023)
+  recorded in the code comment, not re-read.
+- **Checkpoint ch10:** question 2's right option "Price travelled far and came back near its start" (and the `indecision` peek); question
+  9's Why drops the clumsy "4 is the difference" clause.
+- **Not done:** practice offers (no tour is built), splitting L34's stop card, and a decision on drawing volume bars (owner's).
+
+### 2026-12-21 — Lesson 36 "Did the crowd show up?" (chapter 10)
+
+Fourth stop of chapter 10, "Candle patterns" (outline notes 123, fact-checked text note 139, built from that text). Owns `volume` and
+`relative-volume`. Callbacks were checked against the built Lessons 3, 12, 13, 19, 26, 34 and 35, not the drafts: Lesson 34's hammer on
+10 March 2023 (Bitcoin only, so "Bitcoin's, from Lesson 34" holds and LINK's is new here); Lesson 34's rule as built (a close above the
+hammer's high) for the Your call; Lesson 35's count of 101 bullish engulfings on Bitcoin, Solana and LINK; Lesson 19's volume by the hour;
+Lesson 26's time frame; Lessons 12 and 13 (a buyer meets a seller); Lesson 3's hindsight and its open, high, low and close.
+
+- **Lesson:** `lesson-volume-check`, 11 min, 16 cards plus the Your call, the summary and the close (19 screens), step base 60; first
+  step 61. The sneak peek; same shape, a different crowd (a four-line chat); volume (`volume`); the bar's colour follows the candle;
+  **multiple choice** (a tall green bar: the second option); high compared with what (`relative-volume`, the corner-shop analogy by
+  Berwyn in glasses); **Do the math** (19,120 from the five days rounded, 3,824, 3.07); **multiple choice** (which candle had a crowd: the third option);
+  big moves bring a crowd (real, 4 and 13 Mar 2023); two hammers, two crowds (real, two charts side by side); **match** (four pairs);
+  a busy day is not a verdict (real, 5 Feb 2026); we counted; **Pick 3** (tiles 2, 4 and 5); whose volume is it; where to look here;
+  **Your call** (a hammer on a quiet day: wait for a close above its high and size from the stop, the first option; shown after the
+  last card, `momentAfter` 15); summary ("Next up: the Candle patterns checkpoint") and the note sheet. The questions sit in cards, so
+  `checks` stays empty. The draft's four "can do" lines are the recap's four points (a lesson with a recap keeps `canDo` empty). No
+  "Try it" screen.
+- **Real charts** (`ChartScene`, Bybit spot daily candles, UTC, every figure in the draft's "Numbers" table recomputed in the test):
+  BTCUSDT to 14 Mar 2023 (14 bars; "0.36x usual" below 4 Mar, "1.76x usual" above 13 Mar; fallback `volumeBars`); card 10: the same
+  Bitcoin window ("3.07x usual" below 10 Mar) beside LINKUSDT to 4 Mar 2025 (12 bars; "0.77x usual" below 28 Feb); BTCUSDT to 9 Feb 2026
+  (12 bars; "2.3x usual" above 5 Feb, "Next day" below 6 Feb). Fallbacks are volume pictures, the only kind this lesson draws, and do
+  not show a price direction. Test: `lessons.test` ("Lesson 36's volume figures").
+- **The clock for "usual":** the mean of the same coin's five closed days before, everywhere in the lesson. The count: bullish
+  engulfings, 17 at 1.5 times usual or more (10 higher, 58.8%), 60 under 1 times (31, 51.7%); bearish, 15 (5 lower, 33.3%), 54 (23,
+  42.6%); all days 2,654 of 5,382 higher (**49.3%**, the same as Lessons 34 and 35) and 2,715 lower (50.4%; 13 days closed flat). The bearish bars are
+  read against the days-lower line, so the picture draws two dashed lines. The draft said 50.7% (one minus 49.3%); 13 days closed flat, so days lower are 2,715, 50.4%, as in the two older count pictures.
+- **Concepts:** `volume` and `relative-volume` new, free; `thin-hours` (Lesson 19) is not marked again.
+- **Chapter 10:** Lesson 36 moves from a locked "coming soon" title to a built stop; one title stays locked ("Checkpoint: candle
+  patterns"). The walk's tenth row reads "Chapter 10 · 4 of 5 done". The FAQ says "Thirty-six lessons in ten chapters" and still "The
+  first nine chapters each end with a checkpoint".
+- **Pictures** (the UX role's decisions, in place of the owner's visual Q&A): eight flat drawings in the Lesson 32 style, 320 x 160,
+  guide corner free, tokens only, every caption inside its frame, labels kept apart. Green and red only for an up or down candle's
+  bar; everything else white, grey or amber: `peekVolume`; `volumeBars` (twelve real bars, Bitcoin 3 to 14 Mar 2023, the 10 March bar
+  ringed, caption "real numbers; the app draws no bars"); `volumeUsual` (the same bars with the five days before 10 March bracketed
+  under a dashed line at 3,824; one more id than the draft, since a picture has no props); `volumeColour`; `volumeVsAverage` (made
+  up, 800 and 8,000, each at about twice its own usual); `countBarsVolume` (draft name `countBars`, taken by Lesson 34); `venueBars`
+  (made up) and `symbolBarStat` (a made-up total, 12,345). Guides: Pulin `tick`, Berwyn `tock`; no worried mood.
+- **Delegated decisions** (category, role, answer, why): (1) **Practice tour pending:** the draft has no practice offer, so no Try it;
+  workflow role. (2) `countBarsVolume` and `volumeUsual` as new ids; UX role. (3) The count picture labels its bars "loud" and
+  "quiet" as the card does (not "busy"); content. (4) The draft's "checks 5 and 8" do not apply: the questions sit in cards, as
+  everywhere since chapter 1; workflow role. (5) No cap violations (checked by the lessons test); no commit, push or PR from this
+  build; workflow role.
+- **Ids:** `lesson-volume-check` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and
+  `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration. The int test's id list and the learn
+  test's old-step list carry it.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-21 — Lesson 35 "Two candles, one story" (chapter 10)
+
+Third stop of chapter 10, "Candle patterns" (outline notes 123, fact-checked text note 138, built from that text). Owns `engulfing`.
+Callbacks were checked against the built Lessons 30 to 34, not the draft: Lesson 30's "each day opens where the last closed" on Bybit
+(the card says "On Bybit a candle opens where the last one closed (Lesson 30)"); Lesson 31's run of falls and rises as the place; Lesson
+32's `confirmation` ("a second sign you wait for") and its stop a little under a low; Lesson 34's rule as built, "a close above its
+high" for a hammer, "below its low" for a star (the card says "one common, strict rule (Lesson 34) ... as for a hammer"); Lessons 17
+(size from the stop distance, Zoe's $2,000), 21 (Stop loss field on Spot), 28 (decide the exit before the click) as in the draft. The
+draft's "from Lesson 32" sentence on the stop was dropped: Lesson 32 says "a little under a low", not "under the pair's low", so the
+card says what the pair's low is itself.
+
+- **Lesson:** `lesson-engulfing`, 10 min, 14 cards plus the Your call, the summary and the close (17 screens), step base 60; first step 61. The sneak peek (card 1); a small red day, then a big green one (a two-line chat, Bitcoin frozen at 27 Jul 2022); the bullish
+  engulfing (`engulfing`, the wave analogy by Berwyn in glasses); **multiple choice** (does it cover: Pair A only, the second option);
+  the real one (26 and 27 Jul 2022); **Do the math** (26.4 times, three steps); the bearish engulfing (26 Aug 2024); **Pick 3** (what
+  deserves attention: tiles 1, 3 and 5); confirm, then place the stop (`confirmation` and `stop-loss`, reused); **Do the math** (a wide
+  stop, a small size: 3,145.75, 0.1319, about $152); **drag and drop** (five steps); two that did not follow through (29 Aug 2022 and
+  23 May 2025 side by side); **multiple choice** (what the plan says on 30 August: the third option); we counted; **Your call** (a clean
+  engulfing, a far stop: size from the stop distance, the first option; shown after the count, `momentAfter` 13); summary ("Next up:
+  Lesson 36, whether a crowd traded behind a candle") and the note sheet. The questions sit in cards, so `checks` stays empty. No "Try
+  it" screen.
+- **Real charts** (`ChartScene`, Bybit spot daily candles, UTC, re-fetched 2026-12-21 and recomputed by script; every figure in the
+  draft's "Numbers" table reproduces): BTCUSDT to 31 Jul 2022 (14 bars): 26 Jul open 21,312.66, close 21,248.22 (body 64.44), 27 Jul
+  open 21,248.22, close 22,950.43 (body 1,702.21, 26.4 times), the close of 21 Jul 23,147.78 so 8.2% under; 28 Jul close 23,845.75 passes
+  the 27 Jul high 23,100.00. Card 2 freezes at 27 Jul with no markers; card 5 marks "21,248" and "22,950"; card 10 adds "23,846" on
+  28 Jul and a plan line "Stop" at 20,700 (just under the pair's low, 20,710.36). BTCUSDT to 30 Aug 2024 (14 bars, "64.2k" above 25
+  Aug, "62.8k" below 26 Aug; up 8.8% in five days from 59,007.92). Card 12: BTCUSDT to 2 Sep 2022 (12 bars; 29 Aug, ratio 1.51, next
+  close 19,811.52 under the high 20,427.41) beside BTCUSDT to 27 May 2025 (12 bars; 23 May, ratio 2.13, next close 107,763.10 over the
+  low 106,796.70). Fallbacks match the scene's shape: `bullEngulf` for the rising pairs, `bearEngulf` for the falling ones,
+  `engulfStop` for the stop card; never a rising picture for a falling scene. Test: `lessons.test` ("Lesson 35's candle figures").
+- **The count (our own rule, stated on the card):** daily candles of Bitcoin, Solana and Chainlink, 21 Jan 2022 to 20 Dec 2026, closed
+  days only, after a move of 7% or more in five days, a second body at least 1.5 times the first: 101 bullish engulfings, 52 closed
+  higher the next day (51.5%, shown 51%); 106 bearish, 44 closed lower (41.5%, shown 42%); any day, 2,654 of 5,382 higher (**49.3%**,
+  as Lessons 34 and 36) and 2,715 lower (50.4%). The draft said "to 19 December"; the card says "20 December", as Lesson 34's built
+  card does, so the two cards state one window.
+- **Concepts:** `engulfing` new, free; its "think" names where the wave picture stops matching. Reused (not marked in new places):
+  `candle`, `position-size`; `confirmation` and `stop-loss` are marked once, on the stop card.
+- **Chapter 10:** Lesson 35 moves from a locked "coming soon" title to a built stop; two titles stay locked ("Did the crowd show
+  up?", "Checkpoint: candle patterns"). The walk's tenth row reads "Chapter 10 · 3 of 5 done". The FAQ says "Thirty-five lessons in
+  ten chapters" and still "The first nine chapters each end with a checkpoint".
+- **Pictures** (the UX role's decisions, in place of the owner's visual Q&A): five flat drawings in the Lesson 32 style, 320 x 160,
+  guide corner free, tokens only, every caption inside its frame, labels kept apart; green and red only for up and down candles, the
+  lines amber and the count's bars amber and grey: `peekEngulf` (Two/candles, Body/covered, Wait/and plan, Not/a promise),
+  `bullEngulf` (two falling candles, a small red one, a green body that covers it; "old open 100", "new close 101", "new open 96"; a
+  dashed line at the old open), `bearEngulf` (its mirror), `engulfStop` (a pair, a dashed line at its high, the next close above it, a
+  stop line just under the pair's low; no numbers) and `countBarsEngulf` (bullish 51.5% against any day 49.3%, bearish 41.5% against
+  any day 50.4%). The draft reused `countBars`; its data set is fixed in the picture, so the new data got its own id on the same
+  drawing (one shared component, `CountPairs`). The app has no volume bars, so nothing here is drawn as volume. Guides: Pulin `tick`,
+  Berwyn `tock`; no worried mood.
+- **Delegated decisions** (category, role, answer, why): (1) **Practice tour pending:** the draft has no practice offer, so no Try it;
+  workflow role. (2) `countBarsEngulf` instead of a reused `countBars` (above); UX role. (3) Card 9 marks `confirmation` and
+  `stop-loss` in the sentence itself (the draft named the two terms but not the words); content. (4) The draft's "checks 4 and 13" do
+  not apply: every lesson since chapter 1 keeps its questions in cards and `checks: []`; workflow role. (5) Pick card title
+  shortened to "Pick 3: what deserves attention" (the six tiles are on the card); content. (6) No cap violations (checked by the
+  lessons test); the near-doji candles of 26 Jul and 25 Aug are called "small", never dojis. (7) No commit, push or PR from this
+  build; workflow role.
+- **Ids:** `lesson-engulfing` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and `LESSON_FIRST_STEP`,
+  and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration. The int test's id list and the learn test's old-step list carry it.
+- **Percent:** the map's percent is unchanged by a built stop that replaces a locked one (the total stays the same).
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-21 — Lesson 34 "Long tails at a turn" (chapter 10)
+
+Second stop of chapter 10, "Candle patterns" (outline notes 123, fact-checked text note 137, built from that text). Owns `hammer` and
+`shooting-star`; the hanging man is named once, not a term. Callbacks were checked against the built Lessons 29 to 33, not the draft:
+Lesson 30 owns the wick and the "went there and came back" story; Lesson 31's downtrend is the "run of falls" (the card says "a
+downtrend from Lesson 31"); Lesson 32's `confirmation` is "a second sign you wait for" and its stop sits a little under a low, so the
+card says "a little under the low the idea relies on" (not "the pattern's low", which Lesson 32 does not say); Lesson 33's doji is the
+match card's "Tiny body, wicks both ways". Lessons 3 (hindsight), 8 (payment confirmation), 17 (size from the stop distance), 21 (Stop
+loss field on Spot) and 28 (decide the exit before the click) are called back as in the draft, each true against `lessons.ts`.
+
+- **Lesson:** `lesson-hammer-star`, 11 min, 16 cards plus the Your call, the summary and the close (19 screens), step base 60; first
+  step 61. The sneak peek (card 1); a fall, then a candle with a long tail (a four-line chat on Bitcoin, 15 Jun 2022); the hammer (`hammer`);
+  **multiple choice** (which of three made-up candles is the hammer: the third option); **Do the math** (Bitcoin, 10 Mar 2023: body
+  215.41, lower wick 595.39, 2.76 times the body; three steps, labels at most 20 characters); the story in one candle; the mirror
+  (`shooting-star`, Bitcoin 14 Jul 2025); **Match boxes** (four descriptions to Hammer, Shooting star, Doji, Neither); the same shape in
+  another place; wait for the next candle (`confirmation`, reused); two hammers, two endings (15 Jun 2022 and 10 Mar 2023, side by
+  side); **multiple choice** (was it confirmed: the first option); where the stop goes (19,500.00, 957.85, 4.7%); **multiple choice**
+  (a guess before the count: 8, the second option); we counted; **Your call** (a hammer on a coin held at a loss: wait for the close
+  above the high and write the stop first, the first option; shown after card 15, `momentAfter` 14); **drag and drop** (five steps in
+  order); summary ("Next up: Lesson 35, two candles, one story") and the note sheet. The questions sit in cards, so `checks` stays
+  empty. No "Try it" screen.
+- **Real charts** (`ChartScene`, Bybit spot daily candles, UTC, fetched 2026-12-21 and recomputed by script; the draft's numbers
+  reproduce): BTCUSDT 15 Jun 2022 open 22,150.09, high 22,804.62, low 20,104.50, close 22,582.72 (end 2022-06-19, 14 bars, frozen at
+  the 15th with the marker "Today", so the later days are not shown; closes 30,102.09 on 9 Jun and 22,150.09 on 14 Jun, down 26.4%; next
+  close 20,401.20; 18 Jun 18,980.40); BTCUSDT 10 Mar 2023 open 20,365.80, high 20,365.81, low 19,555.00, close 20,150.39 (end
+  2023-03-14, 14 bars, "Hammer" below; next close 20,457.85; 13 Mar 24,104.02); BTCUSDT 14 Jul 2025 open 119,094.00, high 123,260.20,
+  low 118,909.00, close 119,844.50 (end 2025-07-18, 14 bars, "Shooting star" above; up 9.3% in five days). The two-hammers card is the
+  2022 scene with the 2023 one beside it (12 bars each). Fallbacks match the shape: `hammerShape` (falls then a hammer) for the two
+  hammers, `starShape` (rises then a star) for the star, `placeMatters` for the pair; never a rising picture for a falling scene. Test:
+  `lessons.test` ("Lesson 34's candle figures").
+- **The count (our own rule, stated on the card):** daily candles of Bitcoin, Solana and Chainlink, 21 Jan 2022 to 20 Dec 2026, closed
+  days only, after a move of 7% or more in five days: 19 hammers, 8 closed higher the next day (42.1%); 18 shooting stars, 11 closed
+  lower (61.1%); any day, 2,654 of 5,382 higher (49.3%) and 2,715 lower (50.4%). Lesson 35's draft baseline must read 49.3%.
+- **Concepts:** `hammer` and `shooting-star` new, free; each "think" names where the picture stops matching. Reused (not marked in new
+  places): `candle`, `wick`, `hindsight`, `stop-loss`, `position-size`, `stop-order`, `trade-plan`; `confirmation` is marked once.
+- **Chapter 10:** Lesson 34 moves from a locked "coming soon" title to a built stop; three titles stay locked ("Two candles, one
+  story", "Did the crowd show up?", "Checkpoint: candle patterns"). The walk's tenth row reads "Chapter 10 · 2 of 5 done". The FAQ says
+  "Thirty-four lessons in ten chapters" and still "The first nine chapters each end with a checkpoint".
+- **Pictures** (the UX role's decisions, in place of the owner's visual Q&A): eight flat drawings in the Lesson 32 style, 320 x 160,
+  guide corner free, tokens only, every caption inside its frame (captions kept near 30 characters) and labels kept apart; green and red
+  only for up and down candles, the count's bars amber and grey: `peekHammer` (Hammer/star, Place/matters, Wait/for next, Stop/beyond),
+  `hammerShape` (three falling candles and a hammer, labelled), `starShape` (its mirror), `threeCandles` (A, B and C on one scale),
+  `placeMatters` (the same candle after falls and after rises), `confirmStep` (a hammer, a dashed line at its high, the next candle
+  closing above it), `hammerStop` (the same with a stop line a little under the low) and `countBars` (hammers 42.1% against any day 49.3%,
+  stars 61.1% against any day 50.4%). Guides: Pulin `tick`, Berwyn `tock`; no worried mood.
+- **Delegated decisions** (category, role, answer, why): (1) **Practice tour pending:** the draft has no practice offer, so no Try it;
+  workflow role. (2) The draft's `end` 2022-06-19 with `freezeAt` 2022-06-15 is kept (the freeze only unlocks on a buy-or-sell
+  card, so on this card the chart stays stopped on the 15th); workflow role. (3) Card 3 and card 13 wording follows the built Lessons 31
+  and 32 (see above); content. (4) The draft's "checks 4 and 12" and "not a check" do not apply: every lesson since chapter 1 keeps
+  its questions in cards and `checks: []`; workflow role. (5) No cap violations (checked by the lessons test). (6) No commit, push or
+  PR from this build; workflow role.
+- **Ids:** `lesson-hammer-star` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and `LESSON_FIRST_STEP`,
+  and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration. The int test's id list and the learn test's old-step list carry it.
+- **Percent:** the map's percent is unchanged by a built stop that replaces a locked one (the total stays the same).
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-21 — Lesson 33 "When a candle stands still" (chapter 10)
+
+First stop of chapter 10, "Candle patterns" (outline notes 123, fact-checked text note 136, built from that text). Owns `indecision`,
+`doji` and `closed-candle`. Lesson 30 still owns the body and the wick ("From Lesson 30" is a call-back, not re-taught); the card that
+names Lesson 30's long body was checked against its built text ("A long body means price ended a long way from where it opened").
+Lessons 3, 12, 17, 19 and 26 are called back as in the draft, each checked against `lessons.ts` (Lesson 17's Lena and Zoe, Lesson 12's
+buyer and seller, Lesson 19's 00:00 to 24:00 UTC day, Lesson 26's time-frame).
+
+- **Lesson:** `lesson-doji-pause`, 8 min, 12 cards plus the Your call, the summary and the close (15 screens), step base 60; first step 61. The sneak peek (card 1); a busy day that went nowhere (Zoe's 23 Jan 2025 candle); small body (`indecision`); the rope analogy
+  (Berwyn in glasses); **multiple choice** (a made-up coin: 40.00, 46.00, 34.00, 40.50; the third option); the doji (`doji`, a plus, a
+  "T", an upside-down "T"); two odd shapes, two real days (Bitcoin 28 Feb and Chainlink 14 Apr 2025, side by side); **multiple choice**
+  (what the long line below reported: the first option); **Match boxes** (four shapes to four stories); a shape counts once it has
+  closed (`closed-candle`); the same shape in two places (23 Jan after a sideways stretch, 28 Feb after a fall); **Your call** (the day
+  is half over at 10:00 UTC: wait for the close; shown after card 11, `momentAfter` 10); **Pick 2** (true of a doji); summary ("Next up:
+  Lesson 34") and the note sheet. The questions sit in cards, so `checks` stays empty. No "Try it" screen.
+- **Real charts** (`ChartScene`, Bybit spot daily candles, UTC): BTCUSDT 14 to 27 Jan 2025 (end 2025-01-27, 14 bars, marker "Zoe's
+  candle" on 23 Jan), BTCUSDT to 3 Mar 2025 (12 bars, "Long line below" under 28 Feb), LINKUSDT to 17 Apr 2025 (12 bars, "Long line
+  above" over 14 Apr). Re-fetched 2026-12-21 and recomputed by script (no difference from the fact check): 23 Jan open 103,708.04, high
+  106,885.83, low 101,251.41, close 103,906.68, range 5,634.42, body 198.64 = 3.5%, the five days before 0.4% lower (close 22 Jan
+  against 17 Jan); 28 Feb open 84,711.75, high 85,155.39, low 78,259.60, close 84,348.33, range 6,895.79, close 6,088.73 over the low
+  = 88%, body 5.3%, the five days before 12.2% lower (27 Feb against 22 Feb: 84,711.75 against 96,524.54); LINK 14 Apr 12.62, 13.2463,
+  12.58, 12.63, range 0.6663, upper line 92.5%, body 1.5%. Every scene falls back to `dojiFamily`, a drawing of three doji shapes, never
+  a rising picture. Test: `lessons.test` ("Lesson 33's candle figures").
+- **Concepts:** `indecision`, `doji`, `closed-candle` new, free. Reused (not marked): `candle`, `candle-body`, `wick`, `daily-range`,
+  `time-frame`.
+- **Chapter 10:** a new chapter, "Candle patterns" (id `ch10`, purple: the tones cycle after chapter 9's amber, as chapter 7's purple
+  followed chapter 6's), opens on chapter 9's checkpoint. Lesson 33 is its one built stop; "Long tails at a turn", "Two candles, one
+  story", "Did the crowd show up?" and "Checkpoint: candle patterns" are locked "coming soon" titles, so the chapter is never ticked
+  as complete. The walk's tenth row reads "Chapter 10 · 1 of 5 done". The FAQ says "Thirty-three lessons in ten chapters" and, as
+  chapter 10 has no checkpoint yet, "The first nine chapters each end with a checkpoint". Passing chapter 9's checkpoint now says "the
+  next chapter is open".
+- **Pictures** (the UX role's decisions, in place of the owner's visual Q&A): four flat drawings in the Lesson 32 style, 320 x 160, guide
+  corner free, tokens only, every caption inside its frame and labels kept apart, green and red only for up and down candles:
+  `peekDoji` (Small/body, Doji/shapes, Place/matters, Wait/for close), `tugOfWar` (a rope, a flag in the middle, an arrow far each
+  way: "a lot of effort, no winner"; amber and white only), `dojiFamily` (a plus, a T and a flipped T, each to its own range) and
+  `forming` (one made-up candle at 06:00, 14:00 and 24:00). Guides: Pulin `tick`, Berwyn `tock`; no worried mood.
+- **Delegated decisions** (category, role, answer, why): (1) **Practice tour pending:** the draft has no practice offer, so no Try it;
+  workflow role. (2) **`forming` fixed, a draft correction:** the draft's caption said "a long body, then a plus, then a T". A day's
+  high never falls and its low never rises, so a candle cannot turn from a plus into a T. The drawing shows a long red body at 06:00, a
+  longer one with a low at 14:00, and a T at 24:00 (the price climbs back to the open), which every real day can do; UX role. (3) The
+  pick's tile icons reuse the existing set (`link`, `repeat`, `moon`, `eye`, `image`) rather than add five new icons; UX role. (4)
+  Answer positions as in the draft (card 5 third, card 8 first, Your call second); the pick's right tiles are 1 and 4; workflow role.
+  (5) No cap violations (checked by the lessons test); card 10 keeps the Heikin Ashi sentence. (6) Lesson 35's draft baseline must read
+  49.3%, matching Lessons 34 and 36 (a note for its build). (7) No commit, push or PR from this build; workflow role.
+- **Ids:** `lesson-doji-pause` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and `LESSON_FIRST_STEP`,
+  and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration. The int test's id list and the learn test's old-step list carry it.
+- **Percent:** a new chapter with four locked stops lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-21 — Chapter 9 second fact check and review applied (Lessons 29 to 32)
+
+Notes 142 (second fact check, six string edits) and 143 (review) applied to the built, unreleased lessons. No screen moved, so the
+screen counts and `stepBase` are unchanged. Changed facts and wording:
+
+- **Lesson 29:** card 7 says the price is "still 80.40" a week later; card 11 drops the 124.96 high ("closed at 121.99, the top of the
+  climb") and its fall sum is now 121.99 − 68.87 = 53.12, 0.4354, 43.5 (no minus signs); card 6 "software upgrade", card 9 "Solana
+  (SOL)"; card 3 gives "tendency" in plain words; card 13 "a shape is a reason to look, never a reason to trade"; card 17 drops the
+  Indicators button and narrows to the stop (Lesson 32); quiz 12 option D is now "A climb this long is due to fall"; the peek and the
+  recap now carry idea 3 (people feel alike). The "highest price" remark in the Lesson 29 entry above no longer applies.
+- **Lesson 30:** analogy "buyers and sellers change their minds"; card 8 says the close sits near the top (91%) and names 23 January;
+  card 9 gives the 61,000.00 high (14:00 UTC hour); card 10's answer says what 65% means; card 12 drops the time-frame sentence and
+  calls UTC "the world clock"; card 14 reads "From 1 January to 20 December 2026 ... 353 of 353 ... Chainlink", no "hole"; peek item 4
+  reworded; Why 11 says the share is a fairer comparison.
+- **Lesson 31:** "swing point" is the turn (the Lesson 26 move sentence is gone from card 1); card 10 says level means the tops return to
+  one zone, lower means a top stops short, neither has an exact size; card 13 reworded ("just under", "known on 20 May"); hindsight is
+  Lesson 15 (also in Lesson 32); "known" replaces "confirmed" and "became"; card 15 says "view" not "clock" (quiz 16 likewise); Your
+  call options B and A reworded. Answers unchanged.
+- **Lesson 32:** the sign card now reads "bounces stayed under the first, 72,268.80 (then 70,973.40, 68,705.80, 70,000.90)", drops
+  90,611.10 and the higher low; its chart marker is "First top 72,268.80" (8 February) instead of 28 January. Card 5 says a trend line
+  and a swing low are two rules; trend-line card adds "in a fall, join two swing highs"; stop card says "open Exits on the buy form,
+  switch on stop loss and fill in Stop loss, price" and drops the Lesson 21 fill sentence; "dipped" for "wicked", the per-day slope
+  and the 69.40 and 420.70 figures are gone from the Whys; "price jump", "a coin on the move"; step 1 is "Zoe's first check"; recap
+  point 3 adds the size rule. Answers unchanged. The checkpoint is unchanged.
+- **Not done (owner's pick or needs a screen move):** splits of Lesson 30 card 12 and Lesson 31 card 13, the Lesson 31 match/teach swap,
+  the time-frame word (X.1, Lesson 32 keeps "clock"), rounding prices, practice tours.
+
+### 2026-12-21 — Chapter 10's checkpoint "Checkpoint: candle patterns"
+
+`checkpoint-ch10`: ten multiple-choice questions across Lessons 33 to 36 (3, 3, 2 and 2), pass at eight, question-set **version 1**, no
+context blocks, four options each, no right-answer position over three (0 x2, 1 x3, 2 x2, 3 x3). Text from note 141 (fact checked by the
+technical-writer role), used as written; built in the shape of chapter 9's checkpoint. No question has a chart: every number is made up.
+
+- **Questions** (`learn/checkpoints.ts`): a 50.00 to 50.10 day in a 4.00 range (a doji), what a tiny body in a big range says, when a
+  1-hour candle's shape is final (14:00 UTC) (33); which description fits a hammer, a shooting star after five rises (body 1.60 in a
+  10.10 range, upper wick 8.40), which next close meets the strict rule for a hammer (above its high, 41.00) (34); which close makes a
+  bullish engulfing when the red open is 70 (71), the size from a $20 loss and a 5% stop (20 ÷ 0.05 = $400) (35); how many times its
+  usual a 6,000 day is against 10,000 over five days (3), what a red volume bar tells (the candle closed below its open, nothing more)
+  (36). Sums rechecked by script in the note.
+- **Checked against the built lessons** (as the note asked): Lesson 33 gives the doji as open and close equal or very close and a 1-hour
+  candle closing every hour (Lesson 26); Lesson 34 gives the hammer and shooting star by the two-times wick rule and the strict rule "a
+  close above its high"; Lesson 35 gives the Bybit open-at-previous-close rule, the cover as a close past the old open, and the size from
+  the stop distance (Lesson 17); Lesson 36 gives relative volume as a day over the average of the five days before, and the bar's colour as
+  the candle's, red when below its open. The built lessons' wording held, so the note's text needed no change except Question 8's stem,
+  which now says "how many dollars of coin" so the options read as dollars. The baseline in the lessons reads 49.3% throughout.
+- **Ids:** `checkpoint-ch10` in the client's `CHECKPOINT_IDS`, the map, the landing walk, the server's `LEARN_ITEM_IDS`,
+  `LEARN_CHECKPOINT_IDS` and `CHECKPOINT_VERSION`, and the SDK's `LEARN_ITEM_IDS` and `CHECKPOINT_VERSIONS`. No migration.
+- **The map and the pages:** the checkpoint closes chapter 10 and no stop is "coming soon" on the whole path; the walk's tenth card reads
+  "Chapter 10 · 5 of 5 done" and is ticked (all ten cards carry the check). Passing it opens no chapter (none is written after it), so
+  its result says "More chapters are on the way". The FAQ says "Each chapter ends with a checkpoint" again ("The first nine chapters"
+  is gone); the lesson count stays "Thirty-six lessons in ten chapters".
+- **Delegated decisions:** (1) Q8's stem wording as above; kept the answers' positions. (2) The test that no question repeats a lesson quiz
+  passes. (3) Version 1, as the other chapters. (4) No commit, push or PR from this build; workflow role.
+- **Percent:** the map's percent moves down by a point for everyone who had finished what was there (the checkpoint is a new counted
+  stop; chapter 10 had it as a locked title before, which does not count).
+- **Rollback:** the web app alone may be rolled back. The API alone may not: an older API refuses the new checkpoint's pass (400),
+  which the app keeps on the device and sends again once the API is back.
+
+### 2026-12-21 — Chapter 11 opens with Lesson 37 "Where price keeps turning back"
+
+First stop of chapter 11, "Floors and ceilings" (outline notes 146, fact-checked text note 156, built from that text). Owns `support` and
+`resistance`: a level is a price where it has turned before, a tendency and not a promise. Lesson 31 keeps swing points, "sideways" and
+"a close under the last swing low"; Lessons 12, 13, 21, 32 and 7 are called back as "from Lesson N".
+
+- **Lesson:** `lesson-floors-ceilings`, 10 min, 14 cards plus the Your call, the summary and the close (17 screens), step base 60; first
+  step 61. Hook (Zoe, real July 2025 candles, no marks); the sneak peek; a ceiling (`resistance`; three swing highs); a floor (`support`;
+  three swing lows, one clause that it is not Lesson 7's fake "wallet support"); **multiple choice** (which marked candle is a swing high
+  at the ceiling: second, B); the room analogy (Berwyn in glasses); why price turns in one place (orders wait there: Lessons 13, 12, 21;
+  "not about crypto"); **Match boxes** (four pairs); finding one (Horizontal Line tool, "on a computer"); **Do the math** (how much room,
+  3 steps); **Pick three of six**; a floor can give way (1 Aug 2025); **multiple choice** (what did that close tell you: third);
+  **drag and drop** (five steps); **Your call** (a friend says it always holds: a small buy with a stop under the floor, second); summary
+  ("Next up: Lesson 38") and close with the note sheet. No "Try it" screen; the questions sit in cards, so `checks` stays empty.
+- **Real charts** (`ChartScene`, Bybit spot BTCUSDT daily candles, UTC, refetched and recomputed 2026-12-21 with the two-each-side swing
+  rule; script in the scratchpad, not tracked): `BTC_RANGE_2025` (end 31 Jul 2025, 24 bars) with marker variants, and `BTC_FLIP_2025`
+  (end 1 Aug, 25 bars; markers 25 Jul 114,711.90 and 1 Aug 113,296.40). Figures: swing highs 17, 22, 28 Jul 120,957.70, 120,236.80,
+  119,800.00 (spread 0.97%); swing lows 15, 22, 25 Jul 115,735.50, 116,100.10, 114,711.90 (1.21%); no July close at or above 120,000
+  (highest 119,950.50, 22 Jul); 14 Jul high 123,260.20, close 119,844.50; the room 120,957.70 − 114,711.90 = 6,245.80, 0.0544, 5.44%;
+  the 1 Aug close is 1,415.50 (1.23%) under the floor's low. No cause is given for the fall. Both fall back to `floorCeiling` (a bounce
+  between two lines: sideways, never a rise). The ceiling and floor are carried by markers on the swing points: **no `levels` field was
+  added to `ChartScene`** (Lesson 37 needs none). Lesson 38 needs flat lines: build `levels?: { price: number; label: string }[]`
+  (horizontal prices, at most 6, a generalisation of `planLine`; chapter 15's note 194 names the same field).
+- **Concepts:** `resistance` and `support`, new, free. Reused (not marked as new): `swing-high`, `swing-low`, `sideways`, `limit-order`,
+  `order-book`, `stop-order` (the last in plain text).
+- **Chapter 11:** a new chapter, title "Floors and ceilings" (the outline's), the green band (the tones cycle after chapter 10's purple, as
+  chapter 8's green followed chapter 7's purple). Lesson 37 is open; "A level is a band, not a line", "Through the level, or back again?",
+  "A plan built on a level" and "Checkpoint: floors and ceilings" show as locked "coming soon" titles. Chapter 10's checkpoint now opens
+  it (its pass screen reads "the next chapter is open"). The walk gets an eleventh row ("Chapter 11 · 1 of 5 done", no check; it runs left
+  to right, so the dots sit right of its last stop). The FAQ says "Thirty-seven lessons in eleven chapters" and "The first ten chapters
+  each end with a checkpoint" (chapter 11's is a coming-soon stop, as chapter 9's was while it was built).
+- **Pictures** (the UX role's decisions, in place of the owner's visual Q&A): three flat drawings, 320 x 160, guide corner free, our
+  tokens only, white, muted and amber (no green or red: neither is a candle or a profit), every caption short enough for its frame:
+  `peekFloors` (Floors/ceilings, Why it/forms, Find it/on chart, Levels/can break), `floorCeiling` (a made-up price bouncing between a
+  dashed floor and a dashed ceiling, three bounce marks on each; card 6 and both scenes' fallback) and `memoryOrders` (a price turning at a
+  dashed ceiling, order tags stacked at the line and just above it, a thought bubble of that price; card 7). Guides: Pulin `tick`,
+  Berwyn `tock`; analogy by Berwyn; no worried mood.
+- **Delegated decisions** (category, role, answer, why): (1) **Practice tour pending:** `mark-levels` (the draft's card 18, "Try it on
+  the chart", a flat line with the Horizontal Line tool) is left out until the tour exists; workflow role. (2) The `stage` reads
+  "Floors and ceilings", the chapter's title, as chapters 10's lessons do (the draft's "Reading the chart" is chapter 9's). (3) The pick's
+  tile icons come from the icons the quiz can draw (`repeat`, `pin`, `eye`; wrong: `calendar`, `vote`, `people`): the draft's arrows,
+  target, mountains, hourglass, heart and chat do not exist there. (4) The landing FAQ names the first ten chapters for the checkpoint
+  sentence, and its test pins that. (5) Callbacks checked against the built text: Lesson 31 (swing highs and lows by two candles each side,
+  sure two days later, sideways as level highs and lows, a close under the last swing low is a break), Lesson 32 (the stop just under the
+  last swing low, a little room), Lesson 21 (a stop order), Lessons 12 and 13 (order book, limit orders), Lesson 7 (the fake "wallet
+  support" message). Hindsight is not used here. (6) No cap violations (checked by the lessons test). (7) No commit, push or PR from this
+  build; workflow role.
+- **Ids:** `lesson-floors-ceilings` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and
+  `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-21 — Lesson 38 "A level is a band, not a line" (chapter 11)
+
+Second stop of chapter 11 (outline notes 146, fact-checked text note 157, built from that text). Owns `price-zone`, `role-flip` and
+`round-number`. Lesson 37 is called back for the touch, `resistance`/`support`, the 14 July wick and "one touch is too early to call";
+Lesson 30 for the wick, Lesson 32 for "a wick under a line was no break; a close was" and the stop just beyond a swing point, Lesson 15
+for hindsight (plain words, not a link).
+
+- **Lesson:** `lesson-level-bands`, 10 min, 13 cards plus the Your call, the summary and the close (16 screens), step base 60; first step 61.
+  Hook (Zoe's thin line at 120,000); the sneak peek; a band (`price-zone`); **Do the math** (band width, 3 steps, about 1%); **multiple
+  choice** (which zone holds all three: third); wicks cross, closes decide; one striking round-number case (`round-number`); **our count**
+  of round numbers (525 swing points: 12.2% and 9.9% against 10.0% luck); **multiple choice** (second); a floor becomes a ceiling
+  (`role-flip`, analogy by Pulin); **Match boxes** (four pairs); **drag and drop** (five steps); **our count** of holds (92 tests, 53% and
+  37% against 52% and 44% at spots 3% away); **Your call** (it must bounce at exactly 60.00: first); summary ("Next up: Lesson 39") and
+  close. No "Try it": **practice tour pending** (`mark-a-zone`, the draft's card 17, Rectangle tool), omitted until it exists. `checks` empty.
+- **Flat levels:** `ChartScene` gets `levels?: { price: number; label: string }[]` (at most 6 dashed horizontal lines with a label each,
+  a generalisation of `planLine`, which stays). Chapter 15's note 194 names the same field. Two levels make a band. Tested in
+  `LessonChart.test.tsx` (each line drawn, the cap of six).
+- **Real charts** (Bybit spot BTCUSDT daily, UTC, refetched 2026-12-21 and every figure recomputed; counts from the fact check's scripts
+  the same day): `BTC_HAIR_2025` and `BTC_BAND_2025` (the Lesson 37 scene with `planLine` 120,000 / `levels` 120,957.70 and 119,800.00),
+  `BTC_WICK_2025` (14 July wick 123,260.20, 1.90% over the band's top, close 119,844.50), `BTC_60K_2026` (28 May to 2 Jul 2026, 36 bars,
+  `planLine` 60,000; the 6 Feb low is exactly 60,000.00; five of seven closes 25 Jun to 1 Jul within 0.5%) and `BTC_FLIP_FULL_2025`
+  (8 Jul to 8 Aug 2025, 32 bars, zone 114,711.90 to 116,100.10; 1 Aug close 113,296.40; highs 4, 5, 6 Aug 115,715.10, 115,125.30,
+  115,708.70, all under 116,100.10; 7 Aug close 117,456.70). Lesson 37's own `BTC_FLIP_2025` (to 1 Aug) is unchanged. Fallbacks match the
+  shape: `levelBand` (flat highs), `roundNumber` (a fall that hovers at a line), `flipZone` (fall under, climb back, rise over).
+  No cause is named for any move. The 60,000 case is said to be picked because it looked striking.
+- **Pictures** (the UX role's decisions): six flat drawings, 320 x 160, guide corner free, tokens only, white, muted and amber, no green or
+  red outside a candle's own colour: `peekZones`, `levelBand`, `roundNumber`, `flipZone`, and two count pictures with their own ids,
+  `countBarsRound` (two bars against a dashed 10.0% line) and `countBarsHold` (two pairs, no dashed line: each real bar beside its own
+  baseline bar). Guides: Pulin `tick`, Berwyn `tock`; no worried mood.
+- **Chapter 11:** Lessons 37 and 38 are open; "Through the level, or back again?", "A plan built on a level" and "Checkpoint: floors and
+  ceilings" show as locked titles. The walk's card reads "Chapter 11 · 2 of 5 done"; the FAQ says "Thirty-eight lessons in eleven chapters".
+- **Delegated decisions:** (1) the draft's `check` marking is not used (no lesson sets it; `checks` stays empty, as Lesson 37). (2) Card 6
+  says "In Lesson 32 a wick under a line was no break; a close was", because the built Lesson 32 does not say "many traders wait for a
+  close". (3) The marker labels after the first on the 60,000 chart are empty so five labels do not collide. (4) `stage` reads "Floors and
+  ceilings", as Lesson 37. (5) `canDo` is empty and the summary's highlight carries it, as Lessons 33 to 37. (6) No commit, push or PR.
+- **Ids:** `lesson-level-bands` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and `LESSON_FIRST_STEP`, and
+  the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-21 — Lesson 39 "Through the level, or back again?" (chapter 11)
+
+Third stop of chapter 11 (outline notes 146, fact-checked text note 158, built from that text). Owns `breakout` (a breakdown is named
+in plain words), `false-breakout` and `retest`. Callbacks checked against the built text: Lesson 38 (the zone 119,800.00 to 120,957.70,
+Zoe's line at 120,000, a close not a wick, hindsight in plain words), Lesson 32 (an act-on-a-sign-you-wrote-first rule; a stop just
+beyond), Lesson 36 (relative volume against the five days before; a bar's colour copies its candle), Lessons 17, 19, 20, 21 (size from
+the stop distance; thinner weekends; a forced-sell loop; a stop is a trigger) and Lesson 15 (hindsight).
+
+- **Lesson:** `lesson-breakouts`, 11 min, 14 cards plus the Your call, the summary and the close (17 screens), step base 60; first step 61. Hook (12 Aug 2025 closes 120,146.40, 0.12% over Zoe's line); the sneak peek; what counts as a break (`breakout`); why a break can run
+  (stops past a level; Osler 2003 on currency orders); **multiple choice** (SunCoin, made up: a close at 40.90, third); through the door
+  and back (`false-breakout`, analogy by Berwyn); **Do the math** (4 steps: 2,361.30, 0.0195, 1.95%, -2,664.90); **Buy or sell** twice
+  (13 August: Buy; 14 August: Sell, the chart frozen on each day and playing on after the answer); **our count** (95 breakouts, 45 false;
+  25 of 40 under 1% beyond, 20 of 55 the rest; "we tried several cuts, so a gap this size can be luck"); the retest on Solana (`retest`); a loud
+  candle is one input (`relative-volume`, from Lesson 36; 19 of 53 against 26 of 42 for the rest); **pick three** (signs of a believable break);
+  **drag and drop** (five steps); **Your call** (a thin Sunday break and a friend who says buy everything: second); summary ("Next up: a
+  plan built on a level (Lesson 40)") and close. No "Try it": **practice tour pending** (none in the draft). `checks` empty.
+- **Real charts** (Bybit spot daily, UTC, refetched 2026-12-21; every figure recomputed): `BTC_FAKE_2025` (28 Jul to 12/14/22 Aug 2025,
+  `planLine` 120,000 then 120,957.70; 13 Aug close 123,319.00, 14 Aug 118,292.80) and `SOL_RETEST_2026` (**31 Aug** to 21 Sep 2026, 22
+  bars, `planLine` 107.37; 18 Sep close 112.74, 20 Sep low 107.42 close 111.17, 21 Sep 118.92). The Solana scene starts on 31 August, as
+  Lesson 40 will share it: its high that day, 104.99, is under the ceiling's top, so no earlier high misleads (the draft's 1 Sep start
+  would also have worked; 28 and 30 Aug would not). No `levels` field is used (one plan line a card); the field exists from Lesson 38.
+  Fallbacks match each scene's shape: `closeAbove` (climb to a line), `breakBack` (through and back, for the frozen and the full BTC
+  scenes), `breakRetest` (break, return, rise).
+- **Pictures** (UX role's decisions, as chapter 11 so far): flat drawings, 320 x 160, tokens only, white, muted and amber: `peekBreakouts`,
+  `stopsBeyond`, `closeAbove`, `breakBack`, `breakRetest`, `countBarsBreak` (two bars and a dashed line at all: 45 of 95 (47%); the bars carry
+  the counts, not rounded percents) and `volumeBreaks` (new: the card's two volumes, 2.60x and 1.42x, against one dashed "usual: 1x"; Lesson
+  36's `volumeVsAverage` said "both about 2x", which would not match the card's numbers). Guides: Pulin `tick`, Berwyn `tock`; no worried
+  mood; the exit card is `frank`.
+- **Chapter 11:** Lessons 37 to 39 are open; "A plan built on a level" and "Checkpoint: floors and ceilings" show as locked titles. The
+  walk's card reads "Chapter 11 · 3 of 5 done"; the FAQ says "Thirty-nine lessons in eleven chapters".
+- **Delegated decisions:** (1) peek order follows the teaching order (close, false, count, retest). (2) `canDo` is empty and the summary's
+  highlight carries it, as Lessons 33 to 38. (3) The draft's `check` marking is not used. (4) A new `volumeBreaks` picture on the volume card
+  instead of re-using `volumeVsAverage`. (5) The SOL 18 Sep 2026 break is not claimed to be inside the count (its cluster is 1.503% wide).
+  (6) The p-values stay in note 158. (7) No commit, push or PR.
+- **Ids:** `lesson-breakouts` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and `LESSON_FIRST_STEP`, and
+  the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-21 — Lesson 40 "A plan built on a level" (chapter 11)
+
+Fourth stop of chapter 11 (outline notes 146, fact-checked text note 159, built from that text). Adds **no new term**. Callbacks checked
+against the built text: Lessons 13 (limit order), 15 (hindsight), 17 (size from the stop distance), 21 (the Exits section holds the stop on
+Spot), 22 (take-profit, reward against risk), 28 (a plan is entry, stop, target and size), 31, 32 (a stop just beyond; the Trend Line tool in
+the left toolbar), 37 (the floor gave way on 1 August), 38 (a flip, "for a while") and 39 (breakout, retest, small margins failed more
+often).
+
+- **Lesson:** `lesson-level-plan`, 11 min, 13 cards plus the Your call, the summary and the close (16 screens), step base 60; first step 61.
+  Between the two zones (21 Jul 2025 closes 117,373.80); the sneak peek; two plans for one level (bounce or break, never both on the same
+  coins); build the bounce plan (entry 116,000.00, stop 114,500.00, target 119,500.00, all read off the zones); **match boxes** (four
+  pairs); **Do the math** (6 steps: reward against risk 2.33 at the floor, 0.67 in the middle); **multiple choice** (SunCoin, made up:
+  enter at 40.00, third); the same plan on three real days (+3,500.00, +3,500.00, -1,500.00 a coin, before fees; the first two fills came
+  before both zones could be drawn); a level that slopes (`trend-line` linked, analogy by Berwyn); **multiple choice** (what 107.37 is
+  now: a floor for a while, first); **Buy or sell** (the Solana retest: Buy); two breaks, two endings (13 Dec 2022 and 8 Jan 2023, side by
+  side, "one pair is not a test"); **drag and drop** (five steps); **Your call** (a 1 to 1 trade with an old ceiling just above: second);
+  summary ("Next up: the checkpoint on floors and ceilings") and close. No "Try it": **practice tour pending**. `checks` empty.
+- **Real charts** (Bybit spot daily, UTC, refetched 2026-12-21): `BTC_TWO_ZONES_2025` (8 to 31 Jul, four `levels`: the floor zone 114,711.90
+  to 116,100.10 and the ceiling zone 119,800.00 to 120,957.70; marker 21 Jul), `BTC_PLAN_2025` (to 2 Aug, 26 bars, the same four levels,
+  markers for the three fills and the stop), `SOL_BREAK_2026` and `SOL_RETEST_PLAN_2026` (**31 Aug** to 27 Sep 2026, 28 bars, `planLine`
+  107.37, frozen on 18 and 20 Sep; the start day matches Lesson 39's scene) and `BTC_DEC_2022` (1 to 17 Dec 2022 with `beside` 18 Dec to 14
+  Jan 2023, `planLine` on each; arrows only, as the half-width charts cut a price label). Fallbacks match each shape: `levelTrade` (two
+  zones), `breakRetest` (Solana's break and return), `breakBack` and `closeAbove` (the two Bitcoin breaks). The plan's three dashed prices
+  are in the text, not drawn: seven lines would be more than `levels` allows (six) and the scene already draws two zones.
+- **Pictures:** flat drawings, 320 x 160, tokens only, white, muted and amber: `peekLevelPlan`, `levelTrade` (two zone bands, dashed in, stop
+  and out lines, a faded "?") and `slopingFloor` (a rising band under a staircase of candles, the last closing under it); `rewardRisk` is
+  reused from Lesson 22. No count picture: this lesson has no count. Guides: Pulin `tick`, Berwyn `tock`; no worried mood.
+- **Chapter 11:** Lessons 37 to 40 are open; "Checkpoint: floors and ceilings" shows as a locked title. The walk's card reads "Chapter 11 · 4
+  of 5 done"; the FAQ says "Forty lessons in eleven chapters".
+- **Delegated decisions:** (1) the draft's "Reveal caption" has no field, so the next-day close sits in the Why. (2) `canDo` is empty and the summary's
+  highlight carries it, as Lessons 33 to 39. (3) The draft's `check` marking is not used. (4) Step
+  base 60 and first step 61, as every lesson. (5) Card 4 names the Exits section, as Lesson 21 teaches Spot's stop, rather than only the Stop
+  loss field. (6) No commit, push or PR.
+- **Ids:** `lesson-level-plan` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and `LESSON_FIRST_STEP`, and the
+  SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-21 — Chapter 11, second fact check and review applied (Lessons 37 to 40, `false-breakout` peek)
+
+Notes 232 (fact check) and 233 (review) applied to the built text. No screen moved, none added or cut: every lesson keeps its screen count
+(17, 16, 17, 16), so `stepBase`, the SDK step counts and the path's totals are unchanged. Every card stays at 80 words or fewer.
+
+- **Facts changed (232):** (F1) 14 August's close, 118,292.80, is "back under the whole zone", and a false breakout is a close "back under the
+  top" (for a floor, back over the bottom) within three days: Lesson 39 cards "Through the door, and back" and "We counted: breakouts", its
+  recap, the `false-breakout` peek, the two `back inside` picture captions (`breakBack`, `countBarsBreak`), the Dec 2022 chart label and the
+  Lesson 40 card "Two breaks, two endings" ("back under the top two days later"). The checkpoint's Tuesday question is unchanged (made-up
+  numbers). (F2) "After a spike in late August" before Solana's September highs. (F3) the third fill "came on the day the second zone was
+  confirmed". (F4) "7.0% above that day's close". (F5) Lesson 38: the floor "closed under on 1 August", not "broke". Nit N2 and N3 applied
+  (the 17 July high is "the highest of the three"; "Chainlink", not "LINK").
+- **Review (233) applied, text only:** (1) Lesson 37 says the 14 July high is a lone peak 3% above the others, left out; its "No day in
+  July closed at 120,000 or more" sentence was cut for the cap. (2) Lesson 39: the stops above a ceiling are buys (a short seller's way out);
+  "wake" is "trigger". (3) the stop-fires-on-a-touch fact now also sits on the 14 August plan line; the stop goes "just back inside" the zone.
+  (4) volume: loud breaks 19 of 53 (36%) against all the rest 26 of 42 (62%), read like the size-of-close gap: a clue, one input (the 9 of 15
+  and 17 of 27 split stays in the notes). (5) Lesson 38: the off-grid check (7% to 12%) moved into the round-number count card; "spots"
+  became "ordinary prices"; the card ends on "a place to look and plan from", and a fifth recap point says levels held about as often as ordinary
+  prices. (6, 7) Lesson 40: "for one whole Bitcoin. Three fills: not a test"; "A daily candle hides the order" cut; the two-breaks card ends
+  "Neither ending could be read in advance"; weekday and Sunday dropped. (8) the break plan's stop and "start with the bounce plan" on card 3.
+  (9) "splits" and "recipe" words simplified, percents given. (10) the stop for a buy at a floor is "just under its band". (12) Lesson 37's note
+  box asks about a close under a floor. (14) order step "Count the new touches after your line is drawn". (15) "hair-line" is "thin line"
+  everywhere; "poke" became "cross" or "go"; "tops out", "wake", "busy", "feels the pull" replaced. (17) "within 1%" and "Sell (close your
+  coins)". (18) SunCoin's zone is 59.50 to 60.50. (19) the 6 February sentence dropped. (20) the recap's "and a ceiling a floor" cut. (21) "Use
+  one plan for each sum you set aside". Card "Wicks poke, closes decide" is now "Wicks cross, closes decide".
+- **Not done (owner's call):** findings 11 and 13 (cut the sloping-level card, the room card) and 16 (practice offers): a cut would drop a
+  screen and the `slopingFloor` picture, which the owner has not asked for; 16 needs the owner's go.
+
+### 2026-12-21 — Chapter 11's checkpoint "Checkpoint: floors and ceilings"
+
+`checkpoint-ch11`: ten multiple-choice questions across Lessons 37 to 40 (2, 3, 3 and 2), pass at eight, question-set **version 1**, no
+context blocks, four options each, no right-answer position over three (0 x2, 1 x3, 2 x2, 3 x3). Text from note 164 (fact checked by the
+technical-writer role), used as written; built in the shape of chapter 10's checkpoint. No question has a chart: every number is made up.
+
+- **Questions** (`learn/checkpoints.ts`): SunCoin's 30.00 as resistance, why price turns at the same place (37); a ceiling band from 40.00 to
+  41.00 (2.5% of the lowest touch), a floor that flips to a ceiling after a week under, the fairest reply on a round number (38); a close back
+  inside the zone the next day (a false breakout), the better sign a break may hold, a dip to 31.10 after a close at 33.00 (a retest) (39);
+  reward over risk for 62.00, 59.00 and 71.00 (3 to 1), a plan with price at 25.50 between two zones (wait or skip) (40). Sums rechecked by
+  script in the note.
+- **Checked against the built lessons** (as the note asked): Lesson 37 gives resistance as a price where it has turned down before and the
+  orders-bunch studies as a tendency not shown for crypto; Lesson 38 gives the zone as lowest to highest touch, the flip (a ceiling for three
+  days in its one case), and round numbers about as often as luck gives; Lesson 39 gives a close beyond the zone as a break, a close back
+  inside within three days as a false breakout, and the retest; Lesson 40 gives the stop just beyond the zone, the target just short of the
+  other zone and the poor ratio in the middle. The built wording held, so the note's text needed no change except Question 10's why, which now
+  says the stop at 25.00 "sits only 0.50 from the entry" (the note's "inside the normal moves" was not a claim the lesson makes). No
+  question repeats a lesson quiz (the test passes).
+- **Ids:** `checkpoint-ch11` in the client's `CHECKPOINT_IDS`, the map, the landing walk, the server's `LEARN_ITEM_IDS`,
+  `LEARN_CHECKPOINT_IDS` and `CHECKPOINT_VERSION`, and the SDK's `LEARN_ITEM_IDS` and `CHECKPOINT_VERSIONS`. No migration.
+- **The map and the pages:** the checkpoint closes chapter 11 and no stop is "coming soon" on the whole path; the walk's eleventh card reads
+  "Chapter 11 · 5 of 5 done" and is ticked (all eleven cards carry the check). Passing it opens no chapter (none is written after it), so
+  its result says "More chapters are on the way". The FAQ says "Each chapter ends with a checkpoint" again ("The first ten chapters" is
+  gone); the lesson count stays "Forty lessons in eleven chapters".
+- **Delegated decisions:** (1) Q10's why as above. (2) Version 1, as the other chapters. (3) No commit, push or PR from this build; workflow
+  role.
+- **Percent:** the map's percent moves down by a point for everyone who had finished what was there (the checkpoint is a new counted stop).
+- **Rollback:** the web app alone may be rolled back. The API alone may not: an older API refuses the new checkpoint's pass (400), which the
+  app keeps on the device and sends again once the API is back.
+
+### 2026-12-21 — Chapter 12 opens with Lesson 41 "Dips in a climb, bounces in a fall"
+
+First stop of chapter 12, "Dips, bounces and cycles" (outline notes 147, fact-checked text note 160, built from that text). Owns `pullback`
+and `relief-rally`: the last swing point, not the size, tells a dip from a turn. The market cycle (the Wyckoff-style four
+phases) is not taught here: it belongs to Lesson 42, hedged there, and nothing in this lesson names it.
+
+- **Lesson:** `lesson-dip-bounce`, 10 min, 14 cards plus the Your call, the summary and the close (17 screens), step base 60; first step 61.
+  Hook (Zoe, real November 2026 candles frozen on 25 November: "Is the fall over?"); the sneak peek; a dip inside a climb (`pullback`, Bitcoin
+  November 2024); **Do the math** (how much the dip gave back, 4 steps, about 27%); **multiple choice** (dip or turn, SunCoin: third);
+  a bounce inside a fall (`relief-rally`); the fence (Berwyn in glasses, one analogy); **multiple choice** (which one is the bounce: first);
+  **Do the math** (how much of the fall came back, 4 steps, about 36%); what happened next (hindsight, Lesson 15); **Match boxes** (four
+  pairs); **Pick three of six**; **multiple choice** (a guess before the count: second); our count (19 of 40); **Your call** (it bounced 17%:
+  third); summary ("Next up: Lesson 42") and close with the note sheet. No "Try it" screen and no practice offer (no trade action is
+  taught), so **practice tour pending** does not apply; `checks` stays empty.
+- **Real charts** (Bybit spot BTCUSDT daily, UTC, to 20 December 2026; every figure recomputed by the fact check's scripts): `BTC_DIP_2024`
+  (4 November to 10 December 2024, 37 bars; low 66,830.44, high 99,593.20, dip low 90,777.61, new high 104,285.37; the climb 32,762.76, the
+  dip 8,815.59, 0.269) and `BTC_BOUNCE_2026` (28 October to 5 December 2026, 39 bars, frozen on 25 November on cards 1, 6, 9 and the Your
+  call; 81,195.70 to 55,120.00 is 26,075.70, 32.1%; the bounce 9,473.00, 17.2%, 0.363 of the fall; 64,593.00 is 20.4% under the 4 November
+  high). "What happened next" plays the same scene unfrozen: no close above 64,593.00, 3 December close 52,851.10 under 55,120.00. Markers
+  sit on 4 Nov, 21 Nov and 23 Nov only (15 November's spike is not a swing high). Both fall back to `dipOrTurn`, a climb with a dip beside a
+  fall with a bounce. No cause is named for any move; the fall is "so far".
+- **Our count** (card 14): 40 events on Bitcoin, Solana and Chainlink daily closes (4, 18, 18), 19 closed under the low close again within 60
+  days (48%), 9 passed the old peak, 12 neither; the recipe and the window's effect (30 days 30%, 60 days 48%, 90 days 55%) are in note 160.
+  The card says "a clue, not a rule".
+- **Concepts:** `pullback` and `relief-rally`, new, free. Reused (not new): `swing-high`, `swing-low`, `uptrend`, `downtrend`, `hindsight`.
+- **Chapter 12:** a new chapter, title "Dips, bounces and cycles" (the outline's), the amber band (the tones cycle after chapter 11's green).
+  Lesson 41 is open; "Four seasons of a market", "Which way do you lean?", "Three charts, one read" and "Checkpoint: dips, bounces and
+  cycles" show as locked "coming soon" titles. Chapter 11's checkpoint now opens it (its pass screen reads "the next chapter is open"). The
+  walk gets a twelfth row ("Chapter 12 · 1 of 5 done", no check; it runs right to left, so the dots sit left of its last stop). The FAQ says
+  "Forty-one lessons in twelve chapters" and "The first eleven chapters each end with a checkpoint" (chapter 12's is a coming-soon stop).
+- **Pictures** (the UX role's decisions): three flat drawings, 320 x 160, guide corner free, tokens only, white, muted and amber (no green or
+  red), every caption inside its frame: `peekDips` (Dip/or turn, Bounce/in a fall, Last/swing, Not an/all clear), `dipOrTurn` (two panels,
+  a dashed fence in each, an arrow "a close beyond"; card 7 and both scenes' fallback) and `countBarsBounce` (19, 9 and 12 of 40). Guides:
+  Pulin `tick`, Berwyn `tock`; no worried mood.
+- **Delegated decisions** (category, role, answer, why): (1) **Callbacks checked against the built text, and the draft corrected:** Lesson 32
+  built defines confirmation as "a close above the last top that held price down", not "a higher low, then a close above" as the draft said,
+  so the Your call option and its why drop "a higher low, then"; and the stop "where the idea has failed" is credited to Lesson 28 (where it
+  is taught), not Lesson 17 (sizing from the stop). Lessons 30 (the 21 November wick), 31 (staircase, lower high as first sign, a close
+  under the last swing low), 32 (a line over swing highs in a fall; a close, not a wick), 39 (retest) and 15 (hindsight) hold; content role.
+  (2) The `stage` reads "Dips, bounces and cycles", the chapter's title (the draft's "Reading the chart" is chapter 9's). (3) The pick's tile
+  icons come from the icons the quiz can draw (`road`, `pin`, `link`; wrong: `lightning`, `eye`, `people`), with the right ones spread
+  between the wrong. (4) The landing FAQ names the first eleven chapters for the checkpoint sentence, and its test pins that. (5) The
+  Wyckoff-style cycle is Lesson 42's and stays hedged there. (6) No commit, push or PR from this build; workflow role.
+- **Ids:** `lesson-dip-bounce` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and `LESSON_FIRST_STEP`, and
+  the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-21 — Lesson 42 "Four seasons of a market"
+
+Second stop of chapter 12 (outline notes 147, fact-checked text note 161, built from that text). Owns `market-cycle`, `accumulation`, `markup`,
+`distribution` and `markdown`: a four-part map (a base, a climb, a stall, a fall) that describes what price did and cannot promise what comes
+next. The Wyckoff-style names stay hedged: `accumulation` and `distribution` guess at who buys or sells, which a chart cannot show, and the
+cards say so; no "smart money" story, and "range" is never used for the sideways stretch (Lessons 19 and 24 own it).
+
+- **Lesson:** `lesson-market-cycle`, 11 min, 14 cards plus the Your call, the summary and the close (17 screens), step base 60; first step 61.
+  Hook (unmarked Bitcoin chart, "what would you call each part?"); the sneak peek; a map in four parts (`market-cycle`, `accumulation`); the
+  seasons (Pulin in glasses, one analogy, says where it stops matching); **multiple choice** (what follows a base: third); leaving the base
+  upward (`breakout`, `markup`); **Do the math** (how far it climbed, 3 steps, about 34%); a stall after a climb (`distribution`);
+  **multiple choice** (SunCoin, a stall or only a pause: first); leaving the stall downward (`markdown`, hindsight, Lesson 15); **Match
+  boxes** (four pairs); how busy was each part (volume, Lesson 36); not on a calendar; **Pick three of six**; **Your call** (a friend says
+  "sell everything": second); summary ("Next up: Lesson 43") and close with the note sheet. No "Try it" screen and no practice offer (no
+  trade action is taught), so **practice tour pending** does not apply; `checks` stays empty.
+- **Real chart** (Bybit spot BTCUSDT daily, UTC, to 20 December 2026; the open 21 December candle left out; every figure recomputed 2026-12-21):
+  one scene, `BTC_CYCLE_2026`, cut with `end` and `bars` (169 from 5 July; 79 to 21 September; 116 to 28 October). Base 5 July to 18 August,
+  45 bars, 61,308.80 to 66,968.50, after a fall of 28.7% (10 May close 82,215.50 to 30 June close 58,631.00). First close above 66,968.50:
+  19 August, 69,338.40. Climb 34 bars; 86,616.30 - 64,726.00 = 21,890.30, / 64,726.00 = 0.3382, 33.8%. Pullback 28 August to 2 September
+  -6.4% (no close under the 28 August low 76,856.50). Stall 22 September to 28 October, 37 bars, top 87,401.90, floor 79,217.90 (swing lows
+  of 8, 15 and 24 October within 1.48%). First close under it 29 October, 77,984.20; 20 December close 46,444.30, -40.4% from it, 53 bars so
+  far. Median day 6,938 / 7,236 / 7,308 / 14,490 Bitcoin (1.98 times in coins, 1.44 in money). Fallback art `cycleLoop`, drawn for the
+  base. No cause is named for any move; the fall is "so far".
+- **Concepts:** `market-cycle`, `accumulation`, `markup`, `distribution` and `markdown`, new, free. Reused (not new): `breakout`, `hindsight`.
+- **Chapter 12:** Lesson 42 is open after Lesson 41; "Which way do you lean?", "Three charts, one read" and "Checkpoint: dips, bounces and
+  cycles" stay locked "coming soon" titles. The walk's twelfth row reads "Chapter 12 · 2 of 5 done" (no tick). The FAQ says "Forty-two
+  lessons in twelve chapters".
+- **Pictures** (the UX role's decisions): five flat drawings, 320 x 160, guide corner free, tokens only, white, muted and amber (no green or
+  red), every caption inside its frame: `peekCycle` (Four/phases, Base/and climb, Stall/and fall, Labels/come late), `cycleLoop` (four
+  parts in a loop, the base lit, with the real base figures), `seasons` (winter to base, spring to climb, summer to stall, autumn to fall,
+  each with a small line of its shape), `phaseBars` (the four medians, drawn from the real numbers; the app draws no volume bars) and
+  `cycleLengths` (45, 34, 37 and "53 so far" days). Guides: Pulin `tick`, Berwyn `tock`; no worried mood.
+- **Delegated decisions** (category, role, answer, why): (1) **Callbacks checked against the built text, and the draft corrected:** the
+  draft credited the stop-loss to Lesson 17, which is sizing; the stop under the floor is credited to Lesson 28 (as Lesson 41 does).
+  Lessons 29 (a map describes, cannot promise), 31 (sideways, staircase, swing highs), 36 (volume, one exchange), 37 (floor), 39 (breakout and
+  breakdown, a close beyond), 41 (pullback) and 15 (hindsight) hold; content role. (2) The close uses the recap, as chapters 9 to 12's
+  lessons do, so the draft's `canDo` list is not shown (`canDo` stays empty); content role. (3) The `stage` reads "Dips, bounces and
+  cycles", the chapter's title. (4) The seasons card's analogy says "autumn", never "fall", so "the fall" always means the market part.
+  (5) No commit, push or PR from this build; workflow role.
+- **Ids:** `lesson-market-cycle` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and `LESSON_FIRST_STEP`, and
+  the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-21 — Lesson 43 "Which way do you lean?"
+
+Third stop of chapter 12 (outline notes 147, fact-checked text note 162, built from that text). Owns `bias`: the way you lean while the swing
+points say so (up, down or neutral) with one flip price, a way of looking and not a forecast. The neutral-first rule is ours and the cards say
+"traders use other rules": in a climb, a first close under the last swing low turns the lean neutral, not down (down needs Lesson 31's lower
+high and lower low); in a fall, a first close above the last lower high turns it neutral, not up.
+
+- **Lesson:** `lesson-lean`, 11 min, 15 cards plus the Your call, the summary and the close (17 screens), step base 60; first step 61. Hook
+  (Bitcoin frozen on 1 October 2024, "up" or "down?"; a text card, not a chat); the sneak peek; a lean, not a forecast (`bias`); a bend in the
+  road (Berwyn in glasses, one analogy, says where it stops matching); **multiple choice** (SunCoin highs 50, 52, 54 and lows 44, 46, 48:
+  second); three leans and the step between; a false alarm (1 October 2024); **multiple choice** (a close at 47.50: third); a real one
+  (16 November 2021, hindsight, Lesson 15); **Do the math** (how far under, 6 steps, 3.53% and 2.97%); **multiple choice** (same rule, two
+  endings: first); we counted; a downtrend line; **Draw a line** (straight, the two highs); **Pick three of six** (what changes a lean); **Your
+  call** (a close under the flip price, a friend says "sell it all and short it": second); summary ("Next up: Lesson 44") and close with the
+  note sheet. No "Try it" screen and no practice offer: the draft's on-chart Try it needs the tour `draw-trend-line`, which does not exist, so it
+  is left out (**practice tour pending**, shared with Lesson 32). `checks` stays empty.
+- **Real charts** (Bybit spot BTCUSDT daily, UTC, to 20 December 2026; the open 21 December candle left out; every figure recomputed
+  2026-12-21 from the fetched candles): `BTC_FALSE_2024` (5 September to 25 October 2024, 51 bars; frozen on 1 October, 27 bars, with the plan
+  line at 62,676.36): close 60,812.41, 1,863.95 under the 26 September swing low, 0.0297, 2.97%, volume 1.69 times its five days before; first
+  close back over the low 6 October (62,824.80); lower low 3 October (59,861.28), lower high 7 October (64,470.19), a down pair by 9 October;
+  15 October close 67,071.48 over the old high 66,586.26. `BTC_REAL_2021` (1 November to 31 December 2021, 61 bars, plan line 62,304.06): close
+  60,104.47 on 16 November, 2,199.59 under, 0.0353, 3.53%, volume 2.80 times; lower high 15 November 66,293.41, lower low 19 November 55,637.60;
+  no close over 62,304.06 until 28 February 2024 (62,424.12). `BTC_DOWNLINE_2026` (28 September to 4 November 2026, 38 bars, no marks, for
+  the draw card): highs 5 October 86,996.90 and 21 October 84,906.10, 2,090.80 over 16 days, 130.675 a day; 2 October high 0.15% and 12 October
+  2.0% under the line; no high on or over it from 22 October to 20 December. The draw card is `straight: 'high'` and graded between the two highs
+  (tolerance 2.5 candles by 18% of the chart's height; the keyboard way places the ends on the days' highs, since the lows sit 17.5% and 19.7% of the chart's price range under them). Fallback art `swings`
+  for the two climbs and `downLine` for the line. No cause is named for any move.
+- **Count** (our rule, a small overlapping sample, said so on the card; recipe fixed in the note): BTC, SOL and LINK daily closes to 20 December
+  2026; state = the last three swing highs and lows each rising; event = the first close under the last swing low, at least 15 bars after the
+  coin's last event; outcome = the first close 5% over or under that close within 30 days. Re-run 2026-12-21: **32 events, 14 up first, 18
+  down first, 0 neither**; with the last two highs and lows, **73: 37 up, 35 down, 1 neither**. Close to half and half.
+- **Concepts:** `bias`, new, free. Reused (not new): `hindsight` (linked, Lesson 15) and, as plain "from Lesson N" callbacks, Lessons 28, 31, 32,
+  36, 37, 39 and 40, each checked against the built text (Lesson 28's "which price proves me wrong", Lesson 32's 0.44% thin break, Lesson 36's
+  "five days before", Lesson 39's false breakout).
+- **Chapter 12:** Lesson 43 is open after Lesson 42; "Three charts, one read" and "Checkpoint: dips, bounces and cycles" stay locked
+  "coming soon" titles. The walk's twelfth row reads "Chapter 12 · 3 of 5 done" (no tick). The FAQ says "Forty-three lessons in twelve
+  chapters".
+- **Pictures** (the UX role's decisions): five flat drawings, 320 x 160, guide corner free, tokens only, white, muted and amber (no green or red),
+  every caption inside its frame: `peekLean` (Your/lean, Set by/swings, Flip/price, A line/helps), `leanBend` (a road with one bend, a figure
+  leaning into it, a dotted "flip price" mark where it straightens; used on two cards), `flipSteps` (Up, Neutral and Down with what moves the
+  lean between them), `downLine` (a falling zigzag with a dashed line over two tops and a third top just under it) and `countBarsLean` (14 and
+  18 of 32, the thin pair 37 and 35 of 73). Guides: Pulin `tick`, Berwyn `tock`; no worried mood.
+- **Delegated decisions** (category, role, answer, why): (1) The count picture is its own id, `countBarsLean`, as Lessons 34 to 41 each have one,
+  not the draft's reuse of `countBars` (its caption belongs to hammers); UX role. (2) The draw card's on-chart answer comes from the quiz's own
+  model line, so the scene carries no `trendLine` (it would show the answer first); content role. (3) The close uses the recap, as chapters 9 to
+  12's lessons do, so the draft's `canDo` list is not shown; content role. (4) Hindsight is linked once, on the real-break card; the quiz
+  and draw Whys say it as plain text; content role. (5) No commit, push or PR from this build; workflow role.
+- **Ids:** `lesson-lean` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and `LESSON_FIRST_STEP`, and the SDK's
+  `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-21 — Lesson 44 "Three charts, one read"
+
+Fourth stop of chapter 12 (outline notes 147, fact-checked text note 163, built from that text). A practice lesson: it owns only the extended
+read, Lesson 32's five steps plus the three questions the chapter added (which part is it in, dip or turn, what is my lean; the flip price stays
+Lesson 32's step 4 and Lesson 28's). No new term and no new rule. Each of three real cases is a frozen chart, one question and a hindsight
+reveal; no cause is named for any move.
+
+- **Lesson:** `lesson-three-charts`, 10 min, 13 cards plus the Your call, the summary and the close (16 screens), step base 60; first step 61.
+  Hook (three charts, no labels; a text card); the sneak peek; case 1 (LINK frozen on 19 November 2026) and **multiple choice** (name the part:
+  fourth, "A fall"); the reveal with **Do the math** (49%); case 2 (SOL frozen on 2 October 2025) with **Do the math** (23%) and **multiple
+  choice** (bounce or turn: second); the reveal with **Do the math** (34%); **Your call** (the evening of 2 October, two friends texting
+  "Load up!" and "Short it now!": third, neutral with the plan first); case 3 (LINK frozen on 31 July 2026) and **multiple choice** (what does your
+  lean say: first, neutral); the reveal with **Do the math** (54%); the read, three questions longer; **Pick three of six** (the questions this
+  chapter added); summary ("Next up: the chapter checkpoint") and close with the note sheet. No "Try it" screen and no practice offer: no trade
+  action is taught, so none is owed. `checks` stays empty. The Your call comes after the second reveal (`momentAfter` 7), so its chart is
+  frozen again on 2 October: the learner has seen what came next on card 8, and the context says so ("Go back to the evening of 2 October").
+- **Real charts** (Bybit spot daily candles, UTC days, to 20 December 2026; the open 21 December candle left out; every figure recomputed
+  2026-12-21 from the fetched candles, and the swing points checked with Lesson 31's five-candle rule): `LINK_FALL_2026` (LINKUSDT, 21 September
+  to 5 December 2026, 76 bars; frozen on 19 November): swing highs 15.77 (29 September), 13.51, 12.81, 12.01, 11.80, 9.41 (17 November), lows
+  13.20 down to 8.58 (14 November) with one higher low, 10.50 on 5 November (over 10.27); 21 November low 7.97, 15.77 - 7.97 = 7.80, 0.4946,
+  about 49%; 5 December low 6.87. `SOL_BOUNCE_2025` (SOLUSDT, 1 September to 21 November 2025, 82 bars, started on 1 September so the staircase
+  before the top is on screen; frozen on 2 October; plan line 253.49 "Top of the climb"): swing low 230.15 (15 September), top 253.49 (18
+  September), close 220.38 on 22 September (under 230.15), low 190.83 (26 September), 2 October high 235.00 and close 234.74 (18.75 under the
+  top); 235.00 - 190.83 = 44.17, 0.2315, 23%. After: 6 October high 237.81 and close 232.39 (Lesson 18's figure), 10 October low 157.00 (a wick;
+  the day closed 187.87; 80.81, 0.3398, 34%), 21 November low 121.63; no close above 253.49 from 3 October 2025 to 20 December 2026 (highest close
+  232.82; the card says so, and the sentence goes if that stops being true). `LINK_FALSE_2026` (LINKUSDT, 1 July to 31 August 2026, 62 bars; frozen
+  on 31 July; plan line 8.265 "Swing low, 25 Jul"): lows 7.795, 8.007, 8.265, highs 8.630, 8.758, 8.914; 31 July close 8.173, 0.092 (1.11%)
+  under 8.265, relative volume 0.97 (0.969, Lesson 36's definition). After: lower high 30 July 8.531, lower low 1 August 7.89 (the down pair by 3
+  August), 22 August high 12.61; 12.61 - 8.17 = 4.44, 0.5435, 54%. Fallback art, each matching its scene's shape: `downLine` (a fall),
+  `dipOrTurn` (a bounce under a fence), `zigzag` (rising highs and lows). Markers after a frozen day stay hidden until the reveal.
+- **Concepts:** none new. Reused: `hindsight` (linked once, on case 1's reveal, Lesson 15) and `relative-volume` (linked once, on case 3, Lesson
+  36); everything else is a plain "from Lesson N" callback (swing points 31, the sign and the five steps 32, the dip and the last swing point
+  41, the four parts 42, the lean 43), each checked against the built text. `false-breakout` is not named (case 3 closed back over its low on 2
+  August and under it again on 3 August: not Lesson 39's clean case).
+- **Wording:** the draft's "phase" reads "part" in learner text, as the built Lesson 42 says "part" (its peek picture says "phases"; left as
+  it is, an art-only word); the draft's tile "Which candle is the greenest?" is "What colour is the last candle?" (note 163).
+- **Chapter 12:** Lesson 44 is open after Lesson 43; only "Checkpoint: dips, bounces and cycles" stays a locked "coming soon" title. The walk's
+  twelfth row reads "Chapter 12 · 4 of 5 done" (no tick). The FAQ says "Forty-four lessons in twelve chapters" and adds the lesson to its list.
+- **Pictures** (the UX role's decisions): two flat drawings, 320 x 160, guide corner free, tokens only, white, muted and amber (no green or red),
+  every caption inside its frame: `peekFullRead` (Three/charts, Name/the part, Dip or/turn, Your/lean) and `addedThree` (three small charts, a
+  falling staircase, a bounce under a flat dashed line and a small dip above a dashed floor, each with its question under it in two short lines:
+  Which part? / Dip or turn? / My lean?; used on cards 1 and 13; caption "the same read, three times"). Open item: the question tags on card 1
+  hint at the three questions (note 163 offers "?" tags for card 1 only); kept, since the card's text never announces them. Guides: Pulin `tick`,
+  Berwyn `tock`; no worried mood.
+- **Delegated decisions** (category, role, answer, why): (1) The Your call stays after the second reveal (the draft's proposed swap of cards 8 and
+  9 was declined in note 163); content role. (2) The close uses the recap, as chapters 9 to 12's lessons do, so the draft's `canDo` is not shown;
+  content role. (3) Four Do the math cards (note 163 keeps them: three steps each, one operation each); content role. (4) No commit, push or PR
+  from this build; workflow role.
+- **Ids:** `lesson-three-charts` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and `LESSON_FIRST_STEP`, and the SDK's
+  `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-21 — Chapter 12's checkpoint "Checkpoint: dips, bounces and cycles"
+
+`checkpoint-ch12`: ten multiple-choice questions across Lessons 41 to 44 (3, 2, 3 and 2), pass at eight, question-set **version 1**, no
+context blocks, four options each, no right-answer position over three (0 x3, 1 x2, 2 x2, 3 x3). Text from note 165 (fact checked by the
+technical-writer role), built in the shape of chapter 11's checkpoint. No question has a chart: every number is made up.
+
+- **Questions** (`learn/checkpoints.ts`): a dip above the last swing low (a pullback), a 15% bounce under the last lower high, the share of a
+  climb a dip gave back (30%) (41); what a first close above a base's top starts, a sideways stretch after a climb (stall or pause) (42); the
+  lean on falling swing points, the lean after a first close under the last swing low (neutral), 80.00 against 78.40 (2%) (43); one of the three
+  questions Lesson 44 adds, a false alarm after a first close under a low (44). Sums rechecked by script in the note.
+- **Checked against the built lessons** (as the note asked): Lesson 41 gives the pullback, the relief rally decided by the last swing point and
+  the 19 of 40 count; Lesson 42 gives a climb starting at the first close above the base's top, "the usual order, not a promise", and a stall or
+  a pause until it breaks; Lesson 43 gives the neutral step, the flip price and "close to half and half"; Lesson 44 adds three questions to the read.
+  One correction: the note's "phase" is the built lessons' "part" (Lesson 42), so Question 9's right option reads "Which part of the cycle is it
+  in?" and its why says "the part". Question 10's right option is trimmed to "A rule can give a false alarm, so the lean goes neutral first" (the
+  note's own suggestion, so it is no longer the only long option). Question 2's why now says "about half of the big bounces fell again" (the count).
+  No question repeats a lesson quiz (the test passes).
+- **Ids:** `checkpoint-ch12` in the client's `CHECKPOINT_IDS`, the map, the landing walk, the server's `LEARN_ITEM_IDS`,
+  `LEARN_CHECKPOINT_IDS` and `CHECKPOINT_VERSION`, and the SDK's `LEARN_ITEM_IDS` and `CHECKPOINT_VERSIONS`. No migration.
+- **The map and the pages:** the checkpoint closes chapter 12 and no stop is "coming soon" on the whole path; the walk's twelfth card reads
+  "Chapter 12 · 5 of 5 done" and is ticked (all twelve cards carry the check). Passing it opens no chapter (none is written after it), so its
+  result says "More chapters are on the way". The FAQ says "Each chapter ends with a checkpoint" again ("The first eleven chapters" is gone);
+  the lesson count stays "Forty-four lessons in twelve chapters".
+- **Delegated decisions:** (1) "phase" to "part", Q10's trimmed option and Q2's why, as above. (2) Version 1, as the other chapters. (3) No
+  commit, push or PR from this build; workflow role.
+- **Percent:** the map's percent moves down by a point for everyone who had finished what was there (the checkpoint is a new counted stop).
+- **Rollback:** the web app alone may be rolled back. The API alone may not: an older API refuses the new checkpoint's pass (400), which the
+  app keeps on the device and sends again once the API is back.
+
+### 2026-12-21 — Chapter 12, second fact check and review applied (Lessons 41 to 44, `checkpoint-ch12`)
+
+Notes 274 (fact check) and 275 (review) applied to the built text. No card added or cut: every lesson keeps its screen count, so `stepBase`, the SDK
+step counts and the path's totals are unchanged. Two screens moved inside Lesson 44, below. Every card stays at 80 words or fewer (the lessons test).
+Not applied, the owner's calls: the four silent opening cards (finding 11, needs a card added or moved in each lesson), a separate flip-price quiz
+(finding 6, folded into Lesson 43's Your call instead), Lesson 43's second topic (finding 12, only linked), the maths blocks of Lesson 44 (16), the
+Wyckoff names (9) and "thin" (20).
+
+- **Facts changed (274):** (F1) Lesson 42 "Leaving the base upward": "The highs mostly stepped up (Lesson 31); the lows jumped once, then slipped for
+  three weeks", and the 6.4% dip's closes stayed above the 28 August low; the match pair and the `markup` peek say "highs", not "highs and lows". (F2)
+  Lesson 43's Your call: the stop is 46.00, not "a little under" 48.00. (F3, F4) Lesson 44: "On 2 October it closed at 234.74" and "From 3 October
+  2025 to 20 December 2026". (F5) checkpoint Question 1: a false breakout "closes back under the top". (N1, N2) Lesson 41: the bounce's top "now the last
+  lower high" in the Your call; the guess question counts "within 60 days of the bounce's top". Unchanged: N3.
+- **Review changes (275), text only:** Lesson 41 card 6 says "bounce" first and drops the retest sentence, math card 9 says which percent is which, the
+  count card adds "12 did neither"; Lesson 42 card 12 names the middle day in words and says the gap in money is smaller, "Autumn is the price fall";
+  Lesson 43 "Neutral is not a sell: a held coin keeps its plan and stop" (and "like a base or stall"), bias introduced as "your lean (traders call it
+  bias)", the volume figures cut from the two cards (the closes were loud, "volume did not settle it"), the 0.44% bracket cut, "the three right tiles",
+  "one stayed undecided", the downtrend-line card opens with its link to the lean, the Your call's option names the flip price and the stop; Lesson 44
+  Why and case 3 say a swing point is known only after later candles, case 2 says "the lower low made 190.83 the last swing low", the Lesson 18 pointer
+  is gone, "Look first, then decide"; the routine says the lean changes only when swing points do; the note boxes say "on the Dashboard".
+- **Screens moved (275, findings 2 and 18), Lesson 44 only:** "The read, three questions longer" is now screen 3, right after "What you will learn" (it
+  was screen 13), so the routine comes before the cases; screen 1 lost its picture (the same three small charts sit on screen 3). The Your call now
+  comes after the "Bounce or turn?" quiz and before case 2's reveal (`momentAfter: 7`, the same number on the new order), as in cases 1 and 3; its
+  context reads "It is the evening of 2 October 2025" and its Why no longer says what happened next.
+- **Visual check (390x844 and 1280x800, every picture and chart scene of Lessons 41 to 44; Lesson 40's four-level chart at 360 px):** marker labels
+  that overlapped or were cut off were fixed in the scenes: Lesson 41 (the 2024 highs are bare numbers, "High 81,977.30" sits below its candle, the
+  last lower high is a dashed line in the hindsight chart), Lesson 42 (the floor's 79,217.90 above, the last 46,444.30 no longer cut at the right), Lesson 43 (the
+  swing low is the dashed line, not a marker, in both 2024 and 2021; the 2021 close above), Lesson 44 (case 1 drops "Low 8.58" and shortens the two
+  last lows to numbers; case 2's chart before the reveal keeps three arrows and the reveal three others; case 3 drops "Low 8.265", which the dashed
+  line says) and Lesson 40 (the four level tags read "Ceiling" and "Floor", the lower tag of each zone showing only its price; "Stop" sits above its
+  candle). `LessonChart` gives more room on the left when a label sits on one of the first candles, on the right when one sits on the last candles of
+  a long scene, and on the right when a scene has more than two flat levels (their axis tags no longer cover the newest candles).
+- **Rollback:** unchanged: unreleased, no progress exists yet.

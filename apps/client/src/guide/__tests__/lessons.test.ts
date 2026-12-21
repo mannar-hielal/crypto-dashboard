@@ -246,7 +246,23 @@ describe('lessons', () => {
           lesson.id === 'lesson-spread-risk' ||
           lesson.id === 'lesson-trading-speeds' ||
           lesson.id === 'lesson-style-fit' ||
-          lesson.id === 'lesson-trade-plan'
+          lesson.id === 'lesson-trade-plan' ||
+          lesson.id === 'lesson-chart-ideas' ||
+          lesson.id === 'lesson-read-candle' ||
+          lesson.id === 'lesson-swings-trends' ||
+          lesson.id === 'lesson-read-chart' ||
+          lesson.id === 'lesson-doji-pause' ||
+          lesson.id === 'lesson-hammer-star' ||
+          lesson.id === 'lesson-engulfing' ||
+          lesson.id === 'lesson-volume-check' ||
+          lesson.id === 'lesson-floors-ceilings' ||
+          lesson.id === 'lesson-level-bands' ||
+          lesson.id === 'lesson-breakouts' ||
+          lesson.id === 'lesson-level-plan' ||
+          lesson.id === 'lesson-dip-bounce' ||
+          lesson.id === 'lesson-market-cycle' ||
+          lesson.id === 'lesson-lean' ||
+          lesson.id === 'lesson-three-charts'
         ) {
           expect([lesson.tour, lesson.tryWidget, lesson.tryIntro]).toEqual([
             undefined,
@@ -361,6 +377,22 @@ describe('lessons', () => {
       ['lesson-trading-speeds', 26, 'Four speeds of trading'],
       ['lesson-style-fit', 27, 'Which speed fits your life?'],
       ['lesson-trade-plan', 28, 'Plan the trade, then trade the plan'],
+      ['lesson-chart-ideas', 29, 'What a chart can and cannot tell you'],
+      ['lesson-read-candle', 30, 'Reading one candle'],
+      ['lesson-swings-trends', 31, 'Highs, lows and which way it is going'],
+      ['lesson-read-chart', 32, 'Read first, then act'],
+      ['lesson-doji-pause', 33, 'When a candle stands still'],
+      ['lesson-hammer-star', 34, 'Long tails at a turn'],
+      ['lesson-engulfing', 35, 'Two candles, one story'],
+      ['lesson-volume-check', 36, 'Did the crowd show up?'],
+      ['lesson-floors-ceilings', 37, 'Where price keeps turning back'],
+      ['lesson-level-bands', 38, 'A level is a band, not a line'],
+      ['lesson-breakouts', 39, 'Through the level, or back again?'],
+      ['lesson-level-plan', 40, 'A plan built on a level'],
+      ['lesson-dip-bounce', 41, 'Dips in a climb, bounces in a fall'],
+      ['lesson-market-cycle', 42, 'Four seasons of a market'],
+      ['lesson-lean', 43, 'Which way do you lean?'],
+      ['lesson-three-charts', 44, 'Three charts, one read'],
     ]);
   });
 
@@ -498,6 +530,29 @@ describe('lessons', () => {
       'Math: a bad day for the mix',
       'Perpetuals: cheaper, not free',
       'Math: the same goal on two account sizes',
+      'Math: expected, then a surprise',
+      'Math: how far did it climb',
+      'Trends end too',
+      'Math: body and wicks',
+      'Math: the wick as a share',
+      'Math: is each step higher?',
+      'Math: stop, distance, size',
+      'Math: is the tail long enough?',
+      'Math: how much bigger',
+      'Math: a wide stop, a small size',
+      'Math: how many times its usual',
+      'Math: how much room',
+      'Math: how wide is the band',
+      'Math: how far, and back',
+      'Math: floor against middle',
+      'Math: how much it gave back',
+      'Math: how much of the fall came back',
+      'Math: how far it climbed',
+      'Math: how far under',
+      'Case 1: what came next',
+      'Case 2: a 23% bounce',
+      'Case 2: what came next',
+      'Case 3: what came next',
     ]);
   });
 
@@ -1482,6 +1537,1003 @@ describe('lessons', () => {
       `${spent} ÷ 60,000 ≈ ${(spent / price).toFixed(5)}`,
     ]);
     expect(math.answer).toContain(`$${(cardFee + tradeFee).toFixed(2)}`);
+  });
+
+  it('should keep Lesson 32’s chart figures and its SunCoin sums true to each other (2026-12-21)', () => {
+    const l = getLesson('lesson-read-chart');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    // The draw card joins two lows (the day's low, graded as a straight line), 13 days apart
+    const draw = card('Draw the line').quiz!.draw!;
+    expect(draw).toMatchObject({ straight: true });
+    expect([draw.buy, draw.sell].map((p) => [p.date, p.price])).toEqual([
+      ['2026-04-16', 73_292],
+      ['2026-04-29', 74_936.6],
+    ]);
+    const slope = (draw.sell.price - draw.buy.price) / 13;
+    expect(slope).toBeCloseTo(126.5077, 4);
+    // The line over the break chart runs through the same two lows, to 18 May's 77,340.25
+    const line = card('When the line breaks').chart!.trendLine!;
+    expect(line.from).toEqual({ date: '2026-04-16', price: draw.buy.price });
+    expect(line.to.date).toBe('2026-05-18');
+    expect(line.to.price).toBeCloseTo(draw.buy.price + slope * 32, 2);
+    expect(card('When the line breaks').text).toMatch(/76,999\.40.*340\.85 below it, 0\.44%/);
+    expect(76_999.4 - line.to.price).toBeCloseTo(-340.85, 2);
+    // Your plan's line is the 8 May swing low; 15 May closed 69.40 under it
+    const plan = card('What does the plan say?').quiz!;
+    expect(plan.chart?.planLine?.price).toBe(79_179.8);
+    expect(plan.chart?.freezeAt).toBe('2026-05-15');
+    expect(79_179.8 - 79_110.4).toBeCloseTo(69.4, 2);
+    expect(plan.options[plan.correct]).toBe('Sell');
+    // The sign card's chart reaches the 4 March close, 52 daily bars from 12 January
+    const sign = card('Wait for a sign').chart!;
+    expect(sign.bars).toBe(52);
+    expect(sign.markers.map((m) => m.date)).toEqual(['2026-02-06', '2026-02-08', '2026-03-04']);
+    expect(((72_668.2 / 60_000 - 1) * 100).toFixed(1)).toBe('21.1');
+    // The fall: 14 to 25 January, down 10.6%, then the 6 February low 30.3% under 25 January's
+    expect((((86_669.4 - 96_950.8) / 96_950.8) * 100).toFixed(1)).toBe('-10.6');
+    expect((((60_000 - 86_080.7) / 86_080.7) * 100).toFixed(1)).toBe('-30.3');
+    expect(l.moment.chart).toBe(card('It looks cheap').chart);
+    // The SunCoin sums, worked from the card's own prices
+    const [low, room, entry, loss] = [76, 0.5, 80, 9];
+    const stop = low - room;
+    const distance = entry - stop;
+    const coins = loss / distance;
+    expect(card('Math: stop, distance, size').math!.steps.map((x) => x.sum)).toEqual([
+      '76.00 − 0.50 = 75.50',
+      '80.00 − 75.50 = 4.50',
+      '9.00 ÷ 4.50 = 2',
+      '2 × 80.00 = 160.00',
+      '2 × 4.50 = 9.00',
+    ]);
+    expect([stop, distance, coins, coins * entry, coins * distance]).toEqual([
+      75.5, 4.5, 2, 160, 9,
+    ]);
+    // The quiz's right stop is the sum's 75.50; no Try it until its tour exists
+    const stopQuiz = card('Where does the stop go?').quiz!;
+    expect(stopQuiz.options[stopQuiz.correct]).toMatch(/^75\.50/);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect(l.tour).toBeUndefined();
+    // The order quiz's five steps; the pick's right three are not the first three tiles
+    expect(card('Put the steps in order').quiz!.steps).toHaveLength(5);
+    const tiles = card('Ready to act when').quiz!.tiles!;
+    expect(tiles.filter((t) => t.right)).toHaveLength(3);
+    expect(tiles.slice(0, 3).every((t) => t.right)).toBe(false);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: the chapter checkpoint/);
+  });
+
+  it('should keep Lesson 33’s candle figures true to each other and its scenes to their days (2026-12-21)', () => {
+    const l = getLesson('lesson-doji-pause');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    // The three real days (Bybit spot daily, UTC): range, body share and where the close sat
+    const share = (a: number, b: number) => ((a / b) * 100).toFixed(1);
+    expect(share(103_906.68 - 103_708.04, 106_885.83 - 101_251.41)).toBe('3.5');
+    expect(share(84_348.33 - 78_259.6, 85_155.39 - 78_259.6)).toBe('88.3');
+    expect(share(84_711.75 - 84_348.33, 85_155.39 - 78_259.6)).toBe('5.3');
+    expect(share(13.2463 - 12.63, 13.2463 - 12.58)).toBe('92.5');
+    expect(share(12.63 - 12.62, 13.2463 - 12.58)).toBe('1.5');
+    expect((84_348.33 - 78_259.6).toFixed(2)).toBe('6088.73');
+    expect((85_155.39 - 78_259.6).toFixed(2)).toBe('6895.79');
+    // Five days before: a sideways stretch (-0.4%), then a fall (-12.2%)
+    expect((((103_708.04 - 104_084.75) / 104_084.75) * 100).toFixed(1)).toBe('-0.4');
+    expect((((84_711.75 - 96_524.54) / 96_524.54) * 100).toFixed(1)).toBe('-12.2');
+    // The made-up coin: 12.00 range, 0.50 body, about 4%
+    expect([46 - 34, 40.5 - 40, ((0.5 / 12) * 100).toFixed(0)]).toEqual([12, 0.5, '4']);
+    const read = card('Read the numbers').quiz!;
+    expect(read.options[read.correct]).toMatch(/far both ways/);
+    // The scenes end on the days the text names; each falls back to a picture that is not a rise
+    const jan = card('A busy day that went nowhere').chart!;
+    expect([jan.symbol, jan.category, jan.end, jan.bars]).toEqual([
+      'BTCUSDT',
+      'spot',
+      '2025-01-27',
+      14,
+    ]);
+    expect(jan.markers).toEqual([{ date: '2025-01-23', text: 'Zoe’s candle', position: 'above' }]);
+    const odd = card('Two odd shapes, two real days').chart!;
+    expect([odd.end, odd.bars, odd.markers[0].date, odd.markers[0].position]).toEqual([
+      '2025-03-03',
+      12,
+      '2025-02-28',
+      'below',
+    ]);
+    expect([odd.beside!.symbol, odd.beside!.end, odd.beside!.markers[0].date]).toEqual([
+      'LINKUSDT',
+      '2025-04-17',
+      '2025-04-14',
+    ]);
+    expect(odd.beside!.markers[0].position).toBe('above');
+    const places = card('The same shape in two places').chart!;
+    expect([places.markers[0].date, places.beside!.markers[0].date]).toEqual([
+      '2025-01-23',
+      '2025-02-28',
+    ]);
+    for (const c of [jan, odd, odd.beside!, places, places.beside!]) {
+      expect(c.fallback).toBe('dojiFamily');
+    }
+    // The right answers sit first, third, second and (pick) on tiles; no practice, no Try it
+    expect(card('What did the long line below report?').quiz!.correct).toBe(0);
+    expect(l.moment.options[l.moment.correct]).toMatch(/Wait for the 00:00 UTC close/);
+    expect(l.momentAfter).toBe(10);
+    expect(card('Pick 2: true of a doji').quiz!.tiles!.filter((t) => t.right)).toHaveLength(2);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect(l.tour).toBeUndefined();
+    expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 34/);
+  });
+
+  it('should keep Lesson 34’s candle figures true to each other and its scenes to their days (2026-12-21)', () => {
+    const l = getLesson('lesson-hammer-star');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    // 15 June 2022: down 26.4% in five days; the next close stays under the high
+    expect(r(((22_150.09 - 30_102.09) / 30_102.09) * 100, 1)).toBe('-26.4');
+    expect([20_401.2 < 22_804.62, 22_582.72 <= 22_804.62]).toEqual([true, true]);
+    // 10 March 2023: body, lower wick, ratio; the next close passes the high; the stop and its share
+    expect([r(20_365.8 - 20_150.39), r(20_150.39 - 19_555), r(595.39 / 215.41)]).toEqual([
+      '215.41',
+      '595.39',
+      '2.76',
+    ]);
+    expect(20_457.85 - 20_365.81).toBeGreaterThan(0);
+    expect([r(20_457.85 - 19_500), r(((20_457.85 - 19_500) / 20_457.85) * 100, 1)]).toEqual([
+      '957.85',
+      '4.7',
+    ]);
+    // 14 July 2025: up 9.3% in five days
+    expect(r(((119_094 - 108_930.4) / 108_930.4) * 100, 1)).toBe('9.3');
+    // The made-up candles: C is the only hammer (body 1.00, lower wick 5.00, upper wick 0.30)
+    expect([50 - 49, 49 - 44, r(50.3 - 50)]).toEqual([1, 5, '0.30']);
+    // The count: 8 of 19, 11 of 18, and the any-day baselines
+    expect([r((8 / 19) * 100, 1), r((11 / 18) * 100, 1)]).toEqual(['42.1', '61.1']);
+    expect([r((2_654 / 5_382) * 100, 1), r((2_715 / 5_382) * 100, 1)]).toEqual(['49.3', '50.4']);
+    const guess = card('Before the count: a guess').quiz!;
+    expect(guess.options[guess.correct]).toBe('8');
+    // The scenes end on the days the text names, and fall back to pictures of their own shape
+    const first = card('A fall, then a candle with a long tail below').chart!;
+    expect([first.end, first.bars, first.freezeAt, first.fallback]).toEqual([
+      '2022-06-19',
+      14,
+      '2022-06-15',
+      'hammerShape',
+    ]);
+    const math = card('Math: is the tail long enough?');
+    expect([math.chart!.end, math.chart!.markers[0].date, math.chart!.fallback]).toEqual([
+      '2023-03-14',
+      '2023-03-10',
+      'hammerShape',
+    ]);
+    const star = card('The mirror: the shooting star').chart!;
+    expect([star.end, star.markers[0].date, star.markers[0].position, star.fallback]).toEqual([
+      '2025-07-18',
+      '2025-07-14',
+      'above',
+      'starShape',
+    ]);
+    const two = card('Two hammers, two endings').chart!;
+    expect([two.markers[0].date, two.beside!.markers[0].date]).toEqual([
+      '2022-06-15',
+      '2023-03-10',
+    ]);
+    // Answer positions: third, first, second; the moment is first, after the count
+    expect(card('Which one is the hammer?').quiz!.correct).toBe(2);
+    expect(card('Was it confirmed?').quiz!.correct).toBe(0);
+    expect(l.moment.correct).toBe(0);
+    expect(l.momentAfter).toBe(l.cards.findIndex((c) => c.title === 'We counted'));
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 35/);
+  });
+
+  it('should keep Lesson 35’s candle figures true to each other and its scenes to their days (2026-12-21)', () => {
+    const l = getLesson('lesson-engulfing');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    // 26 and 27 July 2022: bodies, ratio, the fall before, the covering close, the confirming close
+    expect([r(21_312.66 - 21_248.22), r(22_950.43 - 21_248.22), r(1_702.21 / 64.44, 1)]).toEqual([
+      '64.44',
+      '1702.21',
+      '26.4',
+    ]);
+    expect(r(((21_248.22 - 23_147.78) / 23_147.78) * 100, 1)).toBe('-8.2');
+    expect([22_950.43 > 21_312.66, 23_845.75 > 23_100]).toEqual([true, true]);
+    // The stop just under the pair's low, the share of the entry and the size
+    expect([20_700 < 20_710.36, r(23_845.75 - 20_700)]).toEqual([true, '3145.75']);
+    expect(r(3_145.75 / 23_845.75, 4)).toBe('0.1319');
+    expect([r(20 / 0.1319, 0), r((3_145.75 / 23_845.75) * 100, 0)]).toEqual(['152', '13']);
+    // 25 and 26 August 2024: the red close passes the green open; up 8.8% in five days
+    expect([62_834.75 < 64_153.5, r(((64_218.1 - 59_007.92) / 59_007.92) * 100, 1)]).toEqual([
+      true,
+      '8.8',
+    ]);
+    // The two that did not follow through: 1.5 times, 2.1 times; a close under the high, one over the low
+    expect([r((20_293.48 - 19_555.66) / (20_043.3 - 19_555.66), 2), 19_811.52 < 20_427.41]).toEqual(
+      ['1.51', true]
+    );
+    expect([r((111_698.4 - 107_312.7) / (111_698.4 - 109_640), 2), 107_763.1 > 106_796.7]).toEqual([
+      '2.13',
+      true,
+    ]);
+    // The count: 52 of 101, 44 of 106, against 2,654 and 2,715 of 5,382 (the same baseline as Lesson 34)
+    expect([r((52 / 101) * 100, 1), r((44 / 106) * 100, 1)]).toEqual(['51.5', '41.5']);
+    expect([r((2_654 / 5_382) * 100, 1), r((2_715 / 5_382) * 100, 1)]).toEqual(['49.3', '50.4']);
+    // The scenes end on the days the text names, and fall back to pictures of their own shape
+    const first = card('A small red day, then a big green one').chart!;
+    expect([first.end, first.bars, first.freezeAt, first.markers, first.fallback]).toEqual([
+      '2022-07-31',
+      14,
+      '2022-07-27',
+      [],
+      'bullEngulf',
+    ]);
+    const real = card('The real one').chart!;
+    expect(real.markers.map((m) => [m.date, m.position])).toEqual([
+      ['2022-07-26', 'below'],
+      ['2022-07-27', 'above'],
+    ]);
+    const stop = card('Math: a wide stop, a small size').chart!;
+    expect([stop.planLine, stop.markers[1].date, stop.fallback]).toEqual([
+      { price: 20_700, label: 'Stop' },
+      '2022-07-28',
+      'engulfStop',
+    ]);
+    const bear = card('The bearish engulfing').chart!;
+    expect([bear.end, bear.markers.map((m) => m.date), bear.fallback]).toEqual([
+      '2024-08-30',
+      ['2024-08-25', '2024-08-26'],
+      'bearEngulf',
+    ]);
+    const two = card('Two that did not follow through').chart!;
+    expect([two.end, two.markers.map((m) => m.date), two.fallback]).toEqual([
+      '2022-09-02',
+      ['2022-08-29', '2022-08-30'],
+      'bullEngulf',
+    ]);
+    expect([two.beside!.end, two.beside!.markers.map((m) => m.date), two.beside!.fallback]).toEqual(
+      ['2025-05-27', ['2025-05-23', '2025-05-24'], 'bearEngulf']
+    );
+    // Answer positions: second of four, third of three; the moment is first; the pick has three right
+    expect(card('Does it cover?').quiz!.correct).toBe(1);
+    expect(card('What does the plan say on 30 August?').quiz!.correct).toBe(2);
+    expect(l.moment.correct).toBe(0);
+    expect(l.momentAfter).toBe(l.cards.length - 1);
+    expect(
+      card('Pick 3: what deserves attention').quiz!.tiles!.filter((t) => t.right)
+    ).toHaveLength(3);
+    expect(card('Put the steps in order').quiz!.steps).toHaveLength(5);
+    // The count card draws the bars the text states, and no practice trade is offered
+    expect(card('We counted, with a bigger sample').art).toBe('countBarsEngulf');
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 36/);
+  });
+
+  it('should keep Lesson 36’s volume figures true to each other and its scenes to their days (2026-12-21)', () => {
+    const l = getLesson('lesson-volume-check');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    // The five days before 10 March 2023, their usual, and the day against it
+    const five = [1_523.83, 2_122.95, 3_734.62, 3_945.6, 7_793.09];
+    const sum = five.reduce((a, b) => a + b, 0);
+    expect([r(sum), r(sum / 5), r(11_758.19 / 3_824.02)]).toEqual(['19120.09', '3824.02', '3.07']);
+    expect(card('Math: how many times its usual').math!.steps.map((s) => s.sum)).toEqual([
+      '1,524 + 2,123 + 3,735 + 3,946 + 7,793 ≈ 19,120',
+      '19,120 ÷ 5 = 3,824',
+      '11,758 ÷ 3,824 ≈ 3.07',
+    ]);
+    // 4 and 13 March 2023, 5 and 6 February 2026, 28 February 2025
+    expect([r(1_330.93 / 3_738.53), r(14_317.31 / 8_145.78)]).toEqual(['0.36', '1.76']);
+    expect([r(((24_104.02 - 21_994.24) / 21_994.24) * 100, 1)]).toEqual(['9.6']);
+    expect([r(((62_899 - 73_158.6) / 73_158.6) * 100, 1), r(33_557.22 / 14_631.47)]).toEqual([
+      '-14.0',
+      '2.29',
+    ]);
+    expect(r(((70_561.8 - 62_899) / 62_899) * 100, 1)).toBe('12.2');
+    expect(r(681_186.44 / 887_940.77)).toBe('0.77');
+    // The count: 10 of 17 and 31 of 60, 5 of 15 and 23 of 54, against 2,654 of 5,382 higher
+    expect([10 / 17, 31 / 60, 5 / 15, 23 / 54].map((x) => r(x * 100, 1))).toEqual([
+      '58.8',
+      '51.7',
+      '33.3',
+      '42.6',
+    ]);
+    expect([r((2_654 / 5_382) * 100, 1), r((2_715 / 5_382) * 100, 1)]).toEqual(['49.3', '50.4']);
+    // The scenes end on the days the text names and fall back to pictures that fit
+    const v1 = card('Big moves bring a crowd').chart!;
+    expect([v1.end, v1.bars, v1.markers.map((m) => m.date), v1.fallback]).toEqual([
+      '2023-03-14',
+      14,
+      ['2023-03-04', '2023-03-13'],
+      'volumeBars',
+    ]);
+    const v2 = card('Two hammers, two crowds').chart!;
+    expect([v2.end, v2.markers[0].date, v2.beside!.end, v2.beside!.bars]).toEqual([
+      '2023-03-14',
+      '2023-03-10',
+      '2025-03-04',
+      12,
+    ]);
+    expect([v2.beside!.markers[0].date, v2.beside!.symbol]).toEqual(['2025-02-28', 'LINKUSDT']);
+    const v3 = card('A busy day is not a verdict').chart!;
+    expect([v3.end, v3.bars, v3.markers.map((m) => m.date)]).toEqual([
+      '2026-02-09',
+      12,
+      ['2026-02-05', '2026-02-06'],
+    ]);
+    // Answer positions: second of four, third of four; the moment is first; the pick has three right
+    expect(card('What does a tall green bar say?').quiz!.correct).toBe(1);
+    expect(card('Which candle had a crowd behind it?').quiz!.correct).toBe(2);
+    expect(card('Match: reading to meaning').quiz!.pairs).toHaveLength(4);
+    expect(card('Before you trust a shape').quiz!.tiles!.filter((t) => t.right)).toHaveLength(3);
+    expect(l.moment.correct).toBe(0);
+    expect(l.momentAfter).toBe(l.cards.length - 1);
+    expect(card('We counted').art).toBe('countBarsVolume');
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: the Candle patterns checkpoint/);
+  });
+
+  it('should keep Lesson 37’s level figures true to each other and its scenes to their days (2026-12-21)', () => {
+    const l = getLesson('lesson-floors-ceilings');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    // The ceiling and the floor, each within its spread (Bybit spot daily, UTC)
+    expect(r(((120_957.7 - 119_800) / 119_800) * 100)).toBe('0.97');
+    expect(r(((116_100.1 - 114_711.9) / 114_711.9) * 100)).toBe('1.21');
+    // The room: the 17 July high over the 25 July low
+    expect(card('Math: how much room').math!.steps.map((s) => s.sum)).toEqual([
+      '120,957.70 − 114,711.90 = 6,245.80',
+      '6,245.80 ÷ 114,711.90 ≈ 0.0544',
+      '0.0544 × 100 = 5.44',
+    ]);
+    expect([
+      r(120_957.7 - 114_711.9),
+      r(6_245.8 / 114_711.9, 4),
+      r((6_245.8 / 114_711.9) * 100),
+    ]).toEqual(['6245.80', '0.0544', '5.44']);
+    // 1 August: the close under the floor's lowest low
+    expect([r(114_711.9 - 113_296.4), r(((114_711.9 - 113_296.4) / 114_711.9) * 100)]).toEqual([
+      '1415.50',
+      '1.23',
+    ]);
+    // The scenes end on the days the text names and fall back to a sideways picture
+    const hook = l.cards[0].chart!;
+    expect([hook.symbol, hook.category, hook.end, hook.bars, hook.markers]).toEqual([
+      'BTCUSDT',
+      'spot',
+      '2025-07-31',
+      24,
+      [],
+    ]);
+    const flip = card('A floor can give way').chart!;
+    expect([flip.end, flip.bars, flip.markers.map((m) => m.date), flip.fallback]).toEqual([
+      '2025-08-01',
+      25,
+      ['2025-07-25', '2025-08-01'],
+      'floorCeiling',
+    ]);
+    expect(card('A ceiling').chart!.markers.map((m) => m.date)).toEqual([
+      '2025-07-17',
+      '2025-07-22',
+      '2025-07-28',
+    ]);
+    expect(card('A floor').chart!.markers.map((m) => m.date)).toEqual([
+      '2025-07-15',
+      '2025-07-22',
+      '2025-07-25',
+    ]);
+    const which = card('Which candle is it?').quiz!;
+    expect(which.chart!.markers.map((m) => [m.text, m.date])).toEqual([
+      ['A', '2025-07-15'],
+      ['B', '2025-07-17'],
+      ['C', '2025-07-20'],
+      ['D', '2025-07-25'],
+    ]);
+    // Answer positions: second of four, third of four; the moment is second; the pick has three right
+    expect(which.correct).toBe(1);
+    expect(card('What did that close tell you?').quiz!.correct).toBe(2);
+    expect(l.moment.correct).toBe(1);
+    expect(l.momentAfter).toBe(l.cards.length - 1);
+    expect(card('Match: word to meaning').quiz!.pairs).toHaveLength(4);
+    expect(card('What is worth marking?').quiz!.tiles!.filter((t) => t.right)).toHaveLength(3);
+    expect(card('Put the steps in order').quiz!.steps).toHaveLength(5);
+    // The two new terms are taught on their own cards; no practice, no Try it
+    expect(termIds(card('A ceiling').text ?? '')).toEqual(['resistance']);
+    expect(termIds(card('A floor').text ?? '')).toEqual(['support']);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 38/);
+  });
+
+  it('should keep Lesson 38’s band, round-number and hold figures true to each other and its scenes to their days (2026-12-21)', () => {
+    const l = getLesson('lesson-level-bands');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    // The band: lowest to highest touch, as a share of the lowest
+    expect(card('Math: how wide is the band').math!.steps.map((s) => s.sum)).toEqual([
+      '120,957.70 − 119,800.00 = 1,157.70',
+      '1,157.70 ÷ 119,800.00 ≈ 0.0097',
+      '0.0097 × 100 = 0.97',
+    ]);
+    expect([r(120_957.7 - 119_800), r(1_157.7 / 119_800, 4), r((1_157.7 / 119_800) * 100)]).toEqual(
+      ['1157.70', '0.0097', '0.97']
+    );
+    // The 14 July wick over the band's top, and the 0.10 stop on SunCoin
+    expect(r(123_260.2 - 120_957.7)).toBe('2302.50');
+    expect(r(((123_260.2 - 120_957.7) / 120_957.7) * 100, 1)).toBe('1.9');
+    expect(r((0.1 / 60) * 100)).toBe('0.17');
+    // SunCoin: the band holds the three highs, 0.80 wide
+    expect(r(50.4 - 49.6)).toBe('0.80');
+    // The flip: 7 August's close is over the zone's top, 1 August's under its bottom
+    expect([r(117_456.7 - 116_100.1), r(114_711.9 - 113_296.4)]).toEqual(['1356.60', '1415.50']);
+    // The scenes end on the days the text names, draw their bands and fall back to a matching picture
+    const hair = card('Exactly 120,000?').chart!;
+    expect([hair.end, hair.bars, hair.planLine, hair.fallback]).toEqual([
+      '2025-07-31',
+      24,
+      { price: 120_000, label: 'Zoe’s line' },
+      'levelBand',
+    ]);
+    const band = card('A band, not a line').chart!;
+    expect(band.levels).toEqual([
+      { price: 120_957.7, label: 'Zone top' },
+      { price: 119_800, label: 'Zone bottom' },
+    ]);
+    expect(card('Wicks cross, closes decide').chart!.markers.map((m) => m.date)).toEqual([
+      '2025-07-14',
+    ]);
+    const sixty = card('Round numbers: one striking case').chart!;
+    expect([sixty.end, sixty.bars, sixty.planLine?.price, sixty.fallback]).toEqual([
+      '2026-07-02',
+      36,
+      60_000,
+      'roundNumber',
+    ]);
+    const flip = card('A floor becomes a ceiling').chart!;
+    expect([flip.end, flip.bars, flip.fallback]).toEqual(['2025-08-08', 32, 'flipZone']);
+    expect(flip.levels!.map((x) => x.price)).toEqual([116_100.1, 114_711.9]);
+    expect(flip.markers.map((m) => m.date)).toEqual([
+      '2025-08-01',
+      '2025-08-04',
+      '2025-08-05',
+      '2025-08-06',
+      '2025-08-07',
+    ]);
+    // Our counts, on the two count pictures
+    expect(card('We counted: round numbers').art).toBe('countBarsRound');
+    expect(card('We counted: did the level hold?').art).toBe('countBarsHold');
+    // Answer positions: third of four, second of three; the moment is first; the match and order sizes
+    expect(card('Which zone holds all three?').quiz!.correct).toBe(2);
+    expect(card('What does the count say?').quiz!.correct).toBe(1);
+    expect(l.moment.correct).toBe(0);
+    expect(l.momentAfter).toBe(l.cards.length - 1);
+    expect(card('Match: description to name').quiz!.pairs).toHaveLength(4);
+    expect(card('Draw a zone, in order').quiz!.steps).toHaveLength(5);
+    // The three new terms are taught on their own cards, one each; no Try it until the tour exists
+    expect(termIds(card('A band, not a line').text ?? '')).toEqual(['price-zone']);
+    expect(termIds(card('Round numbers: one striking case').text ?? '')).toEqual(['round-number']);
+    expect(termIds(card('A floor becomes a ceiling').text ?? '')).toEqual(['role-flip']);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 39/);
+  });
+
+  it('should keep Lesson 39’s break figures true to each other and its scenes to their days (2026-12-21)', () => {
+    const l = getLesson('lesson-breakouts');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    // The break and the way back: 13 and 14 August 2025 against the zone's top
+    expect(card('Math: how far, and back').math!.steps.map((x) => x.sum)).toEqual([
+      '123,319.00 − 120,957.70 = 2,361.30',
+      '2,361.30 ÷ 120,957.70 ≈ 0.0195',
+      '0.0195 × 100 ≈ 1.95',
+      '118,292.80 − 120,957.70 = −2,664.90',
+    ]);
+    expect([
+      r(123_319 - 120_957.7),
+      r(2_361.3 / 120_957.7, 4),
+      r((2_361.3 / 120_957.7) * 100),
+      r(118_292.8 - 120_957.7),
+    ]).toEqual(['2361.30', '0.0195', '1.95', '-2664.90']);
+    // 12 August: 0.12% over Zoe's line, still under the zone's top
+    expect(r(((120_146.4 - 120_000) / 120_000) * 100)).toBe('0.12');
+    expect(120_146.4).toBeLessThan(120_957.7);
+    // The loss by the rule, and 19 August against 13 August
+    expect([r(123_319 - 118_292.8), r(((123_319 - 118_292.8) / 123_319) * 100, 1)]).toEqual([
+      '5026.20',
+      '4.1',
+    ]);
+    expect(r(((112_871.8 - 123_319) / 123_319) * 100, 1)).toBe('-8.5');
+    // Solana: 18 September over the zone's top, the retest's low and the volume against the five days before
+    expect([r(112.74 - 107.37), r(((112.74 - 107.37) / 107.37) * 100), r(107.42 - 107.37)]).toEqual(
+      ['5.37', '5.00', '0.05']
+    );
+    expect(r(1_208_858 / ((267_581 + 528_736 + 552_530 + 468_849 + 504_557) / 5))).toBe('2.60');
+    expect(r(9_927.5 / ((5_544.4 + 4_126.7 + 6_205.9 + 10_811.2 + 8_281.3) / 5))).toBe('1.42');
+    // The counts: 45 of 95 false, 25 of 40 and 20 of 55, and the volume groups sum to 95
+    expect([
+      25 + 20,
+      40 + 55,
+      r((45 / 95) * 100, 0),
+      r((25 / 40) * 100, 1),
+      r((20 / 55) * 100, 1),
+    ]).toEqual([45, 95, '47', '62.5', '36.4']);
+    expect(53 + 15 + 27).toBe(95);
+    expect(19 + 9 + 17).toBe(45);
+    // SunCoin: the thin Sunday break and the card-5 break over the zone's top
+    expect(r(((52.16 - 52) / 52) * 100, 1)).toBe('0.3');
+    expect(card('Which day is a break?').quiz!.options[2]).toBe('A close at 40.90');
+    // The scenes end on the days the text names and fall back to a picture of their own shape
+    const hook = card('A close above the line').chart!;
+    expect([hook.end, hook.bars, hook.planLine?.price, hook.fallback]).toEqual([
+      '2025-08-12',
+      16,
+      120_000,
+      'closeAbove',
+    ]);
+    const fake = card('Through the door, and back').chart!;
+    expect([fake.end, fake.bars, fake.markers.map((m) => m.date), fake.fallback]).toEqual([
+      '2025-08-14',
+      18,
+      ['2025-08-13', '2025-08-14'],
+      'breakBack',
+    ]);
+    const buy = card('Buy or sell: 13 August').quiz!.chart!;
+    const sell = card('Buy or sell: 14 August').quiz!.chart!;
+    expect([buy.end, buy.bars, buy.freezeAt, sell.freezeAt]).toEqual([
+      '2025-08-22',
+      26,
+      '2025-08-13',
+      '2025-08-14',
+    ]);
+    // The SOL scene starts on 31 August (Lesson 40 shares it): 22 daily bars end on 21 September
+    const sol = card('The retest').chart!;
+    expect([sol.symbol, sol.end, sol.bars, sol.planLine?.price, sol.fallback]).toEqual([
+      'SOLUSDT',
+      '2026-09-21',
+      22,
+      107.37,
+      'breakRetest',
+    ]);
+    expect((Date.parse(sol.end) - Date.parse('2026-08-31')) / 86_400_000 + 1).toBe(sol.bars);
+    // Answer positions: third of four; Buy then Sell; the moment is second; the pick has three right
+    expect(card('Which day is a break?').quiz!.correct).toBe(2);
+    expect(card('Buy or sell: 13 August').quiz!.correct).toBe(0);
+    expect(card('Buy or sell: 14 August').quiz!.correct).toBe(1);
+    expect(l.moment.correct).toBe(1);
+    expect(l.momentAfter).toBe(l.cards.length - 1);
+    expect(
+      card('Which signs make a break more believable?').quiz!.tiles!.filter((t) => t.right)
+    ).toHaveLength(3);
+    expect(card('Handle a break, in order').quiz!.steps).toHaveLength(5);
+    // The three new terms on their own cards; Lesson 36's relative volume linked once; no Try it until a tour exists
+    expect(termIds(card('What counts as a break').text ?? '')).toEqual(['breakout']);
+    expect(termIds(card('Through the door, and back').text ?? '')).toEqual(['false-breakout']);
+    expect(termIds(card('The retest').text ?? '')).toEqual(['retest']);
+    expect(termIds(card('A loud candle: one input').text ?? '')).toEqual(['relative-volume']);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: a plan built on a level \(Lesson 40\)/);
+  });
+
+  it('should keep Lesson 40’s sums and scenes true to the data and to each other (2026-12-21)', () => {
+    const l = getLesson('lesson-level-plan');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    // The plan's three prices sit just inside the zones' edges
+    expect([116_100.1 - 116_000, 114_711.9 - 114_500, 119_800 - 119_500].map((n) => r(n))).toEqual([
+      '100.10',
+      '211.90',
+      '300.00',
+    ]);
+    // Risk, reward and the ratio at the floor and in the middle
+    expect(card('Math: floor against middle').math!.steps.map((x) => x.sum)).toEqual([
+      '116,000.00 − 114,500.00 = 1,500.00',
+      '119,500.00 − 116,000.00 = 3,500.00',
+      '3,500.00 ÷ 1,500.00 ≈ 2.33',
+      '117,500.00 − 114,500.00 = 3,000.00',
+      '119,500.00 − 117,500.00 = 2,000.00',
+      '2,000.00 ÷ 3,000.00 ≈ 0.67',
+    ]);
+    expect([r(3_500 / 1_500), r(2_000 / 3_000)]).toEqual(['2.33', '0.67']);
+    // SunCoin: the right entry has the best ratio; the Your call is 1 to 1, and a wider stop is worse
+    expect([
+      r((48.5 - 40) / (40 - 38.5), 1),
+      r((48.5 - 44.5) / (44.5 - 38.5)),
+      r(0.5 / 9.5),
+    ]).toEqual(['5.7', '0.67', '0.05']);
+    expect([r(40 - 38.5), r(41.5 - 40), r(40 - 36), r(1.5 / 4, 3)]).toEqual([
+      '1.50',
+      '1.50',
+      '4.00',
+      '0.375',
+    ]);
+    // The three real fills: per coin, before fees
+    expect([119_500 - 116_000, 119_500 - 116_000, 114_500 - 116_000]).toEqual([
+      3_500, 3_500, -1_500,
+    ]);
+    // Solana: the retest's low is within 0.05 of the old top, and the next close is 7.0% over the 20 September close
+    expect([r(107.42 - 107.37), r(((118.92 - 111.17) / 111.17) * 100, 1)]).toEqual(['0.05', '7.0']);
+    // Bitcoin, December 2022 and January 2023: the margins over each ceiling's top and the climb
+    expect([
+      r(((17_778.49 - 17_415.91) / 17_415.91) * 100),
+      r(((17_126.05 - 17_054.5) / 17_054.5) * 100),
+      r(((20_949.31 - 17_126.05) / 17_126.05) * 100, 1),
+    ]).toEqual(['2.08', '0.42', '22.3']);
+    // Scenes: the Solana one starts on 31 August (as Lesson 39's), and every fallback matches its shape
+    const sol = card('What is 107.37 now?').quiz!.chart!;
+    expect((Date.parse(sol.end) - Date.parse('2026-08-31')) / 86_400_000 + 1).toBe(sol.bars);
+    expect([sol.planLine?.price, sol.freezeAt, sol.fallback]).toEqual([
+      107.37,
+      '2026-09-18',
+      'breakRetest',
+    ]);
+    expect(card('Buy or sell: the retest').quiz!.chart!.freezeAt).toBe('2026-09-20');
+    const plan = card('The same plan on three real days').chart!;
+    expect([plan.end, plan.bars, plan.levels?.length, plan.markers.length, plan.fallback]).toEqual([
+      '2025-08-02',
+      26,
+      4,
+      4,
+      'levelTrade',
+    ]);
+    const pair = card('Two breaks, two endings').chart!;
+    expect([pair.end, pair.bars, pair.beside?.end, pair.beside?.bars]).toEqual([
+      '2022-12-17',
+      17,
+      '2023-01-14',
+      28,
+    ]);
+    // Answer positions: third of four, first, Buy, the moment second; the order has five steps
+    expect(card('Where would you rather buy?').quiz!.correct).toBe(2);
+    expect(card('What is 107.37 now?').quiz!.correct).toBe(0);
+    expect(card('Buy or sell: the retest').quiz!.correct).toBe(0);
+    expect(l.moment.correct).toBe(1);
+    expect(l.momentAfter).toBe(l.cards.length - 1);
+    expect(card('Match: job to place').quiz!.pairs).toHaveLength(4);
+    expect(card('Put the plan together').quiz!.steps).toHaveLength(5);
+    // No new term: the lesson links only the two it names, and has no Try it until a tour exists
+    expect(termIds(card('The same plan on three real days').text ?? '')).toEqual(['hindsight']);
+    expect(termIds(card('A level that slopes').text ?? '')).toEqual(['trend-line']);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: the checkpoint on floors and ceilings/);
+  });
+
+  it('should keep Lesson 41’s sums, scenes and callbacks true to the data and to the built lessons (2026-12-21)', () => {
+    const l = getLesson('lesson-dip-bounce');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    // The dip: climb, dip and the share given back (4 November 2024 low, 22 November high, 26 November dip)
+    expect(card('Math: how much it gave back').math!.steps.map((x) => x.sum)).toEqual([
+      '99,593.20 − 66,830.44 = 32,762.76',
+      '99,593.20 − 90,777.61 = 8,815.59',
+      '8,815.59 ÷ 32,762.76 ≈ 0.269',
+      '0.269 × 100 = 26.9',
+    ]);
+    expect([
+      r(99_593.2 - 66_830.44),
+      r(99_593.2 - 90_777.61),
+      r(8_815.59 / 32_762.76, 3),
+      r((99_593.2 / 66_830.44 - 1) * 100, 1),
+    ]).toEqual(['32762.76', '8815.59', '0.269', '49.0']);
+    // The bounce: the fall, the rise and the share that came back; the 17.2%, 32.1% and 20.4% on the cards
+    expect(card('Math: how much of the fall came back').math!.steps.map((x) => x.sum)).toEqual([
+      '81,195.70 − 55,120.00 = 26,075.70',
+      '64,593.00 − 55,120.00 = 9,473.00',
+      '9,473.00 ÷ 26,075.70 ≈ 0.363',
+      '0.363 × 100 = 36.3',
+    ]);
+    expect([
+      r(81_195.7 - 55_120),
+      r(64_593 - 55_120),
+      r(9_473 / 26_075.7, 3),
+      r((26_075.7 / 81_195.7) * 100, 1),
+      r((9_473 / 55_120) * 100, 1),
+      r(((81_195.7 - 64_593) / 81_195.7) * 100, 1),
+    ]).toEqual(['26075.70', '9473.00', '0.363', '32.1', '17.2', '20.4']);
+    // Our count: 19 of 40 under again, 9 above the old peak, 12 neither
+    expect([r(19 / 40, 3), 40 - 19 - 9]).toEqual(['0.475', 12]);
+    // Scenes: the 2024 dip is 37 bars from 4 November; the 2026 scene is 39 bars from 28 October, frozen on 25 November
+    const dip = card('A dip inside a climb').chart!;
+    expect([dip.end, dip.bars, dip.markers.length, dip.fallback]).toEqual([
+      '2024-12-10',
+      37,
+      4,
+      'dipOrTurn',
+    ]);
+    expect((Date.parse(dip.end) - Date.parse('2024-11-04')) / 86_400_000 + 1).toBe(dip.bars);
+    const bounce = card('The long line, then a bounce').chart!;
+    expect([bounce.end, bounce.bars, bounce.freezeAt, bounce.fallback]).toEqual([
+      '2026-12-05',
+      39,
+      '2026-11-25',
+      'dipOrTurn',
+    ]);
+    expect((Date.parse(bounce.end) - Date.parse('2026-10-28')) / 86_400_000 + 1).toBe(bounce.bars);
+    expect(card('A bounce inside a fall').chart!.markers).toHaveLength(4);
+    const next = card('What happened next').chart!;
+    expect([
+      next.freezeAt,
+      next.end,
+      next.markers.map((m) => m.date),
+      next.planLine?.price,
+    ]).toEqual([undefined, '2026-12-05', ['2026-11-21', '2026-12-03'], 64_593]);
+    expect(l.moment.chart!.freezeAt).toBe('2026-11-25');
+    // Answer positions: third, first, second, the moment third; the match has four pairs, the pick three right
+    expect(card('Dip or turn?').quiz!.correct).toBe(2);
+    expect(card('Which one is the bounce?').quiz!.correct).toBe(0);
+    expect(card('Before the count: a guess').quiz!.correct).toBe(1);
+    expect(l.moment.correct).toBe(2);
+    expect(l.momentAfter).toBe(l.cards.length - 1);
+    expect(card('Match: name to scene').quiz!.pairs).toHaveLength(4);
+    expect(card('Which signs say “bounce”?').quiz!.tiles!.filter((t) => t.right)).toHaveLength(3);
+    // The two new terms on their own cards, hindsight once, and no Try it or practice offer
+    expect(termIds(card('A dip inside a climb').text ?? '')).toEqual(['pullback']);
+    expect(termIds(card('A bounce inside a fall').text ?? '')).toEqual(['relief-rally']);
+    expect(termIds(card('What happened next').text ?? '')).toEqual(['hindsight']);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    // The fence card is the lesson's one analogy, and the callbacks name lessons that say so
+    expect(card('The fence').analogy?.who).toBe('tock');
+    expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 42/);
+  });
+
+  it('should keep Lesson 42’s sums, scenes and callbacks true to the data and to the built lessons (2026-12-21)', () => {
+    const l = getLesson('lesson-market-cycle');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    // The climb: 18 August close to 21 September close (Bybit spot, UTC days)
+    expect(card('Math: how far it climbed').math!.steps.map((x) => x.sum)).toEqual([
+      '86,616.30 − 64,726.00 = 21,890.30',
+      '21,890.30 ÷ 64,726.00 ≈ 0.3382',
+      '0.3382 × 100 ≈ 33.8',
+    ]);
+    expect([
+      r(86_616.3 - 64_726),
+      r(21_890.3 / 64_726, 4),
+      r((21_890.3 / 64_726) * 100, 1),
+      r((76_257.4 / 81_463.2 - 1) * 100, 1),
+      r(((77_984.2 - 46_444.3) / 77_984.2) * 100, 1),
+      r((80_393.9 / 79_217.9 - 1) * 100, 2),
+      r(14_490 / 7_308, 2),
+      r(893 / 620, 2),
+    ]).toEqual(['21890.30', '0.3382', '33.8', '-6.4', '40.4', '1.48', '1.98', '1.44']);
+    // Scenes: each cut of the one chart starts on 5 July 2026 and its bars count the days to its end
+    const days = (end: string) => (Date.parse(end) - Date.parse('2026-07-05')) / 86_400_000 + 1;
+    const scenes = [
+      card('One chart, four moods').chart!,
+      card('Leaving the base upward').chart!,
+      card('Math: how far it climbed').chart!,
+      card('A stall after a climb').chart!,
+      card('Leaving the stall downward').chart!,
+    ];
+    for (const s of scenes) expect(days(s.end), s.end).toBe(s.bars);
+    expect(scenes.map((s) => [s.bars, s.markers.length, s.fallback])).toEqual([
+      [169, 0, 'cycleLoop'],
+      [79, 2, 'cycleLoop'],
+      [79, 2, 'cycleLoop'],
+      [116, 2, 'cycleLoop'],
+      [169, 3, 'cycleLoop'],
+    ]);
+    // Phase lengths on the card: 45, 34, 37 and 53 days
+    expect([
+      days('2026-08-18'),
+      days('2026-09-21') - days('2026-08-18'),
+      days('2026-10-28') - days('2026-09-21'),
+      days('2026-12-20') - days('2026-10-28'),
+    ]).toEqual([45, 34, 37, 53]);
+    // Answer positions: third, first, the moment second; the match has four pairs, the pick three right
+    expect(card('What comes after a base?').quiz!.correct).toBe(2);
+    expect(card('A stall, or only a pause?').quiz!.correct).toBe(0);
+    expect(l.moment.correct).toBe(1);
+    expect(l.momentAfter).toBe(l.cards.length - 1);
+    expect(card('Match: look to part').quiz!.pairs).toHaveLength(4);
+    expect(
+      card('What can you check to name a part?').quiz!.tiles!.filter((t) => t.right)
+    ).toHaveLength(3);
+    // Terms: two on cards 3 and 6, one on 8, two on 10; hindsight credited to Lesson 15, no practice offer
+    expect(termIds(card('A map in four parts').text ?? '')).toEqual([
+      'market-cycle',
+      'accumulation',
+    ]);
+    expect(termIds(card('Leaving the base upward').text ?? '')).toEqual(['breakout', 'markup']);
+    expect(termIds(card('A stall after a climb').text ?? '')).toEqual(['distribution']);
+    expect(termIds(card('Leaving the stall downward').text ?? '')).toEqual([
+      'markdown',
+      'hindsight',
+    ]);
+    expect(card('Leaving the stall downward').text).toMatch(/hindsight\]\], from Lesson 15/);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    // The one analogy says where it stops matching; the real-number pictures carry the cards' figures
+    expect(card('Think of it as seasons').analogy?.text).toMatch(/It stops matching here/);
+    expect(card('How busy was each part?').text).toMatch(
+      /6,938 Bitcoin in the base, 7,236 in the climb, 7,308 in the stall and 14,490 in the fall/
+    );
+    expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 43/);
+  });
+
+  it('should keep Lesson 43’s sums, scenes and callbacks true to the data and to the built lessons (2026-12-21)', () => {
+    const l = getLesson('lesson-lean');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    // The two closes under their last swing low: the gap, the share and the percent (Bybit spot, UTC days)
+    expect(card('Math: how far under').math!.steps.map((x) => x.sum)).toEqual([
+      '62,304.06 − 60,104.47 = 2,199.59',
+      '2,199.59 ÷ 62,304.06 ≈ 0.0353',
+      '0.0353 × 100 ≈ 3.53',
+      '62,676.36 − 60,812.41 = 1,863.95',
+      '1,863.95 ÷ 62,676.36 ≈ 0.0297',
+      '0.0297 × 100 ≈ 2.97',
+    ]);
+    expect([
+      r(62_304.06 - 60_104.47),
+      r(2_199.59 / 62_304.06, 4),
+      r((2_199.59 / 62_304.06) * 100),
+      r(62_676.36 - 60_812.41),
+      r(1_863.95 / 62_676.36, 4),
+      r((1_863.95 / 62_676.36) * 100),
+    ]).toEqual(['2199.59', '0.0353', '3.53', '1863.95', '0.0297', '2.97']);
+    // The falling line: 2,090.80 over 16 days, about 130.68 a day; our count's halves
+    expect([
+      r(86_996.9 - 84_906.1),
+      r((86_996.9 - 84_906.1) / 16, 3),
+      r(14 + 18, 0),
+      r(37 + 35 + 1, 0),
+    ]).toEqual(['2090.80', '130.675', '32', '73']);
+    // Scenes: each window counts its days from its first date; the first card is frozen on the break day
+    const days = (from: string, end: string) =>
+      (Date.parse(end) - Date.parse(from)) / 86_400_000 + 1;
+    const frozen = card('Same chart, two answers').chart!;
+    const full = card('A false alarm').chart!;
+    const real = card('A real one').chart!;
+    const line = card('Draw it').quiz!.chart!;
+    expect(days('2024-09-05', full.end)).toBe(full.bars);
+    expect(days('2024-09-05', '2024-10-01')).toBe(27);
+    expect(days('2021-11-01', real.end)).toBe(real.bars);
+    expect(days('2026-09-28', line.end)).toBe(line.bars);
+    // The swing low is a line, not a marker (its label crowded the close's, 2026-12-21)
+    expect([frozen.freezeAt, frozen.planLine?.price, full.freezeAt, full.planLine?.price]).toEqual([
+      '2024-10-01',
+      62_676.36,
+      undefined,
+      62_676.36,
+    ]);
+    expect([real.planLine?.price, real.markers.length, line.markers.length]).toEqual([
+      62_304.06, 2, 0,
+    ]);
+    // The draw card grades the two highs as a straight line, and its Try it is still pending
+    expect(card('Draw it').quiz!.draw).toMatchObject({
+      straight: 'high',
+      buy: { date: '2026-10-05', price: 86_996.9 },
+      sell: { date: '2026-10-21', price: 84_906.1 },
+    });
+    expect([l.tour, l.tryWidget]).toEqual([undefined, undefined]);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    // Answer positions: second, third, first, the moment second; the pick has three right
+    expect(card('Name the lean').quiz!.correct).toBe(1);
+    expect(card('Name the lean after a close').quiz!.correct).toBe(2);
+    expect(card('Same rule, two endings').quiz!.correct).toBe(0);
+    expect(l.moment.correct).toBe(1);
+    expect(l.momentAfter).toBe(l.cards.length - 1);
+    expect(card('What changes a lean?').quiz!.tiles!.filter((t) => t.right)).toHaveLength(3);
+    expect(card('What changes a lean?').quiz!.tiles![0].right).toBe(false);
+    // One new term, on its card; hindsight credited to Lesson 15; the analogy says where it stops matching
+    expect(termIds(card('A lean, not a forecast').text ?? '')).toEqual(['bias']);
+    expect(termIds(card('A real one').text ?? '')).toEqual(['hindsight']);
+    expect(card('A real one').text).toMatch(/hindsight\]\] \(Lesson 15\)/);
+    expect(card('A bend in the road').analogy?.text).toMatch(/Where it stops matching/);
+    expect(card('A false alarm').text).toMatch(/Lesson 39’s false breakout/);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 44/);
+  });
+
+  it('should keep Lesson 44’s sums, scenes and callbacks true to the data and to the built lessons (2026-12-21)', () => {
+    const l = getLesson('lesson-three-charts');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    const sums = (title: string) => card(title).math!.steps.map((x) => x.sum);
+    // Case 1: 15.77 down to 7.97 (Bybit spot LINKUSDT, UTC days)
+    expect(sums('Case 1: what came next')).toEqual([
+      '15.77 − 7.97 = 7.80',
+      '7.80 ÷ 15.77 ≈ 0.4946',
+      '0.4946 × 100 ≈ 49.46',
+    ]);
+    // Case 2: the bounce from the low, and the fall from the 6 October high to the wick low (SOLUSDT)
+    expect(sums('Case 2: a 23% bounce')).toEqual([
+      '235.00 − 190.83 = 44.17',
+      '44.17 ÷ 190.83 ≈ 0.2315',
+      '0.2315 × 100 ≈ 23.15',
+    ]);
+    expect(sums('Case 2: what came next')).toEqual([
+      '237.81 − 157.00 = 80.81',
+      '80.81 ÷ 237.81 ≈ 0.3398',
+      '0.3398 × 100 ≈ 33.98',
+    ]);
+    // Case 3: the rise from the 31 July close to the 22 August high, and the gap under the swing low
+    expect(sums('Case 3: what came next')).toEqual([
+      '12.61 − 8.17 = 4.44',
+      '4.44 ÷ 8.17 ≈ 0.5435',
+      '0.5435 × 100 ≈ 54.35',
+    ]);
+    expect([
+      r(15.77 - 7.97),
+      r((15.77 - 7.97) / 15.77, 4),
+      r(235 - 190.83),
+      r(44.17 / 190.83, 4),
+      r(253.49 - 234.74),
+      r(237.81 - 157),
+      r(80.81 / 237.81, 4),
+      r(12.61 - 8.17),
+      r(4.44 / 8.17, 4),
+      r(8.265 - 8.173, 3),
+      r(((8.265 - 8.173) / 8.265) * 100, 1),
+    ]).toEqual([
+      '7.80',
+      '0.4946',
+      '44.17',
+      '0.2315',
+      '18.75',
+      '80.81',
+      '0.3398',
+      '4.44',
+      '0.5435',
+      '0.092',
+      '1.1',
+    ]);
+    // Scenes: each window counts its days from its first date; every case is frozen on its card and open on its reveal
+    const days = (from: string, end: string) =>
+      (Date.parse(end) - Date.parse(from)) / 86_400_000 + 1;
+    const one = card('Case 1: which part?').chart!;
+    const oneNext = card('Case 1: what came next').chart!;
+    const two = card('Case 2: a 23% bounce').chart!;
+    const twoNext = card('Case 2: what came next').chart!;
+    const three = card('Case 3: a thin break').chart!;
+    const threeNext = card('Case 3: what came next').chart!;
+    expect(days('2026-09-21', oneNext.end)).toBe(oneNext.bars);
+    expect(days('2025-09-01', twoNext.end)).toBe(twoNext.bars);
+    expect(days('2026-07-01', threeNext.end)).toBe(threeNext.bars);
+    expect([one.symbol, one.freezeAt, one.end, one.bars]).toEqual([
+      'LINKUSDT',
+      '2026-11-19',
+      oneNext.end,
+      oneNext.bars,
+    ]);
+    expect([two.symbol, two.freezeAt, two.end, two.planLine?.price]).toEqual([
+      'SOLUSDT',
+      '2025-10-02',
+      twoNext.end,
+      253.49,
+    ]);
+    expect([three.symbol, three.freezeAt, three.planLine?.price, three.bars]).toEqual([
+      'LINKUSDT',
+      '2026-07-31',
+      8.265,
+      threeNext.bars,
+    ]);
+    for (const next of [oneNext, twoNext, threeNext]) expect(next.freezeAt).toBeUndefined();
+    // No marker on a frozen chart is later than its freeze day, so nothing is given away
+    for (const frozen of [one, two, three]) {
+      for (const m of frozen.markers) expect(m.date <= frozen.freezeAt!, m.text).toBe(true);
+    }
+    expect([oneNext.fallback, twoNext.fallback, threeNext.fallback]).toEqual([
+      'downLine',
+      'dipOrTurn',
+      'zigzag',
+    ]);
+    expect(l.moment.chart!.freezeAt).toBe('2025-10-02');
+    // Answer positions: fourth, second, first, the moment third; the pick has three right, none first
+    expect(card('Name the part').quiz!.correct).toBe(3);
+    expect(card('Bounce or turn?').quiz!.correct).toBe(1);
+    expect(card('What does your lean say?').quiz!.correct).toBe(0);
+    expect(l.moment.correct).toBe(2);
+    expect(l.momentAfter).toBe(7);
+    // The routine comes before the cases, and the Your call before case 2's reveal (review 2026-12-21)
+    expect(l.cards[2].title).toBe('The read, three questions longer');
+    expect(l.cards[l.momentAfter!].title).toBe('Bounce or turn?');
+    expect(l.cards[l.momentAfter! + 1].title).toBe('Case 2: what came next');
+    const pick = card('The questions this chapter added').quiz!;
+    expect(pick.tiles!.filter((t) => t.right)).toHaveLength(3);
+    expect(pick.tiles![0].right).toBe(false);
+    // Callbacks name the built lessons’ words: four parts, hindsight from Lesson 15, relative volume from Lesson 36
+    expect(card('Name the part').quiz!.question).toMatch(/a base, a climb, a stall and a fall/);
+    expect(termIds(card('Case 1: what came next').text ?? '')).toEqual(['hindsight']);
+    expect(card('Case 1: what came next').text).toMatch(/hindsight\]\], from Lesson 15/);
+    expect(termIds(card('Case 3: a thin break').text ?? '')).toEqual(['relative-volume']);
+    expect(card('Case 2: what came next').text).toMatch(/closed at 232\.39\./);
+    // No new term, no practice offer, no Try it; the chapter’s checkpoint comes next
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect([l.tour, l.tryWidget]).toEqual([undefined, undefined]);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: the chapter checkpoint/);
   });
 
   it('should keep every funnel step id within the server’s pattern, past each earlier version', () => {

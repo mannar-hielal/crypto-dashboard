@@ -132,6 +132,58 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 9,
+    title: 'Reading the chart',
+    tone: 'amber',
+    stops: [
+      { kind: 'lesson', title: 'What a chart can and cannot tell you' },
+      { kind: 'lesson', title: 'Reading one candle' },
+      { kind: 'lesson', title: 'Highs, lows and which way it is going' },
+      { kind: 'lesson', title: 'Read first, then act' },
+      { kind: 'checkpoint', title: 'Checkpoint: reading the chart' },
+    ],
+    soon: [],
+  },
+  {
+    number: 10,
+    title: 'Candle patterns',
+    tone: 'purple',
+    stops: [
+      { kind: 'lesson', title: 'When a candle stands still' },
+      { kind: 'lesson', title: 'Long tails at a turn' },
+      { kind: 'lesson', title: 'Two candles, one story' },
+      { kind: 'lesson', title: 'Did the crowd show up?' },
+      { kind: 'checkpoint', title: 'Checkpoint: candle patterns' },
+    ],
+    soon: [],
+  },
+  {
+    number: 11,
+    title: 'Floors and ceilings',
+    tone: 'green',
+    stops: [
+      { kind: 'lesson', title: 'Where price keeps turning back' },
+      { kind: 'lesson', title: 'A level is a band, not a line' },
+      { kind: 'lesson', title: 'Through the level, or back again?' },
+      { kind: 'lesson', title: 'A plan built on a level' },
+      { kind: 'checkpoint', title: 'Checkpoint: floors and ceilings' },
+    ],
+    soon: [],
+  },
+  {
+    number: 12,
+    title: 'Dips, bounces and cycles',
+    tone: 'amber',
+    stops: [
+      { kind: 'lesson', title: 'Dips in a climb, bounces in a fall' },
+      { kind: 'lesson', title: 'Four seasons of a market' },
+      { kind: 'lesson', title: 'Which way do you lean?' },
+      { kind: 'lesson', title: 'Three charts, one read' },
+      { kind: 'checkpoint', title: 'Checkpoint: dips, bounces and cycles' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────
