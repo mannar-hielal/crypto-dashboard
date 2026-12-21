@@ -652,7 +652,7 @@ describe('LessonArt', () => {
     expect(words('fakeHeadline')).toMatch(/official.*Funds approved.*not true.*hacked/);
     // Lesson 19: the hours, the week, the quiet candle, a day's range, two coins' ranges
     expect(words('hoursBars')).toMatch(
-      /each UTC hour.*0.*6.*12.*18.*busiest 14:00 about 740.*quietest 22:00 about 330/
+      /each UTC hour.*0.*6.*12.*18.*busiest 14:00, about 740.*quietest 22:00, about 330/
     );
     expect(words('weekBars')).toMatch(/a weekday.*13,500.*a weekend day.*7,800.*about 42% less/);
     expect(words('quietCandle')).toMatch(
@@ -742,10 +742,10 @@ describe('LessonArt', () => {
     );
     // Lesson 27: two weeks, a pot, the same 2% on two accounts, a desk, four questions
     expect(words('weekGrids')).toMatch(
-      /Lena.s week.*a few small gaps.*Zoe.s week.*long blocks, most mornings.*dark: busy.*amber: free.*the week decides/
+      /Lena.s week.*a few small gaps.*Zoe.s week.*long morning blocks.*dark: busy.*amber: free.*the week decides/
     );
     expect(words('pot')).toMatch(
-      /simmer.*a glance now and then.*fast boil.*you at the pot, stirring/
+      /simmer.*a glance.*now and then.*fast boil.*you at the pot,.*stirring/
     );
     expect(words('twoAccounts')).toMatch(
       /the same 2% gain.*on \$500.*\$10.*on \$5,000.*\$100.*ten times the dollars/
@@ -762,7 +762,7 @@ describe('LessonArt', () => {
     );
     expect(words('tradePlanCard')).toMatch(/trade plan.*Entry.*Stop.*Target.*Size/);
     expect(words('checklist')).toMatch(
-      /bigger picture looked at.*entry set.*stop set.*target set.*size.*one no means wait/
+      /bigger picture looked at.*entry set.*stop set.*size from my loss.*target set.*one no means wait/
     );
     expect(words('journalTab')).toMatch(/Journal.*Time.*Text.*my plan.*newest line first/);
     expect(words('journalPattern')).toMatch(/bought above my price.*read what repeats/);

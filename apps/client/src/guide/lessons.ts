@@ -597,7 +597,7 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
   tradePlanCard:
     'A trade plan card with four numbered lines to fill in before the click: entry, stop, target and size.',
   checklist:
-    'A pre-trade checklist of five yes-or-no questions: bigger picture looked at, entry set, stop set, target set, size from my loss. One no means wait.',
+    'A pre-trade checklist of five yes-or-no questions: bigger picture looked at, entry set, stop set, size from my loss, target set. One no means wait.',
   journalTab:
     'The Journal tab under the chart: two columns, Time and Text, newest line first, and a pencil in the header to add your own line. Three lines are shown: the plan, the fill and the stop.',
   journalPattern:
