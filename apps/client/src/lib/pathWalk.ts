@@ -145,6 +145,19 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 10,
+    title: 'Candle patterns',
+    tone: 'purple',
+    stops: [
+      { kind: 'lesson', title: 'When a candle stands still' },
+      { kind: 'lesson', title: 'Long tails at a turn' },
+      { kind: 'lesson', title: 'Two candles, one story' },
+      { kind: 'lesson', title: 'Did the crowd show up?' },
+      { kind: 'checkpoint', title: 'Checkpoint: candle patterns' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────

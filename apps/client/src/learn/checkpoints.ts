@@ -20,6 +20,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch7',
   'checkpoint-ch8',
   'checkpoint-ch9',
+  'checkpoint-ch10',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -1275,6 +1276,132 @@ const checkpointCh9: Checkpoint = {
   ],
 };
 
+// Chapter 10's checkpoint (owner 2026-12-21, note 141 of the topic notes, fact checked): ten
+// multiple-choice questions across Lessons 33 to 36; pass at eight, as the others. Each question
+// stands alone, with made-up numbers.
+const checkpointCh10: Checkpoint = {
+  id: 'checkpoint-ch10',
+  title: 'Checkpoint: candle patterns',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'On one day a made-up coin opened at 50.00, closed at 50.10, and traded between 48.00 and 52.00. What is this candle?',
+      options: ['A candle with a long body', 'A doji', 'A hammer', 'An engulfing pair'],
+      correct: 1,
+      explain:
+        'The body is 0.10 in a range of 4.00, only 2.5% of it, so open and close are almost equal: a doji. A hammer needs little or no wick above, and an engulfing is two candles.',
+      taughtIn: { kind: 'lesson', id: 'lesson-doji-pause' },
+    },
+    {
+      question: 'A candle has a tiny body but a large range. What can you say about that day?',
+      options: [
+        'Very few trades took place that day',
+        'Buyers beat sellers that day',
+        'The price must turn around tomorrow',
+        'Price travelled far and came back near its start',
+      ],
+      correct: 3,
+      explain:
+        'A tiny body in a big range is a standoff: price travelled far and ended near its start. Plenty of trades happened, every deal has a buyer and a seller, and a candle never says what comes next.',
+      taughtIn: { kind: 'lesson', id: 'lesson-doji-pause' },
+    },
+    {
+      question:
+        'You watch 1-hour candles. At 13:20 UTC the current candle looks like a doji. When is its shape final?',
+      options: [
+        'At 14:00 UTC, when that hour’s candle closes',
+        'Now, because 13:20 is already past the middle of it',
+        'At 00:00 UTC, when the day closes',
+        'Never, because a candle keeps changing',
+      ],
+      correct: 0,
+      explain:
+        'Until its time ends, a candle’s close is only the latest price. A 1-hour candle closes every hour (Lesson 26), so this one ends at 14:00 UTC. Midnight is for daily candles.',
+      taughtIn: { kind: 'lesson', id: 'lesson-doji-pause' },
+    },
+    {
+      question: 'Which description fits a hammer?',
+      options: [
+        'A body that fills most of the day, with very short wicks on both sides',
+        'A small body low in the range with a wick above at least twice the body, after a rise',
+        'A small body high in the range with a wick below at least twice the body, after falls',
+        'A tiny body with wicks of equal length on both sides, in the middle of a range',
+      ],
+      correct: 2,
+      explain:
+        'A hammer is a small body near the top, a wick below at least twice the body and little wick above, after a run of falls. The second option is its mirror, the shooting star; the last is a doji (Lesson 33).',
+      taughtIn: { kind: 'lesson', id: 'lesson-hammer-star' },
+    },
+    {
+      question:
+        'A made-up coin rose for five days. Today it opened at 80.00, reached 90.00, dipped to 79.90 and closed at 81.60. What is this candle?',
+      options: ['A hammer', 'A shooting star', 'A doji', 'A bullish engulfing'],
+      correct: 1,
+      explain:
+        'The body is 1.60 and sits at the bottom of a 10.10 range, the wick above is 8.40 (over 5 times the body), the wick below only 0.10, and a rise came before: a shooting star. A hammer has its tail below, after falls.',
+      taughtIn: { kind: 'lesson', id: 'lesson-hammer-star' },
+    },
+    {
+      question:
+        'A hammer has a high of 40.00 and a low of 36.00. Which next close meets the common, strict rule for acting on it?',
+      options: [
+        '38.00, above its low',
+        '37.00, close to its low',
+        '39.50, just under its high',
+        '41.00, above its high',
+      ],
+      correct: 3,
+      explain:
+        'The rule asks for a next close above the hammer’s high, 40.00. A close above the low is no sign (almost any next close is), and 39.50 stays under the high. Even then it is a clue, not a promise.',
+      taughtIn: { kind: 'lesson', id: 'lesson-hammer-star' },
+    },
+    {
+      question:
+        'On Bybit a candle opens where the last one closed. After a fall, a red candle goes from 70 down to 66, and the next candle opens at 66 and is green. Which close makes it a bullish engulfing?',
+      options: ['71', '69', '67', '66.50'],
+      correct: 0,
+      explain:
+        'To cover the red body, the green close must pass the red open, 70. Only 71 does; at 69, 67 or 66.50 part of the red body still shows. Green alone is not enough.',
+      taughtIn: { kind: 'lesson', id: 'lesson-engulfing' },
+    },
+    {
+      question:
+        'A trader accepts a $20 loss. Her stop sits 5% under her entry, just under an engulfing pair’s low. About how many dollars of coin should she buy, before fees?',
+      options: ['$1', '$4', '$400', '$4,000'],
+      correct: 2,
+      explain:
+        'Size is the loss you accept divided by the stop distance: 20 ÷ 0.05 = 400, and 5% of $400 is the $20 (Lesson 17). $1 multiplies instead, $4 divides by 5, $4,000 slips a decimal. The farther the stop, the smaller the size.',
+      taughtIn: { kind: 'lesson', id: 'lesson-engulfing' },
+    },
+    {
+      question:
+        'A day’s volume is 6,000 coins. The five days before traded 1,800, 2,200, 1,600, 2,400 and 2,000. How many times its usual volume was the day?',
+      options: ['0.6 times', '2 times', '4 times', '3 times'],
+      correct: 3,
+      explain:
+        'The five days add to 10,000, so their usual is 10,000 ÷ 5 = 2,000, and 6,000 ÷ 2,000 = 3. 0.6 forgets to divide by five, and 2 is not a ratio: the usual is 2,000 coins.',
+      taughtIn: { kind: 'lesson', id: 'lesson-volume-check' },
+    },
+    {
+      question:
+        'On a chart that colours volume bars like its candles, one bar is red. What does that tell you?',
+      options: [
+        'More coins were sold than bought that day',
+        'The candle closed below its open, and nothing more',
+        'Price will keep falling tomorrow',
+        'The day’s volume was under its usual',
+      ],
+      correct: 1,
+      explain:
+        'The colour copies the candle: red when it closed below its open. Every deal has a buyer and a seller, so as many coins were bought as sold; the height shows how much traded, and no bar says what comes next.',
+      taughtIn: { kind: 'lesson', id: 'lesson-volume-check' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -1285,6 +1412,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh7,
   checkpointCh8,
   checkpointCh9,
+  checkpointCh10,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

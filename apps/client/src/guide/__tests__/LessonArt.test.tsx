@@ -221,6 +221,31 @@ const ARTS: LessonArtId[] = [
   'trendRamp',
   'stopFromLow',
   'fiveSteps',
+  'peekDoji',
+  'tugOfWar',
+  'dojiFamily',
+  'forming',
+  'peekHammer',
+  'hammerShape',
+  'starShape',
+  'threeCandles',
+  'placeMatters',
+  'confirmStep',
+  'hammerStop',
+  'countBars',
+  'peekEngulf',
+  'bullEngulf',
+  'bearEngulf',
+  'engulfStop',
+  'countBarsEngulf',
+  'peekVolume',
+  'volumeBars',
+  'volumeUsual',
+  'volumeColour',
+  'volumeVsAverage',
+  'countBarsVolume',
+  'venueBars',
+  'symbolBarStat',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -424,6 +449,31 @@ const TELLING: LessonArtId[] = [
   'trendRamp',
   'stopFromLow',
   'fiveSteps',
+  'peekDoji',
+  'tugOfWar',
+  'dojiFamily',
+  'forming',
+  'peekHammer',
+  'hammerShape',
+  'starShape',
+  'threeCandles',
+  'placeMatters',
+  'confirmStep',
+  'hammerStop',
+  'countBars',
+  'peekEngulf',
+  'bullEngulf',
+  'bearEngulf',
+  'engulfStop',
+  'countBarsEngulf',
+  'peekVolume',
+  'volumeBars',
+  'volumeUsual',
+  'volumeColour',
+  'volumeVsAverage',
+  'countBarsVolume',
+  'venueBars',
+  'symbolBarStat',
 ];
 
 describe('the guides', () => {
@@ -633,6 +683,10 @@ describe('LessonArt', () => {
       'peekReadCandle',
       'peekSwingPoints',
       'peekReadChart',
+      'peekDoji',
+      'peekHammer',
+      'peekEngulf',
+      'peekVolume',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -846,6 +900,63 @@ describe('LessonArt', () => {
     expect(words('fiveSteps')).toMatch(
       /in this order.*clock.*swings.*direction.*stop.*wait.*skipping is a choice/
     );
+    // Lesson 33: a rope pulled both ways, the three doji shapes, one candle at three moments of a day
+    expect(words('tugOfWar')).toMatch(/far this way.*far that way.*a lot of effort, no winner/);
+    expect(words('dojiFamily')).toMatch(/plus.*T.*flipped T.*open and close nearly equal/);
+    expect(words('forming')).toMatch(
+      /06:00.*long body.*14:00.*lower line.*24:00.*a T.*the shape can change all day/
+    );
+    // Lesson 34: the hammer and its mirror, three made-up candles, one shape in two places, a wait, a stop, a count
+    expect(words('hammerShape')).toMatch(
+      /run of falls.*little or no.*wick above.*small body.*lower wick at.*least 2x the body.*long tail below, after falls/
+    );
+    expect(words('starShape')).toMatch(
+      /run of rises.*upper wick at.*least 2x the body.*small body.*little or no.*wick below.*long tail above, after rises/
+    );
+    expect(words('threeCandles')).toMatch(/A.*B.*C.*made-up SunCoin, one scale/);
+    expect(words('placeMatters')).toMatch(/after falls.*after rises.*same shape, another place/);
+    expect(words('confirmStep')).toMatch(
+      /its high.*the pattern.*next close.*a close above its high is a sign/
+    );
+    expect(words('hammerStop')).toMatch(
+      /the hammer.*confirming close.*stop, a little under the low.*the stop sits under the low/
+    );
+    expect(words('countBars')).toMatch(
+      /next close higher.*next close lower.*42\.1%.*hammers.*49\.3%.*any day.*61\.1%.*stars.*50\.4%.*a clue, not a promise/
+    );
+    // Lesson 35: the engulfing pair drawn both ways, a stop under the pair, the count in bars
+    expect(words('bullEngulf')).toMatch(
+      /new close 101.*old open 100.*new open 96.*the new body covers the old one/
+    );
+    expect(words('bearEngulf')).toMatch(
+      /new open 104.*old open 100.*new close 99.*the new body covers the old one/
+    );
+    expect(words('engulfStop')).toMatch(
+      /its high.*the pair.*next close.*stop, just under the pair’s low.*the stop sits under the pair/
+    );
+    expect(words('countBarsEngulf')).toMatch(
+      /next close higher.*next close lower.*51\.5%.*bullish.*49\.3%.*any day.*41\.5%.*bearish.*50\.4%.*a clue, not a promise/
+    );
+    // Lesson 36: volume bars drawn from real numbers, their colour, a coin against its usual, the count, three exchanges, the stat
+    expect(words('volumeBars')).toMatch(
+      /Bitcoin traded each day.*10 Mar.*real numbers; the app draws no bars/
+    );
+    expect(words('volumeUsual')).toMatch(
+      /10 Mar.*the five days: usual 3,824.*the app draws no bars/
+    );
+    expect(words('volumeColour')).toMatch(
+      /same height, same amount traded.*up candle.*down candle.*colour = the candle; height = amount/
+    );
+    expect(words('volumeVsAverage')).toMatch(
+      /both about 2x their usual.*800.*small coin.*8,000.*Bitcoin.*judge a coin against itself/
+    );
+    expect(words('countBarsVolume')).toMatch(
+      /next close higher.*next close lower.*crowd.*58\.8%.*thin.*51\.7%.*crowd.*33\.3%.*thin.*42\.6%.*49\.3% and 50\.4%/
+    );
+    expect(words('venueBars')).toMatch(
+      /one coin, three volumes.*Exchange A.*Exchange B.*Exchange C.*made up/
+    );
+    expect(words('symbolBarStat')).toMatch(/Volume \(base\).*12,345.*a sum for the candles loaded/);
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it

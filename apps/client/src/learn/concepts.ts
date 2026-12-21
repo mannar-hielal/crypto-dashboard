@@ -133,6 +133,18 @@ export const CONCEPT_IDS = [
   // Chapter 9, Lesson 32 (2026-12-21)
   'trend-line',
   'confirmation',
+  // Chapter 10, Lesson 33 (2026-12-21)
+  'indecision',
+  'doji',
+  'closed-candle',
+  // Chapter 10, Lesson 34 (2026-12-21)
+  'hammer',
+  'shooting-star',
+  // Chapter 10, Lesson 35 (2026-12-21)
+  'engulfing',
+  // Chapter 10, Lesson 36 (2026-12-21)
+  'volume',
+  'relative-volume',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -806,6 +818,67 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Confirmation',
     peek: 'A second sign you wait for before you act, so one move does not fool you. Waiting can cost the first part of a real turn.',
     think: 'asking a second witness before you believe a story.',
+    access: FREE,
+  },
+  {
+    id: 'indecision',
+    term: 'Indecision',
+    peek: 'A day when price travelled far and closed near where it opened: a tiny body in a big range.',
+    think: 'a rope pulled both ways: the flag ends where it began.',
+    access: FREE,
+  },
+  {
+    id: 'doji',
+    term: 'Doji',
+    peek: 'A candle whose open and close are equal or very close, so its body is a thin line. It reports a pause, not a turn.',
+    think:
+      'a held breath: the day stopped where it started. Where it stops matching: a held breath ends in a move, and a doji promises none.',
+    access: FREE,
+  },
+  {
+    id: 'closed-candle',
+    term: 'Closed candle',
+    peek: 'A candle whose time has ended, so its open, high, low and close are final. Until then its close is just the latest price.',
+    think: 'a drawing that is not dry yet: wait before you judge it.',
+    access: FREE,
+  },
+  {
+    id: 'hammer',
+    term: 'Hammer',
+    peek: 'A candle with a small body near its top, a lower wick at least twice the body and little or no wick above, after a run of falls. It describes a day. It does not promise a turn.',
+    think:
+      'a diver who touched the bottom and came back up: the dive happened. Where it stops matching: it does not say where the swim goes next.',
+    access: FREE,
+  },
+  {
+    id: 'shooting-star',
+    term: 'Shooting star',
+    peek: 'The mirror of the hammer: a small body low in the range, an upper wick at least twice the body and little or no wick below, after a run of rises. A clue, not a promise.',
+    think:
+      'a rocket that shot up and came back down near its launch pad. Where it stops matching: a rocket falls by physics, a price by choices.',
+    access: FREE,
+  },
+  {
+    id: 'engulfing',
+    term: 'Engulfing',
+    peek: 'Two candles in a row where the second body covers the whole first body. Bullish after a fall, bearish after a rise. It describes what happened; it is a clue, not a promise.',
+    think:
+      'a big wave washing over a small one. It shows the wave rolled, not what the next one does.',
+    access: FREE,
+  },
+  {
+    id: 'volume',
+    term: 'Volume',
+    peek: 'How much of a coin traded in one candle, counted in the coin. It says how busy the candle was, not who won.',
+    think:
+      'a shop’s till that counts every item sold in a day: it shows how busy the day was, not whether shoppers were happy.',
+    access: FREE,
+  },
+  {
+    id: 'relative-volume',
+    term: 'Relative volume',
+    peek: 'A candle’s volume divided by the average of the same coin’s five days before. About 1 is usual; 2 is twice usual.',
+    think: 'a corner shop’s busy day, judged against that shop’s own usual.',
     access: FREE,
   },
 ];
