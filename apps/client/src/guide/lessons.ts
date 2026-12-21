@@ -53,6 +53,10 @@ export const LESSON_IDS = [
   'lesson-read-candle',
   'lesson-swings-trends',
   'lesson-read-chart',
+  'lesson-doji-pause',
+  'lesson-hammer-star',
+  'lesson-engulfing',
+  'lesson-volume-check',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -318,7 +322,36 @@ export type LessonArtId =
   | 'peekReadChart'
   | 'trendRamp'
   | 'stopFromLow'
-  | 'fiveSteps';
+  | 'fiveSteps'
+  /** Lesson 33 (2026-12-21, chapter 10): a rope pulled both ways, the three doji shapes, one candle at three moments of a day */
+  | 'peekDoji'
+  | 'tugOfWar'
+  | 'dojiFamily'
+  | 'forming'
+  /** Lesson 34 (2026-12-21, chapter 10): the hammer and the star drawn, three made-up candles, one shape in two places, a wait for the next close, a stop under the low, a count in bars */
+  | 'peekHammer'
+  | 'hammerShape'
+  | 'starShape'
+  | 'threeCandles'
+  | 'placeMatters'
+  | 'confirmStep'
+  | 'hammerStop'
+  | 'countBars'
+  /** Lesson 35 (2026-12-21, chapter 10): the engulfing pair drawn both ways, a stop under the pair, the count in bars */
+  | 'peekEngulf'
+  | 'bullEngulf'
+  | 'bearEngulf'
+  | 'engulfStop'
+  | 'countBarsEngulf'
+  /** Lesson 36 (2026-12-21, chapter 10): daily volume drawn from real numbers, its colour, a coin against its own usual, the count in bars, one coin on three exchanges, the symbol bar's stat */
+  | 'peekVolume'
+  | 'volumeBars'
+  | 'volumeUsual'
+  | 'volumeColour'
+  | 'volumeVsAverage'
+  | 'countBarsVolume'
+  | 'venueBars'
+  | 'symbolBarStat';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -672,6 +705,56 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'Three levels of made-up SunCoin prices, top to bottom: bought 80.00, swing low 76.00, and a stop at 75.50 a little under the low, with a small gap between them labelled room.',
   fiveSteps:
     'Five numbered steps in a row: the clock, the swing points, the line, your stop, and act or wait, with the caption skipping is a choice.',
+  peekDoji:
+    'The lesson’s four topics as a numbered path: a small body, the doji and its two odd shapes, why the place matters, and waiting for the close.',
+  tugOfWar:
+    'A rope with a flag in the middle, pulled far to the left and far to the right, with the flag ending where it began and the caption a lot of effort, no winner.',
+  dojiFamily:
+    'Three made-up candles with a thin body, each drawn to its own range: a plus with lines on both sides, a T with a long line below, and an upside-down T with a long line above, with the caption open and close nearly equal.',
+  forming:
+    'One made-up candle at three moments of a day: at 06:00 a long body, at 14:00 a long body with a long line below, and at 24:00 a T with a thin body, with the caption the shape can change all day.',
+  peekHammer:
+    'The lesson’s four topics as a numbered path: the hammer and the shooting star, why the place matters as much as the shape, why you wait for the next candle, and where a stop goes.',
+  hammerShape:
+    'A drawn hammer after three falling candles: a small body in the upper part, a lower wick at least twice the body, and little or no wick above, with the caption long tail below, after falls.',
+  starShape:
+    'A drawn shooting star after three rising candles: a small body low in the range, an upper wick at least twice the body, and little or no wick below, with the caption long tail above, after rises.',
+  threeCandles:
+    'Three made-up SunCoin candles on one scale, labelled A, B and C: A has a long wick above, B has a big body and short wicks, and C has a small body and a long wick below.',
+  placeMatters:
+    'Two small charts side by side with the same candle, a small body and a long lower wick: on the left it comes after falling candles, on the right after rising candles, with the caption same shape, another place.',
+  confirmStep:
+    'A hammer, a dashed line at its high, and the next candle closing above that line, with the caption a close above its high is a sign.',
+  hammerStop:
+    'A hammer, the next candle closing above its high, and a stop line a little under the hammer’s low, with the caption the stop sits under the low.',
+  countBars:
+    'Four bars in two pairs. Next close higher: hammers 42.1% against any day 49.3%. Next close lower: stars 61.1% against any day 50.4%, with the caption a clue, not a promise.',
+  peekEngulf:
+    'The lesson’s four topics as a numbered path: two candles, a body covered, wait and plan, and not a promise.',
+  bullEngulf:
+    'Made-up candles: two falling, a small red one from 100 down to 96, then a green one from 96 up to 101. A dashed line at the red open, 100, sits under the green close, 101, with the caption the new body covers the old one.',
+  bearEngulf:
+    'Made-up candles: two rising, a small green one from 100 up to 104, then a red one from 104 down to 99. A dashed line at the green open, 100, sits above the red close, 99, with the caption the new body covers the old one.',
+  engulfStop:
+    'An engulfing pair, a dashed line at its high, the next candle closing above that line, and a stop line just under the pair’s lowest low, with the caption the stop sits under the pair.',
+  countBarsEngulf:
+    'Four bars in two pairs. Next close higher: bullish engulfings 51.5% against any day 49.3%. Next close lower: bearish engulfings 41.5% against any day 50.4%, with the caption a clue, not a promise.',
+  peekVolume:
+    'The lesson’s four topics as a numbered path: what volume is, how to tell high from low, how it goes with the size of a move, and why it is one exchange’s number.',
+  volumeBars:
+    'Twelve made-from-real-numbers bars, one a day, for Bitcoin’s volume from 3 to 14 March 2023, each green or red as its candle was, with the bar of 10 March ringed, and the caption real numbers; the app draws no bars.',
+  volumeUsual:
+    'The same twelve bars of Bitcoin’s daily volume, 3 to 14 March 2023, with the five days before 10 March bracketed under a dashed line at their average, 3,824, and the bar of 10 March ringed, with the caption real numbers; the app draws no bars.',
+  volumeColour:
+    'Two bars of the same height, one green for an up candle and one red for a down candle, with the labels same height, same amount traded and the caption colour = the candle; height = amount.',
+  volumeVsAverage:
+    'Two made-up bars, a small coin at 800 and Bitcoin at 8,000, each beside a dashed line at its own usual and each about twice that line, with the labels both about 2x their usual and the caption judge a coin against itself.',
+  countBarsVolume:
+    'Four bars in two pairs, days with a crowd (at least 1.5 times their usual) against thin ones (under 1 times). Next close higher: loud 58.8%, quiet 51.7%, against any day 49.3%. Next close lower: loud 33.3%, quiet 42.6%, against any day 50.4%, with the caption dashed: any day, 49.3% and 50.4%.',
+  venueBars:
+    'Three made-up bars of different heights for one coin on Exchange A, Exchange B and Exchange C, with the label one coin, three volumes and the caption made up: each place counts its own.',
+  symbolBarStat:
+    'A drawn copy of the symbol bar’s Volume (base) stat with a made-up total, an arrow from a row of candles up to it, and the caption a sum for the candles loaded.',
   stopLimitFork:
     'A trigger forking in two: a plain stop fills at once with no fixed price, and a stop-limit places a limit order, which gives your price or no fill. A stop-limit is not available here.',
   peekSize:
@@ -8814,6 +8897,1146 @@ const lessonReadChart: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 33 — When a candle stands still (chapter 10, 2026-12-21) ──────────
+// Fact-checked text note 136 (outline notes 123, section 4). Owns `indecision`, `doji` and `closed-candle`.
+// Real figures, Bybit public v5 kline, spot, daily, UTC, re-fetched and recomputed 2026-12-21: BTCUSDT 23 Jan
+// 2025 open 103,708.04, high 106,885.83, low 101,251.41, close 103,906.68 (range 5,634.42, body 198.64 =
+// 3.5%; the close of 22 Jan, 103,708.04, is 0.4% under the close of 17 Jan, 104,084.75); BTCUSDT 28 Feb 2025
+// open 84,711.75, high 85,155.39, low 78,259.60, close 84,348.33 (range 6,895.79, close 6,088.73 over the
+// low = 88%, body 5.3%; the close of 27 Feb, 84,711.75, is 12.2% under the close of 22 Feb, 96,524.54);
+// LINKUSDT 14 Apr 2025 open 12.62, high 13.2463, low 12.58, close 12.63 (range 0.6663, upper line 0.6163 =
+// 92.5%, body 0.01 = 1.5%). The made-up coin in the first quiz: 40.00, 46.00, 34.00, 40.50 (range 12.00,
+// body 0.50, about 4%). Card 10's picture follows a day's rule: a high never falls and a low never rises,
+// so a long body can turn into a "T" but never into a plus. No practice (no tour is built), so no Try it.
+
+const BTC_JAN_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-01-27',
+  bars: 14,
+  markers: [{ date: '2025-01-23', text: 'Zoe’s candle', position: 'above' }],
+  label:
+    'Bitcoin spot daily candles from 14 to 27 January 2025: the candle of 23 January, marked Zoe’s candle, has a body of 198.64 in a range of 5,634.42, about 3.5%, with thin lines far above and far below.',
+  fallback: 'dojiFamily',
+};
+
+const BTC_FEB_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-03-03',
+  bars: 12,
+  markers: [{ date: '2025-02-28', text: 'Long line below', position: 'below' }],
+  label:
+    'Bitcoin spot daily candles to 3 March 2025: the candle of 28 February, marked Long line below, dipped to 78,259.60 and closed at 84,348.33.',
+  fallback: 'dojiFamily',
+};
+
+const LINK_APR_2025: ChartScene = {
+  symbol: 'LINKUSDT',
+  category: 'spot',
+  end: '2025-04-17',
+  bars: 12,
+  markers: [{ date: '2025-04-14', text: 'Long line above', position: 'above' }],
+  label:
+    'Chainlink spot daily candles to 17 April 2025: the candle of 14 April, marked Long line above, reached 13.2463 and closed at 12.63.',
+  fallback: 'dojiFamily',
+};
+
+/** Card 7: the two odd shapes side by side, Bitcoin left and Chainlink right */
+const DOJI_ODD_SHAPES: ChartScene = {
+  ...BTC_FEB_2025,
+  // The half chart is narrow: the short word fits where "Long line below" was cut at the edge
+  markers: [{ date: '2025-02-28', text: 'Line below', position: 'below' }],
+  beside: {
+    ...LINK_APR_2025,
+    markers: [{ date: '2025-04-14', text: 'Line above', position: 'above' }],
+  },
+  label:
+    'Two real days with a thin body: Bitcoin on 28 February 2025, a long line below with the close near the top, beside Chainlink on 14 April 2025, a long line above with the close near the bottom.',
+};
+
+/** Card 11: the same standoff after a sideways stretch (Bitcoin, 23 January) and after a fall (28 February) */
+const DOJI_TWO_PLACES: ChartScene = {
+  ...BTC_JAN_2025,
+  markers: [{ date: '2025-01-23', text: '23 Jan', position: 'above' }],
+  beside: { ...BTC_FEB_2025, markers: [{ date: '2025-02-28', text: '28 Feb', position: 'below' }] },
+  label:
+    'Two Bitcoin spot daily charts side by side: the candle of 23 January 2025, after five days that ended 0.4% lower than they began, and the candle of 28 February 2025, after a fall of 12.2% in five days.',
+};
+
+const lessonDojiPause: Lesson = {
+  id: 'lesson-doji-pause',
+  number: 33,
+  title: 'When a candle stands still',
+  stage: 'Candle patterns',
+  minutes: 8,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekDoji',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'What a small body says about a day',
+        'The doji and its two odd shapes',
+        'Why the place around a candle matters',
+        'Why you wait for the candle to close',
+      ],
+    },
+    {
+      title: 'A busy day that went nowhere',
+      chart: BTC_JAN_2025,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Zoe, from Lesson 17, opens a daily chart and stops at one candle. Thin lines run far above and far below, but the body is almost not there. “So much movement,” she says, “and it ended where it started?” Good question. Let us read it.',
+    },
+    {
+      title: 'Small body: nobody got their way',
+      chart: BTC_JAN_2025,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 30: a long body is a long way from open to close. Now turn it around. A tiny body in a big range means price travelled far and ended near where it began. Neither side kept the lead. Traders call this [[indecision|indecision]]. On this day the body is only 3.5% of the range. A candle describes what happened. It does not say what comes next.',
+    },
+    {
+      title: 'Analogy: a rope that went nowhere',
+      art: 'tugOfWar',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'So much pulling, so little result. Indecision is a lot of effort with no winner by the close.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a rope pulled both ways: far to one side, far to the other, and the flag ends where it began. Where it stops matching: a candle cannot show how hard each side pulled, and every deal has a buyer and a seller, as in Lesson 12.',
+      },
+    },
+    {
+      title: 'Read the numbers',
+      quiz: {
+        question:
+          'A made-up coin opens the day at 40.00, climbs to 46.00, drops to 34.00 and closes at 40.50. What does this candle say?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'Price hardly moved all day',
+          'Price rose all day and closed near the top',
+          'Price went far both ways and ended near its start',
+          'Sellers beat buyers today',
+        ],
+        correct: 2,
+        explain:
+          'The range is 12.00 (46.00 − 34.00), but the body is only 0.50 (40.50 − 40.00), about 4% of it. That is a tiny body in a big range, a standoff. Price did move a lot, so it did not “hardly move”, and it closed near the middle of the range, not the top. Every deal has a buyer and a seller, so nobody “beats” the other.',
+      },
+    },
+    {
+      title: 'The doji',
+      art: 'dojiFamily',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'A [[doji|doji]] is a candle whose open and close are equal, or very close: a rule of thumb is a body of about 5% of the day’s range or less. Add the wicks (the lines above and below) and you get three shapes: a plus, with lines on both sides; a “T”, with a long line below; and an upside-down “T”, with a long line above. The plus is the plain standoff. The other two get names next.',
+    },
+    {
+      title: 'Two odd shapes, two real days',
+      chart: DOJI_ODD_SHAPES,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Two real days, each with a thin body. On 28 February 2025 Bitcoin closed near the top of a long line below, close to a dragonfly shape (body about 5% of the range). On 14 April 2025 Chainlink (LINK) closed near the bottom of a long line above, a gravestone shape (body under 2%). The names are only about the shape: a gravestone is not bad news. Neither says what comes next.',
+    },
+    {
+      title: 'What did the long line below report?',
+      quiz: {
+        question:
+          'On 28 February 2025, Bitcoin’s daily low was 78,259.60 and its close was 84,348.33. What did the long line below report?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        chart: BTC_FEB_2025,
+        options: [
+          'Price traded far lower during the day, then came back by the close',
+          'Price will rise tomorrow',
+          'Price will fall tomorrow',
+          'Nobody traded at the low',
+        ],
+        correct: 0,
+        explain:
+          'The close sat 6,088.73 above the low (84,348.33 − 78,259.60), about 88% of that day’s range of 6,895.79. So price did go far lower and came back. A candle reports a finished day. Tomorrow is not in it. Trades did happen at the low: that is what a low is.',
+      },
+    },
+    {
+      title: 'Match: shape to story',
+      quiz: {
+        format: 'match',
+        question: 'Match each shape to what it reports.',
+        presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+        pairs: [
+          { term: 'Big body, tiny lines', meaning: 'Price moved one way most of the day' },
+          {
+            term: 'Tiny body, lines of similar length on both sides',
+            meaning: 'A standoff: far both ways, back to the start',
+          },
+          {
+            term: 'Tiny body, long line below, close near the top',
+            meaning: 'Price dipped far and came back',
+          },
+          {
+            term: 'Tiny body, long line above, close near the bottom',
+            meaning: 'Price rose far and fell back',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The body tells how far price went from open to close. The lines tell how far it reached and came back. Together they describe a day. They do not describe tomorrow.',
+      },
+    },
+    {
+      title: 'A shape counts once it has closed',
+      art: 'forming',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'A candle is a draft until it [[closes|closed-candle]]. A daily candle’s close is only the latest price until the day ends at 00:00 UTC (Lesson 19), so its shape can change all day. A 1-hour candle closes every hour (Lesson 26). Judge a shape once its candle has closed.',
+    },
+    {
+      title: 'The same shape in two places',
+      chart: DOJI_TWO_PLACES,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Same standoff shape, two places. The 23 January 2025 candle came in a sideways stretch: the five days before ended only 0.4% lower than they began. The 28 February 2025 one came after a fall of 12.2% in five days. Some traders look twice at a pause after a fall: the fall stopped for a day, which is a place to wait for a sign (Lesson 34). In sideways chop it is just another day. Neither says what comes next.',
+    },
+    {
+      title: 'Pick 2: true of a doji',
+      quiz: {
+        format: 'pick',
+        question: 'Pick 2 that are true of a doji.',
+        presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+        tiles: [
+          { label: 'Open and close are about equal', icon: 'link', right: true },
+          { label: 'It always means price will turn', icon: 'repeat', right: false },
+          { label: 'It is a day with no trades', icon: 'moon', right: false },
+          { label: 'It says nothing sure about what comes next', icon: 'eye', right: true },
+          { label: 'It only appears on green days', icon: 'image', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A doji has an open and a close that are nearly the same, so it is never a colour story. It reports a pause. It does not promise a turn, and the day had plenty of trades.',
+      },
+    },
+  ],
+  // Your call, after the doji's place (card 11): the day is half over
+  momentAfter: 10,
+  moment: {
+    context:
+      'You watch a daily chart. It is 10:00 UTC. Today’s candle has a tiny body and a long line below, so it looks like a doji. Your plan says: read a shape only after its candle has closed.',
+    question: 'What do you do?',
+    presenter: { who: 'tick', mood: 'thinking' },
+    options: [
+      'Act on the shape right now',
+      'Wait for the 00:00 UTC close, then read it',
+      'Ignore every doji from now on',
+    ],
+    correct: 1,
+    explain:
+      'Until 00:00 UTC the close is only the latest price, so the shape can still change. Waiting for the close is the plan. Acting now trusts a candle that is still being drawn. Ignoring every doji throws away a true report: it is a clue, just not a promise.',
+  },
+  checks: [],
+  notePrompt:
+    'Open a daily chart and find one candle with a tiny body and long lines. In one sentence, say what it reported, without saying what comes next.',
+  canDo: [],
+  recap: {
+    title: 'When a candle stands still',
+    points: [
+      { text: 'A small body in a big range is a standoff.' },
+      { text: 'A doji is a pause, not a turn.' },
+      { text: 'A long line shows where price went and came back.' },
+      { text: 'Judge a candle after it closes.' },
+    ],
+    highlight: {
+      text: 'You can now read a doji for what it reports, and for what it does not. Next up: Lesson 34.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 34 — Long tails at a turn (chapter 10, 2026-12-21) ────────────────
+// Fact-checked text note 137 (outline notes 123, section 5). Owns `hammer` and `shooting-star`. Real
+// figures, Bybit public v5 kline, spot, daily, UTC, fetched and recomputed 2026-12-21. BTCUSDT 15 Jun 2022
+// open 22,150.09, high 22,804.62, low 20,104.50, close 22,582.72 (closes 9 Jun 30,102.09 and 14 Jun
+// 22,150.09 = −26.4%; next close 16 Jun 20,401.20 stays under the high; 18 Jun 18,980.40). BTCUSDT 10 Mar
+// 2023 open 20,365.80, high 20,365.81, low 19,555.00, close 20,150.39 (body 215.41, lower wick 595.39,
+// 2.76 times the body; next close 11 Mar 20,457.85 passes the high; 13 Mar 24,104.02; stop 19,500.00 is
+// 957.85 = 4.7% under the confirming close). BTCUSDT 14 Jul 2025 open 119,094.00, high 123,260.20, low
+// 118,909.00, close 119,844.50 (after +9.3% in five days). The count (our own rule, 21 Jan 2022 to 19 Dec
+// 2026, BTC, SOL and LINK, closed days only, a move of 7% or more in five days): 19 hammers, 8 closed higher
+// the next day (42.1%); 18 shooting stars, 11 closed lower (61.1%); any day 2,654 of 5,382 higher (49.3%),
+// 2,715 lower (50.4%). Made-up SunCoin elsewhere. No practice (no tour is built): "practice tour pending".
+
+const BTC_JUN_2022: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2022-06-19',
+  bars: 14,
+  markers: [{ date: '2022-06-15', text: 'Today', position: 'below' }],
+  freezeAt: '2022-06-15',
+  label:
+    'Bitcoin spot daily candles from 6 to 15 June 2022: the newest candle, marked Today, has a short body on top and a long thin line below, after a fall.',
+  fallback: 'hammerShape',
+};
+
+const BTC_MAR_2023: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2023-03-14',
+  bars: 14,
+  markers: [{ date: '2023-03-10', text: 'Hammer', position: 'below' }],
+  label:
+    'Bitcoin spot daily candles from 1 to 14 March 2023: the candle of 10 March, marked Hammer, opened at 20,365.80, fell to 19,555.00 and closed at 20,150.39.',
+  fallback: 'hammerShape',
+};
+
+const BTC_JUL_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-07-18',
+  bars: 14,
+  markers: [{ date: '2025-07-14', text: 'Shooting star', position: 'above' }],
+  label:
+    'Bitcoin spot daily candles from 5 to 18 July 2025: the candle of 14 July, marked Shooting star, opened at 119,094.00, reached 123,260.20 and closed at 119,844.50, after a rise.',
+  fallback: 'starShape',
+};
+
+/** Card 11: the two hammers side by side, the 2022 one left and the 2023 one right */
+const HAMMER_TWO_ENDINGS: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2022-06-19',
+  bars: 12,
+  markers: [{ date: '2022-06-15', text: 'Hammer', position: 'below' }],
+  beside: {
+    symbol: 'BTCUSDT',
+    category: 'spot',
+    end: '2023-03-14',
+    bars: 12,
+    markers: [{ date: '2023-03-10', text: 'Hammer', position: 'below' }],
+    label: 'Bitcoin spot daily candles from 3 to 14 March 2023, the hammer of 10 March marked.',
+    fallback: 'placeMatters',
+  },
+  label:
+    'Two Bitcoin spot daily charts side by side: the hammer of 15 June 2022, whose next close, 20,401.20, stayed under its high, 22,804.62, and the hammer of 10 March 2023, whose next close, 20,457.85, passed its high, 20,365.81.',
+  fallback: 'placeMatters',
+};
+
+const lessonHammerStar: Lesson = {
+  id: 'lesson-hammer-star',
+  number: 34,
+  title: 'Long tails at a turn',
+  stage: 'Candle patterns',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekHammer',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'The hammer and the shooting star',
+        'Why the place matters as much as the shape',
+        'Why you wait for the next candle',
+        'Where a stop goes',
+      ],
+    },
+    {
+      title: 'A fall, then a candle with a long tail below',
+      chart: BTC_JUN_2022,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      lines: [
+        {
+          speaker: 'tick',
+          text: 'Zoe is watching Bitcoin on 15 June 2022. It closed at 30,102.09 on 9 June and at 22,150.09 on 14 June: down 26.4% in five days.',
+        },
+        {
+          speaker: 'tock',
+          text: 'Today it dipped to 20,104.50, then came back to close at 22,582.72. A short body on top, a long thin tail below.',
+        },
+        { speaker: 'tick', text: 'That looks like a bounce! Zoe wants to buy at the close.' },
+        {
+          speaker: 'tock',
+          text: 'Hold on. Keep that picture in mind. The next cards give you the tools to judge it.',
+        },
+      ],
+    },
+    {
+      title: 'The hammer: shape and place',
+      art: 'hammerShape',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A wick, from Lesson 30, is the thin line past the body. A [[hammer|hammer]] is a candle with a small body in the upper part of its range, a lower wick at least twice as long as the body, and little or no wick above. It also needs a place: it comes after a run of falls, the kind Lesson 31’s downtrend begins with. Its tail says price went far down, then came back.',
+    },
+    {
+      title: 'Which one is the hammer?',
+      quiz: {
+        question:
+          'SunCoin (made up) has fallen for five days. Three candles show open, high, low and close. Which one has the hammer shape?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        art: 'threeCandles',
+        options: [
+          'A: open 50.00, high 56.00, low 49.50, close 50.50',
+          'B: open 46.00, high 52.00, low 45.50, close 51.50',
+          'C: open 50.00, high 50.30, low 44.00, close 49.00',
+        ],
+        correct: 2,
+        explain:
+          'C has a small body (1.00) and a lower wick of 5.00, five times the body, with almost no wick above. A has its long wick above, the shooting-star shape, not the hammer. B has a big body and short wicks, so there is no tail to measure.',
+      },
+    },
+    {
+      title: 'Math: is the tail long enough?',
+      chart: BTC_MAR_2023,
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Let us measure a real one: Bitcoin on 10 March 2023. A red candle’s body runs from the open down to the close, so its lower wick runs from the close down to the low.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Body = open − close', sum: '20,365.80 − 20,150.39 = 215.41' },
+          { label: 'Lower wick', sum: '20,150.39 − 19,555.00 = 595.39' },
+          { label: 'Wick divided by body', sum: '595.39 ÷ 215.41 ≈ 2.76' },
+        ],
+        answer:
+          'The wick is about **2.8 times** the body, over the 2-times rule of thumb, so the shape fits.',
+      },
+    },
+    {
+      title: 'The story in one candle',
+      chart: BTC_MAR_2023,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Read it as a story, as Lesson 30 did: on 10 March 2023 price went down to 19,555.00, then came back up to close at 20,150.39. The candle is red, and for a hammer the colour matters less than the shape. It tells what that day did. It does not say what the next day will do, and nothing about why.',
+    },
+    {
+      title: 'The mirror: the shooting star',
+      chart: BTC_JUL_2025,
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      text: 'Flip the hammer upside down and you get the [[shooting star|shooting-star]]: a small body low in the range, an upper wick at least twice the body, little or no wick below, after a run of rises. On 14 July 2025 Bitcoin opened at 119,094.00, reached 123,260.20 and closed at 119,844.50, after a rise of 9.3% in five days.',
+    },
+    {
+      title: 'Match: shape and place to name',
+      quiz: {
+        format: 'match',
+        question: 'Match each description to its name.',
+        presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+        pairs: [
+          { term: 'Long lower wick after a run of falls', meaning: 'Hammer' },
+          { term: 'Long upper wick after a run of rises', meaning: 'Shooting star' },
+          { term: 'Tiny body, wicks both ways (Lesson 33)', meaning: 'Doji' },
+          { term: 'A body that fills most of the day', meaning: 'Neither' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A hammer has its tail below after falls, a shooting star above after rises. A doji, from Lesson 33, has a tiny body with wicks both ways. A body that fills most of the day leaves no room for a tail, so none of the three.',
+      },
+    },
+    {
+      title: 'Same shape, another place',
+      art: 'placeMatters',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A hammer shape after a rise has another name: the hanging man. We only name it here. Lesson 31 gave you the place: a run of falls or a run of rises. The shape is half of the clue, and the run before it is the other half. So look left first, then at the candle.',
+    },
+    {
+      title: 'Wait for the next candle',
+      art: 'confirmStep',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'From Lesson 32, [[confirmation|confirmation]] means waiting for a sign before you act. For a hammer, one common, strict rule is to wait for a close above its high. For a shooting star, a close below its low. It is not Lesson 8’s payment confirmation, which is a block counting your transfer. A pattern can show up and fail, so you wait.',
+    },
+    {
+      title: 'Two hammers, two endings',
+      chart: HAMMER_TWO_ENDINGS,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Left, 15 June 2022: the next close, 20,401.20, stayed under the hammer’s high, 22,804.62. Three days later Bitcoin closed at 18,980.40. Right, 10 March 2023: the next close, 20,457.85, passed the high, 20,365.81. Three days later it closed at 24,104.02. Same shape, different endings. That is hindsight (Lesson 15): on the day, nobody knew.',
+    },
+    {
+      title: 'Was it confirmed?',
+      quiz: {
+        question:
+          'Zoe’s hammer on 15 June 2022 had a high of 22,804.62 and a low of 20,104.50. The next day closed at 20,401.20. By the rule, was it confirmed?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        options: [
+          'No: the close, 20,401.20, is under the high, 22,804.62',
+          'Yes: the close is above the low, 20,104.50',
+          'Yes: the hammer shape is enough on its own',
+        ],
+        correct: 0,
+        explain:
+          'The rule asks for a close above the hammer’s high. 20,401.20 is far under 22,804.62, so there was no sign, and a plan that waited for one would not have bought. Being above the low proves little: almost any next close is above a hammer’s low, so it is no sign.',
+      },
+    },
+    {
+      title: 'Where the stop goes',
+      art: 'hammerStop',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'The 2023 hammer was confirmed by a close of 20,457.85. From Lesson 32, a stop sits a little under the low the idea relies on, 19,555.00, so take 19,500.00. That is 957.85 below, 4.7% of the close, and from Lesson 17 that distance sets the size. On spot it is the Stop loss field on the buy (Lesson 21), and it can fill a little worse.',
+    },
+    {
+      title: 'Before the count: a guess',
+      quiz: {
+        question:
+          'We counted 19 hammers on daily candles of three coins. How many closed higher the next day?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        options: ['4', '8', '15', '19'],
+        correct: 1,
+        explain:
+          'It was 8 of the 19. A hammer feels like a turn, so higher is a common guess. The next card shows how we counted and what 8 of 19 means.',
+      },
+    },
+    {
+      title: 'We counted',
+      art: 'countBars',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Bitcoin, Solana and Chainlink daily candles, 21 January 2022 to 19 December 2026, after a move of 7% or more in five days, each judged by the next close. 19 hammers: 8 closed higher (42%). 18 shooting stars: 11 closed lower (61%). Any day: 49% higher, 50% lower. A small, overlapping sample, testing the next close, not the wait for a sign. So a hammer is a place to look, then wait, set a stop, size small.',
+    },
+    {
+      title: 'Put the steps in order',
+      quiz: {
+        format: 'order',
+        question: 'Put the steps in order.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        steps: [
+          'See the run of falls',
+          'See the hammer shape',
+          'Wait for a close above its high',
+          'Set the stop under its low',
+          'Work out the size from the stop distance',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The run comes first because the place is half the clue. The shape follows, then the wait for a sign. Only then do you choose where you are wrong (the stop), and the stop distance gives the size, as in Lesson 17. The size comes last because it needs the stop.',
+      },
+    },
+  ],
+  // Your call, after the count (card 15): a hammer on a coin you hold at a loss
+  momentAfter: 14,
+  moment: {
+    context:
+      'You hold SunCoin (made up), bought at 60.00. It fell for five days to 52.00. Today’s candle has a long lower wick: a hammer. You badly want it to turn.',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Wait for a close above the hammer’s high, with a stop in mind',
+      'Buy more at once, to bring your average price down',
+      'Sell everything if the next candle is red',
+    ],
+    correct: 0,
+    explain:
+      'A hammer is a clue, not a sign. Your plan (Lesson 28) says to decide the exit before the click, so wait for the close beyond the high and know where the stop sits. Buying more now adds to a loss with no sign. Selling on a colour trades a feeling, not a rule.',
+  },
+  checks: [],
+  notePrompt:
+    'Open any daily chart. Find a candle with a long tail. What came before it, and what would you wait for?',
+  canDo: [],
+  recap: {
+    title: 'A clue at a turn, not a promise',
+    points: [
+      { text: 'A hammer has a long lower wick after a fall.' },
+      { text: 'A shooting star has a long upper wick after a rise.' },
+      { text: 'Wait for the next close beyond the pattern.' },
+      { text: 'The stop sits beyond it and sets the size.' },
+    ],
+    highlight: {
+      text: 'You can now spot a hammer and a shooting star, wait for a sign and place a stop. Next up: Lesson 35, two candles, one story.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 35 — Two candles, one story (chapter 10, 2026-12-21) ──────────────
+// Fact-checked text note 138 (outline notes 123, section 6). Owns `engulfing`. Real figures, Bybit public v5
+// kline, spot, daily, UTC, fetched again and recomputed 2026-12-21. BTCUSDT: 26 Jul 2022 open 21,312.66, high
+// 21,342.32, low 20,710.36, close 21,248.22; 27 Jul open 21,248.22, high 23,100.00, low 21,042.46, close
+// 22,950.43 (bodies 64.44 and 1,702.21, 26.4 times; 8.2% under the 21 Jul close 23,147.78); 28 Jul close
+// 23,845.75 passes the high (the confirming close); stop 20,700.00 just under the pair's low 20,710.36 is
+// 3,145.75 = 0.1319 of the entry, so 20 ÷ 0.1319 = about 152. 25 Aug 2024 open 64,153.50, close 64,218.10; 26 Aug
+// open 64,218.10, high 64,479.22, low 62,796.41, close 62,834.75 (after +8.8% in five days from 59,007.92). E3: 28
+// Aug 2022 open 20,043.30, close 19,555.66; 29 Aug open 19,555.66, high 20,427.41, low 19,553.08, close 20,293.48
+// (1.51 times); 30 Aug close 19,811.52 stays under the high. E4: 22 May 2025 open 109,640.00, close 111,698.40; 23
+// May open 111,698.40, low 106,796.70, close 107,312.70 (2.13 times); 24 May close 107,763.10 stays above the low.
+// The count (our own rule, 21 Jan 2022 to 19 Dec 2026 (each judged by the next close), BTC, SOL and LINK, closed days only, a move of 7% or more in
+// five days, a second body at least 1.5 times the first): 101 bullish engulfings, 52 closed higher the next day
+// (51.5%); 106 bearish, 44 closed lower (41.5%); any day 2,654 of 5,382 higher (49.3%), 2,715 lower (50.4%).
+// Made-up SunCoin elsewhere. No practice (no tour is built): "practice tour pending".
+
+const BTC_JUL_2022: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2022-07-31',
+  bars: 14,
+  markers: [
+    { date: '2022-07-26', text: '21,248', position: 'below' },
+    { date: '2022-07-27', text: '22,950', position: 'above' },
+  ],
+  label:
+    'Bitcoin daily candles on the spot market from 18 to 31 July 2022: a small red candle on 26 July, then a big green one on 27 July.',
+  fallback: 'bullEngulf',
+};
+
+/** Card 2: the chart stops at the green candle of 27 July, with nothing marked yet */
+const BTC_JUL_2022_FROZEN: ChartScene = {
+  ...BTC_JUL_2022,
+  markers: [],
+  freezeAt: '2022-07-27',
+  label:
+    'Bitcoin daily candles on the spot market from 18 to 27 July 2022, after a slide: a small red candle, then a big green one.',
+};
+
+/** Card 10: the same days, the confirming close of 28 July marked, and the stop line */
+const BTC_JUL_2022_STOP: ChartScene = {
+  ...BTC_JUL_2022,
+  // No 27 Jul label here: it ran into the 28 Jul one on a phone
+  markers: [BTC_JUL_2022.markers[0], { date: '2022-07-28', text: '23,846', position: 'above' }],
+  planLine: { price: 20_700, label: 'Stop' },
+  label:
+    'Bitcoin daily candles on the spot market from 18 to 31 July 2022: the small red candle of 26 July, the big green one of 27 July, the confirming close of 28 July at 23,846, and a stop line at 20,700, just under the pair’s low.',
+  fallback: 'engulfStop',
+};
+
+const BTC_AUG_2024: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2024-08-30',
+  bars: 14,
+  markers: [
+    { date: '2024-08-25', text: '64.2k', position: 'above' },
+    { date: '2024-08-26', text: '62.8k', position: 'below' },
+  ],
+  label:
+    'Bitcoin daily candles on the spot market from 17 to 30 August 2024: a small green candle on 25 August, then a big red one on 26 August.',
+  fallback: 'bearEngulf',
+};
+
+const BTC_AUG_2022: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2022-09-02',
+  bars: 12,
+  markers: [
+    { date: '2022-08-29', text: '20,293', position: 'above' },
+    { date: '2022-08-30', text: '19,812', position: 'below' },
+  ],
+  label:
+    'Bitcoin daily candles on the spot market from 22 August to 2 September 2022: a green candle on 29 August covers a red one, and the next close, on 30 August, is 19,812.',
+  fallback: 'bullEngulf',
+};
+
+const BTC_MAY_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-05-27',
+  bars: 12,
+  markers: [
+    { date: '2025-05-23', text: '107,313', position: 'below' },
+    { date: '2025-05-24', text: '107,763', position: 'above' },
+  ],
+  label:
+    'Bitcoin daily candles on the spot market from 16 to 27 May 2025: a red candle on 23 May covers a green one, and the next close, on 24 May, is 107,763.',
+  fallback: 'bearEngulf',
+};
+
+/** Card 12: the two pairs that did not follow through, the 2022 one left and the 2025 one right */
+const ENGULF_TWO_FAILED: ChartScene = {
+  ...BTC_AUG_2022,
+  beside: BTC_MAY_2025,
+  label:
+    'Two Bitcoin spot daily charts side by side: the bullish pair of 29 August 2022, whose next close, 19,811.52, stayed under its high, 20,427.41, and the bearish pair of 23 May 2025, whose next close, 107,763.10, stayed above its low, 106,796.70.',
+};
+
+const lessonEngulfing: Lesson = {
+  id: 'lesson-engulfing',
+  number: 35,
+  title: 'Two candles, one story',
+  stage: 'Candle patterns',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekEngulf',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'What an engulfing pair is',
+        'How the second body covers the first',
+        'How to confirm it and place the stop',
+        'Why it is a clue, not a promise',
+      ],
+    },
+    {
+      title: 'A small red day, then a big green one',
+      chart: BTC_JUL_2022_FROZEN,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Zoe, from Lesson 17, studies Bitcoin on 27 July 2022. Prices had been sliding. Yesterday’s candle was small and red. Today’s is big and green, and it seems to cover yesterday’s whole.',
+      lines: [
+        {
+          speaker: 'tick',
+          text: 'The green one is so much bigger. Did it just swallow the red one?',
+        },
+        { speaker: 'tock', text: 'It looks that way. But how would you measure “swallow”?' },
+      ],
+    },
+    {
+      title: 'The bullish engulfing',
+      art: 'bullEngulf',
+      presenter: { who: 'tock', mood: 'smile', pose: 'stand' },
+      text: 'After a fall, a small red candle is followed by a green one whose body covers the red body. That pair is a bullish [[engulfing|engulfing]], bullish meaning leaning up. On Bybit a candle opens where the last one closed (Lesson 30), so it covers when its close passes the red open.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a big wave washing over a small one. Where it stops matching: a wave says nothing about the next one, and neither does this pair.',
+      },
+    },
+    {
+      title: 'Does it cover?',
+      quiz: {
+        question:
+          'After a fall, a red candle goes from 100 down to 96. On each of two made-up days the next candle opens at 96, as on Bybit. Pair A’s green candle closes at 101. Pair B’s closes at 99. Which pair is an engulfing?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: ['Both, because both are green', 'Pair A only', 'Pair B only', 'Neither'],
+        correct: 1,
+        explain:
+          'To cover, the green close must pass the red open, 100. Pair A closes at 101, so its body covers the whole red one. Pair B stops at 99, one short of the red open, so the red body still shows. A green colour alone is not enough: the body has to cover.',
+      },
+    },
+    {
+      title: 'The real one',
+      chart: BTC_JUL_2022,
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Here is Zoe’s chart. On 26 July 2022 Bitcoin opened at 21,312.66 and closed at 21,248.22: a small red body. On 27 July a green candle opened at that close and ended at 22,950.43, well above the red open. It covers. It came after a fall: the 26 July close was 8.2% under the close of 21 July.',
+    },
+    {
+      title: 'Math: how much bigger',
+      chart: BTC_JUL_2022,
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Let’s do the math. How much bigger was the green body than the red one?',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Old body', sum: '21,312.66 − 21,248.22 = 64.44' },
+          { label: 'New body', sum: '22,950.43 − 21,248.22 = 1,702.21' },
+          { label: 'New divided by old', sum: '1,702.21 ÷ 64.44 ≈ 26.4' },
+        ],
+        answer: 'The green body was about **26 times** the red one.',
+      },
+    },
+    {
+      title: 'The bearish engulfing',
+      chart: BTC_AUG_2024,
+      presenter: { who: 'tick', mood: 'smile', pose: 'stand' },
+      text: 'The mirror image comes after a rise: a small green candle, then a red one whose body covers it. That is a bearish engulfing, bearish meaning leaning down. Bitcoin made one on 26 August 2024. The green candle of 25 August closed at 64,218.10. The red one opened there and closed at 62,834.75, under the green open of 64,153.50, after a rise of 8.8% in five days.',
+    },
+    {
+      title: 'Pick 3: what deserves attention',
+      quiz: {
+        format: 'pick',
+        question:
+          'An engulfing pair is only a clue. Pick the three things that make one more worth your attention before you act.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        tiles: [
+          { label: 'A clear run of falls or rises before it', icon: 'road', right: true },
+          { label: 'Lots of people are posting about it', icon: 'people', right: false },
+          { label: 'The second body is much bigger than the first', icon: 'pie', right: true },
+          { label: 'It appeared on a Monday', icon: 'calendar', right: false },
+          { label: 'The next close goes beyond it', icon: 'certificate', right: true },
+          { label: 'The first candle had long thin lines', icon: 'eye', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A run before it gives the pair a place (Lesson 31; the count below used a move of 7% or more in five days). A much bigger second body means the cover was not close. The next close beyond it is the wait from Lesson 34. The day, the chatter and thin lines on the first candle do not change what the pair showed. Even with all three, it stays a clue.',
+      },
+    },
+    {
+      title: 'Confirm, then place the stop',
+      art: 'engulfStop',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'From Lesson 32, [[confirmation|confirmation]] means waiting for a sign. For a bullish engulfing, one strict rule (Lesson 34) is a next close above the pair’s high. The [[stop|stop-loss]] goes just under the pair’s lowest low, which can be far away, so the size is small (Lesson 17). On Spot, use the Stop loss field (Lesson 21). A bearish pair mirrors it: a next close below its low, the stop just above its high.',
+    },
+    {
+      title: 'Math: a wide stop, a small size',
+      chart: BTC_JUL_2022_STOP,
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'A made-up account. Zoe has $2,000 and accepts a $20 loss, 1% as in Lesson 17. She buys at the 28 July close, 23,845.75, with the stop at 20,700.00, just under the pair’s low of 20,710.36. Fees and a worse fill left out.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Distance', sum: '23,845.75 − 20,700.00 = 3,145.75' },
+          { label: 'Share of entry', sum: '3,145.75 ÷ 23,845.75 ≈ 0.1319' },
+          { label: 'Money to put in', sum: '20 ÷ 0.1319 ≈ 152' },
+        ],
+        answer:
+          'About **$152** of coin, not $2,000. The farther the stop, the smaller the size, as in Lesson 17.',
+      },
+    },
+    {
+      title: 'Put the steps in order',
+      quiz: {
+        format: 'order',
+        question: 'Zoe sees a possible engulfing. Drag her steps into the order she takes them.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        steps: [
+          'See the small candle and the covering candle after a clear run',
+          'Check that the new close passes the old open',
+          'Wait for the next close beyond the engulfing candle’s high',
+          'Put the stop just under the pair’s low',
+          'Size the trade from the stop distance',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The shape comes first. Then you wait for a sign, because the pair alone is a clue. The stop goes where the idea has failed (Lesson 28), and the size comes last, because it needs the stop (Lesson 17).',
+      },
+    },
+    {
+      title: 'Two that did not follow through',
+      chart: ENGULF_TWO_FAILED,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Two real pairs that did not hold. On 29 August 2022 a green candle covered a red one after a fall, but only about 1.5 times as big. The next close, 19,811.52, was under its high of 20,427.41. On 23 May 2025 a red candle covered a green one after a rise. The next close, 107,763.10, was above its low of 106,796.70. By the rule, neither was confirmed.',
+    },
+    {
+      title: 'What does the plan say on 30 August?',
+      quiz: {
+        question:
+          'Zoe’s plan: after a bullish engulfing, buy only if the next day closes above the engulfing candle’s high. On 29 August 2022 a bullish engulfing had a high of 20,427.41 and a close of 20,293.48. The next day, 30 August, closed at 19,811.52. What does her plan say?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'Buy at once: the pattern was real',
+          'Buy a small amount, to be safe',
+          'Do not buy: the close is under 20,427.41',
+        ],
+        correct: 2,
+        explain:
+          'The plan asked for a close above 20,427.41. The day closed at 19,811.52, so the sign never came and the plan says no entry. The pair was real, but a pair alone is a clue. A rule decided beforehand beats a feeling.',
+      },
+    },
+    {
+      title: 'We counted, with a bigger sample',
+      art: 'countBarsEngulf',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Same test as Lesson 34, 21 January 2022 to 19 December 2026. 101 bullish engulfings: 52 closed higher the next day (51%). 106 bearish ones: 44 closed lower (42%). Any day: 49% higher, 50% lower. No better than a normal day, and it tested only the next close. So the pair is a place to look, then wait for a sign, set a stop, size small.',
+    },
+  ],
+  // Your call, after the count (the last card): a clean pair with a far stop
+  momentAfter: 13,
+  moment: {
+    context:
+      'Zoe’s plan: risk $20 on a $2,000 account and size from the stop. A bullish engulfing has been confirmed by the next close. It is a big pair, so the stop under its low is about 13% away.',
+    question: 'What does she do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Size the trade from the stop distance, which gives a smaller position',
+      'Use her usual size and accept a bigger loss if the stop is hit',
+      'Skip it only because a far stop feels risky',
+    ],
+    correct: 0,
+    explain:
+      'Her plan fixes the loss at $20, so a stop 13% away allows about $150, not her usual amount (Lesson 17). The usual size would break the plan the moment the stop fires. A smaller position also means a smaller gain, and the plan can say before the click whether that is worth taking (Lesson 28). Skipping only because it feels risky is a feeling, not a rule.',
+  },
+  checks: [],
+  notePrompt:
+    'Open a daily chart. Find two candles where the second body covers the first. Where would your stop go, and how big would your size be?',
+  canDo: [],
+  recap: {
+    title: 'Two candles, one story',
+    points: [
+      { text: 'An engulfing is a second body that covers the first.' },
+      { text: 'The new close must pass the old open.' },
+      { text: 'Confirm it, put the stop beyond it, and size from that distance.' },
+      { text: 'It is a clue, not a promise.' },
+    ],
+    highlight: {
+      text: 'You can now spot an engulfing pair and plan its stop and size. Next up: Lesson 36, whether a crowd traded behind a candle.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 36 — Did the crowd show up? (chapter 10, 2026-12-21) ──────────────
+// Fact-checked text note 139 (outline notes 123, section 7). Owns `volume` and `relative-volume`.
+// Real figures, Bybit public v5 kline, spot, daily, UTC, re-fetched and recomputed 2026-12-21 (the newest,
+// still-open day dropped). Volume is in the coin (turnover over volume lies in each day's high-low range).
+// "Usual" is the mean of the same coin's five closed days before. BTCUSDT 10 Mar 2023 volume 11,758.19, the
+// five days 5 to 9 Mar 1,523.83 + 2,122.95 + 3,734.62 + 3,945.60 + 7,793.09 = 19,120.09, usual 3,824.02,
+// 3.07x; 4 Mar 2023 1,330.93 BTC, 0.36x, body -0.02%; 13 Mar 2023 open 21,994.24, close 24,104.02 (+9.59%),
+// 14,317.31 BTC, 1.76x; 5 Feb 2026 open 73,158.60, close 62,899.00 (-14.02%), 33,557.22 BTC, 2.29x, 6 Feb
+// close 70,561.80 (+12.18%); LINKUSDT 28 Feb 2025 open 15.11, high 15.19, low 13.46, close 14.82, 681,186.44
+// LINK, 0.77x. The top tenth of days by candle size (180 of 1,795 each): 1.76x BTC, 1.64x SOL and LINK
+// against 0.99 to 1.02x. The count, 21 Jan 2022 to 19 Dec 2026 (each judged by the next day's close): 101 bullish engulfings, 17 at 1.5x or more
+// (10 higher, 58.8%), 60 under 1x (31, 51.7%); 106 bearish, 15 (5 lower, 33.3%), 54 (23, 42.6%); all days
+// 2,654 of 5,382 higher (49.3%). Card 'Whose volume is it?': the wash-trading claim rests on Cong, Li, Tang and Yang,
+// 'Crypto Wash Trading', Management Science 2023 (not re-read; fact check 210). No practice (no candle tour is built: practice tour pending), so no Try it.
+
+const BTC_MAR_2023_VOLUME: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2023-03-14',
+  bars: 14,
+  markers: [
+    { date: '2023-03-04', text: '0.36x usual', position: 'below' },
+    { date: '2023-03-13', text: '1.76x usual', position: 'above' },
+  ],
+  label:
+    'Bitcoin daily candles from 1 to 14 March 2023, a still day on 4 March and a 9.6% rise on 13 March.',
+  fallback: 'volumeBars',
+};
+
+const HAMMER_TWO_CROWDS: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2023-03-14',
+  bars: 14,
+  markers: [{ date: '2023-03-10', text: '3.07x usual', position: 'below' }],
+  beside: {
+    symbol: 'LINKUSDT',
+    category: 'spot',
+    end: '2025-03-04',
+    bars: 12,
+    markers: [{ date: '2025-02-28', text: '0.77x usual', position: 'below' }],
+    label: 'LINK daily candles from 21 February to 4 March 2025.',
+    fallback: 'volumeVsAverage',
+  },
+  label:
+    'Two daily charts: Bitcoin around 10 March 2023 and LINK around 28 February 2025, each with a hammer-shaped candle marked with its volume against its usual.',
+  fallback: 'volumeVsAverage',
+};
+
+const BTC_FEB_2026_VOLUME: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-02-09',
+  bars: 12,
+  markers: [
+    { date: '2026-02-05', text: '2.3x usual', position: 'above' },
+    { date: '2026-02-06', text: 'Next day', position: 'below' },
+  ],
+  label:
+    'Bitcoin daily candles from 29 January to 9 February 2026: a 14.0% fall on 5 February on a big crowd, then a 12.2% rise.',
+  fallback: 'volumeBars',
+};
+
+const lessonVolumeCheck: Lesson = {
+  id: 'lesson-volume-check',
+  number: 36,
+  title: 'Did the crowd show up?',
+  stage: 'Candle patterns',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'What you will learn',
+      art: 'peekVolume',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What volume is',
+        'How to tell high from low',
+        'How it goes with the size of a move',
+        'Why it is one exchange’s number',
+      ],
+    },
+    {
+      title: 'Same shape, a different crowd',
+      art: 'volumeBars',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      lines: [
+        {
+          speaker: 'tick',
+          text: 'Zoe found a hammer shape on Bitcoin and another on LINK. They look alike. Is one of them stronger?',
+        },
+        {
+          speaker: 'tock',
+          text: 'The shape shows where the price went. It does not show how many people were behind it.',
+        },
+        { speaker: 'tick', text: 'Can I see that?' },
+        {
+          speaker: 'tock',
+          text: 'Yes. Every candle also records how much traded. Here it is for Bitcoin, one bar a day.',
+        },
+      ],
+    },
+    {
+      title: 'Volume: how much traded',
+      art: 'volumeBars',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A candle holds prices: the open, high, low and close from Lesson 3. It also holds one amount: how much of the coin traded while the candle was open. That amount is its [[volume|volume]]. Here it is counted in the coin: the bar for 10 March 2023 is 11,758 BTC, on Bybit’s spot market. Lesson 19 showed volume by the hour. A daily candle adds up all 24 hours.',
+    },
+    {
+      title: 'The bar’s colour follows the candle',
+      art: 'volumeColour',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Charts that draw volume bars usually colour them like the candle: green if it closed at or above its open, red if below. The colour says nothing about who traded more. Every deal has a buyer and a seller (Lessons 12 and 13), so a red bar had as many coins bought as sold. The colour tells the candle’s direction. The height tells how much traded.',
+    },
+    {
+      title: 'What does a tall green bar say?',
+      quiz: {
+        question: 'A volume bar is tall and green. What does that tell you?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'More coins were bought than sold that day',
+          'A lot traded, and the candle closed at or above its open',
+          'The price will keep rising tomorrow',
+          'Sellers stayed away that day',
+        ],
+        correct: 1,
+        explain:
+          'Green copies the candle: it closed at or above its open. The height is how much traded. Every deal has a buyer and a seller, so as many coins were bought as sold, and no bar says what comes next.',
+      },
+    },
+    {
+      title: 'High compared with what?',
+      art: 'volumeVsAverage',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Is 800 a lot? For a small coin, maybe; for Bitcoin, no. Judge a candle against the same coin’s five days before. Its [[relative volume|relative-volume]] is its volume divided by their average: 1 is usual, 2 is twice usual.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a corner shop’s busy day: 200 customers is a crowd for a corner shop, a quiet hour for a mall. Where it stops matching: a shop’s usual stays steady; a coin’s can shift.',
+      },
+    },
+    {
+      title: 'Math: how many times its usual',
+      art: 'volumeUsual',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Back to the hammer of 10 March 2023 (Lesson 34). It traded 11,758.19 BTC. Was that a crowd? Divide it by the five days before it, 5 to 9 March. Five days is our simple choice; traders also use longer spans.',
+      math: {
+        who: 'tock',
+        steps: [
+          {
+            label: 'Five days, rounded',
+            sum: '1,524 + 2,123 + 3,735 + 3,946 + 7,793 ≈ 19,120',
+          },
+          { label: 'Divide by five', sum: '19,120 ÷ 5 = 3,824' },
+          { label: 'Day divided by usual', sum: '11,758 ÷ 3,824 ≈ 3.07' },
+        ],
+        answer: 'About **3 times** its recent usual: a crowd (here, 1.5 times or more).',
+      },
+    },
+    {
+      title: 'Which candle had a crowd behind it?',
+      quiz: {
+        question:
+          'Two days of the made-up coin SunCoin both had a body of 1%. Day A traded 2.1 times its usual volume. Day B traded 0.4 times its usual. Which had a crowd behind it?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'Day B, because 0.4 means more people',
+          'Neither: volume cannot be compared between days',
+          'Day A: 2.1 times its usual is a crowd',
+          'Both, because any day with a body has a crowd',
+        ],
+        correct: 2,
+        explain:
+          'Relative volume is a day against the coin’s own usual. Day A traded more than twice its usual, a real crowd. Day B traded less than half, a thin one. The bodies were the same size, so only the volume tells them apart.',
+      },
+    },
+    {
+      title: 'Big moves bring a crowd',
+      chart: BTC_MAR_2023_VOLUME,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'On 4 March 2023 Bitcoin’s candle barely moved, and about 1,331 BTC traded: 0.36 times its usual. On 13 March it rose 9.6%, on about 14,317 BTC: 1.76 times its usual. We checked Bitcoin, Solana and LINK since January 2022: on the days with the biggest moves, the top tenth, volume averaged about 1.6 to 1.8 times its usual. On the other nine in ten, about 1.0.',
+    },
+    {
+      title: 'Two hammers, two crowds',
+      chart: HAMMER_TWO_CROWDS,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Two hammer shapes. Bitcoin’s, from Lesson 34, was on 10 March 2023 and traded about 3.1 times its usual volume. LINK’s, on 28 February 2025, traded about 0.8 times. Compare only that figure: the two coins’ amounts cannot be compared. Hindsight, as in Lesson 15: three days later Bitcoin’s close was 19.6% higher and LINK’s 2.5% lower. Two cases cannot show whether volume matters. The count comes soon.',
+    },
+    {
+      title: 'Match: reading to meaning',
+      quiz: {
+        format: 'match',
+        question: 'Match each reading to what it means.',
+        presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+        pairs: [
+          {
+            term: 'A tall bar on a candle that moved a lot',
+            meaning: 'A crowd, as big moves usually bring',
+          },
+          {
+            term: 'A tiny bar on a day that barely moved',
+            meaning: 'A quiet day for a still market',
+          },
+          { term: 'A green bar', meaning: 'The candle closed at or above its open' },
+          { term: 'A candle at 0.4 times its usual', meaning: 'Less than half its normal crowd' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A big move usually comes with a crowd, and a still day with a thin one. Green only copies the candle. 0.4 times its usual means a crowd under half its normal size.',
+      },
+    },
+    {
+      title: 'A busy day is not a verdict',
+      chart: BTC_FEB_2026_VOLUME,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'On 5 February 2026 Bitcoin fell 14.0%, from 73,158.60 to 62,899.00, on about 33,557 BTC: 2.3 times its usual. A big crowd, then a big drop. The next day it closed 12.2% higher, at 70,561.80. We name no cause. A big crowd says many traded. It does not say which way the price goes next.',
+    },
+    {
+      title: 'We counted',
+      art: 'countBarsVolume',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'In Lesson 35 we found 101 bullish (leaning up) engulfings. With a crowd (1.5 times usual or more), 10 of 17 closed higher the next day (59%); under 1 times, 31 of 60 (52%); 24 sat between. Bearish: 5 of 15 lower (33%) with a crowd, 23 of 54 (43%) without. Luck gives gaps this size; volume did not sort good signals from bad. A pattern still marks a place to look, then wait, set a stop, size small.',
+    },
+    {
+      title: 'Before you trust a shape',
+      quiz: {
+        format: 'pick',
+        question:
+          'Zoe sees a candle shape she likes. Which three things are fair to look at before leaning on it? Pick three.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        tiles: [
+          { label: 'How many people tweeted about it', icon: 'people', right: false },
+          {
+            label: 'Where it sits: after a run or in the middle of nowhere',
+            icon: 'road',
+            right: true,
+          },
+          { label: 'The colour of the volume bar', icon: 'eye', right: false },
+          { label: 'Did the candle close yet?', icon: 'calendar', right: true },
+          { label: 'Its volume against the coin’s usual', icon: 'pie', right: true },
+          { label: 'Whether the coin has a logo', icon: 'image', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Where a shape sits, whether it has closed and how its volume compares are real facts about the candle. The bar’s colour only copies the candle, a logo is decoration, and a tweet count is noise. Even the three right ones are inputs, not a verdict: our count found that volume did not sort the results.',
+      },
+    },
+    {
+      title: 'Whose volume is it?',
+      art: 'venueBars',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Volume is counted on one exchange. Bybit’s candles show trades made on Bybit, not on every exchange where the coin trades, so the same coin has a different volume on each. Volume figures can also be unreliable, so a number from an unknown place deserves doubt. Compare a coin’s volume with its own usual, on the same exchange.',
+    },
+    {
+      title: 'Where to look here',
+      art: 'symbolBarStat',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'This chart draws no volume bars, so volume is a number to read, not a picture. On a wide screen, the bar above the chart shows Volume (base): the total traded in the candles loaded, counted in the coin. It changes with the time frame (Lesson 26). It is one sum for many candles, not one candle’s volume. On a phone the bar is hidden, so keep the idea: compare a day with its own usual.',
+    },
+  ],
+  // Your call, after the last card: a hammer on a quiet day
+  momentAfter: 15,
+  moment: {
+    context:
+      'Zoe sees a hammer shape on LINK after a fall. Its volume is only 0.8 times its usual. The hammers with a big crowd felt safer to her.',
+    question: 'What does she do?',
+    presenter: { who: 'tick', mood: 'thinking' },
+    options: [
+      'Wait for a close above the hammer’s high and size from the stop, as with any hammer',
+      'Act as if it had a big crowd and buy now',
+      'Ignore volume from now on, whatever it shows',
+    ],
+    correct: 0,
+    explain:
+      'A hammer still needs a close above its high and a stop, with a crowd or without (Lesson 34). Thin volume is one more fact, not a verdict. Our count of engulfings did not show that crowded ones win, so she does not buy early and she does not throw the fact away.',
+  },
+  checks: [],
+  notePrompt: 'In your own words: why is a busy candle not a promise?',
+  canDo: [],
+  recap: {
+    title: 'Did the crowd show up?',
+    points: [
+      { text: 'Volume is how much traded in a candle.' },
+      { text: 'Judge it against the coin’s own usual.' },
+      { text: 'Big moves bring a crowd, up or down.' },
+      { text: 'It is one exchange’s number, and one input.' },
+    ],
+    highlight: {
+      text: 'You can now read a candle’s volume against its usual and say what it does and does not tell you. Next up: the Candle patterns checkpoint.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -8847,6 +10070,10 @@ export const LESSONS: readonly Lesson[] = [
   lessonReadCandle,
   lessonSwingsTrends,
   lessonReadChart,
+  lessonDojiPause,
+  lessonHammerStar,
+  lessonEngulfing,
+  lessonVolumeCheck,
 ];
 
 export function getLesson(id: LessonId): Lesson {

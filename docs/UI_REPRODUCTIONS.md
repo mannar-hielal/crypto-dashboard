@@ -1790,8 +1790,152 @@ No practice trade (no offer). Since 2026-12-21.
    2, 4 and 6) → **Your call: the cheap-looking fall** → "Wait for a sign, and write the stop before any buy"; the chart plays on to 6
    February. The summary ("Next up: the chapter checkpoint") and the one-line note sheet. No "Try it" screen.
 6. Phone (390 px): no sideways scroll; the pictures sit inside the picture box, the charts fit the card, and a finger can draw the line.
-7. Signed out, the landing page's path walk → Expect the ninth row's card "Chapter 9 · 4 of 5 done" with one locked stop; the FAQ says
-   "Thirty-two lessons in nine chapters".
+7. Signed out, the landing page's path walk → Expect the ninth row's card "Chapter 9 · 4 of 5 done" with one locked stop; the FAQ said
+   "Thirty-two lessons in nine chapters" (it says "Thirty-three lessons in ten chapters" since Lesson 33, "Thirty-four" since Lesson 34, "Thirty-five" since Lesson 35).
+
+### Learning path — Chapter 10, Lesson 33 "When a candle stands still" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 9's checkpoints passed, on
+`http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade (practice tour pending). Since 2026-12-21.
+
+1. Open the map → Expect chapter 10 "Candle patterns" (purple) with Lesson 33 open and four "coming soon" titles ("Long tails at a
+   turn", "Two candles, one story", "Did the crowd show up?", "Checkpoint: candle patterns"). [learn.card.start] Lesson 33 → Expect
+   screen 1 of 15, **What you will learn**: a path of four stops (Small/body, Doji/shapes, Place/matters, Wait/for close) and the four
+   lines "What a small body says about a day" to "Why you wait for the candle to close".
+2. **A busy day that went nowhere** (a real Bitcoin chart, 14 to 27 January 2025, the 23 January candle marked "Zoe's candle") →
+   **Small body: nobody got their way** (_indecision_ tappable; "the body is only 3.5% of the range") → **Analogy: a rope that went
+   nowhere** (a rope, a flag in the middle, arrows "far this way" and "far that way").
+3. **Read the numbers** → pick "Price went far both ways and ended near its start" → "Right." and the Why ("about 4% of it"); any other
+   option → "Not quite." and **Try again**.
+4. **The doji** (_doji_ tappable; three drawn shapes: plus, T, flipped T) → **Two odd shapes, two real days** (two charts side by side:
+   Bitcoin to 3 March 2025 with "Long line below" on 28 February, Chainlink to 17 April 2025 with "Long line above" on 14 April).
+5. **What did the long line below report?** (the Bitcoin chart again) → "Price traded far lower during the day, then came back by the
+   close" → "Right." ("6,088.73 above the low, about 88%").
+6. **Match: shape to story** → tap a shape then a story, four times → each pair shows ✓ or ✕, then "Right." or "Not quite." and the Why; **Try again** after a wrong one.
+7. **A shape counts once it has closed** (_closes_ tappable; one candle at 06:00, 14:00 and 24:00) → **The same shape in two places**
+   (two Bitcoin charts: "23 Jan" and "28 Feb"; "0.4% lower", "a fall of 12.2% in five days").
+8. **Your call: the day is half over** → "Wait for the 00:00 UTC close, then read it" → "Right." and the Why ("a clue, just not a
+   promise") → **Pick 2: true of a doji** (the right two are "Open and close are about equal" and "It says nothing sure about what
+   comes next") → the summary ("Next up: Lesson 34") and the one-line note sheet. No "Try it" screen.
+9. Phone (390 px): no sideways scroll; the pictures sit inside the picture box, the two side-by-side charts fit the card and their
+   marker labels are not clipped.
+10. Signed out, the landing page's path walk → Expect a tenth row, "Chapter 10 · 1 of 5 done", one built stop and four locked ones; the
+    FAQ says "Thirty-three lessons in ten chapters" (since Lesson 34: "Chapter 10 · 2 of 5 done" and "Thirty-four lessons in ten chapters"; since Lesson 35: "3 of 5" and "Thirty-five").
+
+### Learning path — Chapter 10, Lesson 34 "Long tails at a turn" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 9's checkpoints passed and Lesson 33 done, on
+`http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade (practice tour pending). Since 2026-12-21.
+
+1. Open the map → Expect chapter 10 "Candle patterns" with Lessons 33 and 34 open and three "coming soon" titles ("Two candles, one
+   story", "Did the crowd show up?", "Checkpoint: candle patterns"). [learn.card.start] Lesson 34 → Expect screen 1 of 19, **What you
+   will learn**: a path of four stops (Hammer / star, Place / matters, Wait / for next, Stop / beyond) and the four lines "The hammer
+   and the shooting star" to "Where a stop goes".
+2. **A fall, then a candle with a long tail below** (a real Bitcoin chart, 6 to 15 June 2022, the 15 June candle marked "Today", nothing
+   after it; four chat lines, "down 26.4% in five days") → **The hammer: shape and place** (_hammer_ tappable; three falling candles and
+   a hammer, labelled "little or no wick above", "small body", "lower wick at least 2x the body").
+3. **Which one is the hammer?** (three drawn candles A, B, C) → the third option ("C: open 50.00, high 50.30, low 44.00, close 49.00") →
+   "Right." and the Why ("five times the body"); any other option → "Not quite." and **Try again**.
+4. **Math: is the tail long enough?** (the 10 March 2023 chart, "Hammer" below 10 March; three steps: 215.41, 595.39, 2.76; ends
+   "about 2.8 times the body") → **The story in one candle** (the same chart; "price went down to 19,555.00, then came back up to close
+   at 20,150.39").
+5. **The mirror: the shooting star** (_shooting star_ tappable; Bitcoin to 18 July 2025, "Shooting star" above 14 July, "a rise of
+   9.3% in five days") → **Match: shape and place to name** (four descriptions to Hammer, Shooting star, Doji, Neither; ✓ or ✕ for each
+   pair, then "Right." or "Not quite.").
+6. **Same shape, another place** (two small charts, "after falls" and "after rises", the same candle) → **Wait for the next candle**
+   (_confirmation_ tappable; a hammer, a dashed line "its high", the next candle closing above) → **Two hammers, two endings** (two
+   Bitcoin charts, 15 June 2022 and 10 March 2023, each with "Hammer" below its candle; "20,401.20", "22,804.62", "20,457.85",
+   "20,365.81").
+7. **Was it confirmed?** → "No: the close, 20,401.20, is under the high, 22,804.62" → "Right." ("a plan that waited for one would
+   not have bought") → **Where the stop goes** (a hammer, the confirming close and a stop line a little under the low; "19,500.00",
+   "957.85", "4.7%").
+8. **Before the count: a guess** → "8" → "Right." ("It was 8 of the 19") → **We counted** (four bars: hammers 42.1% and any day 49.3%
+   next close higher, stars 61.1% and any day 50.4% next close lower; the text says 42%, 61%, 49%, 50%).
+9. **Your call: a hammer on a coin you hold at a loss** → "Wait for a close above the hammer's high, with a stop in mind" →
+   "Right." and the Why ("a clue, not a sign") → **Put the steps in order** (drag and drop, five steps from "See the run of falls" to
+   "Work out the size from the stop distance") → the summary ("Next up: Lesson 35, two candles, one story") and the one-line note
+   sheet. No "Try it" screen.
+10. Phone (390 px): no sideways scroll; the pictures sit inside the picture box with every caption inside its frame, the two
+    side-by-side charts fit the card and their marker labels are not clipped.
+11. Signed out, the landing page's path walk → Expect the tenth row, "Chapter 10 · 2 of 5 done", two built stops and three locked
+    ones; the FAQ says "Thirty-four lessons in ten chapters".
+
+### Learning path — Chapter 10, Lesson 35 "Two candles, one story" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 9's checkpoints passed and Lessons 33 and 34 done, on
+`http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade (practice tour pending). Since 2026-12-21.
+
+1. Open the map → Expect chapter 10 "Candle patterns" with Lessons 33 to 35 open and two "coming soon" titles ("Did the crowd show
+   up?", "Checkpoint: candle patterns"). [learn.card.start] Lesson 35 → Expect screen 1 of 17, **What you will learn**: a path of
+   four stops (Two / candles, Body / covered, Wait / and plan, Not / a promise) and the four lines "What an engulfing pair is" to "Why
+   it is a clue, not a promise".
+2. **A small red day, then a big green one** (a real Bitcoin chart, 18 to 27 July 2022, nothing after 27 July and no markers; text
+   "Zoe, from Lesson 17, studies Bitcoin on 27 July 2022", two chat lines) → **The bullish engulfing** (_engulfing_ tappable; two
+   falling candles, a small red one and a green one covering it, labels "new close 101", "old open 100", "new open 96"; the wave
+   analogy "Think of it as a big wave washing over a small one").
+3. **Does it cover?** → "Pair A only" → "Right." and the Why ("Pair A closes at 101"); any other option → "Not quite." and **Try
+   again**.
+4. **The real one** (the Bitcoin chart to 31 July with "21,248" below 26 July and "22,950" above 27 July; "21,312.66", "22,950.43",
+   "8.2% under the close of 21 July") → **Math: how much bigger** (three steps: 64.44, 1,702.21, 26.4; ends "about 26 times the red
+   one").
+5. **The bearish engulfing** (Bitcoin to 30 August 2024, "64.2k" above 25 August and "62.8k" below 26 August; "64,153.50",
+   "62,834.75", "a rise of 8.8% in five days") → **Pick 3: what deserves attention** (the right three are "A clear run before it",
+   "The second body is much bigger than the first" and "The next close goes beyond it"; any other pick set → "Not quite." and **Try
+   again**).
+6. **Confirm, then place the stop** (_confirmation_ and _stop_ tappable; a pair, a dashed line "its high", the next close above it,
+   a stop line "stop, just under the pair's low") → **Math: a wide stop, a small size** (the Bitcoin chart with "23,846" above 28 July
+   and a dashed "Stop" line at 20,700; three steps: 3,145.75, 0.1319, 152; ends "About $152 of coin, not $2,000").
+7. **Put the steps in order** (drag and drop, five steps from "See the small candle and the covering candle after a clear run" to
+   "Size the trade from the stop distance") → **Two that did not follow through** (two Bitcoin charts side by side: 29 August 2022
+   with "20,293" and "19,812", 23 May 2025 with "107,313" and "107,763"; "19,811.52", "20,427.41", "107,763.10", "106,796.70").
+8. **What does the plan say on 30 August?** → "Do not buy: the close is under 20,427.41" → "Right." and the Why ("A rule decided
+   beforehand beats a feeling").
+9. **We counted, with a bigger sample** (four bars: bullish 51.5% and any day 49.3% next close higher, bearish 41.5% and any day
+   50.4% next close lower; the text says 51%, 42%, 49%, 50% and "to 19 December 2026") → **Your call: a clean engulfing, a far stop**
+   → "Size the trade from the stop distance, which gives a smaller position" → "Right." and the Why ("about $150") → the summary
+   ("Next up: Lesson 36, whether a crowd traded behind a candle") and the one-line note sheet. No "Try it" screen.
+10. Phone (390 px): no sideways scroll; the pictures sit inside the picture box with every caption inside its frame, the two
+    side-by-side charts fit the card and their marker labels are not clipped.
+11. Signed out, the landing page's path walk → Expect the tenth row, "Chapter 10 · 3 of 5 done", three built stops and two locked
+    ones; the FAQ says "Thirty-five lessons in ten chapters".
+
+### Learning path — Chapter 10, Lesson 36 "Did the crowd show up?" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 9's checkpoints passed and Lessons 33 to 35 done, on
+`http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade (practice tour pending). Since 2026-12-21.
+
+1. Open the map → Expect chapter 10 "Candle patterns" with Lessons 33 to 36 open and one "coming soon" title ("Checkpoint: candle
+   patterns"). [learn.card.start] Lesson 36 → Expect screen 1 of 19, **What you will learn**: a path of four stops (Volume / is crowd,
+   Compare / to usual, Moves / and crowd, One / exchange) and the four lines "What volume is" to "Why it is one exchange's number".
+2. **Same shape, a different crowd** (a four-line chat; twelve bars of Bitcoin's daily volume, 10 Mar ringed, caption "real numbers;
+   the app draws no bars") → **Volume: how much traded** (_volume_ tappable; "11,758 BTC", "Lesson 19 showed volume by the hour").
+3. **The bar's colour follows the candle** (two bars of one height, one green "up candle", one red "down candle") → **What does a tall
+   green bar say?** → "A lot traded, and the candle closed at or above its open" → "Right." and the Why ("Green copies the candle");
+   any other option → "Not quite." and **Try again**.
+4. **High compared with what?** (_relative volume_ tappable; 800 against 8,000, each "usual" dashed; the analogy "Think of it as a
+   corner shop's busy day") → **Math: how many times its usual** (the bars with the five days bracketed, "the five days: usual
+   3,824"; three steps: 19,120 (the five days rounded so the sum fits a phone), 3,824, 3.07; ends "About 3 times its recent usual: a crowd").
+5. **Which candle had a crowd behind it?** → "Day A: 2.1 times its usual is a crowd" → "Right." and the Why ("Day B traded less than
+   half").
+6. **Big moves bring a crowd** (Bitcoin to 14 March 2023, "0.36x usual" below 4 March and "1.76x usual" above 13 March; "1,331 BTC",
+   "9.6%", "about 1.6 to 1.8 times") → **Two hammers, two crowds** (two charts side by side, Bitcoin "3.07x usual" below 10 March and
+   LINK "0.77x usual" below 28 February; "19.6% higher", "2.5% lower").
+7. **Match: reading to meaning** (four pairs; any wrong pairing → "Not quite." and **Try again**) → **A busy day is not a verdict**
+   (Bitcoin to 9 February 2026, "2.3x usual" above 5 February and "Next day" below 6 February; "14.0%", "73,158.60", "62,899.00",
+   "70,561.80", "12.2%").
+8. **We counted** (four bars: crowd 58.8% and thin 51.7% next close higher, crowd 33.3% and thin 42.6% next close lower, two dashed
+   lines, "dashed: any day, 49.3% and 50.4%"; the text says 59%, 52%, 33% and 43%) → **Before you trust a shape** (Pick 3: the right
+   three are "Where it sits: after a run or in the middle of nowhere", "Did the candle close yet?" and "Its volume against the coin's
+   usual"; any other pick set → "Not quite." and **Try again**).
+9. **Whose volume is it?** (three made-up bars, Exchange A, B and C, "made up: each place counts its own") → **Where to look here**
+   (a drawn "Volume (base)" stat with "12,345" and an arrow from a row of candles; on a screen 1024 px or wider the real symbol bar
+   shows the same stat) → **Your call: a hammer on a quiet day** → "Wait for a close above the hammer's high and size from the stop,
+   as with any hammer" → "Right." and the Why ("Quiet volume is one more fact, not a verdict") → the summary ("Next up: the
+   Candle patterns checkpoint") and the one-line note sheet. No "Try it" screen.
+10. Phone (390 px): no sideways scroll; the pictures sit inside the picture box with every caption inside its frame, the two
+    side-by-side charts fit the card and their marker labels are not clipped.
+11. Signed out, the landing page's path walk → Expect the tenth row, "Chapter 10 · 4 of 5 done", four built stops and one locked one;
+    the FAQ says "Thirty-six lessons in ten chapters".
 
 ### Learning path — Chapter 9's checkpoint "Checkpoint: reading the chart" (no Part B rows yet)
 
@@ -1799,13 +1943,30 @@ No practice trade (no offer). Since 2026-12-21.
 `http://localhost:5173`. Since 2026-12-21.
 
 1. Open the map → Expect the crown **Checkpoint: reading the chart** after Lesson 32 in chapter 9, open to test out, and
-   "Chapter 9 · 4 of 5 done" (no stop is "coming soon" anywhere on the path).
+   "Chapter 9 · 4 of 5 done" (chapter 10's four unwritten stops are "coming soon" titles since 2026-12-21).
 2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try, and no chart.
 3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons
    29 to 32). [checkpoint.retry] starts again.
-4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "More chapters are on the way." (no chapter follows);
-   [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "…to revisit, and the next chapter is open." (chapter 10 opens
+   since 2026-12-21); [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
 5. Signed out, the landing page's path walk → Expect chapter 9 with its checkpoint as a built stop, no locked stop, and the card
-   ticked ("Chapter 9 · 5 of 5 done"); all nine cards ticked; the FAQ says "Thirty-two lessons in nine chapters" and "Each chapter
+   ticked ("Chapter 9 · 5 of 5 done"); the nine finished cards ticked, chapter 10's not; the FAQ says "Thirty-three lessons in ten
+   chapters" (since Lesson 34: "Thirty-four") and "The first nine chapters each end with a checkpoint".
+6. Phone (390 px): no sideways scroll.
+
+### Learning path — Chapter 10's checkpoint "Checkpoint: candle patterns" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 9's checkpoints passed and Lessons 33 to 36 done, on
+`http://localhost:5173`. Since 2026-12-21.
+
+1. Open the map → Expect the crown **Checkpoint: candle patterns** after Lesson 36 in chapter 10, open to test out, and no "coming
+   soon" title anywhere on the path.
+2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try, and no chart.
+3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons
+   33 to 36). [checkpoint.retry] starts again.
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with no "next chapter is open" line (none is written after it);
+   [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
+5. Signed out, the landing page's path walk → Expect chapter 10 with its checkpoint as a built stop, no locked stop, and the card
+   ticked ("Chapter 10 · 5 of 5 done"); all ten cards ticked; the FAQ says "Thirty-six lessons in ten chapters" and "Each chapter
    ends with a checkpoint".
 6. Phone (390 px): no sideways scroll.

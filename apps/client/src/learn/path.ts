@@ -212,6 +212,24 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'checkpoint', id: 'checkpoint-ch9', access: FREE },
     ],
   },
+  {
+    // Chapter 10 (outline notes 123, 2026-12-21): our own title, purple again (the tones cycle after chapter
+    // 9's amber, as chapter 7's purple followed chapter 6's amber). Built lesson by lesson; its checkpoint
+    // closes it (2026-12-21)
+    id: 'ch10',
+    number: 10,
+    title: 'Candle patterns',
+    tone: 'purple',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-doji-pause', access: FREE },
+      { kind: 'lesson', id: 'lesson-hammer-star', access: FREE },
+      { kind: 'lesson', id: 'lesson-engulfing', access: FREE },
+      { kind: 'lesson', id: 'lesson-volume-check', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch10', access: FREE },
+    ],
+  },
 ];
 
 /**
