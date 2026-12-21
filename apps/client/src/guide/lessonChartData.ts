@@ -4,6 +4,7 @@
  * the learner answers. No React, no chart library, so the tests need neither.
  */
 
+import { simpleMovingAverage } from '@/lib/indicators/primitives/moving-average-calculation';
 import type { ChartMarker, ChartScene } from './lessons';
 
 export interface LessonBar {
@@ -61,4 +62,46 @@ export function pricePrecision(top: number): number {
   if (top >= 1000) return 0;
   if (top >= 1 || top <= 0) return 2;
   return Math.min(8, Math.ceil(-Math.log10(top)) + 3);
+}
+
+/** The most moving-average lines one scene draws (Lesson 49 draws two, Lesson 50's first scene three) */
+export const MAX_SCENE_LINES = 3;
+
+/** One moving-average line, ready to draw: a point for each shown candle that has a full window */
+export interface SceneLine {
+  label: string;
+  points: { time: number; value: number }[];
+}
+
+/**
+ * The scene's moving-average lines from candles that begin `length - 1` days before its first bar
+ * (Lesson 49): each is the app's own `simpleMovingAverage` of the closes, with only the last
+ * `scene.bars` days kept. A day with fewer than `length` candles behind it has no point, as in the
+ * Indicators menu.
+ */
+export function sceneLines(
+  scene: ChartScene,
+  candles: { timestamp: number; close: number }[]
+): SceneLine[] {
+  const closes = candles.map((c) => c.close);
+  const first = Math.max(0, candles.length - scene.bars);
+  return (scene.lines ?? []).slice(0, MAX_SCENE_LINES).map((line) => {
+    const values = simpleMovingAverage(closes, line.length);
+    const points: SceneLine['points'] = [];
+    for (let i = first; i < candles.length; i++) {
+      const value = values[i];
+      if (value !== undefined)
+        points.push({ time: Math.floor(candles[i].timestamp / 1000), value });
+    }
+    return { label: line.label, points };
+  });
+}
+
+/** How many candles a scene's lines need: its bars and the longest line's window before them */
+export function sceneLineCandles(scene: ChartScene): number {
+  const longest = Math.max(
+    1,
+    ...(scene.lines ?? []).slice(0, MAX_SCENE_LINES).map((l) => l.length)
+  );
+  return Math.min(1000, scene.bars + longest - 1);
 }

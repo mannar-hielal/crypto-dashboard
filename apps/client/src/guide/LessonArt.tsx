@@ -69,10 +69,12 @@ import {
   Stack,
   Storefront,
   Swap,
+  Gauge,
   Target,
   Ticket,
   Tray,
   TrendDown,
+  TrendUp,
   Usb,
   User,
   UsersThree,
@@ -9908,6 +9910,945 @@ function CloudFaces() {
   );
 }
 
+// ─── Lesson 49 (chapter 14, 2026-12-22): lines worked out from the chart ───
+// Made-up shapes only (the real line is on the chart cards). Candle colours are the candle's own; the line, the
+// tags and the captions are amber, white or grey, never green or red (they are not a profit or a loss).
+
+const PeekIndicators = peek([
+  { Icon: ChartLineUp, line1: 'Lines', line2: 'from math' },
+  { Icon: Stack, line1: 'Averages', line2: 'of closes' },
+  { Icon: Ruler, line1: 'Crosses', line2: 'counted' },
+  { Icon: Prohibit, line1: 'Not a', line2: 'forecast' },
+]);
+
+/** Candles feed a small sum box, which draws one line: same candles and settings, same line for everyone */
+function FromCandles() {
+  const sy = scaleTo(94, 106, 30, 104);
+  const run: CandleShape[] = [
+    { open: 99, close: 101, high: 101.6, low: 98.6 },
+    { open: 101, close: 99.6, high: 101.4, low: 99 },
+    { open: 99.6, close: 102.4, high: 102.8, low: 99.2 },
+    { open: 102.4, close: 101.2, high: 103, low: 100.8 },
+    { open: 101.2, close: 104, high: 104.4, low: 101 },
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {run.map((c, i) => (
+        <Ohlc key={i} c={c} cx={110 + i * 17} w={10} sy={sy} />
+      ))}
+      <PathArrow
+        points={[
+          [188, 67],
+          [206, 67],
+        ]}
+        className={styles.muted}
+      />
+      <rect x="208" y="48" width="36" height="38" rx="6" className={styles.panel} />
+      <text x="226" y="73" textAnchor="middle" className={`${styles.bigNumber} ${styles.amber}`}>
+        sum
+      </text>
+      <PathArrow
+        points={[
+          [246, 67],
+          [262, 67],
+        ]}
+        className={styles.muted}
+      />
+      <path
+        d="M264 82 Q276 62 288 70 T308 50"
+        className={`${styles.stroke} ${styles.amber}`}
+        strokeWidth="3"
+      />
+      <Say x={204} y={124} tone="muted">
+        candles in, one line out
+      </Say>
+      <Say x={204} y={146} tone="amber">
+        same candles, same settings, same line
+      </Say>
+    </>
+  );
+}
+
+/** A strip of 20 closes sliding one place: the oldest leaves at the left, the newest enters at the right */
+function WindowSlide() {
+  const left = 102;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={26} tone="muted">
+        the last 20 closes
+      </Say>
+      {Array.from({ length: 20 }, (_, i) => {
+        const x = left + i * 10;
+        const tone = i === 0 ? styles.muted : i === 19 ? styles.amber : styles.white;
+        return (
+          <rect
+            key={i}
+            x={x}
+            y="40"
+            width="8"
+            height="26"
+            rx="2"
+            className={`${styles.body} ${tone}`}
+            opacity={i === 0 ? 0.45 : 1}
+          />
+        );
+      })}
+      <Say x={left + 4} y={82} tone="muted" anchor="start">
+        oldest out
+      </Say>
+      <Say x={left + 184} y={82} tone="amber">
+        newest in
+      </Say>
+      <PathArrow
+        points={[
+          [122, 96],
+          [292, 96],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={204} y={118} tone="white">
+        add the 20, divide by 20
+      </Say>
+      <Say x={204} y={146} tone="amber">
+        one place a day: the line moves
+      </Say>
+    </>
+  );
+}
+
+/** Jagged daily temperatures with one smooth curve through them: the season, not tomorrow's weather */
+function SeasonLine() {
+  const xs = Array.from({ length: 15 }, (_, i) => 108 + i * 14);
+  const smooth = (x: number) => 92 - ((x - 108) / 196) * 34 + Math.sin((x - 108) / 38) * 5;
+  const jitter = [9, -12, 6, -7, 13, -9, 8, -14, 7, -6, 12, -10, 5, -11, 9];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={26} tone="muted">
+        daily temperature
+      </Say>
+      {xs.map((x, i) => (
+        <circle
+          key={x}
+          cx={x}
+          cy={smooth(x) + jitter[i]}
+          r="3"
+          className={`${styles.body} ${styles.muted}`}
+        />
+      ))}
+      <path
+        d={xs.map((x, i) => `${i ? 'L' : 'M'}${x} ${smooth(x)}`).join(' ')}
+        className={`${styles.stroke} ${styles.amber}`}
+      />
+      <Say x={286} y={smooth(300) - 22} tone="amber">
+        season
+      </Say>
+      <Say x={204} y={146} tone="amber">
+        the season, not tomorrow’s weather
+      </Say>
+    </>
+  );
+}
+
+/** The four jobs of an indicator, in a row; this lesson's lines are the first */
+function IndicatorKinds() {
+  const jobs = [
+    { Icon: TrendUp, name: 'Trend', ask: 'which way?' },
+    { Icon: Gauge, name: 'Momentum', ask: 'how fast?' },
+    { Icon: Coins, name: 'Volume', ask: 'how many?' },
+    { Icon: ArrowsLeftRight, name: 'Volatility', ask: 'how wide?' },
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {jobs.map(({ Icon, name, ask }, i) => {
+        const cx = 124 + i * 56;
+        return (
+          <g key={name}>
+            <circle
+              cx={cx}
+              cy="58"
+              r="22"
+              className={`${styles.stroke} ${i === 0 ? styles.amber : styles.muted}`}
+              strokeWidth="1.5"
+            />
+            <Icon
+              weight={DUO}
+              x={cx - 13}
+              y={45}
+              size={26}
+              className={i === 0 ? styles.amber : styles.white}
+            />
+            <Say x={cx} y={102} tone="white">
+              {name}
+            </Say>
+            <Say x={cx} y={i % 2 ? 128 : 116} tone="muted">
+              {ask}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={147} tone="amber">
+        this lesson’s lines: trend
+      </Say>
+    </>
+  );
+}
+
+/** Our count: how often the price was higher 10 days later, after a cross up, a cross down, and on any day */
+function CountBarsCross() {
+  const base = 112;
+  const k = 1.1;
+  const bars: [number, number, string, string, boolean][] = [
+    [146, 53.8, 'Cross up', '28 of 52', true],
+    [204, 57.7, 'Cross down', '30 of 52', true],
+    [268, 51.4, 'Any day', '1,010 of 1,966', false],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        price higher 10 days later
+      </Say>
+      <line
+        x1="104"
+        x2="304"
+        y1={base - 50 * k}
+        y2={base - 50 * k}
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+        strokeWidth="1"
+      />
+      <Say x={100} y={base - 50 * k + 11} tone="white" anchor="start">
+        50%
+      </Say>
+      {bars.map(([cx, pct, name, count, ours]) => (
+        <g key={name}>
+          <rect
+            x={cx - 20}
+            y={base - pct * k}
+            width="40"
+            height={pct * k}
+            rx="2"
+            className={`${styles.body} ${ours ? styles.amber : styles.muted}`}
+          />
+          <Say x={cx} y={base - pct * k - 5} tone="white">
+            {`${pct}%`}
+          </Say>
+          <Say x={cx} y={base + 12} tone="white">
+            {name}
+          </Say>
+          <Say x={cx} y={base + 24} tone="muted">
+            {count}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={150} tone="amber">
+        our count, overlapping days
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 50 (chapter 14, 2026-12-22): early, late or noisy ───
+// Made-up shapes and the lesson's own counted figures (Bitcoin spot daily candles, our count). Amber, white or
+// grey for lines and tags, never green or red (they are not a profit or a loss).
+
+const PeekEarlyLate = peek([
+  { Icon: Clock, line1: 'Always', line2: 'late' },
+  { Icon: ArrowsLeftRight, line1: 'Short', line2: 'or long' },
+  { Icon: Waves, line1: 'Noisy', line2: 'or slow' },
+  { Icon: Target, line1: 'Fit your', line2: 'plan' },
+]);
+
+/** One made-up price path, a smooth line trailing behind it, and a dashed line a little ahead that zigzags */
+function EarlyLate() {
+  const xs = Array.from({ length: 13 }, (_, i) => 108 + i * 16);
+  const price = [90, 84, 92, 78, 70, 76, 60, 52, 58, 44, 36, 42, 30];
+  const lag = price.map((_, i) => {
+    const from = Math.max(0, i - 3);
+    const part = price.slice(from, i + 1);
+    return part.reduce((a, b) => a + b, 0) / part.length;
+  });
+  const path = (ys: number[], dx = 0, wiggle = 0) =>
+    ys.map((y, i) => `${i ? 'L' : 'M'}${xs[i] + dx} ${y + (i % 2 ? wiggle : -wiggle)}`).join(' ');
+  // Where the price first reaches height 52 and where the smooth line does: the gap is the lateness
+  const reach = (ys: number[]) => {
+    const i = ys.findIndex((y) => y <= 52);
+    if (i < 1) return xs[xs.length - 1];
+    return xs[i - 1] + ((ys[i - 1] - 52) / (ys[i - 1] - ys[i])) * 16;
+  };
+  const xp = reach(price);
+  const xl = reach(lag);
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <path d={path(price)} className={`${styles.stroke} ${styles.white}`} />
+      <path d={path(lag)} className={`${styles.stroke} ${styles.amber}`} strokeWidth="3" />
+      <path
+        d={path(price, -8, 4)}
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+        strokeWidth="1.5"
+      />
+      <PathArrow
+        points={[
+          [xp, 52],
+          [xl - 2, 52],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={(xp + xl) / 2} y={44} tone="amber">
+        late
+      </Say>
+      <line x1="100" x2="114" y1="124" y2="124" className={`${styles.stroke} ${styles.white}`} />
+      <Say x={118} y={127} tone="white" anchor="start">
+        price
+      </Say>
+      <line x1="156" x2="170" y1="124" y2="124" className={`${styles.stroke} ${styles.amber}`} />
+      <Say x={174} y={127} tone="amber" anchor="start">
+        lagging line: late
+      </Say>
+      <line
+        x1="100"
+        x2="114"
+        y1="140"
+        y2="140"
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+      />
+      <Say x={118} y={143} tone="muted" anchor="start">
+        leading line: more false alarms
+      </Say>
+    </>
+  );
+}
+
+/** A little vane that swings at every gust beside a heavy windmill that turns late and steadily */
+function WindVanes() {
+  const blade = (angle: number) => (
+    <rect
+      key={angle}
+      x="246"
+      y="38"
+      width="8"
+      height="38"
+      rx="2"
+      transform={`rotate(${angle} 250 76)`}
+      className={`${styles.body} ${styles.white}`}
+    />
+  );
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <line x1="150" x2="150" y1="62" y2="116" className={`${styles.stroke} ${styles.muted}`} />
+      <polygon points="132,62 168,54 168,70" className={`${styles.body} ${styles.amber}`} />
+      <PathArrow
+        points={[
+          [128, 46],
+          [172, 46],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={150} y={132} tone="amber">
+        5
+      </Say>
+      <polygon
+        points="244,116 256,116 254,76 246,76"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      {[0, 90, 180, 270].map(blade)}
+      <circle cx="250" cy="76" r="5" className={`${styles.body} ${styles.amber}`} />
+      <Say x={250} y={132} tone="amber">
+        50
+      </Say>
+      <Say x={150} y={20} tone="muted">
+        swings at every gust
+      </Say>
+      <Say x={262} y={20} tone="muted">
+        turns late, steadily
+      </Say>
+      <Say x={204} y={150} tone="white">
+        a line’s length is its weight
+      </Say>
+    </>
+  );
+}
+
+/** How much each close counts: five bars of 0.2, twenty of 0.05, and an EMA sloping from 0.095 to 0.014 */
+function WeightBars() {
+  const k = 2 / 21;
+  const ema = Array.from({ length: 20 }, (_, i) => k * (1 - k) ** (19 - i));
+  const rows: { name: string; note: string; base: number; weights: number[]; gap: number }[] = [
+    { name: '5-day line', note: '0.2 each', base: 52, weights: Array(5).fill(0.2), gap: 24 },
+    { name: '20-day line', note: '0.05 each', base: 96, weights: Array(20).fill(0.05), gap: 6 },
+    { name: '20-day EMA', note: '0.095 to 0.014', base: 140, weights: ema, gap: 6 },
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={21} tone="muted">
+        how much each close counts
+      </Say>
+      {rows.map((r, row) => (
+        <g key={r.name}>
+          <Say x={100} y={r.base - 12} tone="white" anchor="start">
+            {r.name}
+          </Say>
+          <Say x={100} y={r.base} tone="amber" anchor="start">
+            {r.note}
+          </Say>
+          {r.weights.map((w, i) => (
+            <rect
+              key={i}
+              x={182 + i * r.gap}
+              y={r.base - w * 120}
+              width={r.gap * 0.75}
+              height={w * 120}
+              rx="1"
+              className={`${styles.body} ${row === 2 ? styles.amber : styles.white}`}
+            />
+          ))}
+        </g>
+      ))}
+      <Say x={250} y={151} tone="muted">
+        newest on the right
+      </Say>
+    </>
+  );
+}
+
+/** Days to the first close back above each line after a major low, and the share of the climb already gone */
+function LagBars() {
+  const rows = [
+    { name: '5-day line', days: 2, gone: 28, tone: styles.amber },
+    { name: '20-day line', days: 7, gone: 40, tone: styles.white },
+    { name: '50-day line', days: 11, gone: 45, tone: styles.muted },
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {rows.map((r, i) => {
+        const y = 22 + i * 38;
+        return (
+          <g key={r.name}>
+            <Say x={100} y={y + 10} tone="white" anchor="start">
+              {r.name}
+            </Say>
+            <rect
+              x="170"
+              y={y}
+              width={r.days * 11}
+              height="14"
+              rx="2"
+              className={`${styles.body} ${r.tone}`}
+            />
+            <Say x={100} y={y + 27} tone="muted" anchor="start">
+              {`${r.days} days, ${r.gone}% of the climb gone`}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={146} tone="amber">
+        Bitcoin, about 30 lows, hindsight
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 51 (chapter 14, 2026-12-22): price and the crowd, together ───
+// Real figures are Bybit spot daily candles (v5 kline, re-fetched 2026-12-22); the shapes are drawn from them, because
+// the chart draws no volume bars. Lines, tags and captions are amber, white or grey, never green or red (they are not
+// a profit or a loss).
+
+const PeekPriceVolume = peek([
+  { Icon: ChartLineUp, line1: 'Price', line2: 'lines' },
+  { Icon: Coins, line1: 'Crowd', line2: 'lines' },
+  { Icon: Stack, line1: 'Running', line2: 'total' },
+  { Icon: ArrowsLeftRight, line1: 'Agree', line2: 'or not' },
+]);
+
+/** Bitcoin's closes, 8 April to 10 May 2026, and the coins traded each day (rounded) */
+const CLIMB_CLOSES = [
+  71073, 71789, 72955, 73048, 70743, 74416, 74144, 74813, 75149, 77060, 75693, 73803, 75833, 76331,
+  78182, 78259, 77440, 77623, 78663, 77372, 76338, 75782, 76338, 78231, 78690, 78570, 79861, 80912,
+  81435, 80012, 80196, 80668, 82216,
+];
+const CLIMB_VOLUMES = [
+  13188, 12864, 12022, 5617, 7549, 15081, 15175, 11771, 17282, 15400, 6322, 9882, 13937, 13259,
+  12615, 11087, 9206, 2862, 5743, 10958, 9223, 10196, 6527, 8399, 3119, 4529, 11030, 7011, 7991,
+  8293, 7634, 3382, 6316,
+];
+
+/** A line through a series, scaled to a box: the lowest value at the bottom, the highest at the top */
+function seriesPath(
+  values: readonly number[],
+  x0: number,
+  x1: number,
+  top: number,
+  bottom: number
+) {
+  const lo = Math.min(...values);
+  const hi = Math.max(...values);
+  const y = scaleTo(lo, hi, top, bottom);
+  return values
+    .map((v, i) => `${i ? 'L' : 'M'}${x0 + (i / (values.length - 1)) * (x1 - x0)} ${y(v)}`)
+    .join(' ');
+}
+
+/** Up 16% on a thinner crowd: the closes as a line, a volume bar a day, and the two weeks' averages dashed */
+function ClimbVolume() {
+  const x0 = 102;
+  const step = 6.5;
+  const base = 124;
+  const sy = (v: number) => (v / 17282) * 32;
+  const mean = (from: number, to: number) =>
+    CLIMB_VOLUMES.slice(from, to + 1).reduce((a, b) => a + b, 0) / (to - from + 1);
+  const weeks: [number, number][] = [
+    [1, 7],
+    [26, 32],
+  ];
+  const inWeek = (i: number) => weeks.some(([a, b]) => i >= a && i <= b);
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        closes 70,743 to 82,216
+      </Say>
+      <path
+        d={seriesPath(CLIMB_CLOSES, x0 + 2, x0 + 32 * step + 2, 30, 66)}
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      {CLIMB_VOLUMES.map((v, i) => (
+        <rect
+          key={i}
+          x={x0 + i * step}
+          y={base - sy(v)}
+          width="4"
+          height={sy(v)}
+          rx="1"
+          className={`${styles.body} ${inWeek(i) ? styles.white : styles.muted}`}
+        />
+      ))}
+      {weeks.map(([a, b]) => (
+        <line
+          key={a}
+          x1={x0 + a * step - 2}
+          x2={x0 + b * step + 6}
+          y1={base - sy(mean(a, b))}
+          y2={base - sy(mean(a, b))}
+          className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+          strokeWidth="2"
+        />
+      ))}
+      <Say x={x0 + 4 * step + 6} y={84} tone="amber">
+        avg 11,440
+      </Say>
+      <Say x={x0 + 29 * step - 4} y={84} tone="amber">
+        avg 7,380
+      </Say>
+      <Say x={204} y={139} tone="muted">
+        drawn from real numbers;
+      </Say>
+      <Say x={204} y={151} tone="muted">
+        the app draws no volume bars
+      </Say>
+    </>
+  );
+}
+
+/** A shop: a price tag on the shelf, and a crate leaving it */
+function ShopDoor() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <rect
+        x="104"
+        y="40"
+        width="100"
+        height="62"
+        rx="4"
+        className={`${styles.stroke} ${styles.muted}`}
+      />
+      <line x1="104" x2="204" y1="72" y2="72" className={`${styles.stroke} ${styles.muted}`} />
+      <polygon
+        points="126,48 156,48 164,57 156,66 126,66"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <circle cx="132" cy="57" r="2" className={`${styles.body} ${styles.white}`} />
+      <rect
+        x="168"
+        y="80"
+        width="26"
+        height="20"
+        rx="2"
+        className={`${styles.body} ${styles.white}`}
+      />
+      <rect
+        x="224"
+        y="76"
+        width="30"
+        height="24"
+        rx="2"
+        className={`${styles.body} ${styles.white}`}
+      />
+      <PathArrow
+        points={[
+          [200, 90],
+          [220, 90],
+        ]}
+        className={styles.muted}
+      />
+      <PathArrow
+        points={[
+          [258, 90],
+          [292, 90],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={145} y={122} tone="amber">
+        price
+      </Say>
+      <Say x={145} y={136} tone="muted">
+        what one pays
+      </Say>
+      <Say x={262} y={122} tone="amber">
+        volume
+      </Say>
+      <Say x={262} y={136} tone="muted">
+        how much leaves
+      </Say>
+      <Say x={204} y={26} tone="white">
+        the shop shelf
+      </Say>
+    </>
+  );
+}
+
+/** A table of five real days: the close, up or down, the volume, and the running tally growing underneath */
+function ObvSteps() {
+  const rows: [string, string, boolean, string, string][] = [
+    ['4 May', '79,861', true, '+11,030', '11,030'],
+    ['5 May', '80,912', true, '+7,011', '18,041'],
+    ['6 May', '81,435', true, '+7,991', '26,032'],
+    ['7 May', '80,012', false, '−8,293', '17,739'],
+    ['8 May', '80,196', true, '+7,634', '25,373'],
+  ];
+  const colX = [122, 168, 208, 246, 292];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {['day', 'close', '', 'volume', 'total'].map((h, i) => (
+        <Say key={h || 'arrow'} x={colX[i]} y={26} tone="muted">
+          {h}
+        </Say>
+      ))}
+      {rows.map(([day, close, up, vol, total], i) => {
+        const y = 48 + i * 22;
+        return (
+          <g key={day}>
+            <Say x={colX[0]} y={y} tone="white">
+              {day}
+            </Say>
+            <Say x={colX[1]} y={y} tone="white">
+              {close}
+            </Say>
+            <PathArrow
+              points={
+                up
+                  ? [
+                      [colX[2], y + 2],
+                      [colX[2], y - 10],
+                    ]
+                  : [
+                      [colX[2], y - 10],
+                      [colX[2], y + 2],
+                    ]
+              }
+              className={styles.amber}
+            />
+            <Say x={colX[3]} y={y} tone="white">
+              {vol}
+            </Say>
+            <Say x={colX[4]} y={y} tone="amber">
+              {total}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={148} tone="muted">
+        up adds, down takes away
+      </Say>
+    </>
+  );
+}
+
+/** Each coin's close and its on-balance line from the scene's first day to its 20-day high close: the real figures */
+const OBV_PANELS = [
+  {
+    name: 'Bitcoin, 12 Aug',
+    gap: '55,500 BTC under',
+    closes: [
+      118348.4, 117607.9, 117909.0, 119434.3, 118079.8, 117938.9, 117821.4, 115746.0, 113296.4,
+      112568.5, 114202.0, 115056.3, 114123.0, 114990.3, 117456.7, 116662.3, 116469.6, 119293.7,
+      118698.6, 120146.4,
+    ],
+    tally: [
+      0, -18763, -15258, -10956, -17954, -26484, -37152, -47643, -59926, -65566, -62503, -56430,
+      -62735, -56363, -49521, -55065, -59192, -52986, -63797, -55516,
+    ],
+  },
+  {
+    name: 'LINK, 8 Aug',
+    gap: '2.6 million under',
+    closes: [
+      19.282, 19.495, 19.663, 18.175, 17.902, 18.284, 18.41, 19.231, 18.116, 17.837, 17.708, 16.925,
+      16.07, 15.63, 16.291, 17.114, 16.384, 16.671, 18.469, 19.895,
+    ],
+    tally: [
+      0, 1502858, 2883484, 1417370, 155775, 1140454, 1649369, 2326902, 1664617, 1005766, 65375,
+      -856163, -2323367, -2880468, -2369657, -1858862, -2548713, -2118103, -1152039, 249198,
+    ],
+  },
+] as const;
+
+/** Two coins at a 20-day high close with the tally under where it stood: the gap marked in coins */
+function ObvPanel() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {OBV_PANELS.map((p, k) => {
+        const x0 = 104 + k * 108;
+        const x1 = x0 + 92;
+        const peak = Math.max(...p.tally);
+        const lo = Math.min(...p.tally);
+        const yTally = scaleTo(lo, peak, 86, 118);
+        return (
+          <g key={p.name}>
+            <Say x={(x0 + x1) / 2} y={22} tone="white">
+              {p.name}
+            </Say>
+            <path
+              d={seriesPath(p.closes, x0, x1, 32, 62)}
+              className={`${styles.stroke} ${styles.white}`}
+            />
+            <Say x={x0 + 2} y={76} tone="muted" anchor="start">
+              close, then total
+            </Say>
+            <line
+              x1={x0}
+              x2={x1}
+              y1={yTally(peak)}
+              y2={yTally(peak)}
+              className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+              strokeWidth="1"
+            />
+            <path
+              d={seriesPath(p.tally, x0, x1, 86, 118)}
+              className={`${styles.stroke} ${styles.amber}`}
+            />
+            <Say x={(x0 + x1) / 2} y={138} tone="amber">
+              {p.gap}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={150} tone="muted">
+        dashed: the total’s early high
+      </Say>
+    </>
+  );
+}
+
+/** Five candles of different size, each with its volume bar; a dashed line is pulled toward the biggest crowd */
+function VwapPull() {
+  const prices = [100, 104, 112, 108, 106];
+  const volumes = [2, 3, 9, 4, 3];
+  const plain = prices.reduce((a, b) => a + b, 0) / prices.length;
+  const weighted =
+    prices.reduce((a, p, i) => a + p * volumes[i], 0) / volumes.reduce((a, b) => a + b, 0);
+  const sy = scaleTo(96, 116, 26, 94);
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {prices.map((p, i) => (
+        <g key={i}>
+          <Ohlc
+            c={{ open: p - 2, close: p + 2, high: p + 3.5, low: p - 3.5 }}
+            cx={124 + i * 44}
+            w={14}
+            sy={sy}
+          />
+          <rect
+            x={124 + i * 44 - 7}
+            y={124 - volumes[i] * 3.2}
+            width="14"
+            height={volumes[i] * 3.2}
+            rx="1"
+            className={`${styles.body} ${i === 2 ? styles.white : styles.muted}`}
+          />
+        </g>
+      ))}
+      <line
+        x1="100"
+        x2="308"
+        y1={sy(plain)}
+        y2={sy(plain)}
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+        strokeWidth="1"
+      />
+      <line
+        x1="100"
+        x2="308"
+        y1={sy(weighted)}
+        y2={sy(weighted)}
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+        strokeWidth="2"
+      />
+      <Say x={206} y={140} tone="amber">
+        VWAP: pulled to the big crowd
+      </Say>
+      <Say x={206} y={152} tone="muted">
+        grey dashed: a plain average
+      </Say>
+    </>
+  );
+}
+
+/** Three lines on one price path are one opinion; a price line and a crowd line are different kinds */
+function OneOpinion() {
+  const price = [60, 52, 58, 44, 50, 38, 44, 30, 36, 26];
+  const xs = price.map((_, i) => 104 + i * 10);
+  const smooth = (n: number, shift: number) =>
+    price
+      .map((_, i) => {
+        const part = price.slice(Math.max(0, i - n + 1), i + 1);
+        return `${i ? 'L' : 'M'}${xs[i]} ${part.reduce((a, b) => a + b, 0) / part.length + shift}`;
+      })
+      .join(' ');
+  const crowd = [8, 5, 11, 7, 12, 9, 14, 8, 6, 10];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <path
+        d={price.map((y, i) => `${i ? 'L' : 'M'}${xs[i]} ${y}`).join(' ')}
+        className={`${styles.stroke} ${styles.white}`}
+        strokeWidth="1.5"
+      />
+      {[
+        [3, 4],
+        [5, 8],
+        [8, 12],
+      ].map(([n, shift]) => (
+        <path key={n} d={smooth(n, shift)} className={`${styles.stroke} ${styles.amber}`} />
+      ))}
+      <Say x={148} y={86} tone="amber">
+        3 lines, 1 opinion
+      </Say>
+      <line
+        x1="208"
+        x2="208"
+        y1="20"
+        y2="108"
+        className={`${styles.stroke} ${styles.muted}`}
+        strokeWidth="1"
+      />
+      <path
+        d={price.map((y, i) => `${i ? 'L' : 'M'}${xs[i] + 112} ${y - 8}`).join(' ')}
+        className={`${styles.stroke} ${styles.white}`}
+        strokeWidth="1.5"
+      />
+      {crowd.map((v, i) => (
+        <rect
+          key={i}
+          x={xs[i] + 110}
+          y={86 - v * 2}
+          width="5"
+          height={v * 2}
+          rx="1"
+          className={`${styles.body} ${styles.muted}`}
+        />
+      ))}
+      <Say x={262} y={100} tone="white">
+        a price line,
+      </Say>
+      <Say x={262} y={112} tone="white">
+        a crowd line
+      </Say>
+      <Say x={204} y={128} tone="amber">
+        mix kinds: price, crowd
+      </Say>
+      <Say x={204} y={146} tone="muted">
+        and keep your plan
+      </Say>
+    </>
+  );
+}
+
+/** Our count: how often the close was higher 5 days later after a 20-day high, on a loud day against a quiet one */
+function CountBarsCrowd() {
+  const base = 90;
+  const k = 0.7;
+  const pairs: [number, string, number, number, number][] = [
+    [136, 'BTC', 57.4, 39.5, 49.4],
+    [204, 'SOL', 67.1, 59.4, 56.6],
+    [272, 'LINK', 50.0, 46.0, 47.0],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        higher 5 days later
+      </Say>
+      {pairs.map(([cx, name, loud, quiet, all]) => (
+        <g key={name}>
+          <rect
+            x={cx - 21}
+            y={base - loud * k}
+            width="19"
+            height={loud * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <rect
+            x={cx + 2}
+            y={base - quiet * k}
+            width="19"
+            height={quiet * k}
+            rx="2"
+            className={`${styles.body} ${styles.muted}`}
+          />
+          <line
+            x1={cx - 25}
+            x2={cx + 25}
+            y1={base - all * k}
+            y2={base - all * k}
+            className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+            strokeWidth="1"
+          />
+          <Say x={cx - 16} y={base + 11} tone="white">
+            {`${loud.toFixed(1)}`}
+          </Say>
+          <Say x={cx + 16} y={base + 11} tone="white">
+            {`${quiet.toFixed(1)}`}
+          </Say>
+          <Say x={cx} y={base + 23} tone="muted">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={126} tone="amber">
+        amber: loud day, grey: quiet day
+      </Say>
+      <Say x={204} y={138} tone="muted">
+        dashed: every 20-day high close
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        12 comparisons, 10 lean this way
+      </Say>
+    </>
+  );
+}
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -10201,6 +11142,25 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   countBarsFailed: CountBarsFailed,
   countBarsShapeLean: CountBarsShapeLean,
   cloudFaces: CloudFaces,
+  peekIndicators: PeekIndicators,
+  fromCandles: FromCandles,
+  windowSlide: WindowSlide,
+  seasonLine: SeasonLine,
+  indicatorKinds: IndicatorKinds,
+  countBarsCross: CountBarsCross,
+  peekEarlyLate: PeekEarlyLate,
+  earlyLate: EarlyLate,
+  windVanes: WindVanes,
+  weightBars: WeightBars,
+  lagBars: LagBars,
+  peekPriceVolume: PeekPriceVolume,
+  climbVolume: ClimbVolume,
+  shopDoor: ShopDoor,
+  obvSteps: ObvSteps,
+  obvPanel: ObvPanel,
+  vwapPull: VwapPull,
+  oneOpinion: OneOpinion,
+  countBarsCrowd: CountBarsCrowd,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

@@ -24,6 +24,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch11',
   'checkpoint-ch12',
   'checkpoint-ch13',
+  'checkpoint-ch14',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -1780,6 +1781,140 @@ const checkpointCh13: Checkpoint = {
   ],
 };
 
+// Chapter 14's checkpoint (owner 2026-12-22, note 191 of the topic notes, fact checked against the
+// built Lessons 49 to 51): ten multiple-choice questions; pass at eight, as the others. Each question
+// stands alone, with made-up numbers (none repeats a lesson's sums).
+const checkpointCh14: Checkpoint = {
+  id: 'checkpoint-ch14',
+  title: 'Checkpoint: indicators in plain words',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question: 'Which description of an indicator is fairest?',
+      options: [
+        'A forecast of the next close, worked out from the news',
+        'A sum worked out from past candles and drawn on the chart',
+        'A message sent by the exchange when a move is coming',
+        'A drawing that adds new information the candles did not hold',
+      ],
+      correct: 1,
+      explain:
+        'Give two people the same candles and settings and they get the same line. It re-shapes the record and adds nothing the candles did not already hold, so it is not a forecast and not a news feed.',
+      taughtIn: { kind: 'lesson', id: 'lesson-indicators' },
+    },
+    {
+      question:
+        'Made-up coin SunCoin’s last four closes were 40, 44, 46 and 50. What is its 4-day line today?',
+      options: ['180', '50', '43.33', '45'],
+      correct: 3,
+      explain:
+        'Add the last four closes: 40 + 44 + 46 + 50 = 180, then divide by 4 = 45. 180 forgets to divide, 50 is only the newest close, and 43.33 drops the newest close and divides by 3.',
+      taughtIn: { kind: 'lesson', id: 'lesson-indicators' },
+    },
+    {
+      question:
+        'A coin closes above its 20-day line for the first time in a week. A friend says it will now keep rising. What is the fairest reply?',
+      options: [
+        'It shows where the close sits against its recent average, not what comes next',
+        'She is right: a line works like a promise',
+        'It means the coin can no longer fall under the line',
+        'It means the line was drawn wrongly',
+      ],
+      correct: 0,
+      explain:
+        'The line is the average of the last 20 closes, so a close above it says the price ended above its recent average. That is a fact about past days. Our count found a cross was no forecast.',
+      taughtIn: { kind: 'lesson', id: 'lesson-indicators' },
+    },
+    {
+      question: 'After a sudden fall, why does a 50-day line turn later than a 5-day line?',
+      options: [
+        'It only updates once a week',
+        'It waits for news before it moves',
+        'Each new close is a smaller share of it: one fiftieth, against one fifth',
+        'It uses closes from the future',
+      ],
+      correct: 2,
+      explain:
+        'A line adds the last N closes and divides by N, so each close counts 1 ÷ N: 0.02 of the 50-day line and 0.2 of the 5-day line. One big fall moves the longer line less, so it reports the fall later.',
+      taughtIn: { kind: 'lesson', id: 'lesson-early-late' },
+    },
+    {
+      question:
+        'Made-up coin SunCoin’s newest close is 12 above the close that drops out of its 20-day line. By how much does the line move?',
+      options: ['12', '240', 'About 1.67', '0.6'],
+      correct: 3,
+      explain:
+        'The line moves by the jump divided by its length: 12 ÷ 20 = 0.6. Multiplying (12 × 20 = 240) and dividing the wrong way (20 ÷ 12) are the usual slips, and 12 would be the whole jump.',
+      taughtIn: { kind: 'lesson', id: 'lesson-early-late' },
+    },
+    {
+      question:
+        'Ana plans to hold a coin for about three months. Which line length fits her plan better?',
+      options: [
+        'A 3-day line, because shorter is always better',
+        'A 50-day line, because a very short line is mostly noise',
+        'Either one, because length changes nothing about what a line shows',
+        'A 3-day line, because its early warnings cost nothing at all',
+      ],
+      correct: 1,
+      explain:
+        'As a rule of thumb the length comes from the clock of the plan. A line far shorter than her hold flips often and mostly shows noise. Early warnings do cost something: more false alarms.',
+      taughtIn: { kind: 'lesson', id: 'lesson-early-late' },
+    },
+    {
+      question: 'What is the fairest meaning of “leading indicator”?',
+      options: [
+        'A line meant to turn sooner, though built from past prices',
+        'A line that sees tomorrow’s price before the candle forms',
+        'A line that shows news before it is out to everyone else',
+        'A line that always turns first and is never wrong',
+      ],
+      correct: 0,
+      explain:
+        'Every line is worked out from past prices. A leading line is only meant to turn sooner, and turning sooner tends to mean more false alarms. It does not forecast.',
+      taughtIn: { kind: 'lesson', id: 'lesson-early-late' },
+    },
+    {
+      question:
+        'A made-up coin closes up on 6,000 coins of volume, down on 2,500, up on 1,500 and level on 900. By how much did on-balance volume change over the four days?',
+      options: ['+7,500', '+10,900', '+5,000', '+4,100'],
+      correct: 2,
+      explain:
+        'An up close adds the day’s volume, a down close takes it off and a level close changes nothing: 6,000 − 2,500 + 1,500 = 5,000. 7,500 forgets the down day, 10,900 adds every day and 4,100 takes the level day off.',
+      taughtIn: { kind: 'lesson', id: 'lesson-price-volume' },
+    },
+    {
+      question:
+        'Made-up coin SunCoin closes at its highest in 20 days, yet its on-balance volume sits well under its own recent high. Which reading is fairest?',
+      options: [
+        'The price must fall tomorrow',
+        'The crowd agrees, so it is safe to size up',
+        'On-balance volume is broken whenever the price rises',
+        'Less crowd is behind the climb, a reason to look again and not a verdict',
+      ],
+      correct: 3,
+      explain:
+        'When price and the crowd split, take more care: the move has less crowd behind it. Our counts found only a tilt, and the two real days in the lesson ended in opposite ways.',
+      taughtIn: { kind: 'lesson', id: 'lesson-price-volume' },
+    },
+    {
+      question: 'Which line in the Indicators menu also uses the amount traded?',
+      options: [
+        'A simple moving average',
+        'VWAP',
+        'An exponential moving average',
+        'None: no line there uses volume',
+      ],
+      correct: 1,
+      explain:
+        'VWAP averages price, but a candle that traded more counts for more. The simple and exponential lines use only prices (by default the close). The menu has no on-balance volume line and the chart draws no volume bars.',
+      taughtIn: { kind: 'lesson', id: 'lesson-price-volume' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -1794,6 +1929,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh11,
   checkpointCh12,
   checkpointCh13,
+  checkpointCh14,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

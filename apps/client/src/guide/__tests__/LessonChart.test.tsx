@@ -308,7 +308,7 @@ describe('LessonChart', () => {
       .map((c) => c[0] as { time: number; value?: number }[])
       .filter((d) => d.length === 2);
     expect(lines.map((d) => d[0].value)).toEqual([95, 120]);
-    // A changed line takes both old ones off (no stale series), then draws two again
+    // A changed line takes the old ones off (no stale series), then draws three again
     view.rerender(<LessonChart scene={two(111)} revealed fallback={<p>picture</p>} />);
     await waitFor(() => expect(h.removeSeries).toHaveBeenCalledTimes(2));
     await waitFor(() => expect(h.seriesOptions).toHaveBeenCalledTimes(5));
@@ -316,6 +316,80 @@ describe('LessonChart', () => {
     view.unmount();
     expect(h.remove).toHaveBeenCalled();
     expect(h.removeSeries).toHaveBeenCalledTimes(2);
+  });
+
+  it('should draw moving-average lines over the candles as the app’s SMA, in the indicator colours, and take them off on a change (2026-12-22)', async () => {
+    // 44 closes of 1, 2, 3 … 44 ending 23 Jan 2024: the scene shows the last 40, a 5-day line needs 4 before them
+    const ramp = (limit: number) => {
+      const end = Date.UTC(2024, 0, 23);
+      return Array.from({ length: limit }, (_, i) => ({
+        timestamp: end - (limit - 1 - i) * DAY,
+        open: 100,
+        high: 110,
+        low: 90,
+        close: 45 - limit + i,
+      }));
+    };
+    h.getCandles.mockImplementation((_s: string, _i: string, limit: number) =>
+      Promise.resolve({ candles: ramp(limit) })
+    );
+    const withLines = (length: number): ChartScene => ({
+      ...scene,
+      freezeAt: undefined,
+      lines: [
+        { kind: 'sma', length, label: `${length}-day line` },
+        { kind: 'sma', length: 3, label: '3-day line' },
+        { kind: 'sma', length: 2, label: '2-day line' },
+        { kind: 'sma', length: 1, label: 'a fourth line is not drawn' },
+      ],
+    });
+    const view = render(<LessonChart scene={withLines(5)} revealed fallback={<p>picture</p>} />);
+    await waitFor(() => expect(h.seriesOptions).toHaveBeenCalledTimes(4));
+    // The candles (40) and the lines (44, for the longest window of 5) are two requests, shared when equal
+    expect(h.getCandles).toHaveBeenCalledWith('BTCUSDT', '1d', 40, 'linear', Date.UTC(2024, 0, 23));
+    expect(h.getCandles).toHaveBeenCalledWith('BTCUSDT', '1d', 44, 'linear', Date.UTC(2024, 0, 23));
+    // The candle series, then a line each in the blue and orange indicator tokens, titled with its label
+    expect(h.seriesOptions.mock.calls[1][0]).toMatchObject({
+      color: '#3b82f6',
+      title: '5-day line',
+    });
+    expect(h.seriesOptions.mock.calls[2][0]).toMatchObject({
+      color: '#f97316',
+      title: '3-day line',
+    });
+    expect(h.seriesOptions.mock.calls[3][0]).toMatchObject({
+      color: '#9c27b0',
+      title: '2-day line',
+    });
+    const lineData = () =>
+      h.setData.mock.calls
+        .map((c) => c[0] as { time: number; value?: number }[])
+        .filter((d) => d.length === 40 && d[0].value !== undefined && d[0].value < 10);
+    await waitFor(() => expect(lineData().length).toBeGreaterThanOrEqual(2));
+    // The 5-day SMA of 1…44's last 40 closes (5 … 44) starts at (1 + 2 + 3 + 4 + 5) ÷ 5 = 3 and ends at (40 … 44) ÷ 5 = 42
+    expect(lineData().some((d) => d[0].value === 3 && d.at(-1)?.value === 42)).toBe(true);
+    // The 3-day line starts at (3 + 4 + 5) ÷ 3 = 4 and ends at (42 + 43 + 44) ÷ 3 = 43
+    expect(lineData().some((d) => d[0].value === 4 && d.at(-1)?.value === 43)).toBe(true);
+    // A changed line takes the old ones off (no stale series), then draws three again
+    view.rerender(<LessonChart scene={withLines(4)} revealed fallback={<p>picture</p>} />);
+    await waitFor(() => expect(h.removeSeries).toHaveBeenCalledTimes(3));
+    await waitFor(() => expect(h.seriesOptions).toHaveBeenCalledTimes(7));
+    view.unmount();
+    expect(h.remove).toHaveBeenCalled();
+    expect(h.removeSeries).toHaveBeenCalledTimes(3);
+  });
+
+  it('should keep the card’s drawn picture when a scene’s lines cannot be loaded (2026-12-22)', async () => {
+    h.getCandles.mockImplementation((_s: string, _i: string, limit: number) =>
+      limit === 40 ? Promise.resolve({ candles: candles() }) : Promise.reject(new Error('down'))
+    );
+    const withLine: ChartScene = {
+      ...scene,
+      lines: [{ kind: 'sma', length: 5, label: '5-day line' }],
+    };
+    render(<LessonChart scene={withLine} revealed fallback={<p>picture</p>} />);
+    expect(await screen.findByText('picture')).toBeTruthy();
+    expect(h.seriesOptions).not.toHaveBeenCalled();
   });
 
   it('should add no line series on a scene without a trend line', async () => {

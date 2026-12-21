@@ -197,6 +197,18 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 14,
+    title: 'Indicators in plain words',
+    tone: 'green',
+    stops: [
+      { kind: 'lesson', title: 'Lines worked out from the chart' },
+      { kind: 'lesson', title: 'Early, late or noisy' },
+      { kind: 'lesson', title: 'Price and the crowd, together' },
+      { kind: 'checkpoint', title: 'Checkpoint: indicators in plain words' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────

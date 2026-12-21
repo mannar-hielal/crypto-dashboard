@@ -201,10 +201,11 @@ describe('the chapter claims on the pages', () => {
     const { CHAPTERS } = await import('@/learn/path');
     const { FEATURES_FAQ } = await import('@/lib/landingContent');
     const hasCheckpoint = CHAPTERS.map(
-      (c) => c.status === 'open' && c.nodes.some((n) => n.kind === 'checkpoint')
+      (c) =>
+        c.status === 'open' && [...c.nodes, ...(c.soon ?? [])].some((n) => n.kind === 'checkpoint')
     );
-    // Every open chapter has its checkpoint built (chapter 13 on 2026-12-21)
-    expect(hasCheckpoint).toEqual(Array(13).fill(true));
+    // Every open chapter has its checkpoint, built or still to write (chapter 14 is built lesson by lesson, 2026-12-22)
+    expect(hasCheckpoint).toEqual(Array(14).fill(true));
     const answers = [...BEGINNER_FAQ, ...FEATURES_FAQ].map((q) => q.answer);
     const mentions = answers.filter((a) => /checkpoint/i.test(a));
     expect(mentions.length).toBeGreaterThan(0);
@@ -271,6 +272,9 @@ describe('the lesson and chapter facts on the pages', () => {
       'Forty-six',
       'Forty-seven',
       'Forty-eight',
+      'Forty-nine',
+      'Fifty',
+      'Fifty-one',
     ];
     expect(answer).toContain(
       `${words[LESSONS.length - 1]} lessons in ${words[built - 1].toLowerCase()} chapters`

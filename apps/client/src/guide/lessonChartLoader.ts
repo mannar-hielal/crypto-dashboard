@@ -5,7 +5,14 @@
  */
 
 import { marketApi } from '@crypto-dashboard/sdk';
-import { sceneEndMs, toBars, type LessonBar } from './lessonChartData';
+import {
+  sceneEndMs,
+  sceneLineCandles,
+  sceneLines,
+  toBars,
+  type LessonBar,
+  type SceneLine,
+} from './lessonChartData';
 import type { ChartScene } from './lessons';
 
 /** Scenes are a handful of fixed lesson charts; the cache never holds more than this */
@@ -31,7 +38,32 @@ export function loadScene(scene: ChartScene): Promise<LessonBar[]> {
   return promise;
 }
 
+const lineCache = new Map<string, Promise<SceneLine[]>>();
+
+/**
+ * A scene's moving-average lines (Lesson 49, 2026-12-22): the same request as the candles, with the
+ * longest line's window before the first bar, cached the same way. A failed load is forgotten.
+ */
+export function loadSceneLines(scene: ChartScene): Promise<SceneLine[]> {
+  const category = scene.category ?? 'linear';
+  const wanted = sceneLineCandles(scene);
+  const key = `${category}:${scene.symbol}:${scene.end}:${wanted}:${(scene.lines ?? []).map((l) => l.length).join(',')}`;
+  const hit = lineCache.get(key);
+  if (hit) return hit;
+  if (lineCache.size >= CACHE_MAX) lineCache.clear();
+  const promise = marketApi
+    .getCandles(scene.symbol, '1d', wanted, category, sceneEndMs(scene))
+    .then((r) => sceneLines(scene, r.candles))
+    .catch((err: unknown) => {
+      lineCache.delete(key);
+      throw err;
+    });
+  lineCache.set(key, promise);
+  return promise;
+}
+
 /** Test seam: forget what was loaded */
 export function clearLessonChartCache(): void {
   cache.clear();
+  lineCache.clear();
 }
