@@ -19,6 +19,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch6',
   'checkpoint-ch7',
   'checkpoint-ch8',
+  'checkpoint-ch9',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -1139,6 +1140,141 @@ const checkpointCh8: Checkpoint = {
   ],
 };
 
+// Chapter 9's checkpoint (owner 2026-12-21, note 140 of the topic notes, fact checked): ten
+// multiple-choice questions across Lessons 29 to 32; pass at eight, as the others. Each question
+// stands alone, with made-up numbers.
+const checkpointCh9: Checkpoint = {
+  id: 'checkpoint-ch9',
+  title: 'Checkpoint: reading the chart',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question: 'Which of these news items is most likely to move a coin’s price at once?',
+      options: [
+        'An upgrade date announced a month ago',
+        'A delay announced with no warning',
+        'A launch everyone has expected for weeks',
+        'A plan the team has repeated often',
+      ],
+      correct: 1,
+      explain:
+        'News people already know has mostly moved the price before it arrives. A surprise is different: nobody planned for it, so it can move the price at once. Priced in is a tendency, not a rule.',
+      taughtIn: { kind: 'lesson', id: 'lesson-chart-ideas' },
+    },
+    {
+      question:
+        'A trader says a pattern “never fails” because it worked on the last four coins she checked. Which view is fairest?',
+      options: [
+        'A law, so the stop is not needed',
+        'Worthless, so charts should never be read',
+        'Proof, once it works a fifth time',
+        'A tendency that can fail, so keep a stop and a small size',
+      ],
+      correct: 3,
+      explain:
+        'Four times is a hint, not a law, and the same shape can end either way. A stop and a small size let her try the idea and survive being wrong. Dropping charts throws away what a chart does show.',
+      taughtIn: { kind: 'lesson', id: 'lesson-chart-ideas' },
+    },
+    {
+      question:
+        'A made-up candle opened at 60.00, reached a high of 70.00 and a low of 58.00, and closed at 68.00. How long is its body?',
+      options: ['8.00', '12.00', '10.00', '2.00'],
+      correct: 0,
+      explain:
+        'The body runs from the open to the close: 68.00 − 60.00 = 8.00. 12.00 is the whole high-to-low range, 10.00 is open to high, and 2.00 is low to open.',
+      taughtIn: { kind: 'lesson', id: 'lesson-read-candle' },
+    },
+    {
+      question:
+        'A daily candle has a long lower wick and closed near its high. What did price do that day?',
+      options: [
+        'Rose all day without dipping',
+        'Fell all day and closed at its low',
+        'Fell far, then came back up before the close',
+        'Did not move',
+      ],
+      correct: 2,
+      explain:
+        'A long wick means price went that far and came back. The close near the high shows the recovery. It describes the day that is over, not the next one.',
+      taughtIn: { kind: 'lesson', id: 'lesson-read-candle' },
+    },
+    {
+      question:
+        'A daily candle is built from 24 hourly candles. Where does the daily candle’s close come from?',
+      options: [
+        'The close of the last hourly candle',
+        'The average of the 24 hourly closes',
+        'The highest of the 24 hourly closes',
+        'The close of the first hourly candle',
+      ],
+      correct: 0,
+      explain:
+        'The close is where the day ended, so it is the last hour’s close. The open is the first hour’s open, the high the highest hourly high and the low the lowest hourly low. An average is a price nobody traded at the end.',
+      taughtIn: { kind: 'lesson', id: 'lesson-read-candle' },
+    },
+    {
+      question: 'On our rule for a daily chart, what makes a candle a swing high?',
+      options: [
+        'Its close is the highest of the week',
+        'Its high is under the highs of the two candles on each side',
+        'It is green and has the longest body',
+        'Its high is above the highs of the two candles on each side',
+      ],
+      correct: 3,
+      explain:
+        'A swing high is a turning point: higher than the two candles before it and the two after. It is our rule, and other traders count differently. Colour and body size do not decide it.',
+      taughtIn: { kind: 'lesson', id: 'lesson-swings-trends' },
+    },
+    {
+      question:
+        'A made-up coin’s swing highs were 70.00, 68.00 and 66.00, and its swing lows 60.00, 58.00 and 56.00. Which name fits?',
+      options: ['Uptrend', 'Downtrend', 'Sideways', 'No name fits'],
+      correct: 1,
+      explain:
+        'Each swing high and each swing low is lower than the one before, which is a downtrend. A rise in both would be an uptrend, and level highs and lows would be sideways. A downtrend can still end.',
+      taughtIn: { kind: 'lesson', id: 'lesson-swings-trends' },
+    },
+    {
+      question: 'On a daily chart, why can the newest candle never be a swing high yet?',
+      options: [
+        'Swing highs only form at the weekend',
+        'A swing high must be a red candle',
+        'Two later candles must stay under its high, and they have not formed yet',
+        'The newest candle is always the highest',
+      ],
+      correct: 2,
+      explain:
+        'A swing high is known only after two later candles stay under it, so the newest two candles are never swing points yet. It is a sign that arrives late, not a forecast.',
+      taughtIn: { kind: 'lesson', id: 'lesson-swings-trends' },
+    },
+    {
+      question:
+        'A day closes just under a rising trend line you drew through two swing lows. Which reading is fairest?',
+      options: [
+        'A warning to look again, not proof, so keep the plan you wrote',
+        'Proof the climb is over, so sell everything',
+        'Nothing, since a line is only a drawing',
+        'A sign to buy more',
+      ],
+      correct: 0,
+      explain:
+        'A close beyond a line is a warning, and a line with two touches is a judgement. Choose your rule before you trade and act on that plan, not on one close.',
+      taughtIn: { kind: 'lesson', id: 'lesson-read-chart' },
+    },
+    {
+      question:
+        'Made-up case: the last swing low is 150.00. You buy at 160.00 with a stop 1.00 under that low, and accept a loss of 22.00. How many coins do you buy? (Fees and any gap left out.)',
+      options: ['0.5', '11', '22', '2'],
+      correct: 3,
+      explain:
+        'The stop is 150.00 − 1.00 = 149.00, so the distance is 160.00 − 149.00 = 11.00, and 22.00 ÷ 11.00 = 2 coins (Lesson 17). 0.5 turns the division over, 11 is the distance, and 22 is the loss.',
+      taughtIn: { kind: 'lesson', id: 'lesson-read-chart' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -1148,6 +1284,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh6,
   checkpointCh7,
   checkpointCh8,
+  checkpointCh9,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

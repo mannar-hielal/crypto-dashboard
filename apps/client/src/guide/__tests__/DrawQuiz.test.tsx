@@ -419,6 +419,58 @@ describe('DrawQuiz (Draw a line)', () => {
     expect(onAnswer).toHaveBeenCalledWith(-1);
   });
 
+  it('should grade a straight draw (two lows) against the straight line, not the closes', async () => {
+    const straight = { ...q, draw: { ...q.draw!, straight: true } };
+    const run = async (via: [number, number][]) => {
+      const onAnswer = vi.fn();
+      const view = render(<DrawQuiz q={straight} answer={undefined} onAnswer={onAnswer} />);
+      await act(async () => {
+        await Promise.resolve();
+      });
+      const opts = { pointerId: 1, isPrimary: true, button: 0 };
+      fireEvent.pointerDown(area(), { clientX: 20, clientY: 140, ...opts });
+      for (const [x, y] of via) fireEvent.pointerMove(area(), { clientX: x, clientY: y, ...opts });
+      fireEvent.pointerUp(area(), { ...opts });
+      fireEvent.click(check());
+      view.unmount();
+      return onAnswer;
+    };
+    // From the buy (x 20, y 140) to the sell (x 440, y 90), straight: right
+    const straightLine = bars.map((_, i): [number, number] => [i * 30 + 20, 140 - (50 * i) / 14]);
+    expect(await run(straightLine)).toHaveBeenCalledWith(0);
+    // The same ends, bowed through the closes' zigzag: not a straight line
+    const bowed = bars.map((b, i): [number, number] => [i * 30 + 20, 240 - b.close]);
+    expect(await run(bowed)).toHaveBeenCalledWith(-1);
+  });
+
+  it("should place a keyboard learner's straight draw on the lows, not the closes", async () => {
+    // Close and low differ by 2 here; make the buy day's low far from its close (a real 16 April)
+    const far = { ...bars[0], low: 40 };
+    const saved = bars[0];
+    bars[0] = far;
+    try {
+      const straight = {
+        ...q,
+        draw: {
+          ...q.draw!,
+          straight: true,
+          buy: { ...q.draw!.buy, price: 40 },
+          sell: { ...q.draw!.sell, price: 148 },
+        },
+      };
+      const onAnswer = vi.fn();
+      render(<DrawQuiz q={straight} answer={undefined} onAnswer={onAnswer} />);
+      await act(async () => {
+        await Promise.resolve();
+      });
+      keys('Enter', ...Array(14).fill('ArrowRight'), 'Enter');
+      fireEvent.click(check());
+      expect(onAnswer).toHaveBeenCalledWith(0);
+    } finally {
+      bars[0] = saved;
+    }
+  });
+
   it('should say Right. with the Why when answered right, and Not quite. with Try again when not', async () => {
     const view = await mount(vi.fn(), 0);
     expect(status()).toContain('Right.');

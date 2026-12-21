@@ -289,6 +289,23 @@ describe('pathState', () => {
     expect(eight.locked).toBe(false);
   });
 
+  it('should open chapter 9 on chapter 8’s checkpoint, with Lessons 29 to 32 and the checkpoint closing it (2026-12-21)', () => {
+    const upTo = (n: number) =>
+      Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
+    expect(pathState({ ...empty(), checkpoints: upTo(7) }).chapters[8].locked).toBe(true);
+    const nine = pathState({ ...empty(), checkpoints: upTo(8) }).chapters[8];
+    expect(nine.chapter).toMatchObject({ title: 'Reading the chart', tone: 'amber' });
+    expect(nine.nodes.map((n) => n.key)).toEqual([
+      'lesson:lesson-chart-ideas',
+      'lesson:lesson-read-candle',
+      'lesson:lesson-swings-trends',
+      'lesson:lesson-read-chart',
+      'checkpoint:checkpoint-ch9',
+    ]);
+    expect((nine.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
+    expect(nine.locked).toBe(false);
+  });
+
   it('should count a chapter’s unwritten stops after its built ones, for the zig-zag', () => {
     const open = CHAPTERS[0] as Chapter & { status: 'open' };
     const partly: Chapter = { ...open, id: 'p', soon: [{ kind: 'lesson', title: 'Later' }] };

@@ -11,7 +11,9 @@
 import { useLayoutEffect, useRef, useState, type JSX } from 'react';
 import {
   ArrowUUpLeft,
+  ArrowsVertical,
   BellRinging,
+  CalendarBlank,
   ArrowsLeftRight,
   Bank,
   Browser,
@@ -60,6 +62,7 @@ import {
   Prohibit,
   Receipt,
   RoadHorizon,
+  Ruler,
   ShieldCheck,
   Stack,
   Storefront,
@@ -523,7 +526,7 @@ function Swings() {
 
 /** "Check before you trust": a made-up coin under the magnifier, three checks beside it */
 function CheckCoin() {
-  const rows = ['Who runs it?', 'Can you sell it?', 'What does it promise?'];
+  const rows = ['Who runs it?', 'Can you sell it?', 'What is promised?'];
   return (
     <>
       <circle cx="116" cy="54" r="30" className={styles.coin} />
@@ -533,8 +536,8 @@ function CheckCoin() {
       <MagnifyingGlass weight={DUO} x={118} y={40} size={52} className={styles.amber} />
       {rows.map((r, i) => (
         <g key={r}>
-          <rect x="182" y={18 + i * 34} width="128" height="26" rx="6" className={styles.panel} />
-          <text x="194" y={35 + i * 34} className={styles.chipText}>
+          <rect x="178" y={18 + i * 34} width="136" height="26" rx="6" className={styles.panel} />
+          <text x="188" y={35 + i * 34} className={styles.chipText}>
             {`${i + 1}. ${r}`}
           </text>
         </g>
@@ -6260,6 +6263,699 @@ const PeekTradePlan = peek([
   { Icon: Stack, line1: 'Few', line2: 'trades' },
 ]);
 
+// ─── Chapter 9, Lesson 29 (2026-12-21): what a chart can and cannot tell you ───
+// Drawn shapes for the story, not data: a ledger page of candles, footprints in sand, a calendar date the
+// price has already moved for, three people leaning the same way, and a candle with three faded tags.
+
+/** A page of daily candles with no labels, and one "?" where the next one would be */
+function ChartRecord() {
+  const bars = fromCloses([40, 41, 39.5, 42, 44, 43, 45.5, 44.5, 42.5, 43.5, 41.5, 42.5, 44]);
+  return (
+    <>
+      <rect x="92" y="12" width="224" height="122" rx="10" className={styles.panel} />
+      <Candles bars={bars} x={104} y={26} width={166} height={84} />
+      <circle cx={292} cy={52} r="11" className={styles.badge} />
+      <text x="292" y="56" textAnchor="middle" className={styles.badgeText}>
+        ?
+      </text>
+      <Say x={204} y={152} tone="amber">
+        a record, not a crystal ball
+      </Say>
+    </>
+  );
+}
+
+const PeekChartIdeas = peek([
+  { Icon: ChartLineUp, line1: 'Chart', line2: 'reading' },
+  { Icon: Newspaper, line1: 'Known', line2: 'news' },
+  { Icon: Compass, line1: 'Trends', line2: 'carry on' },
+  { Icon: Prohibit, line1: 'Not a', line2: 'promise' },
+]);
+
+/** Footprints in sand: where someone walked and which way they head, and a "?" where they stop */
+function Footprints() {
+  const prints = Array.from({ length: 8 }, (_, i) => ({
+    x: 112 + i * 20,
+    y: i % 2 === 0 ? 70 : 84,
+    o: 1 - i * 0.1,
+  }));
+  return (
+    <>
+      <rect x="92" y="38" width="224" height="68" rx="10" className={styles.panel} />
+      <Say x={204} y={28} tone="white">
+        footprints in sand
+      </Say>
+      <g className={styles.muted}>
+        {prints.map((f) => (
+          <ellipse
+            key={f.x}
+            cx={f.x}
+            cy={f.y}
+            rx="7"
+            ry="4"
+            fill="currentColor"
+            fillOpacity={f.o}
+          />
+        ))}
+      </g>
+      <circle cx={288} cy={77} r="11" className={styles.badge} />
+      <text x="288" y="81" textAnchor="middle" className={styles.badgeText}>
+        ?
+      </text>
+      <Say x={204} y={128} tone="muted">
+        where it went and which way
+      </Say>
+      <Say x={204} y={146} tone="amber">
+        not where it will stop
+      </Say>
+    </>
+  );
+}
+
+/** A date everyone knows: the price has already bent toward it, then barely moves on the day */
+function KnownNews() {
+  return (
+    <>
+      <rect x="92" y="12" width="224" height="104" rx="10" className={styles.panel} />
+      <line x1="104" x2="304" y1="104" y2="104" className={`${styles.stroke} ${styles.muted}`} />
+      <g className={styles.white}>
+        <path d="M106 94 Q150 92 180 76 T 246 56 L 300 55" className={styles.stroke} />
+      </g>
+      <g className={styles.amber}>
+        <line x1="246" x2="246" y1="76" y2="104" className={`${styles.stroke} ${styles.dashed}`} />
+        <circle cx="246" cy="42" r="17" className={styles.stroke} />
+      </g>
+      <CalendarBlank weight={DUO} x={236} y={32} size={20} className={styles.amber} />
+      <Say x={246} y={128} tone="amber">
+        the day
+      </Say>
+      <Say x={150} y={128} tone="muted">
+        weeks of buying
+      </Say>
+      <Say x={204} y={148} tone="white">
+        a known date is mostly priced in
+      </Say>
+    </>
+  );
+}
+
+/** Three people feeling the same thing, each with a similar curve: fall, pause, bounce */
+function CrowdSame() {
+  return (
+    <>
+      {[130, 210, 290].map((x) => (
+        <g key={x}>
+          <g className={styles.amber}>
+            <path
+              d={`M${x - 28} 36 L${x - 10} 66 L${x + 4} 62 L${x + 28} 44`}
+              className={styles.stroke}
+            />
+          </g>
+          <User weight={DUO} x={x - 14} y={80} size={28} className={styles.white} />
+        </g>
+      ))}
+      <Say x={210} y={20} tone="muted">
+        one feeling, three people
+      </Say>
+      <Say x={210} y={130} tone="white">
+        similar feelings, similar shapes
+      </Say>
+      <Say x={210} y={148} tone="amber">
+        a tendency, not a rule
+      </Say>
+    </>
+  );
+}
+
+/** One candle shows what happened; three faded tags show what it cannot say */
+function ChartCannot() {
+  const tags = ['why?', 'what next?', 'how much?'];
+  return (
+    <>
+      <g className={styles.up}>
+        <line x1="130" x2="130" y1="26" y2="116" className={styles.wick} />
+        <rect x="120" y="50" width="20" height="46" rx="2" className={styles.body} />
+      </g>
+      {tags.map((t, i) => (
+        <g key={t}>
+          <line
+            x1="146"
+            x2="206"
+            y1={73}
+            y2={40 + i * 33}
+            className={`${styles.stroke} ${styles.guideLine} ${styles.muted}`}
+          />
+          <rect x="208" y={28 + i * 33} width="96" height="24" rx="6" className={styles.eaten} />
+          <Say x={256} y={44 + i * 33} tone="muted">
+            {t}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={146} tone="amber">
+        a candle shows what happened
+      </Say>
+    </>
+  );
+}
+
+// ─── Chapter 9, Lesson 30 (2026-12-21): reading one candle ───
+// Real candles from Bybit's spot market (BTCUSDT, UTC, fetched 2026-12-21). Each is drawn to its own
+// high-to-low range, except the hours and the day they make, which share one scale.
+
+/** One candle drawn from its four prices on a given price-to-height scale */
+function Ohlc({
+  c,
+  cx,
+  w,
+  sy,
+}: {
+  c: CandleShape;
+  cx: number;
+  w: number;
+  sy: (v: number) => number;
+}) {
+  const top = sy(Math.max(c.open, c.close));
+  const bottom = sy(Math.min(c.open, c.close));
+  return (
+    <g className={c.close >= c.open ? styles.up : styles.down}>
+      <line x1={cx} x2={cx} y1={sy(c.high)} y2={sy(c.low)} className={styles.wick} />
+      <rect
+        x={cx - w / 2}
+        y={top}
+        width={w}
+        height={Math.max(bottom - top, 1.5)}
+        rx="1"
+        className={styles.body}
+      />
+    </g>
+  );
+}
+
+/** A scale that puts `hi` at `top` and `lo` at `bottom` */
+const scaleTo = (lo: number, hi: number, top: number, bottom: number) => (v: number) =>
+  top + ((hi - v) / (hi - lo)) * (bottom - top);
+
+/** A candle's own scale: its low at the bottom, its high at the top */
+const own = (c: CandleShape, top: number, bottom: number) => scaleTo(c.low, c.high, top, bottom);
+
+const AUG_20: CandleShape = { open: 69338.4, high: 73406.5, low: 68907.3, close: 73022.1 };
+const JAN_23: CandleShape = { open: 89557.9, high: 91230.5, low: 88559.2, close: 89600.9 };
+const NOV_21: CandleShape = { open: 58951.6, high: 61000, low: 55120, close: 60214.7 };
+const APR_14: CandleShape = { open: 74415.6, high: 76050, low: 73808.3, close: 74144.4 };
+
+/** The 24 hourly candles of 21 November 2026 (open, high, low, close), 00:00 to 23:00 UTC */
+const NOV_21_HOURS: CandleShape[] = (
+  [
+    [58951.6, 59170, 58881.3, 59031],
+    [59031, 59244.7, 58909.8, 59030.6],
+    [59030.6, 59083.1, 58577.4, 58601.8],
+    [58601.8, 58601.8, 56375, 56736.7],
+    [56736.7, 56843.2, 55544.4, 56298.3],
+    [56298.3, 56509.3, 55713.9, 55798.7],
+    [55798.7, 58112.6, 55120, 58055],
+    [58055, 58666.6, 57732, 57999.6],
+    [57999.6, 58146.7, 57385.6, 57807.2],
+    [57807.2, 58104.3, 57767.9, 58021.7],
+    [58021.7, 58219.9, 57838.9, 57938],
+    [57938, 58649.3, 57862.9, 58209.9],
+    [58209.9, 59166.5, 58138.5, 58864.3],
+    [58864.3, 60935.4, 58805.2, 60554.2],
+    [60554.2, 61000, 60159.3, 60339],
+    [60339, 60502.7, 59685.6, 59939.6],
+    [59939.6, 60253.4, 59782.6, 60058.4],
+    [60058.4, 60343.8, 59950.6, 60079.3],
+    [60079.3, 60251, 60066.9, 60165.7],
+    [60165.7, 60476.5, 60110.8, 60365.7],
+    [60365.7, 60502.4, 60306.3, 60460.3],
+    [60460.3, 60570, 60341.2, 60480.3],
+    [60480.3, 60480.5, 60119.1, 60155.5],
+    [60155.5, 60335.9, 59985.4, 60214.7],
+  ] as const
+).map(([open, high, low, close]) => ({ open, high, low, close }));
+
+/** Seven daily candles, 17 to 23 November 2026: each opens at the price the one before closed at */
+const NOV_17_TO_23: CandleShape[] = (
+  [
+    [64878.7, 65454.4, 63336.3, 64948],
+    [64948, 65000, 62057.7, 63068.4],
+    [63068.4, 64087.3, 61428.6, 61985.2],
+    [61985.2, 62636.2, 57777, 58951.6],
+    [58951.6, 61000, 55120, 60214.7],
+    [60214.7, 61676.3, 58764.2, 61273.7],
+    [61273.7, 64593, 60383.9, 61271.9],
+  ] as const
+).map(([open, high, low, close]) => ({ open, high, low, close }));
+
+/** Two real days side by side: one went a long way, one ended where it began */
+function TwoCandles() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <Ohlc c={AUG_20} cx={150} w={22} sy={own(AUG_20, 22, 90)} />
+      <Ohlc c={JAN_23} cx={258} w={22} sy={own(JAN_23, 22, 90)} />
+      <Say x={150} y={108} tone="white">
+        20 Aug
+      </Say>
+      <Say x={258} y={108} tone="white">
+        23 Jan
+      </Say>
+      <Say x={150} y={126} tone="muted">
+        far from the open
+      </Say>
+      <Say x={258} y={126} tone="muted">
+        near the open
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        same coin, two stories
+      </Say>
+    </>
+  );
+}
+
+const PeekReadCandle = peek([
+  { Icon: Ruler, line1: 'Body', line2: 'size' },
+  { Icon: ArrowsVertical, line1: 'Wick', line2: 'reach' },
+  { Icon: Clock, line1: 'Candle', line2: 'lengths' },
+  { Icon: Target, line1: 'Close', line2: 'in range' },
+]);
+
+/** One candle with its body and its two wicks named */
+function BodyWick() {
+  const c: CandleShape = { open: 3, high: 9.5, low: 0, close: 8 };
+  const sy = scaleTo(0, 9.5, 20, 120);
+  return (
+    <>
+      <Ohlc c={c} cx={140} w={34} sy={sy} />
+      <g className={`${styles.stroke} ${styles.guideLine} ${styles.muted}`}>
+        <line x1="148" x2="184" y1="30" y2="40" />
+        <line x1="160" x2="184" y1="72" y2="72" />
+        <line x1="148" x2="184" y1="110" y2="112" />
+      </g>
+      <Say x={190} y={44} tone="white" anchor="start">
+        upper wick
+      </Say>
+      <Say x={190} y={76} tone="white" anchor="start">
+        body: open to close
+      </Say>
+      <Say x={190} y={116} tone="white" anchor="start">
+        lower wick
+      </Say>
+      <Say x={204} y={150} tone="amber">
+        the lengths are what you read
+      </Say>
+    </>
+  );
+}
+
+/** Four real days, each to its own range: a long body, a long lower wick, a small body, a long upper wick */
+function CandleShapes() {
+  const days: [CandleShape, string][] = [
+    [AUG_20, '20 Aug'],
+    [NOV_21, '21 Nov'],
+    [JAN_23, '23 Jan'],
+    [APR_14, '14 Apr'],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      {days.map(([c, date], i) => {
+        const cx = 126 + i * 56;
+        return (
+          <g key={date}>
+            <Ohlc c={c} cx={cx} w={18} sy={own(c, 22, 100)} />
+            <Say x={cx} y={120} tone="white">
+              {date}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={152} tone="muted">
+        each drawn to its own range
+      </Say>
+    </>
+  );
+}
+
+/** 24 hourly candles on one scale, then the one daily candle they make */
+function HoursToDay() {
+  const sy = scaleTo(55120, 61000, 20, 104);
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <g className={`${styles.stroke} ${styles.guideLine} ${styles.muted}`}>
+        <line x1="100" x2="304" y1={sy(61000)} y2={sy(61000)} />
+        <line x1="100" x2="304" y1={sy(55120)} y2={sy(55120)} />
+      </g>
+      {NOV_21_HOURS.map((c, i) => (
+        <Ohlc key={i} c={c} cx={104 + i * 5.4} w={3.4} sy={sy} />
+      ))}
+      <PathArrow
+        points={[
+          [236, 62],
+          [256, 62],
+        ]}
+        className={styles.amber}
+      />
+      <Ohlc c={NOV_21} cx={284} w={24} sy={sy} />
+      <Say x={166} y={122} tone="white">
+        24 hourly
+      </Say>
+      <Say x={284} y={122} tone="white">
+        1 daily
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        the same four prices, one day
+      </Say>
+    </>
+  );
+}
+
+/** Seven daily candles in a chain: each opens where the one before closed */
+function CandleChain() {
+  const sy = scaleTo(55120, 65454.4, 20, 100);
+  const cx = (i: number) => 116 + i * 30;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      {NOV_17_TO_23.map((c, i) => (
+        <g key={i}>
+          <Ohlc c={c} cx={cx(i)} w={14} sy={sy} />
+          {i > 0 && (
+            <line
+              x1={cx(i - 1) + 7}
+              x2={cx(i) - 7}
+              y1={sy(c.open)}
+              y2={sy(c.open)}
+              className={`${styles.amber} ${styles.stroke} ${styles.dashed}`}
+            />
+          )}
+        </g>
+      ))}
+      <Say x={cx(0)} y={120} tone="white">
+        17 Nov
+      </Say>
+      <Say x={cx(6)} y={120} tone="white">
+        23 Nov
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        each opens where the last closed
+      </Say>
+    </>
+  );
+}
+
+// ─── Chapter 9, Lesson 31 (2026-12-21): highs, lows and which way it is going ───
+// A made-up zigzag, five real highs (Bybit spot BTCUSDT, 15 to 19 Apr 2026) and two made-up SunCoin steps.
+
+const PeekSwingPoints = peek([
+  { Icon: ChartLineUp, line1: 'Swing', line2: 'points' },
+  { Icon: ArrowsVertical, line1: 'Higher', line2: 'or lower' },
+  { Icon: ArrowsLeftRight, line1: 'Up, down', line2: 'sideways' },
+  { Icon: Clock, line1: 'Late', line2: 'signs' },
+]);
+
+/** A made-up zigzag: its tops and bottoms dotted, a dashed guide through each set, both rising */
+function Zigzag() {
+  const line: readonly Point[] = [
+    [108, 114],
+    [132, 80],
+    [150, 98],
+    [180, 58],
+    [200, 78],
+    [236, 38],
+    [256, 58],
+    [286, 24],
+  ];
+  const tops: readonly Point[] = [
+    [132, 80],
+    [180, 58],
+    [236, 38],
+  ];
+  const bottoms: readonly Point[] = [
+    [150, 98],
+    [200, 78],
+    [256, 58],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <g className={`${styles.stroke} ${styles.guideLine} ${styles.amber}`}>
+        <line x1="120" y1="85" x2="296" y2="13" />
+        <line x1="138" y1="102.5" x2="296" y2="43" />
+      </g>
+      <path
+        d={line.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ')}
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      {[...tops, ...bottoms].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="4" className={styles.amberFill} />
+      ))}
+      <Say x={204} y={152} tone="amber">
+        tops and bottoms both climb
+      </Say>
+    </>
+  );
+}
+
+/** Five real highs, 15 to 19 April 2026: the middle one only counts once two later candles stay under it */
+const APR_15_TO_19: CandleShape[] = [
+  { open: 74144.4, high: 75433.3, low: 73518, close: 74812.9 },
+  { open: 74812.9, high: 75537.9, low: 73292, close: 75149.4 },
+  { open: 75149.4, high: 78347.9, low: 74530.8, close: 77059.9 },
+  { open: 77059.9, high: 77414.8, low: 75436.4, close: 75693 },
+  { open: 75693, high: 76244, low: 73754.2, close: 73803 },
+];
+
+function SwingLate() {
+  const sy = scaleTo(73292, 78347.9, 34, 100);
+  const cx = (i: number) => 112 + i * 30;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      {APR_15_TO_19.map((c, i) => (
+        <Ohlc key={i} c={c} cx={cx(i)} w={14} sy={sy} />
+      ))}
+      <rect
+        x={cx(2) - 13}
+        y={sy(78347.9) - 6}
+        width="26"
+        height={sy(74530.8) - sy(78347.9) + 12}
+        rx="4"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <rect
+        x="262"
+        y="34"
+        width="28"
+        height="66"
+        rx="4"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      <Say x={cx(2)} y={24} tone="amber">
+        swing high
+      </Say>
+      <Say x={(cx(3) + cx(4)) / 2} y={120} tone="white">
+        stay lower
+      </Say>
+      <Say x={276} y={120} tone="muted">
+        Today:
+      </Say>
+      <Say x={276} y={132} tone="muted">
+        not yet
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        a swing is known two days later
+      </Say>
+    </>
+  );
+}
+
+/** Two small staircases of made-up SunCoin prices: highs 70.00 to 74.00, lows 62.00 to 65.00 */
+function Stairs() {
+  const stair = (
+    x: number,
+    low: number,
+    high: number,
+    up: string,
+    lowText: string,
+    highText: string
+  ) => (
+    <g>
+      <path
+        d={`M${x} ${low} L${x + 40} ${low} L${x + 40} ${high} L${x + 92} ${high}`}
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <Say x={x + 20} y={low + 14} tone="muted">
+        {lowText}
+      </Say>
+      <Say x={x + 66} y={high - 6} tone="muted">
+        {highText}
+      </Say>
+      <Say x={x + 46} y={(low + high) / 2 + 4} tone="amber" anchor="start">
+        {`+${up}`}
+      </Say>
+    </g>
+  );
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <Say x={146} y={24} tone="white">
+        swing highs
+      </Say>
+      <Say x={256} y={24} tone="white">
+        swing lows
+      </Say>
+      {stair(100, 90, 50, '4.00', '70.00', '74.00')}
+      {stair(208, 112, 82, '3.00', '62.00', '65.00')}
+      <Say x={204} y={152} tone="amber">
+        each step is above zero
+      </Say>
+    </>
+  );
+}
+
+// ─── Chapter 9, Lesson 32 (2026-12-21): read first, then act ───
+// A ramp under two real lows (Bybit spot BTCUSDT, 16 and 29 Apr 2026), a made-up SunCoin stop, five steps.
+
+const PeekReadChart = peek([
+  { Icon: ChartLineUp, line1: 'Trend', line2: 'line' },
+  { Icon: Eye, line1: 'Wait for', line2: 'a sign' },
+  { Icon: ShieldCheck, line1: 'Stop', line2: 'from chart' },
+  { Icon: ListChecks, line1: 'Five', line2: 'steps' },
+]);
+
+/** A price line riding above a straight ramp that joins two lows: two points draw it */
+function TrendRamp() {
+  const price: readonly Point[] = [
+    [108, 100],
+    [122, 88],
+    [140, 110],
+    [160, 84],
+    [176, 92],
+    [200, 66],
+    [222, 78],
+    [260, 76],
+    [280, 50],
+    [300, 56],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <path
+        d={price.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ')}
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <line x1="108" y1="119" x2="304" y2="63.4" className={`${styles.stroke} ${styles.amber}`} />
+      <circle cx="140" cy="110" r="4" className={styles.amberFill} />
+      <circle cx="260" cy="76" r="4" className={styles.amberFill} />
+      <Say x={140} y={128} tone="white">
+        16 Apr low
+      </Say>
+      <Say x={260} y={96} tone="white">
+        29 Apr low
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        two lows draw the line
+      </Say>
+    </>
+  );
+}
+
+/** Three made-up SunCoin levels: bought at 80.00, the swing low 76.00, a stop a little under it */
+function StopFromLow() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <line
+        x1="110"
+        x2="300"
+        y1="42"
+        y2="42"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      <Say x={112} y={36} tone="muted" anchor="start">
+        bought 80.00
+      </Say>
+      <line
+        x1="110"
+        x2="300"
+        y1="82"
+        y2="82"
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+      />
+      <Say x={112} y={76} tone="white" anchor="start">
+        swing low 76.00
+      </Say>
+      <line x1="110" x2="300" y1="108" y2="108" className={`${styles.stroke} ${styles.amber}`} />
+      <Say x={112} y={124} tone="amber" anchor="start">
+        stop 75.50
+      </Say>
+      <PathArrow
+        points={[
+          [286, 84],
+          [286, 106],
+        ]}
+        className={styles.amber}
+      />
+      <Say x={262} y={99} tone="muted">
+        room
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        the stop sits just under the low
+      </Say>
+    </>
+  );
+}
+
+/** The five steps of a read, in a row */
+function FiveSteps() {
+  const steps = [
+    { Icon: Clock, line1: 'Pick', line2: 'clock' },
+    { Icon: ArrowsVertical, line1: 'Mark', line2: 'swings' },
+    { Icon: ChartLineUp, line1: 'Name', line2: 'direction' },
+    { Icon: ShieldCheck, line1: 'Your', line2: 'stop' },
+    { Icon: CursorClick, line1: 'Act or', line2: 'wait' },
+  ];
+  const first = 112;
+  const gap = 46;
+  return (
+    <>
+      <Say x={204} y={24} tone="muted">
+        read it in this order
+      </Say>
+      <line
+        x1={first}
+        x2={first + gap * 4}
+        y1="62"
+        y2="62"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      {steps.map(({ Icon, line1, line2 }, i) => {
+        const cx = first + gap * i;
+        return (
+          <g key={line1}>
+            <circle cx={cx} cy="62" r="19" className={styles.panel} />
+            <Icon weight={DUO} x={cx - 12} y={50} size={24} className={styles.white} />
+            <circle cx={cx - 15} cy="42" r="8" className={styles.badge} />
+            <text x={cx - 15} y="46" textAnchor="middle" className={styles.badgeText}>
+              {i + 1}
+            </text>
+            <Say x={cx} y={104} tone="white">
+              {line1}
+            </Say>
+            <Say x={cx} y={117} tone="white">
+              {line2}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={146} tone="amber">
+        skipping is a choice
+      </Say>
+    </>
+  );
+}
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -6456,6 +7152,26 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   journalTab: JournalTab,
   journalPattern: JournalPattern,
   peekTradePlan: PeekTradePlan,
+  chartRecord: ChartRecord,
+  peekChartIdeas: PeekChartIdeas,
+  footprints: Footprints,
+  knownNews: KnownNews,
+  crowdSame: CrowdSame,
+  chartCannot: ChartCannot,
+  peekReadCandle: PeekReadCandle,
+  twoCandles: TwoCandles,
+  bodyWick: BodyWick,
+  candleShapes: CandleShapes,
+  hoursToDay: HoursToDay,
+  candleChain: CandleChain,
+  peekSwingPoints: PeekSwingPoints,
+  zigzag: Zigzag,
+  swingLate: SwingLate,
+  stairs: Stairs,
+  peekReadChart: PeekReadChart,
+  trendRamp: TrendRamp,
+  stopFromLow: StopFromLow,
+  fiveSteps: FiveSteps,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

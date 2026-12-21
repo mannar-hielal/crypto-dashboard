@@ -49,6 +49,10 @@ export const LESSON_IDS = [
   'lesson-trading-speeds',
   'lesson-style-fit',
   'lesson-trade-plan',
+  'lesson-chart-ideas',
+  'lesson-read-candle',
+  'lesson-swings-trends',
+  'lesson-read-chart',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -290,7 +294,31 @@ export type LessonArtId =
   | 'checklist'
   | 'journalTab'
   | 'journalPattern'
-  | 'peekTradePlan';
+  | 'peekTradePlan'
+  /** Lesson 29 (2026-12-21): a record of candles, footprints, a known date, three people, and what a candle cannot show; reuses `checkCoin` and `planThree` */
+  | 'chartRecord'
+  | 'peekChartIdeas'
+  | 'footprints'
+  | 'knownNews'
+  | 'crowdSame'
+  | 'chartCannot'
+  /** Lesson 30 (2026-12-21): two real days, a candle's parts, four real shapes, hours into a day, a chain of days */
+  | 'peekReadCandle'
+  | 'twoCandles'
+  | 'bodyWick'
+  | 'candleShapes'
+  | 'hoursToDay'
+  | 'candleChain'
+  /** Lesson 31 (2026-12-21): a zigzag, five real highs, two steps of SunCoin; the peek is not `peekSwings` (Lesson 3's) */
+  | 'peekSwingPoints'
+  | 'zigzag'
+  | 'swingLate'
+  | 'stairs'
+  /** Lesson 32 (2026-12-21): a ramp under two lows, a stop under a swing low, the five steps of a read */
+  | 'peekReadChart'
+  | 'trendRamp'
+  | 'stopFromLow'
+  | 'fiveSteps';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -604,6 +632,46 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'Five days of journal lines, three of them the same slip, bought above my price, marked in amber. Read what repeats, then test it.',
   peekTradePlan:
     'The lesson’s four topics as a numbered path: the trade plan, what you ask first, how to review the trade, and why a few trades prove little.',
+  chartRecord:
+    'A page of daily candles with no labels and a question mark where the next one would be: a chart is a record of the past, not a crystal ball.',
+  peekChartIdeas:
+    'The lesson’s four topics as a numbered path: what chart reading is, why known news is in the price, why trends carry on, and what a chart cannot promise.',
+  footprints:
+    'A line of footprints in sand heading right, the last ones fading, with a question mark where they might stop: they show where someone walked and which way, not where they will stop.',
+  knownNews:
+    'A price line rising toward a circled calendar date and then flat on the day: a date everyone knows is mostly priced in before it arrives.',
+  crowdSame:
+    'Three people with a similar curve above each, a fall, a pause and a bounce: similar feelings can leave similar shapes, as a tendency and not a rule.',
+  chartCannot:
+    'One candle shows what happened, with three faded tags beside it for what it cannot say: why price moved, what comes next and how much you can lose.',
+  peekReadCandle:
+    'The lesson’s four topics as a numbered path: what the length of a body shows, what a long wick shows, how hours build one day, and how to read where a candle closed.',
+  twoCandles:
+    'Two real Bitcoin days side by side: 20 August 2026, a long green body that closed far from its open, and 23 January 2026, a tiny body with wicks at both ends that closed near its open.',
+  bodyWick:
+    'One green candle with its parts named: the upper wick above the body, the body from the open to the close, and the lower wick below it. The lengths are what you read.',
+  candleShapes:
+    'Four real Bitcoin days, each drawn to its own range: 20 August, a long body; 21 November, a long lower wick; 23 January, a small body with wicks at both ends; 14 April, a red candle with a long upper wick.',
+  hoursToDay:
+    'The 24 hourly candles of 21 November 2026 on one scale, then an arrow to the one daily candle they make: the same open, high, low and close.',
+  candleChain:
+    'Seven daily Bitcoin candles from 17 to 23 November 2026 in a row, with a dashed amber line from each close to the next open at the same price: each candle opens where the last closed.',
+  peekSwingPoints:
+    'The lesson’s four topics as a numbered path: swing points, higher or lower, up, down or sideways, and late signs.',
+  zigzag:
+    'A zigzag price line whose tops and bottoms both climb, with a dashed guide through the tops and another through the bottoms.',
+  swingLate:
+    'Five real Bitcoin daily candles from 15 to 19 April 2026, the middle one, 17 April, dotted as the swing high with the two after it labelled stay lower, and the newest slot on the right labelled today, not yet.',
+  stairs:
+    'Two small staircases of made-up SunCoin prices: swing highs 70.00 then 74.00, a step up of 4.00, and swing lows 62.00 then 65.00, a step up of 3.00.',
+  peekReadChart:
+    'The lesson’s four topics as a numbered path: a trend line, waiting for a sign, a stop from the chart, and five steps.',
+  trendRamp:
+    'A price line riding above a straight amber ramp that joins two dots, the lows of 16 April and 29 April, with the caption two lows draw the line.',
+  stopFromLow:
+    'Three levels of made-up SunCoin prices, top to bottom: bought 80.00, swing low 76.00, and a stop at 75.50 a little under the low, with a small gap between them labelled room.',
+  fiveSteps:
+    'Five numbered steps in a row: the clock, the swing points, the line, your stop, and act or wait, with the caption skipping is a choice.',
   stopLimitFork:
     'A trigger forking in two: a plain stop fills at once with no fixed price, and a stop-limit places a limit order, which gives your price or no fill. A stop-limit is not available here.',
   peekSize:
@@ -707,6 +775,11 @@ export interface ChartScene {
   freezeAt?: string;
   /** A Choose buy or sell plan's price, drawn as a dashed line across the chart */
   planLine?: { price: number; label: string };
+  /**
+   * A straight line over the candles (Lesson 32's trend line, 2026-12-21), from one dated price to
+   * another, drawn in green
+   */
+  trendLine?: { from: { date: string; price: number }; to: { date: string; price: number } };
   /** What the chart shows, for screen readers */
   label: string;
   /** The drawn picture shown instead when the history can't be loaded */
@@ -900,9 +973,11 @@ export interface LessonQuestion {
   /**
    * Draw a line (owner's visual Q&A 2026-11-18): one freehand line over the question's `chart`,
    * from the buy to the sell. Graded against the two points (their dated close prices); the dotted
-   * model path is the closes between them. No `options`.
+   * model path is the closes between them. No `options`. `straight` (Lesson 32, 2026-12-21): the
+   * two points are lows, not closes, so the model path is the straight line between them and a
+   * freehand line must run straight to be right.
    */
-  draw?: { buy: DrawPoint; sell: DrawPoint; hint: string };
+  draw?: { buy: DrawPoint; sell: DrawPoint; hint: string; straight?: boolean };
   /** A picture above the question (owner 2026-11-18: Lena or Zoe on their quiz) */
   art?: LessonArtId;
   question: string;
@@ -7528,6 +7603,1217 @@ const lessonTradePlan: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 29 — What a chart can and cannot tell you (chapter 9, 2026-12-21) ─
+// Fact-checked text note 132 (outline notes 122, section 3). Owns technical analysis, priced in and trend as
+// ideas: a chart describes what price did, and traders use it to weigh what may come next, never to be sure.
+// The two real charts are Solana spot daily candles (Bybit v5 kline, SOLUSDT, UTC days, fetched and checked
+// 2026-12-21): the close of 18 Aug 2026 was 77.05 and of 27 Sep 121.99 (41 bars, 40 days, +44.94, 0.5833,
+// 58.3%); the high of 27 Sep, 124.96, is the highest of the stretch (the highest close is 25 Sep, 122.14, so
+// card 11 says "highest price"); the close of 20 Nov was 68.87 (95 bars from 18 Aug; −53.12, −0.4354, −43.5%).
+// No cause is given for the fall. SunCoin on card 7 is made up and says so. No practice offer: no trade
+// action is taught.
+
+const SOL_CLIMB_2026: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2026-09-27',
+  bars: 41,
+  markers: [
+    { date: '2026-08-18', text: '$77.05', position: 'below' },
+    { date: '2026-09-27', text: '$121.99', position: 'above' },
+  ],
+  label:
+    'Solana spot daily candles from 18 August to 27 September 2026: a climb from 77.05 to 121.99.',
+  fallback: 'swings',
+};
+
+const SOL_TURN_2026: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2026-11-20',
+  bars: 95,
+  markers: [
+    { date: '2026-09-27', text: '$121.99', position: 'above' },
+    { date: '2026-11-20', text: '$68.87', position: 'below' },
+  ],
+  label:
+    'Solana spot daily candles from 18 August to 20 November 2026: the climb to 27 September, then a fall to 68.87.',
+  fallback: 'swings',
+};
+
+const lessonChartIdeas: Lesson = {
+  id: 'lesson-chart-ideas',
+  number: 29,
+  title: 'What a chart can and cannot tell you',
+  stage: 'Reading the chart',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'A record, not a crystal ball',
+      art: 'chartRecord',
+      presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
+      text: 'Zoe opens a chart of real daily candles. No labels, no news, only shapes. She asks a plain question: what can a record of the past tell me? Some people say everything. Others say nothing. The honest answer sits between the two, in three ideas and one limit. A chart is a record, not a crystal ball.',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekChartIdeas',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What chart reading is, and what it is not',
+        'Why known news is already in the price',
+        'Why trends tend to carry on, and then end',
+        'Why people feel alike, and what a chart cannot show',
+      ],
+    },
+    {
+      title: 'Reading what price did',
+      art: 'checkCoin',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Studying a chart to see what price has done, and which way it has been heading, is [[technical analysis|technical-analysis]]. Traders use it to weigh what may come next, but a chart cannot promise it (a tendency is what often happens, with no promise). From Lesson 4: traders mostly study charts (many also read the news), while investors study what a coin is for. A chart holds past prices, in order, and nothing else.',
+    },
+    {
+      title: 'Think of it as footprints',
+      art: 'footprints',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A chart shows where price has been, and which way it has been heading.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as footprints in sand. They show where someone walked and which way they were heading, but not where they will stop. Where it stops matching: footprints do not change when you look at them. A price can, when many people read the same chart and act on it.',
+      },
+    },
+    {
+      title: 'What does it study?',
+      quiz: {
+        question: 'Zoe says she is doing technical analysis. What is she studying?',
+        options: [
+          'The coin’s team and its plans',
+          'The past prices on a chart',
+          'A forecast of tomorrow’s price',
+          'Reports a project publishes',
+        ],
+        correct: 1,
+        explain:
+          'Technical analysis reads what price has done: a record of past prices. The team and its reports belong to the other way of studying a coin, from Lesson 4. A forecast is a guess about the future. It is not on the chart.',
+      },
+    },
+    {
+      title: 'Idea 1: known news is in the price',
+      art: 'knownNews',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Idea 1. People act on what they already know. Say a coin’s big software upgrade has a date, and everyone has known it for weeks. Buyers who liked the news bought early, so the date is mostly [[priced in|priced-in]] before it arrives. A surprise is different: nobody planned for it, so it can move the price at once. Priced in is a tendency, not a rule.',
+    },
+    {
+      title: 'Math: expected, then a surprise',
+      art: 'knownNews',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Made-up numbers. SunCoin is at 80.00. An upgrade day was announced weeks ago, and on the day it ends at 80.40. A week later a surprise delay is announced and the price, still 80.40, falls 10%. A surprise can also be a rise or a smaller move.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Move on the day', sum: '80.40 − 80.00 = 0.40' },
+          { label: 'As a share', sum: '0.40 ÷ 80.00 = 0.005' },
+          { label: 'As a percent', sum: '0.005 × 100 = 0.5' },
+          { label: 'A 10% surprise fall', sum: '80.40 × 0.10 = 8.04' },
+          { label: 'New price', sum: '80.40 − 8.04 = 72.36' },
+        ],
+        answer:
+          'The expected day moved the price **0.5%**. The surprise moved it **10%**. Real sizes vary.',
+      },
+    },
+    {
+      title: 'What does a quiet day say?',
+      quiz: {
+        question:
+          'A coin’s upgrade was announced a month ago. On upgrade day the price barely moves. What is the likeliest reading?',
+        options: [
+          'The news was fake, so nobody cared',
+          'The price will surely fall tomorrow',
+          'Many people expected it, so it was mostly in the price already',
+        ],
+        correct: 2,
+        explain:
+          'A date known for weeks gives people time to act, so the move can come before the day. A quiet day is not proof that the news was fake, and it says nothing sure about tomorrow. It is the likeliest reading, not a certainty.',
+      },
+    },
+    {
+      title: 'Idea 2: trends tend to carry on',
+      chart: SOL_CLIMB_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Idea 2. From Lesson 1, a price climbs, slides or drifts sideways. A [[trend|trend]] is a direction a price has held over a stretch. Here Solana (SOL) climbed for weeks. Many traders lean on a tendency: a direction that has held tends to carry on for a while. Studies disagree on whether that pays. It is a tendency, never a law.',
+    },
+    {
+      title: 'Math: how far did it climb',
+      chart: SOL_CLIMB_2026,
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'SOL’s close was 77.05 on 18 August 2026 and 121.99 on 27 September.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Rise', sum: '121.99 − 77.05 = 44.94' },
+          { label: 'Divide by the start', sum: '44.94 ÷ 77.05 ≈ 0.5833' },
+          { label: 'As a percent', sum: '0.5833 × 100 ≈ 58.3' },
+        ],
+        answer: 'SOL’s close rose about **58%** over those 40 days.',
+      },
+    },
+    {
+      title: 'Trends end too',
+      chart: SOL_TURN_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Same coin, later. On 27 September 2026 SOL closed at 121.99, the top of the climb. By 20 November it closed at 68.87. A trend carries on until it does not. Looking back, the turn is easy to point at. That is [[hindsight]], from Lesson 15. On the day, nobody could say when it would turn.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Fall', sum: '121.99 − 68.87 = 53.12' },
+          { label: 'Divide by the start', sum: '53.12 ÷ 121.99 ≈ 0.4354' },
+          { label: 'As a percent', sum: '0.4354 × 100 ≈ 43.5' },
+        ],
+        answer: 'From the 27 September close to 20 November, SOL’s close fell about **43.5%**.',
+      },
+    },
+    {
+      title: 'Which sentence is honest?',
+      quiz: {
+        question: 'SOL climbed for almost six weeks. Which sentence is honest?',
+        options: [
+          'A trend tends to carry on for a while, and any trend can end',
+          'A trend that has lasted a month must carry on',
+          'A trend always turns after six weeks',
+          'A climb this long is due to fall',
+        ],
+        correct: 0,
+        explain:
+          'A tendency is what often happens, with no promise. A trend can last a while and still end without warning, as SOL’s did. “Must” and “always” turn a tendency into a law, and “due to fall” is the gambler’s belief. No chart supports a law.',
+      },
+    },
+    {
+      title: 'Idea 3: people react alike',
+      art: 'crowdSame',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Idea 3. People feel alike. From Lesson 18: [[fear and greed|fear-and-greed]] can move a crowd the same way at the same time. Similar feelings can leave similar shapes on a chart, such as a hard fall, a pause, then a bounce. A shape is a reason to look, never a reason to trade: the same shape can end either way.',
+    },
+    {
+      title: 'Match: idea to meaning',
+      quiz: {
+        format: 'match',
+        question: 'Match each word to its meaning.',
+        pairs: [
+          { term: 'Priced in', meaning: 'Known news has mostly moved the price already' },
+          { term: 'Trend', meaning: 'A direction a price has held over a stretch' },
+          { term: 'Tendency', meaning: 'What often happens, with no promise' },
+          { term: 'Hindsight', meaning: 'Seeing it clearly only after it happened' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Priced in is about news, a trend is about direction, a tendency is how sure to be (not very), and hindsight is why old charts look easy. The first three are this lesson’s ideas; hindsight is from Lesson 15.',
+      },
+    },
+    {
+      title: 'What a chart cannot show',
+      art: 'chartCannot',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 3: a candle shows what happened, never what comes next. A chart cannot tell you why price moved, only that it did. It cannot tell you what comes next. And it cannot tell you how much you can afford to lose. That one is yours: your plan and your money.',
+    },
+    {
+      title: 'What can a chart show?',
+      quiz: {
+        format: 'pick',
+        question: 'Which three things can a chart show? Pick three.',
+        tiles: [
+          { label: 'Where price has been', icon: 'pin', right: true },
+          { label: 'How far price swung over a month', icon: 'calendar', right: true },
+          { label: 'Which way price has been heading', icon: 'road', right: true },
+          { label: 'Why price moved', icon: 'note', right: false },
+          { label: 'What price does next', icon: 'eye', right: false },
+          { label: 'Whether you should buy', icon: 'vote', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A chart records where price went, how far it moved and which way it was heading. Why it moved, what comes next and whether to buy are not on the chart. Why needs news, what comes next nobody can know, and whether to buy depends on your plan.',
+      },
+    },
+    {
+      title: 'Where the chart fits your plan',
+      art: 'planThree',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'From Lesson 28: a plan has an entry, a stop, a target and a size. A chart helps most with the stop: the price where your idea would be wrong (Lesson 32). A later chapter adds lines such as moving averages. The chart helps you choose. It does not choose for you.',
+    },
+  ],
+  // Your call, after the last card: the shape that "always works"
+  moment: {
+    context:
+      'A friend says one shape on a chart “always works”. He has seen it work three times. Zoe is about to trade it.',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Trust it fully and skip the stop, because it always works',
+      'Treat it as a tendency: keep her size small and her stop in place',
+      'Never use a chart again, because charts cannot predict',
+    ],
+    correct: 1,
+    explain:
+      'Three times is a hint, not a law, and the same shape can end either way. A small size and a stop let her try the idea and survive being wrong. Skipping the stop treats a tendency as a promise. Dropping charts throws away what a chart does show.',
+  },
+  checks: [],
+  notePrompt: 'Think of a chart you looked at today. What did it show, and what did it not show?',
+  canDo: [],
+  recap: {
+    title: 'What a chart can and cannot tell you',
+    points: [
+      { text: 'Chart reading describes what price did. It cannot promise what comes next.' },
+      { text: 'Known news is already in the price. A surprise moves it.' },
+      { text: 'A trend tends to carry on, and it does end.' },
+      {
+        text: 'People feel alike, so shapes repeat, but a chart cannot show why or what comes next.',
+      },
+    ],
+    highlight: {
+      text: 'You can now say what a chart shows, and what it never promises. Next up: Lesson 30.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 30 — Reading one candle (chapter 9, 2026-12-21) ───────────────────
+// Fact-checked text note 133 (outline notes 122, section 4). Owns `candle-body` and `wick` as reading entries
+// (Lesson 3 names the parts; this lesson teaches what their lengths say), how 24 hourly candles make one
+// daily candle, and "open equals the previous close" on Bybit. Real figures, Bybit public v5 kline, spot
+// BTCUSDT, UTC, fetched and recomputed 2026-12-21: 20 Aug 2026 O 69,338.40 H 73,406.50 L 68,907.30 C 73,022.10
+// (range 4,499.20, body 3,683.70 = 81.9%, close at 91.5% of the range, range 6.2% of the close); 23 Jan 2026
+// O 89,557.90 C 89,600.90; 21 Nov 2026 O 58,951.60 H 61,000.00 L 55,120.00 C 60,214.70 (range 5,880.00, body
+// 1,263.10, lower wick 3,831.60 = 65.16%, range 9.8% of the close; low in the 06:00 UTC hour, high in the
+// 14:00 UTC hour; the 24 hourly candles aggregate exactly to it); 14 Apr 2026 O 74,415.60 H 76,050.00
+// L 73,808.30 C 74,144.40 (art only). Open equals the previous close: 353 of 353 day pairs in 2026 for
+// BTCUSDT, SOLUSDT and LINKUSDT spot, so the card says it for Bybit's daily candles only. SunCoin is made
+// up. The draft's "Try it" card (tour `read-candle-clocks`) is left out: practice tour pending.
+
+const CANDLE_CHAIN_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-11-23',
+  bars: 7,
+  markers: [{ date: '2026-11-20', text: 'closed $58,951.60', position: 'below' }],
+  label:
+    'Bitcoin spot daily candles from 17 to 23 November 2026: 20 November closed at 58,951.60 and 21 November opened at 58,951.60, and each day opens where the day before closed.',
+  fallback: 'candleChain',
+};
+
+const lessonReadCandle: Lesson = {
+  id: 'lesson-read-candle',
+  number: 30,
+  title: 'Reading one candle',
+  stage: 'Reading the chart',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Two days, two stories',
+      art: 'twoCandles',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Here are two real Bitcoin days from Bybit’s spot market in 2026: 20 August and 23 January. On one, the price ended far above where it began. On the other, it ended almost exactly where it began, though it moved around in between. At first glance, candles all look alike. How can you tell these two days apart in one second?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekReadCandle',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'What the length of a body shows',
+        'What a long wick shows',
+        'How hours build one day',
+        'How a close sits in the range, and joins the next candle',
+      ],
+    },
+    {
+      title: 'The body: how far, which way',
+      art: 'bodyWick',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 3, a candle has an open and a close. Now read the gap between them. That block is the [[candle body|candle-body]]. A long body means price ended a long way from where it opened. A short body means it ended near where it began. The colour says which way: green is up, red is down. The body hides what happened on the way.',
+    },
+    {
+      title: 'The wicks: where it went and came back',
+      art: 'bodyWick',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'The lines above and below the body are [[wicks|wick]]. The tip of the upper one is the high; the tip of the lower one is the low. A long wick means price went that far and came back.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a ball tossed up and caught lower down. It did reach its top, even though you caught it lower. Where it stops matching: a ball follows physics. A price turns when buyers and sellers change their minds.',
+      },
+    },
+    {
+      title: 'Read a candle',
+      quiz: {
+        question:
+          'A made-up candle for SunCoin: open 50.00, high 56.00, low 49.00, close 55.00. Which sentence is true?',
+        options: [
+          'It is red, because it closed under its high',
+          'It is green, and it closed near its high',
+          'Its wicks are longer than its body',
+          'It closed at its low',
+        ],
+        correct: 1,
+        explain:
+          'Green means it closed above its open, and 55.00 is above 50.00. Its high is 56.00, so it closed only 1.00 under the top. The body, 5.00, is far longer than each wick, 1.00. Red would need a close under the open.',
+      },
+    },
+    {
+      title: 'Math: body and wicks',
+      art: 'bodyWick',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'A made-up SunCoin candle: open 80.00, high 86.00, low 78.00, close 84.00. Let us split its range into body and wicks.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Range', sum: '86.00 − 78.00 = 8.00' },
+          { label: 'Body', sum: '84.00 − 80.00 = 4.00' },
+          { label: 'Upper wick', sum: '86.00 − 84.00 = 2.00' },
+          { label: 'Lower wick', sum: '80.00 − 78.00 = 2.00' },
+          { label: 'Body share', sum: '4.00 ÷ 8.00 = 0.5' },
+          { label: 'As a percent', sum: '0.5 × 100 = 50' },
+        ],
+        answer:
+          'Half of this candle’s range is body. The other half is wicks, **2.00** at each end. A body of half the range or more means the day mostly went one way.',
+      },
+    },
+    {
+      title: 'Match: shape to reading',
+      quiz: {
+        format: 'match',
+        question: 'Match each shape to what it says about the day.',
+        pairs: [
+          {
+            term: 'Long body, tiny wicks',
+            meaning: 'Went one way most of the day and closed near its end',
+          },
+          {
+            term: 'Small body, wicks at both ends',
+            meaning: 'Swung both ways and closed near where it opened',
+          },
+          { term: 'Long upper wick, closed low', meaning: 'Rose high, then came back down' },
+          { term: 'Long lower wick, closed high', meaning: 'Fell low, then came back up' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A long body is a long way from open to close, so the day went one way. A small body means the open and the close are near each other, however far the wicks went. A long wick shows how far price reached before it came back. The shape describes the day. It does not predict the next one.',
+      },
+    },
+    {
+      title: 'A long body: one way most of the day',
+      art: 'candleShapes',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: '20 August 2026, Bitcoin on Bybit’s spot market: the long green day from the start. It opened at 69,338.40 and closed at 73,022.10. The body is about 82% of the high-to-low range, so the close sits near the top, 91% of the way up. Price went one way most of the day. 23 January is the other kind: a short body that ended where it began. A shape describes the day only, not the next one.',
+    },
+    {
+      title: 'A long wick: went there, came back',
+      art: 'candleShapes',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: '21 November 2026. Bitcoin opened at 58,951.60 and fell as low as 55,120.00, in the 06:00 UTC hour. Then it climbed back, reached 61,000.00 in the 14:00 UTC hour and closed at 60,214.70, above the open. The lower wick is much longer than the body. Price went there and came back. A wick shows the reach, not the reason: the candle does not say why.',
+    },
+    {
+      title: 'Math: the wick as a share',
+      art: 'candleShapes',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'How much of 21 November’s range was the lower wick? Real figures, Bybit spot.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Range', sum: '61,000.00 − 55,120.00 = 5,880.00' },
+          { label: 'Lower wick', sum: '58,951.60 − 55,120.00 = 3,831.60' },
+          { label: 'Share', sum: '3,831.60 ÷ 5,880.00 ≈ 0.6516' },
+          { label: 'As a percent', sum: '0.6516 × 100 = 65.16' },
+        ],
+        answer:
+          'About **65%** of that day’s range was the lower wick: most of the range lay under the open, then price came back.',
+      },
+    },
+    {
+      title: 'Which day travelled further?',
+      quiz: {
+        question:
+          'Lesson 19 measured how far a coin travelled in a day: its high minus its low. Two real Bitcoin days. 20 August: high-to-low gap 4,499.20, body 3,683.70. 21 November: gap 5,880.00, body 1,263.10. Which day travelled further?',
+        options: [
+          '20 August, because its body is bigger',
+          'Both the same, because both closed green',
+          '21 November, because its high-to-low gap is bigger',
+        ],
+        correct: 2,
+        explain:
+          'Travelled counts from the day’s low to its high, wicks included. 21 November’s gap is 5,880.00 against 4,499.20. As a share of each day’s close, that is 9.8% against 6.2%, a fairer way to compare two days. 20 August has the bigger body, but a body only spans the open to the close.',
+      },
+    },
+    {
+      title: 'Hours build the day',
+      art: 'hoursToDay',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'The time menu above the chart sets how long one candle lasts. On Bybit a day runs 00:00 to 24:00 UTC, the world clock (Lesson 19), so a daily candle is 24 hourly candles. Its open is the first hour’s open, its high the highest hourly high, its low the lowest hourly low, and its close the last hour’s close.',
+    },
+    {
+      title: 'Which hour is the daily high?',
+      quiz: {
+        question:
+          'The 24 hourly candles of 21 November 2026 had highs from 56,509.30 up to 61,000.00. The last hour, 23:00 UTC, had a high of 60,335.90. What is the daily candle’s high?',
+        options: [
+          '61,000.00, the highest of the 24 hourly highs',
+          '60,335.90, the high of the last hour',
+          'The average of the 24 hourly highs',
+        ],
+        correct: 0,
+        explain:
+          'A high is the highest price reached, so the day’s high is the highest of the hourly highs, 61,000.00, reached in the 14:00 UTC hour. The last hour only tells you where the day closed. An average would be lower than a price the market really touched.',
+      },
+    },
+    {
+      title: 'Candles join up',
+      chart: CANDLE_CHAIN_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 1, crypto never closes, so one candle ends as the next begins. On Bybit’s daily candles, each one opened at exactly the price the last one closed at. From 1 January to 20 December 2026 that held for 353 of 353 day pairs, for Bitcoin, Solana and Chainlink alike. So the candles form a chain. A big jump shows as a long body or a long wick, never a gap.',
+    },
+    {
+      title: 'Pick 3: what a long upper wick tells',
+      quiz: {
+        format: 'pick',
+        question:
+          'A candle has a long upper wick and a small body low in its range. Pick the three true statements.',
+        tiles: [
+          {
+            label: 'The tip of the wick is the highest price of that period',
+            icon: 'eye',
+            right: true,
+          },
+          { label: 'Price rose high, then came back down', icon: 'repeat', right: true },
+          { label: 'The close sits well under the high', icon: 'pie', right: true },
+          { label: 'The next candle will fall', icon: 'lightning', right: false },
+          { label: 'A long wick is a sign to sell', icon: 'coins', right: false },
+          {
+            label: 'Every long upper wick marks the end of a rise',
+            icon: 'calendar',
+            right: false,
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The tip is the high, and the close sits below it, so price came back. That describes the period that is over. One wick cannot tell you which way the next candle goes, and it is not a sign to sell. A plan with an entry, a stop and a target does the deciding (Lesson 28).',
+      },
+    },
+  ],
+  // Your call, after the last card: three green days in a row
+  moment: {
+    context:
+      'Sam looks at a chart with three green daily candles in a row. A friend says: “A fourth green one is certain.” (Made-up friend and chart.)',
+    question: 'What is the honest answer?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Agree: three green candles in a row never stop',
+      'A colour records the day that is over; it does not promise the next one',
+      'Sell now, because a red candle must come next',
+    ],
+    correct: 1,
+    explain:
+      'From Lesson 3: a candle shows what happened, never what comes next. A green day closed above its open, and that is all it says. A fourth day can be green or red. Both the “certain” and the “must” go past what the chart shows.',
+  },
+  checks: [],
+  notePrompt:
+    'Open a daily chart. Pick one candle and say in your own words how far it went and where it closed.',
+  canDo: [],
+  recap: {
+    title: 'Reading one candle',
+    points: [
+      {
+        text: 'A long body is a long way from open to close; a short body ended near where it began.',
+      },
+      { text: 'A wick is how far price went before it came back.' },
+      { text: '24 hourly candles make one daily candle.' },
+      {
+        text: 'A candle closes somewhere in its range, and on Bybit’s daily candles the next one opens there.',
+      },
+    ],
+    highlight: {
+      text: 'You can now read a candle’s shape for what it says about its day. Next up: Lesson 31.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 31 — Highs, lows and which way it is going (chapter 9, 2026-12-21) ─
+// Fact-checked text note 134 (outline notes 122, section 5). Owns `swing-high`, `swing-low`, `uptrend`,
+// `downtrend` and `sideways`: our rule (a candle's high is above the highs of the two candles on each side;
+// a low likewise), a swing is known two days late, and the first warnings of a broken climb. Real figures,
+// Bybit public v5 kline, spot BTCUSDT, UTC, all 354 daily bars of 2026 re-fetched and every swing point,
+// bar count and percent recomputed 2026-12-21 (no difference from the fact check): swing highs 14 Apr
+// 76,050.00, 17 Apr 78,347.90, 22 Apr 79,472.20, 27 Apr 79,500.00, 6 May 82,853.00, 10 May 82,478.10 (374.90,
+// 0.452% lower; known 12 May), 14 May 82,056.20; swing lows 12 Apr 70,504.40, 16 Apr 73,292.00, 20 Apr
+// 73,711.30, 29 Apr 74,936.60, 8 May 79,179.80, 18 May 76,028.10; 15 May close 79,110.40 (69.40 under the
+// 8 May low; the 13 May wick, low 78,759.10, closed at 79,322.00); 5 Jun close 61,060.80 is 22.8% under it;
+// January: highs 97,950.00 / 91,230.50 / 90,611.10, lows 87,253.50 / 86,080.70; July and August: highs
+// 64,699.00 to 66,968.50, lows 61,819.50 to 63,761.70; 4 Apr to 18 May 67,300.70 to 76,999.40 (45 bars,
+// +14.41%), 12 to 18 May 80,496.40 to 76,999.40 (7 bars, −4.34%). The five candles of `swingLate` are the
+// real 15 to 19 Apr days. SunCoin on card 7 is made up. No cause is given for the June fall.
+
+const BTC_SWING_A: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-04-23',
+  bars: 10,
+  markers: [
+    { date: '2026-04-17', text: 'Swing high', position: 'above' },
+    { date: '2026-04-20', text: 'Swing low', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 14 to 23 April 2026: the 17 April candle is a swing high and the 20 April candle a swing low.',
+  fallback: 'zigzag',
+};
+
+const BTC_SWING_B_LETTERS: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-04-22',
+  bars: 11,
+  markers: [
+    { date: '2026-04-14', text: 'C', position: 'above' },
+    { date: '2026-04-16', text: 'A', position: 'below' },
+    { date: '2026-04-18', text: 'B', position: 'above' },
+    { date: '2026-04-20', text: 'D', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 12 to 22 April 2026, four candles marked: A on 16 April, B on 18 April, C on 14 April and D on 20 April.',
+  fallback: 'zigzag',
+};
+
+const BTC_SWING_B_NUMBERS: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-04-22',
+  bars: 11,
+  markers: [
+    { date: '2026-04-14', text: '1', position: 'above' },
+    { date: '2026-04-16', text: '2', position: 'below' },
+    { date: '2026-04-17', text: '3', position: 'above' },
+    { date: '2026-04-20', text: '4', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 12 to 22 April 2026, four candles numbered: 1 on 14 April, 2 on 16 April, 3 on 17 April and 4 on 20 April.',
+  fallback: 'zigzag',
+};
+
+const BTC_UP_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-05-10',
+  bars: 31,
+  markers: [
+    { date: '2026-04-12', text: 'Low', position: 'below' },
+    { date: '2026-04-14', text: 'High', position: 'above' },
+    { date: '2026-04-20', text: 'Low', position: 'below' },
+    { date: '2026-04-22', text: 'High', position: 'above' },
+    { date: '2026-05-06', text: 'High', position: 'above' },
+    { date: '2026-05-08', text: 'Low', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 10 April to 10 May 2026: swing lows from 70,504.40 up to 79,179.80 and swing highs from 76,050.00 up to 82,853.00, each higher than the last.',
+  fallback: 'zigzag',
+};
+
+const BTC_DOWN_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-02-02',
+  bars: 22,
+  markers: [
+    { date: '2026-01-14', text: 'High', position: 'above' },
+    { date: '2026-01-21', text: 'Low', position: 'below' },
+    { date: '2026-01-23', text: 'High', position: 'above' },
+    { date: '2026-01-25', text: 'Low', position: 'below' },
+    { date: '2026-01-28', text: 'High', position: 'above' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 12 January to 2 February 2026: swing highs from 97,950.00 down to 90,611.10 and swing lows from 87,253.50 down to 86,080.70, each lower than the last.',
+  fallback: 'chartRecord',
+};
+
+const BTC_SIDE_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-08-16',
+  bars: 43,
+  markers: [
+    { date: '2026-07-13', text: 'Low', position: 'below' },
+    { date: '2026-07-21', text: 'High', position: 'above' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 5 July to 16 August 2026: swing highs between 64,699.00 and 66,968.50 and swing lows between 61,819.50 and 63,761.70, a level band.',
+  fallback: 'chartRecord',
+};
+
+const BTC_BREAK_FIRST: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-05-12',
+  bars: 33,
+  markers: [
+    { date: '2026-05-06', text: 'High', position: 'above' },
+    { date: '2026-05-10', text: 'Lower high', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 10 April to 12 May 2026: the swing high of 6 May, 82,853.00, and a slightly lower swing high on 10 May, 82,478.10.',
+  fallback: 'chartRecord',
+};
+
+const BTC_BREAK_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-05-20',
+  bars: 41,
+  markers: [
+    { date: '2026-05-14', text: 'Lower high', position: 'above' },
+    { date: '2026-05-18', text: 'Lower swing low', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 10 April to 20 May 2026: a second lower high on 14 May and a lower swing low on 18 May (the close under the last swing low came on 15 May).',
+  fallback: 'chartRecord',
+};
+
+const BTC_CLOCKS_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-05-18',
+  bars: 45,
+  markers: [
+    // Arrows only: the chart is half as wide as the card, so a price label here is cut off (the
+    // numbers are in the card's text and on the 7-day chart beside it)
+    { date: '2026-04-04', text: '', position: 'below' },
+    { date: '2026-05-18', text: '', position: 'above' },
+  ],
+  beside: {
+    symbol: 'BTCUSDT',
+    category: 'spot',
+    end: '2026-05-18',
+    bars: 7,
+    markers: [
+      { date: '2026-05-12', text: '$80,496.40', position: 'above' },
+      { date: '2026-05-18', text: '$76,999.40', position: 'below' },
+    ],
+    label: 'Bitcoin spot daily candles from 12 to 18 May 2026, a 7-day chart.',
+    fallback: 'chartRecord',
+  },
+  label:
+    'The same coin on two clocks, spot daily candles ending 18 May 2026: on the 45-day chart the close rose from 67,300.70 to 76,999.40, and on the 7-day chart it fell from 80,496.40 to 76,999.40.',
+  fallback: 'chartRecord',
+};
+
+const lessonSwingsTrends: Lesson = {
+  id: 'lesson-swings-trends',
+  number: 31,
+  title: 'Highs, lows and which way it is going',
+  stage: 'Reading the chart',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Zigs and zags',
+      art: 'zigzag',
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'Look at any price line and you see zigs and zags. Their tops and bottoms carry the story. If every top sits higher than the one before, and every bottom too, what is the price doing?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekSwingPoints',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'How to spot swing highs and swing lows',
+        'How highs and lows tell up, down and sideways apart',
+        'How a staircase starts to break',
+        'Why a swing is only known late',
+      ],
+    },
+    {
+      title: 'Swing highs and swing lows',
+      chart: BTC_SWING_A,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A swing point is a turning point on the chart, not a swing trader’s whole move (Lesson 26). A [[swing high|swing-high]] is a candle whose high is above the highs of the two candles on each side. A [[swing low|swing-low]] is the same upside down: its low is under the lows of the two candles on each side. This is our rule. Other traders count differently.',
+    },
+    {
+      title: 'A swing is known late',
+      art: 'swingLate',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'You cannot spot a swing high on the day it forms. A candle only counts once two later candles stay under its high. On a daily chart that is two days. So the newest two candles are never swing points yet. The 17 April high, 78,347.90, was known as a swing high only after 18 and 19 April stayed lower (77,414.80 and 76,244.00). A swing point is a sign that arrives late. It is not a forecast.',
+    },
+    {
+      title: 'Which marked candle is a swing high?',
+      quiz: {
+        question: 'One of the four marked candles is a swing high. Which one?',
+        chart: BTC_SWING_B_LETTERS,
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        options: ['A', 'B', 'C', 'D'],
+        correct: 2,
+        explain:
+          'C is the 14 April candle. Its high, 76,050.00, is above the highs of the two days before and the two days after, so it is a swing high. A (16 April) and D (20 April) are swing lows: their lows are under their neighbours’. B (18 April) is neither: its high sits under 17 April’s.',
+      },
+    },
+    {
+      title: 'Higher highs, higher lows: an uptrend',
+      chart: BTC_UP_2026,
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      text: 'An [[uptrend|uptrend]] is a trend (Lesson 29) that climbs: each swing high and each swing low is higher than the one before. On Bybit, from 12 April to 8 May 2026, Bitcoin’s swing lows rose from 70,504.40 to 79,179.80, and its swing highs from 76,050.00 to 82,853.00.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a staircase: every landing sits above the last. Where it stops matching: stairs stay put, but a price staircase can break.',
+      },
+    },
+    {
+      title: 'Math: is each step higher?',
+      art: 'stairs',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'A made-up coin, SunCoin. Its swing lows were 62.00, then 65.00. Its swing highs were 70.00, then 74.00. Is each step up?',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Step up in highs', sum: '74.00 − 70.00 = 4.00' },
+          { label: 'Step up in lows', sum: '65.00 − 62.00 = 3.00' },
+        ],
+        answer: 'Both steps are above zero: higher highs and higher lows. That is an **uptrend**.',
+      },
+    },
+    {
+      title: 'Label the points',
+      quiz: {
+        question: 'The four numbered points, in order, are:',
+        chart: BTC_SWING_B_NUMBERS,
+        presenter: { who: 'tock', mood: 'curious', pose: 'point' },
+        options: [
+          'A high, a low, a lower high, a lower low',
+          'A high, a low, a higher high, a higher low',
+          'A high, a low, a higher high, a lower low',
+          'Four swing highs in a row',
+        ],
+        correct: 1,
+        explain:
+          'Point 1 is a swing high and point 2 a swing low. Point 3 is a swing high above point 1 (78,347.90 against 76,050.00). Point 4 is a swing low above point 2 (73,711.30 against 73,292.00). Higher highs and higher lows: the start of an uptrend.',
+      },
+    },
+    {
+      title: 'Lower highs, lower lows: a downtrend',
+      chart: BTC_DOWN_2026,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Turn the staircase upside down and you get a [[downtrend|downtrend]]: each swing high and each swing low is lower than the one before. In January 2026, Bitcoin’s swing highs on Bybit fell from 97,950.00 (14 January) to 91,230.50 (23 January) to 90,611.10 (28 January). Its swing lows fell from 87,253.50 to 86,080.70. A falling trend can end. It is a description, not a promise.',
+    },
+    {
+      title: 'Level highs and lows: sideways',
+      chart: BTC_SIDE_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'stand' },
+      text: 'From Lesson 1: a price can drift sideways. When the swing highs keep turning back from one zone, and the swing lows too, the price is moving [[sideways|sideways]]. From 10 July to 9 August 2026, Bitcoin’s swing highs stayed between 64,699.00 and 66,968.50, its swing lows between 61,819.50 and 63,761.70. Level means the tops return to one zone; lower means a top stops short of the last. Neither has an exact size.',
+    },
+    {
+      title: 'Match: pattern to name',
+      quiz: {
+        format: 'match',
+        question: 'Match each pattern of swing points with what it tells you.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        pairs: [
+          { term: 'Higher highs and higher lows', meaning: 'An uptrend' },
+          { term: 'Lower highs and lower lows', meaning: 'A downtrend' },
+          { term: 'Highs and lows at about the same levels', meaning: 'Sideways' },
+          {
+            term: 'A lower high after higher highs',
+            meaning: 'A first sign the climb is tiring',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Both rising means up, both falling means down, level means sideways. A lower high after a climb is only the first warning: the price did not reach as high this time. It is a reason to look again, not proof that the climb is over.',
+      },
+    },
+    {
+      title: 'The first sign: a lower high',
+      chart: BTC_BREAK_FIRST,
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'A climb seldom ends in one step. The 6 May swing high was 82,853.00. The next one, on 10 May, was 82,478.10: lower, but only by 374.90, about 0.45%. You could only be sure of it on 12 May, two days later. A small step like this is a warning, not a verdict. The staircase might still go on.',
+    },
+    {
+      title: 'The break',
+      chart: BTC_BREAK_2026,
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'On 14 May a second lower high formed, 82,056.20 (known on 16 May). On 15 May the day closed at 79,110.40, just under the last swing low, 79,179.80. A close under a low matters more than a dip under it. The 18 May low, 76,028.10, was a lower swing low, known on 20 May. Hindsight (Lesson 15): the close on 5 June, 61,060.80, was 22.8% under 15 May’s. On the day, nobody knew.',
+    },
+    {
+      title: 'Put the warnings in order',
+      quiz: {
+        format: 'order',
+        question: 'Put the warnings in the order they appeared on the chart, first to last.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        steps: [
+          'Higher highs and higher lows (the climb)',
+          'A lower high',
+          'A close under the last swing low',
+          'A lower swing low under the old one',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The climb came first. Then came a lower high (10 May), then a close under the last swing low (15 May), then a lower swing low (18 May, known on 20 May). Each one alone is only a warning. The more of them stack up, the more seriously you take them.',
+      },
+    },
+    {
+      title: 'Same coin, two clocks',
+      chart: BTC_CLOCKS_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'The same coin looks different on a longer and a shorter view. On a 45-day chart, Bitcoin’s close rose from 67,300.70 (4 April) to 76,999.40 (18 May): up 14.4%. On a 7-day chart, from 80,496.40 (12 May) to the same 76,999.40: down 4.3%. Same coin, same day, two directions.',
+    },
+    {
+      title: 'Who is right?',
+      quiz: {
+        question:
+          'One trader looks at the 45-day chart and says Bitcoin is climbing. Another looks at the 7-day chart and says it is falling. Who is right?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'The 7-day trader, because newer prices always matter more',
+          'The 45-day trader, because a longer view always wins',
+          'Neither: a chart cannot show a direction',
+          'Both: each reads their own view. Choose the view that fits your plan',
+        ],
+        correct: 3,
+        explain:
+          'Each trader reads their own view correctly. A swing trader (Lesson 26) holding for days looks at a shorter stretch than someone holding for months. The view should match how long you plan to hold, so write it down before you read the swings.',
+      },
+    },
+  ],
+  // Your call, after the last card: the first lower high
+  moment: {
+    context:
+      'You hold Bitcoin from the climb. Your plan, written before: hold while the staircase holds, and sell if a day closes under the last swing low. A swing high from two days ago is now known, and it is lower than the one before. The close is still well above your last swing low.',
+    question: 'What do you do?',
+    presenter: { who: 'tick', mood: 'curious' },
+    options: [
+      'Keep the plan and watch: your sell sign has not come',
+      'Sell everything now: a lower high means the climb is over',
+      'Buy more now, to make up for the weaker high',
+    ],
+    correct: 0,
+    explain:
+      'Your plan says what counts as a sell sign, and the sign has not come. A lower high is only a first warning, so you look again and stay ready. Selling in a hurry treats a hint as proof. Buying more adds to a trade that just showed a weak sign.',
+  },
+  checks: [],
+  notePrompt:
+    'Open a daily chart of a coin you know. Write down the last swing high and swing low you can find, and whether the pair looks up, down or sideways.',
+  canDo: [],
+  recap: {
+    title: 'Highs, lows and which way it is going',
+    points: [
+      { text: 'A swing high or swing low is a turn, with candles on both sides.' },
+      {
+        text: 'Higher highs and lows make an uptrend, lower ones a downtrend, level ones sideways.',
+      },
+      {
+        text: 'A lower high is the first warning, and a close under the last swing low is a stronger one.',
+      },
+      { text: 'A swing is only known after price turns away.' },
+    ],
+    highlight: {
+      text: 'You can now name the swing points on a chart and say which way it is going. Next up: Lesson 32.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 32 — Read first, then act (chapter 9, 2026-12-21) ─────────────────
+// Fact-checked text note 135 (outline notes 122, section 6). Owns `trend-line`, `confirmation`, a stop
+// from the chart and the five-step read; Lesson 17 owns size = loss ÷ stop distance, Lesson 21 the stop as
+// a trigger, Lesson 28 the plan. Real figures, Bybit public v5 kline, spot BTCUSDT, daily, UTC, 12 Jan to
+// 18 May 2026 re-fetched and every figure recomputed 2026-12-21 (no difference from the fact check): close
+// 14 Jan 96,950.80 and 25 Jan 86,669.40 (−10.605%); lows 16 Apr 73,292.00 and 29 Apr 74,936.60, so the line
+// rises 126.5077 a day (1,644.60 ÷ 13) and stands at 73,798.03 on 20 Apr (the 20 Apr low, 73,711.30, is
+// 86.73 under it), 77,213.74 on 17 May (low 76,713.10, 500.64 under; close 77,460.70, 246.96 over) and
+// 77,340.25 on 18 May (close 76,999.40, 340.85 / 0.4407% under, the first close under it); swing low 8 May
+// 79,179.80; 13 May low 78,759.10 (420.70 under it) closed 79,322.00, 14 May closed 81,089.40, 15 May
+// closed 79,110.40 (69.40 / 0.0876% under); lower highs 14 Jan 97,950.00, 23 Jan 91,230.50, 28 Jan
+// 90,611.10, then 8 Feb 72,268.80, 15 Feb 70,973.40, 25 Feb 70,000.90; 6 Feb low 60,000.00; 4 Mar close
+// 72,668.20 (+21.11% over it); 25 Jan low 86,080.70 (the 6 Feb low is 30.30% under). Bars: 10 Apr to
+// 10 May 31, to 18 May 39, to 20 May 41 (the 18 May swing low needs two later candles), 12 Jan to 6 Feb 26, to 4 Mar 52. SunCoin on cards 9 and 10 is made up. No cause
+// is given for the fall. The draw card's two points are lows, so it is `straight` (graded against the
+// straight line between them). The practice tour `draw-trend-line` does not exist yet: no Try it card.
+
+const READ_FALL_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-02-06',
+  bars: 26,
+  markers: [],
+  freezeAt: '2026-01-25',
+  label:
+    'Bitcoin daily candles on the spot market, 12 to 25 January 2026, rising to about 97,000 on 14 January, then falling to about 86,700 on 25 January.',
+  fallback: 'chartRecord',
+};
+
+const READ_CLIMB_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-05-10',
+  bars: 31,
+  markers: [],
+  label:
+    'Bitcoin daily candles on the spot market, 10 April to 10 May 2026, with a low on 16 April and a higher low on 29 April.',
+  fallback: 'zigzag',
+};
+
+const READ_BREAK_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-05-18',
+  bars: 39,
+  markers: [
+    { date: '2026-04-16', text: '73,292.00', position: 'below' },
+    { date: '2026-04-29', text: '74,936.60', position: 'below' },
+    { date: '2026-05-17', text: 'Wick under', position: 'below' },
+    { date: '2026-05-18', text: 'Close 76,999.40', position: 'above' },
+  ],
+  trendLine: {
+    from: { date: '2026-04-16', price: 73_292 },
+    to: { date: '2026-05-18', price: 77_340.25 },
+  },
+  label:
+    'Bitcoin daily candles on the spot market, 10 April to 18 May 2026, with a green line through the lows of 16 and 29 April: on 17 May a wick went under it and the day closed above, and on 18 May the close, 76,999.40, was under it.',
+  fallback: 'chartRecord',
+};
+
+const READ_PLAN_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-05-18',
+  bars: 39,
+  markers: [],
+  freezeAt: '2026-05-15',
+  planLine: { price: 79_179.8, label: 'Swing low 8 May' },
+  label:
+    'Bitcoin daily candles on the spot market from 10 April to 15 May 2026, under a dashed line at the 8 May swing low, 79,179.80; once answered, on to 18 May.',
+  fallback: 'chartRecord',
+};
+
+const READ_SIGN_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-03-04',
+  bars: 52,
+  markers: [
+    { date: '2026-02-06', text: 'Low 60,000.00', position: 'below' },
+    { date: '2026-02-08', text: 'First top 72,268.80', position: 'above' },
+    { date: '2026-03-04', text: 'Close 72,668.20', position: 'below' },
+  ],
+  label:
+    'Bitcoin daily candles on the spot market, 12 January to 4 March 2026: a low of 60,000.00 on 6 February, a first bounce to 72,268.80 on 8 February, then lower bounces until a close of 72,668.20 on 4 March.',
+  fallback: 'chartRecord',
+};
+
+const lessonReadChart: Lesson = {
+  id: 'lesson-read-chart',
+  number: 32,
+  title: 'Read first, then act',
+  stage: 'Reading the chart',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'It looks cheap',
+      chart: READ_FALL_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Zoe, from Lesson 16, studies Bitcoin on Bybit’s chart. It closed at 96,950.80 on 14 January 2026 and at 86,669.40 on 25 January, down 10.6%. “Cheap!” she thinks. But cheap against last week says nothing about next week. Lesson 16 said a coin on the move is a reason to look, not to buy, and a fall is no different. What should she check first?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekReadChart',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'How to draw a trend line and what a break means',
+        'Why you wait for a sign before you act',
+        'How a chart helps you place a stop',
+        'A five-step way to read any chart',
+      ],
+    },
+    {
+      title: 'Draw a trend line',
+      art: 'trendRamp',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Join two swing lows (Lesson 31) with a straight line, pushed forward. That is a [[trend line|trend-line]]. A third low on it backs it up. In a fall, join two swing highs. The Trend Line tool (left toolbar) draws one.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a ramp under a rolling ball. While the ball rides the ramp, the climb is steady. Where it stops matching: a ramp is solid, but a price can go straight through a trend line.',
+      },
+    },
+    {
+      title: 'Draw the line',
+      quiz: {
+        format: 'draw',
+        chart: READ_CLIMB_2026,
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        draw: {
+          buy: { date: '2026-04-16', price: 73_292, label: 'First low' },
+          sell: { date: '2026-04-29', price: 74_936.6, label: 'Second low' },
+          hint: 'Start at the low wick of 16 April and end at the low wick of 29 April.',
+          straight: true,
+        },
+        question:
+          'Here is Bitcoin for a month. Swing lows are turning points where price stops falling. Draw one straight line from the low of 16 April 2026 to the low of 29 April.',
+        options: [],
+        correct: 0,
+        explain:
+          'The line climbs 1,644.60 (74,936.60 − 73,292.00) over 13 days. It has only two touches so far, so treat it as a guess until a third low lands on it. Even now it is a judgement: the low of 20 April dipped 86.73 under it, and a wick is not a close. A line is drawn after the fact, so it can look neater than it felt on the day (Lesson 15).',
+      },
+    },
+    {
+      title: 'When the line breaks',
+      chart: READ_BREAK_2026,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'On 18 May 2026 Bitcoin’s close, 76,999.40, was the first one under the line: 340.85 below it, 0.44%. That is a thin break, a warning and not proof: the line had only two touches. A wick is not a break: on 17 May the low went 500.64 under the line, yet the day closed 246.96 above it. A trend line and a swing low are two rules that can speak on different days: pick yours first.',
+    },
+    {
+      title: 'What does the plan say?',
+      quiz: {
+        format: 'buy-sell',
+        chart: READ_PLAN_2026,
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        plan: 'You hold Bitcoin from the climb. Hold while the staircase holds. Sell if a day closes under the last swing low, 79,179.80 (8 May). Today, 15 May, closed at 79,110.40.',
+        question: 'What does the plan say?',
+        options: ['Buy', 'Sell'],
+        correct: 1,
+        explain:
+          'The plan said sell on a close under 79,179.80, and today closed under it, at 79,110.40. That is a thin break, and that is exactly why the rule is written first: a rule can be wrong sometimes, but a feeling has no rule at all. A wick is not a close: on 13 May the low dipped under 79,179.80, yet the day closed above it. The trend line broke only on 18 May, so two rules can speak on different days: choose yours before you trade.',
+      },
+    },
+    {
+      title: 'Wait for a sign',
+      chart: READ_SIGN_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'After a fall, a bounce is not a turn. Wait for [[confirmation|confirmation]]: a close above the last top that held price down. After the 60,000.00 low of 6 February, the bounces stayed under the first, 72,268.80 (then 70,973.40, 68,705.80, 70,000.90). A close above them came on 4 March, at 72,668.20, 21.1% over the low. The cost of waiting: you give up that first part.',
+    },
+    {
+      title: 'A stop from the chart',
+      art: 'stopFromLow',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Lesson 28: the stop is the price where your idea has failed. On a chart that is often just under the last swing low: lose it, and the staircase is broken. Leave a little room so a quick touch does not trigger it. On Spot, open Exits on the buy form, switch on stop loss and fill in Stop loss, price.',
+    },
+    {
+      title: 'Math: stop, distance, size',
+      art: 'stopFromLow',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Lesson 17: size is the loss you accept divided by the stop distance. Here the distance is in price, so the answer is coins. A made-up case on SunCoin: bought at 80.00, last swing low 76.00, a room of 0.50, a loss of 9.00 accepted. Fees and any price jump left out.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Stop under the low', sum: '76.00 − 0.50 = 75.50' },
+          { label: 'Distance to the stop', sum: '80.00 − 75.50 = 4.50' },
+          { label: 'Coins to buy', sum: '9.00 ÷ 4.50 = 2' },
+          { label: 'Cost of the buy', sum: '2 × 80.00 = 160.00' },
+          { label: 'Check the loss', sum: '2 × 4.50 = 9.00' },
+        ],
+        answer:
+          'Buy **2 coins**. If the stop fires, the loss is about **9.00** plus fees, and a late fill can make it larger (Lesson 21).',
+      },
+    },
+    {
+      title: 'Where does the stop go?',
+      quiz: {
+        question:
+          'You bought SunCoin (made up) at 80.00 and it trades there now. The last swing low is 76.00. Your plan: the idea has failed if price drops under that low, and the loss stays small. Where does the stop sell go?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          '80.50, above the price',
+          '78.00, between the low and the price',
+          '75.50, a little under the low',
+          '70.00, a round number far below',
+        ],
+        correct: 2,
+        explain:
+          'A stop just under the swing low sits where the idea has failed, with a little room for a touch. 78.00 is above the low, so it can fire while the climb is still fine. A stop sell above the price is refused here, because a stop-loss must sit below it. 70.00 ties to no turning point, and the extra distance means a smaller size or a bigger loss (Lesson 17).',
+      },
+    },
+    {
+      title: 'Five steps to read a chart',
+      art: 'fiveSteps',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A five-step read, for any chart. 1. Pick the clock (Lesson 26), Zoe’s first check: the time menu above the chart sets how long one candle is. 2. Mark the last swing points (Lesson 31). 3. Name the direction and draw the line. 4. Write the price that would prove that direction wrong: your stop. 5. Act only on a sign you wrote down first. With none, wait or skip. Skipping is a choice, not a failure.',
+    },
+    {
+      title: 'Put the steps in order',
+      quiz: {
+        format: 'order',
+        question: 'Drag the five steps of a read into the order you do them.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        steps: [
+          'Pick the clock',
+          'Mark the last swing points',
+          'Name the direction and draw the line',
+          'Write the price that proves it wrong',
+          'Act only on a sign, or wait',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The clock comes first, because swings change with it (Lesson 26). Swing points come next, since the direction and the line are built from them. Your stop comes after the direction, because it is the price that would prove that direction wrong, and before any order (Lesson 28). The sign you wrote down decides the last step, and “wait” counts as an answer.',
+      },
+    },
+    {
+      title: 'Ready to act when',
+      quiz: {
+        format: 'pick',
+        question:
+          'You are about to act on a chart. Pick the three things that should be true first.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'point' },
+        tiles: [
+          { label: 'It looks cheap after a fall', icon: 'coins', right: false },
+          { label: 'I know which clock I am reading', icon: 'calendar', right: true },
+          { label: 'A friend is sure it will turn', icon: 'people', right: false },
+          { label: 'I can name the last swing low', icon: 'pin', right: true },
+          { label: 'I fear missing out', icon: 'lightning', right: false },
+          { label: 'I know the price that proves me wrong', icon: 'eye', right: true },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The three true ones are things you can check on the chart: the clock, the last swing low and the price that proves you wrong. A cheap look, a sure friend and the fear of missing out are feelings, and none of them tells you where the idea fails.',
+      },
+    },
+  ],
+  // Your call, after the last card: the cheap-looking fall
+  moment: {
+    context:
+      'Your plan says: no trade without a sign and a stop. Bitcoin has slid from 96,950.80 to 86,669.40 in 11 days, and a friend texts: “It is so cheap now. Buy!”',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    chart: READ_FALL_2026,
+    options: [
+      'Buy now: it is down 10.6%, so it must be cheap',
+      'Wait for a sign, and write the stop before any buy',
+      'Buy a little with no stop, since it is only a little',
+      'Follow the friend: they sound sure',
+    ],
+    correct: 1,
+    explain:
+      'Your plan asks for a sign and a stop, and a fall is neither. Waiting costs you the first part of a turn, if one comes; buying without a stop costs you the choice of where the loss ends. A friend’s certainty is a feeling, not a price. Hindsight (Lesson 15), which nobody had on 25 January: the low of 6 February was 60,000.00, 30.3% under the 25 January low of 86,080.70. That says what happened, not what a rule should have predicted.',
+  },
+  checks: [],
+  notePrompt:
+    'Open any chart. Write its last swing low, the way it is heading, and the price that would prove it wrong.',
+  canDo: [],
+  recap: {
+    title: 'Read first, then act',
+    points: [
+      { text: 'A trend line joins two swing lows or highs; a close beyond it is a warning.' },
+      { text: 'Wait for a sign, not for a cheap look.' },
+      {
+        text: 'Put the stop just beyond the swing point; size follows: the loss you accept ÷ the distance.',
+      },
+      { text: 'Read in five steps: clock, swing points, direction, stop, then act or wait.' },
+    ],
+    highlight: {
+      text: 'You can now draw a trend line, wait for a sign and place a stop from the chart. Next up: the chapter checkpoint.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -7557,6 +8843,10 @@ export const LESSONS: readonly Lesson[] = [
   lessonTradingSpeeds,
   lessonStyleFit,
   lessonTradePlan,
+  lessonChartIdeas,
+  lessonReadCandle,
+  lessonSwingsTrends,
+  lessonReadChart,
 ];
 
 export function getLesson(id: LessonId): Lesson {

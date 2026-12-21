@@ -117,6 +117,22 @@ export const CONCEPT_IDS = [
   'trade-plan',
   'pre-trade-checklist',
   'trade-journal',
+  // Chapter 9, Lesson 29 (2026-12-21)
+  'technical-analysis',
+  'priced-in',
+  'trend',
+  // Chapter 9, Lesson 30 (2026-12-21)
+  'candle-body',
+  'wick',
+  // Chapter 9, Lesson 31 (2026-12-21)
+  'swing-high',
+  'swing-low',
+  'uptrend',
+  'downtrend',
+  'sideways',
+  // Chapter 9, Lesson 32 (2026-12-21)
+  'trend-line',
+  'confirmation',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -706,6 +722,90 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Trade journal',
     peek: 'Your record of trades and notes, written so you can read it back and find what repeats.',
     think: 'a diary for your trades.',
+    access: FREE,
+  },
+  {
+    id: 'technical-analysis',
+    term: 'Technical analysis',
+    peek: 'Studying a chart of past prices: where price has been, how far it moved and which way it was heading. It describes the past. It cannot promise the future.',
+    think: 'footprints in sand: they show where someone walked, not where they will stop.',
+    access: FREE,
+  },
+  {
+    id: 'priced-in',
+    term: 'Priced in',
+    peek: 'News many people already know has mostly moved the price before it arrives. A surprise can still move it.',
+    think: 'a wedding date everyone knows: guests have booked their trips long before the day.',
+    access: FREE,
+  },
+  {
+    id: 'trend',
+    term: 'Trend',
+    peek: 'A direction a price has held over a stretch: up, down or sideways. A trend tends to carry on for a while, and it can end at any time.',
+    think: 'a river’s current: a boat drifts along it until the river bends.',
+    access: FREE,
+  },
+  {
+    id: 'candle-body',
+    term: 'Candle body',
+    peek: 'The block between a candle’s open and its close. A long body means price ended far from where it began; a short one means it ended near where it began.',
+    think: 'the distance between where a walk began and where it ended, with the detours left out.',
+    access: FREE,
+  },
+  {
+    id: 'wick',
+    term: 'Wick',
+    peek: 'The thin line past a candle’s body, up to the high or down to the low. A long wick means price went that far, then came back.',
+    think: 'the top of a tossed ball’s flight: it really got that high, even though it came down.',
+    access: FREE,
+  },
+  {
+    id: 'swing-high',
+    term: 'Swing high',
+    peek: 'A candle whose high is above the highs of the two candles on each side of it. It is a turning point, and it is only known two days later on a daily chart.',
+    think: 'the top of a hill, which you can only be sure of once the path has started down.',
+    access: FREE,
+  },
+  {
+    id: 'swing-low',
+    term: 'Swing low',
+    peek: 'A candle whose low is under the lows of the two candles on each side of it. A turning point, known late.',
+    think: 'the bottom of a valley, which you only see once the path climbs again.',
+    access: FREE,
+  },
+  {
+    id: 'uptrend',
+    term: 'Uptrend',
+    peek: 'A stretch where each swing high and each swing low is higher than the one before.',
+    think: 'a staircase going up. Where it stops matching: a price staircase can break.',
+    access: FREE,
+  },
+  {
+    id: 'downtrend',
+    term: 'Downtrend',
+    peek: 'A stretch where each swing high and each swing low is lower than the one before.',
+    think: 'a staircase going down. A falling trend can end, too.',
+    access: FREE,
+  },
+  {
+    id: 'sideways',
+    term: 'Sideways',
+    peek: 'A stretch where swing highs and swing lows stay at about the same levels, so the price moves in a band.',
+    think: 'a ball rolling to and fro in a shallow dish.',
+    access: FREE,
+  },
+  {
+    id: 'trend-line',
+    term: 'Trend line',
+    peek: 'A straight line through two swing lows (in a climb) or two swing highs (in a slide), pushed forward. A close beyond it is a warning.',
+    think: 'a ramp under a rolling ball: the ball can still leave it.',
+    access: FREE,
+  },
+  {
+    id: 'confirmation',
+    term: 'Confirmation',
+    peek: 'A second sign you wait for before you act, so one move does not fool you. Waiting can cost the first part of a real turn.',
+    think: 'asking a second witness before you believe a story.',
     access: FREE,
   },
 ];

@@ -246,7 +246,11 @@ describe('lessons', () => {
           lesson.id === 'lesson-spread-risk' ||
           lesson.id === 'lesson-trading-speeds' ||
           lesson.id === 'lesson-style-fit' ||
-          lesson.id === 'lesson-trade-plan'
+          lesson.id === 'lesson-trade-plan' ||
+          lesson.id === 'lesson-chart-ideas' ||
+          lesson.id === 'lesson-read-candle' ||
+          lesson.id === 'lesson-swings-trends' ||
+          lesson.id === 'lesson-read-chart'
         ) {
           expect([lesson.tour, lesson.tryWidget, lesson.tryIntro]).toEqual([
             undefined,
@@ -361,6 +365,10 @@ describe('lessons', () => {
       ['lesson-trading-speeds', 26, 'Four speeds of trading'],
       ['lesson-style-fit', 27, 'Which speed fits your life?'],
       ['lesson-trade-plan', 28, 'Plan the trade, then trade the plan'],
+      ['lesson-chart-ideas', 29, 'What a chart can and cannot tell you'],
+      ['lesson-read-candle', 30, 'Reading one candle'],
+      ['lesson-swings-trends', 31, 'Highs, lows and which way it is going'],
+      ['lesson-read-chart', 32, 'Read first, then act'],
     ]);
   });
 
@@ -498,6 +506,13 @@ describe('lessons', () => {
       'Math: a bad day for the mix',
       'Perpetuals: cheaper, not free',
       'Math: the same goal on two account sizes',
+      'Math: expected, then a surprise',
+      'Math: how far did it climb',
+      'Trends end too',
+      'Math: body and wicks',
+      'Math: the wick as a share',
+      'Math: is each step higher?',
+      'Math: stop, distance, size',
     ]);
   });
 
@@ -1482,6 +1497,68 @@ describe('lessons', () => {
       `${spent} ÷ 60,000 ≈ ${(spent / price).toFixed(5)}`,
     ]);
     expect(math.answer).toContain(`$${(cardFee + tradeFee).toFixed(2)}`);
+  });
+
+  it('should keep Lesson 32’s chart figures and its SunCoin sums true to each other (2026-12-21)', () => {
+    const l = getLesson('lesson-read-chart');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    // The draw card joins two lows (the day's low, graded as a straight line), 13 days apart
+    const draw = card('Draw the line').quiz!.draw!;
+    expect(draw).toMatchObject({ straight: true });
+    expect([draw.buy, draw.sell].map((p) => [p.date, p.price])).toEqual([
+      ['2026-04-16', 73_292],
+      ['2026-04-29', 74_936.6],
+    ]);
+    const slope = (draw.sell.price - draw.buy.price) / 13;
+    expect(slope).toBeCloseTo(126.5077, 4);
+    // The line over the break chart runs through the same two lows, to 18 May's 77,340.25
+    const line = card('When the line breaks').chart!.trendLine!;
+    expect(line.from).toEqual({ date: '2026-04-16', price: draw.buy.price });
+    expect(line.to.date).toBe('2026-05-18');
+    expect(line.to.price).toBeCloseTo(draw.buy.price + slope * 32, 2);
+    expect(card('When the line breaks').text).toMatch(/76,999\.40.*340\.85 below it, 0\.44%/);
+    expect(76_999.4 - line.to.price).toBeCloseTo(-340.85, 2);
+    // Your plan's line is the 8 May swing low; 15 May closed 69.40 under it
+    const plan = card('What does the plan say?').quiz!;
+    expect(plan.chart?.planLine?.price).toBe(79_179.8);
+    expect(plan.chart?.freezeAt).toBe('2026-05-15');
+    expect(79_179.8 - 79_110.4).toBeCloseTo(69.4, 2);
+    expect(plan.options[plan.correct]).toBe('Sell');
+    // The sign card's chart reaches the 4 March close, 52 daily bars from 12 January
+    const sign = card('Wait for a sign').chart!;
+    expect(sign.bars).toBe(52);
+    expect(sign.markers.map((m) => m.date)).toEqual(['2026-02-06', '2026-02-08', '2026-03-04']);
+    expect(((72_668.2 / 60_000 - 1) * 100).toFixed(1)).toBe('21.1');
+    // The fall: 14 to 25 January, down 10.6%, then the 6 February low 30.3% under 25 January's
+    expect((((86_669.4 - 96_950.8) / 96_950.8) * 100).toFixed(1)).toBe('-10.6');
+    expect((((60_000 - 86_080.7) / 86_080.7) * 100).toFixed(1)).toBe('-30.3');
+    expect(l.moment.chart).toBe(card('It looks cheap').chart);
+    // The SunCoin sums, worked from the card's own prices
+    const [low, room, entry, loss] = [76, 0.5, 80, 9];
+    const stop = low - room;
+    const distance = entry - stop;
+    const coins = loss / distance;
+    expect(card('Math: stop, distance, size').math!.steps.map((x) => x.sum)).toEqual([
+      '76.00 − 0.50 = 75.50',
+      '80.00 − 75.50 = 4.50',
+      '9.00 ÷ 4.50 = 2',
+      '2 × 80.00 = 160.00',
+      '2 × 4.50 = 9.00',
+    ]);
+    expect([stop, distance, coins, coins * entry, coins * distance]).toEqual([
+      75.5, 4.5, 2, 160, 9,
+    ]);
+    // The quiz's right stop is the sum's 75.50; no Try it until its tour exists
+    const stopQuiz = card('Where does the stop go?').quiz!;
+    expect(stopQuiz.options[stopQuiz.correct]).toMatch(/^75\.50/);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect(l.tour).toBeUndefined();
+    // The order quiz's five steps; the pick's right three are not the first three tiles
+    expect(card('Put the steps in order').quiz!.steps).toHaveLength(5);
+    const tiles = card('Ready to act when').quiz!.tiles!;
+    expect(tiles.filter((t) => t.right)).toHaveLength(3);
+    expect(tiles.slice(0, 3).every((t) => t.right)).toBe(false);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: the chapter checkpoint/);
   });
 
   it('should keep every funnel step id within the server’s pattern, past each earlier version', () => {
