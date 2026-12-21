@@ -21,6 +21,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch8',
   'checkpoint-ch9',
   'checkpoint-ch10',
+  'checkpoint-ch11',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -1402,6 +1403,134 @@ const checkpointCh10: Checkpoint = {
   ],
 };
 
+// Chapter 11's checkpoint (owner 2026-12-21, note 164 of the topic notes, fact checked against the
+// built Lessons 37 to 40): ten multiple-choice questions; pass at eight, as the others. Each question
+// stands alone, with made-up numbers.
+const checkpointCh11: Checkpoint = {
+  id: 'checkpoint-ch11',
+  title: 'Checkpoint: floors and ceilings',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'Made-up SunCoin turned down near 30.00 on 3 March, 17 March and 2 April, closing under it each time. What do traders call 30.00?',
+      options: ['Support', 'A breakout', 'Resistance', 'A retest'],
+      correct: 2,
+      explain:
+        'A price where it has turned down before is resistance, a ceiling. Support is a price where it has turned up. A breakout is a close beyond a level, and a retest is a return to a level after a break. It is a tendency, not a promise.',
+      taughtIn: { kind: 'lesson', id: 'lesson-floors-ceilings' },
+    },
+    {
+      question:
+        'Which reason is the most likely for a price to turn at the same place more than once?',
+      options: [
+        'Many traders remember it, and some leave orders waiting there',
+        'The exchange blocks trades beyond it',
+        'The coin remembers its old prices',
+        'A line drawn on a chart stops trades',
+      ],
+      correct: 0,
+      explain:
+        'Many traders look at the same charts and remember the same prices, and some leave orders waiting near them. Studies of currency and stock markets found orders bunch near such levels. It is a tendency, and not shown for crypto here. A drawn line has no power over trades.',
+      taughtIn: { kind: 'lesson', id: 'lesson-floors-ceilings' },
+    },
+    {
+      question:
+        'A made-up coin turned down at 40.00, 40.60 and 41.00. You draw the ceiling as a band from the lowest touch to the highest. How wide is it, as a share of the lowest touch?',
+      options: ['2.4%', '1.0%', '1.5%', '2.5%'],
+      correct: 3,
+      explain:
+        'The band runs from 40.00 to 41.00, so it is 1.00 wide. 1.00 ÷ 40.00 = 0.025, which is 2.5% of the lowest touch. 2.4% divides by the top instead, 1.0% reads the width as a percent, and 1.5% uses only the first two touches.',
+      taughtIn: { kind: 'lesson', id: 'lesson-level-bands' },
+    },
+    {
+      question:
+        'A made-up floor zone had its bottom at 20.00. Price closed under it and stayed under for a week, then rose to 19.80 and turned down. What is the most useful reading?',
+      options: [
+        'The floor must still hold, since floors never fail',
+        'The old floor may now act as a ceiling, for a while',
+        'Price will now fall without end',
+        'The price 20.00 no longer matters to anyone',
+      ],
+      correct: 1,
+      explain:
+        'A broken floor can switch jobs and act as a ceiling for a while: a flip. It can also fade. “Never fail” and “without end” turn a tendency into a law, and traders still look at an old price.',
+      taughtIn: { kind: 'lesson', id: 'lesson-level-bands' },
+    },
+    {
+      question:
+        'A trader says price will bounce at 500.00 because it is a round number. Which reply is the fairest?',
+      options: [
+        'It is certain to bounce, so no stop is needed',
+        'Round numbers never matter, so ignore it',
+        'Our count showed round numbers hold far more often than luck gives',
+        'People do watch round prices, so it is a place to look, not a promise',
+      ],
+      correct: 3,
+      explain:
+        'Round prices get watched, so a level there is worth a look. In our count, swing points near round numbers showed up about as often as luck gives, so it is no rule. “Never matter” throws away that people do watch them.',
+      taughtIn: { kind: 'lesson', id: 'lesson-level-bands' },
+    },
+    {
+      question:
+        'Made-up SunCoin closes 1% above the top of its ceiling zone on Monday, then closes back inside the zone on Tuesday. On our rule, what is this called?',
+      options: ['A false breakout', 'A retest', 'A flip', 'A breakdown'],
+      correct: 0,
+      explain:
+        'A close beyond the zone is a break, and a close back inside within three days makes it a false breakout in our rule. A retest is a return to the old level, a flip is a broken level changing jobs, and a breakdown is a close under a floor zone.',
+      taughtIn: { kind: 'lesson', id: 'lesson-breakouts' },
+    },
+    {
+      question:
+        'A day has just closed above a ceiling zone. Which is the better sign that the break may hold?',
+      options: [
+        'A wick went higher during the day',
+        'Later closes stay beyond the zone, and a return to the old level holds',
+        'A friend is sure it will run',
+        'It happened on a quiet Sunday',
+      ],
+      correct: 1,
+      explain:
+        'Later closes that stay beyond the zone, and a return to the old level that holds, can both be read on the chart. A wick is not a close, a friend’s certainty is not evidence, and a quiet day with fewer traders makes a break thinner. It is still a clue, not proof.',
+      taughtIn: { kind: 'lesson', id: 'lesson-breakouts' },
+    },
+    {
+      question:
+        'Made-up SunCoin closes at 33.00 above a ceiling zone whose top is 31.00. Two days later it dips to 31.10, then closes at 34.00. What is the dip to 31.10?',
+      options: ['A false breakout', 'A breakdown', 'A retest', 'A new ceiling'],
+      correct: 2,
+      explain:
+        'A retest is a return to the old level to see if it holds. The dip came back near 31.00 and the day closed higher, so this one held. It never closed back inside the zone, so it is not a false breakout. Another retest can fail.',
+      taughtIn: { kind: 'lesson', id: 'lesson-breakouts' },
+    },
+    {
+      question:
+        'A made-up plan: limit buy at 62.00, stop at 59.00 just under the floor zone, target at 71.00 just under the ceiling zone. Before fees, what is reward ÷ risk?',
+      options: ['0.33 to 1', '4 to 1', '9 to 1', '3 to 1'],
+      correct: 3,
+      explain:
+        'Risk is 62.00 − 59.00 = 3.00 and reward is 71.00 − 62.00 = 9.00, so 9.00 ÷ 3.00 = 3, or 3 to 1. 0.33 turns the division over, 4 measures the reward from the stop, and 9 is the reward alone.',
+      taughtIn: { kind: 'lesson', id: 'lesson-level-plan' },
+    },
+    {
+      question:
+        'Made-up SunCoin has a floor zone of 20.00 to 21.00 and a ceiling zone of 30.00 to 31.00. Your plan has a stop at 19.00 and a target at 29.00, and price is now 25.50. What does the plan say?',
+      options: [
+        'Buy now with a bigger size, to make up for the weak ratio',
+        'Wait for a price nearer the floor, or skip this one',
+        'Buy now and move the stop to 25.00',
+        'Buy now, because price sits between the zones',
+      ],
+      correct: 1,
+      explain:
+        'At 25.50 the risk is 6.50 for a reward of 3.50, about 0.54 to 1. At 21.00 it would be 2.00 for 8.00, 4 to 1. A bigger size adds risk, a stop at 25.00 sits only 0.50 from the entry, and between the zones is no safe place. Skipping is a choice, not a failure.',
+      taughtIn: { kind: 'lesson', id: 'lesson-level-plan' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -1413,6 +1542,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh8,
   checkpointCh9,
   checkpointCh10,
+  checkpointCh11,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

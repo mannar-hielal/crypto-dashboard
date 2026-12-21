@@ -230,6 +230,24 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'checkpoint', id: 'checkpoint-ch10', access: FREE },
     ],
   },
+  {
+    // Chapter 11 (outline notes 146, 2026-12-21): our own title, green again (the tones cycle after chapter
+    // 10's purple, as chapter 8's green followed chapter 7's purple). Built lesson by lesson; its checkpoint
+    // closes it (2026-12-21)
+    id: 'ch11',
+    number: 11,
+    title: 'Floors and ceilings',
+    tone: 'green',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-floors-ceilings', access: FREE },
+      { kind: 'lesson', id: 'lesson-level-bands', access: FREE },
+      { kind: 'lesson', id: 'lesson-breakouts', access: FREE },
+      { kind: 'lesson', id: 'lesson-level-plan', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch11', access: FREE },
+    ],
+  },
 ];
 
 /**

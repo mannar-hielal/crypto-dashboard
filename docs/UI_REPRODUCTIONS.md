@@ -1959,14 +1959,196 @@ No practice trade (no offer). Since 2026-12-21.
 **UI reproduction** — a new account with chapters 1 to 9's checkpoints passed and Lessons 33 to 36 done, on
 `http://localhost:5173`. Since 2026-12-21.
 
-1. Open the map → Expect the crown **Checkpoint: candle patterns** after Lesson 36 in chapter 10, open to test out, and no "coming
-   soon" title anywhere on the path.
+1. Open the map → Expect the crown **Checkpoint: candle patterns** after Lesson 36 in chapter 10, open to test out ("coming soon" titles
+   were chapter 11's unwritten stops from Lesson 37 to its checkpoint, 2026-12-21; none remain).
 2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try, and no chart.
 3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons
    33 to 36). [checkpoint.retry] starts again.
-4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with no "next chapter is open" line (none is written after it);
-   [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "…to revisit, and the next chapter is open." (chapter 11 opens
+   since Lesson 37, 2026-12-21; before it there was no such line); [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
 5. Signed out, the landing page's path walk → Expect chapter 10 with its checkpoint as a built stop, no locked stop, and the card
-   ticked ("Chapter 10 · 5 of 5 done"); all ten cards ticked; the FAQ says "Thirty-six lessons in ten chapters" and "Each chapter
-   ends with a checkpoint".
+   ticked ("Chapter 10 · 5 of 5 done"); all ten cards ticked; the FAQ said "Thirty-six lessons in ten chapters" and "Each chapter
+   ends with a checkpoint" (Lessons 37 to 40 changed the count; "The first ten chapters each end with a checkpoint" read until
+   chapter 11's checkpoint, 2026-12-21).
+6. Phone (390 px): no sideways scroll.
+
+### Learning path — Chapter 11, Lesson 37 "Where price keeps turning back" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 10's checkpoints passed, on
+`http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade (practice tour pending: `mark-levels`). Since 2026-12-21.
+
+1. Open the map → Expect chapter 11 "Floors and ceilings" (green band) with Lesson 37 open and four "coming soon" titles at the time (since Lesson 38: three; "A level is a
+   band, not a line", "Through the level, or back again?", "A plan built on a level", "Checkpoint: floors and ceilings").
+   [learn.card.start] Lesson 37 → Expect screen 1 of 17, **Three weeks, two prices**: Bitcoin's daily candles for July 2025, no markers,
+   and the text "Why would a price keep turning back at the same two places?"
+2. **What you will learn** (a path of four stops: Floors / ceilings, Why it / forms, Find it / on chart, Levels / can break; the four lines
+   "What a floor and a ceiling are on a chart" to "Why a level can still give way") → **A ceiling** (_resistance_ tappable; three arrows
+   above 17, 22 and 28 July, "120,957.70", "120,236.80", "119,800.00"; "within 1%", "123,260.20", "119,844.50") → **A floor** (_support_
+   tappable; three arrows below 15, 22 and 25 July, "115,735.50", "116,100.10", "114,711.90"; "within about 1.2%").
+3. **Which candle is it?** (four marked candles A to D) → "B (17 July)" → "Right." and the Why ("B is the 17 July candle"); any other option
+   → "Not quite." and **Try again**.
+4. **Think of it as a room** (a price bouncing between a dashed floor and a dashed ceiling, labels "ceiling" and "floor", caption
+   "bounces, but a level can break"; the analogy "Think of it as a ball bouncing in a room") → **Why does price turn in the same place?**
+   (_limit orders_ and _order book_ tappable; order tags at a dashed ceiling, a bubble "that price", caption "orders often wait near it";
+   "not about crypto").
+5. **Match: word to meaning** (four pairs: Resistance, Support, Sideways, One touch; any wrong pairing → "Not quite." and **Try again**) →
+   **Finding one** (the swing highs "High" above 17, 22 and 28 July and the swing lows "Low" below 15, 22 and 25 July; "On a computer, the
+   Horizontal Line tool in the left toolbar's Trend Lines group draws a flat line").
+6. **Math: how much room** (arrows "Ceiling top" above 17 July and "Floor bottom" below 25 July; three steps: 120,957.70 − 114,711.90 =
+   6,245.80; 6,245.80 ÷ 114,711.90 ≈ 0.0544; 0.0544 × 100 = 5.44; ends "about 5.4% of the floor's price").
+7. **What is worth marking?** (Pick 3: the right three are "Price turned there at least twice", "The turns sit at about the same price"
+   and "The turns were swing points"; any other pick set → "Not quite." and **Try again**).
+8. **A floor can give way** (Bitcoin to 1 August 2025, "114,711.90" below 25 July and "113,296.40" below 1 August; "1,415.50", "1.23%")
+   → **What did that close tell you?** → "This floor failed this time, and nothing more" → "Right." and the Why ("One close under the
+   floor says this floor failed this time").
+9. **Put the steps in order** (drag five steps: find the swing highs (or lows), look for two at about the same price, draw a flat line,
+   watch whether price turns there again, count how many times it turned; a wrong order → "Not quite." and **Try again**) → **Your
+   call: "it always turns here"** → "Buy a small amount and set a stop just under the floor first" → "Right." and the Why ("Three turns
+   are a hint, not a law") → the summary ("Next up: Lesson 38") and the one-line note sheet. No "Try it" screen.
+10. Phone (390 px): no sideways scroll; the three pictures sit inside the picture box with every caption inside its frame, and the
+    marker labels on the July charts are not clipped.
+11. Signed out, the landing page's path walk → Expect the eleventh row, "Chapter 11 · 1 of 5 done", one built stop and four locked ones, no
+    check on its card; the FAQ says "Thirty-seven lessons in eleven chapters".
+
+### Learning path — Chapter 11, Lesson 38 "A level is a band, not a line" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 10's checkpoints passed and Lesson 37 done, on
+`http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade (practice tour pending: `mark-a-zone`). Since 2026-12-21.
+
+1. Open the map → Expect chapter 11 "Floors and ceilings" with Lessons 37 and 38 built and three "coming soon" titles ("Through the
+   level, or back again?", "A plan built on a level", "Checkpoint: floors and ceilings"). [learn.card.start] Lesson 38 → Expect screen 1
+   of 16, **Exactly 120,000?**: July 2025's candles, a dashed line "Zoe's line" at 120,000, arrows "120,957.70", "120,236.80", "119,800.00"
+   above 17, 22 and 28 July; "Two went over her line and one fell short."
+2. **What you will learn** (four stops: Band, not / a line · Round / numbers · Roles / can flip · Did it / hold?; the four lines "Why a level
+   is a band, not a line" to "How often a level held in our count") → **A band, not a line** (two dashed lines "Zone top" 120,957.70 and
+   "Zone bottom" 119,800.00; _zone_ tappable; "This is our rule, one of several").
+3. **Math: how wide is the band** (three steps: 120,957.70 − 119,800.00 = 1,157.70; 1,157.70 ÷ 119,800.00 ≈ 0.0097; 0.0097 × 100 = 0.97;
+   ends "about 1% of the price wide", "a stop (Lesson 32) sits just beyond the band", "just under its band").
+4. **Which zone holds all three?** (SunCoin, made up: 49.60, 50.40, 50.10) → "A band from 49.60 to 50.40" → "Right." and the Why ("It is 0.80
+   wide"); any other option → "Not quite." and **Try again**.
+5. **Wicks cross, closes decide** (the band and an arrow "Wick 123,260.20" above 14 July; "1.9% over the band's top", "119,844.50, inside
+   it") → **Round numbers: one striking case** (a dashed line "Round number" at 60,000 over 28 May to 2 July 2026, an arrow "Near 60,000"
+   under 25 June and unlabelled arrows under 26, 27, 29 June and 1 July; _round number_ tappable; "We picked this case because it looked
+   striking").
+6. **We counted: round numbers** (two amber bars, 12.2% "within 50 of a 1,000 multiple" and 9.9% "within 250 of a 5,000 multiple", a dashed
+   line at 10.0%, caption "dashed: what luck gives, 10.0%"; "525 swing points") → **What does the count say?** → "About as often as
+   luck gives" → "Right." and the Why ("Grids moved off the round numbers gave between 7% and 12%"; the count card says it too).
+7. **A floor becomes a ceiling** (8 July to 8 August 2025; dashed "Zone top" 116,100.10 and "Zone bottom" 114,711.90; arrows "Close
+   113,296.40" below 1 August, "High 115,715.10", "High 115,125.30", "High 115,708.70" above 4, 5, 6 August, "Close 117,456.70" above 7
+   August; _flip_ tappable; the analogy "Think of it as one slab"; "One case, seen in hindsight (Lesson 15)").
+8. **Match: description to name** (four pairs: Zone, Round number, Flip, Too early to call; a wrong pairing → "Not quite." and **Try
+   again**) → **Draw a zone, in order** (drag five steps: list the prices of every touch, find the lowest and the highest, draw the band,
+   watch where each day closes, call it broken only after a close beyond the band; a wrong order → "Not quite." and **Try again**).
+9. **We counted: did the level hold?** (two pairs of bars: held three days, Levels 53% beside Spots 3% away 52%; held five days, Levels 37%
+   beside Spots 3% away 44%; caption "a small, overlapping sample"; "92 times"; the card ends "a place to look and plan from, not a promise (Lessons 39 and 40)") → **Your call: "it must bounce at exactly 60.00"** →
+   "Treat 60.00 as a place to watch, with a small size and a stop beyond the zone" → "Right." and the Why ("inside that zone, only 0.17% from 60.00"; the context gives the zone 59.50 to 60.50) → the
+   summary ("Next up: Lesson 39") and the one-line note sheet. No "Try it" screen.
+10. Phone (390 px): no sideways scroll; the six pictures sit inside the picture box with every caption inside its frame; the marker labels
+    on the 8 July to 8 August chart may crowd (five labels): note it, and report it.
+11. Signed out, the landing page's path walk → Expect the eleventh row, "Chapter 11 · 2 of 5 done" (since Lesson 39: "3 of 5 done"), two
+    built stops and three locked ones; the FAQ says "Thirty-eight lessons in eleven chapters" (since Lesson 39: "Thirty-nine"; since Lesson 40: "Forty").
+
+### Learning path — Chapter 11, Lesson 39 "Through the level, or back again?" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 10's checkpoints passed and Lessons 37 and 38 done, on
+`http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade (practice tour pending: none in the draft). Since 2026-12-21.
+
+1. Open the map → Expect chapter 11 "Floors and ceilings" with Lessons 37, 38 and 39 built and two "coming soon" titles ("A plan built on
+   a level", "Checkpoint: floors and ceilings"). [learn.card.start] Lesson 39 → Expect screen 1 of 17, **A close above the line**: Bitcoin's
+   daily candles from 28 July to 12 August 2025, a dashed line "Zoe's line" at 120,000, an arrow "Close 120,146.40" above 12 August;
+   "the first daily close above 120,000 in our data".
+2. **What you will learn** (four stops: Close / beyond · False / breaks · Our / count · Retest / holds; the four lines "What counts as a
+   break through a level" to "What a retest shows") → **What counts as a break** (the dashed line is now "Top of the zone" at 120,957.70;
+   _breakout_ tappable; "only 0.12% over Zoe's line and still inside the zone"; "a breakdown").
+3. **Why a break can run** (a flat dashed line, stop tags above it, an arrow of price, caption "made up: stops wait past a level"; "a loop
+   like Lesson 20's"; "It is not crypto, and it is a tendency").
+4. **Which day is a break?** (SunCoin, made up: zone 39.60 to 40.40) → "A close at 40.90" → "Right." and the Why ("Only 40.90 is over
+   it"); any other option → "Not quite." and **Try again**.
+5. **Through the door, and back** (to 14 August; arrows "Close 123,319.00" above 13 August and "Close 118,292.80" below 14 August; _false
+   breakout_ tappable; the analogy "Think of it as a swing door") → **Math: how far, and back** (four steps: 123,319.00 − 120,957.70 =
+   2,361.30; 2,361.30 ÷ 120,957.70 ≈ 0.0195; 0.0195 × 100 ≈ 1.95; 118,292.80 − 120,957.70 = −2,664.90; ends "about 1.95% over the top",
+   "2,664.90 back under it").
+6. **Buy or sell: 13 August** (the chart stops at 13 August under the plan "buy on the first close above 120,957.70") → **Buy** → "Right."
+   and the Why ("the rule was written before today"); the chart plays on to 22 August; **Sell** → "Not quite." and **Try again**. **Buy or
+   sell: 14 August** (stops at 14 August; "Today, 14 August, closed at 118,292.80") → **Sell** → "Right." and the Why ("a loss of about
+   5,026.20 a coin, 4.1%, before fees"; "hindsight (Lesson 15)").
+7. **We counted: breakouts** (two amber bars "25 of 40 false" under 1% beyond and "20 of 55 false" 1% or more beyond, a dashed line "All:
+   45 of 95 (47%)", caption "our recipe: small, overlapping"; "a gap this size can be luck") → **The retest** (Solana from 31 August to
+   21 September 2026, "Top of the zone" 107.37; arrows "Close 112.74" above 18 September, "Retest" below 20 September, "Close 118.92"
+   above 21 September; _retest_ tappable; "low 107.42, only 0.05 over the top").
+8. **A loud candle: one input** (two bars, Solana, 18 Sep 2.60x and Bitcoin, 13 Aug 1.42x, a dashed line "usual: 1x", caption "usual =
+   the five days before"; _relative volume_ tappable; "all the rest, 26 of 42 (62%)", "volume is a clue, one input") → **Which signs make a break more believable?** (six
+   tiles; pick "A close well beyond the zone", "Later closes stayed beyond", "A retest held the old level" → "Right."; any other mix → "Not
+   quite." and **Try again**).
+9. **Handle a break, in order** (drag five steps: write your rule before the break, wait for a close beyond the zone, put the stop back
+   inside the zone, size the trade from that stop distance, place the order only if your rule says go; a wrong order → "Not quite." and
+   **Try again**).
+10. **Your call: a thin Sunday break** (SunCoin, made up, zone top 52.00, close 52.16, "0.3% over the top", a friend's text) → "Wait for later
+    closes beyond the zone, put the stop back inside it, and size small from that distance" → "Right." and the Why ("a clue, not proof") →
+    the summary ("Next up: a plan built on a level (Lesson 40)") and the one-line note sheet. No "Try it" screen.
+11. Phone (390 px): no sideways scroll; the five new pictures sit inside the picture box with every caption inside its frame; the two
+    Buy or sell charts and the retest chart show their arrows without crowding (note it, and report it, if they do).
+12. Signed out, the landing page's path walk → Expect the eleventh row, "Chapter 11 · 3 of 5 done", three built stops and two locked ones;
+    the FAQ says "Thirty-nine lessons in eleven chapters".
+
+### Learning path — Chapter 11, Lesson 40 "A plan built on a level" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 10's checkpoints passed and Lessons 37 to 39 done, on
+`http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade (practice tour pending: none in the draft). Since 2026-12-21.
+
+1. Open the map → Expect chapter 11 "Floors and ceilings" with Lessons 37 to 40 built and, since its checkpoint (2026-12-21), the
+   crown **Checkpoint: floors and ceilings** after them; before it, one "coming soon" title. [learn.card.start] Lesson 40 → Expect screen 1 of 16, **Between the two zones**: Bitcoin's daily candles from 8 to 31 July
+   2025 with four dashed lines (Ceiling top 120,957.70, Ceiling bottom 119,800.00, Floor top 116,100.10, Floor bottom 114,711.90) and an
+   arrow "Close 117,373.80" below 21 July; "in the open space between them".
+2. **What you will learn** (four stops: Bounce / or break · Stop / beyond · Target / at next · Skip / the middle; the four lines "Two plans
+   for one level" to "Why the middle of the room is a poor place") → **Two plans for one level** (two zone bands, three dashed lines "out",
+   "in", "stop", a faded "?", caption "in, stop and out from the zones"; "Never both on the same coins") → **Build the bounce plan** (the same
+   picture; "116,000.00", "114,500.00", "119,500.00").
+3. **Match: job to place** (four terms, the meanings shuffled; match Entry to "A limit buy near the floor", Stop to "Just beyond the zone's far
+   edge", Target to "Just short of the next ceiling", "Price in the middle of the room" to "Wait for a better price, or skip" → "Right." and
+   the Why; a wrong pairing → "Not quite." and **Try again**).
+4. **Math: floor against middle** (the Lesson 22 picture; six steps: 116,000.00 − 114,500.00 = 1,500.00; 119,500.00 − 116,000.00 = 3,500.00;
+   3,500.00 ÷ 1,500.00 ≈ 2.33; 117,500.00 − 114,500.00 = 3,000.00; 119,500.00 − 117,500.00 = 2,000.00; 2,000.00 ÷ 3,000.00 ≈ 0.67; ends
+   "**2.33 to 1** at the floor, **0.67 to 1** in the middle").
+5. **Where would you rather buy?** (SunCoin, made up) → "40.00, with a limit order at the top of the floor zone" → "Right." and the Why
+   ("about 5.7 to 1"); any other option → "Not quite." and **Try again**.
+6. **The same plan on three real days** (8 July to 2 August 2025 with the four lines and four arrows below the candles: "1st" 15 July,
+   "2nd" 25 July, "3rd" 30 July, "Stop" 1 August; _hindsight_ tappable; "+3,500.00", "−1,500.00"; "The third came on the day the second zone was confirmed, and it
+   lost") → **A level that slopes** (a rising band under a staircase of candles, the last closing under it, caption "a rising floor is still a
+   band"; _trend line_ tappable; the analogy "Think of it as the floor of a rising elevator").
+7. **What is 107.37 now?** (Solana from 31 August to 18 September 2026, "Old ceiling top" 107.37, arrow "Close 112.74" above 18 September)
+   → "A floor, for a while" → "Right." and the Why ("that is a flip"); the chart plays on to 27 September; any other option → "Not quite."
+   and **Try again**.
+8. **Buy or sell: the retest** (stops at 20 September; arrows "Close 112.74" above 18 September and "Low 107.42" below 20 September; the plan
+   "buy when a day's low comes within 1% of the old ceiling's top and it still closes above 107.37") → **Buy** → "Right." and the Why ("within 0.05",
+   "21 September closed at 118.92, 7.0% above that day's close"); **Sell** → "Not quite." and **Try again**.
+9. **Two breaks, two endings** (two charts side by side: 1 to 17 December 2022 with "Ceiling top" 17,415.91 and an arrow on 13 December;
+   18 December 2022 to 14 January 2023 with "Ceiling top" 17,054.50 and an arrow on 8 January; "not a test", "2.08%", "0.42%",
+   "22.3% higher in six days").
+10. **Put the plan together** (drag five steps: find the level, draw it as a zone, pick bounce or break, write entry, stop, target and size,
+    check reward against risk; a wrong order → "Not quite." and **Try again**).
+11. **Your call: only 1 to 1** (SunCoin, made up, floor zone 39.00 to 40.00, an old ceiling at 41.50, "It always bounces here, buy.") →
+    "Wait for a better price, or skip this one" → "Right." and the Why ("half the time just to break even") → the summary ("Next up: the
+    checkpoint on floors and ceilings") and the one-line note sheet. No "Try it" screen.
+12. Phone (390 px): no sideways scroll; the three new pictures sit inside the picture box with every caption inside its frame; the chart
+    with six marker and level labels (card 6) and the side-by-side pair may crowd: note it, and report it.
+13. Signed out, the landing page's path walk → Expect the eleventh row, "Chapter 11 · 5 of 5 done" since its checkpoint (it read "4 of 5" with one
+    locked stop before); the FAQ says "Forty lessons in eleven chapters".
+
+### Learning path — Chapter 11's checkpoint "Checkpoint: floors and ceilings" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 10's checkpoints passed and Lessons 37 to 40 done, on
+`http://localhost:5173`. Since 2026-12-21.
+
+1. Open the map → Expect the crown **Checkpoint: floors and ceilings** after Lesson 40 in chapter 11, open to test out; no "coming soon"
+   title anywhere on the path.
+2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try, and no chart.
+3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons
+   37 to 40). [checkpoint.retry] starts again.
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with no "the next chapter is open" line (no chapter is written after
+   it; the result says more chapters are on the way); [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1
+   saved).
+5. Signed out, the landing page's path walk → Expect chapter 11 with its checkpoint as a built stop, no locked stop, and the card ticked
+   ("Chapter 11 · 5 of 5 done"); all eleven cards ticked; the FAQ says "Forty lessons in eleven chapters" and "Each chapter ends with a
+   checkpoint".
 6. Phone (390 px): no sideways scroll.

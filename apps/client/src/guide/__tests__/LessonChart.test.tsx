@@ -212,6 +212,17 @@ describe('LessonChart', () => {
     );
   });
 
+  it('should draw each flat level as a dashed price line with its label, and no more than six', async () => {
+    const levels = Array.from({ length: 8 }, (_, i) => ({ price: 100 + i, label: `Level ${i}` }));
+    h.createPriceLine.mockClear();
+    render(<LessonChart scene={{ ...scene, levels }} revealed={false} fallback={<p>picture</p>} />);
+    await waitFor(() => expect(h.createPriceLine).toHaveBeenCalledTimes(6));
+    expect(h.createPriceLine).toHaveBeenCalledWith(
+      expect.objectContaining({ price: 100, title: 'Level 0', lineStyle: 2 })
+    );
+    expect(h.createPriceLine).not.toHaveBeenCalledWith(expect.objectContaining({ price: 106 }));
+  });
+
   it('should draw a trend line as a two-point line series over the candles, and take it off with the chart', async () => {
     const withLine: ChartScene = {
       ...scene,

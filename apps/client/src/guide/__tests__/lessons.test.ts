@@ -254,7 +254,11 @@ describe('lessons', () => {
           lesson.id === 'lesson-doji-pause' ||
           lesson.id === 'lesson-hammer-star' ||
           lesson.id === 'lesson-engulfing' ||
-          lesson.id === 'lesson-volume-check'
+          lesson.id === 'lesson-volume-check' ||
+          lesson.id === 'lesson-floors-ceilings' ||
+          lesson.id === 'lesson-level-bands' ||
+          lesson.id === 'lesson-breakouts' ||
+          lesson.id === 'lesson-level-plan'
         ) {
           expect([lesson.tour, lesson.tryWidget, lesson.tryIntro]).toEqual([
             undefined,
@@ -377,6 +381,10 @@ describe('lessons', () => {
       ['lesson-hammer-star', 34, 'Long tails at a turn'],
       ['lesson-engulfing', 35, 'Two candles, one story'],
       ['lesson-volume-check', 36, 'Did the crowd show up?'],
+      ['lesson-floors-ceilings', 37, 'Where price keeps turning back'],
+      ['lesson-level-bands', 38, 'A level is a band, not a line'],
+      ['lesson-breakouts', 39, 'Through the level, or back again?'],
+      ['lesson-level-plan', 40, 'A plan built on a level'],
     ]);
   });
 
@@ -525,6 +533,10 @@ describe('lessons', () => {
       'Math: how much bigger',
       'Math: a wide stop, a small size',
       'Math: how many times its usual',
+      'Math: how much room',
+      'Math: how wide is the band',
+      'Math: how far, and back',
+      'Math: floor against middle',
     ]);
   });
 
@@ -1838,6 +1850,329 @@ describe('lessons', () => {
     expect(card('We counted').art).toBe('countBarsVolume');
     expect(l.cards.some((c) => c.practice)).toBe(false);
     expect(l.recap?.highlight?.text).toMatch(/Next up: the Candle patterns checkpoint/);
+  });
+
+  it('should keep Lesson 37’s level figures true to each other and its scenes to their days (2026-12-21)', () => {
+    const l = getLesson('lesson-floors-ceilings');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    // The ceiling and the floor, each within its spread (Bybit spot daily, UTC)
+    expect(r(((120_957.7 - 119_800) / 119_800) * 100)).toBe('0.97');
+    expect(r(((116_100.1 - 114_711.9) / 114_711.9) * 100)).toBe('1.21');
+    // The room: the 17 July high over the 25 July low
+    expect(card('Math: how much room').math!.steps.map((s) => s.sum)).toEqual([
+      '120,957.70 − 114,711.90 = 6,245.80',
+      '6,245.80 ÷ 114,711.90 ≈ 0.0544',
+      '0.0544 × 100 = 5.44',
+    ]);
+    expect([
+      r(120_957.7 - 114_711.9),
+      r(6_245.8 / 114_711.9, 4),
+      r((6_245.8 / 114_711.9) * 100),
+    ]).toEqual(['6245.80', '0.0544', '5.44']);
+    // 1 August: the close under the floor's lowest low
+    expect([r(114_711.9 - 113_296.4), r(((114_711.9 - 113_296.4) / 114_711.9) * 100)]).toEqual([
+      '1415.50',
+      '1.23',
+    ]);
+    // The scenes end on the days the text names and fall back to a sideways picture
+    const hook = l.cards[0].chart!;
+    expect([hook.symbol, hook.category, hook.end, hook.bars, hook.markers]).toEqual([
+      'BTCUSDT',
+      'spot',
+      '2025-07-31',
+      24,
+      [],
+    ]);
+    const flip = card('A floor can give way').chart!;
+    expect([flip.end, flip.bars, flip.markers.map((m) => m.date), flip.fallback]).toEqual([
+      '2025-08-01',
+      25,
+      ['2025-07-25', '2025-08-01'],
+      'floorCeiling',
+    ]);
+    expect(card('A ceiling').chart!.markers.map((m) => m.date)).toEqual([
+      '2025-07-17',
+      '2025-07-22',
+      '2025-07-28',
+    ]);
+    expect(card('A floor').chart!.markers.map((m) => m.date)).toEqual([
+      '2025-07-15',
+      '2025-07-22',
+      '2025-07-25',
+    ]);
+    const which = card('Which candle is it?').quiz!;
+    expect(which.chart!.markers.map((m) => [m.text, m.date])).toEqual([
+      ['A', '2025-07-15'],
+      ['B', '2025-07-17'],
+      ['C', '2025-07-20'],
+      ['D', '2025-07-25'],
+    ]);
+    // Answer positions: second of four, third of four; the moment is second; the pick has three right
+    expect(which.correct).toBe(1);
+    expect(card('What did that close tell you?').quiz!.correct).toBe(2);
+    expect(l.moment.correct).toBe(1);
+    expect(l.momentAfter).toBe(l.cards.length - 1);
+    expect(card('Match: word to meaning').quiz!.pairs).toHaveLength(4);
+    expect(card('What is worth marking?').quiz!.tiles!.filter((t) => t.right)).toHaveLength(3);
+    expect(card('Put the steps in order').quiz!.steps).toHaveLength(5);
+    // The two new terms are taught on their own cards; no practice, no Try it
+    expect(termIds(card('A ceiling').text ?? '')).toEqual(['resistance']);
+    expect(termIds(card('A floor').text ?? '')).toEqual(['support']);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 38/);
+  });
+
+  it('should keep Lesson 38’s band, round-number and hold figures true to each other and its scenes to their days (2026-12-21)', () => {
+    const l = getLesson('lesson-level-bands');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    // The band: lowest to highest touch, as a share of the lowest
+    expect(card('Math: how wide is the band').math!.steps.map((s) => s.sum)).toEqual([
+      '120,957.70 − 119,800.00 = 1,157.70',
+      '1,157.70 ÷ 119,800.00 ≈ 0.0097',
+      '0.0097 × 100 = 0.97',
+    ]);
+    expect([r(120_957.7 - 119_800), r(1_157.7 / 119_800, 4), r((1_157.7 / 119_800) * 100)]).toEqual(
+      ['1157.70', '0.0097', '0.97']
+    );
+    // The 14 July wick over the band's top, and the 0.10 stop on SunCoin
+    expect(r(123_260.2 - 120_957.7)).toBe('2302.50');
+    expect(r(((123_260.2 - 120_957.7) / 120_957.7) * 100, 1)).toBe('1.9');
+    expect(r((0.1 / 60) * 100)).toBe('0.17');
+    // SunCoin: the band holds the three highs, 0.80 wide
+    expect(r(50.4 - 49.6)).toBe('0.80');
+    // The flip: 7 August's close is over the zone's top, 1 August's under its bottom
+    expect([r(117_456.7 - 116_100.1), r(114_711.9 - 113_296.4)]).toEqual(['1356.60', '1415.50']);
+    // The scenes end on the days the text names, draw their bands and fall back to a matching picture
+    const hair = card('Exactly 120,000?').chart!;
+    expect([hair.end, hair.bars, hair.planLine, hair.fallback]).toEqual([
+      '2025-07-31',
+      24,
+      { price: 120_000, label: 'Zoe’s line' },
+      'levelBand',
+    ]);
+    const band = card('A band, not a line').chart!;
+    expect(band.levels).toEqual([
+      { price: 120_957.7, label: 'Zone top' },
+      { price: 119_800, label: 'Zone bottom' },
+    ]);
+    expect(card('Wicks cross, closes decide').chart!.markers.map((m) => m.date)).toEqual([
+      '2025-07-14',
+    ]);
+    const sixty = card('Round numbers: one striking case').chart!;
+    expect([sixty.end, sixty.bars, sixty.planLine?.price, sixty.fallback]).toEqual([
+      '2026-07-02',
+      36,
+      60_000,
+      'roundNumber',
+    ]);
+    const flip = card('A floor becomes a ceiling').chart!;
+    expect([flip.end, flip.bars, flip.fallback]).toEqual(['2025-08-08', 32, 'flipZone']);
+    expect(flip.levels!.map((x) => x.price)).toEqual([116_100.1, 114_711.9]);
+    expect(flip.markers.map((m) => m.date)).toEqual([
+      '2025-08-01',
+      '2025-08-04',
+      '2025-08-05',
+      '2025-08-06',
+      '2025-08-07',
+    ]);
+    // Our counts, on the two count pictures
+    expect(card('We counted: round numbers').art).toBe('countBarsRound');
+    expect(card('We counted: did the level hold?').art).toBe('countBarsHold');
+    // Answer positions: third of four, second of three; the moment is first; the match and order sizes
+    expect(card('Which zone holds all three?').quiz!.correct).toBe(2);
+    expect(card('What does the count say?').quiz!.correct).toBe(1);
+    expect(l.moment.correct).toBe(0);
+    expect(l.momentAfter).toBe(l.cards.length - 1);
+    expect(card('Match: description to name').quiz!.pairs).toHaveLength(4);
+    expect(card('Draw a zone, in order').quiz!.steps).toHaveLength(5);
+    // The three new terms are taught on their own cards, one each; no Try it until the tour exists
+    expect(termIds(card('A band, not a line').text ?? '')).toEqual(['price-zone']);
+    expect(termIds(card('Round numbers: one striking case').text ?? '')).toEqual(['round-number']);
+    expect(termIds(card('A floor becomes a ceiling').text ?? '')).toEqual(['role-flip']);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 39/);
+  });
+
+  it('should keep Lesson 39’s break figures true to each other and its scenes to their days (2026-12-21)', () => {
+    const l = getLesson('lesson-breakouts');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    // The break and the way back: 13 and 14 August 2025 against the zone's top
+    expect(card('Math: how far, and back').math!.steps.map((x) => x.sum)).toEqual([
+      '123,319.00 − 120,957.70 = 2,361.30',
+      '2,361.30 ÷ 120,957.70 ≈ 0.0195',
+      '0.0195 × 100 ≈ 1.95',
+      '118,292.80 − 120,957.70 = −2,664.90',
+    ]);
+    expect([
+      r(123_319 - 120_957.7),
+      r(2_361.3 / 120_957.7, 4),
+      r((2_361.3 / 120_957.7) * 100),
+      r(118_292.8 - 120_957.7),
+    ]).toEqual(['2361.30', '0.0195', '1.95', '-2664.90']);
+    // 12 August: 0.12% over Zoe's line, still under the zone's top
+    expect(r(((120_146.4 - 120_000) / 120_000) * 100)).toBe('0.12');
+    expect(120_146.4).toBeLessThan(120_957.7);
+    // The loss by the rule, and 19 August against 13 August
+    expect([r(123_319 - 118_292.8), r(((123_319 - 118_292.8) / 123_319) * 100, 1)]).toEqual([
+      '5026.20',
+      '4.1',
+    ]);
+    expect(r(((112_871.8 - 123_319) / 123_319) * 100, 1)).toBe('-8.5');
+    // Solana: 18 September over the zone's top, the retest's low and the volume against the five days before
+    expect([r(112.74 - 107.37), r(((112.74 - 107.37) / 107.37) * 100), r(107.42 - 107.37)]).toEqual(
+      ['5.37', '5.00', '0.05']
+    );
+    expect(r(1_208_858 / ((267_581 + 528_736 + 552_530 + 468_849 + 504_557) / 5))).toBe('2.60');
+    expect(r(9_927.5 / ((5_544.4 + 4_126.7 + 6_205.9 + 10_811.2 + 8_281.3) / 5))).toBe('1.42');
+    // The counts: 45 of 95 false, 25 of 40 and 20 of 55, and the volume groups sum to 95
+    expect([
+      25 + 20,
+      40 + 55,
+      r((45 / 95) * 100, 0),
+      r((25 / 40) * 100, 1),
+      r((20 / 55) * 100, 1),
+    ]).toEqual([45, 95, '47', '62.5', '36.4']);
+    expect(53 + 15 + 27).toBe(95);
+    expect(19 + 9 + 17).toBe(45);
+    // SunCoin: the thin Sunday break and the card-5 break over the zone's top
+    expect(r(((52.16 - 52) / 52) * 100, 1)).toBe('0.3');
+    expect(card('Which day is a break?').quiz!.options[2]).toBe('A close at 40.90');
+    // The scenes end on the days the text names and fall back to a picture of their own shape
+    const hook = card('A close above the line').chart!;
+    expect([hook.end, hook.bars, hook.planLine?.price, hook.fallback]).toEqual([
+      '2025-08-12',
+      16,
+      120_000,
+      'closeAbove',
+    ]);
+    const fake = card('Through the door, and back').chart!;
+    expect([fake.end, fake.bars, fake.markers.map((m) => m.date), fake.fallback]).toEqual([
+      '2025-08-14',
+      18,
+      ['2025-08-13', '2025-08-14'],
+      'breakBack',
+    ]);
+    const buy = card('Buy or sell: 13 August').quiz!.chart!;
+    const sell = card('Buy or sell: 14 August').quiz!.chart!;
+    expect([buy.end, buy.bars, buy.freezeAt, sell.freezeAt]).toEqual([
+      '2025-08-22',
+      26,
+      '2025-08-13',
+      '2025-08-14',
+    ]);
+    // The SOL scene starts on 31 August (Lesson 40 shares it): 22 daily bars end on 21 September
+    const sol = card('The retest').chart!;
+    expect([sol.symbol, sol.end, sol.bars, sol.planLine?.price, sol.fallback]).toEqual([
+      'SOLUSDT',
+      '2026-09-21',
+      22,
+      107.37,
+      'breakRetest',
+    ]);
+    expect((Date.parse(sol.end) - Date.parse('2026-08-31')) / 86_400_000 + 1).toBe(sol.bars);
+    // Answer positions: third of four; Buy then Sell; the moment is second; the pick has three right
+    expect(card('Which day is a break?').quiz!.correct).toBe(2);
+    expect(card('Buy or sell: 13 August').quiz!.correct).toBe(0);
+    expect(card('Buy or sell: 14 August').quiz!.correct).toBe(1);
+    expect(l.moment.correct).toBe(1);
+    expect(l.momentAfter).toBe(l.cards.length - 1);
+    expect(
+      card('Which signs make a break more believable?').quiz!.tiles!.filter((t) => t.right)
+    ).toHaveLength(3);
+    expect(card('Handle a break, in order').quiz!.steps).toHaveLength(5);
+    // The three new terms on their own cards; Lesson 36's relative volume linked once; no Try it until a tour exists
+    expect(termIds(card('What counts as a break').text ?? '')).toEqual(['breakout']);
+    expect(termIds(card('Through the door, and back').text ?? '')).toEqual(['false-breakout']);
+    expect(termIds(card('The retest').text ?? '')).toEqual(['retest']);
+    expect(termIds(card('A loud candle: one input').text ?? '')).toEqual(['relative-volume']);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: a plan built on a level \(Lesson 40\)/);
+  });
+
+  it('should keep Lesson 40’s sums and scenes true to the data and to each other (2026-12-21)', () => {
+    const l = getLesson('lesson-level-plan');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    // The plan's three prices sit just inside the zones' edges
+    expect([116_100.1 - 116_000, 114_711.9 - 114_500, 119_800 - 119_500].map((n) => r(n))).toEqual([
+      '100.10',
+      '211.90',
+      '300.00',
+    ]);
+    // Risk, reward and the ratio at the floor and in the middle
+    expect(card('Math: floor against middle').math!.steps.map((x) => x.sum)).toEqual([
+      '116,000.00 − 114,500.00 = 1,500.00',
+      '119,500.00 − 116,000.00 = 3,500.00',
+      '3,500.00 ÷ 1,500.00 ≈ 2.33',
+      '117,500.00 − 114,500.00 = 3,000.00',
+      '119,500.00 − 117,500.00 = 2,000.00',
+      '2,000.00 ÷ 3,000.00 ≈ 0.67',
+    ]);
+    expect([r(3_500 / 1_500), r(2_000 / 3_000)]).toEqual(['2.33', '0.67']);
+    // SunCoin: the right entry has the best ratio; the Your call is 1 to 1, and a wider stop is worse
+    expect([
+      r((48.5 - 40) / (40 - 38.5), 1),
+      r((48.5 - 44.5) / (44.5 - 38.5)),
+      r(0.5 / 9.5),
+    ]).toEqual(['5.7', '0.67', '0.05']);
+    expect([r(40 - 38.5), r(41.5 - 40), r(40 - 36), r(1.5 / 4, 3)]).toEqual([
+      '1.50',
+      '1.50',
+      '4.00',
+      '0.375',
+    ]);
+    // The three real fills: per coin, before fees
+    expect([119_500 - 116_000, 119_500 - 116_000, 114_500 - 116_000]).toEqual([
+      3_500, 3_500, -1_500,
+    ]);
+    // Solana: the retest's low is within 0.05 of the old top, and the next close is 7.0% over the 20 September close
+    expect([r(107.42 - 107.37), r(((118.92 - 111.17) / 111.17) * 100, 1)]).toEqual(['0.05', '7.0']);
+    // Bitcoin, December 2022 and January 2023: the margins over each ceiling's top and the climb
+    expect([
+      r(((17_778.49 - 17_415.91) / 17_415.91) * 100),
+      r(((17_126.05 - 17_054.5) / 17_054.5) * 100),
+      r(((20_949.31 - 17_126.05) / 17_126.05) * 100, 1),
+    ]).toEqual(['2.08', '0.42', '22.3']);
+    // Scenes: the Solana one starts on 31 August (as Lesson 39's), and every fallback matches its shape
+    const sol = card('What is 107.37 now?').quiz!.chart!;
+    expect((Date.parse(sol.end) - Date.parse('2026-08-31')) / 86_400_000 + 1).toBe(sol.bars);
+    expect([sol.planLine?.price, sol.freezeAt, sol.fallback]).toEqual([
+      107.37,
+      '2026-09-18',
+      'breakRetest',
+    ]);
+    expect(card('Buy or sell: the retest').quiz!.chart!.freezeAt).toBe('2026-09-20');
+    const plan = card('The same plan on three real days').chart!;
+    expect([plan.end, plan.bars, plan.levels?.length, plan.markers.length, plan.fallback]).toEqual([
+      '2025-08-02',
+      26,
+      4,
+      4,
+      'levelTrade',
+    ]);
+    const pair = card('Two breaks, two endings').chart!;
+    expect([pair.end, pair.bars, pair.beside?.end, pair.beside?.bars]).toEqual([
+      '2022-12-17',
+      17,
+      '2023-01-14',
+      28,
+    ]);
+    // Answer positions: third of four, first, Buy, the moment second; the order has five steps
+    expect(card('Where would you rather buy?').quiz!.correct).toBe(2);
+    expect(card('What is 107.37 now?').quiz!.correct).toBe(0);
+    expect(card('Buy or sell: the retest').quiz!.correct).toBe(0);
+    expect(l.moment.correct).toBe(1);
+    expect(l.momentAfter).toBe(l.cards.length - 1);
+    expect(card('Match: job to place').quiz!.pairs).toHaveLength(4);
+    expect(card('Put the plan together').quiz!.steps).toHaveLength(5);
+    // No new term: the lesson links only the two it names, and has no Try it until a tour exists
+    expect(termIds(card('The same plan on three real days').text ?? '')).toEqual(['hindsight']);
+    expect(termIds(card('A level that slopes').text ?? '')).toEqual(['trend-line']);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: the checkpoint on floors and ceilings/);
   });
 
   it('should keep every funnel step id within the server’s pattern, past each earlier version', () => {

@@ -7838,6 +7838,693 @@ function SymbolBarStat() {
   );
 }
 
+// ─── Lesson 37 — Where price keeps turning back (chapter 11, 2026-12-21) ───
+// Made-up drawings only (the real candles are on the card's chart): a price bouncing between a floor and a
+// ceiling, and the orders that wait at the price people remember. Colours: white, muted and amber, never
+// green or red (neither is a candle or a profit here).
+
+const PeekFloors = peek([
+  { Icon: ArrowsVertical, line1: 'Floors', line2: 'ceilings' },
+  { Icon: UsersThree, line1: 'Why it', line2: 'forms' },
+  { Icon: MagnifyingGlass, line1: 'Find it', line2: 'on chart' },
+  { Icon: Warning, line1: 'Levels', line2: 'can break' },
+]);
+
+/** A made-up price bouncing between a dashed floor and a dashed ceiling, three bounce marks on each */
+function FloorCeiling() {
+  const line: readonly Point[] = [
+    [120, 79],
+    [146, 44],
+    [172, 114],
+    [198, 44],
+    [224, 114],
+    [250, 44],
+    [276, 114],
+    [300, 79],
+  ];
+  const ceiling: readonly Point[] = [
+    [146, 44],
+    [198, 44],
+    [250, 44],
+  ];
+  const floor: readonly Point[] = [
+    [172, 114],
+    [224, 114],
+    [276, 114],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <g className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}>
+        <line x1="104" y1="44" x2="304" y2="44" />
+        <line x1="104" y1="114" x2="304" y2="114" />
+      </g>
+      <path
+        d={line.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ')}
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      {[...ceiling, ...floor].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="4" className={styles.amberFill} />
+      ))}
+      <Say x={204} y={30} tone="white">
+        ceiling
+      </Say>
+      <Say x={204} y={132} tone="white">
+        floor
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        bounces, but a level can break
+      </Say>
+    </>
+  );
+}
+
+/** A made-up price turning at a dashed ceiling, order tags stacked at the line and just above it, and a thought of that price */
+function MemoryOrders() {
+  const line: readonly Point[] = [
+    [108, 118],
+    [140, 66],
+    [164, 100],
+    [196, 66],
+    [220, 102],
+    [252, 66],
+    [274, 108],
+  ];
+  const tags: readonly number[] = [60, 50, 40, 30];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <line
+        x1="104"
+        y1="62"
+        x2="306"
+        y2="62"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <path
+        d={line.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ')}
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      {tags.map((y) => (
+        <rect
+          key={y}
+          x="284"
+          y={y}
+          width="20"
+          height="7"
+          rx="2"
+          className={`${styles.body} ${styles.muted}`}
+        />
+      ))}
+      <Say x={294} y={22} tone="white">
+        orders
+      </Say>
+      <rect
+        x="104"
+        y="18"
+        width="78"
+        height="24"
+        rx="10"
+        className={`${styles.stroke} ${styles.muted}`}
+        strokeWidth="1.5"
+      />
+      <Say x={143} y={34} tone="white">
+        that price
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        orders often wait near it
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 38 — A level is a band, not a line (chapter 11, 2026-12-21) ───
+// Made-up drawings only (the real candles are on the cards' charts; the counts' numbers are the card text's).
+// Colours: white, muted and amber, plus a candle's own colour; never green or red for anything else.
+
+const PeekZones = peek([
+  { Icon: Ruler, line1: 'Band, not', line2: 'a line' },
+  { Icon: Target, line1: 'Round', line2: 'numbers' },
+  { Icon: ArrowsVertical, line1: 'Roles', line2: 'can flip' },
+  { Icon: MagnifyingGlass, line1: 'Did it', line2: 'hold?' },
+]);
+
+/** Three made-up candles with highs at about one height, a dashed band across their tops */
+function LevelBand() {
+  const sy = scaleTo(94, 106, 26, 118);
+  const candles: CandleShape[] = [
+    { open: 100, close: 103, high: 104.6, low: 99.4 },
+    { open: 102, close: 99.5, high: 104, low: 98.8 },
+    { open: 99.6, close: 102.4, high: 103.4, low: 99 },
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <g className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}>
+        <line x1="104" y1={sy(104.8)} x2="304" y2={sy(104.8)} />
+        <line x1="104" y1={sy(103.2)} x2="304" y2={sy(103.2)} />
+      </g>
+      {candles.map((c, i) => (
+        <Ohlc key={i} c={c} cx={150 + i * 54} w={16} sy={sy} />
+      ))}
+      <Say x={262} y={sy(103.2) + 13} tone="amber">
+        zone
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        a band, not a line
+      </Say>
+    </>
+  );
+}
+
+/** A made-up price falling to a dashed line at a big round number and hovering around it */
+function RoundNumber() {
+  const line: readonly Point[] = [
+    [110, 30],
+    [140, 54],
+    [166, 84],
+    [186, 94],
+    [206, 82],
+    [226, 96],
+    [246, 84],
+    [270, 94],
+    [300, 86],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <line
+        x1="104"
+        y1="90"
+        x2="304"
+        y2="90"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <path
+        d={line.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ')}
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <Say x={236} y={116} tone="amber">
+        round number
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        price near a round number
+      </Say>
+    </>
+  );
+}
+
+/** A made-up price falling under a dashed band, climbing back to its underside, then rising above it */
+function FlipZone() {
+  const line: readonly Point[] = [
+    [110, 44],
+    [132, 56],
+    [152, 98],
+    [172, 104],
+    [192, 86],
+    [208, 80],
+    [226, 84],
+    [244, 80],
+    [262, 62],
+    [288, 38],
+    [304, 32],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <g className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}>
+        <line x1="104" y1="60" x2="304" y2="60" />
+        <line x1="104" y1="72" x2="304" y2="72" />
+      </g>
+      <path
+        d={line.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ')}
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <Say x={170} y={52} tone="amber">
+        old floor
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        a floor can turn into a ceiling
+      </Say>
+    </>
+  );
+}
+
+/** Our count of round numbers: two bars, each against a dashed line at what luck gives (10.0%) */
+function CountBarsRound() {
+  const base = 106;
+  const k = 4.5;
+  const bars: [number, number, string, string][] = [
+    [156, 12.2, 'within 50 of', 'a 1,000 multiple'],
+    [252, 9.9, 'within 250 of', 'a 5,000 multiple'],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        swing points near a round number
+      </Say>
+      {bars.map(([cx, pct, line1, line2]) => (
+        <g key={cx}>
+          <rect
+            x={cx - 22}
+            y={base - pct * k}
+            width="44"
+            height={pct * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={base - pct * k - 5} tone="white">
+            {`${pct}%`}
+          </Say>
+          <Say x={cx} y={base + 11} tone="white">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 21} tone="white">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <line
+        x1="104"
+        x2="304"
+        y1={base - 10 * k}
+        y2={base - 10 * k}
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+        strokeWidth="1.5"
+      />
+      <Say x={204} y={152} tone="amber">
+        dashed: what luck gives, 10.0%
+      </Say>
+    </>
+  );
+}
+
+/** Our count of holds: levels beside spots 3% away, for three days and for five, each pair its own */
+function CountBarsHold() {
+  const base = 104;
+  const k = 0.9;
+  const bars: [number, number, boolean][] = [
+    [124, 53, true],
+    [172, 52, false],
+    [236, 37, true],
+    [284, 44, false],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <Say x={148} y={22} tone="muted">
+        held three days
+      </Say>
+      <Say x={260} y={22} tone="muted">
+        held five days
+      </Say>
+      {bars.map(([cx, pct, level]) => (
+        <g key={cx}>
+          <rect
+            x={cx - 15}
+            y={base - pct * k}
+            width="30"
+            height={pct * k}
+            rx="2"
+            className={`${styles.body} ${level ? styles.amber : styles.muted}`}
+          />
+          <Say x={cx} y={base - pct * k - 5} tone="white">
+            {`${pct}%`}
+          </Say>
+          <Say x={cx} y={117} tone="white">
+            {level ? 'Levels' : 'Spots'}
+          </Say>
+          {!level && (
+            <Say x={cx} y={127} tone="white">
+              3% away
+            </Say>
+          )}
+        </g>
+      ))}
+      <Say x={204} y={152} tone="amber">
+        a small, overlapping sample
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 39 — Through the level, or back again? (chapter 11, 2026-12-21) ───
+// Made-up drawings only (the real candles are on the cards' charts; the count's numbers are the card text's).
+// Colours: white, muted and amber; never green or red (neither is a candle or a profit here).
+
+const PeekBreakouts = peek([
+  { Icon: Target, line1: 'Close', line2: 'beyond' },
+  { Icon: ArrowUUpLeft, line1: 'False', line2: 'breaks' },
+  { Icon: ListChecks, line1: 'Our', line2: 'count' },
+  { Icon: ArrowsVertical, line1: 'Retest', line2: 'holds' },
+]);
+
+/** A made-up price climbing in steps to a dashed ceiling and ending just over it */
+function CloseAbove() {
+  const line: readonly Point[] = [
+    [110, 112],
+    [136, 92],
+    [158, 102],
+    [184, 80],
+    [206, 90],
+    [232, 68],
+    [256, 74],
+    [286, 54],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <line
+        x1="104"
+        y1="60"
+        x2="304"
+        y2="60"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <path
+        d={line.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ')}
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <circle cx="286" cy="54" r="4" className={styles.amberFill} />
+      <Say x={256} y={40} tone="white">
+        close
+      </Say>
+      <Say x={150} y={52} tone="white">
+        ceiling
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        a close beyond the line
+      </Say>
+    </>
+  );
+}
+
+/** A made-up price pushing through a dashed ceiling and falling back under it */
+function BreakBack() {
+  const line: readonly Point[] = [
+    [108, 98],
+    [134, 82],
+    [158, 92],
+    [184, 70],
+    [210, 38],
+    [240, 76],
+    [270, 92],
+    [298, 100],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <line
+        x1="104"
+        y1="62"
+        x2="304"
+        y2="62"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <path
+        d={line.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ')}
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <Say x={168} y={36} tone="white">
+        through
+      </Say>
+      <Say x={268} y={122} tone="white">
+        back under
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        through, then back under
+      </Say>
+    </>
+  );
+}
+
+/** A made-up price breaking above a dashed level, coming back to touch it, then rising again */
+function BreakRetest() {
+  const line: readonly Point[] = [
+    [108, 90],
+    [132, 74],
+    [152, 90],
+    [174, 70],
+    [198, 40],
+    [220, 52],
+    [240, 62],
+    [266, 40],
+    [298, 24],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <line
+        x1="104"
+        y1="62"
+        x2="304"
+        y2="62"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <path
+        d={line.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ')}
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <circle cx="240" cy="62" r="4" className={styles.amberFill} />
+      <Say x={240} y={84} tone="white">
+        retest
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        a return to the old level
+      </Say>
+    </>
+  );
+}
+
+/** A made-up flat ceiling, stop tags just above it, and an arrow of price pushing through, tipping the next ones */
+function StopsBeyond() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <line
+        x1="104"
+        y1="82"
+        x2="304"
+        y2="82"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      {[
+        [132, 0],
+        [180, 22],
+        [228, 44],
+      ].map(([cx, tilt]) => (
+        <g key={cx} transform={`rotate(${tilt} ${cx} 76)`}>
+          <rect
+            x={cx - 16}
+            y="62"
+            width="32"
+            height="14"
+            rx="3"
+            className={`${styles.body} ${styles.muted}`}
+          />
+          <Say x={cx} y={73} tone="white">
+            stop
+          </Say>
+        </g>
+      ))}
+      <PathArrow
+        points={[
+          [112, 126],
+          [168, 90],
+          [214, 34],
+        ]}
+        className={styles.white}
+      />
+      <Say x={204} y={152} tone="amber">
+        made up: stops wait past a level
+      </Say>
+    </>
+  );
+}
+
+/** Our count of breakouts: two bars of false breakouts by margin, a dashed line at the share for all */
+function CountBarsBreak() {
+  const base = 106;
+  const k = 0.9;
+  const bars: [number, number, string, string, string][] = [
+    [156, 62.5, '25 of 40 false', 'under 1% beyond', 'u'],
+    [252, 36.4, '20 of 55 false', '1% or more beyond', 'm'],
+  ];
+  const all = 47.4;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        false: closed back under the top
+      </Say>
+      {bars.map(([cx, pct, count, name, key]) => (
+        <g key={key}>
+          <rect
+            x={cx - 22}
+            y={base - pct * k}
+            width="44"
+            height={pct * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={base + 12} tone="white">
+            {count}
+          </Say>
+          <Say x={cx} y={base + 24} tone="white">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <line
+        x1="104"
+        x2="304"
+        y1={base - all * k}
+        y2={base - all * k}
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+        strokeWidth="1.5"
+      />
+      <Say x={252} y={base - all * k - 5} tone="white">
+        All: 45 of 95 (47%)
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        our recipe: small, overlapping
+      </Say>
+    </>
+  );
+}
+
+/** Two breaks' volumes against their own usual: Solana's at 2.60 times, Bitcoin's at 1.42 times, one dashed line at 1 */
+function VolumeBreaks() {
+  const base = 114;
+  const k = 28;
+  const bars: [number, number, string][] = [
+    [156, 2.6, 'Solana, 18 Sep'],
+    [252, 1.42, 'Bitcoin, 13 Aug'],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      {bars.map(([cx, times, name]) => (
+        <g key={name}>
+          <rect
+            x={cx - 18}
+            y={base - times * k}
+            width="36"
+            height={times * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={base - times * k - 5} tone="white">
+            {`${times.toFixed(2)}x`}
+          </Say>
+          <Say x={cx} y={base + 13} tone="white">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <line
+        x1="104"
+        x2="304"
+        y1={base - k}
+        y2={base - k}
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+        strokeWidth="1.5"
+      />
+      <Say x={204} y={base - k - 5} tone="white">
+        usual: 1x
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        usual = the five days before
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 40 — A plan built on a level (chapter 11, 2026-12-21) ───
+// Made-up drawings only (the real candles are on the cards' charts). Colours: white, muted and amber, never
+// green or red (neither is a candle or a profit here).
+
+const PeekLevelPlan = peek([
+  { Icon: ArrowsVertical, line1: 'Bounce', line2: 'or break' },
+  { Icon: HandPalm, line1: 'Stop', line2: 'beyond' },
+  { Icon: Target, line1: 'Target', line2: 'at next' },
+  { Icon: Prohibit, line1: 'Skip', line2: 'the middle' },
+]);
+
+/** A made-up floor zone and ceiling zone as two bands, a plan's three dashed lines, a faded "?" between */
+function LevelTrade() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <g className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}>
+        <line x1="104" y1="30" x2="250" y2="30" />
+        <line x1="104" y1="42" x2="250" y2="42" />
+        <line x1="104" y1="94" x2="250" y2="94" />
+        <line x1="104" y1="106" x2="250" y2="106" />
+      </g>
+      <g className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}>
+        <line x1="104" y1="50" x2="250" y2="50" />
+        <line x1="104" y1="98" x2="250" y2="98" />
+        <line x1="104" y1="116" x2="250" y2="116" />
+      </g>
+      <circle cx="170" cy="72" r="9" className={`${styles.body} ${styles.muted}`} />
+      <Say x={170} y={76} tone="white">
+        ?
+      </Say>
+      <Say x={284} y={53} tone="white">
+        out
+      </Say>
+      <Say x={284} y={101} tone="white">
+        in
+      </Say>
+      <Say x={284} y={119} tone="white">
+        stop
+      </Say>
+      <Say x={150} y={24} tone="amber">
+        ceiling zone
+      </Say>
+      <Say x={150} y={132} tone="amber">
+        floor zone
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        in, stop and out from the zones
+      </Say>
+    </>
+  );
+}
+
+/** A made-up rising staircase of candles over a rising dashed band, the last candle closing under it */
+function SlopingFloor() {
+  const sy = scaleTo(90, 110, 20, 128);
+  const at = (x: number) => 93 + ((x - 126) * 12) / 162;
+  const candles: { x: number; c: CandleShape }[] = [
+    { x: 126, c: { open: 94, close: 95, high: 95.4, low: 93.5 } },
+    { x: 162, c: { open: 96.5, close: 97.5, high: 98, low: 95.9 } },
+    { x: 198, c: { open: 99.2, close: 100.2, high: 100.6, low: 98.7 } },
+    { x: 234, c: { open: 101.8, close: 102.6, high: 103, low: 101.4 } },
+    { x: 270, c: { open: 104.8, close: 101.5, high: 105.2, low: 101 } },
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <g className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}>
+        <line x1="108" y1={sy(at(108))} x2="300" y2={sy(at(300))} />
+        <line x1="108" y1={sy(at(108) - 1.2)} x2="300" y2={sy(at(300) - 1.2)} />
+      </g>
+      {candles.map(({ x, c }) => (
+        <Ohlc key={x} c={c} cx={x} w={14} sy={sy} />
+      ))}
+      <Say x={246} y={sy(101) + 26} tone="white">
+        close under
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        a rising floor is still a band
+      </Say>
+    </>
+  );
+}
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -8079,6 +8766,25 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   countBarsVolume: CountBarsVolume,
   venueBars: VenueBars,
   symbolBarStat: SymbolBarStat,
+  peekFloors: PeekFloors,
+  floorCeiling: FloorCeiling,
+  memoryOrders: MemoryOrders,
+  peekZones: PeekZones,
+  levelBand: LevelBand,
+  roundNumber: RoundNumber,
+  flipZone: FlipZone,
+  countBarsRound: CountBarsRound,
+  countBarsHold: CountBarsHold,
+  peekBreakouts: PeekBreakouts,
+  closeAbove: CloseAbove,
+  breakBack: BreakBack,
+  breakRetest: BreakRetest,
+  stopsBeyond: StopsBeyond,
+  countBarsBreak: CountBarsBreak,
+  volumeBreaks: VolumeBreaks,
+  peekLevelPlan: PeekLevelPlan,
+  levelTrade: LevelTrade,
+  slopingFloor: SlopingFloor,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

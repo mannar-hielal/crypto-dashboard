@@ -39,6 +39,9 @@ const RIGHT_ROOM = 12;
 /** Two charts side by side are half as wide, so their end labels need more slots each side */
 const HALF_ROOM = 11;
 
+/** The most flat levels one scene draws (a band is two) */
+const MAX_LEVELS = 6;
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** Axis dates as a reader says them: "2024", "Feb", "8 Feb" */
@@ -251,6 +254,28 @@ function SingleChart({
       if (seriesRef.current === series) series.removePriceLine(line);
     };
   }, [ready, planPrice, planLabel]);
+
+  // ── Flat levels across the candles (Lesson 38, 2026-12-21): dashed lines, two make a band ──
+  const levelsKey = scene.levels ? JSON.stringify(scene.levels.slice(0, MAX_LEVELS)) : '';
+  useEffect(() => {
+    const series = seriesRef.current;
+    if (!ready || !series || levelsKey === '') return;
+    const levels = JSON.parse(levelsKey) as { price: number; label: string }[];
+    const lines = levels.map((l) =>
+      series.createPriceLine({
+        price: l.price,
+        color: chartColors.lessonMarker,
+        lineStyle: LineStyle.Dashed,
+        lineWidth: 1,
+        axisLabelVisible: true,
+        title: l.label,
+      })
+    );
+    return () => {
+      // The series may already be gone with its chart (the creating effect's cleanup runs too)
+      if (seriesRef.current === series) for (const line of lines) series.removePriceLine(line);
+    };
+  }, [ready, levelsKey]);
 
   // ── A trend line over the candles (Lesson 32, 2026-12-21): two dated prices, drawn straight ──
   const trend = scene.trendLine;
