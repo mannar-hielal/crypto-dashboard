@@ -385,6 +385,11 @@ export function useTourProgress(): void {
         }
 
         const { activeId, stepIndex } = state;
+        // A start (also of the same tour, from its card) clears the card it was showing: that run is over,
+        // and a Close from here on ends the new one
+        if (activeId !== null && prev.interrupt !== null && state.interrupt === null) {
+          finishedRun = null;
+        }
         if (activeId !== null && activeId !== prev.activeId) {
           // Started over another one left unfinished (from the map or an article): that run ends as
           // a close, so every start ends once

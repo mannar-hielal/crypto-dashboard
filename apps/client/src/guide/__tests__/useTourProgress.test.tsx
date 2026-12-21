@@ -413,6 +413,16 @@ describe('useTourProgress', () => {
       expect(sent.some((n: { name: string }) => n.name === 'tour_closed')).toBe(false);
     });
 
+    it('should report the close of a replay of a tour that finished on its first step', async () => {
+      await loaded();
+      act(() => useTourStore.getState().start('name-your-price'));
+      act(() => useTourStore.getState().finishWith('filled-at-once'));
+      act(() => useTourStore.getState().start('name-your-price'));
+      trackEvent.mockClear();
+      act(() => useTourStore.getState().close());
+      expect(names().filter((n: { name: string }) => n.name === 'tour_closed')).toHaveLength(1);
+    });
+
     it('should report the close of a replay of a tour that had finished', async () => {
       await loaded();
       act(() => useTourStore.getState().start('name-your-price'));
