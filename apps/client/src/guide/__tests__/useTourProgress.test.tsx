@@ -402,6 +402,17 @@ describe('useTourProgress', () => {
       expect(names().some((n: { name: string }) => n.name === 'tour_closed')).toBe(false);
     });
 
+    it('should not report a close for a run that already finished (a fill at once, then Close)', async () => {
+      await loaded();
+      act(() => useTourStore.getState().start('name-your-price'));
+      trackEvent.mockClear();
+      act(() => useTourStore.getState().finishWith('filled-at-once'));
+      act(() => useTourStore.getState().close());
+      const sent = names();
+      expect(sent).toContainEqual(expect.objectContaining({ name: 'tour_completed' }));
+      expect(sent.some((n: { name: string }) => n.name === 'tour_closed')).toBe(false);
+    });
+
     it('should keep going when a report fails', async () => {
       await loaded();
       trackEvent.mockRejectedValue(new Error('offline'));

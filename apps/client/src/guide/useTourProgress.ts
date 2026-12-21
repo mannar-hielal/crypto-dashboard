@@ -345,6 +345,9 @@ export function useTourProgress(): void {
   // Write
   useEffect(() => {
     if (!accessToken) return;
+    // The tour whose run already ended in a finish (a fill at once leaves it on screen with a card):
+    // the Close on that card is no drop, so every start ends once
+    let finishedRun: string | null = null;
     return useTourStore.subscribe(
       whileSignedIn((state, prev) => {
         // The read above flips `loaded`: that change is the server's answer, not the learner's
@@ -376,15 +379,19 @@ export function useTourProgress(): void {
         // A finish, a replay of a finished tour included (`completed` doesn't change then)
         // (a reset sets the count back to 0: that's no finish)
         const finished = state.finishes > prev.finishes ? prev.activeId : null;
-        if (finished) send('tour_completed', finished);
+        if (finished) {
+          send('tour_completed', finished);
+          finishedRun = finished;
+        }
 
         const { activeId, stepIndex } = state;
         if (activeId !== null && activeId !== prev.activeId) {
           // Started over another one left unfinished (from the map or an article): that run ends as
           // a close, so every start ends once
-          if (prev.activeId !== null && !finished) {
+          if (prev.activeId !== null && !finished && finishedRun !== prev.activeId) {
             send('tour_closed', prev.activeId, stepIdAt(prev.activeId, prev.stepIndex, prev.wide));
           }
+          finishedRun = null;
           send('tour_started', activeId);
           send('tour_step', activeId, stepIdAt(activeId, 0, state.wide));
         } else if (
@@ -394,7 +401,12 @@ export function useTourProgress(): void {
         ) {
           // A new step, also when only the screen size changed it (a rotation mid-tour)
           send('tour_step', activeId, stepIdAt(activeId, stepIndex, state.wide));
-        } else if (activeId === null && prev.activeId !== null && !finished) {
+        } else if (
+          activeId === null &&
+          prev.activeId !== null &&
+          !finished &&
+          finishedRun !== prev.activeId
+        ) {
           // Closed (Skip, ✕, Esc) on the step it was showing. A close by the app (closedForSize: a rotation
           // to a size the tour can't run at) is one too: the learner couldn't go on there, a real drop
           // at that step, and every start still ends once (weighed, review after release #302)
