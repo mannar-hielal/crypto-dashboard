@@ -265,6 +265,23 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'checkpoint', id: 'checkpoint-ch12', access: FREE },
     ],
   },
+  {
+    // Chapter 13 (outline notes 168, 2026-12-21): our own title, purple (the tones cycle after chapter 12's amber).
+    // Built lesson by lesson; its checkpoint closes it (2026-12-21)
+    id: 'ch13',
+    number: 13,
+    title: 'Chart patterns',
+    tone: 'purple',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-turn-shapes', access: FREE },
+      { kind: 'lesson', id: 'lesson-pause-shapes', access: FREE },
+      { kind: 'lesson', id: 'lesson-triangles', access: FREE },
+      { kind: 'lesson', id: 'lesson-pattern-fails', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch13', access: FREE },
+    ],
+  },
 ];
 
 /**

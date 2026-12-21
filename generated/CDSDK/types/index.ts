@@ -158,6 +158,10 @@ export const LEARN_ITEM_IDS = [
   'lesson-market-cycle',
   'lesson-lean',
   'lesson-three-charts',
+  'lesson-turn-shapes',
+  'lesson-pause-shapes',
+  'lesson-triangles',
+  'lesson-pattern-fails',
   // A chapter's checkpoint on the learning path: passed, it opens the next chapter
   'checkpoint-ch1',
   'checkpoint-ch2',
@@ -171,6 +175,7 @@ export const LEARN_ITEM_IDS = [
   'checkpoint-ch10',
   'checkpoint-ch11',
   'checkpoint-ch12',
+  'checkpoint-ch13',
 ] as const;
 export type LearnItemId = (typeof LEARN_ITEM_IDS)[number];
 
@@ -194,6 +199,7 @@ export const CHECKPOINT_VERSIONS = {
   'checkpoint-ch10': 1,
   'checkpoint-ch11': 1,
   'checkpoint-ch12': 1,
+  'checkpoint-ch13': 1,
 } as const;
 
 /**
@@ -255,6 +261,10 @@ export const LESSON_FIRST_STEPS = {
   'lesson-market-cycle': 61,
   'lesson-lean': 61,
   'lesson-three-charts': 61,
+  'lesson-turn-shapes': 61,
+  'lesson-pause-shapes': 61,
+  'lesson-triangles': 61,
+  'lesson-pattern-fails': 61,
 } as const;
 
 /**

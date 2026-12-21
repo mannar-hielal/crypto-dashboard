@@ -280,6 +280,24 @@ const ARTS: LessonArtId[] = [
   'countBarsLean',
   'peekFullRead',
   'addedThree',
+  'peekTurnShapes',
+  'measuredMove',
+  'measuredMoveUp',
+  'headShoulders',
+  'countBarsNecklines',
+  'peekPauseShapes',
+  'pauseShapes',
+  'channelFlag',
+  'countBarsPause',
+  'countBarsWedges',
+  'peekTriangles',
+  'triangleTrio',
+  'triangleLines',
+  'countBarsTriangles',
+  'peekPatternFails',
+  'countBarsFailed',
+  'countBarsShapeLean',
+  'cloudFaces',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -542,6 +560,24 @@ const TELLING: LessonArtId[] = [
   'countBarsLean',
   'peekFullRead',
   'addedThree',
+  'peekTurnShapes',
+  'measuredMove',
+  'measuredMoveUp',
+  'headShoulders',
+  'countBarsNecklines',
+  'peekPauseShapes',
+  'pauseShapes',
+  'channelFlag',
+  'countBarsPause',
+  'countBarsWedges',
+  'peekTriangles',
+  'triangleTrio',
+  'triangleLines',
+  'countBarsTriangles',
+  'peekPatternFails',
+  'countBarsFailed',
+  'countBarsShapeLean',
+  'cloudFaces',
 ];
 
 describe('the guides', () => {
@@ -762,6 +798,10 @@ describe('LessonArt', () => {
       'peekCycle',
       'peekLean',
       'peekFullRead',
+      'peekTurnShapes',
+      'peekPauseShapes',
+      'peekTriangles',
+      'peekPatternFails',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -1092,6 +1132,46 @@ describe('LessonArt', () => {
     expect(words('addedThree')).toMatch(
       /Which\s*part\?Dip or\s*turn\?My\s*lean\?the same read, three times/
     );
+    // Lesson 45: a made-up double top measured twice, a made-up head and shoulders, and our count
+    expect(words('measuredMove')).toMatch(
+      /top 60.00.*top 59.00.*neckline 52.00.*target 44.00.*8.00.*8.00.*SunCoin, made up/
+    );
+    expect(words('measuredMoveUp')).toMatch(
+      /low 44.00.*low 45.00.*neckline 52.00.*target 60.00.*8.00.*8.00.*SunCoin, made up/
+    );
+    expect(words('headShoulders')).toMatch(
+      /left shoulder.*head.*right shoulder.*neckline.*SunCoin, made up/
+    );
+    expect(words('countBarsNecklines')).toMatch(
+      /85 closes beyond a neckline.*47 of 85.*ours.*56%.*random.*41 of 85.*ours.*50%.*any day.*reached the target.*20 days later.*our recipe: small, overlapping/
+    );
+    // Lesson 46: the box and two wedges, channel and flag, and our two counts
+    expect(words('pauseShapes')).toMatch(/box.*rising\s*wedge.*falling\s*wedge.*SunCoin, made up/);
+    expect(words('channelFlag')).toMatch(/channel.*flag.*drawn, not a real chart/);
+    expect(words('countBarsPause')).toMatch(
+      /broke the same way as the move before.*22 of 42.*a pause.*52%.*1,802 of 3,390.*any day.*53%.*our recipe, overlapping days/
+    );
+    expect(words('countBarsWedges')).toMatch(
+      /Rising wedge broke down: 17 of 22.*77%.*65%.*Falling wedge broke up: 12 of 18.*67%.*60%.*Reached the target: 23 of 40.*58%.*63%.*20 days on, textbook way: 15 of 40.*38%.*50%.*ours amber, a random day grey/
+    );
+    // Lesson 47: three made-up triangles, one triangle's two lines and the way out, and our count
+    expect(words('triangleTrio')).toMatch(
+      /Ascending.*Descending.*Symmetrical.*Made up: the lines decide the name/
+    );
+    expect(words('triangleLines')).toMatch(
+      /floor or ceiling.*Lessons 37 and 38.*trend line.*Lesson 32.*a close beyond.*Lesson 39/
+    );
+    expect(words('countBarsTriangles')).toMatch(
+      /Ascending went up: 8 of 19.*42%.*46%.*Descending went down: 4 of 10.*40%.*49%.*Target reached: 23 of 36.*64%.*56%.*our rule, three coins:.*small, overlapping samples/
+    );
+    // Lesson 48: our count of shape breaks, the 90-day lean, and three clouds
+    expect(words('countBarsFailed')).toMatch(
+      /back inside within five days.*26 of 43.*under 1% beyond.*39 of 122.*1% or more beyond.*All: 65 of 165 \(39%\).*plain 20-day: 723 of 1,304 back across.*ours: small, overlapping days/
+    );
+    expect(words('countBarsShapeLean')).toMatch(
+      /back inside within five days.*31 of 87.*with the 90 days.*33 of 75.*against them.*a small gap: a question, not a rule/
+    );
+    expect(words('cloudFaces')).toMatch(/a cloud.*a face\?.*a cloud.*the cloud never promised one/);
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it

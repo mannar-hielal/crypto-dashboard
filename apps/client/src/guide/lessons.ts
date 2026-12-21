@@ -65,6 +65,10 @@ export const LESSON_IDS = [
   'lesson-market-cycle',
   'lesson-lean',
   'lesson-three-charts',
+  'lesson-turn-shapes',
+  'lesson-pause-shapes',
+  'lesson-triangles',
+  'lesson-pattern-fails',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -401,7 +405,29 @@ export type LessonArtId =
   | 'countBarsLean'
   /** Lesson 44 (2026-12-21): the unlabelled three charts and the three questions the chapter added */
   | 'peekFullRead'
-  | 'addedThree';
+  | 'addedThree'
+  /** Lesson 45 (2026-12-21, chapter 13): a made-up double top measured twice, a made-up head and shoulders, our count in bars */
+  | 'peekTurnShapes'
+  | 'measuredMove'
+  | 'headShoulders'
+  | 'measuredMoveUp'
+  | 'countBarsNecklines'
+  /** Lesson 46 (2026-12-21, chapter 13): the box and the two wedges, channel and flag, and our two counts in bars */
+  | 'peekPauseShapes'
+  | 'pauseShapes'
+  | 'channelFlag'
+  | 'countBarsPause'
+  | 'countBarsWedges'
+  /** Lesson 47 (2026-12-21, chapter 13): three made-up triangles, a triangle's two lines and the way out, our count in bars */
+  | 'peekTriangles'
+  | 'triangleTrio'
+  | 'triangleLines'
+  | 'countBarsTriangles'
+  /** Lesson 48 (2026-12-21, chapter 13): a break that fails, the counts in bars, and one chart with two readings */
+  | 'peekPatternFails'
+  | 'countBarsFailed'
+  | 'countBarsShapeLean'
+  | 'cloudFaces';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -873,6 +899,42 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'The lesson’s four topics as a numbered path: three charts, name the part, dip or turn, your lean.',
   addedThree:
     'Three small charts side by side: a falling staircase, a bounce under a flat dashed line, and a small dip above a dashed floor, with the questions under them: which part, dip or turn, my lean, and the caption the same read, three times.',
+  peekTurnShapes:
+    'The lesson’s four topics as a numbered path: double tops, head and shoulders, the neckline, the measured target.',
+  measuredMove:
+    'A made-up double top for SunCoin, tops 60.00 and 59.00, a dashed neckline at 52.00 and the 8.00 height measured twice, from the top to the neckline and again below it, down to a dotted target at 44.00, with the caption SunCoin, made up.',
+  measuredMoveUp:
+    'A made-up double bottom for SunCoin, lows 44.00 and 45.00, a dashed neckline at 52.00 and the 8.00 height measured twice, from the low to the neckline and again above it, up to a dotted target at 60.00, with the caption SunCoin, made up.',
+  headShoulders:
+    'A made-up head and shoulders for SunCoin: a left shoulder, a higher head and a right shoulder over a flat dashed neckline at 36.00, with the caption SunCoin, made up.',
+  countBarsNecklines:
+    'Two pairs of bars out of 85 closes beyond a neckline: reached the target 47 of 85 against 56% for random days, and 20 days later 41 of 85 against 50% for any day, with the caption our recipe: small, overlapping.',
+  peekPauseShapes:
+    'The lesson’s four topics as a numbered path: the box, the rising wedge, the falling wedge, do pauses go on?',
+  pauseShapes:
+    'Three made-up shapes for SunCoin side by side: a box between two flat dashed lines, a rising wedge whose two dashed lines rise and close in, and a falling wedge whose two dashed lines fall and close in, with the caption SunCoin, made up.',
+  channelFlag:
+    'Two drawn shapes: a channel, price zigzagging between two parallel rising dashed lines, and a flag, a steep climb followed by a short tilted box of two parallel dashed lines, with the caption drawn, not a real chart.',
+  countBarsPause:
+    'Two bars of how often a break went the same way as the move before it: a pause after a move of 10% or more, 22 of 42 (52%), and any day after such a move, 1,802 of 3,390 (53%), with the caption our recipe, overlapping days.',
+  peekTriangles:
+    'The lesson’s four topics as a numbered path: three triangles, measure the target, which way our count says, a usable triangle.',
+  triangleTrio:
+    'Three drawn triangles side by side for a made-up coin: ascending with a flat top and rising lows, descending with a flat floor and falling tops, symmetrical with both lines leaning in, with the caption made up: the lines decide the name.',
+  triangleLines:
+    'A triangle with its flat side marked floor or ceiling, Lessons 37 and 38, its sloped side marked trend line, Lesson 32, and an arrow out marked a close beyond, Lesson 39.',
+  countBarsTriangles:
+    'Three pairs of bars, ours against a random day: ascending triangles went up 8 of 19 (42%) against 46%, descending went down 4 of 10 (40%) against 49%, and the target was reached 23 of 36 (64%) against 56%, with the caption our rule, three coins, small and overlapping samples.',
+  peekPatternFails:
+    'The lesson’s four topics as a numbered path: back inside, rules first, with or against, one chart two shapes.',
+  countBarsFailed:
+    'Two bars of shape breaks that closed back inside within five days: under 1% beyond the line, 26 of 43, and 1% or more beyond, 39 of 122, with a dashed line at all, 65 of 165 (39%), and the notes a plain 20-day break came back across 723 of 1,304 times, ours small, overlapping days.',
+  countBarsShapeLean:
+    'Two bars of shape breaks that closed back inside within five days: with the 90 days before them, 31 of 87, and against them, 33 of 75, with the caption a small gap: a question, not a rule.',
+  cloudFaces:
+    'Three clouds in a row, the middle one shaped like a face, with a question mark above and the caption the cloud never promised one.',
+  countBarsWedges:
+    'Four pairs of bars, ours against a random day: rising wedges broke down 17 of 22 (77%) against 65%, falling wedges broke up 12 of 18 (67%) against 60%, the target was reached 23 of 40 (58%) against 63%, and 20 days on the textbook way 15 of 40 (38%) against 50%.',
   stopLimitFork:
     'A trigger forking in two: a plain stop fills at once with no fixed price, and a stop-limit places a limit order, which gives your price or no fill. A stop-limit is not available here.',
   peekSize:
@@ -981,6 +1043,14 @@ export interface ChartScene {
    * another, drawn in green
    */
   trendLine?: { from: { date: string; price: number }; to: { date: string; price: number } };
+  /**
+   * More sloped lines (chapter 13, 2026-12-21): wedges and triangles need two on one chart. They are
+   * drawn after `trendLine`, and a scene draws at most two sloped lines in all
+   */
+  trendLines?: {
+    from: { date: string; price: number };
+    to: { date: string; price: number };
+  }[];
   /**
    * Flat levels across the candles (Lesson 38, 2026-12-21): up to 6 dashed horizontal lines, each at
    * one price with a label. Two of them make a band. `planLine` stays for a single plan price
@@ -12401,6 +12471,1331 @@ const lessonThreeCharts: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 45 — Tops, bottoms and shoulders (chapter 13, 2026-12-21) ──────────────────────────────────
+// Fact-checked text note 180 (outline notes 168). Owns `double-top`, `double-bottom`, `neckline`,
+// `head-and-shoulders` and `measured-move`. The signal is a close beyond the neckline (a wick is no break,
+// Lesson 39); the measured target is a rule of thumb, counted honestly (85 breaks on three coins). Real scenes:
+// Bybit spot daily candles (UTC; v5 kline, re-fetched 2026-12-21, the open 21 Dec candle left out), every figure
+// recomputed. SOLUSDT 1 Feb to 20 Apr 2024 (80 bars): tops 210.25 (18 Mar) and 204.51 (1 Apr), 2.73% apart; neckline
+// 162.39 (20 Mar low); 10 Apr low 162.35 and close 173.34 (a wick); 12 Apr close 153.19, 5.67% under; height
+// 210.25 − 162.39 = 47.86, target 114.53; 13 Apr low 113.00. BTCUSDT 1 Mar to 15 May 2025 (76 bars): lows 76,589.78
+// (11 Mar) and 74,500.00 (7 Apr), 2.73% apart; neckline 88,773.50 (24 Mar high); 21 Apr close 87,514.40; 22 Apr
+// close 93,444.20, 5.26% over; height 14,273.50, target 103,047.00, first reached 8 May (high 104,222.00).
+// SOLUSDT 1 Apr to 10 Jun 2026 (71 bars): shoulders 88.10 (27 Apr) and 88.00 (21 May), head 98.39 (11 May, 11.7%
+// higher), troughs 81.40 (29 Apr) and 83.40, neckline flat at 81.40, first close under 81.27 (1 Jun, 0.16%),
+// target 81.40 − 16.99 = 64.41, low 61.47 on 5 Jun. Our count (three coins, our recipe, overlapping days, not a
+// test): 85 closes beyond a neckline; target reached within 40 days 47 (55%) against 56% on random days; back
+// across within 5 days 35 (41%); 20 days later the way the shape pointed 41 (48%) against 50%. The Try it card
+// (draw a neckline) is left out until its practice tour exists: practice tour pending. No cause is named for any move.
+
+const SOL_DTOP_2024: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2024-04-20',
+  bars: 80,
+  markers: [],
+  label:
+    'Solana spot daily candles from 1 February to 20 April 2024: two peaks near the same height, a dip between them, then a fall.',
+  fallback: 'measuredMove',
+};
+
+const SOL_DTOP_TOPS_2024: ChartScene = {
+  ...SOL_DTOP_2024,
+  end: '2024-04-03',
+  bars: 63,
+  markers: [
+    { date: '2024-03-18', text: '210.25', position: 'above' },
+    { date: '2024-04-01', text: '204.51', position: 'above' },
+  ],
+  label:
+    'Solana spot daily candles up to 3 April 2024: two peaks, 210.25 on 18 March and 204.51 on 1 April, at nearly the same height.',
+};
+
+const SOL_DTOP_NECKLINE_2024: ChartScene = {
+  ...SOL_DTOP_TOPS_2024,
+  markers: [
+    { date: '2024-03-18', text: '210.25', position: 'above' },
+    { date: '2024-04-01', text: '204.51', position: 'above' },
+    { date: '2024-03-20', text: 'Low 162.39', position: 'below' },
+  ],
+  planLine: { price: 162.39, label: 'Neckline' },
+  label:
+    'Solana spot daily candles up to 3 April 2024 with the two tops and a line across the dip between them at 162.39.',
+};
+
+const SOL_DTOP_CLOSE_2024: ChartScene = {
+  ...SOL_DTOP_2024,
+  end: '2024-04-12',
+  bars: 72,
+  markers: [
+    { date: '2024-04-10', text: 'Low 162.35', position: 'above' },
+    { date: '2024-04-12', text: 'Close 153.19', position: 'below' },
+  ],
+  planLine: { price: 162.39, label: 'Neckline' },
+  label:
+    'Solana spot daily candles up to 12 April 2024: on 10 April the low dipped to the neckline but closed above it; on 12 April the close was under it.',
+};
+
+const SOL_DTOP_TARGET_2024: ChartScene = {
+  ...SOL_DTOP_2024,
+  end: '2024-04-14',
+  bars: 74,
+  markers: [
+    { date: '2024-04-12', text: 'Close 153.19', position: 'above' },
+    { date: '2024-04-13', text: 'Low 113.00', position: 'below' },
+  ],
+  planLine: { price: 162.39, label: 'Neckline' },
+  label:
+    'Solana spot daily candles up to 14 April 2024: the close under the neckline on 12 April, then a low of 113.00 on 13 April.',
+};
+
+const BTC_DBOT_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-05-15',
+  bars: 76,
+  markers: [
+    { date: '2025-03-11', text: '76,589.78', position: 'below' },
+    { date: '2025-04-07', text: '74,500.00', position: 'below' },
+    { date: '2025-04-22', text: 'Close 93,444.20', position: 'above' },
+  ],
+  planLine: { price: 88_773.5, label: 'Neckline' },
+  label:
+    'Bitcoin spot daily candles from 1 March to 15 May 2025: two lows at nearly the same height, a rally between them, then a close over the neckline at 88,773.50 on 22 April.',
+  fallback: 'measuredMoveUp',
+};
+
+const BTC_DBOT_STOP_2025: ChartScene = {
+  ...BTC_DBOT_2025,
+  end: '2025-05-08',
+  bars: 69,
+  markers: [
+    { date: '2025-04-07', text: 'Low 74,500.00', position: 'below' },
+    { date: '2025-04-22', text: 'Close 93,444', position: 'above' },
+    { date: '2025-05-08', text: 'High 104,222', position: 'above' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 1 March to 8 May 2025: the 74,500.00 low, the neckline at 88,773.50, the close at 93,444.20 on 22 April and the high of 104,222.00 on 8 May.',
+};
+
+const BTC_DBOT_PLAN_2025: ChartScene = {
+  ...BTC_DBOT_2025,
+  markers: [],
+  freezeAt: '2025-04-22',
+  label:
+    'Bitcoin spot daily candles from 1 March to 22 April 2025, with a line at the neckline, 88,773.50: 21 April closed under it and 22 April closed over it.',
+};
+
+const SOL_HS_2026: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2026-06-10',
+  bars: 71,
+  markers: [
+    { date: '2026-04-27', text: '88.10', position: 'above' },
+    { date: '2026-05-11', text: '98.39', position: 'above' },
+    { date: '2026-05-21', text: '88.00', position: 'above' },
+    { date: '2026-06-01', text: 'Close 81.27', position: 'below' },
+  ],
+  planLine: { price: 81.4, label: 'Neckline' },
+  label:
+    'Solana spot daily candles from 1 April to 10 June 2026: three peaks with the middle one highest, a flat neckline at 81.40, and a close under it on 1 June.',
+  fallback: 'headShoulders',
+};
+
+const lessonTurnShapes: Lesson = {
+  id: 'lesson-turn-shapes',
+  number: 45,
+  title: 'Tops, bottoms and shoulders',
+  stage: 'Chart patterns',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Twice at the same height',
+      chart: SOL_DTOP_TOPS_2024,
+      presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
+      text: 'It is 3 April 2024. Zoe’s friend points at Solana’s daily chart. SOL touched 210.25 on 18 March and 204.51 on 1 April: two peaks, nearly the same height. “The same height twice,” he says. “It is going down. Sell.” Zoe holds some SOL. Is he right? Today you learn the shapes traders look for at turning points, and how far to trust them.',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekTurnShapes',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'How double tops and double bottoms look on a chart',
+        'How a head and shoulders is built, and what its neckline is',
+        'What a close beyond the neckline tells you, and what it does not',
+        'How a measured target works, and how often it was reached',
+      ],
+    },
+    {
+      title: 'Two tops and a dip',
+      chart: SOL_DTOP_NECKLINE_2024,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Both peaks are swing highs (Lesson 31) at about the same height: ours is within 3%. Together they make a [[double top|double-top]]. Between them price dipped to 162.39 on 20 March. A line across that low is the [[neckline|neckline]]. The Horizontal Line tool, in the left toolbar, draws it. Three peaks at one height make a triple top, same idea. Our rule: until a day closes under the neckline, this is only two peaks.',
+    },
+    {
+      title: 'The close that matters',
+      chart: SOL_DTOP_CLOSE_2024,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'On 10 April SOL’s low was 162.35, just under the neckline, but it closed at 173.34: a wick, not a break (Lesson 39). On 12 April it closed at 153.19, 5.67% under. That is the signal our rule waits for.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a shelf the price stands on. While it stands, you only have two peaks. A close under it means the shelf is gone. It stops matching here: a price can stand back up through the shelf.',
+      },
+    },
+    {
+      title: 'Which close counts?',
+      quiz: {
+        context:
+          'SunCoin is made up. Its tops are 60.00 and 59.00, and the dip between them has a low of 52.00, so the neckline is 52.00.',
+        question: 'Which of these days is a close under the neckline?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'A close at 53.00',
+          'A close at 51.50',
+          'A wick to 51.00 that closed at 52.50',
+          'A high of 61.00',
+        ],
+        correct: 1,
+        explain:
+          'The neckline is 52.00, so only a close under 52.00 counts: 51.50. A close at 53.00 is still above it. The wick to 51.00 poked under and came back, closing at 52.50. A high of 61.00 is on the wrong side, over the tops.',
+      },
+    },
+    {
+      title: 'How far might it go?',
+      art: 'measuredMove',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'How far might a move run? A rule of thumb: measure the shape’s height, from its top to the neckline. Then measure the same distance again from the neckline, the way price broke. The result is the [[measured move|measured-move]], a target. It is a rule of thumb, not a law: price can stop short or run past it. Later we count how it did.',
+    },
+    {
+      title: 'Math: the SOL target',
+      chart: SOL_DTOP_TARGET_2024,
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Let’s do the math with SOL’s top, 210.25, and its neckline, 162.39.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Top minus neckline', sum: '210.25 − 162.39 = 47.86' },
+          { label: 'Neckline minus height', sum: '162.39 − 47.86 = 114.53' },
+        ],
+        answer:
+          'The rule’s target was **114.53**. On 13 April, the day after the break, SOL’s low was 113.00. That is hindsight (Lesson 15), and one case, not proof.',
+      },
+    },
+    {
+      title: 'What a close under the neckline tells you',
+      quiz: {
+        format: 'pick',
+        question: 'SOL closes under its neckline. Which three things are true now? Pick three.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        tiles: [
+          { label: 'Price must keep falling', icon: 'repeat', right: false },
+          { label: 'The shape’s target now comes into play', icon: 'pin', right: true },
+          { label: 'Volume must be high', icon: 'eye', right: false },
+          {
+            label: 'The price that proves it wrong can be written down',
+            icon: 'note',
+            right: true,
+          },
+          { label: 'The target will be reached', icon: 'vote', right: false },
+          { label: 'Our rule now treats the shape as confirmed', icon: 'certificate', right: true },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'From Lesson 32, the close under the neckline is the second sign our rule waits for (first the lean, then the close). It is when the rule starts to use the shape’s target, and you can write down the price that proves the plan wrong (Lesson 28). It promises nothing: price can stop or turn back, targets can be missed, and volume is one input (Lessons 36 and 39).',
+      },
+    },
+    {
+      title: 'Turned upside down',
+      chart: BTC_DBOT_2025,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Turn the shape upside down and you get a [[double bottom|double-bottom]]: two lows at about the same height, a rally between. Bitcoin’s lows were 76,589.78 on 11 March 2025 and 74,500.00 on 7 April, the second 2.73% lower. The neckline is the rally’s high, 88,773.50 on 24 March. On 22 April it closed at 93,444.20, 5.26% over. The target, 88,773.50 + (88,773.50 − 74,500.00) = 103,047.00, was first reached on 8 May.',
+    },
+    {
+      title: 'Where the stop goes',
+      chart: BTC_DBOT_STOP_2025,
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Where does the stop go? Lesson 32 puts it just beyond the last swing point: here the 74,500.00 low, far from the 22 April close of 93,444.20. Lesson 28 asks for the price that proves the plan wrong: a close back under the neckline, 88,773.50. Same shape, same target, two stops. Let’s do the math, before fees (0.1% each way on spot).',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Risk, far stop', sum: '93,444.20 − 74,500.00 = 18,944.20' },
+          { label: 'Reward to the target', sum: '103,047.00 − 93,444.20 = 9,602.80' },
+          { label: 'Reward ÷ far risk', sum: '9,602.80 ÷ 18,944.20 ≈ 0.51' },
+          { label: 'Risk, near stop', sum: '93,444.20 − 88,773.50 = 4,670.70' },
+          { label: 'Reward ÷ near risk', sum: '9,602.80 ÷ 4,670.70 ≈ 2.06' },
+        ],
+        answer:
+          'With the far stop the shape paid about **0.5** for each 1 risked (Lesson 22’s 1 to 2). With the near stop it paid about **2** for each 1. The stop’s place sets what a shape pays. A far stop means a small size (Lesson 35); a near stop is easier for a false break to hit (Lesson 39).',
+      },
+    },
+    {
+      title: 'Three peaks',
+      art: 'headShoulders',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Three peaks in a row, the middle one highest: a left shoulder, a head and a right shoulder. This [[head and shoulders|head-and-shoulders]] has a neckline too, drawn through the two lows between the peaks. It may slope; ours is flat at the lower low. A close under it is the signal. Upside down, with three lows and the middle one lowest, it is an inverse head and shoulders. This one is made-up SunCoin.',
+    },
+    {
+      title: 'Match: shape to words',
+      quiz: {
+        format: 'match',
+        question: 'Match each shape to its description.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        pairs: [
+          {
+            term: 'Double top',
+            meaning: 'Two peaks at about the same height, a dip between',
+          },
+          {
+            term: 'Double bottom',
+            meaning: 'Two lows at about the same height, a rally between',
+          },
+          { term: 'Head and shoulders', meaning: 'Three peaks, the middle one highest' },
+          {
+            term: 'Inverse head and shoulders',
+            meaning: 'Three lows, the middle one lowest',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Two turns at one height are a double top (peaks) or a double bottom (lows). Three turns with the middle one furthest out are a head and shoulders (peaks) or an inverse one (lows). The neckline sits at the dip or rally between.',
+      },
+    },
+    {
+      title: 'A real one, and a catch',
+      chart: SOL_HS_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Solana, 2026. Shoulders: 88.10 on 27 April and 88.00 on 21 May. Head: 98.39 on 11 May, 11.7% higher. Neckline: 81.40, flat at the lower dip. SOL first closed under it on 1 June, only 0.16% under. The target, 64.41, was reached on 5 June (low 61.47). A catch: SOL had not climbed first, so by our rule it was not a turning point (Lesson 31). It fell to the target anyway. A hit does not prove a rule.',
+    },
+    {
+      title: 'We counted: necklines',
+      art: 'countBarsNecklines',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'We counted these shapes on Bitcoin, Solana and LINK since 2021, only after a clear climb or fall: 85 closes beyond a neckline. Price reached the measured target within 40 days 47 times (55%). The same distance from a random day, a control with no shape: 56%. It came back across the neckline within five days 35 times (41%). Our own recipe: not a rule. In our count, a close beyond a neckline did not beat a random day.',
+    },
+    {
+      title: 'What does the count say?',
+      quiz: {
+        question: 'In our count, how did these shapes do against a random day?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'They always reached the target',
+          'They never worked',
+          'About as well as a random day, so a break is no sure sign',
+          'Chance cannot be measured',
+        ],
+        correct: 2,
+        explain:
+          'Our shapes reached the target 55% of the time, a random day 56%, and 20 days later they were 48% against 50%. So a close beyond a neckline was no better than a random day, and no promise. “Always” and “never” are not what the count shows, and chance can be measured: that is what the random-day comparison does.',
+      },
+    },
+    {
+      title: 'Buy or sell: 22 April',
+      quiz: {
+        format: 'buy-sell',
+        plan: 'Your plan: buy on the first close above the neckline, 88,773.50. Sell if a later close is back under it, the price that proves the plan wrong (Lesson 28). 21 April closed at 87,514.40. 22 April closed at 93,444.20.',
+        question: 'What does your plan say to do?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: ['Buy', 'Sell'],
+        correct: 0,
+        explain:
+          'The plan said buy on a close above 88,773.50, and 22 April closed 5.26% over it, a clear margin. The risk to the plan’s line is 4,670.70 (5.0%) against 9,602.80 to the target: about 2 to 1 before fees. On spot you buy, you never short. That the target was first reached on 8 May is hindsight (Lesson 15): the rule was written before the day.',
+        chart: BTC_DBOT_PLAN_2025,
+      },
+    },
+  ],
+  // Your call, after the last card: a friend says sell on the second top
+  momentAfter: 15,
+  moment: {
+    context:
+      'SunCoin is made up. Zoe holds it, and her plan says what a close under its neckline means. Today a second top has formed at nearly the first one’s height. A friend says: “Two tops. Sell it all now.”',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Sell it all now, before it turns',
+      'Wait for a close under the neckline, and keep the plan she wrote',
+      'Buy more, it will bounce',
+      'Ignore the chart and the plan, and ask the friend again tomorrow',
+    ],
+    correct: 1,
+    explain:
+      'On the second top nothing is confirmed: a shape is two peaks until a day closes under the neckline. Selling now acts on a guess, and so does buying more. Her plan already says what a close under the neckline means, and it was written before the friend spoke (Lesson 28). Ignoring both leaves her with neither the chart nor the plan.',
+  },
+  checks: [],
+  notePrompt:
+    'On the Charts page, open a daily chart of a coin you know. Find two peaks near the same height. Where would the neckline be, and what would a close under it mean for your plan?',
+  canDo: [],
+  recap: {
+    title: 'Tops, bottoms and shoulders',
+    points: [
+      {
+        text: 'A double top or bottom is two turns at about the same height, with the neckline at the dip between.',
+      },
+      { text: 'A head and shoulders is three peaks with the middle one highest.' },
+      {
+        text: 'The signal is a close beyond the neckline. The target is the shape’s height measured again from there.',
+      },
+      {
+        text: 'In our count that did no better than a random day, and where the stop goes sets what a shape pays.',
+      },
+    ],
+    highlight: {
+      text: 'A shape is a story told after the fact, not a promise. Your plan decides. Next up: Lesson 46.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 46 — Boxes and wedges: a pause in the move (chapter 13, 2026-12-21) ──────────────────────────
+// Fact-checked text note 181 (outline notes 168). Owns `rectangle`, `rising-wedge` and `falling-wedge`; the channel
+// and the flag are one plain clause (no term). Real scenes: Bybit spot daily candles (UTC; v5 kline, re-fetched
+// 2026-12-21, the open 21 Dec candle left out), every marker date and price checked against them. BTCUSDT 5 Jul to
+// 18 Aug 2026 (45 bars, to 21 Aug 48): ceiling 66,968.50 (21 Jul high), floor 61,308.80 (6 Jul low), height
+// 5,659.70; 19 Aug close 69,338.40, 2,369.90 (3.54%) over the top; target 72,628.20; 20 Aug high 73,406.50.
+// BTCUSDT 25 Aug to 10 Oct 2024 (47 bars): highs 60,628.71 (13 Sep), 64,144.41 (20 Sep), 66,586.26 (27 Sep), lows
+// 57,471.20 (16 Sep) and 62,676.36 (26 Sep); 30 Sep close 63,309.05, 2.24% under the lower line (64,758.42).
+// BTCUSDT 1 Mar to 20 Apr 2026 (51 bars): highs 76,030.00 (17 Mar), 72,033.07 (25 Mar), 69,335.10 (1 Apr), lows
+// 67,350.00 (22 Mar), 64,978.50 (29 Mar, a poke 1.995% under the lower line), 65,702.10 (2 Apr); 5 Apr close
+// 69,035.30, 2.20% over the upper line (67,549.79). Our counts (three coins, our recipe, overlapping days, not a
+// test): 42 pauses after a move of 10% or more, 22 (52%) broke the same way, against 1,802 of 3,390 (53%) for any
+// day; wedges: rising broke down 17 of 22 (77%) against 65%, falling broke up 12 of 18 (67%) against 60%, target
+// reached 23 of 40 (57.5%) against 63%, 20 days on the textbook way 15 of 40 (37.5%) against 50%; rectangles: 4
+// breaks, too few to say. The Try it card (draw a box or a wedge) is left out until its practice tour exists:
+// practice tour pending. No cause is named for any move.
+
+const BTC_BOX_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-08-18',
+  bars: 45,
+  markers: [],
+  label:
+    'Bitcoin spot daily candles from 5 July to 18 August 2026: a stretch between 61,308.80 and 66,968.50, ending near where it began.',
+  fallback: 'pauseShapes',
+};
+
+const BTC_BOX_LINES_2026: ChartScene = {
+  ...BTC_BOX_2026,
+  markers: [
+    { date: '2026-07-21', text: '66,968.50', position: 'above' },
+    { date: '2026-07-06', text: '61,308.80', position: 'below' },
+  ],
+  levels: [
+    { price: 66_968.5, label: 'Ceiling' },
+    { price: 61_308.8, label: 'Floor' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 5 July to 18 August 2026 with two flat lines: a ceiling at 66,968.50, the high of 21 July, and a floor at 61,308.80, the low of 6 July.',
+};
+
+const BTC_BOX_BREAK_2026: ChartScene = {
+  ...BTC_BOX_2026,
+  end: '2026-08-21',
+  bars: 48,
+  markers: [
+    { date: '2026-08-19', text: 'Close 69,338.40', position: 'below' },
+    { date: '2026-08-20', text: 'High 73,406.50', position: 'above' },
+  ],
+  planLine: { price: 66_968.5, label: 'Ceiling' },
+  label:
+    'Bitcoin spot daily candles from 5 July to 21 August 2026 with a line at the ceiling, 66,968.50: 19 August closed at 69,338.40 over it, and 20 August reached a high of 73,406.50.',
+};
+
+const BTC_RWEDGE_2024: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2024-10-10',
+  bars: 47,
+  markers: [
+    { date: '2024-09-13', text: '60,628.71', position: 'above' },
+    { date: '2024-09-27', text: '66,586.26', position: 'above' },
+    { date: '2024-09-16', text: '57,471.20', position: 'below' },
+    { date: '2024-09-30', text: 'Close 63,309', position: 'below' },
+  ],
+  // The upper line joins the 13 and 27 September highs, the lower the 16 and 26 September lows; both run on to 30 September
+  trendLines: [
+    {
+      from: { date: '2024-09-13', price: 60_628.71 },
+      to: { date: '2024-09-30', price: 67_862.88 },
+    },
+    {
+      from: { date: '2024-09-16', price: 57_471.2 },
+      to: { date: '2024-09-30', price: 64_758.42 },
+    },
+  ],
+  label:
+    'Bitcoin spot daily candles from 25 August to 10 October 2024: highs and lows rising on two lines that close in, then a close under the lower line on 30 September.',
+  fallback: 'pauseShapes',
+};
+
+const BTC_FWEDGE_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-04-20',
+  bars: 51,
+  markers: [
+    { date: '2026-03-17', text: '76,030.00', position: 'above' },
+    { date: '2026-03-29', text: '64,978.50', position: 'below' },
+    { date: '2026-04-05', text: 'Close 69,035', position: 'above' },
+  ],
+  // The upper line joins the 17 March and 1 April highs, the lower the 22 March and 2 April lows; both run on to 5 April
+  trendLines: [
+    {
+      from: { date: '2026-03-17', price: 76_030 },
+      to: { date: '2026-04-05', price: 67_549.79 },
+    },
+    {
+      from: { date: '2026-03-22', price: 67_350 },
+      to: { date: '2026-04-05', price: 65_252.67 },
+    },
+  ],
+  label:
+    'Bitcoin spot daily candles from 1 March to 20 April 2026: highs and lows sinking on two lines that close in, then a close over the upper line on 5 April.',
+  fallback: 'pauseShapes',
+};
+
+const lessonPauseShapes: Lesson = {
+  id: 'lesson-pause-shapes',
+  number: 46,
+  title: 'Boxes and wedges: a pause in the move',
+  stage: 'Chart patterns',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Six weeks going nowhere',
+      chart: BTC_BOX_2026,
+      presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
+      text: 'Zoe looks at Bitcoin from 5 July to 18 August 2026. Six weeks, and the price ended near where it began: 63,642.50 on 5 July, 64,726.00 on 18 August. You have met this stretch twice: sideways in Lesson 31, and a base after a fall in Lesson 42. Today two lines and a number go on it.',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekPauseShapes',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'How a sideways box is drawn, and what its break can measure',
+        'How a rising wedge and a falling wedge squeeze price',
+        'Whether a pause tended to carry on the move before it',
+        'How to name a pause without promising where it goes',
+      ],
+    },
+    {
+      title: 'Draw the box',
+      chart: BTC_BOX_LINES_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 31, a price drifting sideways, a pause in the move. From Lessons 37 and 38, a floor and a ceiling. Draw both as flat lines and the stretch has a name: a [[rectangle|rectangle]], or box. Here the ceiling is the highest high, 66,968.50 on 21 July. The floor is the lowest low, 61,308.80 on 6 July. In the left toolbar, the Horizontal Line tool and the Rectangle tool can both draw it.',
+    },
+    {
+      title: 'The way out, and a measure',
+      chart: BTC_BOX_BREAK_2026,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'On 19 August Bitcoin closed at 69,338.40, over the ceiling: a close, not a wick (Lesson 39). It broke up, though the box came after a fall of about 29% (Lesson 42). The [[measured move|measured-move]] rule from Lesson 45 measures the box’s height again, from the broken line. The next day’s high passed the target, but that is [[hindsight|hindsight]], from Lesson 15: one box, and a name carries no direction.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Height of the box', sum: '66,968.50 − 61,308.80 = 5,659.70' },
+          { label: 'Top plus height', sum: '66,968.50 + 5,659.70 = 72,628.20' },
+          { label: 'Close over the top', sum: '69,338.40 − 66,968.50 = 2,369.90' },
+          { label: 'As a share of the top', sum: '2,369.90 ÷ 66,968.50 ≈ 0.0354' },
+          { label: 'As a percent', sum: '0.0354 × 100 ≈ 3.54' },
+        ],
+        answer:
+          'The rule’s target was **72,628.20**. The close was about **3.54%** over the top, not a sliver. The 20 August high was 73,406.50. Before fees (0.1% each way on spot) and any worse fill.',
+      },
+    },
+    {
+      title: 'Where is the target?',
+      quiz: {
+        context:
+          'SunCoin is made up. Its box has a ceiling at 40.00 and a floor at 34.00. A day closes at 41.20.',
+        question: 'Using the measured-move rule from Lesson 45, where is the target?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: ['35.20', '41.20', '46.00', '47.20'],
+        correct: 2,
+        explain:
+          'The box is 6.00 tall (40.00 − 34.00). The rule adds that height to the broken line, 40.00, which gives 46.00. 47.20 adds it to the close instead. 35.20 takes it away, which is the wrong way for a break upward. 41.20 is only today’s close, not a target.',
+      },
+    },
+    {
+      title: 'Both lines rise: a rising wedge',
+      chart: BTC_RWEDGE_2024,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Both lines rise, the lower line faster, so the gap closes: a [[rising wedge|rising-wedge]]. Bitcoin’s highs from 13 to 27 September 2024 climbed from 60,628.71 to 66,586.26, its lows from 57,471.20 to 62,676.36. On 30 September it closed at 63,309.05, under the lower line. Textbooks read this as a warning of a fall.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as climbing steps that get shorter: still up, with less room each time. It stops matching here: a price does not get tired.',
+      },
+    },
+    {
+      title: 'Both lines fall: a falling wedge',
+      chart: BTC_FWEDGE_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Both lines fall, the upper line faster: a [[falling wedge|falling-wedge]]. Bitcoin’s highs on 17 March, 25 March and 1 April 2026 sank from 76,030.00 to 69,335.10. Real wedges are rough: the 29 March low, 64,978.50, poked under the lower line, and three closes sat just under it (by less than half a percent). On 5 April a close at 69,035.30 went over the upper line. Textbooks read this as a hint of a rise.',
+    },
+    {
+      title: 'Two lines side by side',
+      art: 'channelFlag',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Two parallel trend lines can also hold price between them: traders call that a channel, and a pullback (Lesson 41) can sit in one. A short one that slopes against a sharp move is often called a flag. Two points make a trend line (Lesson 32). We did not count channels or flags. The Parallel Channel tool in the left toolbar draws a channel.',
+    },
+    {
+      title: 'Match: shape to words',
+      quiz: {
+        format: 'match',
+        question: 'Match each shape to its meaning.',
+        presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+        pairs: [
+          { term: 'Rectangle', meaning: 'A floor and a ceiling, both flat' },
+          { term: 'Rising wedge', meaning: 'Both lines rise and squeeze together' },
+          { term: 'Falling wedge', meaning: 'Both lines fall and squeeze together' },
+          { term: 'Measured move', meaning: 'The shape’s height added past the broken line' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A rectangle is flat on both sides. A wedge slopes, and the gap between its two lines closes: up for a rising wedge, down for a falling one. The measured move is the target rule from Lesson 45, the same one the box used.',
+      },
+    },
+    {
+      title: 'We counted: do pauses carry on?',
+      art: 'countBarsPause',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'We counted pauses on Bitcoin, Solana and LINK daily candles since 2021: boxes, wedges and the triangles you meet next. 42 followed a move of 10% or more. 22 of them (52%) broke the same way as that move. After any such move, the next big break out of a pause went the same way about half the time too. Other cut-offs gave 45% to 63%. A pause did not carry the move on more than chance.',
+    },
+    {
+      title: 'We counted: wedges',
+      art: 'countBarsWedges',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'We counted wedges, 12 to 80 days long, on the same coins. As a control we put a same-size band on random days. Rising wedges broke down 17 times in 22; the band left downward first 65% of the time. Falling wedges broke up 12 in 18, against 60%. The target was reached within 40 days 23 times in 40, against 63%. Twenty days on, 15 of 40 had gone the textbook way, against 50%. All inside luck.',
+    },
+    {
+      title: 'What does the count say?',
+      quiz: {
+        context: 'A friend says, “A rising wedge always breaks down.”',
+        question: 'What does our count say?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'It proves it: every rising wedge broke down',
+          'It never happens: rising wedges break up',
+          '17 in 22 is far more than luck gives',
+          'It leaned that way, 17 in 22, but not always, and not by more than luck',
+        ],
+        correct: 3,
+        explain:
+          '17 of 22 is a lean, not “always”: 5 broke up. A band of the same size gets left downward first 65% of the time, so a lean of 77% is within what luck gives in 22 tries. “Never” is wrong, since most broke down. A count shows a tendency, never a promise.',
+      },
+    },
+    {
+      title: 'What a pause can tell you',
+      quiz: {
+        format: 'pick',
+        question: 'A pause is drawn on a chart. Which three things can it tell you? Pick three.',
+        presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+        tiles: [
+          { label: 'Which way it will break', icon: 'eye', right: false },
+          { label: 'The two lines it sits between', icon: 'pin', right: true },
+          { label: 'That it will carry on the move', icon: 'vote', right: false },
+          { label: 'Where a close beyond them would be news', icon: 'calendar', right: true },
+          { label: 'That its target will be reached', icon: 'note', right: false },
+          { label: 'How tall it is, to measure a target', icon: 'road', right: true },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A pause gives you two lines, the place where a close beyond them would be news, and a size to measure from. It cannot tell which way it will break: in our count pauses did not carry the move on more than chance. And in our count a wedge’s target was reached 23 of 40 times (58%), no more than from a random day. It is a rule of thumb, not a promise.',
+      },
+    },
+    {
+      title: 'Put the steps in order',
+      quiz: {
+        format: 'order',
+        question: 'Put the steps in order for reading a pause.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        steps: [
+          'Find the swing highs and swing lows',
+          'Join each side with a line',
+          'Check the lines squeeze together or run level',
+          'Note the price that would prove your reading wrong',
+          'Wait for a close outside the lines',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The swing points come first (Lesson 31). The lines join them (Lesson 32). Then you check the shape: level is a box, squeezing is a wedge. The price that would prove your reading wrong goes down before the break (Lesson 28), so a close does not tempt you to move it; the stop and its size come after the close, when there is an entry (Lesson 39). The close comes last, because a wick is not a break (Lesson 39).',
+      },
+    },
+  ],
+  // Your call, after the last card: a rising wedge on a coin Zoe holds, and a friend who says sell it all
+  momentAfter: 13,
+  moment: {
+    context:
+      'SunCoin is made up. Zoe holds some, bought after it climbed for weeks. Now a rising wedge shows. Her plan, written in Lesson 28 terms, says what a close under the lower line means. A friend texts: “Sell it all now, wedges always fall.”',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Sell everything now, because a rising wedge always ends in a fall',
+      'Follow the plan she wrote, which says what a close under the lower line means',
+      'Buy more, because wedges are bullish',
+    ],
+    correct: 1,
+    explain:
+      'A rising wedge leaned down in our count, not always. The plan was written when she was calm, so it says what to do on a close under the line, and a wick does not count (Lesson 39). Selling everything now treats a lean as a law. Buying more because wedges are bullish treats a name as a promise.',
+  },
+  checks: [],
+  notePrompt:
+    'On the Charts page, open a daily chart of a coin you know. Look for a flat box or two lines that squeeze. Write the price, over or under the lines, that would prove your reading wrong.',
+  canDo: [],
+  recap: {
+    title: 'A pause is a name, not a forecast',
+    points: [
+      { text: 'A rectangle is a sideways stretch with its floor and ceiling drawn.' },
+      {
+        text: 'A rising wedge has both lines going up and squeezing, a falling wedge both going down.',
+      },
+      { text: 'The same measured-move rule gives a target from the shape’s height.' },
+      {
+        text: 'A pause did not tend to carry the move on, so wait for a close and write the price that proves you wrong.',
+      },
+    ],
+    highlight: {
+      text: 'You can now name a box and the two wedges, and say what each does and does not promise. Next up: Lesson 47.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 47 — Squeezed between two lines (chapter 13, 2026-12-21) ──────────────────────────────────────
+// Fact-checked text note 182 (outline notes 168). Owns `ascending-triangle`, `descending-triangle` and
+// `symmetrical-triangle`. Real scenes: Bybit spot daily candles (UTC; v5 kline, re-fetched 2026-12-21, the open
+// 21 Dec candle left out), every marker date and price checked against them. BTCUSDT 20 Oct to 30 Nov 2023 (42 bars;
+// 46 to 4 Dec): swing highs 37,960.09 (15 Nov), 38,413.00 (24 Nov), touch 38,470.71 (29 Nov, not a swing high: 1 Dec
+// went higher), within 1.33%; swing lows 34,601.00 (14 Nov), 35,617.00 (22 Nov), 36,704.02 (27 Nov); the line through
+// the lows of 14 and 27 Nov climbs 2,103.02 over 13 days = 161.77 a day, 37,189.33 on 30 Nov, the 22 Nov low 278.17
+// under it; 1 Dec close 38,685.00, 214.29 (0.56%) over the ceiling; height 38,470.71 − 34,601.00 = 3,869.71, target
+// 42,340.42, first passed 4 Dec (high 42,418.42). SOLUSDT 1 Apr to 15 May 2026 (45 bars): floor 81.29 (12 Apr) and 81.40
+// (29 Apr), swing highs 90.74 (17 Apr), 89.32 (22 Apr), 88.10 (27 Apr), the falling line −0.264 a day, 85.99 on 5 May;
+// 5 May close 86.31, 10 May high 96.89. Our count (three coins, our recipe, overlapping days, not a test): 36 triangle
+// breaks; ascending went up 8 of 19 (42%) against 46% for a random day, descending went down 4 of 10 (40%) against 49%,
+// symmetrical up 5 of 7, the measured target reached 23 of 36 (64%) against 56% (two-sided p = 0.40); both lesson
+// triangles are among the 36. The Try it card (draw the lines of a triangle) is left out until its practice tour
+// exists: practice tour pending. No cause is named for any move.
+
+const BTC_TRI_HOOK_2023: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2023-11-30',
+  bars: 42,
+  markers: [],
+  label:
+    'Bitcoin spot daily candles from 20 October to 30 November 2023: the highs stop near one price while the lows climb.',
+  fallback: 'triangleTrio',
+};
+
+const BTC_TRI_LINES_2023 = {
+  planLine: { price: 38_470.71, label: 'Ceiling 38,470.71' },
+  // The rising line joins the lows of 14 and 27 November, pushed on to 30 November: 34,601.00 + 16 × 161.77
+  trendLine: {
+    from: { date: '2023-11-14', price: 34_601 },
+    to: { date: '2023-11-30', price: 37_189.33 },
+  },
+};
+
+const BTC_TRI_2023: ChartScene = {
+  ...BTC_TRI_HOOK_2023,
+  markers: [
+    { date: '2023-11-15', text: '37,960.09', position: 'above' },
+    { date: '2023-11-29', text: '38,470.71', position: 'above' },
+    { date: '2023-11-14', text: '34,601.00', position: 'below' },
+    { date: '2023-11-27', text: '36,704.02', position: 'below' },
+  ],
+  ...BTC_TRI_LINES_2023,
+  label:
+    'Bitcoin spot daily candles from 20 October to 30 November 2023, under a flat ceiling at 38,470.71 and over a rising line through the lows of 14 and 27 November.',
+};
+
+const BTC_TRI_BREAK_2023: ChartScene = {
+  ...BTC_TRI_HOOK_2023,
+  end: '2023-12-04',
+  bars: 46,
+  markers: [
+    { date: '2023-12-01', text: 'Close 38,685.00', position: 'below' },
+    { date: '2023-12-04', text: 'High 42,418.42', position: 'above' },
+  ],
+  ...BTC_TRI_LINES_2023,
+  label:
+    'The same candles to 4 December 2023: on 1 December the close, 38,685.00, was 0.56% over the ceiling; the 4 December high was 42,418.42.',
+};
+
+const BTC_TRI_DRAW_2023: ChartScene = {
+  ...BTC_TRI_HOOK_2023,
+  label:
+    'Bitcoin spot daily candles from 20 October to 30 November 2023, with no lines drawn: two swing lows, on 14 and 27 November, to join.',
+};
+
+const SOL_DTRI_2026: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2026-05-15',
+  bars: 45,
+  markers: [
+    { date: '2026-04-17', text: '90.74', position: 'above' },
+    { date: '2026-04-27', text: '88.10', position: 'above' },
+    { date: '2026-04-12', text: '81.29', position: 'below' },
+    { date: '2026-05-05', text: 'Close 86.31', position: 'below' },
+  ],
+  planLine: { price: 81.4, label: 'Floor 81.40' },
+  // The falling line joins the 17 and 27 April highs (−0.264 a day), pushed on to 5 May: 90.74 − 18 × 0.264
+  trendLine: {
+    from: { date: '2026-04-17', price: 90.74 },
+    to: { date: '2026-05-05', price: 85.99 },
+  },
+  label:
+    'Solana spot daily candles from 1 April to 15 May 2026: a flat floor near 81.40 under falling tops; on 5 May the close, 86.31, was over the falling line, and the price reached 96.89 by 10 May.',
+  fallback: 'triangleTrio',
+};
+
+const lessonTriangles: Lesson = {
+  id: 'lesson-triangles',
+  number: 47,
+  title: 'Squeezed between two lines',
+  stage: 'Chart patterns',
+  minutes: 9,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Two weeks of narrowing',
+      chart: BTC_TRI_HOOK_2023,
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Zoe watches Bitcoin in November 2023. The highs stop near the same price, and the lows keep climbing, so the space between them shrinks. A friend says: “It is squeezing. It will go up.” Zoe does not know what to say. Is the friend right?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekTriangles',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'How ascending, descending and symmetrical triangles differ',
+        'How to measure a triangle’s target from its widest part',
+        'What our count found about which way triangles broke',
+        'What makes a triangle usable, and what does not',
+      ],
+    },
+    {
+      title: 'A flat ceiling, rising lows',
+      chart: BTC_TRI_2023,
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Price keeps stopping at one ceiling, and each dip is higher. Bitcoin touched 37,960.09 on 15 November 2023, then 38,413.00 and 38,470.71 on 24 and 29 November: within 1.33% (touches, from Lesson 37). Its swing lows rose: 34,601.00, 35,617.00, 36,704.02 (Lesson 32). A flat top with rising lows is an [[ascending triangle|ascending-triangle]], which chart books read as bullish (hoped to go up). The last touch is too new to be a swing high (Lesson 31).',
+    },
+    {
+      title: 'The way out, and a target',
+      chart: BTC_TRI_BREAK_2023,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'On 1 December 2023 Bitcoin closed at 38,685.00, over the ceiling: a [[breakout|breakout]] (Lesson 39). But only 0.56% over, a thin one, and Lesson 39’s count found thin breaks came back more often. For a target, use the [[measured move|measured-move]] (Lesson 45): the triangle’s height at its widest, added to the ceiling. A break down measures the same height down from the lower line.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Gap at the start', sum: '38,470.71 − 34,601.00 = 3,869.71' },
+          { label: 'Ceiling plus gap', sum: '38,470.71 + 3,869.71 = 42,340.42' },
+          { label: 'Close over the ceiling', sum: '38,685.00 − 38,470.71 = 214.29' },
+          { label: 'Divide by the ceiling', sum: '214.29 ÷ 38,470.71 ≈ 0.0056' },
+          { label: 'As a percent', sum: '0.0056 × 100 ≈ 0.56' },
+        ],
+        answer:
+          'The rule’s target is **42,340.42**, and the close was **0.56%** over the ceiling. Bitcoin’s high passed the target on 4 December (42,418.42). That is hindsight (Lesson 15), one case, not a promise. Before fees and any worse fill.',
+      },
+    },
+    {
+      title: 'Name this triangle',
+      quiz: {
+        context:
+          'SunCoin is made up. Its swing highs are 50.00, 50.50 and 50.10. Its swing lows are 42.00, 44.00 and 46.00.',
+        question: 'What shape is it?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'A descending triangle',
+          'A symmetrical triangle',
+          'An ascending triangle',
+          'A rectangle',
+        ],
+        correct: 2,
+        explain:
+          'The highs stay near 50 (the highest and the lowest differ by about 1%): a flat top. The lows climb. A flat top with rising lows is an ascending triangle. The other choices need a flat floor or falling tops.',
+      },
+    },
+    {
+      title: 'A flat floor, falling tops',
+      chart: SOL_DTRI_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Solana’s lows hit one floor, 81.29 on 12 April 2026 and 81.40 on 29 April, while its tops fell: 90.74, 89.32, 88.10. A flat floor with falling tops is a [[descending triangle|descending-triangle]]. Books read it as bearish (hoped to go down), mostly a pause in a fall; Solana had been flat. It broke up: on 5 May it closed at 86.31, over the falling line (85.99), and hit 96.89 by 10 May.',
+    },
+    {
+      title: 'Both lines lean in',
+      art: 'triangleTrio',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Let both lines lean in: tops fall and lows rise. That is a [[symmetrical triangle|symmetrical-triangle]]. Neither side is flat, so it can break up or down. A wedge (Lesson 46) has two lines sloping the same way; a triangle has a flat side or two lines leaning in.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a spring pressed from both sides. It stops matching here: a spring must let go, but a price can drift out of the tip with no big move.',
+      },
+    },
+    {
+      title: 'Match: shape to lines',
+      quiz: {
+        format: 'match',
+        question: 'Match each name to what it means.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        pairs: [
+          { term: 'Ascending triangle', meaning: 'Flat top, rising lows' },
+          { term: 'Descending triangle', meaning: 'Flat floor, falling tops' },
+          { term: 'Symmetrical triangle', meaning: 'Falling tops, rising lows' },
+          { term: 'Rectangle', meaning: 'Two flat lines, a floor and a ceiling (Lesson 46)' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The names only describe the two lines: ascending has a flat top, descending a flat floor, symmetrical both leaning in. A rectangle, from Lesson 46, has both lines flat. A name is not a forecast: Solana’s descending triangle broke up. That is one case; the count on the next cards shows how often names called it.',
+      },
+    },
+    {
+      title: 'Two lines you already know',
+      art: 'triangleLines',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A triangle brings no new tools. A flat side is a floor or a ceiling (Lessons 37 and 38). A sloped side is a [[trend line|trend-line]] through swing points (Lesson 32). A close beyond either is a [[breakout|breakout]] (Lesson 39). The Horizontal Line and Trend Line tools in the left toolbar draw them. Textbooks add a loud break to the list; in Lesson 39’s count louder breaks failed less often, but the sample was small.',
+    },
+    {
+      title: 'We counted: triangles',
+      art: 'countBarsTriangles',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'We found 36 triangle breaks on Bitcoin, Solana and LINK daily candles since 2021, by our own rule; both triangles here are among them. Ascending ones broke up 8 times in 19 (42%), against 46% for a random day. Descending ones broke down 4 in 10 (40%), against 49%. Symmetrical ones broke up 5 in 7. The measured target was reached 23 times in 36 (64%), against 56% from random days (Lesson 45). Small samples, our count, not a rule.',
+    },
+    {
+      title: 'What does the count say?',
+      quiz: {
+        question: 'In our count, how well did a triangle’s name call the way out?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'It did not: the name was no guide to the direction',
+          'Ascending triangles always broke up',
+          'Descending triangles always broke down',
+          'Symmetrical triangles always broke up',
+        ],
+        correct: 0,
+        explain:
+          'Ascending ones broke up 8 times in 19 and descending ones down 4 in 10, about what a random day gave (46% and 49%). The target gap, 64% against 56%, is the kind of gap luck gives about four times in ten with 36 cases. These are small samples and our own recipe: a clue to weigh, not a promise.',
+      },
+    },
+    {
+      title: 'Draw the rising line',
+      quiz: {
+        format: 'draw',
+        chart: BTC_TRI_DRAW_2023,
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        draw: {
+          buy: { date: '2023-11-14', price: 34_601, label: 'First low' },
+          sell: { date: '2023-11-27', price: 36_704.02, label: 'Second low' },
+          hint: 'Start at the low wick of 14 November and end at the low wick of 27 November.',
+          straight: true,
+        },
+        question:
+          'Here is Bitcoin from 20 October to 30 November 2023. Swing lows are turning points where price stops falling. Draw one straight line from the low of 14 November to the low of 27 November.',
+        options: [],
+        correct: 0,
+        explain:
+          'The line climbs 2,103.02 (36,704.02 − 34,601.00) over 13 days, about 161.77 a day. That is the rising side of the triangle. The low of 22 November, 35,617.00, dipped 278.17 under it: a line is a judgement, and a wick is not a close (Lesson 32). A line is drawn after the fact, so it can look neater than it felt (Lesson 15).',
+      },
+    },
+    {
+      title: 'Which three make a triangle usable?',
+      quiz: {
+        format: 'pick',
+        question: 'Zoe wants to use a triangle. Which three things make it usable? Pick three.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        tiles: [
+          { label: 'Two lines drawn from swing points', icon: 'pin', right: true },
+          { label: 'The name says the way out', icon: 'vote', right: false },
+          { label: 'A close inside the lines counts as a break', icon: 'lightning', right: false },
+          { label: 'A close outside a line', icon: 'eye', right: true },
+          { label: 'A green volume bar', icon: 'pie', right: false },
+          { label: 'A stop and a size written before', icon: 'note', right: true },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Lines from swing points (Lesson 32), a close outside a line (Lesson 39) and a stop and a size written first (Lessons 17 and 28) are all things you can check. The name did not give the way out in our count. A close inside the lines is not a break: a close outside is (Lesson 39). A bar’s colour only copies its candle (Lesson 36).',
+      },
+    },
+  ],
+  // Your call, after the last card: an ascending triangle, a friend who says buy now
+  momentAfter: 12,
+  moment: {
+    context:
+      'Zoe follows the made-up SunCoin from the first question. Its swing highs stop at 50.00, 50.50 and 50.10, and its lows climb: 42.00, 44.00, 46.00. It closes today at 49.90, inside the triangle. A friend says: “Ascending triangles break up. Buy now, before everyone else does.”',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Buy now: the name says it breaks up',
+      'Wait for a close above 50.50, with her stop and size written first',
+      'Wait for a close above 50.50, then buy with no stop: the name says up',
+    ],
+    correct: 1,
+    explain:
+      'The name did not call the way out in our count (8 ascending breaks up in 19). A close above the ceiling’s top, 50.50, is the sign she can check (Lessons 32 and 39), and her stop and size follow from the price she would pay (Lesson 17). Waiting may cost part of the move. A common place for the stop is just under the lowest rising low, a note, not a rule. Buying now, or buying on the break with no stop, treats a name as a promise.',
+  },
+  checks: [],
+  notePrompt:
+    'On the Charts page, open a daily chart and look for two lines that squeeze price. Write which close outside them, over or under the lines, would make you act, and where your stop would go.',
+  canDo: [],
+  recap: {
+    title: 'Squeezed between two lines',
+    points: [
+      {
+        text: 'A triangle squeezes price between two lines: ascending has a flat top and rising lows, descending a flat floor and falling tops, symmetrical both lines leaning in.',
+      },
+      {
+        text: 'Measure its target from its widest part, added past the broken line, as in Lesson 45.',
+      },
+      { text: 'In our count the name did not give the way out.' },
+      {
+        text: 'A usable triangle has two lines from swing points, a close outside a line, and a stop and a size written first.',
+      },
+    ],
+    highlight: {
+      text: 'You can now name the three triangles, measure a target, and say why a name is not a forecast. Next up: Lesson 48.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 48 — When a shape does not play out (chapter 13, 2026-12-21) ───────────────────────────────
+// Fact-checked text note 183 (outline notes 168). No new term (as Lesson 40): `false-breakout` (Lesson 39) and
+// `hindsight` (Lesson 15) are reused. Real scenes: Bybit spot daily candles (UTC; v5 kline, re-fetched 2026-12-21,
+// the open 21 Dec candle left out), every price recomputed. LINKUSDT 24 Aug to 28 Sep 2026 (36 bars): shoulders
+// 12.057 (28 Aug) and 11.967 (14 Sep), head 13.679 (7 Sep), flat neckline 10.91 (2 Sep low); closes 10.886 (15 Sep,
+// 0.22% under), 11.059 (16 Sep, 1.37% over), 11.388 (17 Sep), 12.230 (18 Sep), 15.446 (28 Sep); 11.967 − 10.886 =
+// 1.081, ÷ 10.886 = 0.0993. SOLUSDT 15 Aug to 30 Sep 2026 (47 bars): tops 110.58 (27 Aug) and 107.37 (6 Sep), low
+// 97.39 (2 Sep); closes 96.89 (15 Sep, 0.51% under), 98.65, 112.74 (18 Sep). 15 Sep moves: Bitcoin −3.26%, Ether
+// −4.67%, SOL −5.53%, LINK −5.50%; 16 Sep +0.74%, +0.85%, +1.82%, +1.59%. Our count (three coins, our recipe,
+// overlapping days, not a test; figures from the fact check, the multiple looks across the chapter said on the
+// cards): 165 shape breaks, 65 closed back inside within five days (39%); under 1% beyond 26 of 43, otherwise
+// 39 of 122; with the 90 days before 31 of 87, against 33 of 75; a plain 20-day close break came back across
+// 723 of 1,304 times. Lesson 39's own count used three days and a zone, so the two do not compare. No Try it and
+// no practice offer (no tour is needed). No cause is named for any move.
+
+const LINK_HS_2026: ChartScene = {
+  symbol: 'LINKUSDT',
+  category: 'spot',
+  end: '2026-09-28',
+  bars: 36,
+  markers: [],
+  label:
+    'Chainlink spot daily candles from 24 August to 28 September 2026: three peaks with the middle one highest.',
+  fallback: 'headShoulders',
+};
+
+const LINK_HOOK_2026: ChartScene = {
+  ...LINK_HS_2026,
+  freezeAt: '2026-09-15',
+  markers: [
+    { date: '2026-08-28', text: '12.057', position: 'above' },
+    { date: '2026-09-07', text: 'Head 13.679', position: 'above' },
+    { date: '2026-09-14', text: '11.967', position: 'above' },
+    { date: '2026-09-15', text: 'Close 10.886', position: 'below' },
+  ],
+  planLine: { price: 10.91, label: 'Neckline' },
+  label:
+    'Chainlink spot daily candles from 24 August to 15 September 2026: three peaks, the middle one highest, and a close just under a flat line at 10.91.',
+};
+
+const LINK_BACK_2026: ChartScene = {
+  ...LINK_HS_2026,
+  end: '2026-09-16',
+  bars: 24,
+  markers: [
+    { date: '2026-09-15', text: '10.886', position: 'below' },
+    { date: '2026-09-16', text: '11.059', position: 'above' },
+  ],
+  planLine: { price: 10.91, label: 'Neckline' },
+  label:
+    'Chainlink spot daily candles from 24 August to 16 September 2026: a close just under a line at 10.91 on 15 September, then a close back over it on 16 September.',
+};
+
+const LINK_WRONG_2026: ChartScene = {
+  ...LINK_HS_2026,
+  markers: [
+    { date: '2026-09-18', text: 'Close 12.230', position: 'above' },
+    { date: '2026-09-28', text: 'Close 15.446', position: 'above' },
+  ],
+  planLine: { price: 11.967, label: 'Right shoulder’s high' },
+  label:
+    'Chainlink spot daily candles from 24 August to 28 September 2026: a close above the right shoulder’s high on 18 September, then a climb to 15.446 by 28 September.',
+};
+
+const SOL_WIDE_2026: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2026-09-18',
+  bars: 35,
+  markers: [
+    { date: '2026-08-27', text: '110.58', position: 'above' },
+    { date: '2026-09-02', text: 'Low 97.39', position: 'below' },
+    { date: '2026-09-06', text: '107.37', position: 'above' },
+    { date: '2026-09-15', text: 'Close 96.89', position: 'below' },
+    { date: '2026-09-18', text: 'Close 112.74', position: 'above' },
+  ],
+  planLine: { price: 97.39, label: 'Neckline' },
+  label:
+    'Solana spot daily candles from 15 August to 18 September 2026: two tops, 110.58 and 107.37, a low of 97.39 between them, a close just under it on 15 September, back over it on 16 September and a close over both tops on 18 September.',
+  fallback: 'floorCeiling',
+};
+
+const LINK_SOL_SAME_DAY_2026: ChartScene = {
+  ...LINK_BACK_2026,
+  // the narrow half chart keeps the arrows without text (the numbers are on the card and the single chart)
+  markers: [
+    { date: '2026-09-15', text: '', position: 'below' },
+    { date: '2026-09-16', text: '', position: 'above' },
+  ],
+  beside: {
+    ...SOL_WIDE_2026,
+    end: '2026-09-16',
+    bars: 33,
+    markers: [
+      { date: '2026-09-15', text: '96.89', position: 'below' },
+      { date: '2026-09-16', text: '98.65', position: 'above' },
+    ],
+    label: 'Solana spot daily candles from 15 August to 16 September 2026.',
+  },
+  label:
+    'Chainlink and Solana spot daily candles to 16 September 2026, side by side: each closes just under its line on 15 September and back over it on 16 September.',
+};
+
+const lessonPatternFails: Lesson = {
+  id: 'lesson-pattern-fails',
+  number: 48,
+  title: 'When a shape does not play out',
+  stage: 'Chart patterns',
+  minutes: 9,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Under the line, by a sliver',
+      chart: LINK_HOOK_2026,
+      presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
+      text: 'A friend sends Zoe a LINK chart. LINK had climbed from 8.299 on 10 August, and he has drawn a head and shoulders by looking, not measuring (Lesson 45): shoulders at 12.057 and 11.967, a head at 13.679, a flat neckline at 10.91. Zoe holds some LINK. On 15 September 2026 the daily close is 10.886, just under his line. “Sell!” he writes. Is a close this thin a signal?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekPatternFails',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'How to tell a break that fails from one that holds',
+        'Which price proves a shape wrong, written before you act',
+        'Whether a break with the bigger move held better',
+        'Why one chart can hold two shapes, and two coins one event',
+      ],
+    },
+    {
+      title: 'It came back',
+      chart: LINK_BACK_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'On 16 September LINK closed at 11.059, back over the neckline. From Lesson 39, that is a [[false breakout|false-breakout]]: a close beyond a line, then back inside. There is a second catch. The right shoulder is the 14 September high, 11.967. Two later candles made it a swing high on 16 September (Lesson 31), the day the break failed.',
+    },
+    {
+      title: 'The price that proves it wrong',
+      chart: LINK_WRONG_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'From Lesson 28, a plan names the price that proves you wrong. A shape can have one too. Ours for a head and shoulders top: a close above the right shoulder’s high, 11.967. On 18 September LINK closed at 12.230, so the shape was wrong. For a holder on spot this is not an order: it is where she drops the reading. A short would put its stop there. In [[hindsight]] (Lesson 15), the 28 September close was 15.446.',
+    },
+    {
+      title: 'Which close proves it wrong?',
+      quiz: {
+        question:
+          'Our rule says a head and shoulders top is wrong on a close above the right shoulder’s high, 11.967. Which of LINK’s closes was the first to do that?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'The 15 September close, 10.886',
+          'The 16 September close, 11.059',
+          'The 17 September close, 11.388',
+          'The 18 September close, 12.230',
+        ],
+        correct: 3,
+        explain:
+          '11.967, the right shoulder’s high, is the line, and only 12.230 on 18 September is over it. The 16 September close came back over the neckline, which made the break fail, but it was still under the shoulder. The 17 September close, 11.388, was closer and still under.',
+      },
+    },
+    {
+      title: 'Math: how far was the wrong price?',
+      chart: LINK_WRONG_2026,
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'On 15 September LINK closed at 10.886. How far above that close sat the price that proves the shape wrong, 11.967?',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Wrong price minus close', sum: '11.967 − 10.886 = 1.081' },
+          { label: 'Divide by the close', sum: '1.081 ÷ 10.886 ≈ 0.0993' },
+          { label: 'As a percent', sum: '0.0993 × 100 ≈ 9.9' },
+        ],
+        answer:
+          'The wrong price sat about **9.9%** above that close. If a plan rests on the shape, a price that far away would make a wide stop, and a wide stop means a small size (Lesson 17).',
+      },
+    },
+    {
+      title: 'We counted: did the breaks hold?',
+      art: 'countBarsFailed',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'We counted shape breaks on Bitcoin, Solana and LINK daily candles since 2021: double tops and bottoms, head and shoulders, wedges, triangles and boxes. Of 165 breaks, 65 (39%) closed back inside within five days (three days in Lesson 39). As there, thin ones came back more: 26 of 43 (60%) under 1% beyond the line, 39 of 122 (32%) otherwise, partly because a barely crossed line is easy to cross back. Our own recipe: not a rule.',
+    },
+    {
+      title: 'What does the count say?',
+      quiz: {
+        question:
+          'About four in ten shape breaks closed back inside within five days. What is the fair reading?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'A break is a clue: a fair share of them came back',
+          'Shapes never fail',
+          'Shapes always fail',
+          'A count like this cannot be used',
+        ],
+        correct: 0,
+        explain:
+          'Four in ten came back and six in ten did not, so a break is a clue, not a promise. “Never” and “always” fit neither number. A count can still be read if its recipe and size are said. The thin breaks came back most, partly because a close that barely crossed a line is easy to cross back.',
+      },
+    },
+    {
+      title: 'With or against the bigger move?',
+      art: 'countBarsShapeLean',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 43, a lean says which way the bigger move runs. As a stand-in we used the price change over the 90 days before each break. A break that went with it closed back inside 31 of 87 times (36%); one against it, 33 of 75 (44%). Three breaks came too early in a coin’s data to look back. The gap is small enough to be luck: the lean is a question, not a rule.',
+    },
+    {
+      title: 'Signs a shape may be failing',
+      quiz: {
+        format: 'pick',
+        question: 'Which three signs say a shape may be failing? Pick three.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        tiles: [
+          { label: 'The shape has a well-known name', icon: 'certificate', right: false },
+          { label: 'A close back inside within days', icon: 'repeat', right: true },
+          { label: 'A green volume bar', icon: 'pie', right: false },
+          { label: 'A break by only a sliver', icon: 'pin', right: true },
+          { label: 'A friend doubts it', icon: 'people', right: false },
+          { label: 'A close beyond the shape’s wrong price', icon: 'link', right: true },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'All three right signs are on the chart: a close back inside (Lesson 39), a break by a sliver (thin ones came back more in our count) and a close beyond the wrong price. A name only describes the lines, and in Lessons 46 and 47 it gave no way out. A bar’s colour copies its candle (Lesson 36), and volume is one input. A friend’s doubt is not on the chart.',
+      },
+    },
+    {
+      title: 'Same candles, two readings',
+      chart: SOL_WIDE_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Lesson 39 began this Solana chart on 31 August and saw a ceiling at 107.37, then a break on 18 September. Begin on 15 August and two tops show, 110.58 and 107.37, with a low of 97.39 between: a double top (Lesson 45). On 15 September SOL closed at 96.89, 0.51% under that neckline. On the 16th it was back over, at 98.65. On the 18th it closed at 112.74, over both tops. Same candles, two readings.',
+    },
+    {
+      title: 'Faces in the clouds',
+      art: 'cloudFaces',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Where you start the chart changes the shape. Our LINK chart began on 24 August; two days earlier it had a higher high, 12.61. Lessons 45 and 47 drew two shapes on the same April and May 2026 Solana candles.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as seeing faces in clouds: easy once you look for them, and the cloud never promised one. Where it stops matching: clouds ignore us, and a crowd that draws the same line can act on it.',
+      },
+    },
+    {
+      title: 'Match: shape to wrong price',
+      quiz: {
+        format: 'match',
+        question: 'Match each shape to the close that proves it wrong, in our rule.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        pairs: [
+          { term: 'Double top', meaning: 'A close above the higher top' },
+          { term: 'Double bottom', meaning: 'A close under the lower bottom' },
+          {
+            term: 'Head and shoulders top',
+            meaning: 'A close above the right shoulder’s high',
+          },
+          {
+            term: 'Ascending triangle that broke up',
+            meaning: 'A close under its rising line of lows',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Each wrong price lies past the far side of the shape: beyond the higher top, the lower bottom, the right shoulder, or under the line of rising lows. These are our rules, and others use other lines. In each case it is a close, not a wick (Lesson 32).',
+      },
+    },
+    {
+      title: 'One event, not three',
+      chart: LINK_SOL_SAME_DAY_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'On 15 September 2026 SOL closed 0.51% under its line and LINK 0.22% under its own, and both were back over on the 16th. From Lesson 18: look at the market before the coin. That day Bitcoin fell 3.3%, Ether (ETH) 4.7%, SOL 5.5% and LINK 5.5%, and all four rose the next day. Two shapes failing together may be one market day, not two signals. No cause is named.',
+    },
+    {
+      title: 'What was it?',
+      quiz: {
+        question:
+          'Two coins break their lines by slivers on the same day, and both are back over the next day. Which first reading is fairest?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'Two strong sell signals',
+          'Two strong buy signals',
+          'Look at the whole market first: it may be one event',
+          'A data error',
+        ],
+        correct: 2,
+        explain:
+          'When coins often move together (Lesson 18), two shapes breaking and failing on the same days may be one market day, not two signals. That does not make either shape wrong, and it does not make them right. Counting it as two sell signals or two buy signals treats one event twice. Nothing here says the data are wrong.',
+      },
+    },
+    {
+      title: 'A shape is one input',
+      art: 'addedThree',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Lesson 44 made the read three questions longer. Which phase is it in? Is the last move a dip or a turn? What is your lean? A shape comes after them as one more input. From Lesson 28, it goes into the plan and does not replace it. Write the price that proves the shape wrong before you look at the next candle.',
+    },
+  ],
+  // Your call, after the last card: a thin break on a made-up coin and a sure friend
+  momentAfter: 15,
+  moment: {
+    context:
+      'SunCoin is made up. Its box has a floor at 20.00 and a ceiling at 24.00. Today it closes at 24.07, 0.3% over the ceiling. A friend texts: “It broke out! All in!”',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Put all her money in at once, before it runs away',
+      'Wait for a second close beyond the ceiling, write the price that proves her wrong, and size from that distance',
+      'Sell all she holds, because a thin break always fails',
+      'Skip her plan: the friend is sure',
+    ],
+    correct: 1,
+    explain:
+      'A close 0.3% over is a thin break, and thin ones came back more in our count (26 of 43 against 39 of 122): a clue, not proof. A second sign is clearer (Lesson 32), the wrong price says where she is wrong (Lesson 28) and its distance sets the size (Lesson 17). All in treats a clue as a promise. “Always fails” turns a tendency into a law. The friend’s certainty is not on the chart.',
+  },
+  checks: [],
+  notePrompt:
+    'On the Charts page, open a daily chart and find one shape. Write the price that would prove it wrong before you look at the next candle.',
+  canDo: [],
+  recap: {
+    title: 'A break is a clue, a shape is one input',
+    points: [
+      { text: 'A break that closes back inside has failed; in our count about four in ten did.' },
+      { text: 'Every shape has a price that proves it wrong: write it before you look.' },
+      { text: 'A break with the bigger move did little better in our count.' },
+      { text: 'One chart can hold two shapes, and two coins can share one market day.' },
+    ],
+    highlight: {
+      text: 'You can now tell a break that fails from one that holds, and write the price that proves a shape wrong. Next up: Checkpoint: chart patterns.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -12446,6 +13841,10 @@ export const LESSONS: readonly Lesson[] = [
   lessonMarketCycle,
   lessonLean,
   lessonThreeCharts,
+  lessonTurnShapes,
+  lessonPauseShapes,
+  lessonTriangles,
+  lessonPatternFails,
 ];
 
 export function getLesson(id: LessonId): Lesson {

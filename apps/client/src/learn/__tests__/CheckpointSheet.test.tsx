@@ -881,12 +881,12 @@ describe('chapter 12’s checkpoint (owner 2026-12-21)', () => {
     for (const q of twelve.questions) expect(asked).not.toContain(q.question);
   });
 
-  it('should pass at eight right, with no further chapter to open (2026-12-21)', () => {
+  it('should pass at eight right, and open chapter 13 (2026-12-21)', () => {
     usePathStore.getState().startCheckpoint('checkpoint-ch12');
     renderSheet();
     answerTwelve(2);
     expect(screen.getByText('8 of 10 right')).toBeTruthy();
-    expect(screen.queryByText(/the next chapter is open\./)).toBeNull();
+    expect(screen.getByText(/to revisit, and the next chapter is open\./)).toBeTruthy();
     expect(usePathStore.getState().checkpoints).toEqual({ 'checkpoint-ch12': true });
   });
 
@@ -894,6 +894,70 @@ describe('chapter 12’s checkpoint (owner 2026-12-21)', () => {
     usePathStore.getState().startCheckpoint('checkpoint-ch12');
     renderSheet();
     answerTwelve(3);
+    expect(screen.getByText('Not yet')).toBeTruthy();
+    expect(usePathStore.getState().checkpoints).toEqual({});
+  });
+});
+
+describe('chapter 13’s checkpoint (owner 2026-12-21)', () => {
+  const thirteen = getCheckpoint('checkpoint-ch13');
+
+  beforeEach(() => {
+    usePathStore.getState().reset();
+    useTourStore.getState().reset();
+    useLessonStore.getState().reset();
+  });
+  afterEach(() => cleanup());
+
+  const answerThirteen = (wrong: number) => {
+    thirteen.questions.forEach((q, i) => {
+      const pick = i < wrong ? (q.correct + 1) % q.options.length : q.correct;
+      fireEvent.click(document.querySelector(guideSelector('lesson.option', String(pick)))!);
+      fireEvent.click(document.querySelector(guideSelector('checkpoint.next'))!);
+    });
+  };
+
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 45 to 48', () => {
+    expect(thirteen.title).toBe('Checkpoint: chart patterns');
+    expect([thirteen.questions.length, thirteen.pass, thirteen.version]).toEqual([10, 8, 1]);
+    const taught = (id: string) => thirteen.questions.filter((q) => q.taughtIn.id === id).length;
+    expect(taught('lesson-turn-shapes')).toBe(3);
+    expect(taught('lesson-pause-shapes')).toBe(2);
+    expect(taught('lesson-triangles')).toBe(3);
+    expect(taught('lesson-pattern-fails')).toBe(2);
+  });
+
+  it('should give each question four different options, a why, and no position over three', () => {
+    for (const q of thirteen.questions) {
+      expect(q.options, q.question).toHaveLength(4);
+      expect(new Set(q.options).size, q.question).toBe(4);
+      expect(q.explain.trim().length, q.question).toBeGreaterThan(0);
+      expect(q.context, q.question).toBeUndefined();
+    }
+    for (const at of [0, 1, 2, 3])
+      expect(thirteen.questions.filter((q) => q.correct === at).length).toBeLessThanOrEqual(3);
+    expect(thirteen.questions.map((q) => q.correct)).toEqual([3, 1, 0, 2, 3, 0, 1, 3, 2, 0]);
+    const asked = LESSONS.flatMap((l) => [
+      l.moment,
+      ...l.checks,
+      ...l.cards.flatMap((c) => (c.quiz ? [c.quiz] : [])),
+    ]).map((q) => q.question);
+    for (const q of thirteen.questions) expect(asked).not.toContain(q.question);
+  });
+
+  it('should pass at eight right, with no further chapter to open (2026-12-21)', () => {
+    usePathStore.getState().startCheckpoint('checkpoint-ch13');
+    renderSheet();
+    answerThirteen(2);
+    expect(screen.getByText('8 of 10 right')).toBeTruthy();
+    expect(screen.queryByText(/the next chapter is open\./)).toBeNull();
+    expect(usePathStore.getState().checkpoints).toEqual({ 'checkpoint-ch13': true });
+  });
+
+  it('should not pass at eight', () => {
+    usePathStore.getState().startCheckpoint('checkpoint-ch13');
+    renderSheet();
+    answerThirteen(3);
     expect(screen.getByText('Not yet')).toBeTruthy();
     expect(usePathStore.getState().checkpoints).toEqual({});
   });
