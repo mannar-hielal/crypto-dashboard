@@ -111,6 +111,31 @@ describe('LessonChart', () => {
     );
   });
 
+  it('should leave room for labels on the first candles and for stacked level tags (2026-12-21)', async () => {
+    // A marker on the first candle (15 Dec 2023) needs room on the left, and four levels on the right
+    const crowded: ChartScene = {
+      ...scene,
+      freezeAt: undefined,
+      markers: [{ date: '2023-12-15', text: 'Start', position: 'below' }],
+      levels: [
+        { price: 100, label: 'A' },
+        { price: 101, label: '' },
+        { price: 105, label: 'B' },
+        { price: 106, label: '' },
+      ],
+    };
+    render(<LessonChart scene={crowded} revealed fallback={null} />);
+    await waitFor(() => expect(h.range).toHaveBeenCalled());
+    // 40 bars: from −12, to 39 + 12 + 6
+    expect(h.range).toHaveBeenLastCalledWith({ from: -12, to: 57 });
+    cleanup();
+    h.range.mockReset();
+    render(<LessonChart scene={{ ...scene, freezeAt: undefined }} revealed fallback={null} />);
+    await waitFor(() => expect(h.range).toHaveBeenCalled());
+    // The plain scene keeps its four slots on the left and twelve on the right
+    expect(h.range).toHaveBeenLastCalledWith({ from: -4, to: 51 });
+  });
+
   it('should draw two charts side by side, each with its coin’s name, when a scene has one beside it (Lesson 18)', async () => {
     const pair: ChartScene = {
       ...scene,

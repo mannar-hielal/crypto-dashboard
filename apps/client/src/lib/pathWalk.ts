@@ -171,6 +171,19 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 12,
+    title: 'Dips, bounces and cycles',
+    tone: 'amber',
+    stops: [
+      { kind: 'lesson', title: 'Dips in a climb, bounces in a fall' },
+      { kind: 'lesson', title: 'Four seasons of a market' },
+      { kind: 'lesson', title: 'Which way do you lean?' },
+      { kind: 'lesson', title: 'Three charts, one read' },
+      { kind: 'checkpoint', title: 'Checkpoint: dips, bounces and cycles' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────

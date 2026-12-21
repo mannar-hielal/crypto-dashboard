@@ -2,12 +2,12 @@
  * Draw a line (owner's visual Q&A, 2026-11-18): the learner draws one freehand line over the
  * question's dated chart, from the buy to the sell, then taps Check. A round trash button clears the
  * whole line; "Stuck? Use a hint" names where it starts and ends, never its shape. Graded against the
- * two dated prices (closes; the two lows for a `straight` draw), and for a freehand line against the
+ * two dated prices (closes; the two lows for a `straight` draw, or the two highs for `straight: 'high'`, Lesson 43), and for a freehand line against the
  * path between them, the closes or, for a straight draw, the straight line (`drawGrade.ts`): after
  * "Right." our dotted path shows beside theirs, after "Not quite." and the Why comes Try again, which
  * clears the line, like every other question. A keyboard or screen-reader learner can't draw a line,
  * so the area is focusable: Left and Right move a marker over the days, Enter places the buy and then
- * the sell, and the same grading applies to those two ends (a straight draw's ends are placed on the days' lows).
+ * the sell, and the same grading applies to those two ends (a straight draw's ends are placed on the days' lows, or highs for `straight: 'high'`).
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
@@ -77,7 +77,7 @@ function targetOf(
   const first = bars.length > 0 ? placeAt(api, bars[0].time, bars[0].close) : null;
   const next = bars.length > 1 ? placeAt(api, bars[1].time, bars[1].close) : null;
   if (!buy || !sell || !first || !next || closes.length < 2) return null;
-  // A straight draw (two lows, Lesson 32) is graded against the straight line between its two
+  // A straight draw (two lows, Lesson 32; two highs for 'high', Lesson 43) is graded against the straight line between its two
   // points, sampled at each candle: the closes in between sit well above a line through lows
   const path = draw.straight
     ? closes.map((c) => ({
@@ -189,10 +189,18 @@ export function DrawQuiz({
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
   const bars = api?.bars ?? [];
-  // The keyboard's two ends sit where the grading looks: the close, or the low for a straight draw
+  // The keyboard's two ends sit where the grading looks: the close, the low for a straight draw, the high for a `'high'` one
   const closePt = (i: number): Pt | null =>
     api
-      ? placeAt(api, api.bars[i].time, draw.straight ? api.bars[i].low : api.bars[i].close)
+      ? placeAt(
+          api,
+          api.bars[i].time,
+          draw.straight === 'high'
+            ? api.bars[i].high
+            : draw.straight
+              ? api.bars[i].low
+              : api.bars[i].close
+        )
       : null;
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {

@@ -61,6 +61,10 @@ export const LESSON_IDS = [
   'lesson-level-bands',
   'lesson-breakouts',
   'lesson-level-plan',
+  'lesson-dip-bounce',
+  'lesson-market-cycle',
+  'lesson-lean',
+  'lesson-three-charts',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -378,7 +382,26 @@ export type LessonArtId =
   /** Lesson 40 (2026-12-21): a plan read off two zones, and a rising floor */
   | 'peekLevelPlan'
   | 'levelTrade'
-  | 'slopingFloor';
+  | 'slopingFloor'
+  /** Lesson 41 (2026-12-21, chapter 12): a dip against a turn beside a bounce in a fall, and our count in bars */
+  | 'peekDips'
+  | 'dipOrTurn'
+  | 'countBarsBounce'
+  /** Lesson 42 (2026-12-21): the four-part map, the seasons, volume per part and the parts' lengths */
+  | 'peekCycle'
+  | 'cycleLoop'
+  | 'seasons'
+  | 'phaseBars'
+  | 'cycleLengths'
+  /** Lesson 43 (2026-12-21): a lean with a flip price, the three leans and the steps between, a falling line, our count */
+  | 'peekLean'
+  | 'leanBend'
+  | 'flipSteps'
+  | 'downLine'
+  | 'countBarsLean'
+  /** Lesson 44 (2026-12-21): the unlabelled three charts and the three questions the chapter added */
+  | 'peekFullRead'
+  | 'addedThree';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -820,6 +843,36 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'A floor zone and a ceiling zone as two dashed bands, with three dashed plan lines: in at the top of the floor zone, stop just under it, out just under the ceiling zone, and a faded dot with a question mark between the zones, with the caption in, stop and out from the zones.',
   slopingFloor:
     'Five candles climbing a rising dashed band, the last one closing under it, with the label close under and the caption a rising floor is still a band.',
+  peekDips:
+    'The lesson’s four topics as a numbered path: a dip or a turn, a bounce in a fall, the last swing, not an all clear.',
+  dipOrTurn:
+    'Two small panels of made-up prices. Left, a climb with a dip that stays above a dashed fence at the last swing low. Right, a fall with a bounce that stops under a dashed fence at the last lower high. An arrow past each fence is captioned a close beyond, under the caption the fence: the last swing point.',
+  countBarsBounce:
+    'Three bars out of 40 big bounces: 19 of 40 under again, 9 of 40 past the old peak, 12 of 40 neither, with the caption our recipe: small, overlapping.',
+  peekCycle:
+    'The lesson’s four topics as a numbered path: four phases, a base and a climb, a stall and a fall, labels that come late.',
+  cycleLoop:
+    'A loop of four parts joined by arrows: base, climb, stall, fall. The base is lit, with the caption Bitcoin, 5 July to 18 August 2026: 61,308.80 to 66,968.50.',
+  seasons:
+    'Four columns tying each season to a part of the map: winter to base, spring to climb, summer to stall, autumn to fall, each with a small line of its shape, under the caption a map, not a calendar.',
+  phaseBars:
+    'Four bars of the typical daily volume in Bitcoin for each part: base 6,938, climb 7,236, stall 7,308 and fall 14,490, with the caption drawn from real numbers, the app draws no volume bars.',
+  cycleLengths:
+    'Four bars of how many days each part lasted: base 45, climb 34, stall 37 and fall 53 so far, with the caption no calendar, no fixed length.',
+  peekLean:
+    'The lesson’s four topics as a numbered path: your lean, set by swings, the flip price, a line helps.',
+  leanBend:
+    'A drawn road with one bend and a small figure leaning into it, with a dotted marker labelled flip price where the road straightens, under the caption a lean, until the flip price.',
+  flipSteps:
+    'Three boxes, up, neutral and down, joined by arrows. Up to neutral: first close under the last low. Neutral to down: a lower high and a lower low. Down to neutral: a close over the last lower high.',
+  downLine:
+    'A drawn falling zigzag with a dashed line sloping down over two of its tops and a third top just under the line, with the caption two highs draw the line.',
+  countBarsLean:
+    'Two bars of 32 first closes under the last swing low: 14 closed 5% higher first and 18 closed 5% lower first, then a thin second pair, 37 and 35 of 73, for the last two highs and lows, with the caption small, overlapping sample.',
+  peekFullRead:
+    'The lesson’s four topics as a numbered path: three charts, name the part, dip or turn, your lean.',
+  addedThree:
+    'Three small charts side by side: a falling staircase, a bounce under a flat dashed line, and a small dip above a dashed floor, with the questions under them: which part, dip or turn, my lean, and the caption the same read, three times.',
   stopLimitFork:
     'A trigger forking in two: a plain stop fills at once with no fixed price, and a stop-limit places a limit order, which gives your price or no fill. A stop-limit is not available here.',
   peekSize:
@@ -1128,9 +1181,10 @@ export interface LessonQuestion {
    * from the buy to the sell. Graded against the two points (their dated close prices); the dotted
    * model path is the closes between them. No `options`. `straight` (Lesson 32, 2026-12-21): the
    * two points are lows, not closes, so the model path is the straight line between them and a
-   * freehand line must run straight to be right.
+   * freehand line must run straight to be right. `'high'` (Lesson 43, a falling line over two highs): the same, and
+   * the keyboard way places each end on the day's high.
    */
-  draw?: { buy: DrawPoint; sell: DrawPoint; hint: string; straight?: boolean };
+  draw?: { buy: DrawPoint; sell: DrawPoint; hint: string; straight?: boolean | 'high' };
   /** A picture above the question (owner 2026-11-18: Lena or Zoe on their quiz) */
   art?: LessonArtId;
   question: string;
@@ -10966,10 +11020,10 @@ const BTC_TWO_ZONES_2025: ChartScene = {
   ...BTC_RANGE_2025,
   markers: [{ date: '2025-07-21', text: 'Close 117,373.80', position: 'below' }],
   levels: [
-    { price: 120_957.7, label: 'Ceiling top' },
-    { price: 119_800, label: 'Ceiling bottom' },
-    { price: 116_100.1, label: 'Floor top' },
-    { price: 114_711.9, label: 'Floor bottom' },
+    { price: 120_957.7, label: 'Ceiling' },
+    { price: 119_800, label: '' },
+    { price: 116_100.1, label: 'Floor' },
+    { price: 114_711.9, label: '' },
   ],
   label:
     'Bitcoin spot daily candles from 8 to 31 July 2025 with a floor zone from 114,711.90 to 116,100.10 and a ceiling zone from 119,800.00 to 120,957.70, the last July days closing in the open space between them.',
@@ -10984,7 +11038,7 @@ const BTC_PLAN_2025: ChartScene = {
     { date: '2025-07-15', text: '1st', position: 'below' },
     { date: '2025-07-25', text: '2nd', position: 'below' },
     { date: '2025-07-30', text: '3rd', position: 'below' },
-    { date: '2025-08-01', text: 'Stop', position: 'below' },
+    { date: '2025-08-01', text: 'Stop', position: 'above' },
   ],
   label:
     'Bitcoin spot daily candles from 8 July to 2 August 2025 with the floor zone and the ceiling zone, three fills of a limit buy near 116,000 on 15, 25 and 30 July, and the stop hit on 1 August as price fell under the floor.',
@@ -11238,6 +11292,1115 @@ const lessonLevelPlan: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 41 — Dips in a climb, bounces in a fall (chapter 12, 2026-12-21) ─────────────────────────
+// Fact-checked text note 160 (outline notes 147). Owns `pullback` and `relief-rally`. Real scenes: Bybit spot
+// daily candles (UTC), every figure recomputed 2026-12-21. The Wyckoff-style cycle belongs to Lesson 42 and is
+// not touched here. No practice offer: no trade action is taught.
+
+const BTC_DIP_2024: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2024-12-10',
+  bars: 37,
+  markers: [
+    { date: '2024-11-04', text: 'Low 66,830.44', position: 'below' },
+    { date: '2024-11-22', text: '99,593.20', position: 'above' },
+    { date: '2024-11-26', text: 'Dip low 90,777.61', position: 'below' },
+    { date: '2024-12-05', text: '104,285.37', position: 'above' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 4 November to 10 December 2024: a climb to 99,593.20, a dip to 90,777.61, then a new high at 104,285.37.',
+  fallback: 'dipOrTurn',
+};
+
+const BTC_BOUNCE_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-12-05',
+  bars: 39,
+  markers: [
+    { date: '2026-11-04', text: 'High 81,195.70', position: 'above' },
+    { date: '2026-11-21', text: 'Low 55,120.00', position: 'below' },
+    { date: '2026-11-23', text: 'High 64,593.00', position: 'above' },
+  ],
+  freezeAt: '2026-11-25',
+  label:
+    'Bitcoin spot daily candles from 28 October to 25 November 2026: lower highs at 81,977.30, 81,195.70 and 64,593.00, a low at 55,120.00.',
+  fallback: 'dipOrTurn',
+};
+
+const BTC_BOUNCE_HIGHS_2026: ChartScene = {
+  ...BTC_BOUNCE_2026,
+  markers: [
+    { date: '2026-10-29', text: 'High 81,977.30', position: 'below' },
+    ...BTC_BOUNCE_2026.markers,
+  ],
+};
+
+const BTC_BOUNCE_NEXT_2026: ChartScene = {
+  ...BTC_BOUNCE_2026,
+  markers: [
+    { date: '2026-11-21', text: 'Low 55,120.00', position: 'below' },
+    { date: '2026-12-03', text: 'Close 52,851.10', position: 'above' },
+  ],
+  // The last lower high is a line here: its label sat on the close's
+  planLine: { price: 64_593, label: 'Last lower high' },
+  freezeAt: undefined,
+  label:
+    'Bitcoin spot daily candles from 28 October to 5 December 2026: no close above 64,593.00, then a close at 52,851.10 under the 55,120.00 low.',
+};
+
+const lessonDipBounce: Lesson = {
+  id: 'lesson-dip-bounce',
+  number: 41,
+  title: 'Dips in a climb, bounces in a fall',
+  stage: 'Dips, bounces and cycles',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'The long line, then a bounce',
+      chart: BTC_BOUNCE_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'Zoe opens a Bitcoin chart. Bitcoin fell 32.1%, from 81,195.70 on 4 November 2026 to 55,120.00 on 21 November (the long wick of Lesson 30). On 23 November its high was 64,593.00, 17.2% above that low. Zoe says: “Up 17% in two days. Is the fall over?” The chart stops on 25 November. What would you say?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekDips',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'How to tell a dip in a climb from a turn',
+        'What a bounce inside a fall looks like',
+        'Why the last swing point decides, not the size',
+        'Why a big bounce is no all clear',
+      ],
+    },
+    {
+      title: 'A dip inside a climb',
+      chart: BTC_DIP_2024,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 31, a climb is a staircase. A dip in it that stays above the last swing low is a [[pullback|pullback]]. Many traders call a dip under 10% a pullback and a deeper one a correction; that line is habit, not law. Bitcoin rose 49.0%, from 66,830.44 on 4 November 2024 to 99,593.20 on 22 November. It dipped to 90,777.61 on 26 November, then made a new high on 5 December. On the day, nobody knew that.',
+    },
+    {
+      title: 'Math: how much it gave back',
+      chart: BTC_DIP_2024,
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Let’s do the math. How much of the climb did the dip give back? Real Bybit spot figures.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'The climb', sum: '99,593.20 − 66,830.44 = 32,762.76' },
+          { label: 'The dip', sum: '99,593.20 − 90,777.61 = 8,815.59' },
+          { label: 'Share given back', sum: '8,815.59 ÷ 32,762.76 ≈ 0.269' },
+          { label: 'As a percent', sum: '0.269 × 100 = 26.9' },
+        ],
+        answer:
+          'The dip gave back about **27%** of the climb. Its low stayed far above the last swing low, 66,830.44.',
+      },
+    },
+    {
+      title: 'Dip or turn?',
+      quiz: {
+        question:
+          'A made-up coin, SunCoin, has been climbing. Its last swing low is 62.00. On two different days it falls. Day A closes at 65.00. Day B closes at 61.00. Which one is still a dip inside the climb?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'Both: any fall in a climb is a dip',
+          'Neither: a dip never closes lower',
+          'Day A, closing at 65.00',
+          'Day B, closing at 61.00',
+        ],
+        correct: 2,
+        explain:
+          'Day A closed above the last swing low, 62.00, so the staircase is whole: a pullback. Day B closed under it, a first sign of a turn (Lessons 31 and 32). That is a warning, not proof. The size of a dip does not decide it: the last swing low does.',
+      },
+    },
+    {
+      title: 'A bounce inside a fall',
+      chart: BTC_BOUNCE_HIGHS_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Turn it upside down. In a fall, any rise inside it is a bounce. A bounce that stops under the last lower high is a [[relief rally|relief-rally]]. Bitcoin’s swing highs fell: 81,977.30 on 29 October, 81,195.70 on 4 November, 64,593.00 on 23 November. Its lows fell too. The 17.2% rise stopped 20.4% under the 4 November high.',
+    },
+    {
+      title: 'The fence',
+      art: 'dipOrTurn',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'One test covers both: the last swing point, never the size. In a climb it is the last swing low; in a fall, the last lower high.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a fence at that price. Inside it, a move is a dip or a bounce. A close beyond is a first sign of a change, not proof. Where it stops matching: a price can step over a fence and back, so wait for a close (Lesson 32).',
+      },
+    },
+    {
+      title: 'Which one is the bounce?',
+      quiz: {
+        question:
+          'Two weeks of SunCoin (made up). Week P: swing highs 70, 66, 62; swing lows 58, 54, 50; now a rise to 58. Week Q: swing highs 50, 54, 58; swing lows 44, 48, 52; now a fall to 54. Which move is a bounce inside a fall?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: ['The rise in Week P', 'The fall in Week Q', 'Both of them', 'Neither of them'],
+        correct: 0,
+        explain:
+          'Week P has lower highs and lower lows (a downtrend, Lesson 31), and its rise to 58 stops under the last lower high, 62: a relief rally. Week Q has higher highs and higher lows, and its fall to 54 stays above the last swing low, 52: a pullback, not a bounce.',
+      },
+    },
+    {
+      title: 'Math: how much of the fall came back',
+      chart: BTC_BOUNCE_2026,
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Let’s do the math. Bitcoin fell from 81,195.70 (4 November 2026) to 55,120.00 (21 November), then bounced to 64,593.00 (23 November). The 17% of the first card is the rise measured from the low. This sum asks how much of the fall’s size came back. Real Bybit spot figures.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'The fall', sum: '81,195.70 − 55,120.00 = 26,075.70' },
+          { label: 'The bounce', sum: '64,593.00 − 55,120.00 = 9,473.00' },
+          { label: 'Share that came back', sum: '9,473.00 ÷ 26,075.70 ≈ 0.363' },
+          { label: 'As a percent', sum: '0.363 × 100 = 36.3' },
+        ],
+        answer: 'About **36%** of the fall came back. Most of it had not.',
+      },
+    },
+    {
+      title: 'What happened next',
+      chart: BTC_BOUNCE_NEXT_2026,
+      presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
+      text: 'Now [[hindsight|hindsight]], from Lesson 15. From 24 November to 20 December, Bitcoin never closed above 64,593.00. On 3 December it closed at 52,851.10, the first close under the 55,120.00 low. By 20 December it closed at 46,444.30. This is one chart, not a rule, and the chart does not say why. On 25 November, nobody could know any of it.',
+    },
+    {
+      title: 'Match: name to scene',
+      quiz: {
+        format: 'match',
+        question: 'Match each name to what it describes.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'stand' },
+        pairs: [
+          { term: 'Pullback', meaning: 'A dip in a climb that stays above the last swing low' },
+          { term: 'Relief rally', meaning: 'A rise in a fall that stops under a lower high' },
+          {
+            term: 'A close under the last swing low, in a climb',
+            meaning: 'A first sign the climb may be turning',
+          },
+          {
+            term: 'A close above the last lower high, in a fall',
+            meaning: 'A first sign the fall may be tiring',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A pullback and a relief rally stay inside the fence, in a climb and in a fall. A close beyond the fence is a first sign of a change in either direction: a warning to look again, not proof (Lesson 32).',
+      },
+    },
+    {
+      title: 'Which signs say “bounce”?',
+      quiz: {
+        format: 'pick',
+        question:
+          'A price rises after a long fall. Which three signs say it is a bounce inside the fall? Pick three.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        tiles: [
+          { label: 'It rose fast', icon: 'lightning', right: false },
+          { label: 'The highs before it were each lower', icon: 'road', right: true },
+          { label: 'A friend is sure it is over', icon: 'people', right: false },
+          { label: 'It stops under the last lower high', icon: 'pin', right: true },
+          { label: 'The candles were green', icon: 'eye', right: false },
+          {
+            label: 'It stays under a line over the swing highs, from Lesson 32',
+            icon: 'link',
+            right: true,
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A bounce is judged by the swings before it, the last lower high, and a line over the highs from Lesson 32. How fast it rose, the colour of the candles and a friend’s certainty say nothing about whether the swing points have changed.',
+      },
+    },
+    {
+      title: 'Before the count: a guess',
+      quiz: {
+        question:
+          'We looked for big bounces after big falls in Bitcoin, Solana and Chainlink daily closes: 40 of them. Take a guess: how many closed under the low close of the fall again within 60 days of the bounce’s top?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: ['About 1 in 8', 'About 1 in 2', 'About 4 in 5', 'All of them'],
+        correct: 1,
+        explain:
+          'In our count, 19 of 40 did: about half. Not nearly all, and not nearly none, so a big bounce is no all clear and no sure failure either. The next card shows the count and how we made it.',
+      },
+    },
+    {
+      title: 'We counted',
+      art: 'countBarsBounce',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Our rule, our sample. A big fall: a low close at least 30% under the highest close of the 90 days before. A bounce: a close at least 15% over that low within 30 days. We found 40 on three coins we chose, mostly Solana and Chainlink. Within 60 days of the bounce’s top, 19 closed under the low close again, 9 passed the old peak and 12 did neither. Small and overlapping: a clue, not a rule.',
+    },
+  ],
+  // Your call, after the last card: the bounce of card 1, with no plan yet
+  momentAfter: 13,
+  moment: {
+    context:
+      'It is 25 November 2026, the chart of the first card. Zoe has no plan yet. The last swing low is 55,120.00 and the bounce’s top, now the last lower high, is 64,593.00. Paper money only.',
+    question: 'What does Zoe do?',
+    chart: BTC_BOUNCE_2026,
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Buys now: it is up 17%, so the worst must be over',
+      'Buys a little with no stop, so no plan is needed',
+      'Waits for a close above 64,593.00, and writes the stop under 55,120.00 first',
+      'Sells a coin she holds at a loss at once, because bounces fail',
+    ],
+    correct: 2,
+    explain:
+      'A close above the last lower high is the sign Lesson 32 asked for, and a stop under the last swing low says where the idea has failed (Lesson 28). Waiting can cost the first part of a real turn: that is the price of a rule. The count says a big bounce is no all clear, not that all fail. The plan decides, not the bounce.',
+  },
+  checks: [],
+  notePrompt:
+    'Open a daily chart of a coin you know on the Dashboard. Find its last swing low or last lower high. Is the latest move inside that price or beyond it?',
+  canDo: [],
+  recap: {
+    title: 'Dip or turn?',
+    points: [
+      {
+        text: 'A dip that stays above the last swing low is a pullback. A rise under a lower high is a relief rally.',
+      },
+      { text: 'The last swing point decides, not the size of the move.' },
+      { text: 'A close beyond it is a first sign of a change, not proof.' },
+      { text: 'In our count, a big bounce was no all clear.' },
+    ],
+    highlight: {
+      text: 'You can now tell a dip from a turn by one price, not by how big it looks. Next up: Lesson 42, “Four seasons of a market”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 42 — Four seasons of a market (chapter 12, 2026-12-21) ─────────────────────────────────
+// Fact-checked text note 161 (outline notes 147). Owns `market-cycle`, `accumulation`, `markup`,
+// `distribution` and `markdown`: a four-part map (base, climb, stall, fall) that describes what price did and
+// cannot promise what comes next. The Wyckoff-style names are hedged: two of them guess at who buys or sells,
+// which a chart cannot show. One scene, Bitcoin spot daily candles (Bybit v5 kline, BTCUSDT, UTC days, fetched
+// 2026-12-21; the open 21 Dec candle left out), cut with `end` and `bars`: base 5 Jul to 18 Aug 2026 (45 bars,
+// 61,308.80 to 66,968.50), climb 19 Aug to 21 Sep (34 bars; 64,726.00 to 86,616.30: 21,890.30, 0.3382, 33.8%),
+// stall 22 Sep to 28 Oct (37 bars, floor 79,217.90), fall 29 Oct to 20 Dec (53 bars so far, 77,984.20 to
+// 46,444.30, −40.4%). Median daily volume 6,938 / 7,236 / 7,308 / 14,490 BTC; in money 445 / 574 / 620 / 893 M.
+// No practice offer: no trade action is taught.
+
+const BTC_CYCLE_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-12-20',
+  bars: 169,
+  markers: [],
+  label:
+    'Bitcoin spot daily candles from 5 July to 20 December 2026, no marks: a quiet stretch, a climb, a flat stretch near the top, then a fall.',
+  fallback: 'cycleLoop',
+};
+
+const BTC_CYCLE_CLIMB_2026: ChartScene = {
+  ...BTC_CYCLE_2026,
+  end: '2026-09-21',
+  bars: 79,
+  markers: [
+    { date: '2026-07-21', text: '66,968.50', position: 'above' },
+    { date: '2026-08-19', text: '69,338.40', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 5 July to 21 September 2026: a sideways base, then a climb.',
+};
+
+const BTC_CYCLE_SUMS_2026: ChartScene = {
+  ...BTC_CYCLE_CLIMB_2026,
+  markers: [
+    { date: '2026-08-18', text: '64,726.00', position: 'below' },
+    { date: '2026-09-21', text: '86,616.30', position: 'above' },
+  ],
+};
+
+const BTC_CYCLE_STALL_2026: ChartScene = {
+  ...BTC_CYCLE_2026,
+  end: '2026-10-28',
+  bars: 116,
+  markers: [
+    { date: '2026-09-21', text: '87,401.90', position: 'above' },
+    { date: '2026-10-24', text: '79,217.90', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 5 July to 28 October 2026: after the climb, a sideways stall.',
+};
+
+const BTC_CYCLE_FALL_2026: ChartScene = {
+  ...BTC_CYCLE_2026,
+  markers: [
+    { date: '2026-10-24', text: '79,217.90', position: 'above' },
+    { date: '2026-10-29', text: '77,984.20', position: 'below' },
+    { date: '2026-12-20', text: '46,444.30', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 5 July to 20 December 2026: the stall’s floor breaks, then a fall that is still under way.',
+};
+
+const lessonMarketCycle: Lesson = {
+  id: 'lesson-market-cycle',
+  number: 42,
+  title: 'Four seasons of a market',
+  stage: 'Dips, bounces and cycles',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'One chart, four moods',
+      chart: BTC_CYCLE_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'This is Bitcoin, day by day, from July to December 2026, with no marks on it. First it is quiet. Then it climbs. Then it goes flat near the top. Then it drops, and keeps dropping. One chart, four moods. If you had to give each part a name, what would you call it?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekCycle',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'The four parts a market often moves through',
+        'How a base turns into a climb',
+        'How a stall turns into a fall, and why a pause can look the same',
+        'Why the names come late, and no part has a fixed length',
+      ],
+    },
+    {
+      title: 'A map in four parts',
+      art: 'cycleLoop',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'After a fall, price often goes sideways (Lesson 31). Bitcoin did, from 5 July to 18 August 2026: 45 days between 61,308.80 and 66,968.50, after a fall of about 29% (the 10 May close to the 30 June close). Call this a base. A base, a climb, a stall and a fall make one [[market cycle|market-cycle]]. Charts call a base [[accumulation|accumulation]]. That name guesses that buyers are quietly collecting, which a chart cannot show.',
+    },
+    {
+      title: 'Think of it as seasons',
+      art: 'seasons',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'A map is easier to keep with a picture.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as the four seasons. A quiet winter is the base. Spring is the climb. A long summer is the stall. Autumn is the price fall. It stops matching here: seasons follow a calendar, and a market follows no clock. A part can run long, be skipped, or stop halfway.',
+      },
+    },
+    {
+      title: 'What comes after a base?',
+      quiz: {
+        question: 'In the four-part map, which part comes right after a base?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: ['A fall', 'A stall', 'A climb', 'Another base'],
+        correct: 2,
+        explain:
+          'The map runs base, climb, stall, fall. A stall comes after a climb, and a fall after a stall. Real markets can skip a part, so this is the usual order, not a promise.',
+      },
+    },
+    {
+      title: 'Leaving the base upward',
+      chart: BTC_CYCLE_CLIMB_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'A climb starts when price closes above the top of the base. From Lesson 39, that is a [[breakout|breakout]]. The base’s top was 66,968.50. The first close above it came on 19 August: 69,338.40. The highs mostly stepped up (Lesson 31). Dips came on the way, like 6.4% from 28 August to 2 September, whose closes held above the 23 August swing low (a pullback, Lesson 41). Charts call a climb [[markup|markup]].',
+    },
+    {
+      title: 'Math: how far it climbed',
+      chart: BTC_CYCLE_SUMS_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Here is the climb in numbers. Bitcoin closed at 64,726.00 on 18 August, the last day of the base. Its highest close of the climb came on 21 September: 86,616.30.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Rise', sum: '86,616.30 − 64,726.00 = 21,890.30' },
+          { label: 'Divide by the start', sum: '21,890.30 ÷ 64,726.00 ≈ 0.3382' },
+          { label: 'As a percent', sum: '0.3382 × 100 ≈ 33.8' },
+        ],
+        answer: 'From the 18 August close to the 21 September close, Bitcoin rose about **34%**.',
+      },
+    },
+    {
+      title: 'A stall after a climb',
+      chart: BTC_CYCLE_STALL_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'After a climb, price can drift sideways: a stall. Bitcoin’s began on 22 September and lasted 37 days. No day went higher than 21 September’s 87,401.90. The highs sagged, from 87,285.70 on 23 September to 84,906.10 on 21 October. Lows on 8, 15 and 24 October, down to 79,217.90, made the floor (Lesson 37). A stall that breaks upward was only a pause. Charts call a stall [[distribution|distribution]]: a guess that sellers are quietly unloading, which a chart cannot show.',
+    },
+    {
+      title: 'A stall, or only a pause?',
+      quiz: {
+        question:
+          'SunCoin (made up) climbed from 40.00 to 60.00 over six weeks. It has moved sideways for five weeks, between 56.00 and 60.00, with no close beyond either edge. What is the honest label today?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'A stall or a pause: only the break will tell',
+          'A stall, so a fall is coming',
+          'A pause, so the climb will resume',
+          'A base, because it is sideways',
+        ],
+        correct: 0,
+        explain:
+          'A stall and a pause look the same inside the sideways stretch. A close above 60.00 would be a breakout, and a close under 56.00 a breakdown (both from Lesson 39). Until one comes, a label is a guess. A base follows a fall, and this stretch follows a climb.',
+      },
+    },
+    {
+      title: 'Leaving the stall downward',
+      chart: BTC_CYCLE_FALL_2026,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'A fall starts when price closes under the stall’s floor. From Lesson 39, that is a breakdown. The floor was 79,217.90, and the close on 29 October was 77,984.20. The swing highs then stepped down, each under the one before (Lesson 31). On 20 December the close was 46,444.30, about 40% under the 29 October close, and the fall may not be over. Charts call a fall [[markdown|markdown]]. Seeing it clearly now is [[hindsight|hindsight]], from Lesson 15.',
+    },
+    {
+      title: 'Match: look to part',
+      quiz: {
+        format: 'match',
+        question: 'Match each part to what it looks like.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        pairs: [
+          { term: 'Base', meaning: 'Sideways after a fall' },
+          {
+            term: 'Climb',
+            meaning: 'Highs mostly stepping up after leaving a base',
+          },
+          { term: 'Stall', meaning: 'Sideways after a climb' },
+          { term: 'Fall', meaning: 'Highs stepping down after leaving a stall' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Two parts are sideways, and what came before tells them apart: a fall before a base, a climb before a stall. The other two are the stepping parts: mostly up after a base, down after a stall.',
+      },
+    },
+    {
+      title: 'How busy was each part?',
+      art: 'phaseBars',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'From Lesson 36: volume is how much traded in a candle. Take each part’s middle day, with as many busier days as quieter ones. On Bybit it traded 6,938 Bitcoin in the base, 7,236 in the climb, 7,308 in the stall and 14,490 in the fall: about twice the stall. A lower price buys more coins for the same money, so in money the gap is smaller, about 1.4 times. One chart, one exchange: no rule.',
+    },
+    {
+      title: 'Not on a calendar',
+      art: 'cycleLengths',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A cycle has no clock. These four parts lasted 45, 34, 37 and 53 days so far. Real markets skip parts, repeat them or stop halfway. Even inside the climb, a close of 75,645.00 on 15 September fell under the 11 September low, 76,000.00, a sign of a broken staircase (Lesson 31). Six days later came the climb’s top. The labels are drawn afterwards: a map describes what price did, it cannot promise what comes next (Lesson 29).',
+    },
+    {
+      title: 'What can you check to name a part?',
+      quiz: {
+        format: 'pick',
+        question:
+          'You want to name the part a chart is in. Which three things can you check on the chart? Pick three.',
+        presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+        tiles: [
+          { label: 'Where price came from', icon: 'road', right: true },
+          { label: 'Sideways, or stepping up or down', icon: 'calendar', right: true },
+          { label: 'Where the last swing low sits', icon: 'pin', right: true },
+          { label: 'What big players are doing', icon: 'eye', right: false },
+          { label: 'Today’s news', icon: 'note', right: false },
+          { label: 'The colour of the last candle', icon: 'vote', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A name rests on what the chart shows: the move before, the shape of its highs and lows, and the last swing low. What big players are doing cannot be seen on a chart, today’s news is not a shape, and one candle’s colour says one day.',
+      },
+    },
+  ],
+  // Your call, after the last card: a quiet stretch at the top
+  momentAfter: 13,
+  moment: {
+    context:
+      'Zoe holds some coins that climbed for weeks. For a month price has gone sideways. A friend says, “This is the top. Sell everything now.”',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Sells everything now, because a quiet top always ends in a fall',
+      'Keeps her plan: a stop-loss under the floor (Lesson 28), and decides when price closes beyond the edge',
+      'Buys more, because it is quiet',
+    ],
+    correct: 1,
+    explain:
+      'A sideways stretch after a climb can be a stall or a pause, so the friend is guessing. A stop under the floor limits the damage if a fall starts, and waiting for a close beyond the edge lets the chart answer. Quiet is not a signal to buy.',
+  },
+  checks: [],
+  notePrompt:
+    'Open a chart you know. Which part does it look like it is in, and what would change your mind?',
+  canDo: [],
+  recap: {
+    title: 'A map of four parts',
+    points: [
+      { text: 'A market often moves from a base, to a climb, to a stall, to a fall.' },
+      {
+        text: 'A climb starts at the first close above the base; a fall at the first close under the stall’s floor.',
+      },
+      { text: 'A sideways stretch after a climb is a stall or a pause until it breaks.' },
+      { text: 'The names come after the fact, and each part lasts as long as it lasts.' },
+    ],
+    highlight: {
+      text: 'You can now name the four parts of a cycle and say what starts a climb and a fall. Next up: Lesson 43, which way you lean when the chart is not sure.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 43 — Which way do you lean? (chapter 12, 2026-12-21) ──────────────────────────────────────
+// Fact-checked text note 162 (outline notes 147). Owns `bias`. The neutral-first rule is ours, and said so:
+// "traders use other rules". Real scenes: Bybit spot daily candles (BTCUSDT, UTC days, fetched 2026-12-21; the open
+// 21 Dec candle left out). 1 Oct 2024: close 60,812.41 under the 26 Sep swing low 62,676.36 (1,863.95, 0.0297,
+// 2.97%), volume 1.69 times its five days before; the first close back over the low 6 Oct, a lower low 3 Oct and
+// a lower high 7 Oct (a down pair by 9 Oct), then a close at 67,071.48 on 15 Oct over the old high 66,586.26.
+// 16 Nov 2021: close 60,104.47 under 62,304.06 (2,199.59, 0.0353, 3.53%), volume 2.80 times; a lower high on
+// 15 Nov 66,293.41, a lower low on 19 Nov 55,637.60; no close over 62,304.06 until 28 Feb 2024 (62,424.12). Our
+// count (BTC, SOL, LINK daily, to 20 Dec 2026): 32 first closes under the last of three rising swing highs and
+// lows; 14 closed 5% higher first and 18 lower within 30 days; with the last two, 37 and 35 of 73. The falling
+// line: highs 5 Oct 86,996.90 and 21 Oct 84,906.10, 130.68 a day; 2 Oct 0.15% and 12 Oct 2.0% under it; no
+// high on or over it from 22 Oct to 20 Dec. The draw card's two points are highs, so it is `straight`. The practice
+// tour `draw-trend-line` does not exist yet: no Try it card (practice tour pending).
+
+const BTC_FALSE_2024: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2024-10-25',
+  bars: 51,
+  markers: [
+    { date: '2024-10-01', text: 'Close 60,812.41', position: 'below' },
+    { date: '2024-10-15', text: 'Close 67,071.48', position: 'above' },
+  ],
+  planLine: { price: 62_676.36, label: 'Last swing low, 26 Sep' },
+  label:
+    'Bitcoin spot daily candles from 5 September to 25 October 2024: a climb to 27 September, a close under the last swing low on 1 October, a dip to early October, then a new high in mid-October.',
+  fallback: 'swings',
+};
+
+const BTC_FALSE_FROZEN_2024: ChartScene = {
+  ...BTC_FALSE_2024,
+  markers: [],
+  freezeAt: '2024-10-01',
+  label:
+    'Bitcoin spot daily candles from 5 September to 1 October 2024, with a line at the last swing low, 62,676.36: swing highs and lows rising through September, then a close at 60,812.41 under the line.',
+};
+
+const BTC_REAL_2021: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2021-12-31',
+  bars: 61,
+  markers: [
+    { date: '2021-11-16', text: 'Close 60,104.47', position: 'above' },
+    { date: '2021-11-19', text: 'Low 55,637.60', position: 'below' },
+  ],
+  planLine: { price: 62_304.06, label: 'Last swing low, 12 Nov' },
+  label:
+    'Bitcoin spot daily candles from 1 November to 31 December 2021: a climb to 10 November, a close under the last swing low on 16 November, then lower highs and lower lows.',
+  fallback: 'swings',
+};
+
+const BTC_DOWNLINE_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-11-04',
+  bars: 38,
+  markers: [],
+  label:
+    'Bitcoin spot daily candles from 28 September to 4 November 2026, a slow fall with lower tops.',
+  fallback: 'downLine',
+};
+
+const lessonLean: Lesson = {
+  id: 'lesson-lean',
+  number: 43,
+  title: 'Which way do you lean?',
+  stage: 'Dips, bounces and cycles',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Same chart, two answers',
+      chart: BTC_FALSE_FROZEN_2024,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Bitcoin, daily candles, 1 October 2024. In September the last three swing highs and the last three swing lows each stepped up. Today closed at 60,812.41, under the last swing low (Lesson 31), 62,676.36. Lena looks at the month and says “up”. Zoe looks at today’s close and says “down”. Same chart, two answers. Who is right?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekLean',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What a lean is, and why it is not a forecast',
+        'How swing points set it: up, down or neutral',
+        'The flip price: where you change your mind',
+        'What a line over the highs can and cannot do',
+      ],
+    },
+    {
+      title: 'A lean, not a forecast',
+      art: 'leanBend',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 31, the swing points draw a staircase. Your lean (traders call it [[bias|bias]]) is the way you look at a chart while that staircase holds: up, down or neutral, which means no lean. It is a way of looking, not a forecast. It comes with one price, your flip price: the price that proves you wrong (Lesson 28). Close beyond it, and you change your mind.',
+    },
+    {
+      title: 'A bend in the road',
+      art: 'leanBend',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'You keep a lean while the staircase holds, and let it go when it does not.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as leaning into a bend in the road. You lean while the road curves and sit up when it straightens. Where it stops matching: a rider feels the road ahead, but a trader sees only candles already drawn. So the price that makes you sit up is chosen in advance.',
+      },
+    },
+    {
+      title: 'Name the lean',
+      quiz: {
+        question:
+          'SunCoin (a made-up coin) has swing highs of 50, 52 and 54, and swing lows of 44, 46 and 48. Which lean fits?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        options: ['Down', 'Up', 'Neutral', 'The chart cannot say'],
+        correct: 1,
+        explain:
+          'Each swing high and each swing low is above the one before: that is the uptrend of Lesson 31, so the lean is up. Down would need lower highs and lower lows, such as highs of 54, 52 and 50 with lows of 48, 46 and 44. Neutral is for mixed or level swing points.',
+      },
+    },
+    {
+      title: 'Three leans, and the step between',
+      art: 'flipSteps',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Three leans, from Lesson 31. Up: higher highs and lows. Down: lower highs and lows. Neutral: mixed or level swing points, like a base or stall (Lesson 42). Neutral is not a sell: a held coin keeps its plan and stop. Our rule: in a climb, a first close under the last swing low turns the lean neutral, not down; down needs a lower high and a lower low too. In a fall, the mirror. Traders use other rules.',
+    },
+    {
+      title: 'A false alarm',
+      chart: BTC_FALSE_2024,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Back to 1 October 2024. The close was 2.97% under the last swing low, on loud volume (Lesson 36). Like Lesson 39’s false breakout, only slower: the first close back over the low came on 6 October. By 9 October a lower low and a lower high made Lesson 31’s down pair. Yet on 15 October a close, 67,071.48, topped the old high. Neutral stayed open to both. A rule can be wrong.',
+    },
+    {
+      title: 'Name the lean after a close',
+      quiz: {
+        question:
+          'SunCoin (made up) has swing highs of 50, 52 and 54, and swing lows of 44, 46 and 48. Today closes at 47.50. Which lean fits now?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: ['Up', 'Down', 'Neutral', 'The chart cannot say'],
+        correct: 2,
+        explain:
+          'A first close under the last swing low, 48, turns a climb neutral. It is not down yet: down needs a lower high and a lower low as well. Up is no longer safe, because the staircase just stepped down. The rule does give an answer: neutral.',
+      },
+    },
+    {
+      title: 'A real one',
+      chart: BTC_REAL_2021,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Now 16 November 2021, the same set-up: swing highs and lows stepping up, then a close, 60,104.47, under the last swing low, 62,304.06. Volume was loud too, so volume did not settle it. By 21 November a lower high (15 November) and a lower low (19 November) stood. No day closed above 62,304.06 until 28 February 2024. On the day, nobody knew: that is [[hindsight|hindsight]] (Lesson 15).',
+    },
+    {
+      title: 'Math: how far under',
+      chart: BTC_REAL_2021,
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Let’s do the math. The same sum on both closes. How far under its last swing low did each one fall?',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: '2021 gap', sum: '62,304.06 − 60,104.47 = 2,199.59' },
+          { label: '2021 share', sum: '2,199.59 ÷ 62,304.06 ≈ 0.0353' },
+          { label: '2021 percent', sum: '0.0353 × 100 ≈ 3.53' },
+          { label: '2024 gap', sum: '62,676.36 − 60,812.41 = 1,863.95' },
+          { label: '2024 share', sum: '1,863.95 ÷ 62,676.36 ≈ 0.0297' },
+          { label: '2024 percent', sum: '0.0297 × 100 ≈ 2.97' },
+        ],
+        answer:
+          'The 2021 break was **3.53%** under its low, the 2024 false alarm **2.97%**. Size alone did not tell them apart.',
+      },
+    },
+    {
+      title: 'Same rule, two endings',
+      quiz: {
+        question: 'What did our rule ask for on 1 October 2024, and on 16 November 2021?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'Neutral both times',
+          'Down both times',
+          'Up in 2024, down in 2021',
+          'Nothing, because both closes were too small to count',
+        ],
+        correct: 0,
+        explain:
+          'Both days were a first close under the last swing low in a climb, so the rule said neutral both times. In 2024 price made a new top within two weeks. In 2021 it went on to a lower high and a lower low. The rule did not pick the winner. It kept you from guessing, and the flip price covers the rest.',
+      },
+    },
+    {
+      title: 'We counted',
+      art: 'countBarsLean',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'We counted, in daily candles of BTC, SOL and LINK since 2021. 32 times the last three swing highs and swing lows were each rising, then a first close under the last swing low. Within 30 days, 14 closed 5% above that close first, and 18 closed 5% below it first. Counting only the last two highs and lows, it was 37 and 35 of 73, and one stayed undecided. Close to half and half. Too few to say more.',
+    },
+    {
+      title: 'A downtrend line',
+      art: 'downLine',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'A line over the highs is one more clue for a fall, never the lean itself. From Lesson 32: join two swing highs with a straight line and push it forward. Bitcoin’s swing highs of 5 October (86,996.90) and 21 October (84,906.10) give a line that slopes down, a ceiling (Lessons 37 and 40). A close above it would be a first sign the fall is tiring, not proof. The Trend Line tool in the left toolbar draws one.',
+    },
+    {
+      title: 'Draw it',
+      quiz: {
+        format: 'draw',
+        chart: BTC_DOWNLINE_2026,
+        presenter: { who: 'tock', mood: 'curious', pose: 'point' },
+        draw: {
+          buy: { date: '2026-10-05', price: 86_996.9, label: 'First high' },
+          sell: { date: '2026-10-21', price: 84_906.1, label: 'Second high' },
+          hint: 'Start at the top of the 5 October candle and end at the top of the 21 October candle. Then keep going in the same direction.',
+          straight: 'high',
+        },
+        question:
+          'Here is Bitcoin for five weeks. A swing high is a turning point where price stops rising. Draw one straight line from the high of 5 October 2026 through the high of 21 October.',
+        options: [],
+        correct: 0,
+        explain:
+          'The line falls about 130.68 a day (86,996.90 − 84,906.10 = 2,090.80 over 16 days). A third high backs it up: on 2 October the high was only 0.15% under the line, as the line runs back. The 12 October high sat 2.0% under it, so a line over highs need not touch every top. Hindsight (Lesson 15): from 22 October to 20 December no day’s high reached the line. A line is a guide, never a forecast.',
+      },
+    },
+    {
+      title: 'What changes a lean?',
+      quiz: {
+        format: 'pick',
+        question: 'Which three things can change your lean? Pick three.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        tiles: [
+          { label: 'One loud candle on its own', icon: 'lightning', right: false },
+          { label: 'A close under the last swing low', icon: 'pin', right: true },
+          { label: 'A friend’s post', icon: 'people', right: false },
+          { label: 'A lower high and a lower low', icon: 'road', right: true },
+          { label: 'A green day', icon: 'eye', right: false },
+          { label: 'A close above the last lower high in a fall', icon: 'calendar', right: true },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The three right tiles are the rule’s own steps: a close under the last swing low turns a climb neutral, a lower high and a lower low turn neutral into down, and a close above the last lower high turns a fall neutral. A loud candle, a post and a colour are not swing points, so they leave the lean where it was.',
+      },
+    },
+  ],
+  // Your call, after the last card: one close under the flip price
+  momentAfter: 14,
+  moment: {
+    context:
+      'You hold a coin you bought in a climb. Your plan: the flip price is the last swing low, 48.00 (SunCoin, made up), and your stop sits lower, at 46.00. Today closes at 47.50. A friend texts: “It is turning down. Sell it all and short it!”',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Sell everything and short it at once',
+      'Go neutral: 47.50 closed under your flip price, 48.00, so hold on the plan, stop at 46.00, add nothing, and look again as the next candles close',
+      'Ignore it: one close under a low means nothing',
+      'Buy more, because the price is lower now',
+    ],
+    correct: 1,
+    explain:
+      'A first close under the last swing low is the step from up to neutral, not to down: down needs a lower high and a lower low as well. Our count says a first break is close to half and half, so selling and shorting treats it as proof. Ignoring it wastes the sign. Buying more doubles a bet the chart has just questioned. The plan (Lesson 28) already says where the loss ends, 46.00; you look again.',
+  },
+  checks: [],
+  notePrompt:
+    'Open any daily chart on the Dashboard. Write its last swing high and swing low, your lean (up, down or neutral) and the flip price that would change it.',
+  canDo: [],
+  recap: {
+    title: 'A lean with a flip price',
+    points: [
+      { text: 'A lean is a way of looking, not a forecast.' },
+      {
+        text: 'Swing points set it: a first close under the last swing low in a climb means neutral. Down needs a lower high and a lower low.',
+      },
+      { text: 'Set the flip price first. A rule can be wrong, so the plan is for that.' },
+      { text: 'A line over the highs helps a little and decides nothing.' },
+    ],
+    highlight: {
+      text: 'You can now name your lean from the swing points, and say what would change it. Next up: Lesson 44.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 44 — Three charts, one read (chapter 12, 2026-12-21) ──────────────────────────────────────
+// Fact-checked text note 163 (outline notes 147). A practice lesson: no new term, no new rule. Three real cases
+// from Bybit spot daily candles (UTC days, fetched 2026-12-21; the open 21 Dec candle left out), each a frozen
+// chart, one question and a hindsight reveal. Every figure recomputed 2026-12-21.
+// Case 1, LINKUSDT 21 Sep to 5 Dec 2026 (76 bars), frozen 19 Nov: swing highs 15.77 (29 Sep), 13.51, 12.81, 12.01,
+// 11.80, 9.41 (17 Nov); lows 13.20 (2 Oct) down to 8.58 (14 Nov) with one higher low, 10.50 (5 Nov, over 10.27).
+// After: 21 Nov low 7.97, 15.77 − 7.97 = 7.80, 0.4946, about 49%; 5 Dec low 6.87.
+// Case 2, SOLUSDT 1 Sep to 21 Nov 2025 (82 bars), frozen 2 Oct: swing low 230.15 (15 Sep), top 253.49 (18 Sep),
+// 22 Sep close 220.38, low 190.83 (26 Sep), 2 Oct high 235.00 and close 234.74 (18.75 under the top); 235.00 −
+// 190.83 = 44.17, 0.2315, 23%. After: 6 Oct high 237.81 and close 232.39 (Lesson 18), 10 Oct low 157.00 (close
+// 187.87; 80.81, 0.3398, 34%), 21 Nov low 121.63; no close over 253.49 from 3 Oct to 20 Dec 2026 (highest 232.82).
+// Case 3, LINKUSDT 1 Jul to 31 Aug 2026 (62 bars), frozen 31 Jul: lows 7.795, 8.007, 8.265, highs 8.630, 8.758,
+// 8.914; 31 Jul close 8.173, 0.092 (1.11%) under 8.265, relative volume 0.97 (0.969). After: lower high 30 Jul
+// 8.531, lower low 1 Aug 7.89 (a down pair by 3 Aug), 22 Aug high 12.61: 12.61 − 8.17 = 4.44, 0.5435, 54%.
+// No cause is named for any move. The draft's "phase" is the built lessons' "part" (Lesson 42).
+
+const LINK_FALL_2026: ChartScene = {
+  symbol: 'LINKUSDT',
+  category: 'spot',
+  end: '2026-12-05',
+  bars: 76,
+  markers: [
+    { date: '2026-09-29', text: 'High 15.77', position: 'above' },
+    { date: '2026-11-21', text: '7.97', position: 'below' },
+    { date: '2026-12-05', text: '6.87', position: 'below' },
+  ],
+  label:
+    'Chainlink spot daily candles from 21 September to 5 December 2026: highs and lows step down from 15.77 on 29 September to 9.41 on 17 November, then a low of 7.97 on 21 November and 6.87 on 5 December.',
+  fallback: 'downLine',
+};
+
+const LINK_FALL_FROZEN_2026: ChartScene = {
+  ...LINK_FALL_2026,
+  markers: [
+    { date: '2026-09-29', text: 'High 15.77', position: 'above' },
+    { date: '2026-11-05', text: 'Higher low 10.50', position: 'below' },
+    { date: '2026-11-17', text: 'High 9.41', position: 'above' },
+  ],
+  freezeAt: '2026-11-19',
+  label:
+    'Chainlink spot daily candles from 21 September to 19 November 2026: highs and lows step down from 15.77 on 29 September to 9.41 on 17 November, with one higher low, 10.50, on 5 November.',
+};
+
+const SOL_BOUNCE_2025: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2025-11-21',
+  bars: 82,
+  markers: [
+    { date: '2025-10-06', text: 'High 237.81', position: 'above' },
+    { date: '2025-10-10', text: 'Low 157.00', position: 'below' },
+    { date: '2025-11-21', text: 'Low 121.63', position: 'below' },
+  ],
+  planLine: { price: 253.49, label: 'Top of the climb' },
+  label:
+    'Solana spot daily candles from 1 September to 21 November 2025: a climb to 253.49 on 18 September, a close under the last swing low on 22 September, a bounce from 190.83 to 235.00 by 2 October, then a fall to 157.00 on 10 October and 121.63 on 21 November.',
+  fallback: 'dipOrTurn',
+};
+
+const SOL_BOUNCE_FROZEN_2025: ChartScene = {
+  ...SOL_BOUNCE_2025,
+  markers: [
+    { date: '2025-09-15', text: '230.15', position: 'below' },
+    { date: '2025-09-26', text: 'Low 190.83', position: 'below' },
+    { date: '2025-10-02', text: 'Close 234.74', position: 'above' },
+  ],
+  freezeAt: '2025-10-02',
+  label:
+    'Solana spot daily candles from 1 September to 2 October 2025, with a line at the top of the climb, 253.49: a close at 220.38 under the last swing low on 22 September, a low of 190.83, then a bounce to a close of 234.74.',
+};
+
+const LINK_FALSE_2026: ChartScene = {
+  symbol: 'LINKUSDT',
+  category: 'spot',
+  end: '2026-08-31',
+  bars: 62,
+  markers: [
+    { date: '2026-07-31', text: 'Close 8.173', position: 'above' },
+    { date: '2026-08-01', text: 'Low 7.89', position: 'below' },
+    { date: '2026-08-22', text: 'High 12.61', position: 'above' },
+  ],
+  planLine: { price: 8.265, label: 'Swing low, 25 Jul' },
+  label:
+    'Chainlink spot daily candles from 1 July to 31 August 2026: highs and lows stepping up to 31 July, a close just under the last swing low that day, a lower low on 1 August, then a high of 12.61 on 22 August.',
+  fallback: 'zigzag',
+};
+
+const LINK_FALSE_FROZEN_2026: ChartScene = {
+  ...LINK_FALSE_2026,
+  markers: LINK_FALSE_2026.markers.slice(0, 1),
+  freezeAt: '2026-07-31',
+  label:
+    'Chainlink spot daily candles from 1 July to 31 July 2026, with a line at the last swing low, 8.265: highs and lows stepping up, then a close at 8.173 just under the line.',
+};
+
+const lessonThreeCharts: Lesson = {
+  id: 'lesson-three-charts',
+  number: 44,
+  title: 'Three charts, one read',
+  stage: 'Dips, bounces and cycles',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Three charts, no labels',
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'Zoe lays three real daily charts on the table. No hints, no news, no advice, only candles. She has a way to read each one, in the same order, before she decides anything. Today you read three, one at a time. Look first, then decide. What do you see?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekFullRead',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'How to read three real charts with one routine',
+        'How to name the part from where price came from',
+        'How to tell a dip or a bounce from a turn',
+        'How to state your lean, and plan for being wrong',
+      ],
+    },
+    {
+      title: 'The read, three questions longer',
+      art: 'addedThree',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Lesson 32’s five steps stay: the clock, the last swing points, the direction and its line, the price that proves you wrong, a sign first. After step 3, add three questions. Which part is it in (Lesson 42)? Is the latest move a dip or a turn (Lesson 41)? What is my lean (Lesson 43), changing only when swing points do? Step 4’s price is your flip price. A rule can fail, so the plan comes first.',
+    },
+    {
+      title: 'Case 1: which part?',
+      chart: LINK_FALL_FROZEN_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Case 1. LINK, daily candles, up to 19 November 2026. The swing highs (Lesson 31) stepped down from 15.77 on 29 September: 13.51, 12.81, 12.01, 11.80, then 9.41. The swing lows stepped down too, from 13.20 to 8.58, with one higher low on 5 November, 10.50. Look at where price came from, and at the highs and lows.',
+    },
+    {
+      title: 'Name the part',
+      quiz: {
+        question:
+          'Lesson 42 named four parts: a base, a climb, a stall and a fall. Which one is LINK in on 19 November?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: ['A base', 'A climb', 'A stall', 'A fall'],
+        correct: 3,
+        explain:
+          'A fall. Every swing high since 29 September was lower than the one before, from 15.77 down to 9.41, and the lows stepped down from 13.20 to 8.58. The one higher low, on 5 November, does not make a base: a base is a sideways stretch after a fall, and here the highs kept stepping down. A climb needs rising highs, and a stall is a sideways stretch after a climb.',
+      },
+    },
+    {
+      title: 'Case 1: what came next',
+      chart: LINK_FALL_2026,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Nobody saw this on 19 November: that is [[hindsight|hindsight]], from Lesson 15. On 21 November LINK’s low was 7.97, about 49% under the 15.77 high of 29 September. On 5 December its low was 6.87. The chart named the part on the day; it did not say where the fall would end. We name no cause.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Drop in price', sum: '15.77 − 7.97 = 7.80' },
+          { label: 'Share of the high', sum: '7.80 ÷ 15.77 ≈ 0.4946' },
+          { label: 'As a percent', sum: '0.4946 × 100 ≈ 49.46' },
+        ],
+        answer: 'The low of 21 November was about **49%** under the high of 29 September.',
+      },
+    },
+    {
+      title: 'Case 2: a 23% bounce',
+      chart: SOL_BOUNCE_FROZEN_2025,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Case 2. SOL, daily candles, up to 2 October 2025. Highs and lows rose to a top of 253.49 on 18 September. On 22 September it closed at 220.38, under the last swing low, 230.15. It sank to a low of 190.83, a lower low, then rose to a high of 235.00. On 2 October it closed at 234.74, back over 230.15 and 18.75 under the top. The lower low made 190.83 the last swing low.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Rise from the low', sum: '235.00 − 190.83 = 44.17' },
+          { label: 'Share of the low', sum: '44.17 ÷ 190.83 ≈ 0.2315' },
+          { label: 'As a percent', sum: '0.2315 × 100 ≈ 23.15' },
+        ],
+        answer: 'The bounce from the low to the high of 2 October was about **23%**.',
+      },
+    },
+    {
+      title: 'Bounce or turn?',
+      quiz: {
+        question:
+          'It is the evening of 2 October 2025. SOL has bounced about 23% from its low. What does the chart say?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'A turn up: it is already 23% off the low',
+          'A bounce, not yet a turn: the highs have not risen again',
+          'A turn up: it closed back over 230.15',
+        ],
+        correct: 1,
+        explain:
+          'The last swing high is still 253.49 (Lesson 31), and the last swing low is now 190.83, lower than before. Lesson 32’s sign is a close above the last top that held price down, and none has come. 23% is a size, and the last swing point decides, not the size (Lesson 41). 230.15 stopped being the line to watch when the lower low formed. Nothing here says the bounce will fail; it says a turn is not confirmed.',
+      },
+    },
+    {
+      title: 'Case 2: what came next',
+      chart: SOL_BOUNCE_2025,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'What came next. On 6 October SOL’s high was 237.81, lower than the top of 253.49, and it closed at 232.39. On 10 October a wick took the low to 157.00; the day closed at 187.87. On 21 November the low was 121.63. From 3 October 2025 to 20 December 2026 SOL did not close above 253.49. We name no cause.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Drop in price', sum: '237.81 − 157.00 = 80.81' },
+          { label: 'Share of the high', sum: '80.81 ÷ 237.81 ≈ 0.3398' },
+          { label: 'As a percent', sum: '0.3398 × 100 ≈ 33.98' },
+        ],
+        answer: 'From the 6 October high to the 10 October wick low, SOL fell about **34%**.',
+      },
+    },
+    {
+      title: 'Case 3: a thin break',
+      chart: LINK_FALSE_FROZEN_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Case 3. LINK, daily candles, up to 31 July 2026. For weeks the highs and lows had stepped up: lows 7.795, 8.007, 8.265, highs 8.630, 8.758, 8.914. Today closed at 8.173, 0.092 (about 1.1%) under the last swing low, 8.265. Its [[relative volume|relative-volume]] (Lesson 36) was 0.97: about usual, no crowd. A close under a low is a warning. This one is thin.',
+    },
+    {
+      title: 'What does your lean say?',
+      quiz: {
+        question: 'Lesson 43’s rule, on the evening of 31 July 2026. What is your lean on LINK?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'Neutral: the climb is on hold, look again',
+          'Up: a thin break is nothing',
+          'Down: it closed under the swing low',
+        ],
+        correct: 0,
+        explain:
+          'A first close under the last swing low in a climb turns an up lean neutral (Lesson 43). Down needs Lesson 31’s pair, a lower high and a lower low, and on 31 July neither was known yet: a swing point is known only after later candles, and the highs and lows had stepped up until today. Up does not fit either, since the staircase broke once, even by a little. Neutral commits you to nothing: look again tomorrow, and keep your plan.',
+      },
+    },
+    {
+      title: 'Case 3: what came next',
+      chart: LINK_FALSE_2026,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'What came next. By 3 August Lesson 31’s down pair was known, since a swing point shows only after later candles: a lower high (30 July, 8.531 under 8.914) and a lower low (1 August, 7.89). A rule that said down then would have been wrong: on 22 August LINK’s high was 12.61, about 54% over the 31 July close. We name no cause. A rule can be wrong, and a plan is for that.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Rise in price', sum: '12.61 − 8.17 = 4.44' },
+          { label: 'Share of the close', sum: '4.44 ÷ 8.17 ≈ 0.5435' },
+          { label: 'As a percent', sum: '0.5435 × 100 ≈ 54.35' },
+        ],
+        answer: 'The 22 August high was about **54%** over the 31 July close.',
+      },
+    },
+    {
+      title: 'The questions this chapter added',
+      quiz: {
+        format: 'pick',
+        question: 'Which three questions did this chapter add to the read? Pick three.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        tiles: [
+          { label: 'How many people posted?', icon: 'people', right: false },
+          { label: 'Which part is it in?', icon: 'road', right: true },
+          { label: 'What does a big player hold?', icon: 'coins', right: false },
+          { label: 'Is it a dip or a turn?', icon: 'eye', right: true },
+          { label: 'What colour is the last candle?', icon: 'image', right: false },
+          { label: 'What is my lean?', icon: 'pin', right: true },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The right three can be answered from the chart: where price came from (which part), where the last swing point sits (dip or turn), and which way the swing points lean. How many people posted and what a big player holds are not on the chart, and one candle’s colour names no part.',
+      },
+    },
+  ],
+  // Your call, after case 2's quiz and before its reveal: the evening of 2 October 2025
+  momentAfter: 7,
+  moment: {
+    context:
+      'It is the evening of 2 October 2025. Zoe holds no SOL, and sees only the chart up to that day. A friend texts: “The low is in. Load up!” Another says: “It broke once. Short it now!”',
+    question: 'What does Zoe do?',
+    chart: SOL_BOUNCE_FROZEN_2025,
+    presenter: { who: 'tock', mood: 'thinking' },
+    options: [
+      'Buys now with no stop: it is only a bounce',
+      'Shorts now: it broke once, so it must fall',
+      'Stays neutral, writes the plan first, and acts only on a sign',
+      'Buys half now and half lower, and decides the stop later',
+    ],
+    correct: 2,
+    explain:
+      'Her lean on 2 October is neutral (Lesson 43). A lower low has come (190.83 under 230.15) but no lower high yet, so Lesson 31’s down pair is incomplete, and no higher high has come either. A friend’s certainty, in either direction, is a feeling, not a price (Lesson 32). A sign can be written in advance: a higher low and a close above 253.49 lean her up again; a lower high would lean her down. The next card shows what came next; one case does not make it a rule.',
+  },
+  checks: [],
+  notePrompt:
+    'Open any daily chart. Write its part, whether the last move is a dip or a turn, your lean, and the price that would change it.',
+  canDo: [],
+  recap: {
+    title: 'One read, three questions longer',
+    points: [
+      { text: 'Name the part from where price came from.' },
+      { text: 'A bounce under the top of the climb is not a turn yet.' },
+      { text: 'A first close under a low means neutral, not down.' },
+      { text: 'A rule can be wrong: plan for it.' },
+    ],
+    highlight: {
+      text: 'You can now read a chart in one routine: the part, dip or turn, and your lean. Next up: the chapter checkpoint.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -11279,6 +12442,10 @@ export const LESSONS: readonly Lesson[] = [
   lessonLevelBands,
   lessonBreakouts,
   lessonLevelPlan,
+  lessonDipBounce,
+  lessonMarketCycle,
+  lessonLean,
+  lessonThreeCharts,
 ];
 
 export function getLesson(id: LessonId): Lesson {

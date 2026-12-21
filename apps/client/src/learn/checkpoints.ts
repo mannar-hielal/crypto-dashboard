@@ -22,6 +22,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch9',
   'checkpoint-ch10',
   'checkpoint-ch11',
+  'checkpoint-ch12',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -1531,6 +1532,128 @@ const checkpointCh11: Checkpoint = {
   ],
 };
 
+// Chapter 12's checkpoint (owner 2026-12-21, note 165 of the topic notes, fact checked against the
+// built Lessons 41 to 44): ten multiple-choice questions; pass at eight, as the others. Each question
+// stands alone, with made-up numbers.
+const checkpointCh12: Checkpoint = {
+  id: 'checkpoint-ch12',
+  title: 'Checkpoint: dips, bounces and cycles',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'A coin has been climbing, and its last swing low is 80.00. After a high of 100.00 it dips to 94.00 and turns up again, never closing under 80.00. What is the best name for that dip?',
+      options: ['A relief rally', 'A turn in the trend', 'A pullback', 'A false breakout'],
+      correct: 2,
+      explain:
+        'A dip inside a climb that stays above the last swing low is a pullback. A relief rally is a rise inside a fall, and a turn needs a close beyond the last swing low. A false breakout is a different thing: a break that closes back under the top.',
+      taughtIn: { kind: 'lesson', id: 'lesson-dip-bounce' },
+    },
+    {
+      question:
+        'After a big fall, a coin bounces 15% and stops under its last lower high. What is the fairest reading?',
+      options: [
+        'A bounce inside the fall: a turn is not shown yet',
+        'The fall is over, because 15% is a lot',
+        'A pullback, so a new climb has started',
+        'A sure sign that the fall will go on',
+      ],
+      correct: 0,
+      explain:
+        'The last swing point decides, not the size: a rise that stops under the last lower high is a relief rally. A close above that high would be a first sign of a change. A bounce is no all clear and no sure failure either: in our count about half of the big bounces fell again.',
+      taughtIn: { kind: 'lesson', id: 'lesson-dip-bounce' },
+    },
+    {
+      question:
+        'Made-up SunCoin climbs from 30.00 to 50.00, then dips to 44.00. What share of the climb did the dip give back?',
+      options: ['12%', '14%', '20%', '30%'],
+      correct: 3,
+      explain:
+        'The climb is 50.00 − 30.00 = 20.00 and the dip 50.00 − 44.00 = 6.00, so 6.00 ÷ 20.00 = 0.30, or 30%. 12% divides by the high, 14% by the dip’s low, and 20% by the start.',
+      taughtIn: { kind: 'lesson', id: 'lesson-dip-bounce' },
+    },
+    {
+      question:
+        'A coin fell for weeks, then moved sideways for six weeks. Today it closes above the top of that sideways stretch for the first time. By the four-part map, which part is likely starting?',
+      options: ['A fall', 'A climb', 'A stall', 'A base'],
+      correct: 1,
+      explain:
+        'Sideways after a fall is a base, and the first close above its top starts a climb. A stall follows a climb, and a fall follows a stall. It is the usual order, not a promise: real markets can skip a part.',
+      taughtIn: { kind: 'lesson', id: 'lesson-market-cycle' },
+    },
+    {
+      question:
+        'A coin climbed for weeks and has since moved sideways between two prices. What can the chart honestly say today?',
+      options: [
+        'It is a base, because it is sideways',
+        'It is a stall, so a fall will come',
+        'It is a pause, so the climb will resume',
+        'It is a stall or a pause, and only a close beyond an edge shows which',
+      ],
+      correct: 3,
+      explain:
+        'A stall and a pause look the same inside the sideways stretch, so until a close breaks an edge a label is a guess. A base follows a fall, and this stretch follows a climb.',
+      taughtIn: { kind: 'lesson', id: 'lesson-market-cycle' },
+    },
+    {
+      question:
+        'A coin’s last three swing highs are 90, 86 and 82, and its last three swing lows are 70, 66 and 62. Which lean fits?',
+      options: ['Down', 'Up', 'Neutral', 'The chart cannot say'],
+      correct: 0,
+      explain:
+        'Each swing high and each swing low is under the one before, a downtrend (Lesson 31), so the lean is down. Neutral is for mixed or level swing points. A lean is a way of looking, not a forecast.',
+      taughtIn: { kind: 'lesson', id: 'lesson-lean' },
+    },
+    {
+      question:
+        'You have been leaning up in a climb, and its last swing low is 46.00. Today it closes at 45.50. By the lesson’s rule, what is your lean now?',
+      options: ['Up', 'Down', 'Neutral, and look again', 'No lean can be named'],
+      correct: 2,
+      explain:
+        'A first close under the last swing low turns a climb neutral, not down: down needs a lower high and a lower low as well. Up no longer fits, because the staircase just stepped down.',
+      taughtIn: { kind: 'lesson', id: 'lesson-lean' },
+    },
+    {
+      question:
+        'Your flip price is 80.00 (made up). A day closes at 78.40. How far under the flip price is that close, as a share of 80.00?',
+      options: ['1.6%', '2%', '0.2%', '20%'],
+      correct: 1,
+      explain:
+        'The gap is 80.00 − 78.40 = 1.60, and 1.60 ÷ 80.00 = 0.02, or 2%. 1.6% reads the gap in price as a percent, and 0.2% and 20% slip the decimal point.',
+      taughtIn: { kind: 'lesson', id: 'lesson-lean' },
+    },
+    {
+      question: 'Lesson 44 adds three questions to the chart read. Which of these is one of them?',
+      options: [
+        'Who is buying right now?',
+        'Where will the price be in a week?',
+        'How green was the last candle?',
+        'Which part of the cycle is it in?',
+      ],
+      correct: 3,
+      explain:
+        'The three are the part (where price came from), dip or turn (the last swing point) and your lean. Who is buying, a price a week out and a candle’s colour are not on the chart, or say nothing about the swing points.',
+      taughtIn: { kind: 'lesson', id: 'lesson-three-charts' },
+    },
+    {
+      question:
+        'In a climb, a first close under the last swing low is followed two weeks later by a new high. What does that show?',
+      options: [
+        'A rule can give a false alarm, so the lean goes neutral first',
+        'Closes under a swing low never matter',
+        'The close was a data mistake',
+        'The lean should have been down at once',
+      ],
+      correct: 0,
+      explain:
+        'A rule can be wrong, so the plan is for that. Neutral first commits you to nothing, and the flip price says where you change your mind. A first break is close to half and half in our count, so neither “never” nor “down at once” fits.',
+      taughtIn: { kind: 'lesson', id: 'lesson-three-charts' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -1543,6 +1666,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh9,
   checkpointCh10,
   checkpointCh11,
+  checkpointCh12,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {
