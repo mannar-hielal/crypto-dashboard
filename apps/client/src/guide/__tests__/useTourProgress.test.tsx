@@ -413,6 +413,18 @@ describe('useTourProgress', () => {
       expect(sent.some((n: { name: string }) => n.name === 'tour_closed')).toBe(false);
     });
 
+    it('should report the close of a replay of a tour that had finished', async () => {
+      await loaded();
+      act(() => useTourStore.getState().start('name-your-price'));
+      // (the fill lands on a later step, not the first)
+      act(() => useTourStore.getState().next());
+      act(() => useTourStore.getState().finishWith('filled-at-once'));
+      act(() => useTourStore.getState().start('name-your-price'));
+      trackEvent.mockClear();
+      act(() => useTourStore.getState().close());
+      expect(names().filter((n: { name: string }) => n.name === 'tour_closed')).toHaveLength(1);
+    });
+
     it('should keep going when a report fails', async () => {
       await loaded();
       trackEvent.mockRejectedValue(new Error('offline'));

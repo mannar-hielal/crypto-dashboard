@@ -400,6 +400,8 @@ export function useTourProgress(): void {
             stepIdAt(activeId, prev.stepIndex, prev.wide)
         ) {
           // A new step, also when only the screen size changed it (a rotation mid-tour)
+          // (a replay of the finished tour starts at its first step: a new run, which a Close ends)
+          finishedRun = null;
           send('tour_step', activeId, stepIdAt(activeId, stepIndex, state.wide));
         } else if (
           activeId === null &&
