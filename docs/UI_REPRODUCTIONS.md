@@ -2774,8 +2774,145 @@ the draft's "draw the extension" card and the scale-out practice are left out). 
 1. Open the map → Expect the crown **Checkpoint: Fibonacci levels** after Lesson 54 in chapter 15, open to test out; no "coming soon" title anywhere on the path.
 2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try, and no chart.
 3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons 52 to 54). [checkpoint.retry] starts again.
-4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "More chapters are on the way." (no chapter follows); [checkpoint.done] → the map with the
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "the next chapter is open." (since Lesson 55, 2026-12-22, chapter 16 follows it; before, "More chapters are on the way."); [checkpoint.done] → the map with the
    crown ticked. Reload → still ticked (version 1 saved).
 5. Signed out, the landing page's path walk → Expect chapter 15 with its checkpoint as a built stop, no locked stop, and the card ticked ("Chapter 15 · 4 of 4 done"); all fifteen
    cards ticked; the FAQ says "Fifty-four lessons in fifteen chapters".
+6. Phone (390 px): no sideways scroll.
+
+### Learning path — Chapter 16, Lesson 55 "How hard is price pushing?" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 15's checkpoints passed, on `http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade and no Try it (**practice tour pending**: no tour adds an
+indicator, so the draft's "add the Momentum line" card is left out; RSI is not in the app and has no practice). Since 2026-12-22.
+
+1. Open the map → Expect chapter 16 "How fast is price moving?" (purple band) with Lesson 55 "How hard is price pushing?" built and, since Lesson 56 (2026-12-22), Lesson 56 beside it and two locked "coming soon" titles after
+   ("Speed lines in a plan", "Checkpoint: how fast is price moving?"). [learn.card.start] Lesson 55 → Expect screen 1 of 20, **A higher price, a weaker push**: Bitcoin's daily candles from 31 July to 10
+   September 2026 with a second pane under them titled "Momentum (10)" and a dashed zero line, arrows "Close 80,246.60" (27 August) and "Close 81,264.60" (3 September); the text never says RSI; "How can both be true?"
+2. **What you will learn** (four stops: Speed / of price · RSI / 0 to 100 · 70 and / 30 · Weaker / push; the four lines "What momentum shows about a move" to "What a higher price with a weaker push says") →
+   **How far, in how many days** (eleven drawn candles, a dashed line at the oldest close, a bracket "gap" and "now minus 10 ago"; _Momentum_ tappable; "From Lesson 49", "Length 10 to start", "ROC (rate of change)",
+   "Like the lines of Lesson 50").
+3. **Think of it as a speedometer** (the drawn dial, an amber needle "now", the arrow "the road ahead is not on the dial", "how fast now"; Pulin in glasses; "Think of it as a speedometer ... Where it stops matching")
+   → **What does a smaller number say?** (SunCoin 12.00 then 3.00; options "The price fell over the last ten days", "The price is still higher than ten candles ago, but by less than before", "The climb is over for good",
+   "The line is broken"; pick the second → "Right." and the Why "Plus 3.00 means today's close is 3.00 above"; any other → "Not quite." and **Try again**).
+4. **Math: two days, one coin** (the chart of step 1 again; four steps: 80,246.60 − 64,533.20 = 15,713.40; 81,264.60 − 78,986.40 = 2,278.20; 81,264.60 − 80,246.60 = 1,018.00; 15,713.40 − 2,278.20 = 13,435.20; ends
+   "the price was **1,018.00** higher, yet its 10-day push was **13,435.20** smaller"). In the app, on the Spot 1d chart with normal candles, the Indicators menu's Momentum (Length 10) reads 15,713.40 on 27 August and
+   2,278.20 on 3 September when hovered; Heikin Ashi candles would compute on their own prices and differ.
+5. **Squeezed into 0 to 100** (the drawn half-dial, needle at 50, "all down", "even", "all up", "0 = all down, 100 = all up"; _RSI_ tappable; "RSI is not in the Indicators menu: here you work it out and see it in pictures";
+   "Lesson 24 also looked back 14 days") → **The marks at 70 and 30** (the same dial with 0 to 30 and 70 to 100 in amber, labelled 30 and 70; _Overbought_ and _Oversold_ tappable; "a habit set by the line's inventor, not a
+   law of the market").
+6. **Match: reading to meaning** (four pairs: Near 100, Near 50, Near 0, Around 65 to "Nearly all the movement lately was up", "Ups and downs about equal", "Nearly all the movement lately was down", "More up than down,
+   but not one-sided"; a wrong board → "Not quite." and **Try again**; all four right → "Right." and the Why "Around 65 sits between the even mix and the 70 mark").
+7. **Math: 14 days of Bitcoin** (fourteen bars, seven up in green above a line and seven down in red below it, each with its dollars, "Bitcoin, 14 daily changes"; five steps: 595.60 + 40.10 + 2.60 + 45.90 + 1,632.70 + 192.80 +
+   4,612.40 = 7,122.10; 334.60 + 55.10 + 929.10 + 376.70 + 112.30 + 446.30 + 184.60 = 2,438.70; 7,122.10 + 2,438.70 = 9,560.80; 7,122.10 ÷ 9,560.80 = 0.7449; 0.7449 × 100 = 74.5; ends "About **74.5**" and "The full RSI line
+   read **73.5** that day").
+8. **Stretched, and still going** (Bitcoin from 31 July to 10 September 2026 with an RSI pane titled "RSI (14)" and dashed lines at 30, 50 and 70; arrows "RSI 73.5" (19 August), "RSI 86.0" (21 August), "11th day" (29 August);
+   "11 days in a row", "12.8%", "A mark is not a switch", "Lesson 31's swing high", "RSI read 69.0, under the mark") → **We counted** (three pairs of bars: BTC 67.9 and 50.6, SOL 57.9 and 47.7, LINK 56.8 and 47.2, "amber: after
+   RSI over 70, grey: any day", "days overlap: a tendency, not a rule"; "68% of the time (110 of 162), against 51% on any day", "not 162 separate tests", "After a reading under 30: mixed", "Not a buy signal", "A tendency (Lesson 29), not a rule").
+9. **A sixth day at 78** (options "Sell now: anything over 70 must fall", "RSI is broken, so ignore it", "The last 14 days were one-sided and a stretch can last: look at your plan again", "It will fall tomorrow"; pick the
+   third → "Right." and the Why "not a sell order"; any other → "Not quite." and **Try again**) → **Oversold is no floor** (Bitcoin from 26 October to 10 December 2026 with the RSI pane; arrows "RSI 29.6" (12 November),
+   "RSI 11.4" (5 December), "27th day" (8 December); "27 days in a row", "39.7%", "the first day under 30 was no floor", "43% of the time for Bitcoin, 51% Solana, 59% LINK").
+10. **Higher price, lower reading** (Bitcoin to 3 September 2026 only, stopped there, with the RSI pane and arrows "RSI 82.0" (27 August) and "RSI 73.0" (3 September); "A later lesson gives this pattern a name") →
+    **What is the honest reading?** (the same frozen chart; options "The push is weaker: a reason to look again, and it could go either way", "The price must fall now", "RSI under 80 means it is safe", "The chart is
+    wrong"; pick the first → "Right.", the chart plays on to 22 September and shows "−5.5%" (13 September) and "+6.6%" (21 September), and the Why "one case, picked afterwards (as in Lesson 15)"; any other → "Not quite." and
+    **Try again**, the chart back on 3 September with the later arrows hidden, the RSI pane stopped there too).
+11. **Pick three: what an RSI reading can tell you** (six tiles; the right three are "How one-sided the last 14 days were", "How far it sits from the 30 and 70 marks" and "Whether the push is weaker than it was"; a wrong pick,
+    such as "That a trade is safe", → "Not quite." and **Try again**) → **Your call: "RSI is 85, sell it all"** (three options; pick "Treat it as one clue: decide from her plan and her stop, and size from the stop" →
+    "Right." and the Why "a clue, not an order", "Lesson 28", "Lesson 17") → the summary ("How hard is price pushing?", four lines; "Next up: Lesson 56, “Two averages and the gap between them”.") and the one-line note
+    sheet. No "Try it" screen.
+12. Phone (390 px): no sideways scroll; each chart with a pane is 250 px high with the candles taking the larger share, the pane's title and last value readable, the arrows' labels not clipped; the seven new pictures sit
+    inside the picture box with every caption inside its frame, the 14 bars' figures readable at 9 px.
+13. Chart offline (or the history request failing) → each chart shows the drawn picture instead (the dial for the RSI scenes, the candles with the bracket for the Momentum ones); no half-drawn chart. Leave and re-enter
+    a chart card quickly (React StrictMode in dev) → no second pane left under the candles.
+14. Signed out, the landing page's path walk → Expect "Chapter 16 · 2 of 4 done" (two built stops, two locked, the card not ticked; "1 of 4" before Lesson 56); the FAQ says "Fifty-six lessons in sixteen chapters" ("Fifty-five" before Lesson 56).
+
+### Learning path — Chapter 16, Lesson 56 "Two averages and the gap between them" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 15's checkpoints passed, on `http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade and no Try it (**practice tour pending**: no tour adds an
+indicator, so the draft's "add MACD" card is left out). Since 2026-12-22.
+
+1. Open the map → Expect chapter 16 "How fast is price moving?" with Lessons 55 and 56 built and two locked "coming soon" titles after them ("Speed lines in a plan", "Checkpoint: how fast is price moving?").
+   [learn.card.start] Lesson 56 → Expect screen 1 of 19, **An 8.10 gap**: Bitcoin's daily candles from 1 April to 12 May 2026 with a pane under them titled "MACD (12, 26, 9)" holding gap bars (teal or pale teal above
+   zero, red or pale red below), a blue MACD line, an orange line titled "Signal" and a dashed zero line, and the arrow "8.10 under" on 12 May; the text never says "signal" or "MACD" (it says "two lines").
+2. **What you will learn** (four stops: Fast / minus slow · Signal / line · Gap / bars · Cross / and zero; the four lines "How two EMAs make the MACD line" to "What our count says about a cross") → **Fast average
+   minus slow average** (two smooth lines, amber "fast" over white "slow", the bracket "fast minus slow", under them one amber line round a dashed 0, "the gap, drawn as one line"; _EMA_ and _MACD_ tappable; "From Lesson 50",
+   "Both lines are late (Lesson 50)", "moving average convergence divergence", "The Indicators menu has MACD").
+3. **Think of it as two runners** (an oval track with an amber sprinter ahead of a white jogger, a bracket "the gap", "one track, one gap"; Berwyn in glasses; "Think of it as a sprinter and a jogger ... Where it stops
+   matching") → **Which sign means fast over slow?** (SunCoin +0.30, "Made up"; options "The price will rise from here", "The 12-day EMA is over the 26-day EMA", "The price is high", "The 26-day EMA is over the
+   12-day EMA"; pick the second → "Right." and the Why "it compares two averages with each other"; any other → "Not quite." and **Try again**).
+4. **Math: fast minus slow** (the chart of step 1 again; three steps: 80,131.66 − 78,269.26 = 1,862.40; 1,862.40 ÷ 80,496.40 ≈ 0.0231; 0.0231 × 100 = 2.31; ends "The MACD line read **1,862.40** on 12 May, about 2.3% of
+   that day's close ... it grows with the coin's price"). In the app, on the Spot 1d chart with the Candles chart type, Indicators → MACD with its defaults (Fast length 12, Slow length 26, Signal length 9) reads
+   1,862.40 on 12 May when hovered; Heikin Ashi candles compute on their own prices and differ.
+5. **A signal line and gap bars** (the same picture; _Signal line_ and _Histogram_ tappable) → **Math: the 12 May gap** (the same chart; three steps: 1,862.40 − 1,870.50 = −8.10; −8.10 ÷ 1,862.40 ≈ −0.0043; −0.0043 × 100 = −0.43;
+   ends "**8.10 under** its signal, **0.4%** of its own size: a hairline"; hovered in the app: MACD 1,862.40, signal 1,870.50, histogram −8.10).
+6. **Match: reading to meaning** (four pairs: MACD line over its signal line to "The bars are above zero", under to "The bars are below zero", "Bars shrinking toward zero" to "The MACD line and its signal line
+   are closing in", "MACD line over the zero line" to "The 12-day EMA is over the 26-day EMA"; a wrong board → "Not quite." and **Try again**; all four right → "Right.").
+7. **Strong colour, pale colour** (the chart with arrows "197.59" (6 May), "50.36" (9 May); "full teal bar", "pale", "full red", "Three days later it was 50.36", "Shrinking bars show a slowing gap,
+   not a turn"; the bars read full teal on 6 May, pale teal on 9 May, and full red below zero on 12 May: check each against its day before) → **Three crosses in two weeks** (Bitcoin from 20 April to 22 May with arrows
+   "under" (28 April), "over" (4 May), "under" (12 May); "5.1% higher", "1.5% higher", "6.2% lower", "24.1% lower by 5 June"; _Hindsight_ tappable, "from Lesson 15").
+8. **What happened next?** (Bitcoin from 31 July to 18 August 2026 only, stopped there, the arrow "crossed over" on 18 August, the MACD pane stopped too; three options "It will rise: a cross over always means that",
+   "Ignore it: crosses never matter", "A reason to look closer: price may go either way, and your stop still sets the size"; pick the third → "Right.", the chart plays on to 28 August with "+20.3% (hindsight)", and the Why
+   "The cross under on 11 August was followed by a rise too: 23.2% in ten days", "Lesson 17"; any other → "Not quite." and **Try again**, the chart back on 18 August with the later arrow hidden).
+9. **Zero is slower** (Bitcoin from 1 April to 22 May with arrows "crossed under signal" (12 May) and "under zero" (22 May); "58 zero crosses, 139 signal crosses", "25 of 43", "11 of 26", "Solana and LINK split differently", "Any day: 51%", "No steady tilt") → **Four crosses in five days** (Bitcoin from 17 June to 6 July with arrows "1", "2", "3", "4" on 27 and 29 and 30 June and 1 July; "60,023.70 ... 60,027.70", "within 4.00";
+   _Whipsaw_ tappable, "from Lesson 50").
+10. **We counted** (three bars: Cross up 52.2, Cross down 55.1, Any day 50.9, "higher 10 days later", "Bitcoin, daily closes, Bybit spot", "days overlap: a tendency, not a rule"; "139 signal crosses, 138 with ten days
+    after", "36 times in 69 (52%)", "38 of 69 (55%)", "any day: 51%", "Gaps this small can be chance", "Little to lean on") → **A friend says “it crossed up”** (three options; pick the first, "A cross up only says two
+    averages changed sides ...", → "Right." and the Why "52% of the time, and after a cross down 55%"; any other → "Not quite." and **Try again**).
+11. **Your call** (SunCoin bought at 40.00, stop at 37.00 from Lesson 28, close 41.50, MACD 0.04 under its signal; options "Sell everything now: a cross under means a fall", "Look again, and keep your plan and stop: a
+    thin cross is not a sell order", "Switch MACD off for good: it is never right"; pick the second → "Right." and the Why "a hint as an order", "37.00") → the summary ("Two averages, one gap", four lines; "Next up: Lesson
+    57, “Speed lines in a plan”.") and the one-line note sheet. No "Try it" screen.
+12. Phone (390 px): no sideways scroll; each chart with the MACD pane is 250 px high with the candles taking the larger share, the legend "MACD (12, 26, 9)" and "Signal" readable and the arrows' labels not clipped
+    (the longest, "crossed under signal", sits on 12 May with room either side); the four new pictures sit inside the picture box with every caption inside its frame.
+13. Chart offline (or the history request failing) → each chart shows the drawn two-lines picture instead; no half-drawn chart. Leave and re-enter a chart card quickly (React StrictMode in dev) → no second
+    set of bars and lines left under the candles.
+14. Signed out, the landing page's path walk → Expect "Chapter 16 · 2 of 4 done" (before Lesson 57; "3 of 4" since); the FAQ says "Fifty-six lessons in sixteen chapters" ("Fifty-seven" since Lesson 57).
+
+### Learning path — Chapter 16, Lesson 57 "Speed lines in a plan" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 15's checkpoints passed, on `http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade and no Try it (**practice tour pending**: no tour adds an
+indicator, so the draft's "read two lines on one day" card is left out; RSI is not in the app). Since 2026-12-22.
+
+1. Open the map → Expect chapter 16 "How fast is price moving?" with Lessons 55, 56 and 57 built and one locked "coming soon" title after them ("Checkpoint: how fast is price moving?"). [learn.card.start]
+   Lesson 57 → Expect screen 1 of 17, **Two lines, two readings**: Bitcoin's daily candles from 11 to 22 August 2026 with two panes under them, "RSI (14)" with dashed lines at 30, 50 and 70 and, under it, the
+   "MACD (12, 26, 9)" pane with gap bars, a blue line, an orange "Signal" line and a dashed zero, and the arrow "RSI 80.1" on 22 August; "77,067.20", "80.1: stretched", "1,566.12 today, 1,369.24 yesterday", "Which one
+   should Zoe trust?".
+2. **What you will learn** (four stops: Agree / or clash · Same / closes · Flat or / trend · Plan / sets size; the four lines "What it means when RSI and MACD agree or clash" to "Why your plan sets the size, not the
+   lines") → **One set of closes** (the Lesson 51 picture, "3 lines, 1 opinion"; _RSI_ and _MACD_ tappable; "from Lesson 55", "from Lesson 56", "both lean up", "69% of days", "From Lesson 51, lines of one kind overlap").
+3. **Think of it as two thermometers** (two thermometers on one wall with a window between them, reading 22 and 24, "same air", "one room"; Pulin in glasses; "Think of it as two thermometers in one room ... Where it
+   stops matching") → **Match: reading to name** (four pairs: "RSI 62, MACD over its signal line" to "Both lean up", "RSI 38, MACD under its signal line" to "Both lean down", "RSI 74" to
+   "Stretched: over the 70 mark", "RSI 45, MACD over its signal line" to "A clash: they disagree"; a wrong board → "Not quite." and **Try again**; all four right → "Right." and the Why "A clash names the disagreement, it does
+   not pick a winner").
+4. **We counted** (three groups of three bars: Bitcoin 55, 48, 52; Solana 50, 48, 48; LINK 44, 48, 47; "amber: both up, white: both down", "grey: any day", "days overlap: a tendency, not a rule"; "331 of 600", "Any day:
+   52%", "A small lean in Bitcoin, almost none in Solana, the other way in LINK") → **What do the counts say?** (four options "When both lean up, the price rises", "It barely separated them: a clue, not a promise", "When they
+   clash, a crash follows", "RSI and MACD are useless"; pick the second → "Right." and the Why "(52%, 47%, 51% against 52%, 48%, 47%)", "we did not measure crashes at all"; any other → "Not quite." and **Try again**).
+5. **A flat stretch, a quiet line** (Bitcoin from 5 July to 16 August 2026 with the RSI and MACD panes and three arrows "1", "2", "3" on 27 July, 7 August and 11 August; "41.9 and 61.5", "3 times in 43 days", "1.2% under") →
+   **A mixed message, then nothing** (the same chart as step 1 to 1 September with arrows "Mixed" (22 August) and "+0.5%" (1 September); "80,246.60 on 27 August", "On 1 September, ten days on, it closed at 77,432.10, 0.5% higher", "a mixed message, not a clash";
+   _Hindsight_ tappable, "Lesson 15", "wait for a sign (Lesson 32)").
+6. **Math: the size does not change** (the Lesson 22 picture; four steps: 80.00 − 76.00 = 4.00; 20.00 ÷ 4.00 = 5; 5 × 80.00 = 400.00; 5 × 4.00 = 20.00; ends "**5 coins**, and a loss of 20.00 at the stop") →
+   **Both lines agree. How many coins?** (options "10 coins, because two lines agree", "8 coins, a little more than usual", "5 coins, the same as when they clash"; pick the third → "Right." and the Why "20.00 ÷ 4.00 = 5",
+   "Lesson 17"; any other → "Not quite." and **Try again**).
+7. **A winner you hold** (the Lesson 22 picture; _Trade plan_ and _Take-profit_ tappable; "Lesson 28", "Lesson 22", "From Lesson 55, a stretch can last") → **Order: a read, step by step** (five steps shown shuffled: pick the
+   clock (Lesson 26), mark the swing highs and lows (Lesson 31), read the speed lines as one clue, write your entry, stop and target (Lesson 28), size from the stop (Lesson 17); in that order → "Right."; any other order →
+   "Not quite." and **Try again**).
+8. **Pick three: a speed line helps when** (six tiles; the right three are "It describes what the last days did", "It makes me look at my plan" and "I read it with the swing points"; a wrong pick, such as "It lets me
+   size up", → "Not quite." and **Try again**) → **Your call** (a friend says RSI reads 74 and the MACD line is over its signal, so buy big; options "Treat it as one clue: both lines come from the same closes, so she keeps
+   her plan and sizes from her stop", "Buy big, because two lines agree", "Sell, because RSI over 70 always means a fall"; pick the first → "Right." and the Why "11 days in a row, 19 to 29 August 2026", "Lesson 17") → the
+   summary ("Two lines, one plan", four lines; "Next up: the checkpoint, “Checkpoint: how fast is price moving?”.") and the one-line note sheet. No "Try it" screen.
+9. Phone (390 px): no sideways scroll; each chart with two panes is 250 px high (to check by eye: the candles, the RSI pane and the MACD pane all readable, the legend titles and the arrows' labels not clipped); the four
+   new pictures sit inside the picture box with every caption inside its frame.
+10. Chart offline (or the history request failing) → each chart shows the drawn "two lines, two readings" picture instead; no half-drawn chart. Leave and re-enter a chart card quickly (React StrictMode in dev) → no second
+    set of panes, bars or lines left under the candles.
+11. Signed out, the landing page's path walk → Expect "Chapter 16 · 3 of 4 done"; the FAQ says "Fifty-seven lessons in sixteen chapters".
+
+### Learning path — Chapter 16's checkpoint "Checkpoint: how fast is price moving?" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 15's checkpoints passed and Lessons 55 to 57 done, on
+`http://localhost:5173`. Since 2026-12-22.
+
+1. Open the map → Expect the crown **Checkpoint: how fast is price moving?** after Lesson 57 in chapter 16, open to test out; no "coming soon" title anywhere on the path.
+2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try, and no chart.
+3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons 55 to 57). [checkpoint.retry] starts again.
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "More chapters are on the way." (chapter 16 is the last); [checkpoint.done] → the map with the
+   crown ticked. Reload → still ticked (version 1 saved).
+5. Signed out, the landing page's path walk → Expect chapter 16 with its checkpoint as a built stop, no locked stop, and the card ticked ("Chapter 16 · 4 of 4 done"); all sixteen
+   cards ticked; the FAQ says "Fifty-seven lessons in sixteen chapters".
 6. Phone (390 px): no sideways scroll.

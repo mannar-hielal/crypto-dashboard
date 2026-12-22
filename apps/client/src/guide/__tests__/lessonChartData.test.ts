@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import type { UTCTimestamp } from 'lightweight-charts';
+import { calculateMacd, macdHistogramColor } from '@/lib/indicators/primitives/macd-calculation';
 import {
   daySeconds,
   frozenCount,
@@ -6,6 +8,10 @@ import {
   sceneEndMs,
   sceneLineCandles,
   sceneLines,
+  scenePaneCandles,
+  scenePanes,
+  calcRsi,
+  MACD_INPUTS,
   toBars,
   pricePrecision,
 } from '@/guide/lessonChartData';
@@ -110,5 +116,108 @@ describe('sceneLines (Lesson 49, 2026-12-22)', () => {
       ],
     };
     expect(sceneLines(four, candles([1, 2, 3, 4, 5]))).toHaveLength(3);
+  });
+});
+
+describe('calcRsi and scenePanes (Lesson 55, 2026-12-22)', () => {
+  const day = 86_400_000;
+  const candles = (closes: number[]) =>
+    closes.map((close, i) => ({ timestamp: Date.UTC(2024, 0, 1) + i * day, close }));
+
+  it('should work out Wilder’s RSI: the first value from plain averages, then (previous × 13 + now) ÷ 14', () => {
+    // 14 changes of +2, −1 alternating from 100: 7 gains of 2 and 7 losses of 1
+    const closes = [100];
+    for (let i = 0; i < 14; i++) closes.push(closes[i] + (i % 2 === 0 ? 2 : -1));
+    const rsi = calcRsi(closes);
+    expect(rsi.slice(0, 14).every((v) => v === undefined)).toBe(true);
+    // Average gain 14 ÷ 14 = 1, average loss 7 ÷ 14 = 0.5, so RS = 2 and RSI = 100 − 100 ÷ 3
+    expect(rsi[14]).toBeCloseTo(66.6667, 4);
+    // One more day, +3: gain (1 × 13 + 3) ÷ 14, loss (0.5 × 13 + 0) ÷ 14
+    closes.push(closes[14] + 3);
+    const gain = (13 + 3) / 14;
+    const loss = 6.5 / 14;
+    expect(calcRsi(closes)[15]).toBeCloseTo(100 - 100 / (1 + gain / loss), 10);
+  });
+
+  it('should read 100 with no loss, 0 with no gain, and stay blank on a short history', () => {
+    expect(calcRsi(Array.from({ length: 20 }, (_, i) => 10 + i)).at(-1)).toBe(100);
+    expect(calcRsi(Array.from({ length: 20 }, (_, i) => 30 - i)).at(-1)).toBe(0);
+    expect(calcRsi([1, 2, 3])).toEqual([undefined, undefined, undefined]);
+  });
+
+  it('should ask for the bars and a warm-up before them, never more than the server gives', () => {
+    expect(scenePaneCandles(scene)).toBe(403);
+    expect(scenePaneCandles({ ...scene, bars: 900 })).toBe(1000);
+  });
+
+  it('should draw Momentum as the app does, a close minus the close ten days back, and keep only the shown days', () => {
+    const closes = Array.from({ length: 30 }, (_, i) => i * i);
+    const [momentum] = scenePanes(
+      { ...scene, bars: 5, panes: [{ kind: 'momentum' }] },
+      candles(closes)
+    );
+    expect(momentum.label).toBe('Momentum (10)');
+    expect(momentum.points.map((p) => p.value)).toEqual(
+      [25, 26, 27, 28, 29].map((i) => closes[i] - closes[i - 10])
+    );
+    expect(momentum.points).toHaveLength(5);
+  });
+
+  it('should draw RSI over the last bars, with at most two panes', () => {
+    const closes = Array.from({ length: 60 }, (_, i) => 100 + Math.sin(i) * 5 + i * 0.2);
+    const panes = scenePanes(
+      {
+        ...scene,
+        bars: 4,
+        panes: [{ kind: 'rsi' }, { kind: 'momentum' }, { kind: 'rsi' }],
+      },
+      candles(closes)
+    );
+    expect(panes.map((p) => p.kind)).toEqual(['rsi', 'momentum']);
+    expect(panes[0].label).toBe('RSI (14)');
+    expect(panes[0].points.map((p) => p.value)).toEqual(calcRsi(closes).slice(-4));
+  });
+});
+
+describe('the MACD pane (Lesson 56, 2026-12-22)', () => {
+  const day = 86_400_000;
+  const closes = Array.from({ length: 80 }, (_, i) => 100 + Math.sin(i / 4) * 8 + i * 0.3);
+  const candles = closes.map((close, i) => ({ timestamp: Date.UTC(2024, 0, 1) + i * day, close }));
+  const appMacd = (values: number[]) =>
+    calculateMacd(
+      values.map((c, i) => ({ time: i as UTCTimestamp, open: c, high: c, low: c, close: c })),
+      MACD_INPUTS
+    );
+
+  it('should draw the app’s own MACD: the line, the signal and the gap bars, each from the first shown day', () => {
+    const [pane] = scenePanes({ ...scene, bars: 10, panes: [{ kind: 'macd' }] }, candles);
+    const app = appMacd(closes);
+    expect(pane.kind).toBe('macd');
+    expect(pane.label).toBe('MACD (12, 26, 9)');
+    expect(pane.points.map((p) => p.value)).toEqual(app.macd.slice(-10));
+    expect(pane.signal?.map((p) => p.value)).toEqual(app.signal.slice(-10));
+    expect(pane.histogram?.map((p) => p.value)).toEqual(app.histogram.slice(-10));
+    // The bars are the line minus the signal
+    pane.histogram?.forEach((b, i) =>
+      expect(b.value).toBeCloseTo(pane.points[i].value - (pane.signal?.[i].value ?? 0), 10)
+    );
+  });
+
+  it('should colour each bar as the app does, the first shown bar judged against the day before it', () => {
+    const [pane] = scenePanes({ ...scene, bars: 10, panes: [{ kind: 'macd' }] }, candles);
+    const all = appMacd(closes).histogram;
+    pane.histogram?.forEach((b, i) => {
+      const at = all.length - 10 + i;
+      expect(b.color).toBe(macdHistogramColor(all[at - 1], b.value));
+    });
+  });
+
+  it('should keep a MACD of a short history blank rather than invent values', () => {
+    const [pane] = scenePanes(
+      { ...scene, bars: 10, panes: [{ kind: 'macd' }] },
+      candles.slice(0, 20)
+    );
+    expect(pane.points).toEqual([]);
+    expect(pane.histogram).toEqual([]);
   });
 });

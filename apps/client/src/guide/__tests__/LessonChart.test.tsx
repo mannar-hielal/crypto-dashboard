@@ -11,6 +11,8 @@ const h = vi.hoisted(() => ({
   removePriceLine: vi.fn(),
   removeSeries: vi.fn(),
   seriesOptions: vi.fn(),
+  seriesPane: vi.fn(),
+  stretch: vi.fn(),
   applyOptions: vi.fn(),
   createChart: vi.fn(),
 }));
@@ -18,13 +20,16 @@ const h = vi.hoisted(() => ({
 vi.mock('lightweight-charts', () => ({
   CandlestickSeries: {},
   LineSeries: {},
+  HistogramSeries: {},
   LineStyle: { Dashed: 2 },
   TickMarkType: { Year: 0, Month: 1, DayOfMonth: 2, Time: 3, TimeWithSeconds: 4 },
   createChart: () => {
     h.createChart();
     return {
-      addSeries: (_type: unknown, options: unknown) => {
+      panes: () => [{ setStretchFactor: h.stretch }],
+      addSeries: (_type: unknown, options: unknown, pane?: number) => {
         h.seriesOptions(options);
+        h.seriesPane(pane);
         return {
           setData: h.setData,
           createPriceLine: h.createPriceLine,
@@ -427,6 +432,198 @@ describe('LessonChart', () => {
     view.unmount();
     expect(h.remove).toHaveBeenCalled();
     expect(h.removeSeries).toHaveBeenCalledTimes(3);
+  });
+
+  it('should draw Momentum and RSI in panes under the candles, with their own dashed lines, and take them off on a change (Lesson 55, 2026-12-22)', async () => {
+    // 440 closes of 1, 2, 3 … 440 ending 23 Jan 2024 (40 bars and a 400-candle warm-up)
+    const ramp = (limit: number) => {
+      const end = Date.UTC(2024, 0, 23);
+      return Array.from({ length: limit }, (_, i) => ({
+        timestamp: end - (limit - 1 - i) * DAY,
+        open: 100,
+        high: 110,
+        low: 90,
+        close: 441 - limit + i,
+      }));
+    };
+    h.getCandles.mockImplementation((_s: string, _i: string, limit: number) =>
+      Promise.resolve({ candles: ramp(limit) })
+    );
+    const withPanes = (kinds: ('momentum' | 'rsi')[]): ChartScene => ({
+      ...scene,
+      freezeAt: undefined,
+      panes: kinds.map((kind) => ({ kind })),
+    });
+    const view = render(
+      <LessonChart scene={withPanes(['momentum', 'rsi'])} revealed fallback={<p>picture</p>} />
+    );
+    await waitFor(() => expect(h.seriesOptions).toHaveBeenCalledTimes(3));
+    // The candles, then a pane each, the first under the candles (pane 1), the second under that (pane 2)
+    expect(h.getCandles).toHaveBeenCalledWith(
+      'BTCUSDT',
+      '1d',
+      440,
+      'linear',
+      Date.UTC(2024, 0, 23)
+    );
+    expect(h.seriesPane.mock.calls.map((c) => c[0])).toEqual([undefined, 1, 2]);
+    expect(h.seriesOptions.mock.calls[1][0]).toMatchObject({ title: 'Momentum (10)' });
+    expect(h.seriesOptions.mock.calls[2][0]).toMatchObject({ title: 'RSI (14)' });
+    // RSI reads on 0 to 100 whatever the candles do
+    const scale = (
+      h.seriesOptions.mock.calls[2][0] as {
+        autoscaleInfoProvider: () => { priceRange: { minValue: number; maxValue: number } };
+      }
+    ).autoscaleInfoProvider();
+    expect(scale.priceRange).toEqual({ minValue: 0, maxValue: 100 });
+    // Zero for Momentum, 30, 50 and 70 for RSI (created on the pane's own line, never on the candles)
+    expect(h.createPriceLine.mock.calls.map((c) => (c[0] as { price: number }).price)).toEqual([
+      0, 30, 50, 70,
+    ]);
+    expect(h.stretch).toHaveBeenCalledWith(3); // two panes: the candles keep three shares to their one each
+    // A rising ramp: Momentum is 10 every day, RSI 100 (no loss)
+    const paneData = () =>
+      h.setData.mock.calls
+        .map((c) => c[0] as { time: number; value?: number }[])
+        .filter((d) => d.length === 40 && d[0].value !== undefined);
+    await waitFor(() => expect(paneData().length).toBeGreaterThanOrEqual(2));
+    expect(paneData().some((d) => d.every((p) => p.value === 10))).toBe(true);
+    expect(paneData().some((d) => d.every((p) => p.value === 100))).toBe(true);
+    // A changed pane takes the old ones off (no stale series), then draws again
+    view.rerender(<LessonChart scene={withPanes(['rsi'])} revealed fallback={<p>picture</p>} />);
+    await waitFor(() => expect(h.removeSeries).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(h.seriesOptions).toHaveBeenCalledTimes(4));
+    view.unmount();
+    expect(h.remove).toHaveBeenCalled();
+    expect(h.removeSeries).toHaveBeenCalledTimes(2);
+  });
+
+  it('should show a pane only up to the last candle shown, so a frozen scene hides its outcome (Lesson 55)', async () => {
+    h.getCandles.mockImplementation((_s: string, _i: string, limit: number) =>
+      Promise.resolve({
+        candles: Array.from({ length: limit }, (_, i) => ({
+          timestamp: Date.UTC(2024, 0, 23) - (limit - 1 - i) * DAY,
+          open: 100,
+          high: 110,
+          low: 90,
+          close: 100 + (i % 7),
+        })),
+      })
+    );
+    render(
+      <LessonChart
+        scene={{ ...scene, panes: [{ kind: 'momentum' }] }}
+        revealed={false}
+        fallback={<p>picture</p>}
+      />
+    );
+    // Frozen on 10 Jan: 40 bars end 23 Jan, so 27 are shown, and the pane has no more points than that
+    await waitFor(() => expect(h.seriesOptions).toHaveBeenCalledTimes(2));
+    await waitFor(() => {
+      const lengths = h.setData.mock.calls.map((c) => (c[0] as unknown[]).length);
+      expect(lengths.filter((n) => n === 27).length).toBeGreaterThanOrEqual(2);
+    });
+    expect(h.setData.mock.calls.every((c) => (c[0] as unknown[]).length <= 27)).toBe(true);
+  });
+
+  it('should draw MACD as bars and two lines in one pane with a dashed zero, and take all three off on a change (Lesson 56, 2026-12-22)', async () => {
+    // A wave so the MACD and its signal both have values on every shown day
+    const wave = (limit: number) => {
+      const end = Date.UTC(2024, 0, 23);
+      return Array.from({ length: limit }, (_, i) => ({
+        timestamp: end - (limit - 1 - i) * DAY,
+        open: 100,
+        high: 110,
+        low: 90,
+        close: 100 + Math.sin(i / 3) * 10 + i * 0.1,
+      }));
+    };
+    h.getCandles.mockImplementation((_s: string, _i: string, limit: number) =>
+      Promise.resolve({ candles: wave(limit) })
+    );
+    const macdScene: ChartScene = { ...scene, freezeAt: undefined, panes: [{ kind: 'macd' }] };
+    const view = render(<LessonChart scene={macdScene} revealed fallback={<p>picture</p>} />);
+    // The candles, then the gap bars, the MACD line and the signal line, all in the pane under them
+    await waitFor(() => expect(h.seriesOptions).toHaveBeenCalledTimes(4));
+    expect(h.seriesPane.mock.calls.map((c) => c[0])).toEqual([undefined, 1, 1, 1]);
+    expect(h.seriesOptions.mock.calls[2][0]).toMatchObject({ title: 'MACD (12, 26, 9)' });
+    expect(h.seriesOptions.mock.calls[3][0]).toMatchObject({ title: 'Signal' });
+    // One dashed line, at zero, on the pane's own line
+    expect(h.createPriceLine.mock.calls.map((c) => (c[0] as { price: number }).price)).toEqual([0]);
+    // 40 days of each, the bars with a colour of the app's own
+    const shown = () =>
+      h.setData.mock.calls
+        .map((c) => c[0] as { time: number; value?: number; color?: string }[])
+        .filter((d) => d.length === 40 && d[0].value !== undefined);
+    await waitFor(() => expect(shown().length).toBeGreaterThanOrEqual(3));
+    expect(shown().some((d) => d.every((p) => typeof p.color === 'string'))).toBe(true);
+    view.rerender(
+      <LessonChart
+        scene={{ ...macdScene, panes: [{ kind: 'rsi' }] }}
+        revealed
+        fallback={<p>picture</p>}
+      />
+    );
+    await waitFor(() => expect(h.removeSeries).toHaveBeenCalledTimes(3));
+    view.unmount();
+    // The chart is removed whole on unmount, so its series are not taken off one by one
+    expect(h.remove).toHaveBeenCalled();
+    expect(h.removeSeries).toHaveBeenCalledTimes(3);
+  });
+
+  it('should draw RSI and MACD together, the MACD pane under the RSI one, and take every series off on unmount (Lesson 57, 2026-12-22)', async () => {
+    const wave = (limit: number) => {
+      const end = Date.UTC(2024, 0, 23);
+      return Array.from({ length: limit }, (_, i) => ({
+        timestamp: end - (limit - 1 - i) * DAY,
+        open: 100,
+        high: 110,
+        low: 90,
+        close: 100 + Math.sin(i / 3) * 10 + i * 0.1,
+      }));
+    };
+    h.getCandles.mockImplementation((_s: string, _i: string, limit: number) =>
+      Promise.resolve({ candles: wave(limit) })
+    );
+    const both: ChartScene = {
+      ...scene,
+      freezeAt: undefined,
+      panes: [{ kind: 'rsi' }, { kind: 'macd' }],
+    };
+    const view = render(<LessonChart scene={both} revealed fallback={<p>picture</p>} />);
+    // The candles, the RSI line in pane 1, then the gap bars, the MACD line and the signal line in pane 2
+    await waitFor(() => expect(h.seriesOptions).toHaveBeenCalledTimes(5));
+    expect(h.seriesPane.mock.calls.map((c) => c[0])).toEqual([undefined, 1, 2, 2, 2]);
+    expect(h.seriesOptions.mock.calls[1][0]).toMatchObject({ title: 'RSI (14)' });
+    expect(h.seriesOptions.mock.calls[3][0]).toMatchObject({ title: 'MACD (12, 26, 9)' });
+    // The RSI's 30, 50 and 70, then the MACD's zero
+    expect(h.createPriceLine.mock.calls.map((c) => (c[0] as { price: number }).price)).toEqual([
+      30, 50, 70, 0,
+    ]);
+    view.rerender(
+      <LessonChart
+        scene={{ ...both, panes: [{ kind: 'rsi' }] }}
+        revealed
+        fallback={<p>picture</p>}
+      />
+    );
+    await waitFor(() => expect(h.removeSeries).toHaveBeenCalledTimes(4));
+    view.unmount();
+  });
+
+  it('should keep the card’s drawn picture when a scene’s panes cannot be loaded (Lesson 55)', async () => {
+    h.getCandles.mockImplementation((_s: string, _i: string, limit: number) =>
+      limit === 40 ? Promise.resolve({ candles: candles() }) : Promise.reject(new Error('down'))
+    );
+    render(
+      <LessonChart
+        scene={{ ...scene, panes: [{ kind: 'rsi' }] }}
+        revealed
+        fallback={<p>picture</p>}
+      />
+    );
+    expect(await screen.findByText('picture')).toBeTruthy();
+    expect(h.seriesOptions).not.toHaveBeenCalled();
   });
 
   it('should keep the card’s drawn picture when a scene’s lines cannot be loaded (2026-12-22)', async () => {

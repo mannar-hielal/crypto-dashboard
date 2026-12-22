@@ -198,6 +198,15 @@ export const CONCEPT_IDS = [
   // Chapter 15, Lesson 54 (2026-12-22)
   'fibonacci-extension',
   'scale-out',
+  // Chapter 16, Lesson 55 (2026-12-22)
+  'momentum',
+  'rsi',
+  'overbought',
+  'oversold',
+  // Chapter 16, Lesson 56 (2026-12-22)
+  'macd',
+  'signal-line',
+  'macd-histogram',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -1220,6 +1229,57 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Scale-out',
     peek: 'Selling a holding in pieces at different targets, such as half near and half far. It trades the biggest gain for a gain already held.',
     think: 'picking half the fruit today and leaving half to ripen.',
+    access: FREE,
+  },
+  // Chapter 16, Lesson 55 (2026-12-22)
+  {
+    id: 'momentum',
+    term: 'Momentum',
+    peek: 'How far price moved over the last N candles: today’s close minus the close N candles ago. A big plus number is a big climb in those days.',
+    think: 'a speedometer: how fast you are going now, not where the road ends.',
+    access: FREE,
+  },
+  {
+    id: 'rsi',
+    term: 'RSI',
+    peek: 'The Relative Strength Index: about the share of the last 14 days’ movement that went up, from 0 to 100. It compares ups with downs inside one coin.',
+    think: 'a tug of war’s score over the last 14 days, not a forecast of the next pull.',
+    access: FREE,
+  },
+  {
+    id: 'overbought',
+    term: 'Overbought',
+    peek: 'An RSI over 70: the last days were very one-sided up. A habit, not a law, and a line can stay there for weeks.',
+    think: 'a stretched spring: tight, but it may stay stretched.',
+    access: FREE,
+  },
+  {
+    id: 'oversold',
+    term: 'Oversold',
+    peek: 'An RSI under 30: the last days were very one-sided down. It does not mark a bottom.',
+    think: 'a deep dip on a road: you are down low, but the road may keep falling.',
+    access: FREE,
+  },
+  // Chapter 16, Lesson 56 (2026-12-22)
+  {
+    id: 'macd',
+    term: 'MACD',
+    peek: 'A fast EMA minus a slow one, usually 12 and 26 days, drawn as one line under the chart. Above zero, the fast line is over the slow.',
+    think: 'the gap between a sprinter and a jogger on one track.',
+    access: FREE,
+  },
+  {
+    id: 'signal-line',
+    term: 'Signal line',
+    peek: 'A 9-day EMA of the MACD line: a slower copy of it. When the MACD line crosses it, that is a cross.',
+    think: 'a slow shadow that trails a runner.',
+    access: FREE,
+  },
+  {
+    id: 'macd-histogram',
+    term: 'Histogram',
+    peek: 'The gap bars under MACD: the MACD line minus the signal line. Zero where the two lines cross.',
+    think: 'the distance between a runner and its shadow, drawn as bars.',
     access: FREE,
   },
 ];

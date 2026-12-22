@@ -80,7 +80,7 @@
   margin-left: auto;
   font-variant-numeric: tabular-nums;
   color: var(--color-brand-white);
-  white-space: nowrap;
+  overflow-wrap: anywhere; /* a seven-term sum wraps inside the card instead of running off a phone */
 }
 
 /* The answer, set apart as the recap's highlight is */

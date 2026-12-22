@@ -26,6 +26,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch13',
   'checkpoint-ch14',
   'checkpoint-ch15',
+  'checkpoint-ch16',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -2051,6 +2052,140 @@ const checkpointCh15: Checkpoint = {
   ],
 };
 
+// Chapter 16's checkpoint (owner 2026-12-22, note 209 of the topic notes, fact checked against the
+// built Lessons 55 to 57): ten multiple-choice questions; pass at eight, as the others. Each question
+// stands alone, with made-up numbers (none repeats a lesson's sums).
+const checkpointCh16: Checkpoint = {
+  id: 'checkpoint-ch16',
+  title: 'Checkpoint: how fast is price moving?',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'SunCoin is made up. It closes at 54 today and closed at 46 ten candles ago. What does its Momentum line with Length 10 read today?',
+      options: ['54', '100', '8', '−8'],
+      correct: 2,
+      explain:
+        'Momentum is today’s close minus the close N candles ago: 54 − 46 = 8. 54 is only today’s close, 100 adds the two closes, and −8 turns the subtraction round.',
+      taughtIn: { kind: 'lesson', id: 'lesson-momentum-rsi' },
+    },
+    {
+      question: 'A coin’s RSI reads 70. What does that say about the last 14 days?',
+      options: [
+        'A large share of the movement was up',
+        'The price will fall next',
+        'The price has risen 70% in 14 days',
+        'A lot of coins were traded',
+      ],
+      correct: 0,
+      explain:
+        'RSI is about the share of the last 14 days’ movement that went up, from 0 to 100. A reading of 70 says most of the movement was up. It is not a forecast, not a gain in percent, and no volume figure enters it.',
+      taughtIn: { kind: 'lesson', id: 'lesson-momentum-rsi' },
+    },
+    {
+      question:
+        'In 14 made-up days the up moves add up to 30 and the down moves add up to 10. Worked out as in the lesson’s sum, about what does RSI read?',
+      options: ['25', '30', '50', '75'],
+      correct: 3,
+      explain:
+        'Take the up share of all the movement: 30 + 10 = 40, 30 ÷ 40 = 0.75, times 100 = 75. 25 is the down share, 30 is only the up total, and 50 would be an even split.',
+      taughtIn: { kind: 'lesson', id: 'lesson-momentum-rsi' },
+    },
+    {
+      question:
+        'In our Lesson 55 count of Bitcoin, Solana and LINK, how did the close 10 days after a day with RSI over 70 compare with the close 10 days after any day?',
+      options: [
+        'Lower far more often, so a reading over 70 was a sell',
+        'Higher more often on all three coins, as a tendency',
+        'Exactly as often, to the day, on every coin',
+        'Nobody counted it, so the lesson gave no figures',
+      ],
+      correct: 1,
+      explain:
+        'Higher 10 days later: Bitcoin 110 of 162 (68%) against 51% on any day, Solana 58% against 48%, LINK 57% against 47%. Days overlap, so it is a tendency, not a rule, and overbought is no sell order.',
+      taughtIn: { kind: 'lesson', id: 'lesson-momentum-rsi' },
+    },
+    {
+      question: 'A coin falls hard and its RSI reads 22. Which statement is fairest?',
+      options: [
+        'It has hit the floor and must bounce back soon',
+        'It will fall by the same amount again from here',
+        'RSI is broken below 30, so the reading is void',
+        'Mostly down lately; that does not say the fall is over',
+      ],
+      correct: 3,
+      explain:
+        'RSI under 30 says the recent movement was very one-sided down. It marks no bottom: Bitcoin’s RSI stayed under 30 for 27 days and went on to fall, and our counts after readings under 30 were mixed.',
+      taughtIn: { kind: 'lesson', id: 'lesson-momentum-rsi' },
+    },
+    {
+      question: 'With the usual settings, what is the MACD line?',
+      options: [
+        'A 12-day EMA minus a 26-day EMA',
+        'A 26-day EMA minus a 12-day EMA',
+        'A 9-day EMA minus a 12-day EMA',
+        'A 12-day EMA plus a 26-day EMA',
+      ],
+      correct: 0,
+      explain:
+        'MACD is the fast average minus the slow one, so above zero the fast line is over the slow. The 9-day EMA is the signal line, taken of the MACD line, not a part of it.',
+      taughtIn: { kind: 'lesson', id: 'lesson-macd' },
+    },
+    {
+      question: 'What do the gap bars under the MACD line show?',
+      options: [
+        'The coins traded that day',
+        'The price minus its 26-day EMA',
+        'The MACD line minus its signal line',
+        'The RSI minus 50',
+      ],
+      correct: 2,
+      explain:
+        'The bars are the MACD line minus the signal line, so they sit at zero where the two cross, and above zero when the MACD line is over its signal. They hold no volume.',
+      taughtIn: { kind: 'lesson', id: 'lesson-macd' },
+    },
+    {
+      question:
+        'In our count on Bitcoin since December 2021, how often was the close higher 10 days after a MACD cross up, against after a cross down?',
+      options: [
+        'Far more often after a cross up, so a cross forecasts',
+        'About as often: 52% and 55%',
+        'Far less often after a cross up, so a cross misleads',
+        'Never after a cross down, in all those years',
+      ],
+      correct: 1,
+      explain:
+        'It was higher after 36 of 69 crosses up (52%) and 38 of 69 crosses down (55%), against 51% on any day. Solana and LINK did not turn it round. A cross says two averages changed sides, it is no forecast.',
+      taughtIn: { kind: 'lesson', id: 'lesson-macd' },
+    },
+    {
+      question:
+        'SunCoin is made up. Its RSI reads 41 while its MACD line sits over its signal line. What is the fairest move?',
+      options: [
+        'Trust RSI, it is a number from 0 to 100',
+        'Trust MACD, a cross is the real signal',
+        'Buy double, since one line is up',
+        'A clash: go back to your plan and your stop',
+      ],
+      correct: 3,
+      explain:
+        'RSI under 50 leans down and MACD over its signal leans up, a clash in Lesson 57’s words. Neither settles it, since both are made of the same closes. Reading your plan and stop is a plan choice, not a finding of ours.',
+      taughtIn: { kind: 'lesson', id: 'lesson-speed-together' },
+    },
+    {
+      question:
+        'SunCoin is made up. It trades at 50.00, your stop is at 45.00 and you accept losing 30.00. Both speed lines lean up. How many coins does the stop-based sum give?',
+      options: ['0.6', '6', '9', '12'],
+      correct: 1,
+      explain:
+        'The size is the loss you accept divided by the distance to the stop: 50.00 − 45.00 = 5.00, then 30.00 ÷ 5.00 = 6 coins. The lines never enter the sum. 0.6 divides by the price, 9 and 12 add coins because the lines agree.',
+      taughtIn: { kind: 'lesson', id: 'lesson-speed-together' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -2067,6 +2202,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh13,
   checkpointCh14,
   checkpointCh15,
+  checkpointCh16,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

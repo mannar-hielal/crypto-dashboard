@@ -1071,12 +1071,12 @@ describe('chapter 15’s checkpoint (owner 2026-12-22)', () => {
     for (const q of fifteen.questions) expect(asked).not.toContain(q.question);
   });
 
-  it('should pass at eight right, with no further chapter to open (2026-12-22)', () => {
+  it('should pass at eight right, and open chapter 16 (2026-12-22)', () => {
     usePathStore.getState().startCheckpoint('checkpoint-ch15');
     renderSheet();
     answerFifteen(2);
     expect(screen.getByText('8 of 10 right')).toBeTruthy();
-    expect(screen.queryByText(/the next chapter is open\./)).toBeNull();
+    expect(screen.getByText(/the next chapter is open\./)).toBeTruthy();
     expect(usePathStore.getState().checkpoints).toEqual({ 'checkpoint-ch15': true });
   });
 
@@ -1084,6 +1084,89 @@ describe('chapter 15’s checkpoint (owner 2026-12-22)', () => {
     usePathStore.getState().startCheckpoint('checkpoint-ch15');
     renderSheet();
     answerFifteen(3);
+    expect(screen.getByText('Not yet')).toBeTruthy();
+    expect(usePathStore.getState().checkpoints).toEqual({});
+  });
+});
+
+describe('chapter 16’s checkpoint (owner 2026-12-22)', () => {
+  const sixteen = getCheckpoint('checkpoint-ch16');
+
+  beforeEach(() => {
+    usePathStore.getState().reset();
+    useTourStore.getState().reset();
+    useLessonStore.getState().reset();
+  });
+  afterEach(() => cleanup());
+
+  const answerSixteen = (wrong: number) => {
+    sixteen.questions.forEach((q, i) => {
+      const pick = i < wrong ? (q.correct + 1) % q.options.length : q.correct;
+      fireEvent.click(document.querySelector(guideSelector('lesson.option', String(pick)))!);
+      fireEvent.click(document.querySelector(guideSelector('checkpoint.next'))!);
+    });
+  };
+
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 55 to 57', () => {
+    expect(sixteen.title).toBe('Checkpoint: how fast is price moving?');
+    expect([sixteen.questions.length, sixteen.pass, sixteen.version]).toEqual([10, 8, 1]);
+    const taught = (id: string) => sixteen.questions.filter((q) => q.taughtIn.id === id).length;
+    expect(taught('lesson-momentum-rsi')).toBe(5);
+    expect(taught('lesson-macd')).toBe(3);
+    expect(taught('lesson-speed-together')).toBe(2);
+  });
+
+  it('should give each question four different options, a why, and no position over three', () => {
+    for (const q of sixteen.questions) {
+      expect(q.options, q.question).toHaveLength(4);
+      expect(new Set(q.options).size, q.question).toBe(4);
+      expect(q.explain.trim().length, q.question).toBeGreaterThan(0);
+      expect(q.context, q.question).toBeUndefined();
+    }
+    for (const at of [0, 1, 2, 3])
+      expect(sixteen.questions.filter((q) => q.correct === at).length).toBeLessThanOrEqual(3);
+    expect(sixteen.questions.map((q) => q.correct)).toEqual([2, 0, 3, 1, 3, 0, 2, 1, 3, 1]);
+    const asked = LESSONS.flatMap((l) => [
+      l.moment,
+      ...l.checks,
+      ...l.cards.flatMap((c) => (c.quiz ? [c.quiz] : [])),
+    ]).map((q) => q.question);
+    for (const q of sixteen.questions) expect(asked).not.toContain(q.question);
+  });
+
+  it('should keep its sums and counts true to the data and to the built lessons (2026-12-22)', () => {
+    const q = sixteen.questions;
+    const right = (i: number) => q[i].options[q[i].correct];
+    expect([54 - 46, (30 / (30 + 10)) * 100, 30 / (50 - 45)]).toEqual([8, 75, 6]);
+    expect([right(0), right(2), right(9)]).toEqual(['8', '75', '6']);
+    expect(q[3].explain).toMatch(/110 of 162 \(68%\).*51%.*Solana 58%.*LINK 57%/);
+    expect([(110 / 162) * 100, (36 / 69) * 100, (38 / 69) * 100].map((n) => Math.round(n))).toEqual(
+      [68, 52, 55]
+    );
+    expect(q[7].explain).toMatch(/36 of 69 crosses up \(52%\).*38 of 69 crosses down \(55%\).*51%/);
+    // The lessons say the same counts, and name the lesson ids the questions point to
+    const text = (id: string) =>
+      JSON.stringify(LESSONS.find((l) => l.id === id)).replace(/\\u2019|\u2019/g, '’');
+    expect(text('lesson-momentum-rsi')).toMatch(/68% of the time \(110 of 162\)/);
+    expect(text('lesson-momentum-rsi')).toMatch(/27 days in a row/);
+    expect(text('lesson-macd')).toMatch(/36 times in 69 \(52%\).*38 of 69 \(55%\)/);
+    expect(text('lesson-speed-together')).toMatch(/RSI 45, MACD over its signal/);
+    for (const k of q) expect(LESSONS.some((l) => l.id === k.taughtIn.id)).toBe(true);
+  });
+
+  it('should pass at eight right, with no further chapter to open (2026-12-22)', () => {
+    usePathStore.getState().startCheckpoint('checkpoint-ch16');
+    renderSheet();
+    answerSixteen(2);
+    expect(screen.getByText('8 of 10 right')).toBeTruthy();
+    expect(screen.queryByText(/the next chapter is open\./)).toBeNull();
+    expect(usePathStore.getState().checkpoints).toEqual({ 'checkpoint-ch16': true });
+  });
+
+  it('should not pass at eight', () => {
+    usePathStore.getState().startCheckpoint('checkpoint-ch16');
+    renderSheet();
+    answerSixteen(3);
     expect(screen.getByText('Not yet')).toBeTruthy();
     expect(usePathStore.getState().checkpoints).toEqual({});
   });
