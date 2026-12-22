@@ -15778,6 +15778,826 @@ function FactSheet() {
   );
 }
 
+// ─── Lesson 76 (chapter 22, 2026-12-22): what anyone can look up ───
+// Drawn, no chart data. RiverCoin and the post are made up; the explorer page's values are made up (0.3000 + 0.1990 + 0.0010 =
+// 0.5000). Neutral colours only: a flow in or out is not a gain or a loss, so green and red stay out.
+
+const PeekPublicLedger = peek([
+  { Icon: Cube, line1: 'On-chain', line2: 'data' },
+  { Icon: MagnifyingGlass, line1: 'Block', line2: 'explorer' },
+  { Icon: Bank, line1: 'Coins on', line2: 'exchanges' },
+  { Icon: ListChecks, line1: 'Our', line2: 'count' },
+]);
+
+/** A made-up post about coins landing on an exchange, and three friends' answers */
+function FlowPost() {
+  const answers: [number, string][] = [
+    [128, 'Sell now'],
+    [206, 'Short it'],
+    [284, 'Ignore it'],
+  ];
+  return (
+    <>
+      <rect x="96" y="8" width="220" height="68" rx="10" className={styles.panel} />
+      <Say x={106} y={24} tone="muted" anchor="start">
+        made-up post
+      </Say>
+      <Say x={206} y={44} tone="white">
+        7,500 coins just landed
+      </Say>
+      <Say x={206} y={60} tone="white">
+        on an exchange. Dump coming?
+      </Say>
+      {answers.map(([cx, say]) => (
+        <g key={say}>
+          <rect x={cx - 34} y="92" width="68" height="26" rx="9" className={styles.panel} />
+          <Say x={cx} y={109} tone="amber">
+            {say}
+          </Say>
+        </g>
+      ))}
+      <Say x={206} y={142} tone="muted">
+        three friends answer at once
+      </Say>
+    </>
+  );
+}
+
+/** One made-up payment as an explorer page shows it: what it spends, what it pays, the fee, the block's time stamp */
+function ExplorerPage() {
+  const rows: [string, 'white' | 'amber'][] = [
+    ['Spends: 0.5000 (earlier payment)', 'white'],
+    ['Pays: 0.3000 to address A', 'white'],
+    ['Pays: 0.1990 to address B', 'white'],
+    ['Fee: 0.0010', 'amber'],
+    ['Block time stamp: 14:02 UTC', 'white'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={106} y={22} tone="muted" anchor="start">
+        Payment (made up)
+      </Say>
+      {rows.map(([row, tone], i) => (
+        <Say key={row} x={106} y={44 + i * 18} tone={tone} anchor="start">
+          {row}
+        </Say>
+      ))}
+      <Say x={206} y={140} tone="muted">
+        made-up values; a real explorer
+      </Say>
+      <Say x={206} y={152} tone="muted">
+        shows the same kinds of fields
+      </Say>
+    </>
+  );
+}
+
+// RiverCoin's ten made-up days of net flow, in coins: a plus is a net inflow, a minus a net outflow. The nine small days add up to 75
+const FLOW_DAYS = [40, -30, 60, -20, 50, -35, 25, -300, 30, -45];
+
+/** Ten made-up days of net flow: bars above a zero line for inflow, below it for outflow, one long bar down */
+function FlowBars() {
+  const zero = 66;
+  const k = 0.16;
+  const big = FLOW_DAYS.indexOf(Math.min(...FLOW_DAYS));
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        RiverCoin, made up: daily net flow
+      </Say>
+      <line x1="106" x2="306" y1={zero} y2={zero} className={`${styles.stroke} ${styles.muted}`} />
+      {FLOW_DAYS.map((v, i) => {
+        const h = Math.abs(v) * k;
+        const cx = 120 + i * 20;
+        return (
+          <rect
+            key={i}
+            x={cx - 7}
+            y={v >= 0 ? zero - h : zero}
+            width="14"
+            height={h}
+            rx="2"
+            className={`${styles.body} ${i === big ? styles.amber : styles.white}`}
+          />
+        );
+      })}
+      <Say x={120 + big * 20} y={zero + Math.abs(FLOW_DAYS[big]) * k + 12} tone="amber">
+        −300
+      </Say>
+      <Say x={120} y={138} tone="muted">
+        day 1
+      </Say>
+      <Say x={300} y={138} tone="muted">
+        day 10
+      </Say>
+      <Say x={206} y={151} tone="muted">
+        above the line in, below it out
+      </Say>
+    </>
+  );
+}
+
+/** One long bar for a made-up coin's 4,000 coins, 600 of them at labelled exchange addresses */
+function ExchangeShare() {
+  const left = 108;
+  const width = 192;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={28} tone="muted">
+        RiverCoin, made up: 4,000 coins
+      </Say>
+      <rect
+        x={left}
+        y="44"
+        width={width}
+        height="26"
+        rx="3"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <rect
+        x={left}
+        y="44"
+        width={(600 / 4000) * width}
+        height="26"
+        rx="3"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={left} y={92} tone="amber" anchor="start">
+        600 at labelled exchange addresses
+      </Say>
+      <Say x={left} y={108} tone="white" anchor="start">
+        3,400 elsewhere
+      </Say>
+      <Say x={206} y={140} tone="white">
+        600 ÷ 4,000 = 15%
+      </Say>
+    </>
+  );
+}
+
+/** RiverCoin's made-up count: the share of stretches with a higher price 30 days later, after a fall and after a rise in the balance */
+function CountBarsFlow() {
+  const base = 96;
+  const k = 0.7;
+  const groups: [number, string, number, number][] = [
+    [146, 'first 20', 60, 50],
+    [206, 'next 20', 40, 60],
+    [266, 'all 40', 50, 55],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        higher 30 days later
+      </Say>
+      {groups.map(([cx, name, fall, rise]) => (
+        <g key={name}>
+          {[fall, rise].map((v, i) => (
+            <g key={i}>
+              <rect
+                x={cx - 24 + i * 26}
+                y={base - v * k}
+                width="20"
+                height={v * k}
+                rx="2"
+                className={`${styles.body} ${i === 0 ? styles.amber : styles.white}`}
+              />
+              <Say x={cx - 14 + i * 26} y={base - v * k - 4} tone="white">
+                {`${v}%`}
+              </Say>
+            </g>
+          ))}
+          <Say x={cx} y={110} tone="muted">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={206} y={124} tone="amber">
+        amber: after a fall in the balance
+      </Say>
+      <Say x={206} y={137} tone="white">
+        white: after a rise
+      </Say>
+      <Say x={206} y={151} tone="muted">
+        RiverCoin, made up · 40 stretches
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 77 (chapter 22, 2026-12-22): what holders paid ───
+// Drawn, no chart data. PineCoin is made up (piles of 100 coins at 8.00, 12.00 and 20.00; 15.00 today: 800 + 1,200 + 2,000 = 4,000
+// and 300 × 15.00 = 4,500). The rulers are exact: NUPL = 1 − 1 ÷ MVRV. Neutral colours only: a coin under water is not a candle
+// that closed lower, so green and red stay out.
+
+const PeekHolderCosts = peek([
+  { Icon: Receipt, line1: 'Realized', line2: 'cap' },
+  { Icon: Gauge, line1: 'MVRV', line2: 'and NUPL' },
+  { Icon: Clock, line1: 'Long-term', line2: 'holders' },
+  { Icon: ListChecks, line1: 'Our', line2: 'count' },
+]);
+
+/** Three books with stickers of 8.00, 12.00 and 20.00 and a tag of 15.00 today: the 20.00 book is under water */
+function StickerBooks() {
+  const books: [number, string, boolean][] = [
+    [140, '8.00', false],
+    [206, '12.00', false],
+    [272, '20.00', true],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        PineCoin, made up: sticker on each book
+      </Say>
+      {books.map(([cx, price, under]) => (
+        <g key={price}>
+          <rect
+            x={cx - 24}
+            y="34"
+            width="48"
+            height="56"
+            rx="4"
+            className={`${styles.body} ${under ? styles.amber : styles.muted}`}
+          />
+          <Say x={cx} y={66} tone="white">
+            {price}
+          </Say>
+          <Say x={cx} y={106} tone={under ? 'amber' : 'muted'}>
+            {under ? 'under water' : 'ahead'}
+          </Say>
+        </g>
+      ))}
+      <Say x={206} y={132} tone="white">
+        tag today: 15.00
+      </Say>
+      <Say x={206} y={148} tone="muted">
+        sticker 20.00 is above today’s price
+      </Say>
+    </>
+  );
+}
+
+/** Two bars: every coin at today's price (market cap), each coin at its sticker (realized cap) */
+function RealizedCap() {
+  const left = 108;
+  const k = 192 / 4500;
+  const rows: [number, string, number, string, 'white' | 'amber'][] = [
+    [32, 'market cap 4,500.00', 4500, 'every coin at 15.00', 'white'],
+    [86, 'realized cap 4,000.00', 4000, 'each coin at its sticker', 'amber'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        PineCoin, made up
+      </Say>
+      {rows.map(([y, name, v, note, tone]) => (
+        <g key={name}>
+          <rect
+            x={left}
+            y={y}
+            width={v * k}
+            height="22"
+            rx="3"
+            className={`${styles.body} ${tone === 'amber' ? styles.amber : styles.muted}`}
+          />
+          <Say x={left} y={y + 35} tone={tone} anchor="start">
+            {name}
+          </Say>
+          <Say x={left} y={y + 46} tone="muted" anchor="start">
+            {note}
+          </Say>
+        </g>
+      ))}
+      <Say x={206} y={150} tone="white">
+        4,500.00 ÷ 4,000.00 = 1.125
+      </Say>
+    </>
+  );
+}
+
+/** A made-up line across a dashed mark at 1.0: above it coins are worth more than their stickers, under it less */
+function MvrvLine() {
+  const ys = [92, 70, 52, 40, 56, 84, 108, 96, 74];
+  const points = ys.map((y, i) => `${116 + i * 22},${y}`).join(' ');
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        MVRV over time
+      </Say>
+      <line
+        x1="106"
+        x2="306"
+        y1="80"
+        y2="80"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      <Say x={288} y={94} tone="muted" anchor="start">
+        1.0
+      </Say>
+      <polyline points={points} fill="none" className={`${styles.stroke} ${styles.amber}`} />
+      <Say x={206} y={126} tone="white">
+        above 1.0: worth more than the stickers
+      </Say>
+      <Say x={206} y={140} tone="white">
+        under 1.0: worth less
+      </Say>
+      <Say x={206} y={152} tone="muted">
+        made-up values
+      </Say>
+    </>
+  );
+}
+
+/** Two scales side by side: MVRV 0.5, 1, 1.5, 2 over NUPL −1, 0, 0.33, 0.5 (NUPL = 1 − 1 ÷ MVRV) */
+function NuplLine() {
+  const cols: [number, string, string][] = [
+    [160, '0.5', '−1'],
+    [200, '1', '0'],
+    [240, '1.5', '0.33'],
+    [280, '2', '0.5'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        one reading, two scales
+      </Say>
+      <Say x={106} y={48} tone="muted" anchor="start">
+        MVRV
+      </Say>
+      <Say x={106} y={104} tone="muted" anchor="start">
+        NUPL
+      </Say>
+      {cols.map(([cx, mvrv, nupl]) => (
+        <g key={mvrv}>
+          <Say x={cx} y={48} tone="white">
+            {mvrv}
+          </Say>
+          <line
+            x1={cx}
+            x2={cx}
+            y1="58"
+            y2="90"
+            className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+          />
+          <Say x={cx} y={104} tone="amber">
+            {nupl}
+          </Say>
+        </g>
+      ))}
+      <Say x={206} y={130} tone="white">
+        NUPL = 1 − 1 ÷ MVRV
+      </Say>
+      <Say x={206} y={148} tone="muted">
+        an MVRV of 1 is a NUPL of 0
+      </Say>
+    </>
+  );
+}
+
+/** Two rows of coins: recent buyers, with a sticker near today's price, and older holders, far under it */
+function TwoGroups() {
+  const rows: [number, string, string, 'white' | 'amber'][] = [
+    [50, 'recent buyers: sticker 14.00', 'close to the price', 'amber'],
+    [104, 'older holders: sticker 8.00', 'far under the price', 'white'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        PineCoin, made up: 15.00 today
+      </Say>
+      {rows.map(([y, name, note, tone]) => (
+        <g key={name}>
+          <Say x={106} y={y - 6} tone={tone} anchor="start">
+            {name}
+          </Say>
+          {[0, 1, 2, 3, 4].map((i) => (
+            <circle
+              key={i}
+              cx={122 + i * 28}
+              cy={y + 10}
+              r="9"
+              className={`${styles.body} ${tone === 'amber' ? styles.amber : styles.muted}`}
+            />
+          ))}
+          <Say x={106} y={y + 34} tone="muted" anchor="start">
+            {note}
+          </Say>
+        </g>
+      ))}
+    </>
+  );
+}
+
+// PineCoin's five made-up stretches under 1: [days, higher after 90 days]. 40 + 150 + 100 + 10 + 200 = 500 days; 40 + 90 + 90 + 10 + 100 = 330 = 66%
+const STRETCHES: [number, number][] = [
+  [40, 40],
+  [150, 90],
+  [100, 90],
+  [10, 10],
+  [200, 100],
+];
+
+/** Five made-up stretches: the share higher 90 days later in each, against all days at 60% */
+function StretchBars() {
+  const base = 96;
+  const k = 0.6;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={20} tone="muted">
+        higher 90 days later
+      </Say>
+      {STRETCHES.map(([days, higher], i) => {
+        const v = Math.round((higher / days) * 100);
+        const cx = 146 + i * 38;
+        return (
+          <g key={i}>
+            <rect
+              x={cx - 12}
+              y={base - v * k}
+              width="24"
+              height={v * k}
+              rx="2"
+              className={`${styles.body} ${styles.white}`}
+            />
+            <Say x={cx} y={Math.min(base - v * k - 4, base - 60 * k - 4)} tone="white">
+              {`${v}%`}
+            </Say>
+            <Say x={cx} y={108} tone="muted">
+              {String(i + 1)}
+            </Say>
+            <Say x={cx} y={120} tone="muted">
+              {String(days)}
+            </Say>
+          </g>
+        );
+      })}
+      <line
+        x1="106"
+        x2="306"
+        y1={base - 60 * k}
+        y2={base - 60 * k}
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={106} y={120} tone="muted" anchor="start">
+        days
+      </Say>
+      <Say x={206} y={136} tone="amber">
+        dashed: all days 60%
+      </Say>
+      <Say x={206} y={151} tone="muted">
+        PineCoin, made up · 500 days under 1
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 78 (chapter 22, 2026-12-22): coins, profit and value locked ───
+// Drawn, no chart data. SunCoin is made up (three coins 6.00 to 9.00, 14.00 to 11.00 and 5.00 to 5.00; a till of 37.00 over 38.00).
+// The one real pair is DefiLlama's all-chains total, 3 and 5 December 2026 (66.10 and 57.25 billion dollars, read 2026-12-22). Green
+// and red mark only the coins that gained and lost, with the words beside them; a falling total of dollars is amber.
+
+const PeekCoinProfit = peek([
+  { Icon: Gauge, line1: 'SOPR', line2: 'and 1.0' },
+  { Icon: MagnifyingGlass, line1: 'Thin', line2: 'readings' },
+  { Icon: Vault, line1: 'Value', line2: 'locked' },
+  { Icon: Note, line1: 'A clue,', line2: 'not a call' },
+]);
+
+/** Three coins, each with the price it last moved at and its value today: one ahead, one behind, one level */
+function ThreeCoins() {
+  const coins: [number, string, string, string, 'up' | 'down' | 'muted', string][] = [
+    [140, 'A', '6.00', '9.00', 'up', 'up'],
+    [206, 'B', '14.00', '11.00', 'down', 'down'],
+    [272, 'C', '5.00', '5.00', 'muted', 'level'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={20} tone="muted">
+        SunCoin, made up
+      </Say>
+      {coins.map(([cx, name, sticker, today, tone, word]) => (
+        <g key={name}>
+          <Say x={cx} y={38} tone="white">
+            {`coin ${name}`}
+          </Say>
+          <Say x={cx} y={52} tone="muted">
+            sticker
+          </Say>
+          <Say x={cx} y={64} tone="white">
+            {sticker}
+          </Say>
+          {tone === 'muted' ? (
+            <line
+              x1={cx - 10}
+              x2={cx + 10}
+              y1="86"
+              y2="86"
+              className={`${styles.stroke} ${styles.muted}`}
+            />
+          ) : (
+            <PathArrow
+              points={
+                tone === 'up'
+                  ? [
+                      [cx, 98],
+                      [cx, 74],
+                    ]
+                  : [
+                      [cx, 74],
+                      [cx, 98],
+                    ]
+              }
+              className={styles[tone]}
+            />
+          )}
+          <Say x={cx} y={114} tone="muted">
+            today
+          </Say>
+          <Say x={cx} y={126} tone="white">
+            {today}
+          </Say>
+          <Say x={cx} y={144} tone={tone}>
+            {word}
+          </Say>
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** A shop till: what the coins were spent for over what they were worth before, 37.00 ÷ 38.00 = 0.97 */
+function SoprTill() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={20} tone="muted">
+        SunCoin, made up
+      </Say>
+      <Say x={176} y={40} tone="muted">
+        spent for
+      </Say>
+      <Say x={176} y={55} tone="white">
+        12.00 + 15.00 + 10.00
+      </Say>
+      <Say x={176} y={69} tone="white">
+        = 37.00
+      </Say>
+      <line x1="112" x2="240" y1="80" y2="80" className={`${styles.stroke} ${styles.muted}`} />
+      <Say x={176} y={96} tone="muted">
+        worth before
+      </Say>
+      <Say x={176} y={111} tone="white">
+        10.00 + 20.00 + 8.00
+      </Say>
+      <Say x={176} y={125} tone="white">
+        = 38.00
+      </Say>
+      <Say x={282} y={76} tone="muted">
+        ratio
+      </Say>
+      <Say x={282} y={92} tone="amber">
+        0.97
+      </Say>
+      <Say x={206} y={148} tone="muted">
+        37.00 ÷ 38.00
+      </Say>
+    </>
+  );
+}
+
+/** A made-up wavy line across a dashed mark at 1.0: above it the coins that moved sold for more than their last price */
+function SoprLine() {
+  const ys = [70, 52, 42, 60, 94, 112, 98, 70, 50];
+  const points = ys.map((y, i) => `${116 + i * 22},${y}`).join(' ');
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={20} tone="muted">
+        Made-up line, to show the 1.0 mark
+      </Say>
+      <line
+        x1="106"
+        x2="306"
+        y1="80"
+        y2="80"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      <Say x={288} y={94} tone="muted" anchor="start">
+        1.0
+      </Say>
+      <polyline points={points} fill="none" className={`${styles.stroke} ${styles.amber}`} />
+      <Say x={206} y={134} tone="white">
+        above 1: more than the last price
+      </Say>
+      <Say x={206} y={149} tone="white">
+        below 1: less
+      </Say>
+    </>
+  );
+}
+
+/** Your own ratio: sold price over paid price, 45.00 ÷ 50.00 = 0.90 */
+function OwnRatio() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={20} tone="muted">
+        Made up
+      </Say>
+      <rect
+        x="156"
+        y="34"
+        width="100"
+        height="24"
+        rx="12"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <Say x={206} y={50} tone="white">
+        Sold 45.00
+      </Say>
+      <line x1="146" x2="266" y1="72" y2="72" className={`${styles.stroke} ${styles.muted}`} />
+      <rect
+        x="156"
+        y="86"
+        width="100"
+        height="24"
+        rx="12"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <Say x={206} y={102} tone="white">
+        Paid 50.00
+      </Say>
+      <Say x={206} y={136} tone="amber">
+        ratio 0.90
+      </Say>
+    </>
+  );
+}
+
+/** A busy day (many coins, near 1.00) beside a quiet one (three coins and one old coin, 1.56) */
+function ThinReading() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={20} tone="muted">
+        SunCoin, made up
+      </Say>
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <rect
+          key={i}
+          x={110 + i * 12}
+          y={86 - (i % 2 ? 22 : 26)}
+          width="8"
+          height={i % 2 ? 22 : 26}
+          rx="1"
+          className={`${styles.body} ${styles.muted}`}
+        />
+      ))}
+      {[0, 1, 2].map((i) => (
+        <rect
+          key={i}
+          x={224 + i * 12}
+          y="64"
+          width="8"
+          height="22"
+          rx="1"
+          className={`${styles.body} ${styles.muted}`}
+        />
+      ))}
+      <rect
+        x="260"
+        y="36"
+        width="8"
+        height="50"
+        rx="1"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <line x1="106" x2="306" y1="86" y2="86" className={`${styles.stroke} ${styles.muted}`} />
+      <Say x={154} y={102} tone="white">
+        busy day
+      </Say>
+      <Say x={154} y={116} tone="muted">
+        many coins
+      </Say>
+      <Say x={154} y={130} tone="white">
+        near 1.00
+      </Say>
+      <Say x={256} y={102} tone="white">
+        quiet day
+      </Say>
+      <Say x={256} y={116} tone="muted">
+        3 coins + 1 old
+      </Say>
+      <Say x={256} y={130} tone="amber">
+        1.56
+      </Say>
+    </>
+  );
+}
+
+/** Four made-up readings in a column with no arrow: MVRV and NUPL are one reading on two scales */
+function ChainRead() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={20} tone="muted">
+        SunCoin, made up
+      </Say>
+      <Say x={152} y={46} tone="white">
+        MVRV 0.90
+      </Say>
+      <Say x={262} y={46} tone="white">
+        NUPL −0.111
+      </Say>
+      <path
+        d="M122 56 L122 62 L292 62 L292 56"
+        fill="none"
+        className={`${styles.stroke} ${styles.amber}`}
+      />
+      <Say x={206} y={78} tone="amber">
+        one reading, two scales
+      </Say>
+      <Say x={206} y={104} tone="white">
+        on exchanges: 8%
+      </Say>
+      <Say x={206} y={122} tone="white">
+        net flow: up and down
+      </Say>
+      <Say x={206} y={146} tone="muted">
+        a clue each, none says what comes next
+      </Say>
+    </>
+  );
+}
+
+// DefiLlama all-chains total value locked (https://api.llama.fi/v2/historicalChainTvl, read 2026-12-22): 3 Dec 66,102,770,914, 5 Dec 57,245,959,880
+const TVL_BARS: [number, number][] = [
+  [66.1, 54],
+  [57.25, 46.8],
+];
+
+/** Left: DefiLlama's real all-chains total on 3 and 5 December 2026; right: 1,000 made-up coins at 10.00 and at 8.00 */
+function TvlBars() {
+  const base = 96;
+  const bars: [number, number, string, string, string][] = [
+    [120, TVL_BARS[0][1], '3 Dec', '66.10 bn', 'amber'],
+    [170, TVL_BARS[1][1], '5 Dec', '57.25 bn', 'amber'],
+    [226, 54, 'at 10.00', '10,000.00', 'muted'],
+    [288, 43.2, 'at 8.00', '8,000.00', 'muted'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={145} y={19} tone="white">
+        DefiLlama
+      </Say>
+      <Say x={145} y={31} tone="muted">
+        all chains, real
+      </Say>
+      <Say x={257} y={19} tone="white">
+        SunCoin, made up
+      </Say>
+      <Say x={257} y={31} tone="muted">
+        1,000 coins
+      </Say>
+      {bars.map(([cx, h, label, value, tone]) => (
+        <g key={label}>
+          <rect
+            x={cx - 14}
+            y={base - h}
+            width="28"
+            height={h}
+            rx="2"
+            className={`${styles.body} ${tone === 'amber' ? styles.amber : styles.muted}`}
+          />
+          <Say x={cx} y={108} tone="muted">
+            {label}
+          </Say>
+          <Say x={cx} y={120} tone="white">
+            {value}
+          </Say>
+        </g>
+      ))}
+      <Say x={145} y={140} tone="amber">
+        down 13.4%
+      </Say>
+      <Say x={257} y={140} tone="amber">
+        down 20%
+      </Say>
+    </>
+  );
+}
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -16209,6 +17029,27 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   addressVsPerson: AddressVsPerson,
   storyOrCount: StoryOrCount,
   factSheet: FactSheet,
+  peekPublicLedger: PeekPublicLedger,
+  flowPost: FlowPost,
+  explorerPage: ExplorerPage,
+  flowBars: FlowBars,
+  exchangeShare: ExchangeShare,
+  countBarsFlow: CountBarsFlow,
+  peekHolderCosts: PeekHolderCosts,
+  stickerBooks: StickerBooks,
+  realizedCap: RealizedCap,
+  mvrvLine: MvrvLine,
+  nuplLine: NuplLine,
+  twoGroups: TwoGroups,
+  stretchBars: StretchBars,
+  peekCoinProfit: PeekCoinProfit,
+  threeCoins: ThreeCoins,
+  soprTill: SoprTill,
+  soprLine: SoprLine,
+  ownRatio: OwnRatio,
+  thinReading: ThinReading,
+  chainRead: ChainRead,
+  tvlBars: TvlBars,
   readOrder: ReadOrder,
 };
 

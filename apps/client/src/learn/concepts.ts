@@ -254,6 +254,18 @@ export const CONCEPT_IDS = [
   // Chapter 21, Lesson 75 (2026-12-22)
   'usage-count',
   'fact-sheet',
+  // Chapter 22, Lesson 76 (2026-12-22)
+  'on-chain-data',
+  'block-explorer',
+  'exchange-flow',
+  // Chapter 22, Lesson 77 (2026-12-22)
+  'realized-cap',
+  'mvrv',
+  'nupl',
+  'long-term-holder',
+  // Chapter 22, Lesson 78 (2026-12-22)
+  'sopr',
+  'tvl',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -1572,6 +1584,73 @@ export const CONCEPTS: readonly Concept[] = [
     peek: 'One page about one coin: what it does, how many exist, when locked coins open and how it is used, each line with a date and a source.',
     think:
       'a car’s service record: it lists what is known, and does not say whether to buy the car.',
+    access: FREE,
+  },
+  // Chapter 22, Lesson 76 (2026-12-22)
+  {
+    id: 'on-chain-data',
+    term: 'On-chain data',
+    peek: 'Everything a blockchain records: which coins moved, to which addresses, how much, the fee, and the time stamp of the block that holds it.',
+    think: 'a roll of public receipts: every sale is written down, with no names and no reasons.',
+    access: FREE,
+  },
+  {
+    id: 'block-explorer',
+    term: 'Block explorer',
+    peek: 'A free website that lets anyone search a blockchain: its blocks, payments and addresses.',
+    think: 'a records office with a public search window.',
+    access: FREE,
+  },
+  {
+    id: 'exchange-flow',
+    term: 'Exchange flow',
+    peek: 'Coins arriving at (inflow) and leaving (outflow) addresses researchers label as an exchange’s. Net flow is inflow minus outflow.',
+    think: 'a counter at a shop door: it tallies who walks in and out, not why.',
+    access: FREE,
+  },
+  // Chapter 22, Lesson 77 (2026-12-22)
+  {
+    id: 'realized-cap',
+    term: 'Realized cap',
+    peek: 'Every coin counted at the price on the day it last moved, added up: an estimate of what holders paid in all. Defined coin by coin, most often quoted for Bitcoin.',
+    think: 'a bookshop’s stock counted at what the shop paid, not at today’s shelf prices.',
+    access: FREE,
+  },
+  {
+    id: 'mvrv',
+    term: 'MVRV',
+    peek: 'Market cap divided by realized cap. Above 1, coins are worth more than their stickers on average; under 1, less. A past pattern, not a rule.',
+    think: 'a shop’s shelf prices divided by what it paid for the stock.',
+    access: FREE,
+  },
+  {
+    id: 'nupl',
+    term: 'NUPL',
+    peek: 'Market cap minus realized cap, divided by market cap: MVRV on another scale, 0 where MVRV is 1. Above 0 the market holds more paper profit than loss.',
+    think: 'the same shop’s ledger, read as a share of its shelf value instead of a ratio.',
+    access: FREE,
+  },
+  {
+    id: 'long-term-holder',
+    term: 'Long-term holder',
+    peek: 'Coins that have not moved for about 155 days, one data firm’s convention, not a law.',
+    think: 'books that have sat on the shelf so long they rarely sell.',
+    access: FREE,
+  },
+  // Chapter 22, Lesson 78 (2026-12-22)
+  {
+    id: 'sopr',
+    term: 'SOPR',
+    peek: 'Spent Output Profit Ratio: what the coins that moved were worth when spent, divided by what they were worth when they last moved. Above 1 they were spent, on average, for more than their last price; below 1, for less. Most often quoted for Bitcoin.',
+    think: 'a shop’s till at closing: what the sales took in, against what the goods cost.',
+    access: FREE,
+  },
+  {
+    id: 'tvl',
+    term: 'Total value locked',
+    peek: 'TVL: the dollar value of the assets users have deposited in an app’s smart contracts, added up. A price fall lowers it, even if nobody leaves.',
+    think:
+      'the goods on a self-service shop’s shelves, priced in dollars: when prices drop the shelves are worth less, though nobody took anything.',
     access: FREE,
   },
 ];

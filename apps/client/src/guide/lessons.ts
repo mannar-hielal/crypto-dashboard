@@ -96,6 +96,9 @@ export const LESSON_IDS = [
   'lesson-supply-rules',
   'lesson-token-unlocks',
   'lesson-real-use',
+  'lesson-public-ledger',
+  'lesson-holder-costs',
+  'lesson-coin-profit',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -620,7 +623,31 @@ export type LessonArtId =
   | 'sixBlocks'
   | 'addressVsPerson'
   | 'storyOrCount'
-  | 'factSheet';
+  | 'factSheet'
+  // Chapter 22, Lesson 76 (2026-12-22)
+  | 'peekPublicLedger'
+  | 'flowPost'
+  | 'explorerPage'
+  | 'flowBars'
+  | 'exchangeShare'
+  | 'countBarsFlow'
+  // Chapter 22, Lesson 77 (2026-12-22)
+  | 'peekHolderCosts'
+  | 'stickerBooks'
+  | 'realizedCap'
+  | 'mvrvLine'
+  | 'nuplLine'
+  | 'twoGroups'
+  | 'stretchBars'
+  // Chapter 22, Lesson 78 (2026-12-22)
+  | 'peekCoinProfit'
+  | 'threeCoins'
+  | 'soprTill'
+  | 'soprLine'
+  | 'ownRatio'
+  | 'thinReading'
+  | 'chainRead'
+  | 'tvlBars';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -1396,6 +1423,47 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'A speech bubble saying partnered with a big company, labelled a story, beside a tally of four strokes with the words source and date, labelled a count, and the question could a stranger redo it?',
   factSheet:
     'A one-page sheet headed each line: a date and a source, with five lines: what it does, coins out and the most, when locked coins open, how it is used: one count, and, in amber, what would change my mind.',
+  peekPublicLedger:
+    'The lesson’s four topics as a numbered path: on-chain data, a block explorer, coins on exchanges and our count.',
+  flowPost:
+    'A made-up social post, labelled made-up post, reading 7,500 coins just landed on an exchange. Dump coming? Under it three friends answer in bubbles: Sell now, Short it and Ignore it.',
+  explorerPage:
+    'A made-up block explorer page for one payment: it spends 0.5000 from an earlier payment, pays 0.3000 to address A and 0.1990 to address B, has a fee of 0.0010 and a block time stamp of 14:02 UTC. A note says made-up values; a real explorer shows the same kinds of fields.',
+  flowBars:
+    'Ten daily bars of RiverCoin’s net flow to exchanges, made up, with a zero line: net inflow days above it and net outflow days below. Day 8 has one long bar down, labelled −300. The labels day 1 and day 10 sit at the ends, and a note says above the line in, below it out.',
+  exchangeShare:
+    'One long bar for RiverCoin’s 4,000 coins, made up, with 600 of them in amber at labelled exchange addresses and 3,400 elsewhere, and the sum 600 ÷ 4,000 = 15%.',
+  countBarsFlow:
+    'Three pairs of bars of how often the price was higher 30 days later, in RiverCoin’s made-up count: the first 20 stretches, 60% after a fall in the exchange balance and 50% after a rise; the next 20, 40% and 60%; all 40, 50% and 55%. Notes say amber is after a fall in the balance, white after a rise, and RiverCoin, made up, 40 stretches.',
+  peekHolderCosts:
+    'The lesson’s four topics as a numbered path: realized cap, MVRV and NUPL, long-term holders and our count.',
+  stickerBooks:
+    'Three books with stickers of 8.00, 12.00 and 20.00 and a tag of 15.00 today, made-up PineCoin: the 8.00 and 12.00 books are marked ahead and the 20.00 book, whose sticker is above today’s price, under water.',
+  realizedCap:
+    'Two bars for made-up PineCoin: market cap 4,500.00, every coin at 15.00, and realized cap 4,000.00, each coin at its sticker, with the sum 4,500.00 ÷ 4,000.00 = 1.125.',
+  mvrvLine:
+    'A made-up line that rises and falls across a dashed mark at 1.0, with the words above 1.0: worth more than the stickers, under 1.0: worth less, and the note made-up values.',
+  nuplLine:
+    'Two scales side by side: MVRV 0.5, 1, 1.5 and 2 above NUPL −1, 0, 0.33 and 0.5, each pair joined by a dashed line, with the rule NUPL = 1 − 1 ÷ MVRV and the note that an MVRV of 1 is a NUPL of 0.',
+  twoGroups:
+    'Two rows of coins for made-up PineCoin at 15.00 today: recent buyers with a sticker of 14.00, close to the price, and older holders with a sticker of 8.00, far under the price.',
+  stretchBars:
+    'Five bars for made-up PineCoin, of how often the price was higher 90 days later, by stretch under 1: stretch 1 100%, stretch 2 60%, stretch 3 90%, stretch 4 100% and stretch 5 50%, with a dashed line at all days, 60%, the days 40, 150, 100, 10 and 200, and the note 500 days under 1.',
+  peekCoinProfit:
+    'The lesson’s four topics as a numbered path: SOPR and 1.0, thin readings, value locked and a clue, not a call.',
+  threeCoins:
+    'Three made-up SunCoin coins: A with a sticker of 6.00 valued at 9.00, up; B with a sticker of 14.00 valued at 11.00, down; C with a sticker of 5.00 valued at 5.00, level.',
+  soprTill:
+    'A made-up till: value spent 12.00 + 15.00 + 10.00 = 37.00 over value before 10.00 + 20.00 + 8.00 = 38.00, a ratio of 0.97.',
+  soprLine:
+    'A made-up line that crosses a dashed mark at 1.0 twice, with the words above 1: more than the last price, and below 1: less.',
+  ownRatio: 'Two made-up price tags, sold 45.00 over paid 50.00, with a ratio of 0.90.',
+  thinReading:
+    'Two made-up days: a busy day of many coins with a ratio near 1.00, and a quiet day of three coins and one old coin, in amber, with a ratio of 1.56.',
+  chainRead:
+    'Four made-up SunCoin readings with no arrow: MVRV 0.90 and NUPL −0.111, joined by a bracket labelled one reading, two scales, then 8% of the coins on exchanges and a net flow that goes up and down, and the note that a clue each, none says what comes next.',
+  tvlBars:
+    'Left, DefiLlama’s real all-chains total value locked, read 22 December 2026: 66.10 billion dollars on 3 December 2026 and 57.25 billion on 5 December, down 13.4%. Right, made-up SunCoin with 1,000 coins: 10,000.00 at a price of 10.00 and 8,000.00 at 8.00, down 20%.',
   cancelRule:
     'Two ways to take a waiting order down: five day boxes with the line cancel after 5 days, and a price line with cancel if price trades up to 118.25, 10% over a limit buy at 107.50, with the caption our examples, not a rule.',
   squeezeExits:
@@ -22234,6 +22302,714 @@ const lessonRealUse: Lesson = {
   access: FREE,
 };
 
+// Fact-checked text note 269 (outline notes 257). Chapter 22 opens: what a chain records, how to look a payment up for free,
+// what coins arriving at an exchange can and cannot say. No Coin Metrics figure is printed (its data's licence is not clear
+// for this use, read 2026-12-22): every count here is the made-up RiverCoin's. The one real figure is Bitcoin block 981,092
+// (mempool.space, 2026-12-22).
+const lessonPublicLedger: Lesson = {
+  id: 'lesson-public-ledger',
+  number: 76,
+  title: 'What anyone can look up',
+  stage: 'What the chain shows',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: '7,500 coins just moved',
+      art: 'flowPost',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Zoe’s feed shows a post: “7,500 coins just landed on an exchange. Dump coming?” Three friends answer at once. One says sell now. One says short it. One says ignore it. The post is made up, but posts like it appear every day. Can a number from the chain tell you what the price does next?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekPublicLedger',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What a chain records, and who can read it',
+        'How to look up a payment for free on a block explorer',
+        'What coins arriving at an exchange can and cannot tell you',
+        'Why a small tilt in a count is not a rule',
+      ],
+    },
+    {
+      title: 'Everything is written down',
+      art: 'ledger',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 7, the blockchain is open: anyone can read it. What it records is called [[on-chain data|on-chain-data]]. On Bitcoin, a payment lists which earlier coins it spends, the addresses that get the new ones, and the amounts. What it leaves over is the fee (Lesson 8). The block that holds the payment carries a time stamp. An address is a string of characters, not a name. Other chains record a little differently; our example is Bitcoin.',
+    },
+    {
+      title: 'Is it on the chain?',
+      quiz: {
+        question: 'Which of these is written on the chain?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        options: [
+          'An order waiting in an exchange’s book',
+          'The name behind an address',
+          'The fee paid in a payment',
+          'A trader’s plan',
+        ],
+        correct: 2,
+        explain:
+          'A payment’s fee, the part it leaves over (Lesson 8), is part of the record, and any explorer shows it. An order waiting in an exchange’s book lives inside the exchange (Lesson 12). A name is not written next to an address, and a plan stays in a trader’s head or journal.',
+      },
+    },
+    {
+      title: 'Look it up yourself',
+      art: 'explorerPage',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'From Lesson 75: you can look things up for free. A [[block explorer|block-explorer]] is a website that lets anyone search the chain: each block, each payment, each address. For Bitcoin, mempool.space is one. For Ethereum, Etherscan is one. Type the site’s address yourself, never follow a link in a post; search a payment id. Real block 981,092 carries the time stamp 21 December 2026, 17:18 UTC (not the one drawn). This app has no explorer, and you never need one.',
+    },
+    {
+      title: 'What it cannot say',
+      art: 'cexMiddle',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'From Lesson 12: trades match inside the exchange, so usually only deposits, withdrawals and the exchange’s own wallet moves touch the chain. The chain shows coins moving between addresses. It does not show who owns them, why they moved, or the buying and selling inside an exchange. An address is not a person (Lesson 75). A “whale” is just a big address, and a rich list ranks addresses: an exchange’s address can hold many people’s coins (Lesson 7).',
+    },
+    {
+      title: 'Pick three: what the chain shows',
+      quiz: {
+        format: 'pick',
+        question:
+          'One payment sits on the chain. Which three things can anyone read about it? Pick three.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        tiles: [
+          { label: 'The amount', icon: 'coins', right: true },
+          { label: 'Its fee', icon: 'note', right: true },
+          { label: 'The time stamped on its block', icon: 'calendar', right: true },
+          { label: 'Who owns the address', icon: 'people', right: false },
+          { label: 'Why it was sent', icon: 'mail', right: false },
+          { label: 'What the sender will do next', icon: 'eye', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The amount, the fee (Lesson 8) and the block’s time stamp are written down, and anyone can read them. Who is behind an address is not (Lesson 75), the reason for a payment is not, and the sender’s next move is not on any chain yet.',
+      },
+    },
+    {
+      title: 'Coins arriving, coins leaving',
+      art: 'flowBars',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Researchers collect addresses they know belong to exchanges and label them; the labels are their work, not written on the chain. Then they add up the coins that move in and out. [[Exchange flow|exchange-flow]] has three parts. Inflow is the coins arriving at those addresses. Outflow is the coins leaving them. Net flow is inflow minus outflow: a minus sign means more left than arrived. The bars show ten made-up days.',
+    },
+    {
+      title: 'Read a net flow',
+      quiz: {
+        context:
+          'RiverCoin is made up. Its labelled exchange addresses took in 300 coins today and sent out 500.',
+        question: 'What is the net flow?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'A net outflow of 200',
+          'A net inflow of 200',
+          'A net flow of 800 (300 + 500)',
+          'No net flow: they cancel out',
+        ],
+        correct: 0,
+        explain:
+          'Net flow is inflow minus outflow: 300 − 500 = −200. The minus sign means more coins left than arrived, so it is a net outflow of 200. Adding the two (800) is not a net, and an inflow of 200 gets the sign the wrong way round.',
+      },
+    },
+    {
+      title: 'How much sits there',
+      art: 'exchangeShare',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Researchers also add up the coins resting at those labelled addresses. Divide by all the coins, the [[circulating supply|circulating-supply]] of Lesson 73, and you get the share held at exchanges. Labels are as known today, so the share is only as good as the labels. A share says how much sits there, not what its holders will do. The next card does the sum.',
+    },
+    {
+      title: 'Math: share on exchanges',
+      art: 'exchangeShare',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'RiverCoin, made up: 600 of its 4,000 coins sit at labelled exchange addresses. What share of all its coins is that? Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Divide', sum: '600 ÷ 4,000 = 0.15' },
+          { label: 'As a percent', sum: '0.15 × 100 = 15%' },
+        ],
+        answer:
+          '**15%** of RiverCoin’s coins sit at labelled exchange addresses. By itself, that share says nothing about the price.',
+      },
+    },
+    {
+      title: 'The textbook, and its holes',
+      art: 'flowBars',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'The textbook reading: coins leaving exchanges may be kept by their owners, so fewer are around to sell; coins arriving may be for sale. The holes: arriving coins can be for trading, lending or a wallet move. Labels can be incomplete. Flows are uneven: in RiverCoin’s ten made-up days, one day’s net outflow of 300 was bigger than the 75 that the other nine days together took in.',
+    },
+    {
+      title: 'Arrived at an exchange: what does it prove?',
+      quiz: {
+        context:
+          'RiverCoin is made up. A post says 2,000 coins just reached an address labelled as an exchange’s.',
+        question: 'What does that prove?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'Their owner is selling them right now',
+          'The price will fall after this',
+          'A buyer is waiting on the other side',
+          'Only that they arrived',
+        ],
+        correct: 3,
+        explain:
+          'The chain shows the arrival, nothing more: why and when are unknown. Coins can go to an exchange to be sold, lent, traded or just moved, and a trade inside the exchange does not touch the chain (Lesson 12). So a sale, a drop and a buyer are all guesses added to the fact.',
+      },
+    },
+    {
+      title: 'A tilt, and its flip',
+      art: 'countBarsFlow',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'RiverCoin, made up: 40 stretches of 30 days. A tilt is a small lean. First 20 stretches: the price was higher 30 days later after 6 of 10 falls in the exchange balance (60%) and 5 of 10 rises (50%). Next 20: it flipped, 4 of 10 (40%) and 6 of 10 (60%). All 40: 10 of 20 (50%) and 11 of 20 (55%). Too small to trust, not a rule.',
+    },
+    {
+      title: 'What did the count show?',
+      quiz: {
+        context: 'RiverCoin’s made-up count of 40 stretches, 30 days each.',
+        question: 'What does RiverCoin’s count show?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        options: [
+          'It rose, a rule for the next 30 days',
+          'Rising balances always came before a fall',
+          'A small tilt that flipped: not a rule',
+          'Falling balances did better in both halves',
+        ],
+        correct: 2,
+        explain:
+          'In the first 20 stretches the price was higher after 60% of falls and 50% of rises, then the gap turned round (40% against 60%). Over all 40 it was 50% against 55%. A small tilt that flips is not a rule. “Always” and “both halves” fail because the second half said otherwise.',
+      },
+    },
+  ],
+  // Your call, after the count: Zoe's post is back in her feed
+  momentAfter: 13,
+  moment: {
+    context:
+      'The post is back in Zoe’s feed: “7,500 coins just landed on an exchange. Dump coming?” She feels the pull of fear (Lesson 18). She has a trade plan with a written price that proves her wrong (Lesson 28).',
+    question: 'What does Zoe do first?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Sell now, before the dump the post says is coming',
+      'Write what she knows; check her plan',
+      'Short it: the post says a dump is coming',
+      'Ignore every post and every number from now on',
+    ],
+    correct: 1,
+    explain:
+      'What she knows is small: coins reached an address labelled as an exchange’s, and nothing about why or when. A post is a headline, and from Lesson 18 a headline is a reason to check, not to rush. A small tilt in a count is not a rule, so the plan, with its entry and the price that proves her wrong (Lesson 28), still decides. Selling and shorting act on a guess. Ignoring everything throws a clue away.',
+  },
+  checks: [],
+  notePrompt:
+    'Find one post or headline on any news site that quotes a chain number. In your journal, write what the number shows and what it cannot say.',
+  canDo: [
+    { text: 'say what a blockchain records and what it does not' },
+    { text: 'look up a payment on a block explorer, outside this app' },
+    { text: 'read inflow, outflow and net flow' },
+    { text: 'work out the share of coins held at labelled exchange addresses' },
+    { text: 'say why a small tilt in a count is not a rule' },
+  ],
+  recap: {
+    title: 'What anyone can look up',
+    points: [
+      { text: 'The chain is a public record anyone can search for free.' },
+      { text: 'It shows amounts, fees and block time stamps, not owners or reasons.' },
+      { text: 'Coins arriving at an exchange prove only that they arrived.' },
+      { text: 'A small tilt in a count can flip: it is not a rule.' },
+    ],
+    highlight: {
+      text: 'You can now say what a chain records and look a payment up for free. You can read a net flow without reading a forecast into it. Next up: Lesson 77, “What holders paid”.',
+    },
+  },
+  access: FREE,
+};
+
+// Fact-checked text note 270 (outline notes 257), built with its Plan B for every Coin Metrics figure: the data's licence is still
+// not clear for this use (read 2026-12-22), so no Coin Metrics figure or name is printed; the sums and the count use the made-up
+// PineCoin. The one real figure is Bitcoin's Bybit spot close on 2 and 4 December 2026 (the hook's chart). NUPL = 1 − 1 ÷ MVRV
+// is our algebra from the two definitions; the 155-day and 3.5 and 1.0 readings are one data firm's guide, softened.
+// Bybit spot BTCUSDT daily closes (UTC, fetched 2026-12-22): 2 Dec 58,934.20; 4 Dec 45,490.80 (low 41,858.00); 45,490.80 ÷ 58,934.20 − 1 = −22.8%.
+const BTC_DEC_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-12-20',
+  bars: 40,
+  markers: [
+    { date: '2026-12-02', text: '58,934.20', position: 'above' },
+    { date: '2026-12-04', text: '45,490.80', position: 'below' },
+  ],
+  freezeAt: '2026-12-04',
+  label:
+    'Bitcoin spot daily candles from 11 November to 4 December 2026: it closed at 58,934.20 on 2 December and at 45,490.80 on 4 December, 22.8% lower in two days.',
+  fallback: 'swings',
+};
+
+const lessonHolderCosts: Lesson = {
+  id: 'lesson-holder-costs',
+  number: 77,
+  title: 'What holders paid',
+  stage: 'What the chain shows',
+  minutes: 12,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Down 22.8% in two days',
+      chart: BTC_DEC_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'stand' },
+      text: 'Bitcoin closed at 58,934.20 on 2 December 2026 and at 45,490.80 on 4 December: 22.8% lower in two days (Bybit spot). Zoe looks at the chart and wonders about a different number. The coins that exist today each last moved at some price. On average, was that price above 45,490.80, or below? The chart cannot say. The chain lets us estimate it, and this lesson shows how.',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekHolderCosts',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What realized cap adds up, and what it leaves out',
+        'MVRV and NUPL: today’s value set against what holders paid',
+        'Why coins unmoved for about 155 days get their own group',
+        'Why a tilt from a few stretches is not a rule',
+      ],
+    },
+    {
+      title: 'The sticker on every coin',
+      art: 'stickerBooks',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Your paper profit (Lesson 1) is today’s price against your Avg cost (Lesson 62). For a coin, the sticker is its price on the day it last moved, not what you paid. A sticker above today’s price means the coin is worth less than its sticker: under water.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a bookshop whose stickers show what it paid. It stops matching here: a sticker resets when a coin moves, even to its owner’s wallet.',
+      },
+    },
+    {
+      title: 'Realized cap',
+      art: 'realizedCap',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'From Lesson 73, market cap prices every coin at today’s price. [[Realized cap|realized-cap]] prices each coin at its sticker, the price on the day it last moved, and adds them up. One data firm’s guide calls that an estimate of what holders paid in all. Coins last moved before Bitcoin had a price count as about nothing. The name says realized, but nothing was sold. Real readings are mostly quoted for Bitcoin; this lesson’s figures are made up.',
+    },
+    {
+      title: 'Which price?',
+      quiz: {
+        context: 'PineCoin is made up.',
+        question:
+          'A PineCoin coin last moved when the price was 8.00. Today the price is 15.00. At what price does realized cap count that coin?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          '15.00, today’s price',
+          '8.00, the price when it last moved',
+          '0, because it was not sold today',
+          'Its price on the day it was first created',
+        ],
+        correct: 1,
+        explain:
+          'Realized cap counts each coin at the price of the day it last moved, so this coin is 8.00. Market cap would count it at 15.00. A coin counts as about nothing only if it last moved before the coin had any price.',
+      },
+    },
+    {
+      title: 'MVRV',
+      art: 'mvrvLine',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: '[[MVRV|mvrv]] (market value to realized value) is market cap divided by realized cap: today’s value against what holders paid. Above 1, coins are worth more than their stickers on average; under 1, less. One firm’s guide says that above about 3.5 came near the late stages of past rises, and under 1 near the ends of past long falls. A past pattern, not a rule.',
+    },
+    {
+      title: 'Math: three piles',
+      art: 'realizedCap',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'PineCoin, made up, has 300 coins in three piles of 100. They last moved when the price was 8.00, 12.00 and 20.00. Today it is 15.00. How does today’s value compare with the stickers? Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Pile one', sum: '100 × 8.00 = 800.00' },
+          { label: 'Pile two', sum: '100 × 12.00 = 1,200.00' },
+          { label: 'Pile three', sum: '100 × 20.00 = 2,000.00' },
+          { label: 'Realized cap', sum: '800.00 + 1,200.00 + 2,000.00 = 4,000.00' },
+          { label: 'Market cap', sum: '300 × 15.00 = 4,500.00' },
+          { label: 'MVRV', sum: '4,500.00 ÷ 4,000.00 = 1.125' },
+        ],
+        answer:
+          '**1.125**: today’s value is 12.5% above what the stickers add up to. The pile with the 20.00 sticker is under water; the other two are ahead.',
+      },
+    },
+    {
+      title: 'Read the ratio',
+      quiz: {
+        context: 'PineCoin is made up.',
+        question: 'PineCoin’s MVRV is 0.80. What does that say?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          '80% of its holders are in profit, 20% in loss',
+          'The price is about to rise from here',
+          'On average, coins are under their stickers',
+          'The price is about to fall from here',
+        ],
+        correct: 2,
+        explain:
+          '0.80 means market cap is 80% of realized cap: on average the coins are worth about 20% less than their stickers. It averages by value; it is not a count of holders, and it does not say which way the price goes next.',
+      },
+    },
+    {
+      title: 'NUPL: the same reading, another scale',
+      art: 'nuplLine',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: '[[NUPL|nupl]] is market cap minus realized cap, divided by market cap. Above 0, the market holds more paper profit than loss; below 0, more loss. Some charts use this scale instead. It is MVRV on another scale: NUPL = 1 − 1 ÷ MVRV. An MVRV of 1 is a NUPL of 0. Not a second opinion. The guide says the further from zero, the more markets have tended toward tops or bottoms. A tendency, for the whole network.',
+    },
+    {
+      title: 'Math: market cap and realized cap',
+      art: 'nuplLine',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'PineCoin, made up: market cap 900 million USDT, realized cap 1,000 million. No real figure is used: this app has no on-chain data. What are its MVRV and its NUPL? Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'MVRV', sum: '900 ÷ 1,000 = 0.90' },
+          { label: 'The gap, in millions', sum: '900 − 1,000 = −100' },
+          { label: 'NUPL', sum: '−100 ÷ 900 ≈ −0.111' },
+        ],
+        answer:
+          'NUPL is about **−0.111**: roughly 11% of the market cap is paper loss, all together. We divide by 900, the whole market cap. That equals 1 − 1 ÷ 0.90 = −0.111. It describes a whole network on one day, not you, and it says nothing about what comes next.',
+      },
+    },
+    {
+      title: 'Who holds, and for how long',
+      art: 'twoGroups',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Coins have an age: the time since they last moved. One firm treats coins as [[long-term holder|long-term-holder]] coins once they have rested about 155 days, because past spending showed they are unlikely to move after that. It is one firm’s line, a convention, not a law; other firms use other ones. Lately bought coins have a sticker near today’s price, so a small fall puts them under water first.',
+    },
+    {
+      title: 'Who falls under water first?',
+      quiz: {
+        context: 'PineCoin is made up.',
+        question:
+          'Recent buyers’ coins have a sticker of 14.00 and older coins 8.00. The price falls from 15.00 to 13.00. Who is under water now?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'Only the recent buyers’ coins',
+          'Both the recent and the older coins',
+          'Neither group is under water',
+          'Only the older coins',
+        ],
+        correct: 0,
+        explain:
+          'At 13.00, the recent coins are 1.00 under their 14.00 sticker. The older coins are still 5.00 above their 8.00 sticker, so they are ahead. That is arithmetic about a made-up fall, not a forecast.',
+      },
+    },
+    {
+      title: 'Match: the term and what it says',
+      quiz: {
+        format: 'match',
+        question: 'Match each term to what it says.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        pairs: [
+          { term: 'Realized cap', meaning: 'Each coin counted at the price when it last moved' },
+          { term: 'MVRV above 1', meaning: 'On average, coins are worth more than their stickers' },
+          { term: 'NUPL below 0', meaning: 'More paper loss than paper profit on balance' },
+          { term: 'Unmoved about 155 days', meaning: 'Long-term holder coins' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Realized cap uses each coin’s last-move price. An MVRV above 1 means market cap is over realized cap. A NUPL below 0 means the market holds more paper loss than profit. Coins that rest about 155 days are the long-term group.',
+      },
+    },
+    {
+      title: 'We counted: MVRV under 1',
+      art: 'stretchBars',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'PineCoin, made up: 500 days with MVRV under 1, in five stretches picked out afterwards, which is hindsight (Lesson 15). The price was higher 90 days later after 330 of them (66%), against 60% on all days. Two stretches did no better than all days. The first days of the four later stretches ended −4%, −24%, +40% and −3%. A tilt from five stretches, not a rule.',
+    },
+    {
+      title: 'What did our count find?',
+      quiz: {
+        context: 'PineCoin’s made-up count of days with MVRV under 1.',
+        question: 'What did the count find?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        options: [
+          'Under 1 always marked the bottom of the fall',
+          'A tilt from five stretches: not a rule',
+          'Under 1 always came before a bigger fall',
+          'It showed nothing at all, so the stretches are useless',
+        ],
+        correct: 1,
+        explain:
+          'The price was higher 90 days later a little more often (66% against 60%), but that comes from five stretches, two of which did no better than all days, and the first days ended −4%, −24%, +40% and −3%. A handful of episodes is too few to call a rule, and “nothing at all” and “always” are both wrong.',
+      },
+    },
+  ],
+  // Your call, after the count
+  momentAfter: 13,
+  moment: {
+    context:
+      'MVRV has just fallen under 1 for a coin Zoe follows. A friend writes: “Every past bottom had MVRV under 1. The bottom is in. Buy with everything!” Zoe has a trade plan, but nothing written about this reading yet.',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Buy with everything, as the friend says, before the price turns',
+      'Wait until MVRV reaches 0.5, then buy with everything at once',
+      'Treat it as one clue and check it against her plan',
+      'Sell everything now, before it falls any further',
+    ],
+    correct: 2,
+    explain:
+      'Under 1 has come with very different endings in a count like ours, so it is a clue, not a call. “With everything” is greed talking (Lesson 18). Her plan has a price that proves it wrong (Lesson 28) and a size from the loss she accepts (Lesson 17). Waiting for 0.5 invents a rule nothing here supports, and selling everything is a call the other way.',
+  },
+  checks: [],
+  notePrompt:
+    'Make up one buy first, or pick a coin you hold in Assets. Write its Avg cost and today’s price, say whether it is under water, and write one thing that number cannot tell you.',
+  canDo: [
+    { text: 'say what realized cap adds up, and what it leaves out' },
+    { text: 'work out MVRV and NUPL for a made-up coin' },
+    { text: 'say who falls under water first' },
+    { text: 'say why a tilt from a few stretches is not a rule' },
+  ],
+  recap: {
+    title: 'What holders paid',
+    points: [
+      {
+        text: 'Realized cap prices each coin at its last move; market cap prices all at today’s price.',
+      },
+      { text: 'MVRV and NUPL set today’s value against it: one reading on two scales.' },
+      {
+        text: 'Coins unmoved for about 155 days form a group; recent buyers fall under water first.',
+      },
+      { text: 'MVRV under 1 has come with very different endings: a clue, not a call.' },
+    ],
+    highlight: {
+      text: 'You can now read MVRV and NUPL and say what they cannot tell you. Next up: Lesson 78, “Coins, profit and value locked”.',
+    },
+  },
+  access: FREE,
+};
+
+// Fact-checked text note 271 (outline notes 257), built with its Plan B for card 10: the Coin Metrics data's licence is still not
+// clear for this use (read 2026-12-22, see the APP_LOG entry), so no Coin Metrics figure or name is printed and the side-by-side
+// readings are SunCoin's, made up. No chart scene: every picture is drawn. The one real pair is DefiLlama's all-chains total value
+// locked (https://api.llama.fi/v2/historicalChainTvl, read 2026-12-22; its FAQ says the API "is an open API and it free to use" and asks for
+// a citation): 3 Dec 66,102,770,914, 5 Dec 57,245,959,880, −13.4%; Bybit spot closes (UTC): Bitcoin 52,851.10 to 43,081.30 (−18.5%, open to open −22.8%),
+// Ether 1,614.43 to 1,329.59 (−17.6%, open to open −14.1%): "over 14%" holds both ways. No SOPR value is quoted.
+const lessonCoinProfit: Lesson = {
+  id: 'lesson-coin-profit',
+  number: 78,
+  title: 'Coins, profit and value locked',
+  stage: 'What the chain shows',
+  minutes: 12,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Three coins moved today',
+      art: 'threeCoins',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Three SunCoin coins moved today. Each carries a sticker: its price when it last moved (Lesson 77). A: sticker 6.00, valued at 9.00 today. B: sticker 14.00, valued at 11.00. C: sticker 5.00, valued at 5.00. On balance, did the day’s moves come out ahead, behind or level?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekCoinProfit',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What SOPR divides, and what 1.0 means',
+        'Why one reading is thin',
+        'What value locked counts, and why a price move changes it',
+        'How to write a reading down: a clue, not a call',
+      ],
+    },
+    {
+      title: 'A till at closing',
+      art: 'soprTill',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Closing a trade makes paper profit real (Lesson 1). For every coin that moved today, ask: what was it worth when spent, against what it was worth before? [[SOPR|sopr]] divides the first by the second.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a till at closing: what every sale took in, against what the goods cost. It stops matching here: the chain counts every move, even to your own other wallet.',
+      },
+    },
+    {
+      title: 'Math: three coins',
+      art: 'soprTill',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'SunCoin: three coins moved today. Last moved at 10.00, 20.00 and 8.00; spent at 12.00, 15.00 and 10.00. Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Value spent', sum: '12.00 + 15.00 + 10.00 = 37.00' },
+          { label: 'Value before', sum: '10.00 + 20.00 + 8.00 = 38.00' },
+          { label: 'SOPR', sum: '37.00 ÷ 38.00 = 0.97' },
+        ],
+        answer:
+          '**0.97**: just under break even. A ratio, so 1 is level whatever the sizes. The coins that moved were spent for about 3% less than their last price. Back to the first card’s three coins: 9.00 + 11.00 + 5.00 = 25.00 against 6.00 + 14.00 + 5.00 = 25.00, so 1.00: level, even with one winner and one loser. Fees left out.',
+      },
+    },
+    {
+      title: 'Read the number',
+      quiz: {
+        context: 'SunCoin is made up.',
+        question: 'A day’s SOPR is 1.10. What is true?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        options: [
+          'About 10% of all the coins were sold, and the rest stayed put',
+          'The price rose 10% today, and every holder is ahead',
+          'The coins that moved sold, on average, about 10% above their last price',
+          'About 10% of all holders are in profit, whether or not their coins moved today',
+        ],
+        correct: 2,
+        explain:
+          'SOPR divides, for the coins that moved, what they were worth when spent by what they were worth when they last moved, so 1.10 means about 10% more. It says nothing about how many coins moved, what today’s price did, or how many holders are ahead: coins that sat still are not in the sum.',
+      },
+    },
+    {
+      title: 'The line at 1',
+      art: 'soprLine',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'Charts draw SOPR with a line at 1. Above it, the coins that moved were spent, on average, for more than their last price; below it, for less; at 1, level. One data firm’s guide reads a rising line as people selling at a gain, a falling one as people selling at a loss. Some free sites publish a daily SOPR, often days late. We have not counted what followed a dip under 1, so we claim nothing about it.',
+    },
+    {
+      title: 'Your own number',
+      art: 'ownRatio',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 1: a closed trade makes your profit real. Your own ratio is one trade: sold price ÷ paid price. Bought at 50.00, sold at 45.00: 45.00 ÷ 50.00 = 0.90, a loss. Avg cost in Assets (Lesson 62) is your paid price, averaged. This app has no chain view; this is the same idea on your own two prices. Spot fees (0.1% each way) lower it a little.',
+    },
+    {
+      title: 'Your ratio',
+      quiz: {
+        context: 'SunCoin is made up.',
+        question:
+          'You bought at 30.00 and sold at 33.00, before fees. What is your ratio, sold price ÷ paid price?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: ['1.10', '0.91, paid ÷ sold', '3.00, the gap in price', '0.10, the gain only'],
+        correct: 0,
+        explain:
+          '33.00 ÷ 30.00 = 1.10: a gain of about 10%. 0.91 is paid ÷ sold, upside down. 3.00 is the gap between the prices, not a ratio. 0.10 is the gain (3.00) over the paid price, which is the profit, not the ratio.',
+      },
+    },
+    {
+      title: 'Why one reading is thin',
+      art: 'thinReading',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'One day’s reading is thin. Every move counts, even to your own other wallet. A quiet day can swing: three ordinary coins (10.00 to 10.00) plus one old coin (2.00 to 20.00) give 50.00 ÷ 32.00 = 1.56. Always say the date.',
+    },
+    {
+      title: 'Put them side by side',
+      art: 'chainRead',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'These readings all start from one chain’s coins and prices, so they can move together: four numbers are not four votes (Lessons 51 and 70). None says what comes next. Before you use one, write four steps down: 1 what it counts, 2 what it cannot show, 3 its date and source, 4 set it beside your plan and the chart.',
+    },
+    {
+      title: 'Order: write a reading down',
+      quiz: {
+        format: 'order',
+        question:
+          'Put the steps of writing a chain reading down in order, from the number itself to the decision.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        steps: [
+          'Say what the number counts',
+          'Say what it cannot show',
+          'Write its date and source',
+          'Set it beside your plan and the chart',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'First know what the number counts, then what it cannot show, so you do not read more into it. Then label it with its date and source, because a number with no date goes stale. Last, set it beside your plan (Lesson 28) and the chart: the plan decides, the reading is one clue. The date and source come after the limits because they label the finished reading.',
+      },
+    },
+    {
+      title: 'Pick three: what a chain reading cannot show',
+      quiz: {
+        format: 'pick',
+        question: 'Which three things can a chain reading not tell you? Pick three.',
+        presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+        tiles: [
+          { label: 'Who owns an address', icon: 'people', right: true },
+          { label: 'The next price', icon: 'eye', right: true },
+          { label: 'Trades matched inside an exchange', icon: 'safe', right: true },
+          { label: 'How much moved', icon: 'coins', right: false },
+          { label: 'When it moved', icon: 'calendar', right: false },
+          { label: 'The fee paid', icon: 'note', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A chain records amounts, times and fees. It does not record who stands behind an address (Lesson 75), what price comes next, or the buying and selling matched inside an exchange (Lesson 12): only deposits and withdrawals touch the chain.',
+      },
+    },
+    {
+      title: 'Value locked',
+      art: 'tvlBars',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: '[[Total value locked|tvl]], or TVL, adds up, in dollars, what users have deposited in an app’s contracts (Lesson 9). Free sites show it; each decides what to count. A price fall lowers it with no one leaving. DefiLlama’s all-chains total, read 22 December 2026: 66.10 billion dollars on 3 December, 57.25 billion on 5 December, down 13.4%, while Bitcoin and Ether each fell by more than 14% over the same two days (Bybit spot).',
+    },
+    {
+      title: 'Math: coins, not value',
+      art: 'tvlBars',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'SunCoin: an app holds 1,000 coins. The price falls from 10.00 to 8.00 and nobody leaves. Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Value before', sum: '1,000 × 10.00 = 10,000.00' },
+          { label: 'Value after', sum: '1,000 × 8.00 = 8,000.00' },
+          { label: 'Change', sum: '8,000.00 − 10,000.00 = −2,000.00' },
+          { label: 'As a share', sum: '−2,000.00 ÷ 10,000.00 = −0.20' },
+        ],
+        answer:
+          'The value locked fell **20%** with the same 1,000 coins inside. In the real totals of the last card we cannot split price from people leaving: the count has no coins, only dollars.',
+      },
+    },
+    {
+      title: 'What does a falling TVL say?',
+      quiz: {
+        context: 'SunCoin is made up.',
+        question:
+          'An app holds 600 coins. The price falls from 5.00 to 3.00 and nobody leaves. What happens to its value locked?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'It stays at 3,000.00, because the same 600 coins are inside',
+          'It rises, because the coins are now cheaper to buy',
+          'It falls 40%, so 40% of the users must have left',
+          'It falls 40%, and nobody had to leave for that',
+        ],
+        correct: 3,
+        explain:
+          '600 × 5.00 = 3,000.00 before and 600 × 3.00 = 1,800.00 after: down 40%, with the same coins inside. TVL counts dollars, so a falling TVL does not say whether people left or prices fell; the coin count would.',
+      },
+    },
+  ],
+  // Your call, after the last question
+  momentAfter: 14,
+  moment: {
+    context:
+      'A thread says: “SOPR just dipped under 1. The bottom is in. Go all in with 10x leverage.” Zoe reads it. She has a plan, but the thread is loud.',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Go all in with 10x leverage, because the thread says the bottom is in',
+      'Write the reading with its date and source, then check her plan',
+      'Wait until SOPR reaches 0.9, then buy with everything at once',
+    ],
+    correct: 1,
+    explain:
+      'A dip under 1 says the coins that moved that day were spent, on average, for less than their last price (cards 3 and 6). One day is thin (card 9), and we have counted nothing that followed a dip, so it is one clue, not a bottom. Leverage widens a loss, and a loud thread feeds greed (Lesson 18). The price that proves you wrong (Lesson 28) and a size from the distance to it (Lesson 17) come first. Waiting for 0.9 is a number with the same flaw.',
+  },
+  checks: [],
+  notePrompt:
+    'Write one price you paid (or imagine paying) for a coin and today’s price. Divide today’s by what you paid, write the ratio, and write one thing that number cannot tell you.',
+  canDo: [
+    { text: 'say what SOPR divides and what 1.0 means' },
+    { text: 'work out SOPR for a few coins, and the ratio of your own trade' },
+    { text: 'say why one day’s reading is thin' },
+    { text: 'say what total value locked adds up, and why a price fall lowers it' },
+    { text: 'write a chain reading down with its date and source, beside your plan' },
+  ],
+  recap: {
+    title: 'Coins, profit and value locked',
+    points: [
+      { text: 'SOPR divides what coins were spent for by what they were last worth; 1 is level.' },
+      { text: 'One day is thin, and every move counts, even to your own wallet.' },
+      { text: 'Value locked is a dollar sum: a price fall lowers it with no one leaving.' },
+      {
+        text: 'Write a reading down with its date and source: a clue beside your plan, not a call.',
+      },
+    ],
+    highlight: {
+      text: 'You can now say what SOPR measures, why one reading is thin, and why a falling value locked may be price alone. You can write a chain reading down as a clue. Next up: the checkpoint, “Checkpoint: what the chain shows”.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -22310,6 +23086,9 @@ export const LESSONS: readonly Lesson[] = [
   lessonSupplyRules,
   lessonTokenUnlocks,
   lessonRealUse,
+  lessonPublicLedger,
+  lessonHolderCosts,
+  lessonCoinProfit,
 ];
 
 export function getLesson(id: LessonId): Lesson {

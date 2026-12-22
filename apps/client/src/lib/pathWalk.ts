@@ -296,6 +296,18 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 22,
+    title: 'What the chain shows',
+    tone: 'purple',
+    stops: [
+      { kind: 'lesson', title: 'What anyone can look up' },
+      { kind: 'lesson', title: 'What holders paid' },
+      { kind: 'lesson', title: 'Coins, profit and value locked' },
+      { kind: 'checkpoint', title: 'Checkpoint: what the chain shows' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────

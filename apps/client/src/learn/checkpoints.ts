@@ -32,6 +32,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch19',
   'checkpoint-ch20',
   'checkpoint-ch21',
+  'checkpoint-ch22',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -2872,6 +2873,141 @@ const checkpointCh21: Checkpoint = {
   ],
 };
 
+// Chapter 22's checkpoint (owner 2026-12-22, note 273 of the topic notes, fact checked against the built Lessons 76 to 78):
+// ten multiple-choice questions; pass at eight, as the others. Every figure is a made-up SunCoin sum, so no live
+// number and no date is asked and nothing goes stale. The app has no on-chain feature and no question says it has.
+const checkpointCh22: Checkpoint = {
+  id: 'checkpoint-ch22',
+  title: 'Checkpoint: what the chain shows',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'A friend opens a block explorer on one Bitcoin payment. Which of these can she read there?',
+      options: [
+        'The name of the person behind an address',
+        'Why the sender sent it',
+        'Its amount and its fee',
+        'What the sender will do next',
+      ],
+      correct: 2,
+      explain:
+        'A chain records which coins moved, to which addresses, the amount, the fee (Lesson 8) and the block’s time stamp. It does not record who is behind an address, the reason for a payment, or what the sender does next. An explorer only shows what the chain holds.',
+      taughtIn: { kind: 'lesson', id: 'lesson-public-ledger' },
+    },
+    {
+      question:
+        'A post says 5,000 coins just arrived at an address labelled as an exchange’s. Which reading fits what the chain shows?',
+      options: [
+        'Only that they arrived; why is unknown',
+        'Their owner will sell them within the day',
+        'The price will fall in the days after',
+        'Buyers are queuing up to take them',
+      ],
+      correct: 0,
+      explain:
+        'The chain shows coins reaching a labelled address, nothing more. They may be sold, lent, traded or just moved, and trades inside an exchange never touch the chain (Lesson 12). A sale, a fall and a buyer are all guesses added to the fact.',
+      taughtIn: { kind: 'lesson', id: 'lesson-public-ledger' },
+    },
+    {
+      question:
+        'SunCoin is made up. 350 of its 5,000 coins sit at addresses labelled as an exchange’s. What share of all its coins is that?',
+      options: ['0.7%', '70%', '14.3%', '7%'],
+      correct: 3,
+      explain:
+        '350 ÷ 5,000 = 0.07, and 0.07 × 100 = 7%. 0.7% slips the decimal point, 70% slips it the other way, and 14.3% turns the division round (5,000 ÷ 350). The share alone does not say where the price goes.',
+      taughtIn: { kind: 'lesson', id: 'lesson-public-ledger' },
+    },
+    {
+      question:
+        'SunCoin is made up. Its market cap is 600 and its realized cap is 500. What is its MVRV?',
+      options: ['0.83', '1.2', '100', '0.17'],
+      correct: 1,
+      explain:
+        'MVRV is market cap divided by realized cap: 600 ÷ 500 = 1.2, so on average its coins are worth more than their stickers. 0.83 turns the division round, 100 is the gap between the two, and 0.17 is that gap over the market cap (100 ÷ 600), which is the NUPL.',
+      taughtIn: { kind: 'lesson', id: 'lesson-holder-costs' },
+    },
+    {
+      question: 'What does realized cap add up?',
+      options: [
+        'Each coin at the price when it last moved',
+        'Every coin at today’s price',
+        'Each coin at the price it was first created at',
+        'Only the coins held on exchanges',
+      ],
+      correct: 0,
+      explain:
+        'Realized cap prices each coin at its sticker, the price on the day it last moved, and adds them up. Every coin at today’s price is market cap (Lesson 73). Neither the creation price nor exchange-held coins is what it counts.',
+      taughtIn: { kind: 'lesson', id: 'lesson-holder-costs' },
+    },
+    {
+      question:
+        'SunCoin is made up. Its market cap is 800 and its realized cap is 1,000. What does its NUPL say?',
+      options: [
+        'Above zero: more paper profit than paper loss',
+        'Zero: profit and loss cancel out',
+        'Below zero: more paper loss than profit',
+        'Below zero: every single holder is at a loss',
+      ],
+      correct: 2,
+      explain:
+        'NUPL is (market cap − realized cap) ÷ market cap: (800 − 1,000) ÷ 800 = −0.25. Below zero means more paper loss than paper profit on balance. It is an average for the whole market, so some holders can still be ahead, and it says nothing about what comes next.',
+      taughtIn: { kind: 'lesson', id: 'lesson-holder-costs' },
+    },
+    {
+      question: 'Why does one data firm count coins unmoved for about 155 days as their own group?',
+      options: [
+        'A financial law sets that number of days',
+        'The blockchain locks the coins that long',
+        'Exchanges must report coins at that age',
+        'Past spending showed they rarely move',
+      ],
+      correct: 3,
+      explain:
+        'The firm saw in past spending that coins rarely move after resting that long, so it set a line there. It is the firm’s convention, not a law and not a rule of the chain, and its own measure works on groups of addresses, so the group is a simplification.',
+      taughtIn: { kind: 'lesson', id: 'lesson-holder-costs' },
+    },
+    {
+      question:
+        'SunCoin is made up. Two coins moved today. One last moved at 10.00 and was spent at 11.00; the other last moved at 30.00 and was spent at 27.00. What is the day’s SOPR?',
+      options: ['1.10', '0.95', '0.90', '1.05'],
+      correct: 1,
+      explain:
+        'SOPR divides what the coins were worth when spent by what they were worth when they last moved: (11.00 + 27.00) ÷ (10.00 + 30.00) = 38.00 ÷ 40.00 = 0.95. 1.10 is the first coin alone, 0.90 the second alone, and 1.05 turns the division round. Under 1: spent, on average, for less than their last price.',
+      taughtIn: { kind: 'lesson', id: 'lesson-coin-profit' },
+    },
+    {
+      question: 'What is the best use of a chain reading such as SOPR or MVRV?',
+      options: [
+        'A signal to raise your position size',
+        'A forecast to trade on at once',
+        'One clue, dated, beside your plan',
+        'Proof that the chart is wrong',
+      ],
+      correct: 2,
+      explain:
+        'A reading is one clue: write what it counts, what it cannot show, its date and its source, then set it beside your plan (Lesson 28) and the chart. The made-up counts in these lessons showed small tilts, one of which flipped, so it is not a forecast, not a size signal (Lesson 17) and not proof of anything.',
+      taughtIn: { kind: 'lesson', id: 'lesson-coin-profit' },
+    },
+    {
+      question:
+        'SunCoin is made up. An app holds 500 coins, priced at 20.00. The price falls to 12.00 and nobody leaves. What happens to the app’s value locked, in dollars?',
+      options: [
+        'Falls from 10,000 to 6,000',
+        'Stays at 10,000',
+        'Rises from 10,000 to 16,000',
+        'Falls from 10,000 to 500',
+      ],
+      correct: 0,
+      explain:
+        'Value locked counts dollars: 500 × 20.00 = 10,000 before and 500 × 12.00 = 6,000 after, down 40% with the same coins inside. So a falling value locked does not say whether people left or only the price fell. 500 is the coin count, not the value.',
+      taughtIn: { kind: 'lesson', id: 'lesson-coin-profit' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -2894,6 +3030,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh19,
   checkpointCh20,
   checkpointCh21,
+  checkpointCh22,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

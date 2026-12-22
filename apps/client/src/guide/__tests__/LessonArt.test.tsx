@@ -430,6 +430,27 @@ const ARTS: LessonArtId[] = [
   'addressVsPerson',
   'storyOrCount',
   'factSheet',
+  'peekPublicLedger',
+  'flowPost',
+  'explorerPage',
+  'flowBars',
+  'exchangeShare',
+  'countBarsFlow',
+  'peekHolderCosts',
+  'stickerBooks',
+  'realizedCap',
+  'mvrvLine',
+  'nuplLine',
+  'twoGroups',
+  'stretchBars',
+  'peekCoinProfit',
+  'threeCoins',
+  'soprTill',
+  'soprLine',
+  'ownRatio',
+  'thinReading',
+  'chainRead',
+  'tvlBars',
   'peekBehindPrice',
   'priceAndThing',
   'chartVsFacts',
@@ -849,6 +870,27 @@ const TELLING: LessonArtId[] = [
   'addressVsPerson',
   'storyOrCount',
   'factSheet',
+  'peekPublicLedger',
+  'flowPost',
+  'explorerPage',
+  'flowBars',
+  'exchangeShare',
+  'countBarsFlow',
+  'peekHolderCosts',
+  'stickerBooks',
+  'realizedCap',
+  'mvrvLine',
+  'nuplLine',
+  'twoGroups',
+  'stretchBars',
+  'peekCoinProfit',
+  'threeCoins',
+  'soprTill',
+  'soprLine',
+  'ownRatio',
+  'thinReading',
+  'chainRead',
+  'tvlBars',
   'peekBehindPrice',
   'priceAndThing',
   'chartVsFacts',
@@ -1105,6 +1147,9 @@ describe('LessonArt', () => {
       'peekSupply',
       'peekUnlocks',
       'peekRealUse',
+      'peekPublicLedger',
+      'peekHolderCosts',
+      'peekCoinProfit',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -1931,6 +1976,87 @@ describe('LessonArt', () => {
     expect(words('factSheet')).toMatch(
       /each line: a date and a source.*what it does.*coins out, and the most.*when locked coins open.*how it is used: one count.*what would change my mind/
     );
+    // Lesson 76: what the lesson covers, a made-up post, a made-up explorer page, ten made-up days, a share, a count
+    expect(words('flowPost')).toMatch(
+      /made-up post.*7,500 coins just landed.*on an exchange\. Dump coming\?.*Sell now.*Short it.*Ignore it.*three friends answer at once/
+    );
+    expect(words('explorerPage')).toMatch(
+      /Payment \(made up\).*Spends: 0\.5000 \(earlier payment\).*Pays: 0\.3000 to address A.*Pays: 0\.1990 to address B.*Fee: 0\.0010.*Block time stamp: 14:02 UTC.*made-up values; a real explorer.*shows the same kinds of fields/
+    );
+    expect(words('flowBars')).toMatch(
+      /RiverCoin, made up: daily net flow.*−300.*day 1.*day 10.*above the line in, below it out/
+    );
+    expect(words('exchangeShare')).toMatch(
+      /RiverCoin, made up: 4,000 coins.*600 at labelled exchange addresses.*3,400 elsewhere.*600 ÷ 4,000 = 15%/
+    );
+    expect(words('countBarsFlow')).toMatch(
+      /higher 30 days later.*60%.*50%.*first 20.*40%.*60%.*next 20.*50%.*55%.*all 40.*amber: after a fall in the balance.*white: after a rise.*RiverCoin, made up · 40 stretches/
+    );
+    // Lesson 77: three made-up books, two bars, a line over a mark, two scales, two rows of coins, five stretches
+    expect(words('stickerBooks')).toMatch(
+      /PineCoin, made up: sticker on each book.*8\.00.*ahead.*12\.00.*ahead.*20\.00.*under water.*tag today: 15\.00.*sticker 20\.00 is above today’s price/
+    );
+    expect(words('realizedCap')).toMatch(
+      /PineCoin, made up.*market cap 4,500\.00.*every coin at 15\.00.*realized cap 4,000\.00.*each coin at its sticker.*4,500\.00 ÷ 4,000\.00 = 1\.125/
+    );
+    expect(words('mvrvLine')).toMatch(
+      /MVRV over time.*1\.0.*above 1\.0: worth more than the stickers.*under 1\.0: worth less.*made-up values/
+    );
+    expect(words('nuplLine')).toMatch(
+      /one reading, two scales.*MVRV.*NUPL.*0\.5.*−1.*1.*0.*1\.5.*0\.33.*2.*0\.5.*NUPL = 1 − 1 ÷ MVRV.*an MVRV of 1 is a NUPL of 0/
+    );
+    expect(words('twoGroups')).toMatch(
+      /PineCoin, made up: 15\.00 today.*recent buyers: sticker 14\.00.*close to the price.*older holders: sticker 8\.00.*far under the price/
+    );
+    expect(words('stretchBars')).toMatch(
+      /higher 90 days later.*100%.*40.*60%.*150.*90%.*100.*100%.*10.*50%.*200.*days.*dashed: all days 60%.*PineCoin, made up · 500 days under 1/
+    );
+    // Lesson 78: three coins, a till, a line over 1.0, an own ratio, a busy and a quiet day, four readings, two pairs of bars
+    expect(words('threeCoins')).toMatch(
+      /SunCoin, made up.*coin A.*sticker.*6\.00.*today.*9\.00.*up.*coin B.*14\.00.*11\.00.*down.*coin C.*5\.00.*5\.00.*level/
+    );
+    expect(words('soprTill')).toMatch(
+      /spent for.*12\.00 \+ 15\.00 \+ 10\.00.*= 37\.00.*worth before.*10\.00 \+ 20\.00 \+ 8\.00.*= 38\.00.*ratio.*0\.97.*37\.00 ÷ 38\.00/
+    );
+    expect(words('soprLine')).toMatch(
+      /Made-up line, to show the 1\.0 mark.*1\.0.*above 1: more than the last price.*below 1: less/
+    );
+    expect(words('ownRatio')).toMatch(/Made up.*Sold 45\.00.*Paid 50\.00.*ratio 0\.90/);
+    expect(words('thinReading')).toMatch(
+      /busy day.*many coins.*near 1\.00.*quiet day.*3 coins \+ 1 old.*1\.56/
+    );
+    expect(words('chainRead')).toMatch(
+      /SunCoin, made up.*MVRV 0\.90.*NUPL −0\.111.*one reading, two scales.*on exchanges: 8%.*net flow: up and down.*none says what comes next/
+    );
+    expect(words('tvlBars')).toMatch(
+      /DefiLlama.*all chains, real.*SunCoin, made up.*1,000 coins.*3 Dec.*66\.10 bn.*5 Dec.*57\.25 bn.*at 10\.00.*10,000\.00.*at 8\.00.*8,000\.00.*down 13\.4%.*down 20%/
+    );
+    // 12 + 15 + 10 = 37; 10 + 20 + 8 = 38; 37 ÷ 38 = 0.97; 45 ÷ 50 = 0.90; (30 + 20) ÷ (30 + 2) = 1.56; the bars keep their scale
+    expect([12 + 15 + 10, 10 + 20 + 8, Math.round((37 / 38) * 100) / 100]).toEqual([37, 38, 0.97]);
+    expect([45 / 50, Math.round((50 / 32) * 100) / 100]).toEqual([0.9, 1.56]);
+    expect([66102770914, 57245959880].map((v) => Math.round(v / 1e7) / 100)).toEqual([66.1, 57.25]);
+    expect(Math.round((57245959880 / 66102770914 - 1) * 1000) / 10).toBe(-13.4);
+    expect([1000 * 10, 1000 * 8, Math.round((8000 / 10000 - 1) * 100)]).toEqual([10000, 8000, -20]);
+    expect(
+      render(<LessonArt id="tvlBars" />).container.querySelectorAll('rect[class*="body"]')
+    ).toHaveLength(4);
+    // 800 + 1,200 + 2,000 = 4,000; 300 × 15 = 4,500; NUPL = 1 − 1 ÷ MVRV on every ruler pair; 500 days, 330 higher
+    expect([100 * 8 + 100 * 12 + 100 * 20, 300 * 15]).toEqual([4000, 4500]);
+    expect([0.5, 1, 1.5, 2].map((m) => Math.round((1 - 1 / m) * 100) / 100)).toEqual([
+      -1, 0, 0.33, 0.5,
+    ]);
+    expect(
+      render(<LessonArt id="stretchBars" />).container.querySelectorAll('rect[class*="body"]')
+    ).toHaveLength(5);
+    // 0.3000 + 0.1990 + 0.0010 = 0.5000 (the made-up payment), and ten bars: five in, five out, the nine small days adding to 75
+    expect(Math.round((0.3 + 0.199 + 0.001) * 1e4) / 1e4).toBe(0.5);
+    const flows = [40, -30, 60, -20, 50, -35, 25, -300, 30, -45];
+    expect(flows).toHaveLength(10);
+    expect(flows.filter((v) => v !== -300).reduce((a, b) => a + b)).toBe(75);
+    expect(600 / 4000).toBe(0.15);
+    expect(
+      render(<LessonArt id="flowBars" />).container.querySelectorAll('rect[class*="body"]')
+    ).toHaveLength(10);
     // Six bars, the counts add up to the card's 27,948, and the bars say who is most and fewest
     expect(
       render(<LessonArt id="sixBlocks" />).container.querySelectorAll('rect[class*="amber"]')

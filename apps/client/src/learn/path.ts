@@ -416,6 +416,23 @@ export const CHAPTERS: readonly Chapter[] = [
     ],
     soon: [],
   },
+  {
+    // Chapter 22 (outline notes 257, 2026-12-22): our own title, purple (the tones cycle green, amber, purple). Built lesson
+    // by lesson, one PR each; Lessons 76 to 78 and the checkpoint close it
+    id: 'ch22',
+    number: 22,
+    title: 'What the chain shows',
+    tone: 'purple',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-public-ledger', access: FREE },
+      { kind: 'lesson', id: 'lesson-holder-costs', access: FREE },
+      { kind: 'lesson', id: 'lesson-coin-profit', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch22', access: FREE },
+    ],
+    soon: [],
+  },
 ];
 
 /**
