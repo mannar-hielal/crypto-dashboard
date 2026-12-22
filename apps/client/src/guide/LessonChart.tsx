@@ -17,6 +17,7 @@ import {
   TickMarkType,
 } from 'lightweight-charts';
 import type {
+  AutoscaleInfo,
   IChartApi,
   ISeriesApi,
   ISeriesMarkersPluginApi,
@@ -282,21 +283,44 @@ function SingleChart({
     const series = seriesRef.current;
     if (!ready || !series || levelsKey === '') return;
     const levels = JSON.parse(levelsKey) as { price: number; label: string }[];
+    // A line is only seen if the scale holds it: price lines never move the autoscale themselves, so a level beyond
+    // the candles (Lesson 54's far targets, 2026-12-22) widens the range here
+    const prices = levels.map((l) => l.price);
+    series.applyOptions({
+      autoscaleInfoProvider: (base: () => AutoscaleInfo | null) => {
+        const info = base();
+        if (!info?.priceRange) return info;
+        return {
+          ...info,
+          priceRange: {
+            minValue: Math.min(info.priceRange.minValue, ...prices),
+            maxValue: Math.max(info.priceRange.maxValue, ...prices),
+          },
+        };
+      },
+    });
     const lines = levels.map((l) =>
       series.createPriceLine({
         price: l.price,
         color: chartColors.lessonMarker,
         lineStyle: LineStyle.Dashed,
         lineWidth: 1,
-        axisLabelVisible: true,
+        // Half a chart cannot hold five wide price tags: its lines go without them (2026-12-22)
+        axisLabelVisible: !(half && levels.length > 2),
         title: l.label,
       })
     );
     return () => {
       // The series may already be gone with its chart (the creating effect's cleanup runs too)
-      if (seriesRef.current === series) for (const line of lines) series.removePriceLine(line);
+      if (seriesRef.current === series) {
+        for (const line of lines) series.removePriceLine(line);
+        // 🛈 the library's merge skips an `undefined` value, so a pass-through is what switches the widening off
+        series.applyOptions({
+          autoscaleInfoProvider: (base: () => AutoscaleInfo | null) => base(),
+        });
+      }
     };
-  }, [ready, levelsKey]);
+  }, [ready, levelsKey, half]);
 
   // ── Trend lines over the candles (Lesson 32, 2026-12-21; two of them from chapter 13, 2026-12-21): two dated
   // prices each, drawn straight. `trendLine` is the single one; `trendLines` adds more, at most two in all ──

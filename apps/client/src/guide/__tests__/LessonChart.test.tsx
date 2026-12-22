@@ -248,6 +248,56 @@ describe('LessonChart', () => {
     expect(h.createPriceLine).not.toHaveBeenCalledWith(expect.objectContaining({ price: 106 }));
   });
 
+  it('should widen the price range to hold a level beyond the candles, and only widen it (Lesson 54, 2026-12-22)', async () => {
+    h.applyOptions.mockClear();
+    const levels = [{ price: 500, label: 'Far' }];
+    render(<LessonChart scene={{ ...scene, levels }} revealed={false} fallback={<p>picture</p>} />);
+    await waitFor(() =>
+      expect(h.applyOptions).toHaveBeenCalledWith(
+        expect.objectContaining({ autoscaleInfoProvider: expect.any(Function) })
+      )
+    );
+    const call = h.applyOptions.mock.calls.find((c) => c[0]?.autoscaleInfoProvider);
+    const provider = call?.[0].autoscaleInfoProvider as (
+      base: () => { priceRange: { minValue: number; maxValue: number } } | null
+    ) => { priceRange: { minValue: number; maxValue: number } } | null;
+    expect(provider(() => ({ priceRange: { minValue: 90, maxValue: 110 } }))?.priceRange).toEqual({
+      minValue: 90,
+      maxValue: 500,
+    });
+    expect(provider(() => ({ priceRange: { minValue: 90, maxValue: 600 } }))?.priceRange).toEqual({
+      minValue: 90,
+      maxValue: 600,
+    });
+    expect(provider(() => null)).toBeNull();
+  });
+
+  it('should switch the widening off with a pass-through when the levels go, as the library ignores undefined (Lesson 54, 2026-12-22)', async () => {
+    h.applyOptions.mockClear();
+    const view = render(
+      <LessonChart
+        scene={{ ...scene, levels: [{ price: 500, label: 'Far' }] }}
+        revealed={false}
+        fallback={<p>picture</p>}
+      />
+    );
+    await waitFor(() =>
+      expect(h.applyOptions).toHaveBeenCalledWith(
+        expect.objectContaining({ autoscaleInfoProvider: expect.any(Function) })
+      )
+    );
+    view.rerender(
+      <LessonChart scene={{ ...scene, levels: [] }} revealed={false} fallback={<p>picture</p>} />
+    );
+    const providers = h.applyOptions.mock.calls
+      .map((c) => c[0]?.autoscaleInfoProvider)
+      .filter((p): p is (b: () => unknown) => unknown => typeof p === 'function');
+    const last = providers[providers.length - 1];
+    expect(last(() => ({ priceRange: { minValue: 90, maxValue: 110 } }))).toEqual({
+      priceRange: { minValue: 90, maxValue: 110 },
+    });
+  });
+
   it('should draw a trend line as a two-point line series over the candles, and take it off with the chart', async () => {
     const withLine: ChartScene = {
       ...scene,

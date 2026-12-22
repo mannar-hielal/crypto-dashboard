@@ -193,6 +193,11 @@ export const CONCEPT_IDS = [
   // Chapter 14, Lesson 51 (2026-12-22)
   'on-balance-volume',
   'vwap',
+  // Chapter 15, Lesson 52 (2026-12-22)
+  'fibonacci-retracement',
+  // Chapter 15, Lesson 54 (2026-12-22)
+  'fibonacci-extension',
+  'scale-out',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -1190,6 +1195,31 @@ export const CONCEPTS: readonly Concept[] = [
     peek: 'The average price over a stretch where each candle counts by its volume. The Indicators menu has it, and its Anchor Period says where the count restarts.',
     think:
       'an average where each basket counts by its size: a big basket pulls the average more than a small one.',
+    access: FREE,
+  },
+  // Chapter 15, Lesson 52 (2026-12-22)
+  {
+    id: 'fibonacci-retracement',
+    term: 'Fibonacci retracement',
+    peek: 'Lines under a climb’s high at set shares of the climb: 23.6, 38.2, 50, 61.8 and 78.6 percent. The share a dip reaches is its depth. The lines are marks, not forces.',
+    think:
+      'pencil marks on a door frame: they show where a height falls, they do not make anyone grow.',
+    access: FREE,
+  },
+  // Chapter 15, Lesson 54 (2026-12-22)
+  {
+    id: 'fibonacci-extension',
+    term: 'Fibonacci extension',
+    peek: 'The first move, from a swing low to a swing high, copied up from the dip low. One copy is the 1.0 line; bigger copies are 1.272 and 1.618 times the move. A place to look, not a forecast.',
+    think:
+      'a ruler laid down at the dip low, marked in whole and part lengths of the first move. Where it stops matching: a ruler’s marks are exact, price owes them nothing.',
+    access: FREE,
+  },
+  {
+    id: 'scale-out',
+    term: 'Scale-out',
+    peek: 'Selling a holding in pieces at different targets, such as half near and half far. It trades the biggest gain for a gain already held.',
+    think: 'picking half the fruit today and leaving half to ripen.',
     access: FREE,
   },
 ];

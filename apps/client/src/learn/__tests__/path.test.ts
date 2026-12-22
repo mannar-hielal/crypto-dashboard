@@ -395,6 +395,27 @@ describe('pathState', () => {
     expect(fourteen.locked).toBe(false);
   });
 
+  it('should open chapter 15 on chapter 14’s checkpoint, with Lessons 52 to 54 and the checkpoint closing it (2026-12-22)', () => {
+    const upTo = (n: number) =>
+      Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
+    expect(pathState({ ...empty(), checkpoints: upTo(13) }).chapters[14].locked).toBe(true);
+    const fifteen = pathState({ ...empty(), checkpoints: upTo(14) }).chapters[14];
+    expect(fifteen.chapter).toMatchObject({
+      id: 'ch15',
+      number: 15,
+      title: 'Fibonacci levels',
+      tone: 'amber',
+    });
+    expect(fifteen.nodes.map((n) => n.key)).toEqual([
+      'lesson:lesson-fib-retracement',
+      'lesson:lesson-fib-lineup',
+      'lesson:lesson-fib-targets',
+      'checkpoint:checkpoint-ch15',
+    ]);
+    expect((fifteen.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
+    expect(fifteen.locked).toBe(false);
+  });
+
   it('should count a chapter’s unwritten stops after its built ones, for the zig-zag', () => {
     const open = CHAPTERS[0] as Chapter & { status: 'open' };
     const partly: Chapter = { ...open, id: 'p', soon: [{ kind: 'lesson', title: 'Later' }] };
