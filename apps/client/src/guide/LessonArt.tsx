@@ -17677,6 +17677,1110 @@ function TagTable() {
   );
 }
 
+// ─── Lesson 83 (chapter 24, 2026-12-22): rules you can count ───
+// Drawn. Made-up candles and SunCoin results; the July 2025 Bitcoin trade's prices are real (Bybit spot daily, read 2026-12-22): entry
+// 111,256.30, stop 4% under = 106,806.05, target 8% over = 120,156.80, the target twice as far as the stop. Ten made-up trades in R:
+// -1, +2, -1, -1, +2, -1, +1.5, -1, -1, +2 (wins +7.5R, losses -6.0R, total +1.5R). Green and red only mark wins and losses; no id is
+// used, so no useId.
+
+const PeekRuleSheet = peek([
+  { Icon: ListChecks, line1: 'Rules', line2: 'to count' },
+  { Icon: Ruler, line1: 'One trade', line2: 'in R' },
+  { Icon: ChartLineUp, line1: 'Wins vs', line2: 'losses' },
+  { Icon: Receipt, line1: 'Costs', line2: 'count' },
+]);
+
+/** The same five made-up candles twice: Zoe's plan leaves every day a question mark, Mia's has one clear buy day */
+function RuleOrFeel() {
+  const bars = fromCloses([10, 10.2, 9.8, 10.1, 11.6, 11.4]);
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <line x1="206" x2="206" y1="14" y2="132" className={`${styles.stroke} ${styles.muted}`} />
+      <Say x={151} y={24} tone="amber">
+        Zoe’s plan
+      </Say>
+      <Say x={151} y={39}>
+        buy when it
+      </Say>
+      <Say x={151} y={51}>
+        looks strong
+      </Say>
+      <Say x={261} y={24} tone="amber">
+        Mia’s plan
+      </Say>
+      <Say x={261} y={39}>
+        a close above the
+      </Say>
+      <Say x={261} y={51}>
+        highest price of
+      </Say>
+      <Say x={261} y={63}>
+        the 20 days before
+      </Say>
+      <Say x={261} y={75}>
+        then buy at
+      </Say>
+      <Say x={261} y={87}>
+        the next open
+      </Say>
+      <Candles bars={bars} x={104} y={108} width={96} height={26} />
+      <Candles bars={bars} x={212} y={108} width={96} height={26} />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <Say key={i} x={104 + 9.6 + i * 19.2} y={102} tone="amber">
+          ?
+        </Say>
+      ))}
+      <polygon points="293,93 303,93 298,102" className={`${styles.body} ${styles.amber}`} />
+      <Say x={206} y={148} tone="muted">
+        same chart, two plans
+      </Say>
+    </>
+  );
+}
+
+/** A sheet of five ruled lines, each with the lesson it comes from, and two people who read it the same way */
+function RuleSheet() {
+  const lines = [
+    '1 Trigger (Lesson 61)',
+    '2 Stop (Lesson 65)',
+    '3 Exit (Lesson 66)',
+    '4 Size (Lesson 17)',
+    '5 What I skip',
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="166" height="132" rx="8" className={styles.panel} />
+      {lines.map((text, i) => (
+        <g key={text}>
+          <Say x={106} y={30 + i * 24} anchor="start">
+            {text}
+          </Say>
+          <line
+            x1="106"
+            x2="252"
+            y1={36 + i * 24}
+            y2={36 + i * 24}
+            className={`${styles.guideLine} ${styles.muted} ${styles.stroke}`}
+          />
+        </g>
+      ))}
+      <User weight={DUO} x={272} y={30} size={28} className={styles.white} />
+      <Say x={286} y={76} tone="amber">
+        =
+      </Say>
+      <User weight={DUO} x={272} y={84} size={28} className={styles.white} />
+      <Say x={286} y={128}>
+        same
+      </Say>
+      <Say x={286} y={140}>
+        trades
+      </Say>
+      <Say x={179} y={152} tone="muted">
+        one sheet, two readers
+      </Say>
+    </>
+  );
+}
+
+/** Ten made-up trades in R: wins up, losses down, the running total as a line, and the two sums */
+function TradeTally() {
+  const rs = [-1, 2, -1, -1, 2, -1, 1.5, -1, -1, 2];
+  const unit = 16;
+  const base = 78;
+  const x = (i: number) => 118 + i * 19;
+  let total = 0;
+  const pts = rs.map((r, i) => {
+    total += r;
+    return `${i === 0 ? 'M' : 'L'} ${x(i)} ${base - total * unit}`;
+  });
+  const fmt = (r: number) => `${r > 0 ? '+' : '−'}${Math.abs(r)}`;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        SunCoin, made up, in R
+      </Say>
+      <line x1="106" x2="306" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      {rs.map((r, i) => {
+        const h = Math.abs(r) * unit;
+        return (
+          <g key={i}>
+            <rect
+              x={x(i) - 5}
+              y={r > 0 ? base - h : base}
+              width="10"
+              height={h}
+              rx="1"
+              className={`${styles.body} ${r > 0 ? styles.up : styles.down}`}
+            />
+            <text
+              x={x(i)}
+              y={r > 0 ? base - h - 3 : base + h + 10}
+              textAnchor="middle"
+              className={`${styles.tiny} ${r > 0 ? styles.up : styles.down}`}
+            >
+              {fmt(r)}
+            </text>
+          </g>
+        );
+      })}
+      <path d={pts.join(' ')} className={`${styles.stroke} ${styles.white}`} />
+      <Say x={206} y={126}>
+        wins +7.5R · losses −6.0R
+      </Say>
+      <Say x={206} y={139} tone="amber">
+        total +1.5R
+      </Say>
+      <Say x={206} y={152} tone="muted">
+        line: the running total
+      </Say>
+    </>
+  );
+}
+
+/** One Bitcoin trade of 10 July 2025 as three lines: the target twice as far above the entry as the stop is below */
+function JulyTrade() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        Bitcoin, 10 July 2025, before fees
+      </Say>
+      <line
+        x1="106"
+        x2="306"
+        y1="46"
+        y2="46"
+        className={`${styles.stroke} ${styles.up} ${styles.dashed}`}
+      />
+      <Say x={106} y={41} anchor="start">
+        Target 120,156.80
+      </Say>
+      <line x1="106" x2="306" y1="86" y2="86" className={`${styles.stroke} ${styles.white}`} />
+      <Say x={106} y={81} anchor="start">
+        Entry 111,256.30
+      </Say>
+      <line
+        x1="106"
+        x2="306"
+        y1="106"
+        y2="106"
+        className={`${styles.stroke} ${styles.down} ${styles.dashed}`}
+      />
+      <Say x={106} y={121} anchor="start">
+        Stop 106,806.05
+      </Say>
+      <Say x={304} y={69} anchor="end" tone="up">
+        +2.00R
+      </Say>
+      <Say x={304} y={101} anchor="end" tone="down">
+        −1.00R
+      </Say>
+      <Say x={206} y={146} tone="muted">
+        the target is twice as far as the stop
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 84 (chapter 24, 2026-12-22): test it on the past ───
+// Drawn. Real figures from Bybit's spot daily candles (read 2026-12-22): the 10 July and 17 September 2025 trades, the four log rows,
+// the 9 July close 735.50 (0.67%) over the 20-day high, and the Bitcoin log of 63 trades from 5 July 2021 to 20 December 2026 (27 up,
+// 36 down, total +7.80R, peak +3.00R after trade 3, low −3.36R after trade 17). Green and red only mark wins and losses; no id is
+// used, so no useId.
+
+const PeekBacktest = peek([
+  { Icon: Clock, line1: 'Test', line2: 'the past' },
+  { Icon: Notebook, line1: 'Log', line2: 'each trade' },
+  { Icon: CalendarBlank, line1: 'Next', line2: 'open' },
+  { Icon: MagnifyingGlass, line1: 'Read', line2: 'the log' },
+]);
+
+/** The two real days of the hook, as lines: the same rule, a target hit and a stop hit */
+function TwoTrades() {
+  const trades = [
+    { x: 100, date: '10 Jul 2025', target: '120,156.80', buy: '111,256.30', stop: '106,806.05' },
+    { x: 208, date: '17 Sep 2025', target: '126,135.90', buy: '116,792.50', stop: '112,120.80' },
+  ];
+  return (
+    <>
+      {trades.map((t, i) => (
+        <g key={t.date}>
+          <rect x={t.x} y="6" width="106" height="132" rx="8" className={styles.panel} />
+          <Say x={t.x + 53} y={22} tone="muted">
+            {t.date}
+          </Say>
+          <line
+            x1={t.x + 6}
+            x2={t.x + 100}
+            y1="50"
+            y2="50"
+            className={`${styles.stroke} ${styles.up} ${styles.dashed}`}
+          />
+          <text x={t.x + 6} y={44} className={`${styles.tiny} ${styles.white}`}>
+            {`Target ${t.target}`}
+          </text>
+          <line
+            x1={t.x + 6}
+            x2={t.x + 100}
+            y1="80"
+            y2="80"
+            className={`${styles.stroke} ${styles.white}`}
+          />
+          <text x={t.x + 6} y={74} className={`${styles.tiny} ${styles.white}`}>
+            {`Buy ${t.buy}`}
+          </text>
+          <line
+            x1={t.x + 6}
+            x2={t.x + 100}
+            y1="110"
+            y2="110"
+            className={`${styles.stroke} ${styles.down} ${styles.dashed}`}
+          />
+          <text x={t.x + 6} y={104} className={`${styles.tiny} ${styles.white}`}>
+            {`Stop ${t.stop}`}
+          </text>
+          <text
+            x={t.x + 53}
+            y={129}
+            textAnchor="middle"
+            className={`${styles.tiny} ${i === 0 ? styles.up : styles.down}`}
+          >
+            {i === 0 ? 'target hit: +2.00R' : 'stop hit: −1.00R'}
+          </text>
+        </g>
+      ))}
+      <Say x={206} y={152} tone="muted">
+        the same rule, two real days
+      </Say>
+    </>
+  );
+}
+
+/** Four rows of Bitcoin's log, July to October 2025: one win, three stops, net −1.00R */
+function TradeLog() {
+  const head = ['Day in', 'Buy', 'Day out', 'Exit', 'R'];
+  const cols = [104, 142, 202, 244];
+  const rows: [string, string, string, string, string][] = [
+    ['10 Jul', '111,256.30', '14 Jul', 'target', '+2.00'],
+    ['14 Aug', '123,319.00', '14 Aug', 'stop', '−1.00'],
+    ['17 Sep', '116,792.50', '22 Sep', 'stop', '−1.00'],
+    ['2 Oct', '118,584.00', '10 Oct', 'stop', '−1.00'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        Bitcoin log, 2025, 4 of 63 trades
+      </Say>
+      {head.map((h, i) => (
+        <text
+          key={h}
+          x={i < 4 ? cols[i] : 308}
+          y={38}
+          textAnchor={i < 4 ? 'start' : 'end'}
+          className={`${styles.tiny} ${styles.muted}`}
+        >
+          {h}
+        </text>
+      ))}
+      <line
+        x1="104"
+        x2="308"
+        y1="43"
+        y2="43"
+        className={`${styles.guideLine} ${styles.muted} ${styles.stroke}`}
+      />
+      {rows.map((row, r) => (
+        <g key={row[0] + row[2]}>
+          {row.map((cell, i) => (
+            <text
+              key={i}
+              x={i < 4 ? cols[i] : 308}
+              y={62 + r * 20}
+              textAnchor={i < 4 ? 'start' : 'end'}
+              className={`${styles.tiny} ${i === 4 ? (r === 0 ? styles.up : styles.down) : styles.white}`}
+            >
+              {cell}
+            </text>
+          ))}
+        </g>
+      ))}
+      <line
+        x1="104"
+        x2="308"
+        y1="140"
+        y2="140"
+        className={`${styles.guideLine} ${styles.muted} ${styles.stroke}`}
+      />
+      <text x="104" y="152" className={`${styles.tiny} ${styles.muted}`}>
+        Net, one win in four
+      </text>
+      <text x="308" y="152" textAnchor="end" className={`${styles.tiny} ${styles.down}`}>
+        −1.00
+      </text>
+    </>
+  );
+}
+
+/** The 20-day high as a flat line, the 9 July close over it and the gap between them */
+function LevelGap() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        Bitcoin, 9 July 2025
+      </Say>
+      <line
+        x1="106"
+        x2="306"
+        y1="104"
+        y2="104"
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+      />
+      <Say x={106} y={120} anchor="start">
+        Level 110,520.80
+      </Say>
+      <circle cx="224" cy="56" r="4" className={`${styles.body} ${styles.amber}`} />
+      <Say x={214} y={51} anchor="end" tone="amber">
+        Close 111,256.30
+      </Say>
+      <Say x={214} y={64} anchor="end" tone="amber">
+        = next open
+      </Say>
+      <line x1="224" x2="224" y1="60" y2="104" className={`${styles.stroke} ${styles.amber}`} />
+      <Say x={232} y={78} anchor="start" tone="amber">
+        735.50
+      </Say>
+      <Say x={232} y={91} anchor="start" tone="amber">
+        0.67%
+      </Say>
+      <Say x={206} y={146} tone="muted">
+        a close is known only at the end
+      </Say>
+    </>
+  );
+}
+
+/** Bitcoin's 63 trades in R, in order: wins up, losses down, the running total as a line to +7.80 */
+const BT_RS = [
+  2, -1, 2, -1, -1, -1, 2, -1, -1, -1, -1, -1, 2, -1, -1, 0.64, -1, 2, 2, 0.17, -1, 2, -1, -1, 2,
+  -1, 2, -1, 2, -1, -1, -1, 2, 2, 2, -1, -1, 2, 0.42, -1, 1.65, -0.14, -1, 2, -1, 0.56, -1, -1,
+  0.92, 0.77, -1, 2, -1, -1, -1, 1.48, -1, -1, 1.29, 0.39, -0.35, 2, -1,
+];
+
+/** The running total after each of the 63 trades */
+const BT_TOTALS = BT_RS.reduce<number[]>((all, r) => [...all, (all[all.length - 1] ?? 0) + r], []);
+
+function BtTally() {
+  const unit = 6;
+  const base = 104;
+  const x = (i: number) => 107 + i * 3.1;
+  const pts = BT_TOTALS.map((t, i) => `${i === 0 ? 'M' : 'L'} ${x(i)} ${base - t * unit}`);
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        Bitcoin, 5 Jul 2021 to 20 Dec 2026
+      </Say>
+      <line x1="104" x2="308" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      {BT_RS.map((r, i) => (
+        <rect
+          key={i}
+          x={x(i) - 1.1}
+          y={r > 0 ? base - r * unit : base}
+          width="2.2"
+          height={Math.abs(r) * unit}
+          className={`${styles.body} ${r > 0 ? styles.up : styles.down}`}
+        />
+      ))}
+      <path d={pts.join(' ')} className={`${styles.stroke} ${styles.white}`} />
+      <Say x={300} y={42} anchor="end" tone="amber">
+        +7.80R
+      </Say>
+      <Say x={206} y={140}>
+        63 trades: 27 up, 36 down
+      </Say>
+      <Say x={206} y={152} tone="muted">
+        line: the running total, our recipe
+      </Say>
+    </>
+  );
+}
+
+/** Average R a trade before fees (solid) and after fees (faded): Bitcoin, Solana, Chainlink and all 195 together */
+function CoinTally() {
+  const groups: [string, number, number][] = [
+    ['Bitcoin', 0.12, 0.07],
+    ['Solana', 0.22, 0.17],
+    ['Chainlink', -0.17, -0.22],
+    ['all 195', 0.05, 0],
+  ];
+  const zero = 76;
+  const unit = 150;
+  const bar = (v: number, cx: number, faded: boolean) => {
+    const h = Math.max(Math.abs(v) * unit, 1);
+    const flat = Math.abs(v) < 0.005;
+    return (
+      <g key={`${cx}`}>
+        <rect
+          x={cx - 8}
+          y={v >= 0 ? zero - h : zero}
+          width="16"
+          height={h}
+          rx="1"
+          fillOpacity={faded ? 0.5 : 1}
+          className={`${styles.body} ${flat ? styles.white : v >= 0 ? styles.up : styles.down}`}
+        />
+        <text
+          x={cx}
+          y={v >= 0 ? zero - h - 3 : zero + h + 10}
+          textAnchor="middle"
+          className={`${styles.tiny} ${flat ? styles.muted : v >= 0 ? styles.up : styles.down}`}
+        >
+          {v === 0 ? '0.00' : `${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`}
+        </text>
+      </g>
+    );
+  };
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        average R a trade
+      </Say>
+      <line x1="104" x2="308" y1={zero} y2={zero} className={`${styles.stroke} ${styles.muted}`} />
+      {groups.map(([name, before, after], i) => {
+        const cx = 128 + i * 52;
+        return (
+          <g key={name}>
+            {bar(before, cx - 13, false)}
+            {bar(after, cx + 13, true)}
+            <Say x={cx} y={134}>
+              {name}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={206} y={150} tone="muted">
+        solid: before fees · faded: after fees
+      </Say>
+    </>
+  );
+}
+
+/** How far a result can swing: a win rate's exact range, and the ranges of 25-trade windows of the same log */
+function WindowRange() {
+  const px = (pct: number) => 110 + (pct - 25) * 5.4;
+  const rx = (r: number) => 110 + (r + 0.1) * 316;
+  const ticks = [30, 40, 50, 60];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        Bitcoin log, how far it swings
+      </Say>
+      <Say x={110} y={38} anchor="start">
+        63 trades: win rate 30% to 56%
+      </Say>
+      <rect
+        x={px(30.46)}
+        y="43"
+        width={px(55.95) - px(30.46)}
+        height="8"
+        rx="2"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <circle cx={px(42.9)} cy="47" r="3" className={`${styles.body} ${styles.white}`} />
+      <Say x={110} y={72} anchor="start">
+        windows of 25: win rate 36% to 52%
+      </Say>
+      <rect
+        x={px(36)}
+        y="77"
+        width={px(52) - px(36)}
+        height="8"
+        rx="2"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      {ticks.map((t) => (
+        <text
+          key={t}
+          x={px(t)}
+          y="97"
+          textAnchor="middle"
+          className={`${styles.tiny} ${styles.muted}`}
+        >
+          {`${t}%`}
+        </text>
+      ))}
+      <Say x={110} y={116} anchor="start">
+        windows of 25: R −0.05 to +0.44
+      </Say>
+      <rect
+        x={rx(-0.05)}
+        y="121"
+        width={rx(0.44) - rx(-0.05)}
+        height="8"
+        rx="2"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <line
+        x1={rx(0)}
+        x2={rx(0)}
+        y1="118"
+        y2="133"
+        className={`${styles.guideLine} ${styles.muted} ${styles.stroke}`}
+      />
+      <text x={rx(0)} y="143" textAnchor="middle" className={`${styles.tiny} ${styles.muted}`}>
+        0 R
+      </text>
+      <Say x={206} y={153} tone="muted">
+        one rule, 39 overlapping windows
+      </Say>
+    </>
+  );
+}
+
+/** The 63 running totals of Bitcoin's log, with the peak, the low and the end marked */
+function LogCurve() {
+  const zero = 100;
+  const unit = 6.2;
+  const x = (i: number) => 108 + i * 3.25;
+  const d = BT_TOTALS.map((t, i) => `${i === 0 ? 'M' : 'L'} ${x(i)} ${zero - t * unit}`).join(' ');
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        Bitcoin log, total in R
+      </Say>
+      <line
+        x1="104"
+        x2="308"
+        y1={zero}
+        y2={zero}
+        className={`${styles.guideLine} ${styles.muted} ${styles.stroke}`}
+      />
+      <path d={d} className={`${styles.stroke} ${styles.white}`} />
+      <circle cx={x(2)} cy={zero - 3 * unit} r="3.5" className={`${styles.body} ${styles.amber}`} />
+      <circle
+        cx={x(16)}
+        cy={zero - -3.36 * unit}
+        r="3.5"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <circle
+        cx={x(62)}
+        cy={zero - 7.8 * unit}
+        r="3"
+        className={`${styles.body} ${styles.white}`}
+      />
+      <Say x={110} y={50} anchor="start" tone="amber">
+        High +3.00R, trade 3
+      </Say>
+      <Say x={110} y={62} anchor="start" tone="amber">
+        9 Aug 2021
+      </Say>
+      <Say x={x(16) + 24} y={138} tone="amber">
+        Low −3.36R, trade 17
+      </Say>
+      <Say x={x(16) + 24} y={150} tone="amber">
+        16 Dec 2022
+      </Say>
+      <Say x={308} y={34} anchor="end">
+        End +7.80R
+      </Say>
+      <line
+        x1={x(16) + 12}
+        x2={x(16) + 12}
+        y1={zero - 3 * unit}
+        y2={zero + 3.36 * unit}
+        className={`${styles.guideLine} ${styles.amber} ${styles.stroke}`}
+      />
+      <Say x={x(16) + 16} y={92} anchor="start" tone="amber">
+        fall 6.36R
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 85 (chapter 24, 2026-12-22): will it hold up? ───
+// Drawn. Made-up figures: the best of 200 no-edge systems (+0.62R on 30 trades, then +0.00R) and the ruin chances of a made-up system
+// (about 0%, 0.1%, 14%, 50%). Real figures from Bybit's spot daily candles (read 2026-12-22, after fees): the stop sweep (-0.17, -0.08,
+// 0.00, +0.10, +0.19, +0.09 on 237, 218, 195, 178, 169, 159 trades), the 504-setting split (best ten +0.24 then +0.14, the very best
+// +0.25 then +0.07, 127th of 504), the entry years (-0.41, -0.43, +0.26, +0.21, -0.17, -0.03 on 14, 27, 49, 48, 28, 29 trades) and
+// the nine worst five-day falls (six with no trade open, a +0.64R time exit, two stops at -1R). Green and red only mark profit and
+// loss; no id is used, so no useId.
+
+const PeekHoldUp = peek([
+  { Icon: Stack, line1: 'Best', line2: 'of many' },
+  { Icon: Tray, line1: 'Keep', line2: 'some aside' },
+  { Icon: Question, line1: 'What', line2: 'if' },
+  { Icon: Gauge, line1: 'Size', line2: 'decides' },
+]);
+
+/** The best of 200 made-up systems on its first 30 trades, and the same system on its next 30 */
+function BestOfMany() {
+  const zero = 112;
+  const h = 0.62 * 120;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        average R a trade, made up
+      </Say>
+      <line x1="104" x2="308" y1={zero} y2={zero} className={`${styles.stroke} ${styles.muted}`} />
+      <rect
+        x="132"
+        y={zero - h}
+        width="36"
+        height={h}
+        rx="1"
+        className={`${styles.body} ${styles.up}`}
+      />
+      <Say x={150} y={zero - h - 5} tone="up">
+        +0.62R
+      </Say>
+      <rect
+        x="244"
+        y={zero - 1}
+        width="36"
+        height="2"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <Say x={262} y={zero - 7}>
+        +0.00R
+      </Say>
+      <Say x={150} y={126}>
+        best of 200,
+      </Say>
+      <Say x={150} y={138}>
+        first 30 trades
+      </Say>
+      <Say x={262} y={126}>
+        the same system,
+      </Say>
+      <Say x={262} y={138}>
+        next 30 trades
+      </Say>
+      <Say x={206} y={152} tone="muted">
+        1,000 repeats
+      </Say>
+    </>
+  );
+}
+
+/** Six bars of average R after fees, one for each stop size, with the number of trades under each */
+function StopSweep() {
+  const rows: [string, number, number][] = [
+    ['2%', -0.17, 237],
+    ['3%', -0.08, 218],
+    ['4%', -0.0007, 195],
+    ['5%', 0.1, 178],
+    ['6%', 0.19, 169],
+    ['8%', 0.09, 159],
+  ];
+  const zero = 74;
+  const unit = 180;
+  const fmt = (v: number) =>
+    Math.abs(v) < 0.005 ? '0.00' : `${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        average R a trade, by stop
+      </Say>
+      <line x1="104" x2="308" y1={zero} y2={zero} className={`${styles.stroke} ${styles.muted}`} />
+      {rows.map(([stop, v, n], i) => {
+        const cx = 126 + i * 33;
+        const flat = Math.abs(v) < 0.005;
+        const hh = Math.max(Math.abs(v) * unit, 1.5);
+        const tone = flat ? styles.muted : v > 0 ? styles.up : styles.down;
+        return (
+          <g key={stop}>
+            <rect
+              x={cx - 9}
+              y={v > 0 ? zero - hh : zero}
+              width="18"
+              height={hh}
+              rx="1"
+              className={`${styles.body} ${tone}`}
+            />
+            <text
+              x={cx}
+              y={v > 0 ? zero - hh - 3 : zero + hh + 10}
+              textAnchor="middle"
+              className={`${styles.tiny} ${tone}`}
+            >
+              {fmt(v)}
+            </text>
+            <Say x={cx} y={128}>
+              {stop}
+            </Say>
+            <text x={cx} y={139} textAnchor="middle" className={`${styles.tiny} ${styles.muted}`}>
+              {String(n)}
+            </text>
+          </g>
+        );
+      })}
+      <Say x={206} y={151} tone="muted">
+        stop, then trades · after fees
+      </Say>
+    </>
+  );
+}
+
+/** One stretch of candles split in two: the part we chose on and the part kept aside, with the averages on each */
+function SplitHistory() {
+  const first = 87;
+  const second = 103;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        504 settings, after fees
+      </Say>
+      <rect
+        x="110"
+        y="28"
+        width={first}
+        height="22"
+        rx="2"
+        fillOpacity="0.45"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <rect
+        x={110 + first}
+        y="28"
+        width={second}
+        height="22"
+        rx="2"
+        fillOpacity="0.45"
+        className={`${styles.body} ${styles.white}`}
+      />
+      <Say x={110 + first / 2} y={43}>
+        choose
+      </Say>
+      <Say x={110 + first + second / 2} y={43}>
+        kept aside
+      </Say>
+      <text x="110" y="62" textAnchor="start" className={`${styles.tiny} ${styles.muted}`}>
+        5 Jul 2021
+      </text>
+      <text x={110 + first} y="62" textAnchor="middle" className={`${styles.tiny} ${styles.muted}`}>
+        31 Dec 2023
+      </text>
+      <text x="300" y="62" textAnchor="end" className={`${styles.tiny} ${styles.muted}`}>
+        20 Dec 2026
+      </text>
+      <Say x={206} y={82} tone="muted">
+        best ten, average R
+      </Say>
+      <Say x={110 + first / 2} y={96} tone="up">
+        +0.24R
+      </Say>
+      <Say x={110 + first + second / 2} y={96} tone="up">
+        +0.14R
+      </Say>
+      <Say x={206} y={116} tone="muted">
+        the very best one
+      </Say>
+      <Say x={110 + first / 2} y={130} tone="up">
+        +0.25R
+      </Say>
+      <Say x={110 + first + second / 2} y={130} tone="up">
+        +0.07R
+      </Say>
+      <Say x={206} y={151} tone="muted">
+        ranked 127th of 504 there
+      </Say>
+    </>
+  );
+}
+
+/** Six bars of average R after fees by the year each trade began, with the number of trades under each */
+function YearBars() {
+  const rows: [string, number, number][] = [
+    ['2021', -0.41, 14],
+    ['2022', -0.43, 27],
+    ['2023', 0.26, 49],
+    ['2024', 0.21, 48],
+    ['2025', -0.17, 28],
+    ['2026', -0.03, 29],
+  ];
+  const zero = 70;
+  const unit = 90;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        average R a trade, by year
+      </Say>
+      <line x1="104" x2="308" y1={zero} y2={zero} className={`${styles.stroke} ${styles.muted}`} />
+      {rows.map(([year, v, n], i) => {
+        const cx = 126 + i * 33;
+        const hh = Math.max(Math.abs(v) * unit, 1.5);
+        const tone = v > 0 ? styles.up : styles.down;
+        return (
+          <g key={year}>
+            <rect
+              x={cx - 9}
+              y={v > 0 ? zero - hh : zero}
+              width="18"
+              height={hh}
+              rx="1"
+              className={`${styles.body} ${tone}`}
+            />
+            <text
+              x={cx}
+              y={v > 0 ? zero - hh - 3 : zero + hh + 10}
+              textAnchor="middle"
+              className={`${styles.tiny} ${tone}`}
+            >
+              {`${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`}
+            </text>
+            <Say x={cx} y={128}>
+              {year}
+            </Say>
+            <text x={cx} y={139} textAnchor="middle" className={`${styles.tiny} ${styles.muted}`}>
+              {String(n)}
+            </text>
+          </g>
+        );
+      })}
+      <Say x={206} y={151} tone="muted">
+        year, then trades · after fees
+      </Say>
+    </>
+  );
+}
+
+/** The nine worst five-day falls of three coins, one bar each, by what the rule had open at the time */
+function FallBars() {
+  const falls: [number, 'none' | 'win' | 'loss'][] = [
+    [28.2, 'none'],
+    [27.7, 'none'],
+    [24.8, 'win'],
+    [58.6, 'loss'],
+    [42.9, 'none'],
+    [32.4, 'none'],
+    [35.7, 'none'],
+    [33.3, 'none'],
+    [31.8, 'loss'],
+  ];
+  const coins = ['Bitcoin', 'Solana', 'Chainlink'];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        worst five-day falls, in %
+      </Say>
+      <line x1="104" x2="308" y1="28" y2="28" className={`${styles.stroke} ${styles.muted}`} />
+      {falls.map(([pct, open], i) => {
+        const g = Math.floor(i / 3);
+        const x = 112 + g * 66 + (i % 3) * 20;
+        const hh = pct * 1.05;
+        const cls =
+          open === 'none'
+            ? styles.hollow
+            : `${styles.body} ${open === 'win' ? styles.up : styles.down}`;
+        return (
+          <g key={i}>
+            <rect x={x} y="28" width="14" height={hh} rx="1" className={cls} />
+            <text
+              x={x + 7}
+              y={28 + hh + 9}
+              textAnchor="middle"
+              className={`${styles.tiny} ${styles.muted}`}
+            >
+              {`−${Math.round(pct)}`}
+            </text>
+          </g>
+        );
+      })}
+      {coins.map((c, g) => (
+        <Say key={c} x={112 + g * 66 + 24} y={116}>
+          {c}
+        </Say>
+      ))}
+      <Say x={206} y={134} tone="muted">
+        hollow: no trade open
+      </Say>
+      <Say x={206} y={147} tone="muted">
+        green +0.64R · red −1R stop
+      </Say>
+    </>
+  );
+}
+
+/** How often a made-up system ever falls to half in 200 trades, at four sizes */
+function RuinBars() {
+  const rows: [string, number, string][] = [
+    ['1%', 0, 'about 0%'],
+    ['2%', 0.2, 'about 0.2%'],
+    ['5%', 14, 'about 14%'],
+    ['10%', 50, 'about 50%'],
+  ];
+  const base = 112;
+  const unit = 1.6;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        chance of falling to half
+      </Say>
+      <line x1="104" x2="308" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      {rows.map(([size, p, label], i) => {
+        const cx = 132 + i * 50;
+        const hh = Math.max(p * unit, 1.5);
+        return (
+          <g key={size}>
+            <rect
+              x={cx - 14}
+              y={base - hh}
+              width="28"
+              height={hh}
+              rx="1"
+              className={`${styles.body} ${styles.amber}`}
+            />
+            <text
+              x={cx}
+              y={base - hh - 4}
+              textAnchor="middle"
+              className={`${styles.tiny} ${styles.white}`}
+            >
+              {label}
+            </text>
+            <Say x={cx} y={126}>
+              {size}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={206} y={140} tone="muted">
+        share risked a trade
+      </Say>
+      <Say x={206} y={152} tone="muted">
+        made up, worked out exactly
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 86 (chapter 24, 2026-12-22): paper first, rules fixed ───
+// Drawn. Every figure is made up and rounded, fees in: eight trades (one +2R, seven -1R, total -5R) and Zoe's 25 (six +2.0R,
+// three +1.5R, 16 -1.0R; the running total lows at -3.0R after trades 6 and 20 and ends at +0.5R). Green and red only mark profit
+// and loss; no id is used, so no useId.
+
+const PeekForward = peek([
+  { Icon: Lock, line1: 'Rules', line2: 'frozen' },
+  { Icon: Stack, line1: 'Read', line2: 'a batch' },
+  { Icon: Eye, line1: 'Check', line2: 'first' },
+  { Icon: Notebook, line1: 'Keep', line2: 'numbers' },
+]);
+
+/** Eight made-up trades: one win of +2R, then seven stops of -1R, -5R in all */
+function OneInEight() {
+  const zero = 66;
+  const unit = 20;
+  const rs = [2, -1, -1, -1, -1, -1, -1, -1];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        Zoe’s first eight trades
+      </Say>
+      <line x1="104" x2="308" y1={zero} y2={zero} className={`${styles.stroke} ${styles.muted}`} />
+      {rs.map((r, i) => (
+        <rect
+          key={i}
+          x={112 + i * 24}
+          y={r > 0 ? zero - r * unit : zero}
+          width="14"
+          height={Math.abs(r) * unit}
+          rx="1"
+          className={`${styles.body} ${r > 0 ? styles.up : styles.down}`}
+        />
+      ))}
+      <Say x={119} y={zero - 2 * unit - 4} tone="up">
+        +2R
+      </Say>
+      <Say x={191} y={zero + unit + 12} tone="down">
+        seven stops, −1R each
+      </Say>
+      <Say x={206} y={128}>
+        −5R in all
+      </Say>
+      <Say x={206} y={146} tone="muted">
+        made up
+      </Say>
+    </>
+  );
+}
+
+/** Zoe's 25 made-up trades in R, in order, and their running total */
+const BATCH_RS = [
+  -1, -1, 2, -1, -1, -1, 1.5, -1, 2, -1, -1, 2, -1, -1, 1.5, -1, 2, -1, -1, -1, 2, -1, 1.5, -1, 2,
+];
+const BATCH_TOTALS = BATCH_RS.reduce<number[]>(
+  (all, r) => [...all, (all[all.length - 1] ?? 0) + r],
+  []
+);
+
+function BatchBars() {
+  const base = 66;
+  const unit = 10;
+  const x = (i: number) => 112 + i * 8;
+  const d = BATCH_TOTALS.map((t, i) => `${i === 0 ? 'M' : 'L'} ${x(i)} ${base - t * unit}`).join(
+    ' '
+  );
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        one batch of 25 trades, in R
+      </Say>
+      <line x1="104" x2="308" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      {BATCH_RS.map((r, i) => (
+        <rect
+          key={i}
+          x={x(i) - 2.5}
+          y={r > 0 ? base - r * unit : base}
+          width="5"
+          height={Math.abs(r) * unit}
+          className={`${styles.body} ${r > 0 ? styles.up : styles.down}`}
+        />
+      ))}
+      <path d={d} className={`${styles.stroke} ${styles.white}`} />
+      {[5, 19].map((i) => (
+        <circle
+          key={i}
+          cx={x(i)}
+          cy={base - BATCH_TOTALS[i] * unit}
+          r="3"
+          className={`${styles.body} ${styles.amber}`}
+        />
+      ))}
+      <Say x={x(5)} y={base + 52} tone="amber">
+        low −3.0R
+      </Say>
+      <Say x={x(19)} y={base + 52} tone="amber">
+        low −3.0R
+      </Say>
+      <Say x={300} y={34} anchor="end" tone="amber">
+        ends +0.5R
+      </Say>
+      <Say x={206} y={140}>
+        9 wins, 16 losses
+      </Say>
+      <Say x={206} y={152} tone="muted">
+        made up, rounded, fees in
+      </Say>
+    </>
+  );
+}
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -18155,6 +19259,29 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   lossRunBars: LossRunBars,
   peakAndLow: PeakAndLow,
   tagTable: TagTable,
+  peekRuleSheet: PeekRuleSheet,
+  ruleOrFeel: RuleOrFeel,
+  ruleSheet: RuleSheet,
+  tradeTally: TradeTally,
+  julyTrade: JulyTrade,
+  peekBacktest: PeekBacktest,
+  twoTrades: TwoTrades,
+  tradeLog: TradeLog,
+  levelGap: LevelGap,
+  btTally: BtTally,
+  coinTally: CoinTally,
+  windowRange: WindowRange,
+  logCurve: LogCurve,
+  peekHoldUp: PeekHoldUp,
+  bestOfMany: BestOfMany,
+  stopSweep: StopSweep,
+  splitHistory: SplitHistory,
+  yearBars: YearBars,
+  fallBars: FallBars,
+  ruinBars: RuinBars,
+  peekForward: PeekForward,
+  oneInEight: OneInEight,
+  batchBars: BatchBars,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

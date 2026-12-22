@@ -321,6 +321,19 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 24,
+    title: 'Your rules, tested',
+    tone: 'amber',
+    stops: [
+      { kind: 'lesson', title: 'Rules you can count' },
+      { kind: 'lesson', title: 'Test it on the past' },
+      { kind: 'lesson', title: 'Will it hold up?' },
+      { kind: 'lesson', title: 'Paper first, rules fixed' },
+      { kind: 'checkpoint', title: 'Checkpoint: your rules, tested' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────

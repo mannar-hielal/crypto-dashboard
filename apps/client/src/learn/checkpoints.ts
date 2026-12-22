@@ -34,6 +34,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch21',
   'checkpoint-ch22',
   'checkpoint-ch23',
+  'checkpoint-ch24',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -3139,6 +3140,136 @@ const checkpointCh23: Checkpoint = {
   ],
 };
 
+// Chapter 24's checkpoint (owner 2026-12-22, note 325 of the topic notes, reconciled in note 349 and fact checked against the
+// built Lessons 83 to 86): ten multiple-choice questions; pass at eight, as the others. Every figure is made up (SunCoin, Zoe, Mia),
+// so no live number and no date is asked and nothing goes stale. The app has no backtest, R or profit-factor view and no question says it has.
+const checkpointCh24: Checkpoint = {
+  id: 'checkpoint-ch24',
+  title: 'Checkpoint: your rules, tested',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question: 'Which line can two people follow and get the same trades from the same chart?',
+      options: [
+        'Buy when the coin looks ready to run, as most traders feel it',
+        'Buy at the next open after a close over the 10-day high',
+        'Buy after a strong day, once the mood in the chat turns upbeat',
+        'Buy near what looks like a good low, if you feel sure about it',
+      ],
+      correct: 1,
+      explain:
+        'The second line is a yes or no on a closed candle (Lessons 32 and 39) and names a price to buy at. The 10-day high is a number the chart gives. “Ready to run”, “upbeat” and “a good low” change from person to person, so two people would not place the same trades (Lesson 83).',
+      taughtIn: { kind: 'lesson', id: 'lesson-rule-sheet' },
+    },
+    {
+      question:
+        'SunCoin is made up. Ten trades: three wins of +3R and seven losses of −1R, before fees. What is the profit factor?',
+      options: ['0.78', '0.30', '1.29', '2.00'],
+      correct: 2,
+      explain:
+        'The profit factor is the R the wins brought divided by the R the losses cost: 9 ÷ 7 = 1.29, so the wins outweigh the losses (Lesson 83). 0.78 turns the division round (7 ÷ 9), 0.30 is the win rate (3 of 10), and 2.00 is the net R (9 − 7).',
+      taughtIn: { kind: 'lesson', id: 'lesson-rule-sheet' },
+    },
+    {
+      question:
+        'A round trip on spot costs 0.2% and the stop sits 5% from the entry. What do costs take off each trade, in R?',
+      options: ['0.04R', '0.4R', '0.02R', '25R'],
+      correct: 0,
+      explain:
+        'Costs in R are the cost divided by the stop distance: 0.2 ÷ 5 = 0.04R a trade (Lesson 83, after the break-even of Lesson 26). 0.4R slips the decimal point, 0.02R counts one leg only (0.1%), and 25R turns the division round (5 ÷ 0.2).',
+      taughtIn: { kind: 'lesson', id: 'lesson-rule-sheet' },
+    },
+    {
+      question: 'In a backtest, what is look-ahead?',
+      options: [
+        'Looking at another coin’s chart before the test',
+        'Waiting one extra day before every buy',
+        'Reading the log only after the last trade',
+        'Using a price the rule could not yet know',
+      ],
+      correct: 3,
+      explain:
+        'Look-ahead is using something the day had not yet shown, such as buying at the level before the close confirmed it. It makes a test look better than the rule could be (Lesson 84). Waiting a day or reading the log late is not look-ahead: the next open is the honest price.',
+      taughtIn: { kind: 'lesson', id: 'lesson-backtest' },
+    },
+    {
+      question:
+        'SunCoin is made up. A log of 20 trades has 8 wins of +2R and 12 losses of −1R. The tester deletes 4 losses they “would not have taken”. What is the average per trade on what is left?',
+      options: ['+0.20R', '+0.50R', '+0.25R', '+0.80R'],
+      correct: 1,
+      explain:
+        'What is left: 16R from the wins, 8R lost, so +8R over 16 trades = +0.50R, against +0.20R for the full log (4 ÷ 20). The rule fires those trades, so deleting them flatters it; an honest log keeps every trade (Lesson 84). +0.25R is 4 ÷ 16, and +0.80R is the wins alone (16 ÷ 20).',
+      taughtIn: { kind: 'lesson', id: 'lesson-backtest' },
+    },
+    {
+      question:
+        'Mia stopped reading a made-up log after trade 12, when it stood 4R under zero. It ended at +6R after 40 trades. What does this show?',
+      options: [
+        'The rule must have changed somewhere right after trade 12',
+        'Twelve trades are plenty to judge any rule fairly, either way',
+        'A short read can mislead: a dip can precede a rise',
+        'A log can never fall under zero again once it has risen',
+      ],
+      correct: 2,
+      explain:
+        'A drawdown can sit inside a log that later recovered (Lesson 84), so a short read can judge a rule wrongly either way. The recovery says nothing about the next log. Twelve trades are too few to judge (Lesson 82).',
+      taughtIn: { kind: 'lesson', id: 'lesson-backtest' },
+    },
+    {
+      question: 'Why does the best of many tested settings look better than the rule really is?',
+      options: [
+        'It was picked for scoring best, so luck is in its score',
+        'The rule stops working on any later stretch',
+        'Old candles always show a higher result than new ones',
+        'Fees are left out of the first stretch, never the second',
+      ],
+      correct: 0,
+      explain:
+        'The best of many was chosen for its score, so some of that score is luck: overfitting (Lesson 85). On a stretch kept aside, the best of 504 settings fell from +0.25R to +0.07R, and the later number is the fairer one. The other three are not what Lesson 85 shows.',
+      taughtIn: { kind: 'lesson', id: 'lesson-hold-up' },
+    },
+    {
+      question:
+        'You change the look-back from 20 to 40 days and the stop from 4% to 6% at once, and the average per trade improves. What can you say?',
+      options: [
+        'The wider stop did it, not the look-back',
+        'The longer look-back did it, not the stop',
+        'Each helped by exactly the same amount',
+        'You cannot tell which change did it',
+      ],
+      correct: 3,
+      explain:
+        'With two changes at once, the gain cannot be traced to either. Change one setting at a time (Lesson 82’s one change, applied in Lesson 85). The best of several tries is also flattered, so even a one-change gain wants a check on a stretch kept aside.',
+      taughtIn: { kind: 'lesson', id: 'lesson-hold-up' },
+    },
+    {
+      question:
+        'SunCoin is made up. An account of 1,000 loses 10% of its current value on each stop and takes three stops in a row. What is left?',
+      options: ['700', '729', '900', '271'],
+      correct: 1,
+      explain:
+        'Each stop keeps 0.90 of what is left: 1,000 × 0.90 = 900, × 0.90 = 810, × 0.90 = 729. 700 takes a flat 100 each time, but each 10% comes off a smaller account. 900 is one stop, and 271 is the part lost. A bigger size shrinks an account faster (Lessons 17 and 85).',
+      taughtIn: { kind: 'lesson', id: 'lesson-hold-up' },
+    },
+    {
+      question:
+        'Zoe’s made-up forward batch of 25 trades reads −0.03R a trade after fees; the backtest said +0.07R. Her journal shows she moved the stop against the sheet on 3 trades. What is the first reading?',
+      options: [
+        'The rule is broken, so change the stop on the next trade',
+        'The backtest was a lie, so throw the whole thing out',
+        'Your doing: those trades did not test the sheet',
+        'Move the stop again next time to make up the gap',
+      ],
+      correct: 2,
+      explain:
+        'A trade that broke the sheet did not test the sheet, so the gap may be follow-through, not the rule (Lessons 28 and 86). Check what you did before you blame the rule, then run another batch with the sheet frozen. Moving the stop again mid-batch only ends the test.',
+      taughtIn: { kind: 'lesson', id: 'lesson-forward-test' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -3163,6 +3294,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh21,
   checkpointCh22,
   checkpointCh23,
+  checkpointCh24,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

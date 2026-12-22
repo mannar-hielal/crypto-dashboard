@@ -103,6 +103,10 @@ export const LESSON_IDS = [
   'lesson-what-to-write',
   'lesson-your-numbers',
   'lesson-pattern-or-luck',
+  'lesson-rule-sheet',
+  'lesson-backtest',
+  'lesson-hold-up',
+  'lesson-forward-test',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -680,7 +684,34 @@ export type LessonArtId =
   | 'trueRates'
   | 'lossRunBars'
   | 'peakAndLow'
-  | 'tagTable';
+  | 'tagTable'
+  // Chapter 24, Lesson 83 (2026-12-22)
+  | 'peekRuleSheet'
+  | 'ruleOrFeel'
+  | 'ruleSheet'
+  | 'tradeTally'
+  | 'julyTrade'
+  // Chapter 24, Lesson 84 (2026-12-22)
+  | 'peekBacktest'
+  | 'twoTrades'
+  | 'tradeLog'
+  | 'levelGap'
+  | 'btTally'
+  | 'coinTally'
+  | 'windowRange'
+  | 'logCurve'
+  // Chapter 24, Lesson 85 (2026-12-22)
+  | 'peekHoldUp'
+  | 'bestOfMany'
+  | 'stopSweep'
+  | 'splitHistory'
+  | 'yearBars'
+  | 'fallBars'
+  | 'ruinBars'
+  // Chapter 24, Lesson 86 (2026-12-22)
+  | 'peekForward'
+  | 'oneInEight'
+  | 'batchBars';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -1547,6 +1578,52 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'An account line over 20 made-up SunCoin trades that peaks at 1,041.50 after trade 4, falls to 977.00 after trade 9, reaches 1,115.00 after trade 19 and ends at 1,094.00, with a bracket for the fall from the peak, 64.50, which is 6.19%, and the climb back of 6.60%.',
   tagTable:
     'Zoe’s made-up tags in two tables of lost trades. In 24 trades, chased lost 5 of 6, 83%, and the others 7 of 18, 39%; luck alone shows a gap this big 15.5 times in 100. In 120 trades, chased lost 25 of 30, 83%, and the others 35 of 90, 39%; luck alone shows it 4 times in 100,000.',
+  peekRuleSheet:
+    'The lesson’s four topics as a numbered path: rules to count, one trade in R, wins against losses, and costs.',
+  ruleOrFeel:
+    'The same five made-up candles twice. Zoe’s plan, buy when it looks strong, has a question mark over every day. Mia’s plan, a close above the highest price of the 20 days before and then a buy at the next open, has one clear buy day marked with an arrow.',
+  ruleSheet:
+    'A sheet with five ruled lines, each with the lesson it comes from: trigger from Lesson 61, stop from Lesson 65, exit from Lesson 66, size from Lesson 17 and what I skip, and two people beside it marked equal, with the words same trades.',
+  tradeTally:
+    'Ten made-up SunCoin trades in R as bars on a zero line, in order: minus 1, plus 2, minus 1, minus 1, plus 2, minus 1, plus 1.5, minus 1, minus 1, plus 2. Four wins above the line, six losses below it, and a line for the running total that ends at plus 1.5 R. The wins add to plus 7.5 R, the losses to minus 6.0 R.',
+  julyTrade:
+    'Three lines for one Bitcoin trade of 10 July 2025, before fees: a target at 120,156.80, worth plus 2.00 R, an entry at 111,256.30, and a stop at 106,806.05, worth minus 1.00 R. The target is twice as far from the entry as the stop is.',
+  peekBacktest:
+    'The lesson’s four topics as a numbered path: test the past, log each trade, the next open, and read the log.',
+  twoTrades:
+    'Two panels for the same rule on two real days. 10 July 2025: target 120,156.80, buy 111,256.30, stop 106,806.05, target hit, plus 2.00 R. 17 September 2025: target 126,135.90, buy 116,792.50, stop 112,120.80, stop hit, minus 1.00 R.',
+  tradeLog:
+    'A trade log with four rows of Bitcoin trades in 2025: 10 July, buy 111,256.30, out 14 July at the target, plus 2.00 R; 14 August, buy 123,319.00, out 14 August at the stop, minus 1.00 R; 17 September, buy 116,792.50, out 22 September at the stop, minus 1.00 R; 2 October, buy 118,584.00, out 10 October at the stop, minus 1.00 R; net minus 1.00 R, one win in four.',
+  levelGap:
+    'A flat line at 110,520.80, the 20-day high, and Bitcoin’s close of 9 July 2025 at 111,256.30 above it, which is also the next open, with a gap of 735.50, 0.67%.',
+  btTally:
+    'Sixty-three narrow bars of Bitcoin trade results in R, in order, 27 up and 36 down, with a running total line that ends at plus 7.80 R, for 5 July 2021 to 20 December 2026.',
+  coinTally:
+    'Four pairs of bars of average R a trade, solid before fees and faded after fees: Bitcoin plus 0.12 and plus 0.07, Solana plus 0.22 and plus 0.17, Chainlink minus 0.17 and minus 0.22, all 195 trades plus 0.05 and about zero.',
+  windowRange:
+    'Three ranges for Bitcoin’s log: a win rate over 63 trades that could be about 30 to 56 percent, windows of 25 trades with win rates of 36 to 52 percent, and window averages of minus 0.05 to plus 0.44 R, from 39 overlapping windows.',
+  logCurve:
+    'A running total of Bitcoin’s 63 trades: up to plus 3.00 R after trade 3 on 9 August 2021, down to minus 3.36 R after trade 17 on 16 December 2022, a fall of 6.36 R, and ending at plus 7.80 R.',
+  peekHoldUp:
+    'The lesson’s four topics as a numbered path: the best of many settings, keeping some candles aside, asking what if, and size deciding.',
+  bestOfMany:
+    'Two bars of average R a trade for one made-up system, over 1,000 repeats. The best of 200 systems, first 30 trades, plus 0.62 R, a green bar. The same system on its next 30 trades, plus 0.00 R, a flat line.',
+  stopSweep:
+    'Six bars of average R a trade after fees by stop size, with the number of trades under each: 2 percent minus 0.17 on 237 trades, 3 percent minus 0.08 on 218, 4 percent 0.00 on 195, 5 percent plus 0.10 on 178, 6 percent plus 0.19 on 169, 8 percent plus 0.09 on 159.',
+  splitHistory:
+    'One stretch of candles in two parts: choose, 5 July 2021 to 31 December 2023, and kept aside, 1 January 2024 to 20 December 2026. The best ten of 504 settings averaged plus 0.24 R, then plus 0.14 R. The very best one, plus 0.25 R, then plus 0.07 R, ranked 127th of 504 there. After fees.',
+  yearBars:
+    'Six bars of average R a trade after fees by the year each trade began, with the number of trades: 2021 minus 0.41 on 14, 2022 minus 0.43 on 27, 2023 plus 0.26 on 49, 2024 plus 0.21 on 48, 2025 minus 0.17 on 28, 2026 minus 0.03 on 29.',
+  fallBars:
+    'Nine bars hanging down, the three worst five-day falls of Bitcoin, Solana and Chainlink, in percent: Bitcoin minus 28, 28 and 25; Solana minus 59, 43 and 32; Chainlink minus 36, 33 and 32. Six bars are hollow, no trade open. Bitcoin’s third is green, a trade already closed by its time exit at plus 0.64 R. Solana’s first and Chainlink’s third are red, a stop at minus 1 R.',
+  ruinBars:
+    'Four bars of the chance that a made-up system falls to half its account in 200 trades, by the share risked a trade: 1 percent about 0 percent, 2 percent about 0.2 percent, 5 percent about 14 percent, 10 percent about 50 percent. Worked out exactly.',
+  peekForward:
+    'The lesson’s four topics as a numbered path: rules frozen, read a batch, check first, keep the numbers.',
+  oneInEight:
+    'Eight bars of made-up trade results in R: one green bar up, a win of plus 2 R, then seven red bars down, stops of minus 1 R each, minus 5 R in all.',
+  batchBars:
+    'Twenty-five narrow bars of made-up trade results in R, in order: nine wins up, six of plus 2.0 R and three of plus 1.5 R, and 16 losses of minus 1.0 R down, with a running total line that falls to minus 3.0 R after trades 6 and 20 and ends at plus 0.5 R. Rounded, fees in.',
   cancelRule:
     'Two ways to take a waiting order down: five day boxes with the line cancel after 5 days, and a price line with cancel if price trades up to 118.25, 10% over a limit buy at 107.50, with the caption our examples, not a rule.',
   squeezeExits:
@@ -24054,6 +24131,1058 @@ const lessonPatternOrLuck: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 83 (chapter 24, 2026-12-22): rules you can count ───────────────────
+// Fact-checked text: note 309 (draft v2), outline note 282, reconciled in note 349. The one real trade is Bitcoin on Bybit's
+// spot daily candles (UTC, read 2026-12-22): 3 Jul 2025 high 110,520.80 is the highest price of the 20 days before 9 Jul; 9 Jul
+// close 111,256.30 (735.50 over it); buy at the 10 Jul open, 111,256.30; stop 4% under 106,806.05; target 8% over 120,156.80;
+// risk 4,450.25 and gain 8,900.50 a coin, +2.00R; 13 Jul high 119,500.00 (under the target), 14 Jul high 123,260.20 (over it),
+// low 118,909.00 (over the stop). Fees 0.1% each side: +1.948R and −1.049R, said +1.95R and −1.05R. Ten made-up trades in R:
+// −1, +2, −1, −1, +2, −1, +1.5, −1, −1, +2 (wins 7.5, losses 6.0, total +1.5, average +0.15, profit factor 1.25). Four made-up
+// sheets, every loss −1R: A 30% at +3R +0.20, B 45% at +2R +0.35, C 50% at +1R 0.00, D 60% at +1R +0.20. No psychology, regulatory
+// or tax claim. Practice tour pending (`practice-rule-sheet` does not exist): the Try it card is text, no button.
+
+/** Bitcoin 25 June to 25 July 2025: the 9 July close, the 10 July buy and the 14 July target, with the stop, target and 20-day high as lines */
+const BTC_BT_JUL25: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-07-25',
+  bars: 31,
+  markers: [
+    { date: '2025-07-09', text: 'Close', position: 'above' },
+    { date: '2025-07-10', text: 'Buy', position: 'below' },
+    { date: '2025-07-14', text: 'Target hit', position: 'above' },
+  ],
+  levels: [
+    { price: 120_156.8, label: 'Target 120,156.80' },
+    { price: 110_520.8, label: '20-day high 110,520.80' },
+    { price: 106_806.05, label: 'Stop 106,806.05' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 25 June to 25 July 2025 with three dashed lines for the trade of 10 July, a target at 120,156.80, the 20-day high at 110,520.80 and a stop at 106,806.05: a close at 111,256.30 on 9 July, the buy on 10 July and the target reached on 14 July.',
+  fallback: 'julyTrade',
+};
+
+const lessonRuleSheet: Lesson = {
+  id: 'lesson-rule-sheet',
+  number: 83,
+  title: 'Rules you can count',
+  stage: 'Your rules, tested',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Two plans, one chart',
+      art: 'ruleOrFeel',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Zoe’s plan says: buy when the coin looks strong. Mia’s says: buy at the next open after a close above the highest price of the 20 days before. Hand each plan to two friends, with the same chart in front of them. Whose friends buy on the same day?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekRuleSheet',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What makes a set of rules something you can count',
+        'How one trade of a rule becomes a number in R',
+        'How the wins weigh against the losses',
+        'Why costs come off the result',
+      ],
+    },
+    {
+      title: 'A system is rules on a sheet',
+      art: 'ruleSheet',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A [[trading system|trading-system]] is your rules on one sheet, so clear that two people get the same trades. Five lines: trigger (Lesson 61), stop (Lesson 65), exit (Lesson 66), size (Lesson 17) and what you skip (the days the sheet says no). Lesson 95 grows this sheet into a page for all your trades.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a recipe with grams, not “a pinch”. Where it stops matching: a sheet cannot make the market play along.',
+      },
+    },
+    {
+      title: 'Match a feeling to a rule',
+      quiz: {
+        format: 'match',
+        question:
+          'Each feeling on the left can become a rule on the right. SunCoin is a made-up coin. Match them.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'point' },
+        pairs: [
+          {
+            term: 'When it looks strong',
+            meaning: 'A close above the highest price of the 20 days before',
+          },
+          { term: 'A stop somewhere safe', meaning: 'A stop 4% under the entry' },
+          { term: 'Take profit when happy', meaning: 'Sell when the price is 8% over the entry' },
+          {
+            term: 'A small size',
+            meaning: 'Size = the loss you accept ÷ the stop distance (Lesson 17)',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Every rule on the right is a yes or no that a second person can check on the chart: a close, a price, a number. A feeling gives two people two answers.',
+      },
+    },
+    {
+      title: 'Which line can you count?',
+      quiz: {
+        question:
+          'SunCoin’s sheet has a line for the exit with a clock. Which line can two people count the same way?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'Sell when it feels near the top to you, with no price or day written down',
+          'Add more if it is going well, as much as feels right on the day',
+          'Sell at the close of day ten, the buy day being day one, if no stop or target',
+          'Use a stop that suits the mood you are in whenever the trade moves against you',
+        ],
+        correct: 2,
+        explain:
+          'The third line has a day, a price to read and a yes or no. “Near the top”, “going well” and “the mood” are different for every person, and for the same person on different days, so two people would not place the same trades.',
+      },
+    },
+    {
+      title: 'One trade of the rule, in R',
+      chart: BTC_BT_JUL25,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Hindsight, from Lesson 15: one trade picked after the fact. On 9 July 2025 Bitcoin closed at 111,256.30, 735.50 over 110,520.80, the highest price of the 20 days before (the 20-day high). The sheet says buy at the next open, 10 July, with a stop 4% under and a target 8% over. The target was reached during 14 July (high 123,260.20). One win says little about the next trade.',
+    },
+    {
+      title: 'Math: the trade in R',
+      chart: BTC_BT_JUL25,
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Let’s do the math. 1R, from Lesson 81, is the loss you accept. The entry is the 10 July open, 111,256.30: the market never shuts, so it equals the 9 July close. Fees left out.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Stop, 4% under', sum: '111,256.30 × 0.96 = 106,806.05' },
+          { label: 'Target, 8% over', sum: '111,256.30 × 1.08 = 120,156.80' },
+          { label: 'Risk per coin', sum: '111,256.30 − 106,806.05 = 4,450.25' },
+          { label: 'Gain per coin', sum: '120,156.80 − 111,256.30 = 8,900.50' },
+          { label: 'Gain in R', sum: '8,900.50 ÷ 4,450.25 = 2.00' },
+        ],
+        answer: 'The target pays **+2.00R** and a stop costs **−1.00R**, before fees.',
+      },
+    },
+    {
+      title: 'Hit the stop instead',
+      quiz: {
+        question:
+          'Same entry and same sheet, but the stop was filled at its price, 106,806.05. What is the result, before fees?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        options: [
+          '−1R: the loss you accept',
+          '−2R: the target’s number with a minus sign',
+          '−8%: the target’s distance with a minus sign',
+          '0R: you sold at a price you chose yourself',
+        ],
+        correct: 0,
+        explain:
+          'The stop sits 4,450.25 under the entry, and that gap is 1R. Filled at its price, the stop loses 1R. The target is twice as far, so it pays +2R. Fees, and a fast fall that fills a stop lower, make it a little more than −1R.',
+      },
+    },
+    {
+      title: 'Ten trades on a sheet',
+      art: 'tradeTally',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'A made-up SunCoin sheet, ten trades in a row: four wins (+2, +2, +1.5, +2) and six stops (−1 each). The wins add to +7.5R, the stops to −6.0R, a total of +1.5R. The average per trade is the total ÷ the count, as in Lesson 81: 1.5 ÷ 10 = +0.15R. Ten trades say little (Lesson 82).',
+    },
+    {
+      title: 'Which sheet is best?',
+      quiz: {
+        question:
+          'Four made-up sheets. Every loss is −1R. Which one pays the most on average per trade, by the sum of Lesson 81?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'Sheet A: wins 30% of trades, +3R each',
+          'Sheet B: wins 45% of trades, +2R each',
+          'Sheet C: wins 50% of trades, +1R each',
+          'Sheet D: wins 60% of the trades, +1R each, the best win rate',
+        ],
+        correct: 1,
+        explain:
+          'A: 0.30 × 3 − 0.70 × 1 = +0.20R. B: 0.45 × 2 − 0.55 × 1 = +0.35R. C: 0.50 × 1 − 0.50 × 1 = 0.00R. D: 0.60 × 1 − 0.40 × 1 = +0.20R. Sheet D has the best win rate and only ties A for second. One number alone does not pick the best sheet.',
+      },
+    },
+    {
+      title: 'Wins against losses',
+      art: 'tradeTally',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'The [[profit factor|profit-factor]] is the R your wins brought divided by the R your losses cost. Above 1, the wins outweigh the losses; below 1, the losses do. Near 1 is thin, and it does not say how many trades are behind it. Same ten trades: 7.5 ÷ 6.0, a profit factor of 1.25 before fees, beside +0.15R an average.',
+    },
+    {
+      title: 'Math: profit factor',
+      art: 'tradeTally',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Let’s do the math. SunCoin, made up, before fees.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Three wins of 2.0', sum: '3 × 2.0 = 6.0' },
+          { label: 'Add the 1.5 win', sum: '6.0 + 1.5 = 7.5' },
+          { label: 'Six losses of 1.0', sum: '6 × 1.0 = 6.0' },
+          { label: 'Profit factor', sum: '7.5 ÷ 6.0 = 1.25' },
+        ],
+        answer: 'The profit factor is **1.25**, before fees.',
+      },
+    },
+    {
+      title: 'Costs come off in R',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'On spot here a trade pays 0.1% on the buy and 0.1% on the sell: about 0.2%. The stop distance is 1R, so a fee of 0.2 out of the 4 that make 1R is 0.2 ÷ 4 = 0.05R a trade. On the Bitcoin trade, +2.00R becomes +1.95R and −1.00R becomes −1.05R. A real fill can be worse still (slippage). A system that earns less than its costs loses.',
+    },
+    {
+      title: 'Pick the lines a sheet can count',
+      quiz: {
+        format: 'pick',
+        question: 'Pick the three that belong on a sheet two people can count.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        tiles: [
+          { label: 'A trigger as a yes or no on a closed candle', icon: 'calendar', right: true },
+          { label: 'A stop as a price or a distance', icon: 'pin', right: true },
+          {
+            label: 'A way out besides the stop, as a price or a day count',
+            icon: 'road',
+            right: true,
+          },
+          { label: 'How sure I feel today', icon: 'calm', right: false },
+          { label: 'What a friend says', icon: 'people', right: false },
+          { label: 'A hunch about tomorrow', icon: 'lightning', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A closed candle’s yes or no, a stop and an exit are things a second person can read on the chart. A feeling, a friend and a hunch change from person to person.',
+      },
+    },
+    {
+      title: 'Try it: write your sheet',
+      art: 'journalTab',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Open the Journal tab (Lesson 28). Write your five lines: trigger, stop, exit, size, what you skip. A note takes up to 500 characters in one line, so write five short notes. The Journal keeps your latest 200 lines (Lesson 79), so copy the sheet into a notebook too. Use SunCoin numbers or your own rules; nothing is placed. The notes of Lessons 63 and 66 are the start: the sheet makes them countable.',
+    },
+  ],
+  // Your call, after the pick
+  momentAfter: 13,
+  moment: {
+    context:
+      'Zoe’s sheet says: buy at the next open after a close above the highest price of the 20 days before. Part-way through the day, the price goes over that high. The day has not closed. What does the sheet say?',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+    options: [
+      'Buy now: it will probably close over anyway',
+      'Change the rule to a touch, because today it would have fired the buy',
+      'Drop the sheet for today and decide by feel, since it is too early to tell',
+      'Wait for the close; if it closes over the high, buy at the next open',
+    ],
+    correct: 3,
+    explain:
+      'The sheet is about a close, not a wick (Lessons 32 and 39), and an order after it (Lesson 63). The price may fall back before the close; buying now is a guess the sheet did not allow. Changing the rule because it would have fired is fitting a rule to one day, the reverse of counting. Dropping the sheet for a feel breaks it too. If the close comes over, you act; if not, you wait for another day.',
+  },
+  checks: [],
+  notePrompt: 'What are my five lines: trigger, stop, exit, size and what I skip?',
+  canDo: [
+    { text: 'write your rules as a sheet that two people read the same way' },
+    { text: 'count one trade of a rule in R, and take the costs off it' },
+    { text: 'work out the profit factor of a list of trades, and say what it leaves out' },
+    {
+      text: 'write your five-line sheet in the Journal tab, then work out the R of one trade it would have made',
+    },
+  ],
+  recap: {
+    title: 'Rules you can count',
+    points: [
+      { text: 'A trading system is a written sheet two people read the same way.' },
+      {
+        text: 'One trade of a rule is counted in R; a profit factor above 1 means the wins outweigh the losses.',
+      },
+      { text: 'Costs come off the result in R.' },
+      { text: 'Ten trades say little.' },
+    ],
+    highlight: {
+      text: 'You can now write your rules as a sheet someone else could follow, and count one trade of it in R. Next up: Lesson 84, “Test it on the past”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 84 (chapter 24, 2026-12-22): test it on the past ──────────────────
+// Fact-checked text: note 310 (draft v2), outline note 282, reconciled in note 349. Bybit spot daily candles (UTC, BTCUSDT, SOLUSDT,
+// LINKUSDT; recounted 2026-12-22 by script, closed days to 20 December 2026). The rule is Lesson 83's sheet: a close above the highest
+// high of the 20 days before; buy at the next open; stop 4% under, target 8% over; sell at the close of the tenth candle (the buy day
+// is day one); one trade at a time; stop and target read on the low and the high, the stop first if one candle reaches both; fills at
+// the stop or target price; fees 0.1% each way. Bitcoin, 5 July 2021 to 20 December 2026: 63 trades, stops 34, targets 17, ten-day exits
+// 12 (10 above the entry), 27 wins (42.9%), average win +1.57R, average loss −0.96R, total +7.80R, +0.12R a trade, profit factor 1.23;
+// after fees +4.65R, +0.07R, 1.13. Solana 63 trades +0.22R (+0.17R after fees); Chainlink 69 trades −0.17R (−0.22R); 195 together +0.05R,
+// −0.0007R after fees. Fees 0.2 ÷ 4 = 0.05R, 63 × 0.05 = 3.15R of 7.80R (0.404). Level fill: Bitcoin +0.12R became +0.46R (67 trades),
+// Chainlink −0.17R became +0.48R; touch variant Bitcoin +0.06R on 93 trades. Exact 95% ranges: 27 of 63 is 30.46% to 55.95%, 9 of 12 is
+// 42.81% to 94.51%. 25-trade windows: 39, average −0.05R to +0.44R, win rate 36% to 52%. Running total: peak +3.00R after trade 3 (9 Aug
+// 2021), low −3.36R after trade 17 (16 Dec 2022), 6.36R over 14 trades and 16 months; Chainlink's 12 losses in a row happen in about 31
+// of 100 logs of 69 trades. The app has no backtester, no replay and no R: the lesson says to work it out by hand. "Three coins that
+// mostly rose" is false (Solana and Chainlink fell) and is not used. Practice tour pending (`practice-position-box` does not exist): the
+// Try it card is text, no button. Leo is Mia (reconciliation C25).
+
+/** The two real trades of the hook side by side: Bitcoin 25 June to 25 July 2025 and 1 to 30 September 2025 */
+const BTC_BT_SEP25: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-09-30',
+  bars: 30,
+  markers: [
+    { date: '2025-09-17', text: 'Buy', position: 'above' },
+    { date: '2025-09-22', text: 'Stop hit', position: 'below' },
+  ],
+  levels: [
+    { price: 126_135.9, label: 'Target 126,135.90' },
+    { price: 116_749.3, label: '20-day high 116,749.30' },
+    { price: 112_120.8, label: 'Stop 112,120.80' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 1 to 30 September 2025 with dashed lines at 126,135.90, 116,749.30 and 112,120.80: a close at 116,792.50 on 16 September, the buy on 17 September and the stop hit on 22 September.',
+  fallback: 'twoTrades',
+};
+
+const BTC_BT_TWO: ChartScene = {
+  ...BTC_BT_JUL25,
+  beside: BTC_BT_SEP25,
+  label:
+    'Bitcoin spot daily candles, two real trades of one rule: 25 June to 25 July 2025 with the buy on 10 July at 111,256.30 and the target reached on 14 July, beside 1 to 30 September 2025 with the buy on 17 September at 116,792.50 and the stop hit on 22 September.',
+  fallback: 'twoTrades',
+};
+
+const lessonBacktest: Lesson = {
+  id: 'lesson-backtest',
+  number: 84,
+  title: 'Test it on the past',
+  stage: 'Your rules, tested',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Two trades, one rule',
+      chart: BTC_BT_TWO,
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Mia trusts the rule from Lesson 83. She shows Zoe the buy of 10 July 2025 at 111,256.30: target reached during 14 July, +2.00R. Zoe shows her the same rule on 17 September: bought at 116,792.50, stopped on 22 September, −1.00R. Both are real, picked after the fact (hindsight, Lesson 15). What would Zoe want to know before she trusts the rule?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekBacktest',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      preview: [
+        'What a backtest is, and what it is not',
+        'What to write down for every trade',
+        'Why a test may use only what was known',
+        'How to read a log with the tools of Lessons 81 and 82',
+      ],
+    },
+    {
+      title: 'What a backtest is',
+      art: 'ruleSheet',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A [[backtest|backtest]] runs your written rules over old candles, one trade at a time, logging every trade. It costs no money, but shows only what the rules would have done. The app has no backtester: you do it by hand. Real fills and nerves differ, so results do not carry over one to one.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a flight simulator: your controls, flown through old weather. Where it stops matching: tomorrow’s weather is not in the record.',
+      },
+    },
+    {
+      title: 'Put a backtest in order',
+      quiz: {
+        format: 'order',
+        question: 'Put a backtest in order, from the first step to the last.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'point' },
+        steps: [
+          'Write the rules down and do not change them',
+          'Walk the candles one at a time',
+          'Log every trade with its R',
+          'Take the fees off the whole log',
+          'Read the log with Lessons 81 and 82',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The rules come first, in writing, so the candles cannot tempt you to bend them (Lesson 83). Walking the candles one at a time means each trade uses only what was known on its day. Every trade goes in the log, with its R (Lesson 81). Fees come off the whole log (Lesson 83: 0.2% a round trip). Only then do you read it: its average, its swing, its falls (Lessons 81 and 82).',
+      },
+    },
+    {
+      title: 'The rule we test',
+      art: 'ruleSheet',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Lesson 83’s sheet: a close above the highest price of the 20 days before; buy at the next open; stop 4% under, target 8% over; sell at the close of the tenth day, the buy day counting as day one, if neither came; one trade at a time. A candle that reaches both counts the stop first: we cannot tell which came first. Bitcoin, Solana and Chainlink, 2021 to 2026: a worked test, not a signal.',
+    },
+    {
+      title: 'The log, four rows',
+      art: 'tradeLog',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'A log has one row per trade: day in, buy, day out, exit, R. These are four rows from July to October 2025, real, picked by date (hindsight, Lesson 15). Net −1.00R: one win in four. A test fills a stop at its price, but on 10 October Bitcoin’s low was 102,329.50, far under the 113,840.64 stop, so a real stop could fill worse (Lesson 21). The full log has 63 trades.',
+    },
+    {
+      title: 'Next open, not the level',
+      art: 'levelGap',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'The rule is true only at the close (Lessons 32 and 39), so a test buys at the next open. Buying at the level uses a fact the close had not yet shown: [[look-ahead|look-ahead]]. A level fill buys only on days that later closed over it, which nobody could know that morning. On our runs Bitcoin’s +0.12R a trade became +0.46R and Chainlink’s −0.17R became +0.48R: the level fill flatters, making the rule look better than it is.',
+    },
+    {
+      title: 'Which price may a backtest use?',
+      quiz: {
+        question:
+          'The rule fires on a close above the 20-day high. Which price may the test buy at?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'The next candle’s open',
+          'The level itself, the old 20-day high that the price had just crossed',
+          'The lowest price of the day it fired, once the day is over',
+          'Whichever price makes the result look best on the chart',
+        ],
+        correct: 0,
+        explain:
+          'The close is only known when the day ends, so the next open is the first price you can still get. The level, or the day’s low, are prices the day showed afterwards: look-ahead. Lesson 62’s early buyer paid the level or a little over it on each break, including days that closed back under. Our count of that on Bitcoin: +0.06R on 93 trades, as thin as the honest +0.12R. The +0.46R appears only when a test buys the level on the days that later closed over.',
+      },
+    },
+    {
+      title: 'Math: fees in R',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Let’s do the math. Bitcoin’s 63 trades added to +7.80R before fees (hindsight, Lesson 15). On spot the fees are 0.1% each way, 0.2% a round trip; the stop is 4% away.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Fee a trade, in R', sum: '0.2 ÷ 4 = 0.05' },
+          { label: 'Fees on 63 trades', sum: '63 × 0.05 = 3.15' },
+          { label: 'R after fees', sum: '7.80 − 3.15 = 4.65' },
+          { label: 'Share taken by fees', sum: '3.15 ÷ 7.80 = 0.404' },
+        ],
+        answer:
+          'Fees take about 3.15R of the 7.80R, about **40%**. The exact total after fees is 4.64R (4.6449: each trade’s exit fee follows its exit price, so 0.05R is a close average).',
+      },
+    },
+    {
+      title: 'The run, Bitcoin',
+      art: 'btTally',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Bitcoin, 5 July 2021 to 20 December 2026: 63 trades. Wins 27 (42.9%), average win +1.57R, average loss −0.96R. Total +7.80R, so +0.12R a trade (7.80 ÷ 63, as in Lesson 81), or +0.07R after fees. Profit factor 1.23 (Lesson 83), 1.13 after fees. Our recipe is an example to count, not a signal.',
+    },
+    {
+      title: 'Three coins, three answers',
+      art: 'coinTally',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Solana: 63 trades, +0.22R a trade (+0.17R after fees). Chainlink: 69 trades, −0.17R (−0.22R after). All 195 trades together: +0.05R, and about 0.00R after fees (−0.0007R). One coin is one test; together, after costs, the rule roughly broke even. Three coins over five and a half years: a worked test, not a signal.',
+    },
+    {
+      title: 'Match a result to its reading',
+      quiz: {
+        format: 'match',
+        question: 'Each result on the left has one fair reading on the right. Match them.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        pairs: [
+          {
+            term: 'Bitcoin: 63 trades, +0.12R before fees, +0.07R after',
+            meaning: 'Positive but thin: fees take a large share',
+          },
+          { term: 'Chainlink: 69 trades, −0.17R a trade', meaning: 'Negative on this coin' },
+          { term: 'All 195 trades: 0.00R after fees', meaning: 'The costs cancel the small edge' },
+          { term: 'Five wins in six trades', meaning: 'Too few trades to say (Lesson 82)' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Bitcoin’s +0.07R is small beside 0.05R a trade of fees: 3.15R of the 7.80R went (the math card). Chainlink’s average is below zero, so on that coin the rule lost. Pooled after fees the average is about zero: the small edge was the size of the costs. Six trades is far too few for any win rate to mean much (Lesson 82).',
+      },
+    },
+    {
+      title: 'How far a result swings',
+      art: 'windowRange',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Bitcoin’s win rate, 42.9% on 63 trades, cannot rule out a true rate anywhere from about 30% to 56% (a 95% range worked from exact counts, as in Lesson 82). Now slide a window of 25 trades along the log: 39 windows that overlap. The average ran from −0.05R to +0.44R before fees, the win rate from 36% to 52%. Read in one short window, the same rule looks flat or a clear winner.',
+    },
+    {
+      title: 'A fall in the log',
+      art: 'logCurve',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'Add each trade’s R in order. The total stood at +3.00R after trade 3 (9 August 2021) and fell to −3.36R after trade 17 (16 December 2022): the log’s biggest drawdown: 6.36R, over 14 trades and 16 months. The log still ended at +7.80R. Chainlink lost 12 in a row; at its win rate that happens in about 31 of 100 logs of 69 trades, if one trade does not change the next. Its trouble was its average.',
+    },
+    {
+      title: 'What does this log show?',
+      quiz: {
+        question:
+          'Bitcoin’s log stood 3.36R under zero after 17 trades, then ended at +7.80R. What does that show?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'The rule broke in 2022, so the whole log is spoiled and cannot be trusted',
+          'The first 17 trades show the truth about the rule, and the rest is luck',
+          'A log can dip far and still recover, so a short read can mislead',
+          'Drawdowns only come from mistakes with stops, never from the rule itself',
+        ],
+        correct: 2,
+        explain:
+          'A drawdown is the fall from a high point (Lesson 82), and a log that ends well still has them. A learner who stopped after 17 trades would have judged a loser; one who read the whole log judged a thin winner. A recovery in this log says nothing about the next one. The fall came from losses the sheet allows, not from a mistake with a stop.',
+      },
+    },
+    {
+      title: 'Pick what an honest backtest does',
+      quiz: {
+        format: 'pick',
+        question: 'Pick the three that make a backtest honest.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        tiles: [
+          { label: 'Skip the trades I would not have taken', icon: 'eye', right: false },
+          { label: 'Fill at the next open', icon: 'calendar', right: true },
+          { label: 'Fill at the level', icon: 'pin', right: false },
+          { label: 'Take the fees off', icon: 'coins', right: true },
+          { label: 'Keep only the coin that did best', icon: 'lightning', right: false },
+          { label: 'Log every trade the rule fires', icon: 'note', right: true },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A test is honest when it only uses what was known (the next open), counts what trading costs (fees) and keeps every trade the sheet fires. Skipping trades you “would not have taken”, buying at the level and keeping the best coin each make the result look better than the rule could have done.',
+      },
+    },
+    {
+      title: 'Try it: mark a past trade',
+      art: 'journalTab',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Scroll back on a chart to a day your rule fired. Work out the trade’s R by hand: the gain ÷ the risk. On a computer, the Long Position tool in the left toolbar’s Forecast & Measure group also draws the entry, stop and target and can show a risk/reward ratio. Add one line to your Journal tab: day in, buy, exit, R. It keeps your latest 200 lines (Lesson 79), so copy a long log out. Nothing is placed.',
+    },
+  ],
+  // Your call, after the pick
+  momentAfter: 15,
+  moment: {
+    context:
+      'Zoe runs her sheet over old candles and logs 12 trades (made up): 9 wins, a 75% win rate. A friend says: “That is a great rule. Start.”',
+    question: 'What does she do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Start now: 75% is a high win rate, and her friend has already seen it work',
+      'Log more trades first: 12 trades cannot rule out 43% to 95%',
+      'Change the rule so it would have avoided the three losses, then start',
+      'Double the size, since a rule that wins this often has earned it',
+    ],
+    correct: 1,
+    explain:
+      'Twelve trades are too few (Lesson 82): a 95% range worked from exact counts for 9 wins in 12 runs from about 43% to 95%. A win rate also says how often, not how much (Lesson 81): the log does not yet say how big the wins and losses were. Changing the rule to dodge three losses fits it to those days and tells you nothing about the next. A bigger size on a thin log raises the loss you accept.',
+  },
+  checks: [],
+  notePrompt:
+    'Take the rule I wrote in Lesson 83. What would the first row of its log say: the day, the buy, the exit and the R?',
+  canDo: [
+    { text: 'say what a backtest is, and what it cannot tell you' },
+    { text: 'write a trade log with the R of every trade' },
+    { text: 'name a price a test may not use, and say why' },
+    { text: 'read a log’s swing, its drawdown and its streaks' },
+  ],
+  recap: {
+    title: 'A test, honestly run',
+    points: [
+      {
+        text: 'A backtest runs written rules over old candles, one trade at a time, and logs every trade.',
+      },
+      { text: 'Buy at the next open, never at the level, and take the fees off.' },
+      {
+        text: 'Look-ahead means using what was not yet known: it usually makes a test look better than the rule could be.',
+      },
+      { text: 'Read the log with Lessons 81 and 82: its swing, its drawdown and its streaks.' },
+    ],
+    highlight: {
+      text: 'You can now say what a backtest is, run your rules over a few old days by hand, and name what keeps a log honest. Next up: Lesson 85, “Will it hold up?”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 85 (chapter 24, 2026-12-22): will it hold up? ─────────────────────
+// Fact-checked text: note 311 (draft v2), outline note 282, reconciled in note 349 (C37: "in this made-up system" next to the ruin
+// chances; the closing legal line cut; c5 links Lesson 82's one change). Bybit spot daily candles (UTC, BTCUSDT, SOLUSDT, LINKUSDT;
+// recounted 2026-12-22 by script, closed days to 20 December 2026), fee 0.1% each way, the rule of Lesson 84. 504 settings: look-backs
+// 5, 10, 20, 30, 40, 50, 60; stops 2, 3, 4, 5, 6, 8%; targets 1, 1.5, 2, 3 times the stop; holds 5, 10, 20 days (7 × 6 × 4 × 3). Chosen
+// on 5 July 2021 to 31 December 2023, kept aside 1 January 2024 to 20 December 2026: the best ten +0.238R then +0.136R; the very best
+// (60 days, 6%, 3 to 1, 20 days) +0.2547R on 34 trades then +0.068R on 44, 127th of 504 on the kept stretch; 145 settings positive
+// before, 126 of them after; all 504 −0.082R then −0.020R. Stop sweep (20, target twice the stop, 10 days, 195 trades at 4%): 2% 237
+// trades −0.168R, 3% 218 −0.077R, 4% 195 −0.0007R, 5% 178 +0.104R, 6% 169 +0.186R, 8% 159 +0.087R; profit factor 1.00 and 1.35.
+// Entry years after fees: 2021 14 trades −0.407R, 2022 27 −0.433R, 2023 49 +0.259R, 2024 48 +0.210R, 2025 28 −0.168R, 2026 29 −0.028R.
+// Falls (close to close, five days): Bitcoin −28.2% (11 to 16 June 2022, 28,422.39 to 20,401.20), −27.7%, −24.8% (9 November 2022);
+// Solana −58.6% (9 November 2022), −42.9%, −32.4%; Chainlink −35.7% (12 May 2022), −33.3%, −31.8% (13 June 2022); open: Bitcoin a
+// time exit +0.64R before fees, Solana a stop −1R, Chainlink a stop −1R, the other six none. Made up: 200 systems, 40% wins of +1.5R,
+// losses −1R (true 0.40 × 1.5 − 0.60 = 0.00), 30 trades: best +0.616R with 19.4 wins, then +0.004R (1,000 repeats). Ruin: 45% wins
+// of +1.5R, 200 trades, exact first-passage sum: 1% 0.000, 2% 0.176, 5% 14.07, 10% 49.69 (%); 0.95¹³ = 0.5133, 0.95¹⁴ = 0.4877, 0.9⁷ = 0.478;
+// 14 losses in a row in 200 trades at 45% wins: 1.9%. Source (not in a card): Bailey, Borwein, Lopez de Prado and Zhu (2014),
+// Notices of the AMS 61(5), 458 to 471; (2017), Journal of Computational Finance 20(4). The app has no backtester and no replay.
+// Practice tour pending (`practice-keep-aside` does not exist): no button.
+
+const lessonHoldUp: Lesson = {
+  id: 'lesson-hold-up',
+  number: 85,
+  title: 'Will it hold up?',
+  stage: 'Your rules, tested',
+  minutes: 12,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'The best of two hundred',
+      art: 'bestOfMany',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Picture 200 made-up systems with no edge (Lesson 81). Each wins 40% of the time: a win is +1.5R, a loss is −1R (R, from Lesson 81). So the true average is 0.00R. Test each on 30 trades and keep the best. It looked like +0.62R a trade, with about 19 wins. We did that 1,000 times. On its next 30 trades, the best one averaged +0.00R.',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekHoldUp',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      preview: [
+        'Why the best of many settings is flattered',
+        'How to keep a stretch of candles aside',
+        'How to ask “what if” with hard stretches',
+        'Why the size of each trade decides whether you last',
+      ],
+    },
+    {
+      title: 'Best of many',
+      art: 'bestOfMany',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Our rule has settings: the look-back, the stop, the target, the days held. Try many sets on old candles and the best one looks good partly by luck. That is [[overfitting|overfitting]]: a rule fitted so tightly to one stretch that it copies that stretch’s luck.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as learning last year’s exam answers by heart. Full marks on that paper, other questions on the next. It stops matching here: a market may repeat some habits, an exam never does.',
+      },
+    },
+    {
+      title: 'Pick three: what you can tweak',
+      quiz: {
+        format: 'pick',
+        question:
+          'Our rule has settings. Which three can you change, one at a time, to test the rule?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        tiles: [
+          { label: 'How many days back the high is measured', icon: 'calendar', right: true },
+          { label: 'How far under the entry the stop sits', icon: 'pin', right: true },
+          { label: 'How many times the stop the target sits', icon: 'road', right: true },
+          { label: 'The result you hope to see', icon: 'eye', right: false },
+          { label: 'The coin that did best', icon: 'lightning', right: false },
+          { label: 'This morning’s mood', icon: 'moon', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A setting is a number on the sheet that you can write down before you look. The days back, the stop and the target are that. The result you want, the coin that did best and your mood are not settings: they pick the answer first. Size is a choice about you, not about the rule’s edge (Lesson 17).',
+      },
+    },
+    {
+      title: 'One change at a time',
+      art: 'stopSweep',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'We moved only the stop: 20-day high, a target twice the stop (it moves along), 10 days held, three coins, 0.1% fee each way. Stop 2%: −0.17R (237 trades). 3%: −0.08R. 4%: 0.00R. 5%: +0.10R. 6%: +0.19R. 8%: +0.09R (159 trades). Each row is one try, so the best row is already flattered. Change one setting at a time (as in Lesson 82’s one change): with two, you cannot tell which one did it.',
+    },
+    {
+      title: 'Math: how many tries',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Our sheet can change seven look-backs, six stops, four targets and three hold times. How many different sets can we try? Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Look-backs × stops', sum: '7 × 6 = 42' },
+          { label: '× target choices', sum: '42 × 4 = 168' },
+          { label: '× hold times', sum: '168 × 3 = 504' },
+        ],
+        answer: '**504 settings**. The top one was picked out of 504.',
+      },
+    },
+    {
+      title: 'Keep a stretch aside',
+      art: 'splitHistory',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Choose on one stretch, then look once at a stretch you kept aside: [[out of sample|out-of-sample]]. We chose on 5 July 2021 to 31 December 2023 and kept 1 January 2024 to 20 December 2026. After fees, the best ten of 504 settings averaged +0.24R on the first stretch, then +0.14R on the kept-aside one. The very best (60 days, 6% stop, 3 to 1, 20 days held): +0.25R, then +0.07R, 127th of 504 there. Hindsight, Lesson 15.',
+    },
+    {
+      title: 'Read the shrink',
+      quiz: {
+        question:
+          'The best of 504 settings made +0.25R on the stretch we chose from, then +0.07R (44 trades) on the stretch we kept aside. What does that say?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        options: [
+          'Best of many is flattered; the later number is fairer',
+          'The rule has stopped working and should be dropped now',
+          'The first number is the truth, since it was the best of all 504',
+          'Change the settings again and then re-test on the same candles',
+        ],
+        correct: 0,
+        explain:
+          'The first number was picked because it was the best of 504, so luck is built into it. The kept-aside number was not picked from, so it is the fairer one. It is still above zero, but 44 trades cannot tell +0.07R from luck, so it does not say the rule stopped, nor that it works. Changing settings and testing on the same candles would use up the kept-aside stretch.',
+      },
+    },
+    {
+      title: 'Not proof either',
+      art: 'splitHistory',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'All 504 settings together averaged −0.08R on the first stretch, then −0.02R: the second stretch was friendlier to the average rule. The best ten share wide stops and big targets, so they are far from ten separate tests, and Lesson 84 had already looked at these candles for our rule. A kept-aside stretch is a first check, not proof. The next check is a forward test, next lesson. A worked test, not a signal.',
+    },
+    {
+      title: 'Fewer settings',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Each setting needs a reason you can say before you look. A stop sits just beyond the coin’s usual swing (Lesson 65): our fixed 4% is a simple stand-in. Pick the look-back from how long you plan to hold, not from a scoreboard. Fewer settings leave fewer places for luck to hide.',
+    },
+    {
+      title: 'Which setting has a reason?',
+      quiz: {
+        question: 'Which setting has a reason you could say before looking at results?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'The look-back that scored best on last year’s candles',
+          'A stop just beyond the coin’s usual daily swing (Lesson 65)',
+          'The stop that made the chart look prettiest once it was drawn',
+          'Whatever number a forum used for its own favourite coin',
+        ],
+        correct: 1,
+        explain:
+          'A stop beyond the coin’s usual swing has a reason you can check against the candles. The others are a score, a taste or someone else’s number: each picks the setting by its outcome or by a look, so the setting carries no reason of its own.',
+      },
+    },
+    {
+      title: 'What if',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A [[stress test|stress-test]] asks your sheet a hard “what if?”. Lock the rules. Name the situation: a hard fall, a flat spell, a long run of losses. Find a past stretch like it. Run the sheet through it. Compare with the normal result. It does not predict the next shock. It shows where the sheet is weak, before money is on it.',
+    },
+    {
+      title: 'Same rule, different years',
+      art: 'yearBars',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Same rule, three coins, after fees, by the year each trade began. 2021 (from July): −0.41R over 14 trades. 2022: −0.43R (27). 2023: +0.26R (49). 2024: +0.21R (48). 2025: −0.17R (28). 2026, to 20 December: −0.03R (29). A rule that waits for strength may have good and bad seasons, with no calendar to say when (Lesson 42). A year of 14 trades is too few to judge. Hindsight, Lesson 15.',
+    },
+    {
+      title: 'The worst falls',
+      art: 'fallBars',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'We took each coin’s three worst separate five-day falls, close to close. Bitcoin’s worst: −28.2% to 16 June 2022. Solana’s: −58.6% to 9 November 2022. Chainlink’s: −35.7% to 12 May 2022. Of the nine, six had no trade open, one a trade already closed by its time exit (+0.64R, before fees) before the drop, and two a stop (−1R at the stop price). A daily candle hides the real fill, which can be worse (Lesson 21). No cause named.',
+    },
+    {
+      title: 'Match: a worry to a question',
+      quiz: {
+        format: 'match',
+        question: 'Match each worry to the question a stress test would ask.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        pairs: [
+          {
+            term: 'A 30% fall in five days',
+            meaning: 'Does the loss stay near 1R, and how much worse can the fill be?',
+          },
+          {
+            term: 'A flat month with no breaks',
+            meaning: 'Does the rule trade at all, and how long does it sit idle?',
+          },
+          { term: 'Ten losses in a row', meaning: 'How far down is the account at my size?' },
+          {
+            term: 'A coin that doubles in a week',
+            meaning: 'The target caps the win at 2R: what is left out?',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Each worry points to one number you can check on the sheet. A fast fall tests the stop and the fill (Lesson 21). A flat month tests the trigger: how long the rule can sit idle. A losing run tests your size (Lesson 17). A big rise tests the target: a 2 to 1 target takes +2R and leaves the rest.',
+      },
+    },
+    {
+      title: 'Size decides',
+      art: 'ruinBars',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'A made-up system: 45% wins of +1.5R, losses of −1R, an average of +0.125R a trade. Each trade risks a share of the account. Over 200 trades, how often does the account ever fall to half (we count that as ruin)? In this made-up system, at 1% a trade: about 0%. 2%: about 0.2%. 5%: about 14%. 10%: about 50%. That chance is [[risk of ruin|risk-of-ruin]]. Same edge: the size decides (Lesson 17).',
+    },
+    {
+      title: 'Math: losses to half',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'From a fresh start at 5% a trade, how many losses in a row take the account under half? Each loss leaves 0.95 of what is left. Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'One loss keeps', sum: '1 − 0.05 = 0.95' },
+          { label: 'Two losses keep', sum: '0.95 × 0.95 = 0.9025' },
+          { label: 'Four losses keep', sum: '0.9025 × 0.9025 = 0.8145' },
+          { label: 'Eight losses keep', sum: '0.8145 × 0.8145 = 0.6634' },
+          { label: 'Twelve losses keep', sum: '0.6634 × 0.8145 = 0.5403' },
+          { label: 'Fourteen losses keep', sum: '0.5403 × 0.9025 = 0.4876' },
+        ],
+        answer:
+          '**14 losses in a row** take the account under half (13 still leave about 0.51); at 10%, seven do (0.9⁷ = 0.478). That is the shortest way down. Mixed wins and losses can get there too.',
+      },
+    },
+    {
+      title: 'Which size lasts?',
+      quiz: {
+        question:
+          'Same system, same edge. Which size is most likely to take the account down to half?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: ['1% a trade', '2% a trade', '10% a trade', 'All the same: the edge is the same'],
+        correct: 2,
+        explain:
+          'The edge is the same, but the size sets how fast losses add up. In this made-up system, at 10% a trade the account reached half in about 50 of 100 cases, at 5% in about 14 of 100, at 2% in about 2 of 1,000, at 1% in about none. A good edge does not protect an oversized trade (Lesson 17).',
+      },
+    },
+  ],
+  // Your call, after the last question
+  momentAfter: 17,
+  moment: {
+    context:
+      'You ran the rule on 5.5 years of three coins. Moving the stop from 4% to 6% (the target moves with it) changed the average from 0.00R to +0.19R (169 trades against 195) and the profit factor (Lesson 83) from 1.00 to 1.35. You tried six stops, and 6% looked best. A friend says: “Adopt it today.”',
+    question: 'What do you do?',
+    presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+    options: [
+      'Adopt the 6% stop today, since it was the best of the six stops you tried and its average is the highest',
+      'Write 6% as a second copy of the sheet, test it on candles you have not looked at, then forward',
+      'Change the target too, as well as the stop, to see whether the result gets even better still',
+    ],
+    correct: 1,
+    explain:
+      'The 6% was the best of six tries on the very same candles, so the +0.19R is flattered. You have no unseen candles left, so new candles or a forward test (next lesson) are the fair check. Changing the target too would move two settings at once. The new number is neither proven nor disproved.',
+  },
+  checks: [],
+  notePrompt:
+    'Pick one “what if” for your sheet: a hard fall, a flat month or a long run of losses. What would the sheet do?',
+  canDo: [
+    { text: 'say why the best of many settings looks better than it is' },
+    { text: 'keep a stretch of candles aside and look at it once' },
+    { text: 'ask your sheet a “what if” with a hard stretch' },
+    { text: 'say why the size of each trade decides whether an account lasts' },
+  ],
+  recap: {
+    title: 'Will it hold up?',
+    points: [
+      {
+        text: 'The best of many settings is flattered by luck, so choose on one stretch and look once at a stretch you kept aside.',
+      },
+      {
+        text: 'Change one setting at a time, and give each setting a reason you can say before you look.',
+      },
+      {
+        text: 'Ask “what if” with hard stretches: a fall, a flat spell, a long run of losses.',
+      },
+      {
+        text: 'The same edge with a bigger size is far more likely to be ruined: the size decides whether you last.',
+      },
+    ],
+    highlight: {
+      text: 'You can now ask whether a rule will hold up, not only whether it won. Next up: Lesson 86, “Paper first, rules fixed”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 86 (chapter 24, 2026-12-22): paper first, rules fixed ─────────────
+// Fact-checked text: note 312 (draft v2), outline note 282, reconciled in note 349 (C1, C4, C9, C21: card 6 points to the Win Rate box
+// of Lesson 81, card 12 is one pointer sentence to Lesson 91, "practice" where the sentence allows). Every trade result is made up and
+// rounded, fees in; the real figures are Lesson 84's Bitcoin log (63 trades, 27 wins, +0.074R a trade after fees, 25-trade windows
+// −0.05R to +0.44R before fees and −0.10R to +0.39R after, 39 windows) and chapter 23's exact ranges (9 of 25: 18.0% to 57.5%).
+// Re-run 2026-12-22: one win or none in eight at 42.9% is 7.9% (0.0792); 20,000 redraws of 25 after-fee trades from the log,
+// with replacement (seed 86): +0.02R or less in 42.7% (shown as 43 in 100). The batch: 6 × 2.0 = 12.0; 3 × 1.5 = 4.5; 16.5; 16 × 1.0
+// = 16.0; 0.5; 0.5 ÷ 25 = 0.02; 9 of 25 is 36%. The app: Journal tab (newest 200 lines, Add a note), Win Rate box, Balance History,
+// Closed P&L on USDT Perpetual (entry, exit, result, exit type), Reset account; no R, expectancy, profit factor or drawdown view, no
+// backtester, no alerts. Practice tour pending (`practice-forward-batch` does not exist): no button.
+
+const lessonForwardTest: Lesson = {
+  id: 'lesson-forward-test',
+  number: 86,
+  title: 'Paper first, rules fixed',
+  stage: 'Your rules, tested',
+  minutes: 9,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'One win in eight',
+      art: 'oneInEight',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Zoe wrote her rules, and the backtest of Lesson 84 won about 4 trades in 10. Now she follows them in practice, on live candles. Her first eight trades: one win (+2R) and seven stops (−1R each), −5R in all. A friend says: “Your rules are broken. Change them.” Is one win in eight proof of that? (The eight trades are made up.)',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekForward',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      preview: [
+        'Why you freeze your rules for a batch of trades',
+        'How to read a batch against your backtest',
+        'Why you check what you did before blaming the rule',
+        'What to keep before you reset the account',
+      ],
+    },
+    {
+      title: 'A test on live candles',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A [[forward test|forward-test]] follows your written rules on candles as they form, one trade at a time, logging every trade. No price from the future can get in (no look-ahead, Lesson 84). The sheet of Lesson 83 stays frozen for a batch: a set number of trades. It comes after the tests of Lessons 84 and 85.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a dress rehearsal on the real stage. It stops matching here: no paying audience, no real money.',
+      },
+    },
+    {
+      title: 'Order: a forward test',
+      quiz: {
+        format: 'order',
+        question: 'Zoe starts a forward test. Drag the steps into the order she does them.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        steps: [
+          'Write the sheet and freeze it for the batch',
+          'Wait for the trigger on a closed candle',
+          'Place the order with its stop, sized from the stop',
+          'Write the result in R in the Journal tab',
+          'After the batch, set the numbers against the backtest',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The sheet comes first and stays frozen, or each trade would test a different rule. The sheet of Lesson 83 puts its trigger on a closed candle, so you wait for the close, not a touch. The stop is placed with the order, and the size comes from the stop (Lesson 17). The result goes in right away, in R (Lesson 81), before memory fades it (Lesson 79). Only after the batch do you compare with the backtest.',
+      },
+    },
+    {
+      title: 'Freeze it for a batch',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Freeze the sheet for a batch of 25 trades: enough to read, few enough to finish. Change a rule at trade 12 and you have two half-size tests. Lesson 84’s real 25-trade windows on Bitcoin ran from −0.05R to +0.44R before fees, −0.10R to +0.39R after. Zoe’s eight: a rule that wins 42.9 in 100 shows one win or none in eight about 8 times in 100 (7.9%). Rare, not impossible. A batch is a first look, not proof.',
+    },
+    {
+      title: 'What the app keeps for you',
+      art: 'journalTab',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'The Journal tab keeps system lines and your own notes, the last 200 (Lesson 79). The account summary has the Win Rate box (Lesson 81). Balance History lists each balance change. On USDT Perpetual a Closed P&L tab adds entry, exit, result and exit type. The app does not work out R, expectancy, profit factor or drawdown: you do, with Lessons 81 to 83. Reset account clears the journal and history: copy your numbers first.',
+    },
+    {
+      title: 'Reading a batch',
+      art: 'batchBars',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Zoe’s 25 made-up trades, rounded, fees in: nine wins (six of +2.0R, three of +1.5R) and 16 losses of −1.0R. The backtest said +0.07R a trade. Nine wins in 25 is 36%. Deal 25 trades at random from Lesson 84’s Bitcoin log, again and again (a model, not a forecast): about 43 deals in 100 give +0.02R or less. Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Six wins of 2.0', sum: '6 × 2.0 = 12.0' },
+          { label: 'Three wins of 1.5', sum: '3 × 1.5 = 4.5' },
+          { label: 'Win total', sum: '12.0 + 4.5 = 16.5' },
+          { label: 'Loss total', sum: '16 × 1.0 = 16.0' },
+          { label: 'Net R', sum: '16.5 − 16.0 = 0.5' },
+          { label: 'Per trade', sum: '0.5 ÷ 25 = 0.02' },
+        ],
+        answer:
+          '**+0.02R a trade**, fees in: close to flat. The backtest said +0.07R. The gap is 0.05R, small against how far 25 trades swing.',
+      },
+    },
+    {
+      title: 'What does Zoe conclude?',
+      quiz: {
+        question: 'Zoe’s batch reads +0.02R a trade, the backtest +0.07R. What does she conclude?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'Inside the normal swing: keep the sheet and run another batch',
+          'The rules are broken, so she should move the stop before the next trade',
+          'The backtest was a lie, so she should throw it away and start again',
+          'Add three filters so that the next batch looks better than this one',
+        ],
+        correct: 0,
+        explain:
+          'One batch of 25 cannot tell +0.02R from +0.07R: among random deals of 25 trades from the log, +0.02R or less came up in 43 in 100, and the real windows of Lesson 84 swung far more than 0.05R. Moving the stop mid-batch ends the test, and a fresh filter is a new setting tried on the same trades (Lesson 85). Another batch, same sheet, is the fair next step.',
+      },
+    },
+    {
+      title: 'Which gap is it?',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'A batch can read lower than its backtest for four reasons. Luck: a normal swing (Lesson 82). Your doing: a rule you broke, not the rule’s fault. A backtest that was flattered (Lesson 85). Or something practice leaves out (Lesson 81). Your journal shows whether you broke a rule. A loss that followed the sheet is a trade done right; a win that broke it is not (Lesson 28).',
+    },
+    {
+      title: 'Pick three: check first',
+      quiz: {
+        format: 'pick',
+        question:
+          'Zoe’s batch reads lower than her backtest. Before she blames the rule, which three checks come first? Pick three.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        tiles: [
+          { label: 'Did each entry match the written trigger?', icon: 'eye', right: true },
+          { label: 'Change the stop distance on the next trade', icon: 'gear', right: false },
+          { label: 'Was the size worked out from the stop?', icon: 'pie', right: true },
+          { label: 'Ask a friend if the rule works', icon: 'link', right: false },
+          { label: 'Was the stop where the sheet put it?', icon: 'pin', right: true },
+          { label: 'Try another coin', icon: 'coins', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The trigger, the size from the stop (Lesson 17) and the stop’s place are things you can read in your journal. If one is off, the batch did not test the sheet, and the gap is yours, not the rule’s. A new stop distance or a new coin changes the test while it runs (Lesson 82: change one thing, then look again), and a friend’s view is nothing you can read in your journal.',
+      },
+    },
+    {
+      title: 'Match: a gap to its cause',
+      quiz: {
+        format: 'match',
+        question: 'Match each gap in Zoe’s log to its likely cause.',
+        presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+        pairs: [
+          {
+            term: 'A fill a little worse than the price you wrote',
+            meaning: 'Slippage (Lesson 14)',
+          },
+          {
+            term: 'A waiting order that never filled',
+            meaning: 'A limit order waits for its price (Lesson 13)',
+          },
+          {
+            term: 'A day the sheet said yes, but no order went in',
+            meaning: 'A trigger you missed',
+          },
+          {
+            term: 'A rush to buy before the close',
+            meaning: 'A rule you broke: the sheet waits for the close (Lesson 83)',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Slippage is the gap between the price you expected and the price you got (Lesson 14). A limit order fills only if the price reaches yours (Lesson 13). A yes on the sheet with no order is a trigger passed unseen, which your journal can show. Buying before the close breaks the sheet’s own rule (Lesson 83).',
+      },
+    },
+    {
+      title: 'A practice test has limits',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Lesson 81 said practice results do not carry over one to one. A forward test in practice checks your rules and your follow-through, not real fills, your real fee tier or how real stakes feel. Later lessons list what practice leaves out.',
+    },
+    {
+      title: 'Try it: log a batch',
+      art: 'journalTab',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Open the Journal tab (Lesson 28) and add one line to open a batch: “Batch 1: 25 trades, rules frozen, read after the last.” After each close, add the trade’s result in R. The tab keeps only the last 200 lines, so copy your batch line and results into your own notebook too. Work out the sums by hand with Lessons 81 to 83, and read them only after the last trade. Practice money, nothing real.',
+    },
+  ],
+  // Your call, after the pointer card
+  momentAfter: 11,
+  moment: {
+    context:
+      'Zoe’s 25-trade batch reads +0.02R a trade. A friend says: “Trade bigger, then it will count.”',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Size up now, so that the small edge matters more to her account',
+      'Keep the rules frozen and run a bigger batch before any change',
+      'Change the rules so that they trade more often than they do now',
+      'Stop testing, because one batch says that the rule is dead for good',
+    ],
+    correct: 1,
+    explain:
+      'A batch of 25 is a first look, and +0.02R sits inside the normal swing (Lesson 84). A bigger size multiplies the swing as much as the average: the same edge at a bigger size was far more likely to be ruined in Lesson 85. More trades narrow the range of luck (Lesson 82). Changing the rules mid-run, or giving up on one batch, ends the test before it says anything.',
+  },
+  checks: [],
+  notePrompt: 'Write your batch line: Batch 1, 25 trades, rules frozen, read after the last.',
+  canDo: [
+    { text: 'say what a forward test is and why the sheet stays frozen for a batch' },
+    {
+      text: 'read a batch of 25 against your backtest and say when the gap is inside the normal swing',
+    },
+    { text: 'check your own follow-through before you blame a rule' },
+    {
+      text: 'say what the Journal tab, Win Rate and Reset account do, and what the app does not work out',
+    },
+  ],
+  recap: {
+    title: 'Paper first, rules fixed',
+    points: [
+      { text: 'A forward test follows the frozen sheet on live candles and logs every trade.' },
+      { text: 'Judge a batch of 25 against the normal swing before you change anything.' },
+      { text: 'Check what you did before you blame what the rule did.' },
+      { text: 'A practice result does not carry over one to one.' },
+    ],
+    highlight: {
+      text: 'You can now follow your sheet in practice, one batch at a time, and read the result against your backtest. The chapter in one line: write the sheet, count it, test it, ask if it holds up, follow it forward. Next up: the checkpoint, “Checkpoint: your rules, tested”.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -24137,6 +25266,10 @@ export const LESSONS: readonly Lesson[] = [
   lessonWhatToWrite,
   lessonYourNumbers,
   lessonPatternOrLuck,
+  lessonRuleSheet,
+  lessonBacktest,
+  lessonHoldUp,
+  lessonForwardTest,
 ];
 
 export function getLesson(id: LessonId): Lesson {
