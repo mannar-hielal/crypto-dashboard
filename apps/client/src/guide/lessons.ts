@@ -81,6 +81,10 @@ export const LESSON_IDS = [
   'lesson-bollinger-bands',
   'lesson-squeeze',
   'lesson-atr',
+  'lesson-entry-styles',
+  'lesson-early-or-proof',
+  'lesson-style-to-order',
+  'lesson-entry-traps',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -515,7 +519,27 @@ export type LessonArtId =
   | 'atrStops'
   | 'atrStopSum'
   | 'countBarsTarget'
-  | 'atrBars';
+  | 'atrBars'
+  /** Lesson 61 (2026-12-22, chapter 18): what the lesson covers, a zone top with a close above it and a wick over it, our count of buying the return */
+  | 'peekEntryStyles'
+  | 'entryTrigger'
+  | 'countBarsReturn'
+  /** Lesson 62 (2026-12-22, chapter 18): what the lesson covers, a candle before and after its close, our count of early against waiting, two rows of coins bought at two prices */
+  | 'peekEarlyProof'
+  | 'earlyOrProof'
+  | 'countBarsEarly'
+  | 'splitEntry'
+  /** Lesson 63 (2026-12-22, chapter 18): what the lesson covers, four ways joined to their orders, a limit that misses by a tiny gap, a cancel rule */
+  | 'peekStyleOrder'
+  | 'orderMap'
+  | 'limitMiss'
+  | 'cancelRule'
+  /** Lesson 64 (2026-12-22, chapter 18): what the lesson covers, our count of big jumps, three clocks, a map before a street view, our count of the bigger clock */
+  | 'peekEntryTraps'
+  | 'countBarsJumps'
+  | 'clockFlips'
+  | 'topDownMap'
+  | 'countBarsMap';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -1143,6 +1167,38 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'Four bars of days a target or a stop the same distance from the close was touched within five days: at 1 × ATR target 43.4 and stop 44.4, at 2 × ATR target 16.6 and stop 15.7, with the captions a distance, not an edge, and 3 coins, 5,603 days.',
   atrBars:
     'Bitcoin’s daily candles from 1 to 6 December 2026, each with a white bar of its true range under it and an amber line that climbs from the ATR of 2,827 to 3,940, with the caption bars: true range · line: ATR.',
+  peekEntryStyles:
+    'The lesson’s four topics as a numbered path: an entry trigger, the break or the return, the floor or the turn, our count.',
+  entryTrigger:
+    'A dashed amber line marked zone top, a candle with a wick and a body that closes above it marked close above: trigger met, and a candle whose wick pokes over it but whose body stays under it marked wick only: not yet, with the caption one event, written before.',
+  countBarsReturn:
+    'Two bars of the average 10-day return a confirmed break: buying the return with no fill counted as zero, +1.1, and buying at the close, +1.8, with the captions before fees, our recipe, overlapping days and three coins, Bybit spot.',
+  peekEarlyProof:
+    'The lesson’s four topics as a numbered path: early entry, stop and size, our count, two pieces.',
+  earlyOrProof:
+    'A candle still forming above a dashed level, with an arrow before its close marked early: before the close and one after it marked proof: after the close, with the caption a candle is final at its close.',
+  countBarsEarly:
+    'Two bars of the average 10-day return a break: buying at the level, a best case, +1.5, and waiting for a close above within three days, no trade counted as zero, +1.4, with the captions before fees, our recipe, overlapping days, 167 breaks and three coins, Bybit spot.',
+  splitEntry:
+    'Two rows of three coins bought at two prices, the first row marked first piece, early and the second marked second piece, after the close, with a dashed stop line under both rows and one solid average cost line between them.',
+  peekStyleOrder:
+    'The lesson’s four topics as a numbered path: pick the order, inside the band, a cancel rule, write it down.',
+  orderMap:
+    'Four ways to get in, each joined to its order: break and turn to a market buy after the close, return and floor to a limit buy resting below the price, and a faint line from an early break to a stop buy that is Perpetual only.',
+  limitMiss:
+    'A magnified price strip: Zoe’s line at 107.37 sits 0.05 under the day’s low, so it does not fill; a line at 107.50 sits over the low and does.',
+  peekEntryTraps:
+    'The lesson’s four topics as a numbered path: chasing a jump, small clocks, the bigger clock, checking against the map.',
+  countBarsJumps:
+    'Three bars of how often the price was higher 10 days after a jump, 5% or more 47.4, 8% or more 44.0 and 10% or more 44.9, against a dashed line for any day, 48.4, with the captions higher after 10 days, our recipe, overlapping days, three coins and Bybit spot.',
+  clockFlips:
+    'Three rows, hourly, 4-hour and daily candles, each with a bar for the break signals per 100 days of one coin, 75.4, 18.4 and 2.9, and the share that flipped back, 47.8%, 44.9% and 40.2%, with the caption three coins, one rule, our recipe.',
+  topDownMap:
+    'A daily chart on top with a dashed zone and a last swing low marked, and under it a small hourly window with an arrow marked entry here: the bigger clock shows where the levels are, the smaller one places the entry.',
+  countBarsMap:
+    'Two bars of how many hourly breaks flipped back: 39.7% when the hourly close was already above the daily 20-day high, and 48.3% when it was more than 3% under it, with the captions flip-back test, our recipe, hourly breaks, three coins and a tilt.',
+  cancelRule:
+    'Two ways to take a waiting order down: five day boxes with the line cancel after 5 days, and a price line with cancel if price trades up to 118.25, 10% over a limit buy at 107.50, with the caption our examples, not a rule.',
   squeezeExits:
     'Made-up candles with three lines round them, close together on the left and then opening: one path of closes climbs over the top line, the other falls under the bottom line, with the caption same calm, two ways out.',
   clashPanes:
@@ -17668,6 +17724,1146 @@ const lessonAtr: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 61 — Four ways to get in (chapter 18, 2026-12-22) ─────────────────
+// Fact-checked text: notes 226 (draft v2), outline notes 215. Real candles are Bybit spot daily (UTC), closed days:
+// SOL 18 Sep 2026 close 112.74 (O 101.63), ceiling zone 105.78 to 107.37 (highs of 3, 6 and 11 Sep), first close
+// over it 18 Sep (5.0014% over), 20 Sep low 107.42 and close 111.17, a limit at 107.50 fills that day, 107.37 does
+// not; 14-day average range to 17 Sep 4.225; BTC 15 Jul 2025 low 115,735.50, 16 Jul high 120,076.50, 1 Aug low
+// 112,731.30; BTC 21 Nov 2026 hammer H 61,000.00 L 55,120.00, 22 Nov close 61,273.70, 3 Dec low 50,848.00. The count
+// (BTC, SOL, LINK from 2021 to 20 Dec 2026): 167 pushes over a 20-day high, 124 closed above it, a limit 1% over
+// filled 106, 18 never; stop 4% under, target 8% over, 10 days, on closes; waiting +1.07%, buying at the close
+// +1.84% a confirmed break; 17 of the 18 never filled were higher 10 days on. The SOL scene starts 31 Aug, as
+// Lessons 39 and 40 (one scene for the chapter's three lessons on it)
+
+/** Solana, 31 August to 18 September 2026: no close over 107.37 until 18 September (112.74) */
+const SOL_ENTRY_BREAK_2026: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2026-09-18',
+  bars: 19,
+  markers: [{ date: '2026-09-18', text: 'Close 112.74', position: 'above' }],
+  planLine: { price: 107.37, label: 'Top of the zone' },
+  label:
+    'Solana spot daily candles from 31 August to 18 September 2026: the last one closes at 112.74, above a dashed line at 107.37.',
+  fallback: 'breakRetest',
+};
+
+const SOL_ENTRY_ZONE_2026: ChartScene = {
+  ...SOL_ENTRY_BREAK_2026,
+  markers: [
+    { date: '2026-09-11', text: 'Zone bottom 105.78', position: 'above' },
+    { date: '2026-09-18', text: 'Close 112.74', position: 'above' },
+  ],
+  label:
+    'The same chart: the first close above the zone’s top, 107.37, on 18 September, at 112.74; the zone’s bottom is 105.78.',
+};
+
+const SOL_ENTRY_RETURN_2026: ChartScene = {
+  ...SOL_ENTRY_BREAK_2026,
+  end: '2026-09-20',
+  bars: 21,
+  markers: [
+    { date: '2026-09-18', text: 'Close 112.74', position: 'above' },
+    { date: '2026-09-20', text: 'Low 107.42', position: 'below' },
+  ],
+  label:
+    'Solana spot daily candles from 31 August to 20 September 2026: after the close on 18 September, 20 September comes back down to a low of 107.42, just over the line at 107.37.',
+};
+
+/** Bitcoin, 8 July to 2 August 2025: Lesson 40's bounce plan, a fill on 15 July, the target on 16 July, a stop on 1 August */
+const BTC_ENTRY_FLOOR_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-08-02',
+  bars: 26,
+  markers: [
+    { date: '2025-07-15', text: 'Filled 116,000.00', position: 'below' },
+    { date: '2025-07-16', text: 'Target 119,500.00', position: 'above' },
+    { date: '2025-08-01', text: 'Stop 114,500.00', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 8 July to 2 August 2025 with three marks: a buy at 116,000.00 on 15 July, the target of 119,500.00 reached on 16 July, and a later plan whose stop at 114,500.00 was hit on 1 August.',
+  fallback: 'floorCeiling',
+};
+
+/** Bitcoin, 14 November to 3 December 2026: a hammer on 21 November, a close above its high, a stop hit on 3 December */
+const BTC_ENTRY_TURN_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-12-03',
+  bars: 20,
+  markers: [
+    { date: '2026-11-21', text: 'Hammer', position: 'below' },
+    { date: '2026-11-22', text: 'Close 61,273.70', position: 'above' },
+    { date: '2026-12-03', text: 'Stop hit, low 50,848.00', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 14 November to 3 December 2026: a hammer on 21 November, a close above its high on 22 November, a low far under the 55,000.00 stop on 3 December.',
+  fallback: 'hammerShape',
+};
+
+const lessonEntryStyles: Lesson = {
+  id: 'lesson-entry-styles',
+  number: 61,
+  title: 'Four ways to get in',
+  stage: 'Choosing your entry',
+  minutes: 9,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Three ideas, one candle',
+      chart: SOL_ENTRY_BREAK_2026,
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'On 18 September 2026 Solana closed at 112.74 on Bybit’s spot market. It was up 10.9% on the day, and 5.0% over the ceiling zone of Lessons 39 and 40, which topped out at 107.37. Zoe’s friends send three ideas: “Buy now.” “Wait for it to come back.” “Skip it.” Each sounds sensible. What would make one of them a plan?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekEntryStyles',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What an entry trigger is, and why you write it first',
+        'Four ways to get in: the break, the return, the floor, the turn',
+        'What each way waits for, and where its stop sits',
+        'What our count found when buying the return, not the break',
+      ],
+    },
+    {
+      title: 'An entry is one event',
+      art: 'entryTrigger',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 28, a trade plan has an entry. The [[entry trigger|entry-trigger]] is the one event you wait for before you buy, written before it happens: “a close above 107.37”. It is a price or a candle, never a feeling.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a starting gun: runners go at the shot, not when they feel ready. It stops matching here: everyone hears one gun, but you write your own.',
+      },
+    },
+    {
+      title: 'Which is a trigger?',
+      quiz: {
+        question:
+          'SunCoin is made up. Its ceiling zone tops out at 52.00. Zoe wants a trigger for her entry. Which of these is one?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        options: [
+          'A friend’s message says it is going up',
+          'It feels strong today',
+          'A close above 52.00, the zone’s top',
+          'The news sounds good today',
+        ],
+        correct: 2,
+        explain:
+          'A trigger is an event you can check on a chart, written before. A close above 52.00 is. A friend’s message, a feeling and the news change from person to person, and none of them names a price. If you cannot point at it on the chart, it is not a trigger.',
+      },
+    },
+    {
+      title: 'Way 1: buy the break',
+      chart: SOL_ENTRY_ZONE_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'From Lesson 39, a [[breakout|breakout]] is a close beyond the zone. Solana’s first close above 107.37 came on 18 September at 112.74, 5.0% over. Zoe puts the stop just under the zone’s bottom, 105.78: say 105.50. That is 7.24 under her entry, more than a usual day’s swing, 4.2 (Lesson 24).',
+    },
+    {
+      title: 'Way 2: buy the return',
+      chart: SOL_ENTRY_RETURN_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Buy the return: wait for the price to come back to the old ceiling, the [[retest|retest]] of Lesson 39. The trigger is the price back near 107.37. Zoe’s order would be a limit buy at 107.50, just above it. Lesson 63 shows how to place it.',
+    },
+    {
+      title: 'Math: a closer stop',
+      chart: SOL_ENTRY_RETURN_2026,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Let’s do the math. Zoe accepts losing 14.00 USDT (made up) on either entry, with the same stop, 105.50. From Lesson 17, size is the loss you accept divided by the stop distance. The return gives a close stop, but 2.00 is under half of Solana’s usual day, 4.2, so Lesson 24 calls it too tight: an ordinary day can reach it. Fees are left out.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Risk, return entry', sum: '107.50 − 105.50 = 2.00' },
+          { label: 'Risk, break entry', sum: '112.74 − 105.50 = 7.24' },
+          { label: 'Size, return entry', sum: '14.00 ÷ 2.00 = 7' },
+          { label: 'Size, break entry', sum: '14.00 ÷ 7.24 ≈ 1.93' },
+        ],
+        answer:
+          'The same stop and the same loss accepted allow **7 coins** at the return entry and **1.93 coins** at the break entry, before fees. The 7 coins cost 752.50: the 14.00 is only what Zoe loses if the stop is hit. A closer stop allows more coins, but 2.00 is under half a usual day, so an ordinary day can reach it.',
+      },
+    },
+    {
+      title: 'Which stop goes with it?',
+      quiz: {
+        question:
+          'SunCoin is made up. Its old ceiling zone runs from 40.00 to 42.00. Zoe treats it as a floor, as in Lesson 40, and bought the return at 42.00. Where does the stop go?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'Just under 40.00, past the zone’s far edge',
+          'Just under 42.00, close to her entry',
+          'At 41.00, in the middle of the zone',
+          'Nowhere: an old ceiling is now a floor',
+        ],
+        correct: 0,
+        explain:
+          'From Lesson 40, a stop for a floor sits just beyond the zone’s far edge, so a poke into the zone does not fire it and a real fall through does. A stop at 41.99 or 41.00 sits inside the zone, where a quick dip can fire it. (Lesson 39’s break plan put the stop back inside the zone: a nearer choice, for a different plan.) No stop treats a flip (Lesson 38) as a promise, and a flip can fail.',
+      },
+    },
+    {
+      title: 'Way 3: buy the floor',
+      chart: BTC_ENTRY_FLOOR_2025,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 40, a bounce plan buys near a floor. The trigger is the price coming down to the floor zone’s top, 116,100.10. Zoe’s plan: a limit buy at 116,000.00, 100.10 under it, stop 114,500.00, target 119,500.00. A limit waits: no close to watch. On 15 July 2025 the low was 115,735.50, so it filled, and 119,500.00 traded by 16 July. A second order at the same price filled on 30 July and was stopped out on 1 August.',
+    },
+    {
+      title: 'Way 4: buy the turn',
+      chart: BTC_ENTRY_TURN_2026,
+      presenter: { who: 'tock', mood: 'worried', pose: 'point' },
+      text: 'From Lesson 34, a [[hammer|hammer]] is a clue, so you wait for the next candle. The trigger: a close above its high. Bitcoin’s 21 November 2026 hammer had a high of 61,000.00 and a low of 55,120.00. The next day closed at 61,273.70. The stop sits just under the low, at 55,000.00: 6,273.70 under that close, 10.2%. On 3 December the low was 50,848.00 and the stop fired. Hindsight (Lesson 15) shows a stop can fill worse (Lesson 21).',
+    },
+    {
+      title: 'Match: way to trigger',
+      quiz: {
+        format: 'match',
+        question: 'Match each way to the event it waits for.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        pairs: [
+          { term: 'Buy the break', meaning: 'A close above the zone’s top' },
+          {
+            term: 'Buy the return',
+            meaning: 'Price coming back to the old ceiling’s top after that close',
+          },
+          { term: 'Buy the floor', meaning: 'Price coming down to a zone that held it up before' },
+          { term: 'Buy the turn', meaning: 'A close above a hammer’s high' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Each way waits for a different event. The break waits for a close beyond the zone. The return waits for the price to come back to that level afterwards. The floor waits for the price to come down to a zone that has held it up. The turn waits for the candle after a hammer. All four are a price or a candle you can check.',
+      },
+    },
+    {
+      title: 'We counted',
+      art: 'countBarsReturn',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'We counted 167 pushes above a 20-day high on Bitcoin, Solana and LINK (a wick counts): stop 4% under, target 8% over, 10 days, closes. 124 closed above it. A limit 1% over the old high filled in 106; 18 never did. No fill counts as zero: waiting earned about +1.1% a confirmed break, buying at the close +1.8%. Of the 18, 17 rose in 10 days: a price that never returns was rising. Before fees; not a rule.',
+    },
+    {
+      title: 'Pick three: a way to get in sets',
+      quiz: {
+        format: 'pick',
+        question: 'A way to get in sets some things before you buy. Pick three.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        tiles: [
+          { label: 'What you wait for', icon: 'eye', right: true },
+          { label: 'Where the stop sits', icon: 'pin', right: true },
+          { label: 'How many coins the stop lets you hold', icon: 'coins', right: true },
+          { label: 'Which coin to pick', icon: 'vote', right: false },
+          { label: 'Whether it will work', icon: 'lightning', right: false },
+          { label: 'What the news will say', icon: 'mail', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Each way names its trigger, and its stop sits where that idea fails, so the stop distance sets how many coins you can hold (Lesson 17). No way picks the coin. None tells you it will work: in our count the return earned less than buying at the close, because it missed breaks that kept rising, and that is one sample, not a rule. And the news is not on your chart.',
+      },
+    },
+  ],
+  // Your call, after the last card: a friend says the four ways are the same
+  moment: {
+    context:
+      'SunCoin is made up. It has just closed above its ceiling zone’s top at 60.00. A friend says: “All four ways end up in the same place. Click buy now.”',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Buy at once, because the four ways are the same',
+      'Write which way she is using, and its trigger, before she clicks',
+      'Wait until it feels strong again, then buy',
+    ],
+    correct: 1,
+    explain:
+      'The four ways differ in what they wait for, where the stop sits and how many coins you can hold, so they are not the same. Writing the way and the trigger first turns a mood into a rule (Lesson 28). Waiting until it feels strong names no price or candle, so it is not a trigger. No way is a promise.',
+  },
+  checks: [],
+  notePrompt:
+    'Open a daily chart you know, or use SunCoin from the sums. Find a ceiling that price closed above. Which of the four ways would you have waited for, and what would your trigger have been?',
+  canDo: [
+    { text: 'say what an entry trigger is, and why it comes first' },
+    { text: 'name the four ways to get in, and the event each one waits for' },
+    { text: 'say where each way puts its stop' },
+    { text: 'say what waiting for the return gains and what it can miss' },
+  ],
+  recap: {
+    title: 'One trigger, written first',
+    points: [
+      { text: 'An entry trigger is the one event you wait for, written before you buy.' },
+      { text: 'You can buy the break, the return, the floor or the turn.' },
+      { text: 'Each way fixes what you wait for and where the stop sits.' },
+      {
+        text: 'Waiting for the return allows a closer stop that an ordinary day may reach, and in our count it missed breaks that kept rising.',
+      },
+    ],
+    highlight: {
+      text: 'You can now name four ways to get in and say what each one waits for. Next up: Lesson 62, “Go early, or wait for proof”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 62 — Go early, or wait for proof (chapter 18, 2026-12-22) ─────────
+// Fact-checked text: notes 227 (draft v2), outline notes 215. Real candles are Bybit spot daily (UTC), closed days:
+// BTC zone 70,000.90 to 70,973.40 (six highs 10 Feb to 2 Mar 2026, highest close 69,826.20), 4 Mar close 72,668.20
+// (2.4% over the top), 5 Mar close 70,879.20 (94.20 under it), 6 Mar low 67,744.90 under a stop at 69,900.00; SOL zone
+// 105.78 to 107.37, 18 Sep close 112.74, 27 Sep close 121.99 (+13.6% from 107.37, +8.2% from 112.74). The count
+// (BTC, SOL, LINK from 2021 to 20 Dec 2026): 167 breaks, stop 4% under, target 8% over, 10 days, on closes; early at
+// the level (a best case) +1.483% a break, waiting for a close above within 3 days +1.362% (no trade as zero), the gap
+// 0.121 against a spread of 0.300; 43 never closed above, 39 of them stopped the early buyer; 50 of the 124 that did
+// still hit the stop; early buyers stopped on 76 of 167. The SOL scene starts 31 Aug, as Lessons 39, 40 and 61 (28 bars)
+
+/** Bitcoin, 10 February to 4 March 2026: six highs in a zone under 70,973.40, then a close over it */
+const BTC_PROOF_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-03-04',
+  bars: 23,
+  markers: [
+    { date: '2026-02-15', text: '70,973.40', position: 'above' },
+    { date: '2026-02-25', text: '70,000.90', position: 'above' },
+    { date: '2026-03-04', text: 'Close 72,668.20', position: 'above' },
+  ],
+  planLine: { price: 70_973.4, label: 'Zone top 70,973.40' },
+  label:
+    'Bitcoin spot daily candles from 10 February to 4 March 2026: six highs between 70,000.90 and 70,973.40 form a zone, and on 4 March the day closes at 72,668.20, above it.',
+  fallback: 'chartRecord',
+};
+
+/** The same chart to 6 March: a close back under the top, then a low under a stop at 69,900.00 */
+const BTC_PROOF_FAILS_2026: ChartScene = {
+  ...BTC_PROOF_2026,
+  end: '2026-03-06',
+  bars: 25,
+  markers: [
+    { date: '2026-03-05', text: 'Close 70,879.20', position: 'above' },
+    { date: '2026-03-06', text: 'Low 67,744.90', position: 'below' },
+  ],
+  planLine: { price: 69_900, label: 'Stop 69,900.00' },
+  label:
+    'The same chart to 6 March: on 5 March Bitcoin closes at 70,879.20, back under the zone’s top, and on 6 March it falls to 67,744.90, under a stop at 69,900.00.',
+};
+
+/** Solana, 31 August to 27 September 2026: the close of 18 September over 107.37, and 121.99 nine days on */
+const SOL_PROOF_2026: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2026-09-27',
+  bars: 28,
+  markers: [
+    { date: '2026-09-18', text: 'Close 112.74', position: 'above' },
+    { date: '2026-09-27', text: '121.99', position: 'above' },
+  ],
+  planLine: { price: 107.37, label: 'Zone top 107.37' },
+  label:
+    'Solana spot daily candles from 31 August to 27 September 2026: a ceiling zone from 105.78 to 107.37, a close at 112.74 on 18 September, and 121.99 on 27 September.',
+  fallback: 'floorCeiling',
+};
+
+const lessonEarlyOrProof: Lesson = {
+  id: 'lesson-early-or-proof',
+  number: 62,
+  title: 'Go early, or wait for proof',
+  stage: 'Choosing your entry',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Two friends, one break',
+      chart: BTC_PROOF_2026,
+      presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
+      text: 'It is 4 March 2026. Since 10 February, six daily highs of Bitcoin have reached the zone from 70,000.90 to 70,973.40, and no day closed above it. Today it breaks through and closes at 72,668.20, 2.4% over the top. Lena bought the moment price crossed the zone. Zoe waited for the close. Same coin, same day, two entries, each with a stop just under the zone. Who was smarter?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekEarlyProof',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      preview: [
+        'What going early costs, and what waiting for proof costs',
+        'How the stop distance changes how many coins you can hold',
+        'What our count found about early and confirmed entries',
+        'How buying in two pieces works, and its average cost',
+      ],
+    },
+    {
+      title: 'Boarding before the gate',
+      art: 'earlyOrProof',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'An [[early entry|early-entry]] buys before your entry trigger (Lesson 61), such as a close above a level. On Spot there is no stop buy (Lesson 21), so you click Market and pay a little more than the level.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as boarding before the gate opens: a better seat if the flight goes, a long wait if it does not. It stops matching here: a gate announcement is a fact, and a price break can be taken back.',
+      },
+    },
+    {
+      title: 'Waiting for the close',
+      chart: SOL_PROOF_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Same idea on another break, with Zoe on Solana. From Lesson 32, a close counts and a wick does not. Its ceiling zone (Lesson 39) ran 105.78 to 107.37. On 18 September it crossed the top and closed at 112.74. A buyer near 107.37, a best case, paid 5.37 less a coin than a buyer who waited. By 27 September Solana was at 121.99: up 13.6% for the early buyer, 8.2% for the waiting one. That is hindsight (Lesson 15).',
+    },
+    {
+      title: 'Math: the price of waiting',
+      chart: SOL_PROOF_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Let’s do the math: how much more did the waiting buyer pay, compared with a buyer at the zone’s top?',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Extra paid', sum: '112.74 − 107.37 = 5.37' },
+          { label: 'As a share', sum: '5.37 ÷ 107.37 ≈ 0.05' },
+          { label: 'As a percent', sum: '0.05 × 100 = 5.0' },
+        ],
+        answer: 'Waiting for the close cost about **5.0%** of the early price, before fees.',
+      },
+    },
+    {
+      title: 'What does waiting cost?',
+      quiz: {
+        question: 'Zoe waited for the close on Solana. What did waiting cost her here?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        options: [
+          'A higher fee rate, because she traded later',
+          'A worse stop rule than the early buyer',
+          'A higher price for each coin',
+          'Nothing, because both bought the same coin',
+        ],
+        correct: 2,
+        explain:
+          'She paid 112.74 where the early buyer paid about 107.37: 5.37 more a coin, 5.0%. The spot fee is the same 0.1% each way, whenever you buy. The stop rule is yours to write either way. And paying more is not nothing: it can also put her stop farther away, as the next cards show.',
+      },
+    },
+    {
+      title: 'The other side',
+      chart: BTC_PROOF_FAILS_2026,
+      presenter: { who: 'tock', mood: 'worried', pose: 'point' },
+      text: 'Back to Bitcoin. Its 4 March close is Lesson 32’s confirmation of a turn. On 5 March it closed at 70,879.20, 94.20 under the zone’s top: a false breakout (Lesson 39). On 6 March the low hit 67,744.90, under a stop at 69,900.00. At the stop price Lena lost 1,075.00 a coin (1.5%), Zoe 2,768.20 (3.8%), before fees; a real stop fills lower (Lesson 21). A daily candle hides its order: Lena’s stop may have fired on 4 March.',
+    },
+    {
+      title: 'Math: how many coins',
+      chart: BTC_PROOF_FAILS_2026,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Let’s do the math. Each friend accepts losing 100.00 USDT at the stop, 69,900.00. How many Bitcoin can each hold (Lesson 17)? Lena bought at 70,975.00, Zoe at 72,668.20.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Risk, early entry', sum: '70,975.00 − 69,900.00 = 1,075.00' },
+          { label: 'Risk, waiting entry', sum: '72,668.20 − 69,900.00 = 2,768.20' },
+          { label: 'Size, early', sum: '100.00 ÷ 1,075.00 ≈ 0.093' },
+          { label: 'Size, waiting', sum: '100.00 ÷ 2,768.20 ≈ 0.036' },
+        ],
+        answer:
+          'The same loss accepted lets Lena hold **0.093 BTC** and Zoe **0.036 BTC**, before fees. The closer stop buys more coins, and an ordinary day reaches it sooner. 0.093 BTC costs about 6,600 USDT (0.093 × 70,975): 100.00 is only what you lose if the stop is hit.',
+      },
+    },
+    {
+      title: 'Who can hold more?',
+      quiz: {
+        question:
+          'Two buyers of SunCoin (made up) each accept losing 10.00, with a stop at 48.00. One buys at 50.00, the other at 53.00 after waiting. Who can hold more coins?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'Both hold 5 coins, because the loss is the same',
+          'The buyer at 50.00: 5 coins against 2',
+          'The buyer at 53.00, who sees more proof',
+        ],
+        correct: 1,
+        explain:
+          'Lesson 17’s rule, counted in coins: coins = loss accepted ÷ the gap to the stop. At 50.00 the stop is 2.00 away: 10.00 ÷ 2.00 = 5 coins. At 53.00 it is 5.00 away: 10.00 ÷ 5.00 = 2 coins. The same loss, a farther stop, fewer coins.',
+      },
+    },
+    {
+      title: 'We counted',
+      art: 'countBarsEarly',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: '167 pushes above a 20-day high on Bitcoin, Solana and LINK (a wick counts). Stop 4% under each entry, target 8% over, 10 days, closes only, before fees. Buying at the level (best case): +1.5% a push. Waiting for a close above that day or within 3 days, no trade as zero: +1.4%. The 0.1-point gap is smaller than the noise, the luck in any average. Our recipe is the rule we tested, and the days overlap: not a rule.',
+    },
+    {
+      title: 'Pick three: waiting for proof',
+      quiz: {
+        format: 'pick',
+        question: 'What does waiting for the close do? Pick three.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        tiles: [
+          { label: 'It raises your entry price', icon: 'coins', right: true },
+          { label: 'It can put your stop farther away', icon: 'pin', right: true },
+          { label: 'It can miss the first part of the move', icon: 'calendar', right: true },
+          { label: 'It removes every false break', icon: 'safe', right: false },
+          { label: 'It charges a higher fee rate', icon: 'note', right: false },
+          { label: 'It needs a special tool', icon: 'gear', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Waiting means a higher price, and with the stop under the zone it sits farther from you, so fewer coins fit the same loss. It can also miss the first part of the move. It filters some false breaks, not all: 43 of 167 never closed above in time (39 of them stopped the early buyer), but 50 of the 124 that did still hit the waiting buyer’s stop. Fees are the same 0.1% each way on spot, and no tool is needed, only a close.',
+      },
+    },
+    {
+      title: 'Two pieces',
+      art: 'splitEntry',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'You do not have to choose. A [[scale-in|scale-in]] buys in two pieces: half at the early trigger, half after the close above. Assets then shows one Avg cost. A buy’s Exits cover that buy (Lesson 22), so give each buy the same stop price, and size the whole from that stop (Lesson 17).',
+    },
+    {
+      title: 'Math: two pieces, one average',
+      art: 'splitEntry',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Let’s do the math. You accept losing 120.00 on SunCoin (made up), with one stop price at 96.00. The second price is not known yet, so you size the whole for the highest one you accept: here 104.00. You buy 10 coins at 100.00, then 10 more at 104.00. Does the stop keep the loss to 120.00? Fees are left out.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'First piece', sum: '10 × 100.00 = 1,000.00' },
+          { label: 'Second piece', sum: '10 × 104.00 = 1,040.00' },
+          { label: 'Both pieces cost', sum: '1,000.00 + 1,040.00 = 2,040.00' },
+          { label: 'Average cost', sum: '2,040.00 ÷ 20 = 102.00' },
+          { label: 'Loss per coin', sum: '102.00 − 96.00 = 6.00' },
+          { label: 'Whole loss', sum: '6.00 × 20 = 120.00' },
+        ],
+        answer:
+          'One average cost of **102.00**, and one stop price at 96.00 puts **120.00** at risk across all 20 coins: exactly the loss accepted, before fees.',
+      },
+    },
+    {
+      title: 'Order: a two-piece plan',
+      quiz: {
+        format: 'order',
+        question: 'Put a two-piece entry in order, from the first step to the last.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        steps: [
+          'Write the stop, the early price, the highest second price you accept and the whole size',
+          'Buy the first piece at the early trigger, with the stop',
+          'Wait for a close above the level',
+          'Buy the second piece, with the same stop price',
+          'Check Assets: one Avg cost, both stops at one price',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The plan comes first. The second price is unknown until the close, so size the whole for the highest price you accept (the last card’s sum, at that price). The first piece goes in with its stop, so it is never unprotected. The second piece waits for the close, the proof. You can only check one Avg cost and both stops after the second buy: Assets shows an Avg cost about 0.1% over what you paid, since the fee comes out of the coins.',
+      },
+    },
+  ],
+  // Your call, after the last card: the price fell back under the level before the second half
+  moment: {
+    context:
+      'Your plan for SunCoin (made up): level 100.00, first half bought early, stop 96.00, second half only after a close above 100.00. Today it closed at 98.50, back under the level. A friend says: “Buy the second half now. It is cheaper.”',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Keep the stop, add nothing, and wait for a close above 100.00',
+      'Buy the second half now, to bring the average cost down',
+      'Move the stop down, to give the trade more room',
+    ],
+    correct: 0,
+    explain:
+      'The second half was for proof, and the proof has not come. Buying more now adds coins to a trade with no sign yet, as in Lesson 34. Moving the stop down turns the loss you accepted into a bigger one. Early buyers hit the stop on 76 of 167 pushes in our count (39 of the 43 that never closed above, 37 of the 124 that did), so a day like this belongs to the plan, not against it. Whichever way you enter, your written plan decides, not our counts.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of a break you might watch, or use SunCoin from the sums. Would you go early, wait for the close, or buy in two pieces, and what would you write down first?',
+  canDo: [
+    { text: 'say what an early entry is, and what waiting for the close costs' },
+    { text: 'work out how many coins a closer or a farther stop allows' },
+    { text: 'read our count of early and confirmed entries, and say why it names no winner' },
+    { text: 'plan a two-piece entry with one average cost and one stop price' },
+  ],
+  recap: {
+    title: 'Early or proof: both cost something',
+    points: [
+      { text: 'Going early means buying before the close, and waiting means paying more.' },
+      { text: 'The stop distance sets how many coins you can hold.' },
+      { text: 'Two pieces share one average cost and one stop price.' },
+      { text: 'In our count neither way came out clearly ahead, so your plan decides.' },
+    ],
+    highlight: {
+      text: 'You can now say what going early and waiting each cost, size a trade from its stop, and plan a two-piece entry. Next up: Lesson 63, “From a way to an order”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 63 — From a way to an order (chapter 18, 2026-12-22) ────────────
+// Fact-checked text: notes 228 (draft v2), outline notes 215. Real candles are Bybit spot daily (UTC), closed days,
+// SOLUSDT: zone 105.78 to 107.37, 18 Sep close 112.74, 20 Sep low 107.42 (0.05 over 107.37, high 111.47, close 111.17),
+// a limit at 107.50 fills 20 Sep and one at 107.37 first fills 8 Oct (low 105.72), 27 Sep high 124.96 and close 121.99
+// (14.62, 13.62% from 107.37), a stop at 105.50 first hit 12 Oct (low 105.40); 107.50 x 1.10 = 118.25, first reached
+// 21 Sep. "Filled" and "fired" are daily-candle readings (the live engine fills a resting limit when the last price
+// reaches it, and a stop sells at the live bid). The SOL scenes start 31 Aug, as Lessons 39, 40, 61 and 62. Practice:
+// `practice-buy` only (a $100 Bitcoin market buy on Spot); a limit-at-a-level tour is practice tour pending
+
+/** Solana, 31 August to 20 September 2026: a limit at 107.37 and a low of 107.42 */
+const SOL_ORDER_MISS_2026: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2026-09-20',
+  bars: 21,
+  markers: [
+    { date: '2026-09-18', text: 'Close 112.74', position: 'above' },
+    { date: '2026-09-20', text: 'Low 107.42', position: 'below' },
+  ],
+  planLine: { price: 107.37, label: 'Zoe’s limit' },
+  label:
+    'Solana spot daily candles from 31 August to 20 September 2026: a close above a ceiling zone on 18 September, then a return on 20 September whose low stays a tiny gap above a line at 107.37.',
+  fallback: 'breakRetest',
+};
+
+/** The same chart to 27 September: the climb from the return to a close of 121.99 */
+const SOL_ORDER_RISE_2026: ChartScene = {
+  ...SOL_ORDER_MISS_2026,
+  end: '2026-09-27',
+  bars: 28,
+  markers: [
+    { date: '2026-09-20', text: 'Low 107.42', position: 'below' },
+    { date: '2026-09-27', text: 'Close 121.99', position: 'above' },
+  ],
+  label:
+    'Solana spot daily candles from 31 August to 27 September 2026, climbing from the return on 20 September to a close of 121.99 on 27 September.',
+};
+
+/** The same chart to 12 October: the rise to 124.96, the fall through 107.37, the stop */
+const SOL_ORDER_WAIT_2026: ChartScene = {
+  ...SOL_ORDER_MISS_2026,
+  end: '2026-10-12',
+  bars: 43,
+  markers: [
+    { date: '2026-09-27', text: 'High 124.96', position: 'above' },
+    { date: '2026-10-08', text: 'Order fills', position: 'below' },
+    { date: '2026-10-12', text: 'Stop fires', position: 'above' },
+  ],
+  label:
+    'Solana spot daily candles from 31 August to 12 October 2026: a rise to 124.96 on 27 September, a fall through 107.37 on 8 October, and a low of 105.40 on 12 October.',
+  fallback: 'floorCeiling',
+};
+
+const lessonStyleToOrder: Lesson = {
+  id: 'lesson-style-to-order',
+  number: 63,
+  title: 'From a way to an order',
+  stage: 'Choosing your entry',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Five cents short',
+      chart: SOL_ORDER_MISS_2026,
+      presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
+      text: 'It is 20 September 2026. Lesson 39’s Solana closed at 112.74 on the 18th, above its ceiling zone. Zoe wants the retest, so she places a limit buy at 107.37, the zone’s top, and leaves it. The price comes back. The day’s low is 107.42. Her order does not fill, and the gap, 0.05, is too thin to see on this chart. The retest came, as she planned. So why did she miss it?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekStyleOrder',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'Which order each way of getting in uses here',
+        'Why a limit set at the exact level can miss',
+        'When to cancel an order that is still waiting',
+        'What to write down before you click',
+      ],
+    },
+    {
+      title: 'One order for each way',
+      art: 'orderMap',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Each way from Lesson 61 fits one order. The break and the turn wait for a close, so after it you press a [[market order|market-order]] (Lesson 13). The return and the floor wait for a lower price, so you place a [[limit order|limit-order]] and leave it. Spot has a Market tab and a Limit tab, and no Stop tab. A stop buy starts when the price touches your level, earlier than a close; it lives on Perpetual only (Lesson 21).',
+    },
+    {
+      title: 'Match: plan to order',
+      quiz: {
+        format: 'match',
+        question: 'Match each made-up SunCoin plan to the order that carries it out.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        pairs: [
+          { term: 'Buy right after a close above 52.00', meaning: 'Market buy' },
+          { term: 'Buy if the price comes back to 52.00', meaning: 'Limit buy at 52.00' },
+          { term: 'Buy if it rises to 56.00, on Perpetual', meaning: 'Stop buy' },
+          {
+            term: 'Sell if the buy falls to 49.50',
+            meaning: 'A Stop loss, in the Exits section of a buy',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A close is a fact, so you act after it with a market buy. A return waits for a lower price, and a limit buy rests below it (Lesson 13). A buy that waits for a higher price is a stop buy, and only Perpetual has one (Lesson 21). The way out down is a Stop loss in the Exits section of a spot buy (Lessons 21 and 22).',
+      },
+    },
+    {
+      title: 'A limit can miss',
+      art: 'limitMiss',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Back to Zoe’s 107.37. From Lesson 38, a level is a band, and a return can stop a tiny gap short of its edge. The 20 September low was 107.42, so her limit never filled. A limit at 107.50, just above the zone’s top, would have: the low went under it. Even then, a real exchange may not fill an order the price only touches. The aim is a fill where your plan wants it, not a fill every time.',
+    },
+    {
+      title: 'Math: the miss, on paper',
+      chart: SOL_ORDER_RISE_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Real candles. Had Zoe’s limit at 107.37 filled, how far was it up on 27 September, when Solana closed at 121.99? That is a rise on paper: nobody knew on the day where to sell (hindsight, Lesson 15).',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Gain if filled', sum: '121.99 − 107.37 = 14.62' },
+          { label: 'As a share', sum: '14.62 ÷ 107.37 ≈ 0.1362' },
+          { label: 'As a percent', sum: '0.1362 × 100 = 13.62%' },
+        ],
+        answer:
+          'The miss left out a rise of about **13.6%** on paper, before fees, if sold at 121.99 on 27 September. The next card shows what the same order did next.',
+      },
+    },
+    {
+      title: 'It kept waiting',
+      chart: SOL_ORDER_WAIT_2026,
+      presenter: { who: 'tock', mood: 'worried', pose: 'stand' },
+      text: 'Zoe left the order alone. Solana climbed to 124.96 on 27 September. On 8 October it fell through 107.37 and the order filled. A stop at 105.50, just under the zone’s bottom, fired on 12 October (low 105.40): a loss of about 1.87 a coin, 1.7%, before fees, and a stop can fill lower (Lesson 21). A missed order is not dead: it waits until you cancel it (Lesson 13). Fills and stops are daily-candle readings.',
+    },
+    {
+      title: 'The order did not fill',
+      quiz: {
+        question:
+          'SunCoin is made up. Your plan says: buy only at 52.00 or lower. On day 2 the low is 52.04, and your limit buy at 52.00 has not filled. What do you do today?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        options: [
+          'Cancel it and buy at market now',
+          'Leave it waiting: the plan said this price or no coin',
+          'Move it above the market so it fills',
+          'Double the size to make up for it',
+        ],
+        correct: 1,
+        explain:
+          'The plan chose a price, and the price has not been reached, so the order simply waits (Lesson 13). Cancelling to buy at market, or moving a limit above the market, which fills at once (Lesson 13), pays a price the plan never chose. Doubling the size ignores the stop: size comes from it (Lesson 17). The next cards say when to take a waiting order down.',
+      },
+    },
+    {
+      title: 'Put the stop in the same step',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A spot buy has an Exits section with a Stop loss field (Lesson 21). Fill it before you press Buy and the stop covers the whole purchase. A limit buy attaches its exits when it fills (Lesson 22). Zoe’s is 105.50. Size comes from it (Lesson 17).',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a seat belt, buckled before you move. It stops matching here: a stop acts only if the price reaches it, and may fill a little lower.',
+      },
+    },
+    {
+      title: 'Cancel if it fails',
+      art: 'cancelRule',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A waiting order stays open, and its money stays reserved (Lesson 13). Zoe’s order on card 7 filled 18 days late. So write the line that takes it down before you place it. By days: cancel after 5. By price: cancel if the price trades 10% over your limit unfilled, 118.25 for 107.50: the return you planned has not come. Both numbers are our examples.',
+    },
+    {
+      title: 'Order: write the entry note',
+      quiz: {
+        format: 'order',
+        question:
+          'Put the lines of an entry note in the order you write them: each line needs the one above it.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        steps: [
+          'The way and its trigger',
+          'The order and its price',
+          'The stop and its distance',
+          'The size, from the stop',
+          'The cancel line, once the order is sized',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The way and its trigger come first: they say what you wait for. The order and its price follow, since that is where you get in. The stop is the price that proves you wrong (Lesson 28), measured from the entry. The size needs that distance (Lesson 17). The cancel line comes last: it frees the money the sized order holds (Lesson 13). Zoe’s note: the return; limit buy 107.50, 0.13 over the zone’s top; stop 105.50, 2.00 away (tight, as Lesson 61 said); 7 coins, losing 14.00 at the stop; cancel after 5 days or at 118.25.',
+      },
+    },
+    {
+      title: 'Pick three: write down before you click',
+      quiz: {
+        format: 'pick',
+        question: 'What goes in the note before you click? Pick three.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'stand' },
+        tiles: [
+          { label: 'The way and its trigger', icon: 'pin', right: true },
+          { label: 'The stop', icon: 'safe', right: true },
+          { label: 'The size, from the stop', icon: 'coins', right: true },
+          { label: 'Where it goes next month', icon: 'calendar', right: false },
+          { label: 'What a friend thinks', icon: 'people', right: false },
+          { label: 'Today’s news', icon: 'mail', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The way and its trigger say what you wait for, the stop says what proves you wrong, and the size follows from the stop. A guess about next month, a friend’s view and the news are not prices you can act on and check.',
+      },
+    },
+    {
+      title: 'Try it: a market buy',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Try the order that follows a close: a market buy. It fills right away at the best price on offer (Lesson 13), as the break and the turn would after their close. The guided buy is $100 of Bitcoin on Spot, in practice money, and then you look at what Assets shows. It has no stop step, and no cancel: those lines stay in your note for your next real order.',
+      practice: { tour: 'practice-buy', label: 'Try it on the chart' },
+    },
+  ],
+  // Your call, after the pick: the price ran away from a waiting limit
+  momentAfter: 11,
+  moment: {
+    context:
+      'SunCoin is made up. Your note: limit buy at 52.00, stop 49.50, cancel after 5 days or if the price trades up to 57.20. On day 3 the price has gone from 55.00 to 59.00 and has not come back.',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Buy at market now, before it runs further',
+      'Move the limit up to 60.00 so it fills',
+      'Follow the note: take the order down, and accept the miss',
+    ],
+    correct: 2,
+    explain:
+      'Your note picked 52.00, a stop 2.50 under it, and a price line. At 59.00 the line (57.20) has been passed, so the note says cancel. Buying at market and moving the limit above it, which fills at once (Lesson 13), are both chasing: paying a price your plan did not pick. At 59.00 the same stop would be 9.50 away, so the size shrinks, or the loss grows (Lesson 17). A miss costs only the chance. Nobody knows if the price comes back, and the note does not need to.',
+  },
+  checks: [],
+  notePrompt:
+    'Pick a level on a chart you know, or use SunCoin from the sums. Which order would you use there, and what would make you cancel it?',
+  canDo: [
+    { text: 'match each way of getting in to an order on Spot' },
+    { text: 'say why a limit set at the exact level can miss, and where to set it' },
+    { text: 'say what a missed order does next' },
+    { text: 'write a cancel line for a waiting order' },
+    { text: 'put an entry note in order, from the trigger to the cancel line' },
+  ],
+  recap: {
+    title: 'From a way to an order',
+    points: [
+      {
+        text: 'Break and turn use a market buy after the close; return and floor place a limit buy below the price.',
+      },
+      { text: 'A limit at the exact level can miss by a tiny gap, so give it a little room.' },
+      { text: 'A missed order keeps waiting: write a cancel line, by days and by price.' },
+      { text: 'Write the way, trigger, order, stop and size before you click.' },
+    ],
+    highlight: {
+      text: 'You can now match each way of getting in to its order and write the entry note before you click. Next up: Lesson 64, “Traps before you buy”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 64 — Traps before you buy (chapter 18, 2026-12-22) ───────────────────
+// Fact-checked text: notes 229 (draft v2, after the fact check of note 222), outline notes 215. Real candles are Bybit spot
+// daily (UTC), closed days to 20 Dec 2026, recomputed 2026-12-22 (scripts l64v2/calc.py and cl.py): SOLUSDT 25 Feb 2026 O 78.98
+// H 92.15 L 78.73 C 88.06 (+11.50% on 78.98), 26 Feb low 84.32, 28 Feb low 77.09 (−12.46% under 88.06), 7 Mar close 83.22
+// (−5.50%); 19 Aug 2026 close 85.39 (+10.82% on 77.05), lows 20 to 24 Aug never under 84.02, 29 Aug close 105.60 (+23.67%).
+// Jumps (a close 8% or more over the day before, bought at that close, close ten days later against it): 184 (BTC 21, SOL 86,
+// LINK 77), higher 81 (44.0%), any day 2,706 of 5,588 (48.4%), 5%: 225 of 475 (47.4%), 10%: 44 of 98 (44.9%). A limit 3% under
+// the jump's close, open 5 days: filled 143 of 184 (77.7%); never dipped 41, 30 closed higher (73.2%). Small clocks, the same
+// rule on hourly, 4-hour and daily candles: 75.4, 18.4, 2.9 signals per 100 coin-days; a close back at or under within three
+// candles: 1,497 of 3,130 (47.8%), 354 of 788 (44.9%), 51 of 127 (40.2%). Bigger clock: 3,092 hourly breaks; already over the
+// daily 20-day high 131 of 330 (39.7%); more than 3% under it 1,109 of 2,296 (48.3%); by coin Bitcoin 36.8% against 46.4%,
+// Solana 34.5% against 47.8%, LINK 50.6% against 50.4%; the daily 50-day average over 700 of 1,454 (48.1%), under 747 of 1,581
+// (47.2%). "Filled" is a daily-candle reading (the live engine fills a resting limit when the last price reaches it). No cause
+// is named for any move. Practice: none (`read-candle-clocks` is a practice tour pending); the close's note stands in
+
+/** Solana, 6 February to 7 March 2026, stopped on the 25 February jump */
+const SOL_JUMP_FEB_FROZEN_2026: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2026-03-07',
+  bars: 30,
+  markers: [{ date: '2026-02-25', text: '88.06', position: 'above' }],
+  freezeAt: '2026-02-25',
+  label:
+    'Solana spot daily candles from 6 to 25 February 2026, the last one a jump of 11.5% that closes at 88.06.',
+  fallback: 'chartRecord',
+};
+
+/** Solana, 2 to 29 August 2026, stopped on the 19 August jump */
+const SOL_JUMP_AUG_FROZEN_2026: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2026-08-29',
+  bars: 28,
+  markers: [{ date: '2026-08-19', text: '85.39', position: 'above' }],
+  freezeAt: '2026-08-19',
+  label:
+    'Solana spot daily candles from 2 to 19 August 2026, the last one a jump of 10.8% that closes at 85.39.',
+  fallback: 'chartRecord',
+};
+
+/** The two jumps side by side, each stopped on its close */
+const SOL_JUMPS_FROZEN_2026: ChartScene = {
+  ...SOL_JUMP_FEB_FROZEN_2026,
+  beside: SOL_JUMP_AUG_FROZEN_2026,
+  label:
+    'Two Solana daily charts side by side, each stopped on a day that closed about 11% up: 25 February 2026 at 88.06 and 19 August 2026 at 85.39.',
+  fallback: 'twoCharts',
+};
+
+/** February played on to 7 March: the lows and the close after the jump */
+const SOL_JUMP_FEB_2026: ChartScene = {
+  ...SOL_JUMP_FEB_FROZEN_2026,
+  markers: [
+    { date: '2026-02-25', text: '88.06', position: 'above' },
+    { date: '2026-02-28', text: '77.09', position: 'below' },
+    { date: '2026-03-07', text: '83.22', position: 'above' },
+  ],
+  freezeAt: undefined,
+  label:
+    'Solana spot daily candles from 6 February to 7 March 2026: after the 25 February jump the low on 28 February was 77.09 and 7 March closed at 83.22.',
+};
+
+/** August played on to 29 August: the close ten days after the jump */
+const SOL_JUMP_AUG_2026: ChartScene = {
+  ...SOL_JUMP_AUG_FROZEN_2026,
+  markers: [
+    { date: '2026-08-19', text: '85.39', position: 'above' },
+    { date: '2026-08-29', text: '105.60', position: 'above' },
+  ],
+  freezeAt: undefined,
+  label:
+    'Solana spot daily candles from 2 to 29 August 2026: after the 19 August jump to 85.39, 29 August closed at 105.60.',
+};
+
+/** The two jumps with Zoe’s limit 3% under each close: filled on 26 February, never filled in August */
+const SOL_JUMP_LIMITS_2026: ChartScene = {
+  ...SOL_JUMP_FEB_2026,
+  markers: [
+    { date: '2026-02-25', text: '88.06', position: 'above' },
+    { date: '2026-02-26', text: 'Filled', position: 'below' },
+  ],
+  planLine: { price: 85.42, label: 'Limit 85.42' },
+  beside: {
+    ...SOL_JUMP_AUG_2026,
+    markers: [{ date: '2026-08-19', text: '85.39', position: 'above' }],
+    planLine: { price: 82.83, label: 'Never filled' },
+    label:
+      'Solana spot daily candles from 2 to 29 August 2026 with a dashed line at 82.83, which no low from 20 to 24 August came down to.',
+  },
+  label:
+    'Two Solana daily charts, each with a limit line 3% under its jump’s close: 85.42 under 88.06, filled on 26 February, and 82.83 under 85.39, never reached in August.',
+  fallback: 'twoCharts',
+};
+
+/** February with the chaser’s close and the limit buyer’s fill, to 7 March */
+const SOL_JUMP_MATH_2026: ChartScene = {
+  ...SOL_JUMP_FEB_2026,
+  markers: [
+    { date: '2026-02-25', text: 'Chase 88.06', position: 'above' },
+    { date: '2026-02-26', text: 'Limit 85.42', position: 'below' },
+    { date: '2026-03-07', text: '83.22', position: 'above' },
+  ],
+  label:
+    'Solana spot daily candles from 6 February to 7 March 2026: a close at 88.06 on 25 February, a limit fill at 85.42 on 26 February and a close at 83.22 on 7 March.',
+};
+
+const lessonEntryTraps: Lesson = {
+  id: 'lesson-entry-traps',
+  number: 64,
+  title: 'Traps before you buy',
+  stage: 'Choosing your entry',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'The same jump, twice',
+      chart: SOL_JUMPS_FROZEN_2026,
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'On 25 February 2026 Solana rose 11.5% in one day and closed at 88.06. On 19 August it rose 10.8% and closed at 85.39. Zoe watches each close with the chart frozen there. Both times she thinks the same: it is running, buy now. Would you buy at the close of both days?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekEntryTraps',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      preview: [
+        'What chasing is, and what our count says about a big jump',
+        'Why a small clock shows more break signals',
+        'How a bigger clock gives you a map before you act',
+        'How to check a break against a level on the bigger clock',
+      ],
+    },
+    {
+      title: 'Chasing',
+      chart: SOL_JUMP_FEB_2026,
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'From Lesson 13: [[chasing|chasing]] is paying more than the price you chose, usually because of a feeling. A break you wrote down first (Lesson 61) is a plan, not a chase. A big jump invites it: greed says you will miss out (Lesson 18). After 25 February, Solana closed at 85.89 and 81.85, then touched 77.09 on 28 February, 12.5% under the 88.06 close. On 7 March it closed at 83.22, 5.5% under. That is hindsight (Lesson 15).',
+    },
+    {
+      title: 'The other ending',
+      chart: SOL_JUMP_AUG_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Same coin, same size of jump, other ending. On 19 August Solana closed at 85.39. Ten days later, on 29 August, it closed at 105.60, which is 23.7% higher. One jump was followed by a fall and one by a climb. The size of the jump did not tell us which. We can only sort them now: that is hindsight (Lesson 15). We name no cause for either move.',
+    },
+    {
+      title: 'What can you say?',
+      quiz: {
+        question:
+          'Two jumps of about the same size, a fall after one and a climb after the other. What can the size of a jump tell you about the next ten days?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'A big jump usually falls back',
+          'A big jump usually runs on',
+          'Nothing you can count on: the same size ended both ways',
+          'A big jump after a long fall is a rebound',
+        ],
+        correct: 2,
+        explain:
+          'Our two Solana jumps were both about 11% and ended 5.5% down and 23.7% up. One pair of examples is not a rule either way, so “usually falls back” and “usually runs on” both go too far. A rebound after a long fall is a belief, not something we counted, and no line on a chart makes a move “must”. The next card counts many more jumps.',
+      },
+    },
+    {
+      title: 'We counted: jumps',
+      art: 'countBarsJumps',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'We found 184 days that closed 8% or more over the day before, on three coins. Bought at that close, 81 (44.0%) were higher ten days later. On any day it is 48.4%. We tried 5% and 10% too: 47.4% and 44.9%. In our count a jump was no better a day to buy than any other, and the gap is small enough to be luck. Our recipe is the rule we tested, and days overlap: not a rule.',
+    },
+    {
+      title: 'Waiting has a cost too',
+      chart: SOL_JUMP_LIMITS_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A limit order waits for your price (Lesson 13). Zoe tries one 3% under each jump’s close, open 5 days. It filled on 143 of 184 jumps (77.7%); 66 of those closed above the limit ten days later (46.2%). Of the 41 that never dipped, 30 closed higher (73.2%): a price that never dips tends to be climbing (Lesson 61). February filled at 85.42. August never filled: its low stayed above 82.83. Waiting avoids the chase and misses some climbs.',
+    },
+    {
+      title: 'Math: chase and wait in February',
+      chart: SOL_JUMP_MATH_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Real Solana prices from 25 February to 7 March 2026. The chaser buys at the 88.06 close. The other buyer waits with a limit at 85.42. Where is each ten days after the jump, at 83.22? Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Chaser, price change', sum: '83.22 − 88.06 = −4.84' },
+          { label: 'Chaser, as a share', sum: '−4.84 ÷ 88.06 ≈ −0.055' },
+          { label: 'Limit buyer, change', sum: '83.22 − 85.42 = −2.20' },
+          { label: 'Limit buyer, as a share', sum: '−2.20 ÷ 85.42 ≈ −0.026' },
+        ],
+        answer:
+          'Ten days later the chaser was **5.5%** down and the buyer with a limit **2.6%** down, before fees. Both sat through the 28 February low of 77.09. In August the same limit never filled, and the chaser was up 23.7%.',
+      },
+    },
+    {
+      title: 'Pick three: keeping your plan in charge',
+      quiz: {
+        format: 'pick',
+        question: 'A big jump is on screen. Which habits keep your plan in charge? Pick three.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        tiles: [
+          { label: 'Write the price you want before you look', icon: 'note', right: true },
+          { label: 'Let a limit order wait for that price', icon: 'calm', right: true },
+          { label: 'Size the coins from the stop', icon: 'coins', right: true },
+          { label: 'Buy because the candle is green', icon: 'lightning', right: false },
+          { label: 'Wait until it is up even more', icon: 'eye', right: false },
+          { label: 'Copy a friend’s click', icon: 'people', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A price written before the jump (Lesson 28), a limit order that waits (Lesson 13) and a size that comes from the stop (Lesson 17) keep the plan in charge, even if the order never fills. A green candle, a longer wait for more of the jump and a friend’s click each let something else pick your entry.',
+      },
+    },
+    {
+      title: 'Small clocks, more signals',
+      art: 'clockFlips',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'The time menu (Lesson 30) sets your clock. One rule, three clocks: a high above the 20 candles before (20 hours, about 3 days, 20 days). Per 100 days of one coin it signalled 75.4 times hourly, 18.4 on 4-hour, 2.9 daily. A flip-back is a close back under within 3 candles, as in Lesson 39: 47.8% hourly, 40.2% daily. Three candles are not the same time, and the daily sample is small: a tilt, not a law.',
+    },
+    {
+      title: 'Think of it as a map',
+      art: 'topDownMap',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Read the bigger clock first, then the smaller one. The daily chart shows where the levels and swings are (Lessons 31 and 37). The hourly chart then helps you place the entry. That order is [[top-down|top-down]] reading.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a map before a street view. The map shows where the roads run; the street view shows the next turn. Where it stops matching: a map cannot tell you if the road is closed today.',
+      },
+    },
+    {
+      title: 'Match: clock to job',
+      quiz: {
+        format: 'match',
+        question: 'Match each part of a read to its job.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'stand' },
+        pairs: [
+          { term: 'The bigger clock', meaning: 'Where the levels and swings are' },
+          { term: 'The smaller clock', meaning: 'The entry price' },
+          { term: 'The stop', meaning: 'The price that proves you wrong' },
+          { term: 'The size', meaning: 'Loss accepted ÷ stop distance' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The daily chart shows the levels and swings (Lessons 31 and 37). The hourly chart only places the entry. The stop is the price where the idea has failed (Lessons 28 and 32), and the size comes from it: the loss you accept divided by the distance to the stop (Lesson 17). Each part has one job.',
+      },
+    },
+    {
+      title: 'We counted: the bigger clock',
+      art: 'countBarsMap',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: '3,092 hourly breaks on three coins, the flip-back test again. When the hourly close was above the daily 20-day high, fewer flipped back: 39.7% (131 of 330), against 48.3% (1,109 of 2,296) when it was more than 3% under it. That held on Bitcoin and Solana, not on LINK, and not in every year. The daily 50-day line (Lesson 49), over or under, made no difference: 48.1% and 47.2%. A map, not a filter: it shows where to look.',
+    },
+    {
+      title: 'Math: a small clock’s close stop',
+      art: 'topDownMap',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Made-up SunCoin, bought at 104.00 on both clocks. You accept losing 20.00 (Lesson 17). The daily chart puts the stop at 100.00. The hourly chart puts it at 103.00. How many coins fit each stop? Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Daily stop distance', sum: '104.00 − 100.00 = 4.00' },
+          { label: 'Hourly stop distance', sum: '104.00 − 103.00 = 1.00' },
+          { label: 'Size on the daily', sum: '20.00 ÷ 4.00 = 5' },
+          { label: 'Size on the hourly', sum: '20.00 ÷ 1.00 = 20' },
+        ],
+        answer:
+          '**5 coins** on the daily stop and **20 coins** on the hourly one: four times as many. But the stop sits 1.00 from the entry, and our count says hourly breaks flip back a little more often, so a small wobble takes you out sooner. Fees (0.1% each way) also grow with the coins: about 4.14 on 20 coins against 1.02 on 5, buying at 104.00 and selling at the stop. And 20 coins cost 2,080.00: the 20.00 is only the loss at the stop.',
+      },
+    },
+    {
+      title: 'Order: a top-down read',
+      quiz: {
+        format: 'order',
+        question: 'Put a top-down read in order, from the first step to the click.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'stand' },
+        steps: [
+          'Open the daily chart and mark the zone and the last swing low',
+          'Find the nearest level above and the nearest below',
+          'Zoom in only to place the entry',
+          'Write the trigger and the stop, then size the coins from it',
+          'Act only when the trigger shows',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The daily chart comes first because it shows the levels and swings (Lessons 31, 37 and 38). The nearest levels tell you what the trade has to get past and where the idea fails. Only then do you zoom in, because the small clock is for the entry price. The stop is the price that proves you wrong (Lesson 28), and the size is the loss you accept divided by the distance to it (Lesson 17). The click waits for the trigger you wrote (Lesson 61).',
+      },
+    },
+  ],
+  // Your call, after the order: a friend’s five-minute break
+  momentAfter: 14,
+  moment: {
+    context:
+      'A friend sends a five-minute chart that has just broken out of a small range. He writes: “Buy now, it is breaking!” Zoe knows the loss she accepts, but has no stop yet.',
+    question: 'What does Zoe do first?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Buy at once, because it has just broken out of its range',
+      'Open the daily chart: find the ceiling and the stop',
+      'Skip the daily chart, because it is too slow to matter here',
+    ],
+    correct: 1,
+    explain:
+      'A five-minute chart is a faster clock than the hourly one we counted, where breaks gave a signal about 26 times as often as on the daily. The daily chart is a map: it shows how far to the next ceiling and where a stop that proves you wrong would sit, so you can size from it (Lesson 17). In our count the map tilted one look and not the other, so it does not decide the trade, but buying before you know the stop leaves the size to a feeling. Ignoring the map throws it away.',
+  },
+  checks: [],
+  notePrompt:
+    'Pick any coin and open its 1d chart, then its 1h chart (the time menu, Lesson 30). Write one thing the daily chart shows that the hourly chart does not.',
+  canDo: [
+    { text: 'say what chasing is and what our count found about a big jump' },
+    { text: 'say why waiting for a dip has its own cost' },
+    { text: 'say why a small clock shows more break signals and a few more flip-backs' },
+    {
+      text: 'read the bigger clock first for levels and swings, then place the entry on the smaller one',
+    },
+    { text: 'work out how a closer stop changes the size' },
+  ],
+  recap: {
+    title: 'Traps before you buy',
+    points: [
+      { text: 'In our count a big jump was no better a day to buy than any other.' },
+      { text: 'Waiting for a dip avoids the chase and misses some climbs.' },
+      { text: 'Smaller clocks show many more break signals and a few more flip-backs.' },
+      { text: 'Read the bigger clock first for the map, then place the entry.' },
+    ],
+    highlight: {
+      text: 'You can now say what chasing is, and why a big jump is not a reason to buy. You can read the bigger clock first and use the smaller one for the entry. Next up: the checkpoint, “Checkpoint: choosing your entry”.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -17729,6 +18925,10 @@ export const LESSONS: readonly Lesson[] = [
   lessonBollingerBands,
   lessonSqueeze,
   lessonAtr,
+  lessonEntryStyles,
+  lessonEarlyOrProof,
+  lessonStyleToOrder,
+  lessonEntryTraps,
 ];
 
 export function getLesson(id: LessonId): Lesson {

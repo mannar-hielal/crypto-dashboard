@@ -362,6 +362,22 @@ const ARTS: LessonArtId[] = [
   'atrStopSum',
   'countBarsTarget',
   'atrBars',
+  'peekEntryStyles',
+  'entryTrigger',
+  'countBarsReturn',
+  'peekEarlyProof',
+  'earlyOrProof',
+  'countBarsEarly',
+  'splitEntry',
+  'peekStyleOrder',
+  'orderMap',
+  'limitMiss',
+  'cancelRule',
+  'peekEntryTraps',
+  'countBarsJumps',
+  'clockFlips',
+  'topDownMap',
+  'countBarsMap',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -706,6 +722,22 @@ const TELLING: LessonArtId[] = [
   'atrStopSum',
   'countBarsTarget',
   'atrBars',
+  'peekEntryStyles',
+  'entryTrigger',
+  'countBarsReturn',
+  'peekEarlyProof',
+  'earlyOrProof',
+  'countBarsEarly',
+  'splitEntry',
+  'peekStyleOrder',
+  'orderMap',
+  'limitMiss',
+  'cancelRule',
+  'peekEntryTraps',
+  'countBarsJumps',
+  'clockFlips',
+  'topDownMap',
+  'countBarsMap',
 ];
 
 describe('the guides', () => {
@@ -940,6 +972,10 @@ describe('LessonArt', () => {
       'peekBands',
       'peekSqueeze',
       'peekAtr',
+      'peekEntryStyles',
+      'peekEarlyProof',
+      'peekStyleOrder',
+      'peekEntryTraps',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -1499,6 +1535,75 @@ describe('LessonArt', () => {
     expect(
       render(<LessonArt id="atrSmooth" />).container.querySelectorAll('rect[class*="body"]')
     ).toHaveLength(15);
+    // Lesson 61: a zone top with a close over it and a wick over it, our count of buying the return
+    expect(words('entryTrigger')).toMatch(
+      /zone top.*close above:.*trigger met.*wick only:.*not yet.*one event, written before/
+    );
+    expect(words('countBarsReturn')).toMatch(
+      /10-day return a confirmed break, in %.*\+1\.1.*no fill = 0.*\+1\.8.*buy at the.*close.*before fees; our recipe.*overlapping days.*three coins/
+    );
+    const trigger = render(<LessonArt id="entryTrigger" />).container;
+    // Two candles, both up: one closes over the line, one only pokes a wick over it
+    expect(trigger.querySelectorAll('g[class*="up"]')).toHaveLength(2);
+    // Lesson 62: a candle before and after its close, our count of early against waiting, two rows of coins
+    expect(words('earlyOrProof')).toMatch(
+      /level.*early:.*before the close.*proof:.*after the close/
+    );
+    expect(words('countBarsEarly')).toMatch(
+      /average 10-day return a push.*\+1\.5.*buy at the.*level, best case.*\+1\.4.*close above.*before fees; our recipe.*167 pushes.*three coins/
+    );
+    expect(words('splitEntry')).toMatch(
+      /first piece,.*early.*second piece,.*after the close.*average cost.*one stop price under both/
+    );
+    // Two rows of three coins, one up candle for the early-or-proof picture
+    expect(
+      render(<LessonArt id="splitEntry" />).container.querySelectorAll('circle[class*="body"]')
+    ).toHaveLength(6);
+    expect(
+      render(<LessonArt id="earlyOrProof" />).container.querySelectorAll('g[class*="up"]')
+    ).toHaveLength(1);
+    // Lesson 63: four ways joined to their orders, a limit that misses by a hair, a cancel rule
+    expect(words('orderMap')).toMatch(
+      /break, turn.*market buy.*after the close.*return, floor.*limit buy.*waits below the price.*early break.*stop buy.*Perpetual only/
+    );
+    expect(words('limitMiss')).toMatch(
+      /107\.30 to 107\.60.*107\.50 fills.*low.*107\.37 no fill.*gap 0\.05.*gap enlarged/
+    );
+    expect(words('cancelRule')).toMatch(
+      /cancel after 5 days.*cancel if price trades up to 118\.25.*10% over the limit, unfilled.*limit buy 107\.50, waiting.*our examples, not a rule/
+    );
+    // Five day boxes, one down candle on the strip
+    expect(
+      render(<LessonArt id="cancelRule" />).container.querySelectorAll('rect[class*="stroke"]')
+    ).toHaveLength(5);
+    expect(
+      render(<LessonArt id="limitMiss" />).container.querySelectorAll('g[class*="down"]')
+    ).toHaveLength(1);
+    // Lesson 64: what the lesson covers, our count of big jumps, three clocks, a map before a street view, our count of the bigger clock
+    expect(words('countBarsJumps')).toMatch(
+      /higher 10 days later, in %.*5% jump.*47\.4.*8% jump.*44\.0.*10% jump.*44\.9.*any day: 48\.4.*our recipe; overlapping days.*three coins, Bybit spot/
+    );
+    expect(words('clockFlips')).toMatch(
+      /signals per 100 days of one coin.*hourly.*75\.4.*flipped back 47\.8%.*4-hour.*18\.4.*flipped back 44\.9%.*daily.*2\.9.*flipped back 40\.2%.*three coins; one rule; our recipe.*daily sample is small/
+    );
+    expect(words('topDownMap')).toMatch(
+      /daily: levels and swings.*zone.*swing low.*entry here.*hourly: place the entry/
+    );
+    expect(words('countBarsMap')).toMatch(
+      /hourly breaks that flipped back, in %.*39\.7.*already over.*daily 20-day high.*48\.3.*more than 3%.*under it.*flip-back test; our recipe.*a tilt, not a filter/
+    );
+    // Eight daily candles and six hourly ones on the map; three bars for the jumps and the clocks, two for the bigger clock
+    const map = render(<LessonArt id="topDownMap" />).container;
+    expect(map.querySelectorAll('g[class*="up"], g[class*="down"]')).toHaveLength(14);
+    expect(
+      render(<LessonArt id="countBarsJumps" />).container.querySelectorAll('rect[class*="body"]')
+    ).toHaveLength(3);
+    expect(
+      render(<LessonArt id="clockFlips" />).container.querySelectorAll('rect[class*="body"]')
+    ).toHaveLength(3);
+    expect(
+      render(<LessonArt id="countBarsMap" />).container.querySelectorAll('rect[class*="body"]')
+    ).toHaveLength(2);
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it
