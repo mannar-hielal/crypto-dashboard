@@ -67,7 +67,7 @@ describe('pathState', () => {
       'current',
       'open',
     ]);
-    expect(view.percent).toBe(3); // 3 finished of the built stops (Lesson 64 added one, 2026-12-22)
+    expect(view.percent).toBe(2); // 3 finished of the built stops (Lesson 91 added one, 2026-12-22)
   });
 
   it('should keep Sell locked until Buy is done, then make it the next step (owner 2026-11-17)', () => {
@@ -630,6 +630,28 @@ describe('pathState', () => {
     ]);
     expect((twentyFive.chapter as Chapter & { status: 'open' }).soon).toEqual([]);
     expect(twentyFive.locked).toBe(false);
+  });
+
+  it('should open chapter 26 on chapter 25’s checkpoint, with Lessons 91 to 94 and its checkpoint (2026-12-22)', () => {
+    const upTo = (n: number) =>
+      Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
+    expect(pathState({ ...empty(), checkpoints: upTo(24) }).chapters[25].locked).toBe(true);
+    const twentySix = pathState({ ...empty(), checkpoints: upTo(25) }).chapters[25];
+    expect(twentySix.chapter).toMatchObject({
+      id: 'ch26',
+      number: 26,
+      title: 'Before real money',
+      tone: 'green',
+    });
+    expect(twentySix.nodes.map((n) => n.key)).toEqual([
+      'lesson:lesson-practice-vs-real',
+      'lesson:lesson-ready-check',
+      'lesson:lesson-money-rules',
+      'lesson:lesson-platform-check',
+      'checkpoint:checkpoint-ch26',
+    ]);
+    expect((twentySix.chapter as Chapter & { status: 'open' }).soon).toEqual([]);
+    expect(twentySix.locked).toBe(false);
   });
 
   it('should count a chapter’s unwritten stops after its built ones, for the zig-zag', () => {

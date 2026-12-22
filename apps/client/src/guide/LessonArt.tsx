@@ -19214,6 +19214,870 @@ function IfThenCard() {
   );
 }
 
+// ─── Lesson 91 (chapter 26, 2026-12-22): practice money, real money ───
+// Drawn. Two rooms with the same coin, Practice and Real (no figures); four bars for the real daily closes of 2 to 5 December 2026
+// (Bybit v5 kline, BTCUSDT spot, UTC), each bar as tall as its close above a 30,000 floor, so the heights are in proportion; the first bar
+// is the buy day (white), the three lower closes are the fall (red, a loss). No id is used, so no useId.
+
+const PeekPracticeLive = peek([
+  { Icon: Money, line1: 'Paper', line2: 'money' },
+  { Icon: Prohibit, line1: 'What it', line2: 'leaves out' },
+  { Icon: Gauge, line1: 'Heavier', line2: 'loss' },
+  { Icon: MagnifyingGlass, line1: 'What it', line2: 'tells you' },
+]);
+
+/** Two rooms, the same coin and the same rules in each: practice and real */
+function TwoRooms() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <rect
+        x="108"
+        y="16"
+        width="92"
+        height="100"
+        rx="6"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <rect
+        x="212"
+        y="16"
+        width="92"
+        height="100"
+        rx="6"
+        className={`${styles.stroke} ${styles.amber}`}
+      />
+      <Say x={154} y={36}>
+        Practice
+      </Say>
+      <Say x={258} y={36} tone="amber">
+        Real
+      </Say>
+      <circle cx="154" cy="68" r="16" className={`${styles.body} ${styles.amber}`} />
+      <circle cx="258" cy="68" r="16" className={`${styles.body} ${styles.amber}`} />
+      <Say x={154} y={106}>
+        same rules
+      </Say>
+      <Say x={258} y={106}>
+        same rules
+      </Say>
+      <Say x={206} y={142} tone="muted">
+        same coin, made up
+      </Say>
+    </>
+  );
+}
+
+/** The real closes of 2 to 5 December 2026 as four bars, in proportion above a 30,000 floor */
+function BtcFallBars() {
+  const closes = [58934.2, 52851.1, 45490.8, 43081.3];
+  const days = ['2 Dec', '3 Dec', '4 Dec', '5 Dec'];
+  const labels = ['58,934.20', '52,851.10', '45,490.80', '43,081.30'];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      {closes.map((close, i) => {
+        const h = ((close - 30000) / 30000) * 100;
+        const cx = 128 + i * 52;
+        return (
+          <g key={days[i]}>
+            <rect
+              x={cx - 15}
+              y={132 - h}
+              width="30"
+              height={h}
+              rx="2"
+              className={`${styles.body} ${i === 0 ? styles.white : styles.down}`}
+            />
+            <Say x={cx} y={132 - h - 5}>
+              {labels[i]}
+            </Say>
+            <Say x={cx} y={147} tone="muted">
+              {days[i]}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={262} y={22} tone="down">
+        down 26.9%
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 92 (chapter 26, 2026-12-22): a fair check of your practice log ───
+// Drawn. Made up: two accounts of six monthly results in percent, added, not compounded (Lena +2.0, +1.5, −0.5, +1.0, +1.8, +0.2;
+// Zoe +8.0, −5.0, +7.0, −6.0, +4.0, −2.0, both +6.0); 24 trades of one account (9 wins of 32.00 = 288.00, 15 losses of 10.00 = 150.00,
+// net 138.00); a pattern of lit dots, the same share on a short list and on a longer one (no figure). Real, as the fallback of the two
+// chart scenes: Bitcoin's average daily range, 2.25% (5 Jul to 18 Aug 2026) against 6.56% (20 Nov to 20 Dec), moves +1.7% and −21.2%;
+// the highest and lowest close of 20 Jun to 20 Dec, 86,616.30 (21 Sep) and 43,081.30 (5 Dec), a fall of 50.3% (Bybit v5 kline, BTCUSDT
+// spot, UTC). Green and red mark gains and losses only; no id is used, so no useId.
+
+const PeekReadyCheck = peek([
+  { Icon: CalendarBlank, line1: 'What the', line2: 'weeks held' },
+  { Icon: ListChecks, line1: 'Enough', line2: 'trades' },
+  { Icon: Gauge, line1: 'Rate, size', line2: 'worst run' },
+  { Icon: PencilSimple, line1: 'Write it', line2: 'down' },
+]);
+
+/** Two rows of six monthly bars, in percent added: the same total, a shallow worst month and a deep one */
+function MonthBars() {
+  const rows = [
+    {
+      name: 'Lena',
+      base: 44,
+      title: 'Lena · total +6.0 · worst −0.5',
+      months: [2.0, 1.5, -0.5, 1.0, 1.8, 0.2],
+    },
+    {
+      name: 'Zoe',
+      base: 114,
+      title: 'Zoe · total +6.0 · worst −6.0',
+      months: [8.0, -5.0, 7.0, -6.0, 4.0, -2.0],
+    },
+  ];
+  const unit = 2.5;
+  const fmt = (v: number) => `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(1)}`;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      {rows.map(({ name, base, title, months }, r) => (
+        <g key={name}>
+          <Say x={206} y={r === 0 ? 19 : 78}>
+            {title}
+          </Say>
+          <line
+            x1="104"
+            x2="308"
+            y1={base}
+            y2={base}
+            className={`${styles.stroke} ${styles.muted}`}
+          />
+          {months.map((m, i) => {
+            const cx = 150 + i * 28;
+            const h = Math.abs(m) * unit;
+            return (
+              <g key={i}>
+                <rect
+                  x={cx - 8}
+                  y={m >= 0 ? base - h : base}
+                  width="16"
+                  height={h}
+                  className={`${styles.body} ${m >= 0 ? styles.up : styles.down}`}
+                />
+                <Say x={cx} y={m >= 0 ? base - h - 3 : base + h + 11} tone={m >= 0 ? 'up' : 'down'}>
+                  {fmt(m)}
+                </Say>
+                {m < 0 && (
+                  <Say x={cx} y={base + h + 22} tone="down">
+                    loss
+                  </Say>
+                )}
+              </g>
+            );
+          })}
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** A short list of dots and a longer one, the same share lit in each (no figure on it) */
+function SampleDots() {
+  const lit = (i: number) => i % 5 === 0 || i % 5 === 2;
+  const dot = (key: string, cx: number, cy: number, on: boolean, r: number) => (
+    <circle
+      key={key}
+      cx={cx}
+      cy={cy}
+      r={r}
+      className={`${styles.body} ${on ? styles.white : styles.muted}`}
+    />
+  );
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      {Array.from({ length: 20 }, (_, i) =>
+        dot(`s${i}`, 114 + (i % 5) * 12, 40 + Math.floor(i / 5) * 12, lit(i), 3.5)
+      )}
+      {Array.from({ length: 80 }, (_, i) =>
+        dot(`l${i}`, 180 + (i % 20) * 6.5, 40 + Math.floor(i / 20) * 12, lit(i), 2.2)
+      )}
+      <Say x={138} y={104}>
+        a short list
+      </Say>
+      <Say x={243} y={104}>
+        a longer list
+      </Say>
+      <Say x={206} y={140} tone="muted">
+        same pattern, made up
+      </Say>
+    </>
+  );
+}
+
+/** One account's 24 trades: 9 wins of 32.00 up, 15 losses of 10.00 down, net 138.00 */
+function WinLossBlocks() {
+  const base = 76;
+  const unit = 0.16;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <line x1="104" x2="308" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      <rect
+        x="135"
+        y={base - 288 * unit}
+        width="50"
+        height={288 * unit}
+        className={`${styles.body} ${styles.up}`}
+      />
+      <rect
+        x="225"
+        y={base}
+        width="50"
+        height={150 * unit}
+        className={`${styles.body} ${styles.down}`}
+      />
+      <Say x={160} y={base - 288 * unit - 4} tone="up">
+        wins 288.00
+      </Say>
+      <Say x={160} y={base + 13} tone="muted">
+        9 × 32.00
+      </Say>
+      <Say x={250} y={base - 6} tone="muted">
+        15 × 10.00
+      </Say>
+      <Say x={250} y={base + 150 * unit + 13} tone="down">
+        losses 150.00
+      </Say>
+      <Say x={206} y={130}>
+        net 138.00 over 24 trades
+      </Say>
+      <Say x={206} y={146} tone="muted">
+        made up, after fees
+      </Say>
+    </>
+  );
+}
+
+/** Bitcoin's average daily range in a quiet stretch and a fast one, and what each stretch did */
+function TwoStretchBars() {
+  const base = 112;
+  const unit = 11;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <line x1="104" x2="308" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      <rect
+        x="130"
+        y={base - 2.25 * unit}
+        width="44"
+        height={2.25 * unit}
+        className={`${styles.body} ${styles.white}`}
+      />
+      <rect
+        x="230"
+        y={base - 6.56 * unit}
+        width="44"
+        height={6.56 * unit}
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={152} y={base - 2.25 * unit - 4}>
+        2.25% a day
+      </Say>
+      <Say x={252} y={base - 6.56 * unit - 4} tone="amber">
+        6.56% a day
+      </Say>
+      <Say x={152} y={base + 13} tone="muted">
+        5 Jul to 18 Aug
+      </Say>
+      <Say x={252} y={base + 13} tone="muted">
+        20 Nov to 20 Dec
+      </Say>
+      <Say x={152} y={base + 28} tone="up">
+        moved +1.7%
+      </Say>
+      <Say x={252} y={base + 28} tone="down">
+        moved −21.2%
+      </Say>
+    </>
+  );
+}
+
+/** Bitcoin's highest close of six months and its lowest, as two bars in proportion: down 50.3% */
+function HalfFallBars() {
+  const base = 124;
+  const peak = 100;
+  const low = (43081.3 / 86616.3) * peak;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <line x1="104" x2="308" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      <rect
+        x="130"
+        y={base - peak}
+        width="44"
+        height={peak}
+        className={`${styles.body} ${styles.white}`}
+      />
+      <rect
+        x="230"
+        y={base - low}
+        width="44"
+        height={low}
+        className={`${styles.body} ${styles.down}`}
+      />
+      <Say x={152} y={base - peak - 4}>
+        86,616.30
+      </Say>
+      <Say x={252} y={base - low - 4} tone="down">
+        43,081.30
+      </Say>
+      <Say x={152} y={base + 13} tone="muted">
+        21 Sep, close
+      </Say>
+      <Say x={252} y={base + 13} tone="muted">
+        5 Dec, close
+      </Say>
+      <Say x={206} y={34} tone="down">
+        down 50.3%
+      </Say>
+      <Say x={206} y={150} tone="muted">
+        20 Dec: still 46.4% under the peak
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 93 (chapter 26, 2026-12-22): money rules, written first ───
+// Drawn, all made up. `twoSizes`: 1% of a 10,000.00 account (100.00) against 1% of a 750.00 account (7.50), two bars in proportion
+// (the second is 13.3 times shorter); `flatCostBars`: the same flat 1.00 as 1% of 100.00 and 0.05% of 2,000.00, two bars in proportion
+// (20 times); an envelope; a month with one circled day; a ladder of three steps; a jar with a coin sliding out (120.00 gain, 30.00 out,
+// 90.00 stays). Amber and white only: green and red are for gains and losses, and nothing here is one. No id is used, so no useId.
+
+const PeekMoneyRules = peek([
+  { Icon: EnvelopeSimple, line1: 'Risk', line2: 'capital' },
+  { Icon: Coins, line1: 'Small', line2: 'account' },
+  { Icon: CalendarBlank, line1: 'Review and', line2: 'growth' },
+  { Icon: PencilSimple, line1: 'Rule and', line2: 'reason' },
+]);
+
+/** Two bars for 1% of two accounts, in proportion: 100.00 of 10,000.00 and 7.50 of 750.00 */
+function TwoSizes() {
+  const full = 150;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={108} y={24} anchor="start">
+        practice, 10,000.00
+      </Say>
+      <rect
+        x="108"
+        y="30"
+        width={full}
+        height="14"
+        rx="2"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={264} y={42} anchor="start" tone="amber">
+        100.00
+      </Say>
+      <Say x={108} y={74} anchor="start">
+        small account, 750.00
+      </Say>
+      <rect
+        x="108"
+        y="80"
+        width={full * 0.075}
+        height="14"
+        rx="2"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={126} y={92} anchor="start" tone="amber">
+        7.50
+      </Say>
+      <Say x={206} y={126} tone="muted">
+        both are 1%, made up
+      </Say>
+      <Say x={206} y={144} tone="amber">
+        same rule, a bar 13 times shorter
+      </Say>
+    </>
+  );
+}
+
+/** An envelope with a bill and a coin: the money you could lose without touching the rent */
+function RiskEnvelope() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={24}>
+        a hobby envelope
+      </Say>
+      <rect
+        x="150"
+        y="40"
+        width="112"
+        height="68"
+        rx="6"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <path
+        d="M150 44 L206 82 L262 44"
+        className={`${styles.stroke} ${styles.white}`}
+        fill="none"
+      />
+      <Money weight={DUO} x={166} y={74} size={26} className={styles.amber} />
+      <Coins weight={DUO} x={222} y={74} size={26} className={styles.amber} />
+      <Say x={206} y={128} tone="muted">
+        empty: the hobby pauses
+      </Say>
+      <Say x={206} y={146} tone="amber">
+        the rent is still paid, made up
+      </Say>
+    </>
+  );
+}
+
+/** The same flat 1.00 as a share of a small amount and of a large one, in proportion */
+function FlatCostBars() {
+  const full = 150;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={108} y={24} anchor="start">
+        a small amount, 100.00
+      </Say>
+      <rect
+        x="108"
+        y="30"
+        width={full}
+        height="14"
+        rx="2"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={264} y={42} anchor="start" tone="amber">
+        1%
+      </Say>
+      <Say x={108} y={74} anchor="start">
+        a large amount, 2,000.00
+      </Say>
+      <rect
+        x="108"
+        y="80"
+        width={full * 0.05}
+        height="14"
+        rx="2"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={122} y={92} anchor="start" tone="amber">
+        0.05%
+      </Say>
+      <Say x={206} y={126} tone="muted">
+        the same flat 1.00, made up
+      </Say>
+      <Say x={206} y={144} tone="amber">
+        20 times the share
+      </Say>
+    </>
+  );
+}
+
+/** A month of days with one circled as the review date */
+function ReviewCalendar() {
+  const days = Array.from({ length: 28 }, (_, i) => i);
+  const at = (i: number) => ({ cx: 138 + (i % 7) * 24, cy: 40 + Math.floor(i / 7) * 20 });
+  const mark = at(21);
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22}>
+        a month, made up
+      </Say>
+      {days.map((i) => (
+        <circle
+          key={i}
+          cx={at(i).cx}
+          cy={at(i).cy}
+          r="3.5"
+          className={`${styles.body} ${styles.muted}`}
+        />
+      ))}
+      <circle
+        cx={mark.cx}
+        cy={mark.cy}
+        r="10"
+        className={`${styles.stroke} ${styles.amber}`}
+        fill="none"
+      />
+      <Say x={206} y={126} tone="amber">
+        review date: change a rule only here
+      </Say>
+      <Say x={206} y={144} tone="muted">
+        not on a bad day
+      </Say>
+    </>
+  );
+}
+
+/** A ladder of three steps: size 1 is the start, each higher one comes after a review */
+function SizeSteps() {
+  const base = 112;
+  const steps = [
+    { x: 122, h: 28, name: 'size 1', note: 'start' },
+    { x: 180, h: 52, name: 'size 2', note: 'a review' },
+    { x: 238, h: 76, name: 'size 3', note: 'a review' },
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      {steps.map((s) => (
+        <g key={s.name}>
+          <rect
+            x={s.x}
+            y={base - s.h}
+            width="52"
+            height={s.h}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={s.x + 26} y={base - s.h - 5}>
+            {s.name}
+          </Say>
+          <Say x={s.x + 26} y={base + 13} tone="muted">
+            {s.note}
+          </Say>
+        </g>
+      ))}
+      <Say x={206} y={146} tone="amber">
+        one rung at a time, made up
+      </Say>
+    </>
+  );
+}
+
+/** A jar with a gain of 120.00, one coin sliding out to a separate box: 30.00 out, 90.00 stays */
+function MoneyOut() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={150} y={24}>
+        gain 120.00
+      </Say>
+      <Jar weight={DUO} x={122} y={32} size={56} className={styles.amber} />
+      <PathArrow
+        points={[
+          [184, 62],
+          [236, 62],
+        ]}
+        className={styles.amber}
+      />
+      <Wallet weight={DUO} x={242} y={40} size={44} className={styles.white} />
+      <Say x={264} y={34} tone="amber">
+        30.00 out
+      </Say>
+      <Say x={150} y={104} tone="white">
+        90.00 stays
+      </Say>
+      <Say x={206} y={130} tone="muted">
+        decide before the gain exists
+      </Say>
+      <Say x={206} y={146} tone="muted">
+        a made-up share, not advice
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 94 (chapter 26, 2026-12-22): check the place before the trade ───
+// Drawn, all made up. `loginLocked` has no text; `placeChecklist` three checks that cost nothing; `lockCodes` a password and a code
+// opening a lock, recovery codes kept on paper; `microTest` a coin, a fee slip and a stop line; `testFeeBars` the sums of card 8
+// (10.00 at 0.1% each way: 0.01, 0.01, 0.02, 0.2%), words only, no bars, so nothing to be out of scale; `wayIn` four second ways in;
+// `recordsSheet` five column heads over two empty rows; `neverGoLive` two signposts, not yet and never. Amber and white only: green and
+// red are for gains and losses, and nothing here is one. No id is used, so no useId.
+
+const PeekPlatformCheck = peek([
+  { Icon: MagnifyingGlass, line1: 'Check the', line2: 'place' },
+  { Icon: LockKey, line1: 'Lock the', line2: 'account' },
+  { Icon: Coins, line1: 'A tiny', line2: 'test' },
+  { Icon: Notebook, line1: 'Keep', line2: 'records' },
+]);
+
+/** A phone with a crossed-out message beside a locked door: the code went to the old phone */
+function LoginLocked() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <DeviceMobile weight={DUO} x={116} y={52} size={52} className={styles.white} />
+      <EnvelopeSimple weight={DUO} x={182} y={60} size={36} className={styles.muted} />
+      <line x1="176" x2="224" y1="56" y2="104" className={`${styles.stroke} ${styles.amber}`} />
+      <rect
+        x="244"
+        y="40"
+        width="56"
+        height="84"
+        rx="6"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <Lock weight={DUO} x={252} y={64} size={40} className={styles.amber} />
+    </>
+  );
+}
+
+/** Three checks that cost no money, each with an empty tick box */
+function PlaceChecklist() {
+  const rows = ['licensed where you live?', 'fees easy to find?', 'how it handled trouble'];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={24} tone="muted">
+        three checks, no deposit
+      </Say>
+      {rows.map((text, i) => {
+        const y = 52 + i * 30;
+        return (
+          <g key={text}>
+            <rect
+              x="112"
+              y={y - 12}
+              width="16"
+              height="16"
+              rx="3"
+              className={`${styles.stroke} ${styles.amber}`}
+            />
+            <Say x={138} y={y} anchor="start">
+              {text}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={206} y={146} tone="muted">
+        read first, pay nothing
+      </Say>
+    </>
+  );
+}
+
+/** A password and a code from a phone open a lock; recovery codes sit on paper beside it */
+function LockCodes() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Key weight={DUO} x={112} y={26} size={34} className={styles.amber} />
+      <Say x={158} y={50} tone="muted">
+        +
+      </Say>
+      <DeviceMobile weight={DUO} x={170} y={26} size={34} className={styles.white} />
+      <PathArrow
+        points={[
+          [214, 43],
+          [240, 43],
+        ]}
+        className={styles.muted}
+      />
+      <LockKey weight={DUO} x={248} y={22} size={44} className={styles.amber} />
+      <Say x={129} y={78}>
+        password
+      </Say>
+      <Say x={187} y={78}>
+        a code
+      </Say>
+      <Say x={270} y={78}>
+        locked
+      </Say>
+      <Note weight={DUO} x={114} y={98} size={32} className={styles.white} />
+      <Say x={154} y={112} anchor="start">
+        recovery codes
+      </Say>
+      <Say x={154} y={128} anchor="start" tone="amber">
+        kept on paper, offline
+      </Say>
+    </>
+  );
+}
+
+/** A small coin, a fee slip and a dashed stop line: what a tiny test order lets you watch */
+function MicroTest() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Coins weight={DUO} x={122} y={32} size={36} className={styles.amber} />
+      <Receipt weight={DUO} x={188} y={32} size={36} className={styles.white} />
+      <line
+        x1="252"
+        x2="296"
+        y1="52"
+        y2="52"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={140} y={92}>
+        tiny order
+      </Say>
+      <Say x={206} y={92}>
+        fee line
+      </Say>
+      <Say x={274} y={92}>
+        stop line
+      </Say>
+      <Say x={206} y={124} tone="amber">
+        it waits and can be cancelled
+      </Say>
+      <Say x={206} y={144} tone="muted">
+        made up
+      </Say>
+    </>
+  );
+}
+
+/** The sums of a made-up 10.00 buy and sell at 0.1% each way, in words */
+function TestFeeBars() {
+  const rows: { name: string; value: string; y: number }[] = [
+    { name: 'buy 10.00 USDT', value: 'fee 0.01', y: 28 },
+    { name: 'sell 10.00 USDT', value: 'fee 0.01', y: 50 },
+    { name: 'both fees', value: '0.02', y: 80 },
+    { name: '0.02 of 10.00', value: '0.2%', y: 102 },
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      {rows.map((r) => (
+        <g key={r.name}>
+          <Say x={108} y={r.y} anchor="start">
+            {r.name}
+          </Say>
+          <Say x={304} y={r.y} anchor="end" tone="amber">
+            {r.value}
+          </Say>
+        </g>
+      ))}
+      <line x1="108" x2="304" y1="62" y2="62" className={`${styles.stroke} ${styles.muted}`} />
+      <Say x={206} y={132} tone="muted">
+        0.1% each way, made up
+      </Say>
+      <Say x={206} y={148} tone="muted">
+        a real place’s rates are its own
+      </Say>
+    </>
+  );
+}
+
+/** Four ways in when the usual one fails */
+function WayIn() {
+  const ways = [
+    { Icon: DeviceMobile, line1: 'another', line2: 'device' },
+    { Icon: Note, line1: 'codes on', line2: 'paper' },
+    { Icon: Headset, line1: 'support', line2: 'route' },
+    { Icon: WifiHigh, line1: 'phone', line2: 'hotspot' },
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={24} tone="muted">
+        a second way in
+      </Say>
+      {ways.map(({ Icon, line1, line2 }, i) => {
+        const cx = 134 + i * 50;
+        return (
+          <g key={line1}>
+            <Icon weight={DUO} x={cx - 17} y={40} size={34} className={styles.amber} />
+            <Say x={cx} y={98}>
+              {line1}
+            </Say>
+            <Say x={cx} y={112}>
+              {line2}
+            </Say>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+/** A record sheet: five column heads over two empty rows */
+function RecordsSheet() {
+  const heads = ['Date', 'Coin', 'Amount', 'Price', 'Fee'];
+  // Uneven columns: "Amount" is the widest head and must not touch the lines either side
+  const widths = [36, 36, 56, 46, 30];
+  const edges = widths.map((_, i) => widths.slice(0, i).reduce((a, b) => a + b, 0));
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <rect
+        x="104"
+        y="18"
+        width="204"
+        height="112"
+        rx="4"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      {heads.map((h, i) => (
+        <Say key={h} x={104 + edges[i] + widths[i] / 2} y={40} tone="amber">
+          {h}
+        </Say>
+      ))}
+      {[48, 80, 112].map((y) => (
+        <line
+          key={y}
+          x1="104"
+          x2="308"
+          y1={y}
+          y2={y}
+          className={`${styles.stroke} ${styles.muted}`}
+        />
+      ))}
+      {[1, 2, 3, 4].map((i) => (
+        <line
+          key={i}
+          x1={104 + edges[i]}
+          x2={104 + edges[i]}
+          y1="18"
+          y2="130"
+          className={`${styles.stroke} ${styles.muted}`}
+        />
+      ))}
+      <Say x={206} y={148} tone="muted">
+        one row for each real trade
+      </Say>
+    </>
+  );
+}
+
+/** Two signposts: not yet, and never */
+function NeverGoLive() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <rect
+        x="118"
+        y="32"
+        width="84"
+        height="38"
+        rx="6"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <rect
+        x="212"
+        y="32"
+        width="84"
+        height="38"
+        rx="6"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <Say x={160} y={56}>
+        not yet
+      </Say>
+      <Say x={254} y={56}>
+        never
+      </Say>
+      <line x1="160" x2="160" y1="70" y2="104" className={`${styles.stroke} ${styles.muted}`} />
+      <line x1="254" x2="254" y1="70" y2="104" className={`${styles.stroke} ${styles.muted}`} />
+      <Say x={206} y={128} tone="amber">
+        both are fine answers
+      </Say>
+    </>
+  );
+}
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -19728,6 +20592,34 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   peekSteady: PeekSteady,
   redCandle: RedCandle,
   ifThenCard: IfThenCard,
+  peekPracticeLive: PeekPracticeLive,
+  twoRooms: TwoRooms,
+  btcFallBars: BtcFallBars,
+  // Lesson 92 (2026-12-22)
+  peekReadyCheck: PeekReadyCheck,
+  monthBars: MonthBars,
+  sampleDots: SampleDots,
+  winLossBlocks: WinLossBlocks,
+  twoStretchBars: TwoStretchBars,
+  halfFallBars: HalfFallBars,
+  // Lesson 93 (2026-12-22)
+  peekMoneyRules: PeekMoneyRules,
+  twoSizes: TwoSizes,
+  riskEnvelope: RiskEnvelope,
+  flatCostBars: FlatCostBars,
+  reviewCalendar: ReviewCalendar,
+  sizeSteps: SizeSteps,
+  moneyOut: MoneyOut,
+  // Lesson 94 (2026-12-22)
+  peekPlatformCheck: PeekPlatformCheck,
+  loginLocked: LoginLocked,
+  placeChecklist: PlaceChecklist,
+  lockCodes: LockCodes,
+  microTest: MicroTest,
+  testFeeBars: TestFeeBars,
+  wayIn: WayIn,
+  recordsSheet: RecordsSheet,
+  neverGoLive: NeverGoLive,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

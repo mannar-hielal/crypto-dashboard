@@ -308,6 +308,16 @@ export const CONCEPT_IDS = [
   'disposition-effect',
   // Chapter 25, Lesson 90 (2026-12-22)
   'if-then-rule',
+  // Chapter 26, Lesson 91 (2026-12-22)
+  'paper-trading',
+  // Chapter 26, Lesson 92 (2026-12-22)
+  'readiness-check',
+  // Chapter 26, Lesson 93 (2026-12-22)
+  'risk-capital',
+  'size-step',
+  // Chapter 26, Lesson 94 (2026-12-22)
+  'two-step-login',
+  'micro-test',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -1924,6 +1934,52 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'If-then rule',
     peek: 'One line written before: if this visible thing happens, I do this one thing. It needs a trigger you can see and a single action.',
     think: 'buckling the seat belt before the drive.',
+    access: FREE,
+  },
+  // Chapter 26, Lesson 91 (2026-12-22)
+  {
+    id: 'paper-trading',
+    term: 'Paper trading',
+    peek: 'Practising with simulated money at real market prices. In this app you start with 10,000 USDT and the prices follow Bybit’s live feed, but nothing real moves.',
+    think: 'practising a speech in an empty room: the words are the same, the room is not.',
+    access: FREE,
+  },
+  // Chapter 26, Lesson 92 (2026-12-22)
+  {
+    id: 'readiness-check',
+    term: 'Readiness check',
+    peek: 'A short written list of tests you set for yourself, such as enough trades, a plan kept and a bad stretch survived, with a date to review it. It helps you decide. No one can confirm it for you, and not yet is a fine answer.',
+    think: 'a pilot’s list before take-off, written on a calm day.',
+    access: FREE,
+  },
+  // Chapter 26, Lesson 93 (2026-12-22)
+  {
+    id: 'risk-capital',
+    term: 'Risk capital',
+    peek: 'Money whose loss would not touch your rent, food, bills or debts, or keep you awake. No amount is right for everyone.',
+    think: 'a hobby envelope: when it is empty the hobby pauses and the rent is still paid.',
+    access: FREE,
+  },
+  {
+    id: 'size-step',
+    term: 'Size step',
+    peek: 'A written step for when your size may grow, changed only at a review, never after a win or to win a loss back.',
+    think: 'a ladder with set rungs, not a jump.',
+    access: FREE,
+  },
+  // Chapter 26, Lesson 94 (2026-12-22)
+  {
+    id: 'two-step-login',
+    term: 'Two-step login',
+    peek: 'A second proof after your password, such as a code from an app or a device. A stolen password alone then does not open the account.',
+    think: 'a second lock on the same door.',
+    access: FREE,
+  },
+  {
+    id: 'micro-test',
+    term: 'Micro-test',
+    peek: 'A very small order made only to watch how a place behaves: the fee line, the fill, and how a stop waits and cancels. This course does not ask for one.',
+    think: 'a test drive on a tiny budget.',
     access: FREE,
   },
 ];

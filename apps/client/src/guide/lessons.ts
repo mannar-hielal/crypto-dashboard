@@ -111,6 +111,10 @@ export const LESSON_IDS = [
   'lesson-too-sure-too-busy',
   'lesson-stories-we-tell',
   'lesson-steady-hands',
+  'lesson-practice-vs-real',
+  'lesson-ready-check',
+  'lesson-money-rules',
+  'lesson-platform-check',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -732,7 +736,36 @@ export type LessonArtId =
   // Chapter 25, Lesson 90 (2026-12-22)
   | 'peekSteady'
   | 'redCandle'
-  | 'ifThenCard';
+  | 'ifThenCard'
+  // Chapter 26, Lesson 91 (2026-12-22)
+  | 'peekPracticeLive'
+  | 'twoRooms'
+  | 'btcFallBars'
+  // Chapter 26, Lesson 92 (2026-12-22)
+  | 'peekReadyCheck'
+  | 'monthBars'
+  | 'sampleDots'
+  | 'winLossBlocks'
+  | 'twoStretchBars'
+  | 'halfFallBars'
+  // Chapter 26, Lesson 93 (2026-12-22)
+  | 'peekMoneyRules'
+  | 'twoSizes'
+  | 'riskEnvelope'
+  | 'flatCostBars'
+  | 'reviewCalendar'
+  | 'sizeSteps'
+  | 'moneyOut'
+  // Chapter 26, Lesson 94 (2026-12-22)
+  | 'peekPlatformCheck'
+  | 'loginLocked'
+  | 'placeChecklist'
+  | 'lockCodes'
+  | 'microTest'
+  | 'testFeeBars'
+  | 'wayIn'
+  | 'recordsSheet'
+  | 'neverGoLive';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -1667,6 +1700,55 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'A phone screen with one tall red candle and, below it, a Close button with a pointer hovering over it. Made up.',
   ifThenCard:
     'A card with two halves joined by an arrow: If, with a tick, down 2% today; Then, stop for the day. A seat-belt strap with a buckle runs along its bottom edge, with the caption written before, like a belt. Made up.',
+  peekPracticeLive:
+    'The lesson’s four topics as a numbered path: paper money, what it leaves out, a heavier loss, what it tells you.',
+  twoRooms:
+    'Two rooms side by side, Practice and Real, with the same coin and the same rules in each. Made up.',
+  btcFallBars:
+    'Four daily closes of Bitcoin as bars: 58,934.20 on 2 December, then 52,851.10, 45,490.80 and 43,081.30 on the three days after, a fall of 26.9% from the first. The first bar is the buy day and the three lower bars are red.',
+  peekReadyCheck:
+    'The lesson’s four topics as a numbered path: what the weeks held, enough trades, rate, size and worst run, and writing it down.',
+  monthBars:
+    'Two accounts, six months each, as bars in percent added up. Made up. Lena: plus 2.0, plus 1.5, minus 0.5, plus 1.0, plus 1.8 and plus 0.2, a total of plus 6.0 and a worst month of minus 0.5. Zoe: plus 8.0, minus 5.0, plus 7.0, minus 6.0, plus 4.0 and minus 2.0, a total of plus 6.0 and a worst month of minus 6.0. The losing months are red and carry the word loss.',
+  sampleDots:
+    'A short list of dots and a longer list of dots, each with the same share lit. Made up, no numbers on it.',
+  winLossBlocks:
+    'One account’s 24 trades, made up, after fees: nine wins of 32.00 each make a green block of 288.00 above the line, and 15 losses of 10.00 each make a red block of 150.00 below it, a net of 138.00.',
+  twoStretchBars:
+    'Two bars for Bitcoin’s average daily range: 2.25% from 5 July to 18 August, when it moved plus 1.7%, and 6.56% from 20 November to 20 December, when it moved minus 21.2%.',
+  halfFallBars:
+    'Two bars for Bitcoin’s closes: 86,616.30 on 21 September, the highest of six months, and 43,081.30 on 5 December, the lowest, a fall of 50.3%. On 20 December it was still 46.4% under the peak.',
+  peekMoneyRules:
+    'The lesson’s four topics as a numbered path: risk capital, a smaller account, review dates and size steps, a rule and its reason.',
+  twoSizes:
+    'Two bars for 1% of an account, made up: 100.00 of a 10,000.00 practice account, a long bar, and 7.50 of a 750.00 account, a bar about 13 times shorter. Same rule, smaller money.',
+  riskEnvelope:
+    'A drawn envelope with a bill and a coin in it, captioned a hobby envelope, with the line that when it is empty the hobby pauses and the rent is still paid. Made up.',
+  flatCostBars:
+    'Two bars for the same flat fee of 1.00, made up: 1% of a small amount of 100.00, a long bar, and 0.05% of a large amount of 2,000.00, a bar 20 times shorter.',
+  reviewCalendar:
+    'A month as a grid of days with one day circled as the review date and a note beside it: change a rule only on this day. Made up.',
+  sizeSteps:
+    'A ladder of three steps, size 1, size 2 and size 3, each rung reached after a review in which the plan was kept. Made up.',
+  moneyOut:
+    'A jar of coins with one coin sliding out to a small separate box, with the made-up sums 120.00 gain, 30.00 out and 90.00 stays.',
+  peekPlatformCheck:
+    'The lesson’s four topics as a numbered path: check the place, lock the account, a tiny test, keep records.',
+  loginLocked:
+    'A phone with a crossed-out message bubble beside a locked door: the login code went to an old phone, so the door stays shut. Made up.',
+  placeChecklist:
+    'A short checklist of three checks that cost no money: licensed where you live, fees easy to find, and how the place handled trouble, each with a tick box.',
+  lockCodes:
+    'A password and a code on a phone open a lock, with a sheet of recovery codes kept on paper, offline, beside it.',
+  microTest:
+    'A small coin beside a fee slip and a dashed stop line: the three things a tiny test order shows, the fee line, the fill and a stop that waits and can be cancelled. Made up.',
+  testFeeBars:
+    'The made-up sums of a 10.00 USDT buy and sell at 0.1% each way: a fee of 0.01 on the buy, 0.01 on the sell, 0.02 in all, which is 0.2% of 10.00, written out, with the note that a real place’s rates are its own.',
+  wayIn:
+    'Four ways in when one fails, as four icons: another device, recovery codes on paper, the support route and a phone hotspot.',
+  recordsSheet:
+    'A record sheet with five columns headed Date, Coin, Amount, Price and Fee, and two empty rows to fill in.',
+  neverGoLive: 'Two signposts, not yet and never, under the line both are fine answers.',
   batchBars:
     'Twenty-five narrow bars of made-up trade results in R, in order: nine wins up, six of plus 2.0 R and three of plus 1.5 R, and 16 losses of minus 1.0 R down, with a running total line that falls to minus 3.0 R after trades 6 and 20 and ends at plus 0.5 R. Rounded, fees in.',
   cancelRule:
@@ -26098,6 +26180,1009 @@ const lessonSteadyHands: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 91 (chapter 26, 2026-12-22): practice money, real money ───────────
+// Fact-checked text: note 317 (draft v2), outline note 284, reconciled in note 349 (C1, C3, C4, C21, C34, O2, O7): the hook has no
+// real-money amount (Zoe moves to "a real account", the same coin and rules); the help sentence is cut from the close (Lesson 90 owns
+// it); the one honest line stays at the close (teaser). Callbacks checked against the BUILT text, not the draft: Lesson 1 (a profit on
+// screen is only on paper until you close), Lesson 13 (a waiting order fills all at once, no partial fills), Lesson 14 (a market order
+// fills in full at the best price, no depth), Lesson 20 (up to 10x; no insurance fund, a liquidation closes at the bankruptcy price; the
+// mark price), Lesson 21 (a stop sells at the live bid), Lesson 26 (fees 0.1% each way on spot, 0.02% maker and 0.055% taker on a
+// perpetual, funding at Bybit's real rate), Lesson 81 (practice results do not carry over one to one; "practice trading is also called
+// paper trading"), Lesson 86 (copy your numbers before Reset account; the forward test checks rules, not real fills or real stakes),
+// Lesson 87 (loss aversion: a tendency, later papers dispute how big it is: the draft's "real stakes are mixed" is NOT built, so it is
+// not said). The draft's "Lessons 86 and 90: one to one" is Lesson 81 in the built text. Bitcoin closes re-fetched from Bybit v5 kline
+// (BTCUSDT spot, daily, UTC) on 2026-12-22: 2 Dec 58,934.20, 3 Dec 52,851.10, 4 Dec 45,490.80, 5 Dec 43,081.30, 6 Dec 46,434.10,
+// 7 Dec 47,426.60, 8 Dec 47,328.60; 3 Dec low 50,848.00. Sums: 58,934.20 − 43,081.30 = 15,852.90; ÷ 58,934.20 = 0.268993 (0.2690);
+// × 100 = 26.9%; 500.00 × 0.2690 = 134.50 (exact 134.4966). 420.00 of 10,000.00 = 4.2%. The app has no backtest, no strategy tester
+// and no alert; Reset account brings back the 10,000 USDT start (`STARTING_BALANCE`) and clears the journal and history.
+// Practice tour pending (`read-the-fill` does not exist): no practice card, no button.
+
+// Bybit v5 kline, BTCUSDT spot, daily, UTC; 15 November to 8 December 2026 is 24 candles
+const BTC_DEC_FALL_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-12-08',
+  bars: 24,
+  markers: [
+    { date: '2026-12-02', text: '58,934.20, made-up buy', position: 'above' },
+    { date: '2026-12-05', text: '43,081.30', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 15 November to 8 December 2026, with the 2 December close of 58,934.20 marked as a made-up buy and the 5 December close of 43,081.30.',
+  fallback: 'btcFallBars',
+};
+
+const BTC_DEC_PLAN_2026: ChartScene = {
+  ...BTC_DEC_FALL_2026,
+  // The 4 and 5 December labels would sit one candle apart once the chart plays on: only 4 December, the day the plan answers on
+  markers: [
+    { date: '2026-12-02', text: '58,934.20, made-up buy', position: 'above' },
+    { date: '2026-12-04', text: '45,490.80', position: 'below' },
+  ],
+  freezeAt: '2026-12-04',
+  planLine: { price: 52_000, label: 'close line, made-up plan' },
+  label:
+    'Bitcoin spot daily candles from 15 November to 4 December 2026 under a dashed close line at 52,000, with the 2 December close of 58,934.20 marked as a made-up buy and the 4 December close of 45,490.80; once answered, on to 8 December.',
+};
+
+const lessonPracticeVsReal: Lesson = {
+  id: 'lesson-practice-vs-real',
+  number: 91,
+  title: 'Practice money, real money',
+  stage: 'Before real money',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Eleven green weeks',
+      art: 'twoRooms',
+      presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
+      text: 'Zoe’s practice account has been green for eleven weeks. Then she moves to a real account, with the same coin and the same rules. In week one she closes every trade at the first small gain, and she breaks her own plan twice. The rules did not change. What did? (A made-up story, not advice.)',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekPracticeLive',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      preview: [
+        'What practice money is, and what it copies from a real market',
+        'What our practice market leaves out, as a recap',
+        'Why the same loss can weigh more when the money is real',
+        'What a paper result can and cannot tell you',
+      ],
+    },
+    {
+      title: 'Practice money, plainly',
+      art: 'buySell',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: '[[Paper trading|paper-trading]] is the practice trading you do here: simulated money at real market prices. You start with 10,000 USDT, and the prices follow Bybit’s live feed. Nothing real moves, and no order leaves this app. From Lesson 1: a profit on screen is not yours until you close the position. So the prices are real, and the money is not.',
+    },
+    {
+      title: 'What is real here?',
+      quiz: {
+        question: 'Which part of our practice account is real?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        options: [
+          'Every fill matches a real exchange exactly, whatever the size',
+          'The prices are real and the money is simulated',
+          'No fee is charged on any practice trade or position',
+          'Your practice orders move the price for other traders',
+        ],
+        correct: 1,
+        explain:
+          'The prices come from Bybit’s live feed, and the money is simulated. A small order fills near a real exchange, but the next cards show where the two differ. Fees are charged (Lesson 26). And a practice order never reaches a real market, so it cannot move the price.',
+      },
+    },
+    {
+      title: 'What stays the same',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Some things are copied closely. Fees are charged: 0.1% each way on spot (Lesson 26). A perpetual held at a funding time pays or receives Bybit’s real rate (Lesson 26). A position can be liquidated when its price reaches the liquidation price (Lesson 20). Another exchange may charge other rates, so check your own.',
+    },
+    {
+      title: 'What practice leaves out',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'Practice is simpler than real trading, and each simplification can make a result look kinder. A big order gets one price (Lesson 14). A waiting order fills all at once when the last price reaches it, with no line of orders ahead (Lesson 13). A liquidation closes at the bankruptcy price with no insurance fund (Lesson 20). Reset account brings back 10,000 USDT and clears your journal and history: copy your numbers first (Lesson 86).',
+    },
+    {
+      title: 'Match: practice and real',
+      quiz: {
+        format: 'match',
+        question: 'Match each rule of our practice market with what can differ on a real exchange.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        pairs: [
+          {
+            term: 'A market order fills in full at the best price',
+            meaning: 'A real big order can use several prices (Lesson 14)',
+          },
+          {
+            term: 'A limit order fills when the last price reaches it',
+            meaning: 'On a real exchange, orders ahead of yours can fill first',
+          },
+          {
+            term: 'A liquidation settles at the bankruptcy price',
+            meaning: 'A real one goes through the order book, with an insurance fund behind it',
+          },
+          { term: 'Reset account', meaning: 'A real account has no reset button' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Each practice rule is a simplification, so a result on paper can look kinder than a real one. Nothing on this card says a real exchange is worse; it says the two differ. And copy your numbers before a reset (Lesson 86).',
+      },
+    },
+    {
+      title: 'The same fall, real prices',
+      chart: BTC_DEC_FALL_2026,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Here is a real fall. Bitcoin closed at 58,934.20 on 2 December 2026, then at 52,851.10, 45,490.80 and 43,081.30 on the three days after (daily closes, UTC). Our made-up buyer put in 500.00 USDT at the 2 December close. The prices are real, the buyer is made up, and a daily close is one price of the day, not a fill anyone got.',
+    },
+    {
+      title: 'Math: paper or real, the same sum',
+      chart: BTC_DEC_FALL_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'The made-up 500.00 buy from 2 December, read at the 5 December close. Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Price fall', sum: '58,934.20 − 43,081.30 = 15,852.90' },
+          { label: 'Share of the start', sum: '15,852.90 ÷ 58,934.20 ≈ 0.2690' },
+          { label: 'As a percent', sum: '0.2690 × 100 = 26.9%' },
+          { label: 'On 500.00', sum: '500.00 × 0.2690 = 134.50' },
+        ],
+        answer:
+          'About **27%**, or **134.50 USDT** on the 500.00, before fees. The sum does not know whether the money is real.',
+      },
+    },
+    {
+      title: 'The same sum, a heavier room',
+      art: 'twoRooms',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'The sum is the same on paper and for real. Lesson 87 said a loss tends to weigh more than an equal gain, and that later studies dispute how big the effect is. So the same number may weigh more with real money for some people: a pattern, not a diagnosis.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as practising a speech in an empty room: same words, different room. Where it stops matching: not everyone is shaken by a crowd or real money.',
+      },
+    },
+    {
+      title: 'Pick three: what paper tells you well',
+      quiz: {
+        format: 'pick',
+        question: 'What can a paper month tell you well? Pick three.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        tiles: [
+          { label: 'Whether you followed your own plan', icon: 'calendar', right: true },
+          { label: 'How you will feel when real money falls', icon: 'calm', right: false },
+          { label: 'Whether your size matched your loss rule', icon: 'pie', right: true },
+          { label: 'How a big order fills on a real exchange', icon: 'coins', right: false },
+          { label: 'How our order forms work', icon: 'gear', right: true },
+          {
+            label: 'Whether you will hold through a fall like this one',
+            icon: 'lightning',
+            right: false,
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Following your plan, sizing from your loss rule (Lesson 17) and knowing the order forms are all things you do, and paper money shows them honestly. The other three depend on real stakes or a real order book, which paper leaves out (Lessons 14, 81 and 86).',
+      },
+    },
+    {
+      title: 'A result is not a forecast',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'A paper result is not a forecast: it says the plan was kept that month, and nothing about the next one. A real place may also put you in another fee tier, so its fees can differ from ours. Paper results do not carry over one to one (Lesson 81). So before any real step, ask what the paper log could not show, and write the answer down.',
+    },
+    {
+      title: 'What can you say?',
+      quiz: {
+        question:
+          'A paper trader earned 4.2% in a quiet month (made up; 420.00 on 10,000.00). What can she say?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        options: [
+          'She is ready for real money, since the month was green',
+          'Her strategy works, because it earned 4.2% in one month',
+          'Her plan did well that month, and that is all it shows',
+          'Next month will be about as quiet as this one',
+        ],
+        correct: 2,
+        explain:
+          'One quiet month shows what happened in that month. It does not say the plan holds in a stormy month, and it cannot say how real money would feel. “Ready” and “works” are claims a single month cannot carry, and a quiet month says nothing about the next one.',
+      },
+    },
+  ],
+  // Your call, after the last card
+  moment: {
+    format: 'buy-sell',
+    plan: 'A made-up buyer put 500.00 USDT into Bitcoin at the 2 December close, 58,934.20. The plan, written while calm, says: sell after a daily close under 52,000.00. That is a close line, not a stop order. The chart is frozen on 4 December: the day closed at 45,490.80.',
+    question: 'What does the plan say to do?',
+    presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+    options: ['Buy', 'Sell'],
+    correct: 1,
+    explain:
+      'The plan says to sell after a daily close under 52,000.00, and 4 December closed at 45,490.80. The plan answers, not a guess about the next day. A stop order (Lesson 21) at 52,000.00 would have fired on 3 December, when the low was 50,848.00, though that day closed at 52,851.10. A close line and a stop order are two plans, so write which one you mean. A made-up plan, not advice.',
+    chart: BTC_DEC_PLAN_2026,
+  },
+  checks: [],
+  notePrompt:
+    'In the Journal tab, type one line: which practice habit might be hardest to keep if the money were real? No habit in mind yet? Write the line for your next trade.',
+  canDo: [
+    { text: 'say what paper trading copies from a real market, and what it leaves out' },
+    { text: 'say why the same loss may weigh more when the money is real' },
+    { text: 'say what a paper result can and cannot show' },
+  ],
+  recap: {
+    title: 'Practice money, real money',
+    points: [
+      { text: 'Paper money follows real prices but moves nothing real.' },
+      {
+        text: 'Our practice market leaves out depth (Lesson 14), partial fills (Lesson 13), an insurance fund (Lesson 20) and a line of orders ahead of yours (said here).',
+      },
+      {
+        text: 'The same fall is the same sum, and for some people a heavier one when the money is real.',
+      },
+      { text: 'A paper result says your plan was kept, not what a real result will be.' },
+    ],
+    highlight: {
+      text: 'You can now say what practice money copies, what it leaves out and what a paper result can show. This course teaches practice: it gives no advice and no price targets, and it never asks you to use real money. Check your own country’s rules before any real step. Next up: Lesson 92, “A fair check of your practice log”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 92 (chapter 26, 2026-12-22): a fair check of your practice log ────
+// Fact-checked text: note 318 (draft v2), outline note 284, reconciled in note 349 (C1, C3, C9, C10, O5, section 7): the match recap
+// (card 8) is cut; the help sentence is cut from the tolerance card; "go, not yet or never" is "yes, not yet or never"; the title is
+// "A fair check of your practice log"; the highlight carries no "one to one" line (Lesson 81 owns it). Callbacks checked against the BUILT
+// text, not the draft: Lesson 19 (daily range), Lesson 24 (average of daily ranges; a wilder coin gets a farther stop and a smaller size),
+// Lesson 22 ("A 1 to 2 plan must win more often than it loses"), Lesson 25 ("Our app will not stop you: the brake is your rule"),
+// Lesson 27 (risk tolerance is how big a swing you can sit through and still follow your plan), Lesson 28 ("A loss that followed the plan
+// is a trade done right"), Lesson 79 (the app keeps the newest 200 journal lines and 100 closed trades), Lesson 80 (the plan check: five
+// yes-or-no answers; Export My Data), Lesson 81 (win rate, the Win Rate box, expectancy), Lesson 82 (sample size, the coin-flip model,
+// drawdown as the fall from the highest point to the next low), Lesson 90 (staying steady), Lesson 91 (paper can hide the weight of real
+// money). Bitcoin re-fetched from Bybit v5 kline (BTCUSDT spot, daily, UTC) on 2026-12-22, closed days to 20 Dec: 5 Jul to 18 Aug is 45
+// candles, an average (high − low) ÷ close of 2.249% (2.25), closes 63,642.50 to 64,726.00 = +1.7%; 20 Nov to 20 Dec is 31 candles, 6.559%
+// (6.56), 58,951.60 to 46,444.30 = −21.2%; the highest close of the 184 days from 20 Jun is 86,616.30 (21 Sep), the lowest 43,081.30
+// (5 Dec): 43,535.00, ÷ 86,616.30 = 0.5026, 50.3%; 43,081.30 × 2 = 86,162.60; 20 Dec close 46,444.30 is 46.4% under the peak. Sums: six or
+// more wins in eight for a fair flipper is (28 + 8 + 1) ÷ 256 = 37 ÷ 256 = 0.1445; 9 × 32.00 = 288.00, 15 × 10.00 = 150.00, net 138.00,
+// 138.00 ÷ 24 = 5.75 = 12.00 − 6.25; the six months of Lena and of Zoe both add to 6.0 (Zoe's running total peaks at 10.0 and dips to 4.0).
+// The one search item ("no study fixes a number of weeks") stays the hedged "We know of no study or rule". The app has no backtest, no
+// expectancy, no drawdown and no alert. Practice tour pending (`count-your-trades` does not exist): no practice card, no button.
+
+// Bybit v5 kline, BTCUSDT spot, daily, UTC; 4 July to 20 December 2026 is 170 candles
+const BTC_SIX_MONTHS_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-12-20',
+  bars: 170,
+  markers: [
+    { date: '2026-07-05', text: 'quiet: 2.25% a day', position: 'above' },
+    { date: '2026-11-20', text: 'fast: 6.56% a day', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 4 July to 20 December 2026. A marker on 5 July says quiet: 2.25% a day, and one on 20 November says fast: 6.56% a day.',
+  fallback: 'twoStretchBars',
+};
+
+// Bybit v5 kline, BTCUSDT spot, daily, UTC; 20 June to 20 December 2026 is 184 candles
+const BTC_DRAWDOWN_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-12-20',
+  bars: 184,
+  markers: [
+    { date: '2026-09-21', text: 'peak 86,616.30', position: 'above' },
+    { date: '2026-12-05', text: 'low 43,081.30', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 20 June to 20 December 2026. A marker on 21 September says peak 86,616.30, and one on 5 December says low 43,081.30.',
+  fallback: 'halfFallBars',
+};
+
+const lessonReadyCheck: Lesson = {
+  id: 'lesson-ready-check',
+  number: 92,
+  title: 'A fair check of your practice log',
+  stage: 'Before real money',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Same total, two shapes',
+      art: 'monthBars',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Lena and Zoe each keep a practice account for six months. Each ends up with 6.0 points, the six monthly results in percent added (made up). Lena’s worst month was a loss of 0.5. Zoe’s worst was a loss of 6.0. A friend says, “Same total, so both are ready.” Is the total enough to say that? Hold the question.',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekReadyCheck',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What the weeks held, not how many',
+        'How many trades before a reading counts',
+        'Rate, size and worst run, read together',
+        'Write your tests, a decision and a date',
+      ],
+    },
+    {
+      title: 'Time is not the test',
+      chart: BTC_SIX_MONTHS_2026,
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'You may hear that some number of weeks of practice is enough. We know of no study or rule that sets one. What counts is what the weeks held. Bitcoin, from 5 Jul to 18 Aug: an average daily range of 2.25% (Lessons 19 and 24), and a move of +1.7%. From 20 Nov to 20 Dec: 6.56% a day, and −21.2%. One coin, measured by us. A log from the quiet stretch never met the fast one.',
+    },
+    {
+      title: 'What does a quiet log show?',
+      quiz: {
+        question:
+          'Sam’s practice log covers only the quiet 45 days of that stretch, and every trade closed with a gain (made up). What is fair to say?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'His plan works in any market, quiet or fast, as the log shows',
+          'His trades paid on quiet days; fast days are untested',
+          'Luck was involved for sure, so the log means nothing',
+          'He is ready, because every single trade paid',
+        ],
+        correct: 1,
+        explain:
+          'The log holds one kind of day. It shows his trades paid there. A fast stretch asks for a wider stop and a smaller size (Lesson 24), and his log never tested that. Luck may have played a part, but we cannot say that for sure either. Being ready is a decision he makes against tests he wrote, not something a log announces.',
+      },
+    },
+    {
+      title: 'Enough trades',
+      art: 'sampleDots',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A [[readiness check|readiness-check]] is a short list of tests you write yourself, with a review date written last. Test one is a trade count, written before you look at results (Lesson 82). This course gives no count, because none settles it. Pick one big enough that a quiet and a fast stretch both fit.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a pilot’s list before take-off, written on a calm day. Where it stops matching: no one inspects yours, so you do.',
+      },
+    },
+    {
+      title: 'What can six of eight say?',
+      quiz: {
+        question:
+          'In a quiet two weeks Zoe closes 8 paper trades and wins 6 (made up). What can she say?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        options: [
+          'She has real skill, and these eight trades prove it',
+          'It was only luck, and these eight trades prove it',
+          'Eight trades are too few to tell skill from luck',
+          'Her plan is broken, since two trades were lost',
+        ],
+        correct: 2,
+        explain:
+          'In the coin-flip model of Lesson 82, a fair flipper gets 6 or more wins in 8 about 14 times in 100 (37 of 256 lists). So the result fits luck and it fits skill. It is a model, not the market. Eight trades cannot choose between them, and nothing says the plan is broken.',
+      },
+    },
+    {
+      title: 'Math: under half wins, still pays',
+      art: 'winLossBlocks',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Ana’s 24 closed trades, made up, after fees. She won 9, adding to 288.00: an average win of 32.00. She lost 15, adding to 150.00: an average loss of 10.00. Her net is 288.00 − 150.00 = 138.00. It is Lesson 81’s sum on a new list. Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Share of wins', sum: '9 ÷ 24 = 0.375' },
+          { label: 'Share of losses', sum: '15 ÷ 24 = 0.625' },
+          { label: 'Win part', sum: '0.375 × 32.00 = 12.00' },
+          { label: 'Loss part', sum: '0.625 × 10.00 = 6.25' },
+          { label: 'Take away', sum: '12.00 − 6.25 = 5.75' },
+          { label: 'Check by net', sum: '138.00 ÷ 24 = 5.75' },
+        ],
+        answer:
+          'Ana won **37.5%** of her trades, and her average trade paid **5.75**. Wins bigger than losses can pay with under half wins (Lesson 22 compared reward against risk). It is still 24 trades: a small lean, not a promise.',
+      },
+    },
+    {
+      title: 'Math: the worst stretch, real',
+      chart: BTC_DRAWDOWN_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 82: a drawdown is the fall from the highest value so far to the next low. A total can hide it: Zoe’s six months peaked at 10.0 and dipped to 4.0 before ending at 6.0, so the total alone was not enough to call her ready. Bitcoin’s own six months, closes only: 86,616.30 on 21 Sep, the highest, and 43,081.30 on 5 Dec, the lowest. Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Fall', sum: '86,616.30 − 43,081.30 = 43,535.00' },
+          { label: 'Share of the peak', sum: '43,535.00 ÷ 86,616.30 ≈ 0.5026' },
+          { label: 'As a percent', sum: '0.5026 × 100 ≈ 50.3%' },
+          { label: 'Double the low', sum: '43,081.30 × 2 = 86,162.60' },
+        ],
+        answer:
+          'Bitcoin fell about **half**. To get back it needed a little more than double: twice the low is 86,162.60, a bit under the old peak. On 20 Dec it was still **46.4%** under that peak. This is a coin you hold, not an account: your size and your stops (Lesson 17) set your own fall.',
+      },
+    },
+    {
+      title: 'How you acted',
+      art: 'journalPattern',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'In your worst stretch, did you keep your plan? Read your own Journal lines (Lesson 28) and count the yes-or-no answers of the plan check (Lesson 80). A loss that followed the plan is a trade done right (Lesson 28). The app counts none of this for you. The limits for a bad week are your own rule (Lesson 25). Staying with a plan when it hurts is Lesson 90’s.',
+    },
+    {
+      title: 'Pick three: signs of a fair check',
+      quiz: {
+        format: 'pick',
+        question:
+          'Zoe looks back over her paper log before she decides anything. Which three are signs of a fair check? Pick three.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        tiles: [
+          { label: 'Most Journal lines show the plan kept', icon: 'note', right: true },
+          { label: 'One big profit week', icon: 'coins', right: false },
+          { label: 'The log includes a bad stretch', icon: 'cloud', right: true },
+          { label: 'A streak of five wins', icon: 'lightning', right: false },
+          { label: 'The loss she accepts was written before each trade', icon: 'pin', right: true },
+          { label: 'Having read many charts', icon: 'eye', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A fair check looks at what you did, in a stretch that tested you, against rules you wrote first. A big week and a streak are results, and a short list of results can come from luck (Lesson 82). Reading many charts is not a test of how you act. Even a fair check shows a paper result.',
+      },
+    },
+    {
+      title: 'If your account fell',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 27: your risk tolerance is how big a swing you can sit through and still follow your plan. Paper can hide it, because the money is not yours (Lesson 91). So write the question down: if my account fell by this much, what would I do? No one can confirm your answer, this course included.',
+    },
+    {
+      title: 'Order: a readiness review',
+      quiz: {
+        format: 'order',
+        question: 'Put a readiness review in order, from the first step to the last.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        steps: [
+          'Write your tests and a trade count',
+          'Count the closed trades in the period',
+          'Read rate, size and worst stretch against your tests',
+          'Write the decision: yes, not yet or never',
+          'Write the next review date',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The tests come first, because tests written after you see the results bend toward them (a kind of hindsight, Lesson 15). Then you count the trades, and read the three measures against your tests. Only then do you write the decision, and a date to look again. The date comes last because it follows the decision: a not yet wants a near one. The app keeps only your newest 200 journal lines and 100 closed trades (Lesson 79), so copy the numbers out before they drop (Lesson 80).',
+      },
+    },
+  ],
+  // Your call, after the last card
+  moment: {
+    context:
+      'Lena has closed 18 paper trades in two quiet weeks, up 9.3% in all (made up). A friend says, “You are ready.” Her written tests asked for more trades and a stretch that was not quiet.',
+    question: 'What does Lena do?',
+    presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Treat the check as passed, because her friend says she is ready',
+      'Say eighteen quiet trades cannot settle it, and set a review date',
+      'Decide her friend is wrong about everything and stop trading for good',
+    ],
+    correct: 1,
+    explain:
+      'Her own tests are not met yet, and eighteen trades in one kind of market are too few to settle it (Lesson 82). The decision stays hers, and not yet is a fine answer; so is never. Her friend may mean well, but no one else can confirm it for her. Stopping drops the log that would tell her more. And paper results do not carry over one to one (Lesson 81).',
+  },
+  checks: [],
+  notePrompt:
+    'In the Journal tab, type one line: how many closed trades you have, and how many you will wait for before you decide. Closed P&L lists your closes. No closed trades yet? Write the count you will wait for.',
+  canDo: [
+    { text: 'say why weeks alone do not show you are ready, and what the weeks held does' },
+    {
+      text: 'read win rate, size and your worst stretch together, and say when a list is too short',
+    },
+    { text: 'write your tests, a decision and a review date down' },
+  ],
+  recap: {
+    title: 'A fair check of your practice log',
+    points: [
+      { text: 'Weeks and totals alone are not the test, as Lena and Zoe show. What they held is.' },
+      { text: 'A reading needs enough trades, a count you write first.' },
+      { text: 'Read win rate, size and your worst stretch together.' },
+      { text: 'Write the decision, then the review date. The decision is yours.' },
+    ],
+    highlight: {
+      text: 'You can now judge a practice log fairly and write down a decision with a date to review it. Next up: Lesson 93, “Money rules, written first”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 93 (chapter 26, 2026-12-22): money rules, written first ──────────
+// Fact-checked text: note 319 (draft v2), outline note 284, reconciled in note 349 (C1, C3, C4, C14, C18, C24, C32, C36, O4, O7,
+// section 7): the title is "Money rules, written first" and nothing is called live; `scale-rule` is `size-step`; the card on risk
+// capital opens "From Lesson 7 and Lesson 29:" and keeps the one help sentence (Lesson 90's wording); the regulator sentence is cut
+// (a dated legal line, not in C4's list) for "you can lose all you put in"; the review card points to Lesson 82's monthly count; the
+// money-out card keeps the quarter in the math only; the close drops "paper results do not carry over one to one" (Lesson 81 owns it)
+// and keeps one country's-rules line. Callbacks checked against the BUILT text, not the draft: Lesson 7 (keep in the purse only what
+// you can afford to lose), Lesson 8 (a network fee: "whatever the amount"), Lesson 10 ("Selling or swapping may be taxed"), Lesson 15
+// (a loss and the gain to repair it are not the same size), Lesson 17 (size is the loss you accept divided by the stop distance),
+// Lesson 21 (stop-loss), Lesson 23 (the ceiling), Lesson 25 (2% a day and 4% a week, "Our app will not stop you: the brake is your
+// rule"), Lesson 26 (the 0.1% spot fee), Lesson 27 ("The dollars change, the percent does not", "The goal does not set your risk"),
+// Lesson 28 (the plan and the five-question checklist, the Journal tab), Lesson 29 (how much you can afford to lose is yours), Lesson
+// 82 (the monthly count), Lesson 87 (bet bigger to get even), Lesson 88 ("A win feels like skill"), Lesson 90 (the if-then line and
+// the help sentence). Sums (all made up, re-run 2026-12-22 with exact decimals): 10,000.00 × 0.01 = 100.00, ÷ 0.04 = 2,500.00;
+// 750.00 × 0.01 = 7.50, ÷ 0.04 = 187.50; 2,500.00 ÷ 187.50 = 13.33 (about 13 times); 1.00 ÷ 100.00 = 0.01 = 1%; 1.00 ÷ 2,000.00 =
+// 0.0005 = 0.05%, 20 times; 1.00 ÷ 50.00 = 2%, 1.00 ÷ 500.00 = 0.2%; 120.00 × 0.25 = 30.00, 90.00 stays; a 0.1% fee each way is 4.9%
+// of the risk at a 4% stop in both accounts (0.001 × 187.50 + 0.001 × 180.00 = 0.3675 ÷ 7.50). The app has no withdrawal, no loss-limit
+// lock, no alert and no review or size-step tool: none is claimed. Practice tour pending: `live-size-practice` (none exists in
+// `tours.ts`): no practice card and no button.
+
+const lessonMoneyRules: Lesson = {
+  id: 'lesson-money-rules',
+  number: 93,
+  title: 'Money rules, written first',
+  stage: 'Before real money',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'The same rule, a smaller account',
+      art: 'twoSizes',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'Lena’s practice account holds 10,000.00 USDT, and her rule risks 1% a trade: 100.00. She wonders what the same rule would feel like on a much smaller account of 750.00, where 1% is 7.50 (both made up). The rule has not changed, only the money behind it. Which one is easier to stay calm through when a trade goes wrong?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekMoneyRules',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      preview: [
+        'What money you can afford to lose means, and what it does not',
+        'How the same percent rule works in a smaller account',
+        'Why review dates, size steps and money out are written first',
+        'Why every rule needs its reason beside it',
+      ],
+    },
+    {
+      title: 'Money you can afford to lose',
+      art: 'riskEnvelope',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 7 and Lesson 29: [[risk capital|risk-capital]] is money whose loss would not touch your rent, food, bills or debts, or keep you awake. You can lose all you put in. If trading or money is weighing on you, talk to someone you trust or a local money-advice service.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a hobby envelope: when empty, the hobby pauses and the rent is paid. Where it stops matching: an envelope cannot lose a fifth in a day.',
+      },
+    },
+    {
+      title: 'Which is risk capital?',
+      quiz: {
+        question: 'Which of these is risk capital, in the sense of the last card?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        options: [
+          'Next month’s rent, which you hope to grow',
+          'Money whose loss would not touch a bill',
+          'A loan, to “double it”',
+          'Money set aside for a planned bill',
+        ],
+        correct: 1,
+        explain:
+          'Risk capital is money whose loss would not touch the things you must pay for, or your sleep. Rent you hope to grow, a loan and a planned bill all have a job to do, so a loss would hurt something. No amount is right for everyone: the test is what a loss would touch, not a number.',
+      },
+    },
+    {
+      title: 'Math: one rule, two sizes',
+      art: 'sizeFromRisk',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      text: 'From Lesson 17, size is the loss you accept divided by the stop distance. From Lesson 27, the rule stays at any size. Made up: a 4% stop, a 1% rule, two accounts. Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Practice risk', sum: '10,000.00 × 0.01 = 100.00' },
+          { label: 'Practice size, 4% stop', sum: '100.00 ÷ 0.04 = 2,500.00' },
+          { label: 'Small account risk', sum: '750.00 × 0.01 = 7.50' },
+          { label: 'Small account size', sum: '7.50 ÷ 0.04 = 187.50' },
+        ],
+        answer:
+          '**The same 1% rule and the same 4% stop give a size of 187.50 instead of 2,500.00, about 13 times smaller.** The rule stays the same; how the money feels changes. The question is whether you could watch the account fall and still follow your plan. Made up, not advice.',
+      },
+    },
+    {
+      title: 'Math: a flat cost hurts small',
+      art: 'flatCostBars',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A percent fee takes the same share at any size (Lesson 27: the dollars change, the percent does not). A flat cost does not. A network fee does not depend on the amount you send (Lesson 8). Made up: a flat fee of 1.00 to send money out, on a small amount and on a large one. A real exchange’s fees and minimums are its own: check yours.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Small amount, share', sum: '1.00 ÷ 100.00 = 0.01' },
+          { label: 'Small, as a percent', sum: '0.01 × 100 = 1%' },
+          { label: 'Large amount, share', sum: '1.00 ÷ 2,000.00 = 0.0005' },
+          { label: 'Large, as a percent', sum: '0.0005 × 100 = 0.05%' },
+        ],
+        answer:
+          '**The same flat 1.00 is 1% of the small amount and 0.05% of the large one: 20 times the share.** A percent fee, like the 0.1% trade fee of Lesson 26, takes the same share at any size.',
+      },
+    },
+    {
+      title: 'Which share is bigger?',
+      quiz: {
+        question:
+          'A made-up exchange charges a flat 1.00 to send money out. Zoe sends 50.00, then 500.00. What share does the fee take?',
+        presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+        options: [
+          '1.00 each time, so the same share',
+          '0.1% each time',
+          '2% of 50.00, 0.2% of 500.00',
+          '20% of 50.00, 2% of 500.00',
+        ],
+        correct: 2,
+        explain:
+          '1.00 ÷ 50.00 = 0.02, which is 2%, and 1.00 ÷ 500.00 = 0.002, which is 0.2%. A flat fee is the same in dollars, so its share falls as the amount grows. The 0.1% is the trade fee of Lesson 26, a percent, so it does not move. The 20% and 2% move a decimal.',
+      },
+    },
+    {
+      title: 'Review dates, written first',
+      art: 'reviewCalendar',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Decide when your rules may change before a bad day makes you want to. A dated review, as in Lesson 82’s monthly count, is an if-then line from Lesson 90: if I want to change a rule, I wait for the review. Lesson 25’s day and week limits are the same kind of line. Write each rule with its reason beside it, so you can read the reason when you want to break the rule.',
+    },
+    {
+      title: 'Growing the size',
+      art: 'sizeSteps',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'A [[size step|size-step]] is a written step for when size may grow. For example: one step up after two reviews in which the plan was kept (an example, not advice). A win or a loss on its own never moves it: only a written review does. Lesson 88 showed a win can feel like skill, and Lesson 87 showed a loss can push size up.',
+    },
+    {
+      title: 'Money out, decided early',
+      art: 'moneyOut',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A money-out rule is decided before the gain exists. The share is yours: the sums below use a made-up quarter of a made-up gain, not advice. Money taken out is no longer at risk in the account. Selling to take money out may be taxed (Lesson 10). This app has no withdrawals: practice money cannot leave it.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Take out a quarter', sum: '120.00 × 0.25 = 30.00' },
+          { label: 'What stays', sum: '120.00 − 30.00 = 90.00' },
+        ],
+        answer:
+          '**30.00 goes out and 90.00 stays.** The share is made up. The point is to decide before the gain exists.',
+      },
+    },
+    {
+      title: 'Pick three: what a written rule holds',
+      quiz: {
+        format: 'pick',
+        question: 'Which three belong in your written money rules? Pick three.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        tiles: [
+          { label: 'The most I risk on one trade', icon: 'pie', right: true },
+          { label: 'A price I expect', icon: 'eye', right: false },
+          { label: 'The date of my next review', icon: 'calendar', right: true },
+          { label: 'A coin I feel good about', icon: 'coins', right: false },
+          { label: 'The size step: when size may grow', icon: 'repeat', right: true },
+          { label: 'How much I want to make this month', icon: 'cloud', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A written rule holds what you control: the loss you accept (Lesson 17), the date you may change things and the step for size. A price you expect, a coin you like and a monthly wish are hopes. The goal does not set your risk (Lesson 27).',
+      },
+    },
+    {
+      title: 'Match: rule and reason',
+      quiz: {
+        format: 'match',
+        question: 'Match each rule to the reason that sits beside it.',
+        presenter: { who: 'tock', mood: 'smile', pose: 'stand' },
+        pairs: [
+          {
+            term: 'Risk 1% of the account a trade',
+            meaning: 'A bad run stays small enough to get through (Lessons 17 and 82)',
+          },
+          { term: 'A set review date', meaning: 'A rule changes on a set day, not on a bad one' },
+          { term: 'Size grows by one step', meaning: 'A lucky week cannot raise the size' },
+          {
+            term: 'The reason beside the rule',
+            meaning: 'You can read it when you want to break the rule',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Each rule is only as strong as its reason. Without the reason, a rule looks like a habit, and a habit is easy to drop on a bad day.',
+      },
+    },
+    {
+      title: 'Order: a first day',
+      quiz: {
+        format: 'order',
+        question: 'Put a first day in order, with your rules written already.',
+        presenter: { who: 'tick', mood: 'calm', pose: 'stand' },
+        steps: [
+          'Read your rules: your risk ceiling and today’s limits',
+          'Choose the stop and size the position from the loss you accept',
+          'Write the trade plan and run the checklist',
+          'Place the order with its stop',
+          'Write one journal line',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Your risk ceiling (Lesson 23) and the day’s limits (Lesson 25) come first, because they say whether you may trade at all. The stop and the size come next, from the loss you accept (Lesson 17), because the plan of Lesson 28 holds the size and its checklist asks if the size came from your loss. The plan and checklist come before any click, then the order goes in with its stop (Lesson 21), and the journal line closes the day.',
+      },
+    },
+  ],
+  // Your call, after the last card
+  moment: {
+    context:
+      'Lena, made up, wrote: “one step up after two reviews in which I kept the plan”. She has had one such review and three good weeks. A friend says she is clearly ready and should double her size.',
+    question: 'What does she do?',
+    presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+    options: [
+      'Keep the size until her second review',
+      'Step up now, because the weeks were good',
+      'Double the size and skip the review',
+      'Delete the rule, since it only slows her down',
+    ],
+    correct: 0,
+    explain:
+      'She wrote the rule when she was calm, and its date has not come. Three good weeks are a short run (Lesson 82), and they look like proof the way a lucky run does (Lesson 88). A rule changed on a good mood is no longer a rule. If the second review shows the plan was kept, the step is hers. An example, not advice.',
+  },
+  checks: [],
+  notePrompt:
+    'In the Journal tab, write your rules, each with its reason: the most I risk, my review date, my size step and my money-out share. No trade yet? Write them for your next trade.',
+  canDo: [
+    { text: 'say what risk capital is and what it is not' },
+    {
+      text: 'size a trade from a 1% rule in a smaller account, and tell a flat cost from a percent fee',
+    },
+    { text: 'write a review date, a size step and a money-out rule, each with its reason' },
+  ],
+  recap: {
+    title: 'Money rules, written first',
+    points: [
+      {
+        text: 'Risk capital is money whose loss would not touch your bills. No amount is right for everyone.',
+      },
+      {
+        text: 'The same percent rule works at any size. A flat cost hurts a small account more.',
+      },
+      { text: 'Write review dates, size steps and a money-out rule before the money is real.' },
+      { text: 'Put a reason beside each rule.' },
+    ],
+    highlight: {
+      text: 'You can now write money rules you could keep on a hard day. This course never asks you to fund an account or trade real money. Check your own country’s rules before any real step. Next up: Lesson 94, “Check the place before the trade”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 94 (chapter 26, 2026-12-22): check the place before the trade ─────
+// Fact-checked text: note 320 (draft v2), outline note 284, reconciled in note 349 (C1, C4, C7, C31, C36, O3, O7, section 7): the real
+// order is only an idea (card 7 says once that the course does not ask for one; the order quiz runs on a testnet; the summary, the
+// highlight and the third "You can now" line say what a tiny test order shows, not "run one"); the Export My Data sentence is one clause
+// pointing to Lesson 80 (C7); card 15 drops the "fills, fees, slippage and feelings differ" sentence (Lesson 81 owns it, Lesson 91 the
+// chapter on it); legal lines only where C4 lists them (cards 3, 12 and 15), each with its "not advice" line and no dated "Written" line.
+// Callbacks checked against the BUILT text, not the draft: Lesson 3 (FTX "stopped paying people out", November 2022), Lesson 10 (the four
+// checks: licensed, fees, two-step login, trouble; "check the address, network and fee"; "Selling or swapping may be taxed"; the hurry
+// trick: "Hurry stops you from checking", open the app or address yourself), Lesson 13 (cancel a waiting order: "it costs nothing"),
+// Lesson 14 (the price you saw, the price you got), Lesson 15 (a countdown, as in Lesson 10's hurry trick), Lesson 21 (a stop is not a
+// promise), Lesson 26 (0.1% a side on spot), Lesson 28 (the journal), Lesson 80 (Export My Data), Lesson 91 (paper and real), Lesson 95
+// ("One page, eight lines"). Lessons 7 and 8 do not teach a small test send, so card 5 teaches it in one clause and cites Lesson 10.
+// Sums re-run 2026-12-22: 10.00 × 0.001 = 0.01 twice, 0.01 + 0.01 = 0.02, 0.02 ÷ 10.00 = 0.002 = 0.2%. Facts re-checked: MiCA,
+// Regulation (EU) 2023/1114 Article 149: "shall apply from 30 December 2024" (EUR-Lex text fetched 2026-12-22; Titles III and IV from
+// 30 June 2024; a transitional end of 1 July 2026 stays off the card); IRS Notice 2014-21 (IRB 2014-16): "For federal tax purposes,
+// virtual currency is treated as property"; CISA, Require Multifactor Authentication: "two or more ways to verify a user's identity".
+// The app (`apps/client/src`): Close sits at the end of a position row (`OrderAccountManagementPanel`, "Close at market price"); Settings
+// has "E-mail me when an order fills" (only a pending limit or stop order that fills while you are away, off by default) and Export My
+// Data; there is no two-step login, no price alert and no withdrawal. Practice tour pending (none exists for a fee check: `find-the-fee`
+// is a stop on the map, not a practice-card tour): no practice card, no button. The picture of card 5 is new (`lockCodes`) rather than
+// `phraseCard` with a drawn row: that picture is Lesson 7's recovery phrase and its label would not match; `feesStack` and
+// `twoAccounts` show other numbers, so card 8 and card 15 have their own pictures.
+
+const lessonPlatformCheck: Lesson = {
+  id: 'lesson-platform-check',
+  number: 94,
+  title: 'Check the place before the trade',
+  stage: 'Before real money',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'The code went to the old phone',
+      art: 'loginLocked',
+      presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
+      text: 'Lena’s plan is ready: entry, stop and size, all written. On the morning she wants to act, the login code goes to a phone number she no longer uses. Support says to wait for a reply. Her coin keeps moving. The plan was fine. What she lacked was a way into her own account. What else should be checked before a first order? (A made-up story.)',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekPlatformCheck',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'Checks on a place that cost no money',
+        'How to lock an account and keep a way in',
+        'What a tiny test order shows, and what it costs',
+        'Which records to keep, and why tax rules differ',
+      ],
+    },
+    {
+      title: 'Checks that need no money',
+      art: 'placeChecklist',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 10, before you sign up: is the place licensed or registered where you live? Check it on the regulator’s own site, not on the place’s page. Are its fees easy to find? How has it handled trouble? FTX stopped paying people out in November 2022 (Lesson 3). Rules differ by country; in the EU the rulebook is called MiCA. Check your own country’s rules. General information, not legal advice.',
+    },
+    {
+      title: 'Which check costs nothing?',
+      quiz: {
+        question: 'Lena has not deposited anything yet. Which check costs her no money?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        options: [
+          'Placing a small test order at the real place to see the fee',
+          'Reading the fee table and licence before any deposit',
+          'Sending a small test withdrawal',
+          'Testing a stop with a real fill',
+        ],
+        correct: 1,
+        explain:
+          'Reading costs nothing and can be done first. A test order, a test withdrawal and a real fill all move real money and pay a fee, so they come later, if ever.',
+      },
+    },
+    {
+      title: 'Lock the account',
+      art: 'lockCodes',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 10: [[two-step login|two-step-login]] asks for a second proof after your password, so a stolen password alone fails (CISA: two or more ways to verify who you are). Many places give recovery codes when you switch it on: keep them on paper, offline. Not a wallet’s recovery phrase. Open the place from a bookmark, not a message. Before a first withdrawal, check the address and network (Lesson 10), then send a small test. Our app has no such login.',
+    },
+    {
+      title: 'Match: the threat and the guard',
+      quiz: {
+        format: 'match',
+        question: 'Match each threat to the guard that fits it.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        pairs: [
+          { term: 'A copied login page', meaning: 'Open the place from a bookmark' },
+          { term: 'A stolen password', meaning: 'Two-step login' },
+          { term: 'A lost phone', meaning: 'Recovery codes kept offline' },
+          { term: 'A wrong withdrawal address', meaning: 'A small test send first' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Each guard fits one threat. A second proof stops a stolen password, a bookmark stops a copied page, codes on paper get you back in without the phone, and a small test send costs little if the address or network is wrong.',
+      },
+    },
+    {
+      title: 'A tiny first order',
+      art: 'microTest',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'A [[micro-test|micro-test]] is a tiny order to watch a place: its fee line, the fill against the price shown (Lesson 14), and a stop that waits and can be cancelled (Lessons 13 and 21). This course does not ask you to place one. A testnet, a practice copy with fake money, shows the same kinds of lines.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a test drive: you watch the brakes. Where it stops matching: a real test costs a fee.',
+      },
+    },
+    {
+      title: 'Math: what a micro-test costs',
+      art: 'testFeeBars',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Made up: a 10.00 USDT buy, then a sell, at 0.1% each way, the spot rate of our practice market (Lesson 26). Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Fee on the buy', sum: '10.00 × 0.001 = 0.01' },
+          { label: 'Fee on the sell', sum: '10.00 × 0.001 = 0.01' },
+          { label: 'Both fees', sum: '0.01 + 0.01 = 0.02' },
+          { label: 'As a share', sum: '0.02 ÷ 10.00 = 0.002' },
+        ],
+        answer:
+          '**About 0.2% of the amount, if a place charges 0.1% each way and the price did not move.** A real place’s own rates, minimum size and rounding can change it: read yours. An example, not advice.',
+      },
+    },
+    {
+      title: 'Order: a first check',
+      quiz: {
+        format: 'order',
+        question:
+          'On a testnet or a practice account, put a first check in order, from reading to writing it down.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        steps: [
+          'Read the fee table and the smallest order size',
+          'Place a very small order (on a testnet)',
+          'Look at the fill price and the fee line',
+          'With what you now hold, place a stop far from the price and see it listed',
+          'Cancel the stop and write a journal line',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Read first, because it costs nothing. Then one small order shows the fee and the fill, and you look at what you got before adding to it. A stop needs something to protect, so it comes after the buy; far from the price, it tests the form without a fill. Cancelling a waiting order is free in our app (Lesson 13), and the journal line (Lesson 28) is your record. A testnet needs its own sign-up, and its fees may differ.',
+      },
+    },
+    {
+      title: 'What does a stop test show?',
+      quiz: {
+        question:
+          'Zoe places a stop far from the price, sees it listed, and cancels it. What did the test show?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        options: [
+          'That it will fill at her price in a fast fall, every time',
+          'What the next price will be',
+          'That the place accepts it, lists it and cancels it',
+          'Nothing; the test was a waste',
+        ],
+        correct: 2,
+        explain:
+          'She saw the order is accepted, listed and cancelled, which a help page cannot show. It says nothing about a fast fall, because a stop is not a promised price (Lesson 21), and it says nothing about the next price.',
+      },
+    },
+    {
+      title: 'When you cannot get in',
+      art: 'wayIn',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'A phone fails, a site goes down, a message never comes. Sometimes the place itself fails: FTX stopped paying people out (Lesson 3). Know a second way in: another device, recovery codes on paper, the support route, a second connection such as a phone hotspot. In our app, Close sits at the end of each position row, and Settings can e-mail you when a waiting limit or stop order fills while you are away. There are no price alerts.',
+    },
+    {
+      title: 'Keep records',
+      art: 'recordsSheet',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 10, selling or swapping may be taxed. For each real trade keep the date, coin, amount, price and fee, plus the place’s own statement. Settings has Export My Data (Lesson 80): copy it before Reset account, which wipes your history. Tax rules differ by country and change. In the US, for example, the tax office treats crypto as property. Check your own tax office. Not tax advice.',
+    },
+    {
+      title: 'Pick three: checks before real orders',
+      quiz: {
+        format: 'pick',
+        question: 'Which three checks matter most before any real order? Pick three.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        tiles: [
+          { label: 'Two-step login is on', icon: 'safe', right: true },
+          { label: 'I have checked the licence and the fee table', icon: 'coins', right: true },
+          { label: 'I have a way in if my phone is lost', icon: 'link', right: true },
+          { label: 'A faster chart', icon: 'lightning', right: false },
+          { label: 'The newest coin list', icon: 'calendar', right: false },
+          { label: 'A friend’s tip', icon: 'people', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The account, the costs and a way in are checks you can do yourself, before any order. A faster chart and a newer list change nothing about whether you can get in or what it costs, and a friend’s tip is only a push.',
+      },
+    },
+    {
+      title: 'You may never trade for real',
+      art: 'neverGoLive',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: '“Never” is a fine answer, and so is “not yet”. A place’s rules, your country’s rules and your own limits decide, and nobody can decide for you. This course never asks you to trade real money, and gives no advice and no targets. Lesson 95 puts your plan on one page, and it works on paper too.',
+    },
+  ],
+  // Your call, after the pick: the bonus that ends today
+  moment: {
+    art: 'hurryTrap',
+    context:
+      'A message says: “Deposit today and get a bonus! The offer ends in 10 minutes. Log in with this link.” It looks like the place Lena has been reading about.',
+    question: 'What does she do?',
+    presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+    options: [
+      'Close it, open the place herself and check it',
+      'Click fast, before the timer ends, to get the bonus',
+      'Deposit a small amount through the link, to test it',
+    ],
+    correct: 0,
+    explain:
+      'Hurry stops you from checking (Lesson 10), and a countdown with a promise is a warning sign (Lesson 15). A link in a message can lead to a copied page, even for a small deposit. Opening the place yourself keeps every check from this lesson available. No bonus is worth skipping them.',
+  },
+  momentAfter: 12,
+  checks: [],
+  notePrompt:
+    'In the Journal tab, write your three checks before any real order, and where you would look for each. No order planned? Write them for a place you are curious about.',
+  canDo: [
+    {
+      text: 'name three checks on a trading place that cost nothing, and say what two-step login does',
+    },
+    { text: 'say what a micro-test shows, and that this course does not ask for one' },
+    {
+      text: 'find Export My Data and the filled-order e-mail in Settings, and name the records to keep',
+    },
+  ],
+  recap: {
+    title: 'Check the place before the trade',
+    points: [
+      {
+        text: 'Check the licence, the fees and how the place handled trouble before any money moves.',
+      },
+      { text: 'Use two-step login, keep recovery codes offline, and have a second way in.' },
+      {
+        text: 'A tiny test order shows the fee, the fill and the stop. This course does not ask for one.',
+      },
+      { text: 'Keep records, and check your own country’s tax rules.' },
+    ],
+    highlight: {
+      text: 'You can now check a place with no money at risk, lock an account, name what a tiny test order shows and keep records. Next up: the checkpoint, “Checkpoint: before real money”.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -26189,6 +27274,10 @@ export const LESSONS: readonly Lesson[] = [
   lessonTooSure,
   lessonStoriesWeTell,
   lessonSteadyHands,
+  lessonPracticeVsReal,
+  lessonReadyCheck,
+  lessonMoneyRules,
+  lessonPlatformCheck,
 ];
 
 export function getLesson(id: LessonId): Lesson {

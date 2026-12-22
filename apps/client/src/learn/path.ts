@@ -487,6 +487,24 @@ export const CHAPTERS: readonly Chapter[] = [
     ],
     soon: [],
   },
+  {
+    // Chapter 26 (outline notes 284, 2026-12-22): our own title, green (the tones cycle green, amber, purple). Written in
+    // full on 2026-12-22: Lessons 91 to 94 and the checkpoint
+    id: 'ch26',
+    number: 26,
+    title: 'Before real money',
+    tone: 'green',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-practice-vs-real', access: FREE },
+      { kind: 'lesson', id: 'lesson-ready-check', access: FREE },
+      { kind: 'lesson', id: 'lesson-money-rules', access: FREE },
+      { kind: 'lesson', id: 'lesson-platform-check', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch26', access: FREE },
+    ],
+    soon: [],
+  },
 ];
 
 /**

@@ -347,6 +347,19 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 26,
+    title: 'Before real money',
+    tone: 'green',
+    stops: [
+      { kind: 'lesson', title: 'Practice money, real money' },
+      { kind: 'lesson', title: 'A fair check of your practice log' },
+      { kind: 'lesson', title: 'Money rules, written first' },
+      { kind: 'lesson', title: 'Check the place before the trade' },
+      { kind: 'checkpoint', title: 'Checkpoint: before real money' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────

@@ -626,7 +626,9 @@ function SingleChart({
     const first = bars[0]?.time ?? 0;
     const last = bars[bars.length - 1]?.time ?? 0;
     const nearFirst = scene.markers.some((m) => daySeconds(m.date) <= first + 2 * 86_400);
-    const nearLast = scene.markers.some((m) => daySeconds(m.date) >= last - 2 * 86_400);
+    // A long scene squeezes each candle to about a pixel, so a label up to 11% of the days before the end still needs the room
+    const lastDays = bars.length >= 100 ? Math.ceil(bars.length * LAST_LABEL_SHARE) : 2;
+    const nearLast = scene.markers.some((m) => daySeconds(m.date) >= last - lastDays * 86_400);
     const leftRoom = half ? HALF_ROOM : nearFirst ? LEFT_LABEL_ROOM : EDGE_ROOM;
     const rightRoom = half
       ? HALF_ROOM

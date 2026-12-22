@@ -36,6 +36,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch23',
   'checkpoint-ch24',
   'checkpoint-ch25',
+  'checkpoint-ch26',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -3389,6 +3390,138 @@ const checkpointCh25: Checkpoint = {
   ],
 };
 
+// Chapter 26's checkpoint (owner 2026-12-22, note 327 of the topic notes, reconciled in note 349 and fact checked against the
+// built Lessons 91 to 94): ten multiple-choice questions; pass at eight, as the others. Every figure is made up (Zoe, Sam), so no live
+// number and no date is asked and nothing goes stale. No question says the app has a backtest, an alert or a withdrawal, and none urges a
+// real step: the micro-test question asks what one shows (note 349, C31).
+const checkpointCh26: Checkpoint = {
+  id: 'checkpoint-ch26',
+  title: 'Checkpoint: before real money',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'In our practice market a limit buy for 10 coins waits at 100.00, and the last price reaches 100.00. What happens?',
+      options: [
+        '4 fill now and the other 6 keep waiting',
+        'It keeps waiting behind other buyers’ orders',
+        'All 10 fill at once, with no queue ahead',
+        'It fills only if the price reaches 100.00 twice',
+      ],
+      correct: 2,
+      explain:
+        'Our practice market fills a waiting order all at once (Lesson 13) when the last price reaches it, with no line of orders ahead of yours (Lesson 91). A real exchange may fill in pieces or have orders ahead, so a paper fill can look kinder than a real one.',
+      taughtIn: { kind: 'lesson', id: 'lesson-practice-vs-real' },
+    },
+    {
+      question:
+        'You hold 250.00 USDT of a coin that falls 20% in two days (made up). How much is lost, before fees?',
+      options: ['50.00', '20.00', '200.00', '5.00'],
+      correct: 0,
+      explain:
+        '250.00 × 0.20 = 50.00. 200.00 is what is left (250.00 × 0.80), 20.00 reads the percent as dollars, and 5.00 slips a decimal. The sum is the same on paper and for real (Lesson 91), though the weight may not be.',
+      taughtIn: { kind: 'lesson', id: 'lesson-practice-vs-real' },
+    },
+    {
+      question:
+        'Zoe’s paper log is full of plan-kept lines. Which of these does it still not show?',
+      options: [
+        'Whether her size matched her written loss rule',
+        'Whether she followed her own plan each week',
+        'Whether our order forms held any surprises',
+        'How it feels to watch real money fall',
+      ],
+      correct: 3,
+      explain:
+        'A paper month can show plan, size and forms, because those are things you do. It cannot show how a real fall feels, how a deep order book fills you or which fee tier you would pay (Lesson 91). Paper results do not carry over one to one (Lesson 81).',
+      taughtIn: { kind: 'lesson', id: 'lesson-practice-vs-real' },
+    },
+    {
+      question:
+        'Two practice logs each cover twelve weeks (made up). In one, every week was quiet and every trade paid. The other includes a fast fall. Which log says more about how a plan holds in a fast market?',
+      options: [
+        'Both logs, since both lasted twelve weeks',
+        'The one whose weeks held a fast fall',
+        'The quiet one, since every trade paid',
+        'Neither, since a log cannot show a market',
+      ],
+      correct: 1,
+      explain:
+        'Time is not the test: what the weeks held is (Lesson 92). A log from a quiet stretch never met a fast one, so it says nothing yet about it. A log with a fast fall shows whether the plan was kept when it hurt.',
+      taughtIn: { kind: 'lesson', id: 'lesson-ready-check' },
+    },
+    {
+      question:
+        'In 10 closed trades (made up), 4 won 30.00 each and 6 lost 10.00 each. What is one trade worth on average?',
+      options: ['60.00', '12.00', '6.00', '−6.00'],
+      correct: 2,
+      explain:
+        '4 × 30.00 = 120.00 and 6 × 10.00 = 60.00, so 120.00 − 60.00 = 60.00, and 60.00 ÷ 10 = 6.00 (Lesson 81’s sum, as in Lesson 92). 60.00 is the total, not one trade; 12.00 forgets the losses; −6.00 swaps wins and losses. Ten trades are a small lean, not a promise.',
+      taughtIn: { kind: 'lesson', id: 'lesson-ready-check' },
+    },
+    {
+      question: 'A made-up account falls from 5,000.00 to 4,000.00. What is the drawdown?',
+      options: ['20%', '25%', '10%', '80%'],
+      correct: 0,
+      explain:
+        'A drawdown is the fall from the highest value so far to the next low (Lesson 82), taken over that high: 1,000.00 ÷ 5,000.00 = 0.20. 25% is the climb back (1,000.00 ÷ 4,000.00), 10% halves the fall and 80% is what is left.',
+      taughtIn: { kind: 'lesson', id: 'lesson-ready-check' },
+    },
+    {
+      question:
+        'Sam has 2,000 on hand (made up): 1,200 is for rent and bills, 500 is a loan he took hoping to double it, and 300 he could lose without missing a bill or sleep. What could be his risk capital?',
+      options: [
+        'All 2,000, because it is all he has',
+        'The 1,200, because it is the biggest part',
+        'The 500 loan, because he hopes to double it',
+        'The 300 that touches no bill or sleep',
+      ],
+      correct: 3,
+      explain:
+        'Risk capital is money whose loss would not touch your rent, food, bills or debts, or keep you awake (Lesson 93). Rent money and a loan have a job to do, and size or hope does not make money spare. No amount is right for everyone: the test is what a loss would touch.',
+      taughtIn: { kind: 'lesson', id: 'lesson-money-rules' },
+    },
+    {
+      question:
+        'Account 800.00, a 1% risk rule, a stop 5% below the entry (made up). How big is the position?',
+      options: ['8.00', '160.00', '40.00', '800.00'],
+      correct: 1,
+      explain:
+        'The loss you accept is 800.00 × 0.01 = 8.00. Size is the loss you accept divided by the stop distance: 8.00 ÷ 0.05 = 160.00 (Lessons 17 and 93). 8.00 is the loss itself, 40.00 is 800.00 × 0.05 and 800.00 is the whole account. An example, not advice.',
+      taughtIn: { kind: 'lesson', id: 'lesson-money-rules' },
+    },
+    {
+      question: 'What does a micro-test show?',
+      options: [
+        'The fee, the fill and a stop on a tiny order',
+        'That a tiny order earns a first small profit',
+        'That a strategy works in every kind of market',
+        'Which coin to buy before other people do',
+      ],
+      correct: 0,
+      explain:
+        'A micro-test is a very small order made only to watch a place: its fee line, the fill and a stop that waits and can be cancelled (Lesson 94). This course does not ask you to place one. It proves no strategy and earns nothing worth counting.',
+      taughtIn: { kind: 'lesson', id: 'lesson-platform-check' },
+    },
+    {
+      question:
+        'A text says a withdrawal of 900.00 was made from your account and asks you to confirm through its link (made up). What do you do?',
+      options: [
+        'Click the link, to cancel the withdrawal fast',
+        'Reply with your login code, so support can check',
+        'Open the place yourself and look there',
+        'Forward it to a friend and ask them to click',
+      ],
+      correct: 2,
+      explain:
+        'A link in a message can lead to a copied page, and hurry stops you from checking (Lesson 94, Lesson 10). Open the place yourself, from a bookmark, and look there. A login code is the second proof of two-step login, so it is not for sharing.',
+      taughtIn: { kind: 'lesson', id: 'lesson-platform-check' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -3415,6 +3548,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh23,
   checkpointCh24,
   checkpointCh25,
+  checkpointCh26,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {
