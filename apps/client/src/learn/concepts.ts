@@ -232,6 +232,11 @@ export const CONCEPT_IDS = [
   'time-stop',
   // Chapter 19, Lesson 67 (2026-12-22)
   'trailing-stop',
+  // Chapter 20, Lesson 68 (2026-12-22)
+  'divergence',
+  'hidden-divergence',
+  // Chapter 20, Lesson 70 (2026-12-22)
+  'confluence',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -1427,6 +1432,30 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Trailing stop',
     peek: 'A stop you raise as the price climbs, under each new swing low, and never lower. Here you move it by hand.',
     think: 'a ratchet that only turns one way.',
+    access: FREE,
+  },
+  // Chapter 20, Lesson 68 (2026-12-22)
+  {
+    id: 'divergence',
+    term: 'Divergence',
+    peek: 'Price and a line made from it, such as the RSI or the MACD line, moving in different ways between two swing points. The pair of points is fixed by a rule before you look. In the regular kinds price makes a new high or low and the line does not follow. It describes a weaker push; it does not forecast.',
+    think: 'a runner still ahead while the watch shows a slowing pace.',
+    access: FREE,
+  },
+  {
+    id: 'hidden-divergence',
+    term: 'Hidden divergence',
+    peek: 'The reverse picture inside a move already going on: in a climb, a higher low in price with a lower low in the line (bullish); in a fall, a lower high in price with a higher high in the line (bearish). A chart-reading name; books use others. A clue, not a promise.',
+    think: 'a hiker’s dip that hurt the legs more than the map shows.',
+    access: FREE,
+  },
+  // Chapter 20, Lesson 70 (2026-12-22)
+  {
+    id: 'confluence',
+    term: 'Confluence',
+    peek: 'Two or more clues of different kinds pointing the same way: a place, a candle, a reading of a line. Two clues worked out from the same closes overlap, so they count as less than two. It is a filter, not a forecast.',
+    think:
+      'three witnesses who each saw something different and tell one story. Where it stops matching: they watched one price, so they can all be wrong together.',
     access: FREE,
   },
 ];

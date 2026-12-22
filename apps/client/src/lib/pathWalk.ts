@@ -270,6 +270,19 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 20,
+    title: 'When clues agree',
+    tone: 'green',
+    stops: [
+      { kind: 'lesson', title: 'When price and the line disagree' },
+      { kind: 'lesson', title: 'Where a disagreement happens' },
+      { kind: 'lesson', title: 'Stacking clues' },
+      { kind: 'lesson', title: 'Reading a whole chart' },
+      { kind: 'checkpoint', title: 'Checkpoint: when clues agree' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────

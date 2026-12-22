@@ -88,6 +88,10 @@ export const LESSON_IDS = [
   'lesson-stop-room',
   'lesson-exit-plan',
   'lesson-trailing-stop',
+  'lesson-divergence',
+  'lesson-divergence-places',
+  'lesson-confluence',
+  'lesson-read-setup',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -559,7 +563,24 @@ export type LessonArtId =
   | 'countBarsRuns'
   | 'countBarsEntry'
   | 'entryStop'
-  | 'moveStop';
+  | 'moveStop'
+  /** Lesson 68 (2026-12-22, chapter 20): what the lesson covers, the first kind of pair drawn big, the four kinds side by side, our count of the RSI kinds */
+  | 'peekDivergence'
+  | 'divergenceOne'
+  | 'divergenceKinds'
+  | 'countBarsDivergence'
+  /** Lesson 69 (2026-12-22, chapter 20): what the lesson covers, a zone with a wrong price above it and equal odds, our count near an old high */
+  | 'peekDivergencePlaces'
+  | 'placeNotOdds'
+  | 'countBarsPlace'
+  /** Lesson 70 (2026-12-22, chapter 20): what the lesson covers, five kinds of clue, the five we count with their kinds, our count of stacked clues */
+  | 'peekConfluence'
+  | 'clueSources'
+  | 'clueCount'
+  | 'countBarsStack'
+  /** Lesson 71 (2026-12-22, chapter 20): what the lesson covers, the eight steps of the reading order */
+  | 'peekReadSetup'
+  | 'readOrder';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -1245,6 +1266,32 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'A white buy line at 100.00 with a thin amber band of fees above it, a dashed amber stop line at the same 100.00, and an arrow down to a result of −1.00 after both fees on 5 coins, with the caption price result 0.00, made-up SunCoin.',
   moveStop:
     'Two panels: on Spot, 1 cancel the waiting sells, 2 place new exits in Assets; on USDT Perpetual, 1 drag the stop line, 2 confirm the change; with the caption by hand, no trailing order here.',
+  peekDivergence:
+    'The lesson’s four topics as a numbered path: price against a line, four kinds, picking the pair, and not a forecast.',
+  divergenceOne:
+    'Price drawn over its line, each with two marked points: the price makes a higher high while the line under it makes a lower high, with the caption higher high, lower line.',
+  divergenceKinds:
+    'Four small pairs of price over a line, each with two marked points: a higher high in price with a lower high in the line, a lower low in price with a higher low in the line, a higher low in price with a lower low in the line, and a lower high in price with a higher high in the line, with the caption price on top, the line under it.',
+  countBarsDivergence:
+    'Four bars of how often the close ten days later went the way each kind hints, in our count on the RSI: regular bullish 32.6% higher, 14 of 43; hidden bullish 50.0% higher, 35 of 70; regular bearish 55.8% lower, 29 of 52; hidden bearish 50.0% lower, 31 of 62; with dashed lines for any day, 48.5% higher and 51.4% lower, and the captions RSI, three coins, ten days later, overlapping days, before fees, a tilt, not a test.',
+  peekDivergencePlaces:
+    'The lesson’s four topics as a numbered path: a place to look, zones and shapes, a place is no odds, and a wrong price.',
+  placeNotOdds:
+    'A band called zone, a dashed line above it called wrong price, a dotted line under it with an arrow turning down, and two equal bars called odds: same, at a zone and anywhere, with the caption SunCoin, made up.',
+  countBarsPlace:
+    'Three bars of how often the close ten days later was lower, in our count of regular bearish divergences on the RSI: a second high near the first 42.9%, 12 of 28; a second high further away 70.8%, 17 of 24; plain higher highs near an old high 55.6%, 30 of 54; with a dashed line for any day, 51.4% lower, and the captions RSI, three coins, ten days later, before fees, small sets.',
+  peekConfluence:
+    'The lesson’s four topics as a numbered path: stacked clues, one opinion, count the clues, and no stack, no trade.',
+  clueSources:
+    'Five boxes, a place, a shape, a candle, a line’s reading and a bigger clock, each joined by a line to one arrow that points to a plan box, with the caption five kinds of clue.',
+  clueCount:
+    'The same five boxes with the ones we count marked: under a place the word floor, under a candle the word hammer, and under a line’s reading RSI, histogram and divergence together; a shape and a bigger clock drawn dashed and marked not counted, with the caption three of our five counted clues come from one line.',
+  countBarsStack:
+    'Four bars of how often the close ten days later was higher, by how many of our five clues showed: no clues 48.9%, 1,418 of 2,901; one clue 49.8%, 766 of 1,537; two clues 45.5%, 385 of 846; three or more 45.1%, 83 of 184; with a dashed line for any day, 48.5%, and the captions three coins, ten days later, before fees, our recipe, and more clues, fewer days.',
+  peekReadSetup:
+    'The lesson’s four topics as a numbered path: read in order, plan the entry, stop and target, and is it worth the risk.',
+  readOrder:
+    'Eight boxes one under the other in a fixed order: 1 bigger clock, 2 the place, 3 a shape, 4 line’s two points, 5 a candle, 6 trigger, order, 7 stop and room, 8 target and size, with one arrow down beside them and the words one fixed order.',
   cancelRule:
     'Two ways to take a waiting order down: five day boxes with the line cancel after 5 days, and a price line with cancel if price trades up to 118.25, 10% over a limit buy at 107.50, with the caption our examples, not a rule.',
   squeezeExits:
@@ -13709,7 +13756,7 @@ const lessonTriangles: Lesson = {
       title: 'Two lines you already know',
       art: 'triangleLines',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'A triangle brings no new tools. A flat side is a floor or a ceiling (Lessons 37 and 38). A sloped side is a [[trend line|trend-line]] through swing points (Lesson 32). A close beyond either is a [[breakout|breakout]] (Lesson 39). The Horizontal Line and Trend Line tools in the left toolbar draw them. Textbooks add a loud break to the list; in Lesson 39’s count louder breaks failed less often, but the sample was small.',
+      text: 'A triangle brings no new tools. A flat side is a floor or ceiling (Lessons 37 and 38). A sloped side is a [[trend line|trend-line]] through swing points (Lesson 32). A close beyond either is a [[breakout|breakout]] (Lesson 39). The Horizontal Line and Trend Line tools in the left toolbar draw them. Textbooks add a loud break to the list; in Lesson 39’s count louder breaks failed less often, but the sample was small.',
     },
     {
       title: 'We counted: triangles',
@@ -19825,6 +19872,1331 @@ const lessonTrailingStop: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 68 — When price and the line disagree (chapter 20, 2026-12-22) ───────────────────────────────────────
+// Fact-checked text note 248 (outline note 237). Real figures, recomputed from Bybit spot daily candles (UTC, closed days
+// to 20 Dec 2026) with own Wilder RSI over 14 days, own swing rule (a high over the two days before and the two after;
+// a low likewise) and the app's own MACD (12, 26, 9). LINK: swing highs 21 Jul 8.758 (RSI 63.9) and 27 Jul 8.914 (RSI 52.6),
+// +1.8%, 11.3 points lower, known 29 Jul; the 27 Jul candle closed at 8.381. BTC regular bullish: lows 25 Jun 58,112.00 (RSI
+// 30.6) and 1 Jul 57,802.20 (37.2), known 3 Jul, no low under 57,802.20 until 20 Nov. SOL: lows 15 Nov 67.41 (21.1) and 21 Nov
+// 64.87 (27.1), known 23 Nov, 4 Dec low 51.99 (19.9% under). LINK Oct: lows 24 Oct 11.24 (38.0) and 30 Oct 10.266 (42.8),
+// known 1 Nov (close 11.392), 11 Nov close 10.191 (10.5% under). BTC hidden bullish: lows 20 Apr 73,711.30 (RSI 60.3) and 29
+// Apr 74,936.60 (53.9), known 1 May (close 78,231.30), 11 May close 81,739.30 (+4.5%). BTC hidden bearish: highs 29 Oct
+// 81,977.30 (36.0) and 4 Nov 81,195.70 (50.7), known 6 Nov (close 75,848.30), 16 Nov close 64,878.70 (14.5% under). BTC
+// MACD pair: highs 28 Aug 81,463.20 (MACD line 4,073.11, RSI 70.8) and 3 Sep 82,280.10 (3,485.14, RSI 73.0), +1.0%, known 5
+// Sep (close 79,829.20), 15 Sep close 75,645.00 (5.2% under); Lesson 55's closes of 27 Aug and 3 Sep read RSI 82.0 and 73.0.
+// Our count (BTC, SOL, LINK, from each coin's 100th candle, RSI, close ten days after the signal day two days after the
+// second swing): 5,468 coin-days, 2,652 higher (48.5%), 2,813 lower (51.4%), 3 unchanged; regular bullish 14 higher of 43 (32.6%), hidden
+// bullish 35 of 70 (50.0%), regular bearish 29 lower of 52 (55.8%), hidden bearish 31 lower of 62 (50.0%). RSI is not in
+// the Indicators menu (MACD is). The Try it (MACD at two lows) is left out until its tour exists: practice tour pending.
+
+/** LINK 6 July to 10 August 2026, stopped on 29 July (the 27 July high is known from then): the hook */
+const LINK_DIV_HOOK: ChartScene = {
+  symbol: 'LINKUSDT',
+  category: 'spot',
+  end: '2026-08-10',
+  bars: 36,
+  freezeAt: '2026-07-29',
+  markers: [
+    { date: '2026-07-21', text: '8.758', position: 'above' },
+    { date: '2026-07-27', text: '8.914', position: 'above' },
+  ],
+  panes: [{ kind: 'rsi' }],
+  label:
+    'Chainlink spot daily candles from 6 July to 29 July 2026 with the 14-day RSI under them: a high of 8.758 on 21 July with an RSI of 63.9, then a higher high of 8.914 on 27 July with an RSI of 52.6.',
+  fallback: 'divergenceOne',
+};
+
+/** The same days with the line joining the two highs, for the rule and the sum */
+const LINK_DIV_PAIR: ChartScene = {
+  ...LINK_DIV_HOOK,
+  label: `${LINK_DIV_HOOK.label} A line joins the two highs of 21 and 27 July.`,
+  trendLine: {
+    from: { date: '2026-07-21', price: 8.758 },
+    to: { date: '2026-07-27', price: 8.914 },
+  },
+};
+
+/** Bitcoin 14 June to 20 July 2026, the regular bullish pair of 25 June and 1 July, the whole run shown */
+const BTC_DIV_JULY: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-07-20',
+  bars: 37,
+  markers: [
+    { date: '2026-06-25', text: '', position: 'below' },
+    { date: '2026-07-01', text: '57,802.20', position: 'below' },
+  ],
+  panes: [{ kind: 'rsi' }],
+  label:
+    'Bitcoin spot daily candles from 14 June to 20 July 2026 with the 14-day RSI under them: a low of 58,112.00 on 25 June with an RSI of 30.6, then a lower low of 57,802.20 on 1 July with an RSI of 37.2.',
+  fallback: 'divergenceKinds',
+};
+
+/** Solana 8 November to 10 December 2026, the pair of 15 and 21 November, then the 4 December low */
+const SOL_DIV_NOV: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2026-12-10',
+  bars: 33,
+  markers: [
+    { date: '2026-11-15', text: '', position: 'below' },
+    { date: '2026-11-21', text: '', position: 'below' },
+    { date: '2026-12-04', text: '51.99', position: 'below' },
+  ],
+  panes: [{ kind: 'rsi' }],
+  label:
+    'Solana spot daily candles from 8 November to 10 December 2026 with the 14-day RSI under them: a low of 67.41 on 15 November with an RSI of 21.1, a lower low of 64.87 on 21 November with an RSI of 27.1, and a low of 51.99 on 4 December.',
+  fallback: 'divergenceKinds',
+};
+
+/** LINK 8 October to 12 November 2026, stopped on 1 November until the question is answered */
+const LINK_DIV_OCT: ChartScene = {
+  symbol: 'LINKUSDT',
+  category: 'spot',
+  end: '2026-11-12',
+  bars: 36,
+  freezeAt: '2026-11-01',
+  markers: [
+    { date: '2026-10-24', text: '11.24', position: 'below' },
+    { date: '2026-10-30', text: '10.266', position: 'below' },
+  ],
+  panes: [{ kind: 'rsi' }],
+  label:
+    'Chainlink spot daily candles from 8 October to 1 November 2026 with the 14-day RSI under them: a low of 11.24 on 24 October with an RSI of 38.0, then a lower low of 10.266 on 30 October with an RSI of 42.8. Later days appear after the question is answered.',
+  fallback: 'divergenceKinds',
+};
+
+/** Bitcoin 10 April to 10 May 2026 (Lessons 31 and 32), with the RSI and the two lows of 20 and 29 April */
+const BTC_DIV_UP: ChartScene = {
+  ...BTC_UP_2026,
+  markers: [
+    { date: '2026-04-20', text: '73,711.30', position: 'below' },
+    { date: '2026-04-29', text: '74,936.60', position: 'below' },
+  ],
+  panes: [{ kind: 'rsi' }],
+  label:
+    'Bitcoin spot daily candles from 10 April to 10 May 2026 with the 14-day RSI under them: a low of 73,711.30 on 20 April with an RSI of 60.3, then a higher low of 74,936.60 on 29 April with an RSI of 53.9.',
+  fallback: 'divergenceKinds',
+};
+
+/** Bitcoin 10 October to 20 November 2026, the fall of Lesson 55, with the two highs of 29 October and 4 November */
+const BTC_DIV_FALL: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-11-20',
+  bars: 42,
+  markers: [
+    { date: '2026-10-29', text: '81,977.30', position: 'above' },
+    { date: '2026-11-04', text: '81,195.70', position: 'below' },
+  ],
+  panes: [{ kind: 'rsi' }],
+  label:
+    'Bitcoin spot daily candles from 10 October to 20 November 2026 with the 14-day RSI under them: a high of 81,977.30 on 29 October with an RSI of 36.0, then a lower high of 81,195.70 on 4 November with an RSI of 50.7.',
+  fallback: 'divergenceKinds',
+};
+
+/** Bitcoin 31 July to 22 September 2026 (Lessons 55 and 56) with the MACD line under it and the two highs of 28 August and 3 September */
+const BTC_DIV_MACD: ChartScene = {
+  ...BTC_PUSH_2026,
+  end: '2026-09-22',
+  bars: 54,
+  markers: [
+    { date: '2026-08-28', text: '81,463.20', position: 'below' },
+    { date: '2026-09-03', text: '82,280.10', position: 'above' },
+  ],
+  panes: [{ kind: 'macd' }],
+  label:
+    'Bitcoin spot daily candles from 31 July to 22 September 2026 with the MACD under them: a high of 81,463.20 on 28 August with a MACD line of 4,073.11, then a higher high of 82,280.10 on 3 September with a MACD line of 3,485.14.',
+  fallback: 'divergenceOne',
+};
+
+/** The same days with the RSI and both pairs marked: the closes of Lesson 55 below, the swing highs above */
+const BTC_DIV_PAIRS: ChartScene = {
+  ...BTC_PUSH_2026,
+  end: '2026-09-22',
+  bars: 54,
+  markers: [
+    { date: '2026-08-27', text: '82.0', position: 'below' },
+    { date: '2026-08-28', text: '70.8', position: 'above' },
+    { date: '2026-09-03', text: '', position: 'above' },
+    { date: '2026-09-03', text: '73.0', position: 'below' },
+  ],
+  panes: [{ kind: 'rsi' }],
+  label:
+    'Bitcoin spot daily candles from 31 July to 22 September 2026 with the 14-day RSI under them, two pairs marked: the closes of 27 August and 3 September with RSI readings of 82.0 and 73.0, and the swing highs of 28 August and 3 September with RSI readings of 70.8 and 73.0.',
+  fallback: 'divergenceKinds',
+};
+
+const lessonDivergence: Lesson = {
+  id: 'lesson-divergence',
+  number: 68,
+  title: 'When price and the line disagree',
+  stage: 'When clues agree',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'The line says tired',
+      chart: LINK_DIV_HOOK,
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'On 27 July 2026, Chainlink (LINK) reached 8.914, a new high, 1.8% over its high of 21 July. Zoe says, “Still climbing.” Lena points at the line under the chart, the RSI of Lesson 55. It read 63.9 on 21 July and only 52.6 on 27 July. “The force behind it is weaker,” she says. Same chart, two readings. Which friend reads it better?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekDivergence',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      preview: [
+        'What it means when price and a line move apart',
+        'The four kinds, and how to name each one',
+        'Why the pair of points you pick can change the answer',
+        'What our count found, and why it is only a clue',
+      ],
+    },
+    {
+      title: 'Price and a line can disagree',
+      art: 'divergenceOne',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Both friends read something real. Price made a higher high; the line, a lower one. When price and a line made from it move in different ways between two points, that is [[divergence|divergence]]. Lesson 55’s 27 August and 3 September closes showed it before it had a name.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a runner still gaining ground while the watch shows a slowing pace: ahead, but tiring. Where it stops matching: a tired runner slows; a price has no pace.',
+      },
+    },
+    {
+      title: 'Which coin disagrees?',
+      quiz: {
+        question:
+          'Three made-up coins, each read twice. The line is the RSI (Lesson 55). In which one do price and line disagree?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        options: [
+          'Coin A: price 50.00 then 52.00, line 60 then 68',
+          'Coin B: price 50.00 then 52.00, line 66 then 58',
+          'Coin C: price 50.00 then 48.00, line 60 then 52',
+          'None: a line always follows its price',
+        ],
+        correct: 1,
+        explain:
+          'In Coin B the price rose while the line fell: they disagree. In A both rose and in C both fell, so they agree. A line is built from past prices but measures something else (Lesson 55: the share of recent movement that went up), so it can fall while price still edges up.',
+      },
+    },
+    {
+      title: 'Fix the pair before you look',
+      chart: LINK_DIV_PAIR,
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'Pick the two points by a rule, before you look at the line. Take the latest swing high (Lesson 31) and the one before it, 5 to 40 days apart; read the line on those two candles. A higher high with a lower line is a regular bearish divergence: a warning about a climb. LINK: 21 July, 8.758, RSI 63.9; 27 July, 8.914, RSI 52.6. A swing high is known two days late, so this reads on 29 July.',
+    },
+    {
+      title: 'Math: how far apart',
+      chart: LINK_DIV_PAIR,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Real Chainlink prices and RSI readings from the two swing highs. How far apart do price and line move? Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Price, high 2 − 1', sum: '8.914 − 8.758 = 0.156' },
+          { label: 'As a share of high 1', sum: '0.156 ÷ 8.758 ≈ 0.0178' },
+          { label: 'As a percent', sum: '0.0178 × 100 ≈ 1.8%' },
+          { label: 'Line, reading 1 − 2', sum: '63.9 − 52.6 = 11.3' },
+        ],
+        answer:
+          'The price rose **1.8%** while the RSI fell **11.3 points** (points, not percent). They disagree. (Price is read at its high; the line, at the close.)',
+      },
+    },
+    {
+      title: 'The mirror, with two endings',
+      chart: { ...BTC_DIV_JULY, beside: SOL_DIV_NOV },
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Same signal on two coins; one went on, one did not. The mirror is regular bullish: a lower low in price, a higher low in the line. Bitcoin: 25 June 58,112.00, RSI 30.6; 1 July 57,802.20, RSI 37.2; known 3 July. It did not trade under 57,802.20 until 20 November. Solana: 15 November 67.41, RSI 21.1; 21 November 64.87, RSI 27.1. On 4 December it traded to 51.99, 19.9% under 64.87. Both picked afterwards (Lesson 15).',
+    },
+    {
+      title: 'Which kind is this chart?',
+      quiz: {
+        question:
+          'Chainlink, frozen on 1 November 2026. Lows: 24 October 11.24, RSI 38.0; 30 October 10.266, RSI 42.8. What do the two lows show?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        chart: LINK_DIV_OCT,
+        options: [
+          'A regular bullish divergence',
+          'A regular bearish divergence',
+          'No divergence: price and line both fell',
+          'No divergence: price and line both rose',
+        ],
+        correct: 0,
+        explain:
+          'Price made a lower low (11.24 to 10.266) and the line a higher one (38.0 to 42.8): regular bullish. Bearish is for highs. Price fell while the line rose, so they disagree: it is not a case of both falling or both rising. The chart now shows what followed: on 11 November LINK closed at 10.191, 10.5% under the 1 November close of 11.392. This kind does not promise a turn.',
+      },
+    },
+    {
+      title: 'Hidden: the dip hit the line harder',
+      chart: BTC_DIV_UP,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Regular: price makes a new extreme and the line does not follow. Hidden: the line goes further than price. In a climb, price makes a higher low while the line makes a lower one: a [[hidden divergence|hidden-divergence]], bullish. Bitcoin’s lows: 20 April 73,711.30, RSI 60.3; 29 April 74,936.60, RSI 53.9. Known on 1 May, close 78,231.30; ten days later the close was up 4.5%. A clue, not a promise. Some books use other names; here we keep these four.',
+    },
+    {
+      title: 'Hidden, the other way',
+      chart: BTC_DIV_FALL,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'The same idea works downhill. In a fall, price makes a lower high while the line makes a higher one: hidden bearish. Bitcoin’s highs: 29 October 81,977.30, RSI 36.0; 4 November 81,195.70, RSI 50.7. Known on 6 November, close 75,848.30; ten days later the close was 14.5% under. That is the fall in which Lesson 55’s RSI stayed under 30 for 27 days. Hindsight again (Lesson 15).',
+    },
+    {
+      title: 'Match: the pair to its name',
+      quiz: {
+        format: 'match',
+        question: 'Match each pair of readings to its name.',
+        art: 'divergenceKinds',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        pairs: [
+          { term: 'Higher high, lower line', meaning: 'Regular bearish' },
+          { term: 'Lower low, higher line', meaning: 'Regular bullish' },
+          { term: 'Higher low, lower line', meaning: 'Hidden bullish' },
+          { term: 'Lower high, higher line', meaning: 'Hidden bearish' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'In the regular kinds price makes a new extreme (a higher high or a lower low) and the line does not follow. In the hidden kinds the line goes further than price does: a lower low in the line against a higher low in price, or a higher high in the line against a lower high in price.',
+      },
+    },
+    {
+      title: 'The same idea on the MACD line',
+      chart: BTC_DIV_MACD,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'The same idea works on any line made from price. RSI is not in the app, so we show it as a picture; the note at the end uses MACD (Lesson 56), which is. Bitcoin’s highs: 28 August 81,463.20, MACD line 4,073.11; 3 September 82,280.10, MACD line 3,485.14. Price up 1.0%, line lower. Known 5 September, close 79,829.20; ten days later the close was 5.2% under that.',
+    },
+    {
+      title: 'The pair changes the answer',
+      chart: BTC_DIV_PAIRS,
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'Lesson 55 looked at the closes of 27 August and 3 September: RSI 82.0, then 73.0, a divergence. This lesson’s rule takes the swing highs, 28 August and 3 September: RSI 70.8, then 73.0, none. One chart, two answers. Careful readers can differ, so write the rule for the pair first, as a plan (Lesson 28). A pair chosen after looking can be chosen to fit. Arrows above mark the highs, below the closes.',
+    },
+    {
+      title: 'Pick three: what a divergence says',
+      quiz: {
+        format: 'pick',
+        question: 'Which three statements about divergence are true? Pick three.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'point' },
+        tiles: [
+          {
+            label: 'Price and a line moved in different ways over two points',
+            icon: 'pin',
+            right: true,
+          },
+          { label: 'Another pair of points can give another answer', icon: 'repeat', right: true },
+          { label: 'It is a reason to look closer and wait for a close', icon: 'eye', right: true },
+          { label: 'Price must turn next', icon: 'lightning', right: false },
+          { label: 'It only appears at tops', icon: 'road', right: false },
+          { label: 'It takes the place of your stop', icon: 'safe', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A divergence is a description: two readings that move apart, found by a rule fixed before you look; a different pair can give a different answer (Lesson 55’s closes against this lesson’s swing highs). It is a reason to look closer and wait for a close (Lesson 32), not a promise that price must turn, and it shows at lows and at highs. It never replaces the stop that proves you wrong (Lesson 28).',
+      },
+    },
+    {
+      title: 'We counted',
+      art: 'countBarsDivergence',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'No kind clearly beat an ordinary day. Three coins; after an ordinary day the close ten days later was higher 48.5% of the time. Regular bullish on RSI: higher 14 times in 43, worse than usual. Hidden bullish: higher 35 in 70. Regular bearish: lower 29 in 52, where an ordinary day was lower 51.4%. Hidden bearish: lower 31 in 62. Small sets, coins moving together, before fees: a tilt, not a test.',
+    },
+    {
+      title: 'What does the count say?',
+      quiz: {
+        question: 'What does our count say about divergence on the RSI?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'Regular bullish marks the bottom: it did best',
+          'Hidden divergence means the climb always goes on',
+          'The sets prove a divergence is useless',
+          'No kind clearly beat an ordinary day',
+        ],
+        correct: 3,
+        explain:
+          'Regular bullish did worse than an ordinary day (14 of 43 higher, against 48.5%), so it is no bottom signal. The other kinds landed near it. Each set had 43 to 70 events on three coins that often move together, so the count cannot show a divergence is useless either; and after many sets were checked, one landing low is what luck gives. What it does say: none clearly beat an ordinary day, so a divergence is a clue to read and plan around.',
+      },
+    },
+  ],
+  // Your call, after the last card: a friend says the line says sell it all
+  moment: {
+    context:
+      'You hold 10 SunCoin (made up) with a plan and a stop (Lesson 28). A friend sees a regular bearish divergence on it and writes: “The line says sell it all now.”',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Sell it all now: the line has spoken, so drop the plan',
+      'Ignore it: a line that cannot predict is no use at all',
+      'Write what proves it wrong, wait for a close, keep the plan',
+    ],
+    correct: 2,
+    explain:
+      'A divergence is a clue, not a forecast (our count). So selling all because of it hands your plan to one line. Ignoring it throws away a real description of a weaker push. Write the prices first: for example a close above the second high would prove the warning wrong, and a close under the last swing low (Lesson 31) would back it. Then wait for the close (Lesson 32) and keep the plan you wrote.',
+  },
+  checks: [],
+  notePrompt:
+    'Add MACD to a 1d chart (Indicators menu). Find the last two swing highs and write whether the MACD line and the price moved the same way between them.',
+  canDo: [
+    { text: 'say what a divergence is, in plain words' },
+    { text: 'name the four kinds from a price and a line' },
+    { text: 'fix the pair of points by a rule before you read a line' },
+    { text: 'say what our count found and why a divergence is not a forecast' },
+    { text: 'write what would prove a reading wrong before you act on it' },
+  ],
+  recap: {
+    title: 'When price and the line disagree',
+    points: [
+      {
+        text: 'A divergence is price and a line made from it moving apart over two swing points, found by a rule fixed first.',
+      },
+      {
+        text: 'In the regular kinds the line does not follow a new extreme; in the hidden kinds the line goes further than price.',
+      },
+      {
+        text: 'A different pair of points can give a different answer, so write the rule before you look.',
+      },
+      { text: 'In our count no kind clearly beat an ordinary day: it is a clue, not a forecast.' },
+    ],
+    highlight: {
+      text: 'You can now name the four kinds and say why none of them is a promise. Next up: Lesson 69, “Where a disagreement happens”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 69 — Where a disagreement happens (chapter 20, 2026-12-22) ───────────────────────────────────────────
+// Fact-checked text note 249 (outline note 237), built from it. Real figures, recomputed 2026-12-22 from Bybit spot daily
+// candles (UTC, closed days to 20 Dec 2026; own Wilder RSI over 14 days, the app's own MACD, the swing rule of Lesson
+// 31). BTC swing highs 17, 22, 27 Apr 78,347.90 (RSI 67.4, MACD line 1,653.56), 79,472.20 (65.3, 1,906.73), 79,500.00 (59.9,
+// 2,013.08); the 27 Apr high is known on 29 Apr (close 75,782.00, 4.68% under 79,500.00, low 74,936.60); first close over the
+// zone 4 May 79,861.00 (+0.454%); 9 May close 80,668.30 (+6.448% over 75,782.00); 6 May high 82,853.00. Pause: 79,500.00 −
+// 74,936.60 = 4,563.40, 0.0574, 5.7%. Trend line 16 Apr 73,292.00 to 29 Apr 74,936.60: 126.5077 a day over 13 days; 20 Apr
+// low 73,711.30 is 0.118% under it (line 73,798.03, close 75,832.90 over); first close under it 18 May 76,999.40, line
+// 77,340.25. LINK (the window of Lesson 48, 24 Aug to 28 Sep): highs 28 Aug 12.057 (RSI 67.0, MACD line 0.860) and 7 Sep
+// 13.679 (68.1, 0.758), +13.45%, known 9 Sep (close 11.804); neckline 10.91, closes 15 Sep 10.886 and 16 Sep 11.059, 28
+// Sep 15.446. The 22 Aug high (12.61) is outside the window on purpose (Lesson 48 hid it). Our count (BTC, SOL, LINK, from
+// each coin's 100th candle, close ten days after the signal day, signal day two days after the second swing, gap 5 to 40
+// days): RSI regular bearish, second high within 3% of the first 12 of 28 closed lower (42.9%), further 17 of 24 (70.8%);
+// plain higher highs near 30 of 54 (55.6%); MACD line near 12 of 22, further 12 of 20; any day 2,813 of 5,468 lower
+// (51.4%; 2,652 higher, 3 unchanged). About 60 looks were run for the chapter, so the one set that stands out is
+// expected by luck. No Try it: practice tour pending (`mark-a-zone`, the Rectangle and Horizontal Line tools). No cause
+// is named for any move.
+
+/** Bitcoin 10 April to 10 May 2026 (Lessons 31 and 32), the ceiling zone as a band and the RSI, stopped on 29 April: the hook */
+const BTC_CEIL_HOOK: ChartScene = {
+  ...BTC_UP_2026,
+  freezeAt: '2026-04-29',
+  markers: [
+    { date: '2026-04-17', text: '78,347.90', position: 'above' },
+    { date: '2026-04-22', text: '79,472.20', position: 'below' },
+    { date: '2026-04-27', text: '79,500.00', position: 'above' },
+  ],
+  levels: [
+    { price: 79_500, label: 'Zone top' },
+    { price: 78_347.9, label: 'Zone bottom' },
+  ],
+  panes: [{ kind: 'rsi' }],
+  label:
+    'Bitcoin spot daily candles from 10 April to 29 April 2026 with the 14-day RSI under them: three highs, 78,347.90 on 17 April, 79,472.20 on 22 April and 79,500.00 on 27 April, with an RSI of 67.4, 65.3 and 59.9, inside a band from 78,347.90 to 79,500.00.',
+  fallback: 'floorCeiling',
+};
+
+/** The same ceiling with what followed: the 29 April low, then closes over the zone on 4 and 9 May */
+const BTC_CEIL_AFTER: ChartScene = {
+  ...BTC_UP_2026,
+  markers: [
+    { date: '2026-04-29', text: '74,936.60', position: 'below' },
+    { date: '2026-05-04', text: '79,861.00', position: 'above' },
+    { date: '2026-05-09', text: '', position: 'above' },
+  ],
+  levels: BTC_CEIL_HOOK.levels,
+  panes: [{ kind: 'rsi' }],
+  label:
+    'Bitcoin spot daily candles from 10 April to 10 May 2026 with the 14-day RSI under them: the band from 78,347.90 to 79,500.00, a low of 74,936.60 on 29 April, then a close of 79,861.00 over the band on 4 May and 80,668.30 on 9 May.',
+  fallback: 'floorCeiling',
+};
+
+/** LINK 24 August to 28 September 2026 (Lesson 48's window), with the MACD line under it and the two highs, the neckline and two closes */
+const LINK_DIV_HEAD: ChartScene = {
+  ...LINK_HS_2026,
+  markers: [
+    { date: '2026-08-28', text: '12.057', position: 'above' },
+    { date: '2026-09-07', text: '13.679', position: 'above' },
+    { date: '2026-09-15', text: '10.886', position: 'below' },
+    { date: '2026-09-16', text: '11.059', position: 'above' },
+  ],
+  planLine: { price: 10.91, label: 'Neckline' },
+  panes: [{ kind: 'macd' }],
+  label:
+    'Chainlink spot daily candles from 24 August to 28 September 2026 with the MACD under them: a shoulder at 12.057 on 28 August with a MACD line of 0.860, a head at 13.679 on 7 September with a MACD line of 0.758, a close under the 10.91 neckline on 15 September, 10.886, and back over it on 16 September, 11.059.',
+  fallback: 'headShoulders',
+};
+
+/** Bitcoin 10 April to 20 May 2026, the rising line through the lows of 16 and 29 April run on to 18 May */
+const BTC_CEIL_LINE: ChartScene = {
+  ...BTC_UP_2026,
+  end: '2026-05-20',
+  bars: 41,
+  markers: [
+    { date: '2026-04-20', text: '73,711.30', position: 'below' },
+    { date: '2026-05-06', text: '82,853.00', position: 'above' },
+    { date: '2026-05-18', text: '76,999.40', position: 'below' },
+  ],
+  trendLine: {
+    from: { date: '2026-04-16', price: 73_292 },
+    to: { date: '2026-05-18', price: 77_340.25 },
+  },
+  panes: [{ kind: 'rsi' }],
+  label:
+    'Bitcoin spot daily candles from 10 April to 20 May 2026 with the 14-day RSI under them and a rising line through the lows of 16 and 29 April: the low of 20 April, 73,711.30, dipped just under it, and the first close under it came on 18 May, 76,999.40.',
+  fallback: 'zigzag',
+};
+
+/** The line as it was known on 1 May, stopped there until the question is answered */
+const BTC_CEIL_WRONG: ChartScene = {
+  ...BTC_UP_2026,
+  freezeAt: '2026-05-01',
+  markers: [
+    { date: '2026-04-16', text: '73,292.00', position: 'below' },
+    { date: '2026-04-29', text: '74,936.60', position: 'below' },
+  ],
+  levels: BTC_CEIL_HOOK.levels,
+  trendLine: {
+    from: { date: '2026-04-16', price: 73_292 },
+    to: { date: '2026-04-29', price: 74_936.6 },
+  },
+  panes: [{ kind: 'rsi' }],
+  label:
+    'Bitcoin spot daily candles from 10 April to 1 May 2026 with the 14-day RSI under them, the band from 78,347.90 to 79,500.00 and a rising line through the lows of 16 April, 73,292.00, and 29 April, 74,936.60. Later days appear after the question is answered.',
+  fallback: 'zigzag',
+};
+
+const lessonDivergencePlaces: Lesson = {
+  id: 'lesson-divergence-places',
+  number: 69,
+  title: 'Where a disagreement happens',
+  stage: 'When clues agree',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Three touches, a falling line',
+      chart: BTC_CEIL_HOOK,
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Zoe holds some Bitcoin. On 29 April 2026 she sees a ceiling: the price turned down at 78,347.90 on 17 April, 79,472.20 on 22 April and 79,500.00 on 27 April. The RSI of Lesson 55 read lower each time: 67.4, 65.3, 59.9. A friend writes: “A ceiling and a tired line. Sell.” Another says the line is only noise. Who is reading it better?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekDivergencePlaces',
+      presenter: { who: 'tock', mood: 'curious', pose: 'point' },
+      preview: [
+        'Where a divergence can show: a zone, a shape, a line',
+        'How the place gives your plan a price to watch',
+        'What our count found near an old high',
+        'Which price proves the reading wrong',
+      ],
+    },
+    {
+      title: 'A place adds a price to watch',
+      art: 'placeNotOdds',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 68, a [[divergence|divergence]] hints that the push behind a move may be weaker. From Lesson 38, a ceiling is a [[zone|price-zone]]: here 78,347.90 to 79,500.00. Together they give a price to watch: a close above 79,500.00 is a break (Lesson 39), and it would prove a bearish reading wrong (Lesson 28): the wrong price, where the reading fails. The zone is where the plan’s line goes, not extra proof. The Rectangle and Horizontal Line tools draw it.',
+    },
+    {
+      title: 'What cancels the reading?',
+      quiz: {
+        context:
+          'SunCoin is made up. Its ceiling zone is 40.00 to 41.00, and the third touch came with a regular bearish divergence. Zoe’s reading is “the push is fading”.',
+        question: 'Which price proves that reading wrong?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'A wick to 41.50 that closes at 40.50',
+          'A close at 39.00',
+          'A close at 41.60',
+          'The line making another lower reading',
+        ],
+        correct: 2,
+        explain:
+          'A close decides, not a wick (Lesson 32), and 41.00 is the top of the zone (Lesson 38). A close beyond it is a break (Lesson 39), so 41.60 proves the reading wrong. A wick that closes back inside is only a poke. A close at 39.00 agrees with the reading. A lower line is more of the same clue, not a price.',
+      },
+    },
+    {
+      title: 'What happened at the ceiling',
+      chart: BTC_CEIL_AFTER,
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'From Lesson 15, hindsight. The 27 April high became known on 29 April, when BTC closed at 75,782.00, 4.7% under it: that warning came after the dip. The first close over the zone came on 4 May, 79,861.00, 0.45% beyond 79,500.00. On 9 May the close was 80,668.30, 6.4% over the 29 April close. The MACD line (Lesson 56) rose at each touch: 1,653.56, 1,906.73, 2,013.08, the opposite of the RSI: two lines can clash (Lesson 70). One case.',
+    },
+    {
+      title: 'Math: how big was the pause?',
+      chart: BTC_CEIL_AFTER,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Real Bitcoin prices, 27 to 29 April 2026. The ceiling zone’s top is 79,500.00, and the lowest low after the third touch was 74,936.60 on 29 April. How far under the top did the price go? Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Zone top minus low', sum: '79,500.00 − 74,936.60 = 4,563.40' },
+          { label: 'Share of the top', sum: '4,563.40 ÷ 79,500.00 ≈ 0.0574' },
+          { label: 'As a percent', sum: '0.0574 × 100 ≈ 5.7%' },
+        ],
+        answer:
+          'The pause took the price about **5.7%** under the zone’s top, and the low was already in when the warning was known. The climb went on afterwards, as the card before showed.',
+      },
+    },
+    {
+      title: 'In a shape: a head that the line doubted',
+      chart: LINK_DIV_HEAD,
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'From Lesson 48, a head and shoulders that failed. LINK’s head on 7 September 2026, 13.679, stood 13.5% over the left shoulder’s 12.057 while its MACD line (Lesson 56) fell from 0.860 to 0.758: a regular bearish divergence, known on 9 September (close 11.804). The shape said sell: on 15 September the close slipped under the 10.91 neckline, to 10.886, but on 16 September it was back over. By 28 September it was 15.446.',
+    },
+    {
+      title: 'Match: the place to the price that matters',
+      quiz: {
+        format: 'match',
+        question: 'Match each place to the price that matters there.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        pairs: [
+          {
+            term: 'Ceiling zone’s top',
+            meaning: 'A close above it cancels a bearish reading at a ceiling (Lesson 39)',
+          },
+          {
+            term: 'Floor zone’s bottom',
+            meaning: 'A close under it cancels a bullish reading at a floor (Lesson 39)',
+          },
+          {
+            term: 'Neckline',
+            meaning: 'A close under it makes the bumps a top shape (Lesson 45)',
+          },
+          {
+            term: 'Right shoulder’s high',
+            meaning: 'A close over it proves a head and shoulders wrong (Lesson 48)',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Each price is a close, not a wick (Lesson 32), and each is a line of ours; others draw them elsewhere. The place names the price. The divergence only says the push may be weaker.',
+      },
+    },
+    {
+      title: 'A climb’s own line',
+      chart: BTC_CEIL_LINE,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 32, a trend line joins two swing lows. Drawn through 16 April (73,292.00) and 29 April (74,936.60), it rises about 126.51 a day. Lesson 68’s hidden divergence sits on it: the 20 April low dipped 0.1% under, a wick. For a plan that the climb goes on, a close under this line is the price that proves it wrong. The first came on 18 May: 76,999.40, with the line at 77,340.25, after the 6 May high of 82,853.00.',
+    },
+    {
+      title: 'Where is the wrong price?',
+      quiz: {
+        context:
+          'It is 1 May 2026. Zoe holds Bitcoin on a plan that the climb goes on, the hidden divergence of Lesson 68. She wants one price that would prove the plan wrong.',
+        question: 'Which is that price?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        chart: BTC_CEIL_WRONG,
+        options: [
+          'A close above 79,500.00, the top of the ceiling zone',
+          'The RSI falling under 50 on the lower pane',
+          'One red candle after a run of green candles',
+          'A close under the rising line (16 and 29 April)',
+        ],
+        correct: 3,
+        explain:
+          'A plan’s wrong price is a price (Lesson 28), and a close decides (Lesson 32). A climb rests on its rising line, so a close under it says the climb has failed. A close above 79,500.00 would break the ceiling, which fits a climb and does not end it. The RSI is a reading, not a price. One red candle is an ordinary day.',
+      },
+    },
+    {
+      title: 'We counted: near an old high',
+      art: 'countBarsPlace',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'No sign a place helped. Regular bearish divergences on RSI, three coins, 52 in all. Second high within 3% of the first: 12 of 28 closed lower ten days later (42.9%); further away, 17 of 24 (70.8%), but with this many sets one looks good by luck. Plain higher highs near an old high: 30 of 54 fell. On the MACD line: 12 of 22 near, 12 of 20 further. On any day, 51.4% fell. Small sets, before fees.',
+    },
+    {
+      title: 'What does the count say?',
+      quiz: {
+        question: 'What does our count say about a divergence near an old high?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'It worked best when the second high was near an old high',
+          'Near an old high it did no better than usual',
+          'It worked every time when the second high was far from it',
+          'The sets prove a divergence is useless at any place',
+        ],
+        correct: 1,
+        explain:
+          'Near an old high, 12 of 28 closed lower, under half and below the 30 of 54 plain pairs that fell there. The far set (17 of 24) stands out, but with this many looks one set stands out by luck, and the MACD line’s far set was 12 of 20. Sets this small cannot prove it useless either. A place gives the plan a price to watch, not better odds.',
+      },
+    },
+    {
+      title: 'Pick three: what a place adds',
+      quiz: {
+        format: 'pick',
+        question: 'A divergence sits at a zone. What does the place add? Pick three.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        tiles: [
+          { label: 'A price to put the plan’s wrong price at', icon: 'pin', right: true },
+          { label: 'A reason to look twice at the chart', icon: 'eye', right: true },
+          { label: 'A price to put a stop beyond', icon: 'safe', right: true },
+          { label: 'Higher odds in our count', icon: 'lightning', right: false },
+          { label: 'Permission to skip the close', icon: 'certificate', right: false },
+          { label: 'A way to know the future', icon: 'cloud', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The zone gives the plan a price for its wrong price (Lesson 28) and a place to put a stop just beyond (Lesson 40), and it is worth a second look at the chart. It did not raise the odds in our count, it never lets you skip the close (Lesson 32), and nothing here tells the future.',
+      },
+    },
+  ],
+  // Your call, after the last card: a friend says the ceiling means sell it all
+  moment: {
+    context:
+      'It is 29 April 2026. Zoe holds some Bitcoin. A friend sends the ceiling chart: three touches, the RSI lower each time. “Sell it all now, it will fall,” he writes. Zoe has no written plan for this coin yet.',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Write a plan: a close above 79,500.00 proves the warning wrong',
+      'Sell everything now, because three lower readings and a friend say so',
+      'Buy more, because the dip makes it look cheap',
+      'Ignore the ceiling: it is only a line',
+    ],
+    correct: 0,
+    explain:
+      'A divergence is a clue, and in our count a place did not make it work better. A plan names the price that proves her wrong (Lesson 28): here a close above the zone’s top, 79,500.00. Selling everything lets a friend’s certainty decide. Looking cheap is no plan (Lesson 32), and ignoring the ceiling throws the clue away. The climb shown earlier was hindsight (Lesson 15): on 29 April nobody knew it. The answer follows from the plan, not from where the price goes next.',
+  },
+  checks: [],
+  notePrompt:
+    'Open a daily chart with a ceiling or a floor. Write the price where a close would prove a reading wrong, before you look at the next candle.',
+  canDo: [
+    { text: 'read a divergence at a zone, a shape or a trend line as a clue' },
+    { text: 'name the price where a close proves the reading wrong' },
+    { text: 'say what our count found near an old high' },
+    { text: 'keep the plan, not the line, in charge' },
+  ],
+  recap: {
+    title: 'A place gives the plan a price, not better odds',
+    points: [
+      {
+        text: 'A divergence can show at a zone, in a shape or on a trend line, and it is still a clue.',
+      },
+      { text: 'The place gives your plan a price to watch: a close beyond it.' },
+      { text: 'Near an old high, the warning did no better in our count.' },
+      { text: 'The plan names the price that proves the reading wrong.' },
+    ],
+    highlight: {
+      text: 'You can now read a divergence at a zone, a shape or a trend line without treating it as proof. Next up: Lesson 70, “Stacking clues”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 70 — Stacking clues (chapter 20, 2026-12-22) ──────────────────────────────────────────────────────────
+// Fact-checked text note 250 (outline note 237), built from it. Real figures, recomputed from Bybit spot daily candles
+// (UTC, closed days to 20 Dec 2026): own Wilder RSI over 14 days, the app's own MACD (12, 26, 9), the swing rule of Lesson
+// 31. Our count (BTC, SOL, LINK, from each coin's 100th candle, 5,468 coin-days, the close ten days after the day): five
+// bullish clues (the day's low within 3% of the lowest low of the 60 days before; a hammer, lower line at least twice the
+// body, upper line at most the body, a close under the close five days before; RSI under 40; the MACD histogram under zero
+// and higher than three days before; a divergence signalled in the last five days). Higher ten days later: any day 2,652
+// (48.5%); no clue 1,418 of 2,901 (48.9%); one 766 of 1,537 (49.8%); two 385 of 846 (45.5%); three or more 83 of 184
+// (45.1%), 3.4% of days, 76 bunches (a new bunch when the gap to the last such day is over 5 days); bearish mirror, three or
+// more, lower 150 of 317 (47.3%) against any day 2,813 of 5,468 (51.4%). Different kinds, not clues: two kinds 218 of 442
+// (49.3%), three 12 of 24. RSI under 40 on 1,195 days, the histogram clue on 1,105, both on 368 (20.2% against 30.8%).
+// BTC 30 Jun 2026: close 58,631.00 (low 0.14% over the 60-day floor of 58,112.00, RSI 30.3, the MACD-line pair of 18 and
+// 25 Jun signalled 27 Jun), 10 Jul close 64,166.90 (+9.44%). BTC 9 Nov 2026: close 75,359.80, a hammer (lower line
+// 1,113.50 against twice the body, 1,007.80), low 0.37% over the floor 73,468.00, RSI 37.8; 19 Nov close 61,985.20
+// (-17.75%). Clash: highs 28 Aug 81,463.20 (RSI 70.8, MACD line 4,073.11) and 3 Sep 82,280.10 (73.0, 3,485.14), +1.00%,
+// known 5 Sep (close 79,829.20), 15 Sep close 75,645.00 (-5.24%). About 60 looks were run for the chapter, so the sets
+// that stand out are expected by luck. No Try it: practice tour pending (no tour adds an indicator or reads two lows).
+// No cause is named for any move.
+
+/** Bitcoin 15 June to 12 July 2026 and 25 October to 19 November 2026, the two days that each showed three clues, with their endings */
+const BTC_STACK_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-07-12',
+  bars: 28,
+  markers: [
+    { date: '2026-06-30', text: 'Day 1', position: 'above' },
+    { date: '2026-07-10', text: '+9.4%', position: 'above' },
+  ],
+  label:
+    'Two Bitcoin spot daily charts side by side: 30 June 2026 near a 60-day low with an RSI of 30.3, then 10 July closing 9.4% higher; and 9 November 2026 with a hammer near a 60-day low and an RSI of 37.8, then 19 November closing 17.7% lower.',
+  fallback: 'clueSources',
+  beside: {
+    symbol: 'BTCUSDT',
+    category: 'spot',
+    end: '2026-11-19',
+    bars: 26,
+    markers: [
+      { date: '2026-11-09', text: 'Day 2', position: 'above' },
+      { date: '2026-11-19', text: '-17.7%', position: 'below' },
+    ],
+    label:
+      'Bitcoin spot daily candles from 25 October to 19 November 2026: 9 November with a hammer near a 60-day low, then 19 November closing 17.7% lower.',
+    fallback: 'clueSources',
+  },
+};
+
+/** Bitcoin 19 August to 15 September 2026, the two highs with the RSI and the MACD under them (Lessons 55 to 57) */
+const BTC_STACK_CLASH: ChartScene = {
+  ...BTC_PUSH_2026,
+  end: '2026-09-15',
+  bars: 28,
+  markers: [
+    { date: '2026-08-28', text: 'High', position: 'above' },
+    { date: '2026-09-03', text: 'High', position: 'above' },
+    { date: '2026-09-15', text: '-5.2%', position: 'below' },
+  ],
+  panes: [{ kind: 'rsi' }, { kind: 'macd' }],
+  label:
+    'Bitcoin spot daily candles from 19 August to 15 September 2026 with the 14-day RSI and the MACD under them: a high of 81,463.20 on 28 August and a higher high of 82,280.10 on 3 September, the MACD line lower and the RSI higher, then a close 5.2% under the 5 September close on 15 September.',
+  fallback: 'divergenceOne',
+};
+
+const lessonConfluence: Lesson = {
+  id: 'lesson-confluence',
+  number: 70,
+  title: 'Stacking clues',
+  stage: 'When clues agree',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Three clues, two endings',
+      chart: BTC_STACK_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'On 30 June 2026 Bitcoin closed at 58,631.00 with three clues: near its lowest low of 60 days, an RSI of 30.3, and a divergence (from Lesson 68) on the MACD line. Ten days later it was 9.4% higher. On 9 November it closed at 75,359.80, again with three: near that floor, a hammer, an RSI of 37.8. Ten days later it was 17.7% lower. Both days picked afterwards (hindsight, Lesson 15). Could the number of clues tell them apart?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekConfluence',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What it means when clues from different places point the same way',
+        'Why two clues worked out from the same closes are not two looks',
+        'What our count found when more clues lined up on a day',
+        'Why a day without a clean stack is a day you leave alone',
+      ],
+    },
+    {
+      title: 'Clues from different places',
+      art: 'clueSources',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Clues come in kinds, by where they come from: a place (a floor or ceiling), a shape (a neckline), a candle (a hammer), a reading of a line (RSI), a bigger clock (the weekly chart). [[Confluence|confluence]] is two or more clues of different kinds pointing the same way.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as three witnesses who each saw something different and tell one story. Where it stops matching: they watched one price, so they can be wrong together.',
+      },
+    },
+    {
+      title: 'Match: the clue to its kind',
+      quiz: {
+        format: 'match',
+        question: 'Match each clue to the kind it belongs to.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        pairs: [
+          { term: 'A low near the 60-day floor', meaning: 'A place' },
+          { term: 'A hammer after a fall', meaning: 'A candle' },
+          { term: 'RSI under 40', meaning: 'A reading of a line' },
+          { term: 'A close under a neckline', meaning: 'A shape' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A floor is a place where price turned before. A hammer is the look of one candle. RSI is a reading made from the closes. A close under a neckline belongs to a shape (Lesson 45). Four different kinds: that is what makes a stack more than one voice said twice.',
+      },
+    },
+    {
+      title: 'Five clues we can count',
+      art: 'clueCount',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'To count, the rules come before the chart. A bullish clue is any of five: a low within 3% above the 60-day floor, or under it; a hammer; RSI under 40; the histogram (Lesson 56) under zero and higher than three days ago; a divergence signalled in the last five days. Five mirror ones point down. RSI, histogram and divergence all read a line: one kind. Shapes and clocks need an eye, so we left them out.',
+    },
+    {
+      title: 'One opinion twice',
+      art: 'oneOpinion',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'From Lesson 51, three lines of one kind are one opinion said three times. RSI and the MACD histogram both come from the same closes, and Lesson 57 found they lean the same way on 69% of days. So two clues that share their closes are not two separate looks. How much do they overlap? The next card counts it.',
+    },
+    {
+      title: 'Math: do the two clues overlap',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Our counts again. The histogram clue showed on 1,105 of 5,468 days. On the 1,195 days the RSI clue showed, it showed on 368. Does one clue change how often the other appears? Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Histogram clue, all days', sum: '1,105 ÷ 5,468 ≈ 20.2%' },
+          { label: 'Histogram clue, RSI days', sum: '368 ÷ 1,195 ≈ 30.8%' },
+        ],
+        answer:
+          'On days the RSI clue was on, the histogram clue was on **31%** of the time, against 20% of all days. They overlap by about ten points: partly one view, counted twice.',
+      },
+    },
+    {
+      title: 'Which two are the same kind?',
+      quiz: {
+        context: 'SunCoin is made up. It shows four pairs of clues.',
+        question: 'Which pair is two clues of the same kind?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        options: [
+          'A hammer candle at a 60-day floor',
+          'RSI under 30 and a rising histogram',
+          'A close over a ceiling, and an RSI of 45',
+          'A weekly uptrend and a daily doji candle',
+        ],
+        correct: 1,
+        explain:
+          'RSI and the histogram are both readings of a line, worked out from the same closes (Lesson 57): the same kind, and they overlap. A hammer is a candle and a floor is a place. A ceiling is a place and RSI reads a line. A weekly trend is a bigger clock and a doji is a candle. Those pairs come from different kinds.',
+      },
+    },
+    {
+      title: 'We counted: more clues',
+      art: 'countBarsStack',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'We counted the five bullish clues on 5,468 days of Bitcoin, Solana and LINK since 2021. None showing: 1,418 of 2,901 closed higher ten days later (48.9%). One clue: 49.8%. Two: 45.5%. Three or more: 83 of 184 (45.1%), on 3.4% of days. Any day: 48.5% higher. The bearish mirror gave the same picture: lower on 150 of 317 (47.3%), any day 51.4%. More clues, fewer days, no better odds. Before fees.',
+    },
+    {
+      title: 'What does the count say?',
+      quiz: {
+        question: 'What did our count of clues find?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'Three clues always worked, so a stack is a safe signal',
+          'Clues cancelled each other out on most of the days',
+          'More clues meant fewer days, and no better odds',
+          'The count proves that stacking is useless for anyone',
+        ],
+        correct: 2,
+        explain:
+          'Days with three or more clues were rare, and the next ten days closed higher about as often as on any day, or a little less. Counting only different kinds did not change it: two kinds, 218 of 442 higher (49.3%); all three kinds, 12 of 24, too few to say anything. But the sets are small, the coins often move together and the days overlap, so “useless” says more than we know. A stack is a clue, not a promise.',
+      },
+    },
+    {
+      title: 'Clues that clash',
+      chart: BTC_STACK_CLASH,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Lines can clash (from Lesson 57). Bitcoin’s high on 28 August 2026 was 81,463.20, and on 3 September 82,280.10, 1.0% higher. The MACD line fell, from 4,073.11 to 3,485.14: a divergence. The RSI rose, from 70.8 to 73.0: none. Ten days after the 5 September close, when the second high was known, the price was 5.2% lower. One case, picked afterwards. When clues clash, write “no clean stack” and wait.',
+    },
+    {
+      title: 'What a list does for you',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'A list written before the chart does three jobs. It makes you name each clue. It stops you counting one kind twice. It gives you the price that proves the plan wrong (Lesson 28). It does not make the plan win. SunCoin (made up): a floor near 20.00, a hammer, an RSI of 36, and the plan is wrong on a close under 19.00. Three clues, one wrong price, and the size comes from that price (Lesson 17).',
+    },
+    {
+      title: 'Pick three: what stacking is for',
+      quiz: {
+        format: 'pick',
+        question:
+          'Zoe keeps a list of clues for every coin she watches. What is the list good for? Pick three.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        tiles: [
+          { label: 'It makes her name each clue', icon: 'note', right: true },
+          { label: 'It stops one kind being counted twice', icon: 'repeat', right: true },
+          { label: 'It shows how rare a clean stack is', icon: 'calendar', right: true },
+          { label: 'It raises the odds in our count', icon: 'lightning', right: false },
+          { label: 'It removes the need for a stop', icon: 'safe', right: false },
+          { label: 'It makes a clash go away', icon: 'cloud', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A list names each clue, catches a double count and leaves fewer days to act on: 3.4% of days had three or more clues. In our count it did not raise the odds. It never replaces the stop, which is the price that proves you wrong (Lesson 28). And a clash stays a clash: writing it down only makes it honest.',
+      },
+    },
+    {
+      title: 'Order: build the list',
+      quiz: {
+        format: 'order',
+        question: 'Put the steps of building a clue list in order.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'stand' },
+        steps: [
+          'Write each clue and its kind',
+          'Cross out a clue that repeats one of the same kind',
+          'Count the clues that are left',
+          'Write the price that proves you wrong (Lesson 28)',
+          'Decide: act, or leave the day alone',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'You can only count once each clue has a kind and the doubles are crossed out. The wrong price comes after the count, because only a day with a stack needs one, and it shows how much you risk by acting. Write it before you act. The decision comes last, and it follows what the list says. The reading order for a whole chart is a later job (Lesson 71).',
+      },
+    },
+    {
+      title: 'No clean stack, no trade',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Your list says, before you look, what a clean stack is: two or more kinds one way, none the other. A day without one you leave alone, so you do not talk yourself in afterwards (Lesson 15). Acting has a price too: on spot the fee is 0.1% each way, about 0.2% for the round trip (Lesson 26). Leaving a day alone may miss a move: our count does not show a stack wins, the rule only keeps you honest.',
+    },
+  ],
+  // Your call, after the last card: a friend counts three clues and says to go all in
+  moment: {
+    context:
+      'SunCoin is made up. A friend counts three clues on a coin Zoe watches: a floor, a hammer and an RSI of 37. He says: “That is a stack. Go all in.”',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Write her wrong price before buying, then size from it',
+      'Buy with everything now, because three clues make a stack',
+      'Wait for a fourth clue, then buy with everything she has',
+      'Ignore the clues and the stop, and trust her friend’s call',
+    ],
+    correct: 0,
+    explain:
+      'Three clues from three kinds may be a stack on her list, but nothing in our count says it deserves a bigger bet. She writes the trigger (Lesson 61) and the wrong price first. The size is the loss she accepts divided by the distance to the stop (Lesson 17), whatever the clue count. A fourth clue changes nothing in that sum, and ignoring the stop drops the one price that proves her wrong.',
+  },
+  checks: [],
+  notePrompt:
+    'Pick a coin you know. Write three clues you would count, and their kinds. Are two of them one kind? What price would prove you wrong?',
+  canDo: [
+    { text: 'say what confluence is and why the kinds of clue matter' },
+    { text: 'spot two clues of the same kind that overlap because they share their closes' },
+    { text: 'say what our count of stacked clues found' },
+    { text: 'write a clue list and a wrong price before you look at a chart' },
+  ],
+  recap: {
+    title: 'Clues that agree',
+    points: [
+      { text: 'Confluence is two or more clues of different kinds pointing the same way.' },
+      { text: 'Two clues worked out from the same closes overlap: they are not two looks.' },
+      { text: 'In our count, more clues meant fewer days and no better odds.' },
+      {
+        text: 'Write the list before the chart: each clue, its kind, the wrong price. No clean stack, no trade.',
+      },
+    ],
+    highlight: {
+      text: 'You can now stack clues honestly, and know a stack is a filter, not a forecast. Next up: Lesson 71, “Reading a whole chart”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 71 — Reading a whole chart (chapter 20, 2026-12-22) ──────────────────────────────────────────────────
+// Fact-checked text note 251 (outline note 237), built from it. Real figures, recomputed 2026-12-22 from Bybit spot
+// daily candles (UTC, closed days to 20 Dec 2026; own Wilder RSI over 14 days, the app's MACD (12, 26, 9), the swing
+// rule of Lesson 31). BTC 1 Jul 2026: O 58,631.00 H 61,343.60 L 57,802.20 C 60,027.70, the lowest low of the 60 candles
+// ending that day (the 60 before it: 58,112.00), RSI 37.2; MACD-line lows 18 Jun (62,260.70, line -2,438.50) and 25 Jun
+// (58,112.00, -2,218.80); the 1 Jul low is a swing low known 3 Jul; the candle is no hammer (lower line 828.80 against
+// twice the body, 2,793.40); crosses 27 Jun under, 29 Jun over, 30 Jun under, 1 Jul over, histogram +36.23. Average range,
+// 14 days to 1 Jul: 31,798.90 ÷ 14 = 2,271.35; stop 57,802.20 - 2,271.35 = 55,530.85; trigger 61,343.60; target the 22 Jun
+// swing high 65,624.70 (the nearest above). 2 Jul close 61,557.60 (+0.349% over the trigger): risk 6,026.75, reward
+// 4,067.10, ratio 0.6748, risk plus reward 10,093.85, wins needed 0.5971. A stop at 57,800 gives risk 3,757.60, ratio 1.08.
+// Target first touched 20 Jul (high 65,806.70), the stop level 21 Nov (55,120.00). BTC 9 Nov 2026: O 74,855.90 H 75,603.40
+// L 73,742.40 C 75,359.80, RSI 37.8, a hammer (lower line 1,113.50, twice the body 1,007.80), low 0.37% over the floor
+// 73,468.00; no close over 75,603.40 in the next ten days, best close 74,013.60 (11 Nov), 19 Nov 61,985.20 (-17.7%). SOL
+// 23 Nov 2026: C 72.03, RSI 31.4, swing lows 15 Nov 67.41 (RSI 21.1) and 21 Nov 64.87 (27.1), place off (7.75% over the
+// floor), stop distance 7.16 (9.9%), 3 Dec low 62.33, 4 Dec low 51.99 (-27.8% on 72.03). SunCoin sums made up. No cause is
+// named for any move. Practice tour pending (`plan-a-setup` does not exist): the close's note stands in.
+
+/** Bitcoin 14 June to 1 July 2026: the RSI under the candles, the close of 1 July marked (the hook) */
+const BTC_READ_HOOK: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-07-01',
+  bars: 18,
+  markers: [{ date: '2026-07-01', text: '60,027.70', position: 'above' }],
+  panes: [{ kind: 'rsi' }],
+  label:
+    'Bitcoin spot daily candles from 14 June to 1 July 2026 with the 14-day RSI under them, ending on 1 July: a low of 57,802.20 and a close of 60,027.70.',
+  fallback: 'clueSources',
+};
+
+/** The same days with the RSI and the MACD, the two lows of the MACD pair and the 1 July low marked */
+const BTC_READ_CLUES: ChartScene = {
+  ...BTC_READ_HOOK,
+  markers: [
+    { date: '2026-06-18', text: '62,260.70', position: 'below' },
+    { date: '2026-06-25', text: '58,112.00', position: 'above' },
+    { date: '2026-07-01', text: '57,802.20', position: 'below' },
+  ],
+  panes: [{ kind: 'rsi' }, { kind: 'macd' }],
+  label:
+    'Bitcoin spot daily candles from 14 June to 1 July 2026 with the 14-day RSI and the MACD under them: lows of 62,260.70 on 18 June, 58,112.00 on 25 June and 57,802.20 on 1 July.',
+  fallback: 'divergenceOne',
+};
+
+/** The same days with the MACD alone, the four crosses of 27 June to 1 July marked */
+const BTC_READ_CROSSES: ChartScene = {
+  ...BTC_READ_HOOK,
+  markers: [
+    { date: '2026-06-27', text: '1', position: 'below' },
+    { date: '2026-06-29', text: '2', position: 'above' },
+    { date: '2026-06-30', text: '3', position: 'below' },
+    { date: '2026-07-01', text: '4', position: 'above' },
+  ],
+  panes: [{ kind: 'macd' }],
+  label:
+    'Bitcoin spot daily candles from 14 June to 1 July 2026 with the MACD under them: the MACD line crossing its signal line under on 27 June, over on 29 June, under on 30 June and over on 1 July.',
+  fallback: 'clueCount',
+};
+
+/** The plan written on the evening of 1 July: the trigger, the floor, the stop and the target as four dashed lines */
+const BTC_READ_PLAN: ChartScene = {
+  ...BTC_READ_HOOK,
+  markers: [],
+  panes: undefined,
+  planLine: { price: 61_343.6, label: 'Trigger' },
+  levels: [
+    { price: 57_802.2, label: 'Floor' },
+    { price: 55_530.85, label: 'Stop' },
+    { price: 65_624.7, label: 'Target' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 14 June to 1 July 2026 with four dashed lines: the floor 57,802.20, a stop 55,530.85, a trigger 61,343.60 and a target 65,624.70.',
+  fallback: 'readOrder',
+};
+
+/** The same plan on 2 July, the day the trigger fired, the close marked */
+const BTC_READ_FIRED: ChartScene = {
+  ...BTC_READ_PLAN,
+  end: '2026-07-02',
+  bars: 19,
+  markers: [{ date: '2026-07-02', text: '61,557.60', position: 'above' }],
+  label:
+    'Bitcoin spot daily candles from 14 June to 2 July 2026 with the same four dashed lines: the floor 57,802.20, a stop 55,530.85, a trigger 61,343.60 and a target 65,624.70, and the close of 2 July at 61,557.60.',
+};
+
+/** Bitcoin 14 June to 22 July 2026: the close of the trigger day, the day the pair was known, the day the target was touched */
+const BTC_READ_AFTER: ChartScene = {
+  ...BTC_READ_PLAN,
+  end: '2026-07-22',
+  bars: 39,
+  markers: [
+    { date: '2026-07-02', text: '61,557.60', position: 'below' },
+    { date: '2026-07-03', text: 'RSI pair known', position: 'above' },
+    { date: '2026-07-20', text: '65,806.70', position: 'above' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 14 June to 22 July 2026 with the same four dashed lines: the close of 2 July at 61,557.60, then the high of 65,806.70 on 20 July.',
+};
+
+/** Bitcoin 25 October to 19 November 2026: a hammer on 9 November, the trigger above its high that no close reached */
+const BTC_READ_HAMMER: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-11-19',
+  bars: 26,
+  markers: [
+    { date: '2026-11-09', text: 'Hammer', position: 'below' },
+    { date: '2026-11-11', text: '74,013.60', position: 'above' },
+    { date: '2026-11-19', text: '61,985.20', position: 'below' },
+  ],
+  planLine: { price: 75_603.4, label: 'Trigger' },
+  label:
+    'Bitcoin spot daily candles from 25 October to 19 November 2026 with a dashed trigger at 75,603.40: a hammer on 9 November, a best close of 74,013.60 on 11 November, and a close of 61,985.20 on 19 November.',
+  fallback: 'clueSources',
+};
+
+/** Solana 8 November to 10 December 2026: the stop on the low of 64.87, the fall past it on 3 and 4 December */
+const SOL_READ_FRIEND: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2026-12-10',
+  bars: 33,
+  markers: [
+    { date: '2026-11-21', text: '64.87', position: 'below' },
+    { date: '2026-11-23', text: '72.03', position: 'above' },
+    { date: '2026-12-03', text: '62.33', position: 'above' },
+    { date: '2026-12-04', text: '51.99', position: 'below' },
+  ],
+  planLine: { price: 64.87, label: 'Stop level' },
+  label:
+    'Solana spot daily candles from 8 November to 10 December 2026 with a dashed stop level at 64.87: a low of 64.87 on 21 November, a close of 72.03 on 23 November, then lows of 62.33 on 3 December and 51.99 on 4 December.',
+  fallback: 'readOrder',
+};
+
+const lessonReadSetup: Lesson = {
+  id: 'lesson-read-setup',
+  number: 71,
+  title: 'Reading a whole chart',
+  stage: 'When clues agree',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'A low, three clues',
+      chart: BTC_READ_HOOK,
+      presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
+      text: 'Bitcoin closed on 1 July 2026 at 60,027.70, after a day with a low of 57,802.20, the lowest in 60 days. Zoe has Lesson 70’s list of five clues and its rule: no clean stack, no trade. The chart ends here, so it shows only what she could see that evening. A swing low is known two days late (Lesson 31). Which clues are on it, and what does her plan say?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekReadSetup',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      preview: [
+        'How to read a chart in one fixed order',
+        'How to write the entry as a trigger, with its order',
+        'How to place a stop with room and name a target',
+        'How to check that the reward is worth the risk',
+      ],
+    },
+    {
+      title: 'The reading order',
+      art: 'readOrder',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Read a chart in one fixed order, so no clue hides another and no mood picks the order. Lesson 32’s five steps grow into eight: the bigger clock, the place, a shape, the line’s two points, a candle, the trigger and its order, the stop and its room, the target and the size. Our charts are daily; the weekly one is in the time menu (Lesson 30).',
+    },
+    {
+      title: 'Pick three: the clues on 1 July',
+      quiz: {
+        format: 'pick',
+        question:
+          'Zoe’s list has five clues. Which three are on the chart on the evening of 1 July? Pick three.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        chart: BTC_READ_CLUES,
+        tiles: [
+          { label: 'A low at the 60-day floor', icon: 'pin', right: true },
+          { label: 'RSI under 40', icon: 'calm', right: true },
+          { label: 'A divergence on the MACD line', icon: 'eye', right: true },
+          { label: 'An RSI divergence that needs 1 July’s low', icon: 'repeat', right: false },
+          { label: 'A hammer candle', icon: 'gear', right: false },
+          { label: 'A close over a ceiling', icon: 'cloud', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The low, 57,802.20, is the lowest of 60 days, and RSI reads 37.2. On the MACD line the lows of 18 and 25 June were lower in price (62,260.70, then 58,112.00) and higher on the line (−2,438.50, then −2,218.80): a divergence, read by Lesson 68’s rule. The RSI pair is not a clue yet: a swing low is known two days late (Lesson 31), so 1 July’s low counts only from 3 July. The candle is no hammer (lower line 828.80, under twice its body, 2,793.40), and no ceiling was closed over.',
+      },
+    },
+    {
+      title: 'A stack of three, really two',
+      chart: BTC_READ_CROSSES,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'On Lesson 70’s list, 1 July has a place, an RSI and a divergence. But RSI and the MACD line come from the same closes: one kind, a reading of a line. So it is two views, not three. Her list asks for two kinds, so she goes on. The other two clues are off: no hammer, and the histogram sits just over zero after four crosses in five days, a whipsaw (Lessons 50 and 56).',
+    },
+    {
+      title: 'Plan the entry, the stop and the target',
+      chart: BTC_READ_PLAN,
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'Write it that evening; the weekly view and a shape are left out here. Trigger (Lesson 61): a close over 1 July’s high, 61,343.60. Our spot market has no Stop tab (Lesson 21), so after that close you press a market buy (Lesson 63). Stop (Lesson 65): one average range, 2,271.35 (Lesson 24), under the floor: 55,530.85, not just under 57,802.20. Target (Lessons 40 and 66): a level, the nearest swing high above on this chart, 22 June, 65,624.70.',
+    },
+    {
+      title: 'Math: the stop, the reward, the ratio',
+      chart: BTC_READ_FIRED,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'On 2 July Bitcoin closed at 61,557.60, over the trigger, so the plan says buy. Before the click, count what the plan risks and what it can win: Lesson 22’s ratio, and Lesson 53’s wins needed. Real prices, before fees and any worse fill. Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Stop, a range under', sum: '57,802.20 − 2,271.35 = 55,530.85' },
+          { label: 'Risk a coin', sum: '61,557.60 − 55,530.85 = 6,026.75' },
+          { label: 'Reward a coin', sum: '65,624.70 − 61,557.60 = 4,067.10' },
+          { label: 'Reward ÷ risk', sum: '4,067.10 ÷ 6,026.75 ≈ 0.67' },
+          { label: 'Risk plus reward', sum: '6,026.75 + 4,067.10 = 10,093.85' },
+          { label: 'Wins needed', sum: '6,026.75 ÷ 10,093.85 ≈ 0.60' },
+        ],
+        answer:
+          'The stop is 6,026.75 a coin away and the target only 4,067.10: the reward is about two thirds of the risk (**0.67**). The plan has to win about 60 trades in 100 just to come out even, before fees (0.1% each way on spot).',
+      },
+    },
+    {
+      title: 'What does 0.67 say?',
+      quiz: {
+        context:
+          'A made-up bar for this lesson: skip a plan whose reward ÷ risk is under 1.00. It is our bar, not a law.',
+        question: 'Zoe’s plan reads 0.67. What does that say?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'The setup is excellent, because three clues agree',
+          'The stop is too far, so move it up to 57,800 to fix the ratio',
+          'The reward is under the risk, so the plan says skip',
+          'Nothing, because a ratio cannot be checked before the trade',
+        ],
+        correct: 2,
+        explain:
+          'Reward ÷ risk is counted before the click (Lesson 22). At 0.67 the plan must win about 60 in 100 to come out even, and in Lesson 60’s count a target as far as the stop was touched about as often as the stop. Moving the stop up to 57,800 would lift the ratio to 1.08, but a stop sits where the idea fails (Lessons 28 and 32), not where the ratio looks nice, and 57,800 is only 2.20 under the low: the slip of Lesson 65.',
+      },
+    },
+    {
+      title: 'What happened',
+      chart: BTC_READ_AFTER,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'The next day, 2 July, closed at 61,557.60: over the trigger by only 0.35%, a thin break (Lesson 39). The RSI pair of Lesson 68 showed only on 3 July. The target was touched on 20 July (high 65,806.70), 18 days later; the stop level, 55,530.85, was not touched until 21 November. One case. A skipped plan that would have won is not a wrong rule, and a lucky one is not a right rule (Lessons 15 and 28).',
+    },
+    {
+      title: 'The stack with no trade',
+      chart: BTC_READ_HAMMER,
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'Bitcoin on 9 November 2026 showed a hammer (Lesson 34), a low 0.4% over its 60-day floor and RSI 37.8. The trigger (Lesson 61) was a close over the hammer’s high, 75,603.40. In ten days no close got there; the best was 74,013.60, so no trade was placed. On 19 November the close was 61,985.20, 17.7% under the hammer’s close. We picked this day afterwards (Lesson 15). A trigger that never fires is a skip, not a miss.',
+    },
+    {
+      title: 'Order: put the plan in order',
+      quiz: {
+        format: 'order',
+        question:
+          'Put Zoe’s plan in order, the order of the reading. Each step needs the ones above it.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        steps: [
+          'Write the trigger and its order, the entry',
+          'Write the stop and the target, from the chart’s levels',
+          'Count reward ÷ risk against your bar',
+          'Size the coins from the stop, if the plan passes',
+          'Write the plan as a note',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The trigger gives the entry, and the order that fits it (Lesson 63). The stop, with room past the level (Lesson 65), and the target are levels on the chart; risk and reward are both counted from the entry, so the ratio comes after all three. With them, you count reward ÷ risk; under the bar you skip (Lesson 22). Only a plan that passes gets a size: the loss you accept divided by the stop distance (Lesson 17). The note holds all of it before the click (Lesson 28).',
+      },
+    },
+    {
+      title: 'A friend’s setup',
+      chart: SOL_READ_FRIEND,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Lena’s friend sends Solana on 23 November 2026: close 72.03, RSI 31.4 and an RSI divergence on lows of 67.41 and 64.87. Two of five clues. “Buy at 72.03, stop at 64.87.” No target, so no ratio; the stop sits on the low with no room (Lesson 65), 7.16 away, 9.9%. On 3 December the low was 62.33, so the stop was reached; a stop can fill lower (Lesson 21). On 4 December: 51.99, 27.8% under 72.03.',
+    },
+    {
+      title: 'Which plan does the rule skip?',
+      quiz: {
+        context:
+          'SunCoin is made up. The rule: skip a plan whose reward ÷ risk is under 1.00. Plan A: entry 25.00, stop 23.00, next ceiling 30.00. Plan B: entry 25.00, stop 20.00, next ceiling 27.00.',
+        question: 'Which plan does the rule skip?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        options: ['Plan A', 'Plan B', 'Both plans', 'Neither plan'],
+        correct: 1,
+        explain:
+          'Plan A risks 25.00 − 23.00 = 2.00 to win 30.00 − 25.00 = 5.00: 2.5, so it stays. Plan B risks 25.00 − 20.00 = 5.00 to win 27.00 − 25.00 = 2.00: 0.4, so the rule skips it. Plan B would have to win about 71 trades in 100 to come out even (5.00 ÷ 7.00), against 29 for Plan A (2.00 ÷ 7.00).',
+      },
+    },
+  ],
+  // Your call, after the last card: a friend says five clues earn a bigger size
+  moment: {
+    context:
+      'SunCoin is made up. Zoe’s plan: entry 60.00, stop 56.00, a loss accepted of 24.00, so 6 coins (24.00 ÷ 4.00). A friend says five clues line up and she should risk triple, 18 coins.',
+    question: 'What does she do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Buy 18 coins, because five clues earn a bigger size',
+      'Buy 18 coins and skip the stop, so no loss can show',
+      'Skip the trade, because the friend sounds too forceful',
+      'Keep 6 coins, because the stop sets the size',
+    ],
+    correct: 3,
+    explain:
+      'Clues change whether you act, never the size rule. The size is the loss you accept divided by the distance to the stop (Lesson 17): 24.00 ÷ 4.00 = 6 coins. At 18 coins, a stop hit loses 72.00, three times what she chose, and no stop leaves the loss open. Skipping because a friend is forceful lets a mood decide, as a crowd’s does in Lesson 18.',
+  },
+  checks: [],
+  notePrompt:
+    'Open any coin’s 1d chart. Before you look at the next candles, write the trigger, the stop with its room, the target and reward ÷ risk.',
+  canDo: [
+    { text: 'read a chart in one fixed order' },
+    { text: 'tell two clues from one source from clues from different sources' },
+    { text: 'write a trigger, a stop with room and a target before the click' },
+    { text: 'count reward ÷ risk and skip a plan that falls under your bar' },
+    { text: 'size the coins from the stop, whatever the clues say' },
+  ],
+  recap: {
+    title: 'Reading a whole chart',
+    points: [
+      { text: 'Read a chart in one fixed order, so one clue never hides another.' },
+      { text: 'Three clues can line up and the reward can still be smaller than the risk.' },
+      {
+        text: 'Write the trigger, the stop with room, the target, the size and the note before the click.',
+      },
+      { text: 'A trigger that never fires is a skip, not a miss.' },
+    ],
+    highlight: {
+      text: 'You can now read a chart in one fixed order and turn it into a written plan, with the reward counted against the risk. A plan that fails the count is skipped, and the clues never change the size. Next up: the checkpoint, “Checkpoint: when clues agree”.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -19893,6 +21265,10 @@ export const LESSONS: readonly Lesson[] = [
   lessonStopRoom,
   lessonExitPlan,
   lessonTrailingStop,
+  lessonDivergence,
+  lessonDivergencePlaces,
+  lessonConfluence,
+  lessonReadSetup,
 ];
 
 export function getLesson(id: LessonId): Lesson {

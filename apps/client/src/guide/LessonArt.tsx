@@ -14016,6 +14016,614 @@ function MoveStop() {
 
 const RsiMarks = () => <RsiGauge marks />;
 
+// ─── Lesson 68 (chapter 20, 2026-12-22): when price and the line disagree ───
+// Drawn, no chart. The four small pictures are shapes, not data (price on top in white, the line under it in amber); the bars are
+// drawn from our count of the RSI on Bitcoin, Solana and LINK (Bybit spot daily candles, closed days to 20 Dec 2026,
+// the close ten days after the signal day against the signal day). Amber and white only.
+
+const PeekDivergence = peek([
+  { Icon: ChartLine, line1: 'Price', line2: 'vs line' },
+  { Icon: ListChecks, line1: 'Four', line2: 'kinds' },
+  { Icon: Ruler, line1: 'Pick the', line2: 'pair' },
+  { Icon: Warning, line1: 'Not a', line2: 'forecast' },
+]);
+
+/** The four kinds of pair, in the order of the match question: price points and line points, the two marked ones at index 1 and 3 */
+const DIVERGENCE_SHAPES: { price: [number, number][]; line: [number, number][] }[] = [
+  // regular bearish: a higher high in price, a lower high in the line
+  {
+    price: [
+      [6, 24],
+      [26, 8],
+      [46, 20],
+      [76, 4],
+      [98, 16],
+    ],
+    line: [
+      [6, 56],
+      [26, 40],
+      [46, 52],
+      [76, 46],
+      [98, 54],
+    ],
+  },
+  // regular bullish: a lower low in price, a higher low in the line
+  {
+    price: [
+      [6, 6],
+      [26, 24],
+      [46, 12],
+      [76, 28],
+      [98, 14],
+    ],
+    line: [
+      [6, 38],
+      [26, 56],
+      [46, 44],
+      [76, 50],
+      [98, 40],
+    ],
+  },
+  // hidden bullish: a higher low in price, a lower low in the line
+  {
+    price: [
+      [6, 6],
+      [26, 26],
+      [46, 12],
+      [76, 18],
+      [98, 8],
+    ],
+    line: [
+      [6, 38],
+      [26, 50],
+      [46, 40],
+      [76, 58],
+      [98, 44],
+    ],
+  },
+  // hidden bearish: a lower high in price, a higher high in the line
+  {
+    price: [
+      [6, 22],
+      [26, 6],
+      [46, 20],
+      [76, 12],
+      [98, 24],
+    ],
+    line: [
+      [6, 52],
+      [26, 46],
+      [46, 54],
+      [76, 38],
+      [98, 50],
+    ],
+  },
+];
+
+/** One pair of readings: the price over its line, the two points compared marked on both */
+function DivergencePair({
+  x,
+  y,
+  shape,
+}: {
+  x: number;
+  y: number;
+  shape: (typeof DIVERGENCE_SHAPES)[number];
+}) {
+  const path = (pts: [number, number][]) =>
+    pts.map(([px, py], i) => `${i ? 'L' : 'M'}${x + px} ${y + py}`).join(' ');
+  return (
+    <g>
+      <path d={path(shape.price)} className={`${styles.stroke} ${styles.white}`} />
+      <path d={path(shape.line)} className={`${styles.stroke} ${styles.amber}`} />
+      {[1, 3].map((i) => (
+        <g key={i}>
+          <circle
+            cx={x + shape.price[i][0]}
+            cy={y + shape.price[i][1]}
+            r="3.5"
+            className={`${styles.body} ${styles.white}`}
+          />
+          <circle
+            cx={x + shape.line[i][0]}
+            cy={y + shape.line[i][1]}
+            r="3.5"
+            className={`${styles.body} ${styles.amber}`}
+          />
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** The first kind alone, drawn big: price makes a higher high while the line under it makes a lower one */
+function DivergenceOne() {
+  const shape = {
+    price: DIVERGENCE_SHAPES[0].price.map(([px, py]) => [px * 1.7, py * 1.6] as [number, number]),
+    line: DIVERGENCE_SHAPES[0].line.map(
+      ([px, py]) => [px * 1.7, 18 + (py - 36) * 1.6 + 36] as [number, number]
+    ),
+  };
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <DivergencePair x={112} y={20} shape={shape} />
+      <Say x={292} y={34} tone="white">
+        price
+      </Say>
+      <Say x={292} y={120} tone="amber">
+        the line
+      </Say>
+      <Say x={204} y={144} tone="muted">
+        higher high, lower line
+      </Say>
+    </>
+  );
+}
+
+/** The four kinds side by side: price on top in white, the line under it in amber, no names */
+function DivergenceKinds() {
+  const cells: [number, number][] = [
+    [100, 14],
+    [210, 14],
+    [100, 78],
+    [210, 78],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {DIVERGENCE_SHAPES.map((shape, i) => (
+        <DivergencePair key={i} x={cells[i][0]} y={cells[i][1]} shape={shape} />
+      ))}
+      <Say x={204} y={149} tone="muted">
+        price on top, the line under it
+      </Say>
+    </>
+  );
+}
+
+/** Our count on the RSI: the share that went the way each kind hints, against an ordinary day */
+function CountBarsDivergence() {
+  const base = 66;
+  const k = 0.62;
+  const groups: [number, string, string, number, string][] = [
+    [128, 'regular', 'bullish', 32.6, '14 of 43'],
+    [182, 'hidden', 'bullish', 50.0, '35 of 70'],
+    [236, 'regular', 'bearish', 55.8, '29 of 52'],
+    [290, 'hidden', 'bearish', 50.0, '31 of 62'],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={19} tone="muted">
+        % higher (left), % lower (right)
+      </Say>
+      {groups.map(([cx, line1, line2, v, n]) => (
+        <g key={`${line1}${line2}`}>
+          <rect
+            x={cx - 16}
+            y={base - v * k}
+            width="32"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={base + 11} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 22} tone="muted">
+            {line2}
+          </Say>
+          <Say x={cx} y={base + 33} tone="white">
+            {v.toFixed(1)}
+          </Say>
+          <Say x={cx} y={base + 44} tone="muted">
+            {n}
+          </Say>
+        </g>
+      ))}
+      <line
+        x1="106"
+        x2="204"
+        y1={base - 48.5 * k}
+        y2={base - 48.5 * k}
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+      />
+      <line
+        x1="214"
+        x2="312"
+        y1={base - 51.4 * k}
+        y2={base - 51.4 * k}
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+      />
+      <Say x={155} y={base - 48.5 * k - 4} tone="white">
+        any day 48.5
+      </Say>
+      <Say x={263} y={base - 51.4 * k - 4} tone="white">
+        any day 51.4
+      </Say>
+      <Say x={204} y={124} tone="muted">
+        RSI, three coins, ten days later
+      </Say>
+      <Say x={204} y={136} tone="muted">
+        overlapping days
+      </Say>
+      <Say x={204} y={148} tone="amber">
+        before fees; a tilt, not a test
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 69 (chapter 20, 2026-12-22): where a disagreement happens ───
+// Drawn, no chart. `placeNotOdds` is made-up SunCoin and carries no number but the label "same"; `countBarsPlace`
+// is drawn from our count of the RSI's regular bearish divergences on Bitcoin, Solana and LINK (Bybit spot daily
+// candles, closed days to 20 Dec 2026, the close ten days after the signal day against the signal day).
+
+const PeekDivergencePlaces = peek([
+  { Icon: MagnifyingGlass, line1: 'A place', line2: 'to look' },
+  { Icon: Stack, line1: 'Zones,', line2: 'shapes' },
+  { Icon: Gauge, line1: 'A place', line2: 'is no odds' },
+  { Icon: Warning, line1: 'A wrong', line2: 'price' },
+]);
+
+/** A zone with the wrong price above it, a reading under it, and equal odds at a zone and anywhere */
+function PlaceNotOdds() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <line
+        x1="108"
+        x2="300"
+        y1="26"
+        y2="26"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={204} y={20} tone="amber">
+        wrong price
+      </Say>
+      <rect x="108" y="36" width="192" height="26" rx="4" className={styles.panel} />
+      <Say x={204} y={53} tone="white">
+        zone
+      </Say>
+      <line
+        x1="112"
+        x2="228"
+        y1="82"
+        y2="82"
+        className={`${styles.stroke} ${styles.muted} ${styles.guideLine}`}
+      />
+      <PathArrow
+        points={[
+          [228, 82],
+          [260, 96],
+        ]}
+        className={styles.amber}
+      />
+      <Say x={284} y={90} tone="muted">
+        line
+      </Say>
+      <Say x={204} y={108} tone="amber">
+        odds: same
+      </Say>
+      <rect
+        x="126"
+        y="114"
+        width="60"
+        height="8"
+        rx="2"
+        className={`${styles.body} ${styles.white}`}
+      />
+      <rect
+        x="222"
+        y="114"
+        width="60"
+        height="8"
+        rx="2"
+        className={`${styles.body} ${styles.white}`}
+      />
+      <Say x={156} y={135} tone="muted">
+        at a zone
+      </Say>
+      <Say x={252} y={135} tone="muted">
+        anywhere
+      </Say>
+      <Say x={204} y={148} tone="muted">
+        SunCoin, made up
+      </Say>
+    </>
+  );
+}
+
+/** Our count near an old high: the share that closed lower ten days later, against an ordinary day */
+function CountBarsPlace() {
+  const base = 72;
+  const k = 0.62;
+  const groups: [number, string, string, number, string][] = [
+    [132, 'near,', 'divergence', 42.9, '12 of 28'],
+    [204, 'further,', 'divergence', 70.8, '17 of 24'],
+    [276, 'near, plain', 'higher highs', 55.6, '30 of 54'],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="150" rx="10" className={styles.panel} />
+      <Say x={204} y={19} tone="muted">
+        % that closed lower
+      </Say>
+      {groups.map(([cx, line1, line2, v, n]) => (
+        <g key={line1 + line2}>
+          <rect
+            x={cx - 18}
+            y={base - v * k}
+            width="36"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={base + 11} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 22} tone="muted">
+            {line2}
+          </Say>
+          <Say x={cx} y={base + 33} tone="white">
+            {v.toFixed(1)}
+          </Say>
+          <Say x={cx} y={base + 44} tone="muted">
+            {n}
+          </Say>
+        </g>
+      ))}
+      <line
+        x1="106"
+        x2="312"
+        y1={base - 51.4 * k}
+        y2={base - 51.4 * k}
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+      />
+      <Say x={146} y={base - 51.4 * k - 4} tone="white">
+        any day 51.4
+      </Say>
+      <Say x={204} y={128} tone="muted">
+        RSI, three coins, ten days later
+      </Say>
+      <Say x={204} y={140} tone="muted">
+        before fees; small sets
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        no sign a place helped
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 70 (chapter 20, 2026-12-22): stacking clues ───
+// Drawn, no chart. `clueSources` is the five kinds of clue; `clueCount` the same five with the ones our count uses (three
+// of them read one line); `countBarsStack` is drawn from our count of five bullish clues on Bitcoin, Solana and LINK
+// (Bybit spot daily candles, closed days to 20 Dec 2026, the close ten days after the day against the day).
+
+const PeekConfluence = peek([
+  { Icon: Stack, line1: 'Stacked', line2: 'clues' },
+  { Icon: Eye, line1: 'One', line2: 'opinion' },
+  { Icon: ListChecks, line1: 'Count', line2: 'the clues' },
+  { Icon: Prohibit, line1: 'No stack,', line2: 'no trade' },
+]);
+
+/** The five kinds of clue, each joined to one arrow toward a plan */
+function ClueSources() {
+  const kinds = ['a place', 'a shape', 'a candle', 'a line’s reading', 'a bigger clock'];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {kinds.map((name, i) => (
+        <g key={name}>
+          <rect x="100" y={16 + i * 23} width="112" height="19" rx="4" className={styles.panel} />
+          <Say x={156} y={29 + i * 23} tone="white">
+            {name}
+          </Say>
+          <line
+            x1="212"
+            x2="232"
+            y1={25.5 + i * 23}
+            y2={25.5 + i * 23}
+            className={`${styles.stroke} ${styles.muted} ${styles.guideLine}`}
+          />
+        </g>
+      ))}
+      <line
+        x1="232"
+        x2="232"
+        y1="25.5"
+        y2="117.5"
+        className={`${styles.stroke} ${styles.muted} ${styles.guideLine}`}
+      />
+      <PathArrow
+        points={[
+          [232, 71.5],
+          [256, 71.5],
+        ]}
+        className={styles.amber}
+      />
+      <rect x="258" y="56" width="50" height="31" rx="4" className={styles.panel} />
+      <Say x={283} y={75} tone="amber">
+        plan
+      </Say>
+      <Say x={204} y={146} tone="muted">
+        five kinds of clue
+      </Say>
+    </>
+  );
+}
+
+/** The five kinds again, with the clues we count under their kind: three of them read one line */
+function ClueCount() {
+  const rows: [string, number, number, string[] | null][] = [
+    ['a place', 12, 17, ['floor']],
+    ['a candle', 33, 17, ['hammer']],
+    ['a line’s reading', 54, 29, ['RSI, histogram,', 'divergence']],
+    ['a shape', 87, 17, null],
+    ['a bigger clock', 108, 17, null],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {rows.map(([name, y, h, chips]) => (
+        <g key={name}>
+          <rect
+            x="100"
+            y={y}
+            width="102"
+            height={h}
+            rx="4"
+            className={chips ? styles.panel : styles.eaten}
+          />
+          <Say x={151} y={y + h / 2 + 4} tone={chips ? 'white' : 'muted'}>
+            {name}
+          </Say>
+          {chips ? (
+            <>
+              <rect x="212" y={y} width="96" height={h} rx="4" className={styles.panel} />
+              {chips.map((chip, j) => (
+                <Say
+                  key={chip}
+                  x={260}
+                  y={chips.length === 1 ? y + h / 2 + 4 : y + 11 + j * 12}
+                  tone="amber"
+                >
+                  {chip}
+                </Say>
+              ))}
+            </>
+          ) : (
+            <Say x={260} y={y + h / 2 + 4} tone="muted">
+              not counted
+            </Say>
+          )}
+        </g>
+      ))}
+      <Say x={204} y={138} tone="muted">
+        three of our five counted clues
+      </Say>
+      <Say x={204} y={150} tone="amber">
+        come from one line
+      </Say>
+    </>
+  );
+}
+
+/** Our count: the share that closed higher ten days later, by how many of the five clues showed */
+function CountBarsStack() {
+  const base = 62;
+  const k = 0.62;
+  const groups: [number, string, number, string, string][] = [
+    [128, 'no clues', 48.9, '1,418 of', '2,901'],
+    [182, '1 clue', 49.8, '766 of', '1,537'],
+    [236, '2 clues', 45.5, '385 of', '846'],
+    [290, '3 or more', 45.1, '83 of', '184'],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={16} tone="muted">
+        % that closed higher
+      </Say>
+      {groups.map(([cx, label, v, n1, n2]) => (
+        <g key={label}>
+          <rect
+            x={cx - 16}
+            y={base - v * k}
+            width="32"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={base + 11} tone="muted">
+            {label}
+          </Say>
+          <Say x={cx} y={base + 22} tone="white">
+            {v.toFixed(1)}
+          </Say>
+          <Say x={cx} y={base + 33} tone="muted">
+            {n1}
+          </Say>
+          <Say x={cx} y={base + 44} tone="muted">
+            {n2}
+          </Say>
+        </g>
+      ))}
+      <line
+        x1="106"
+        x2="312"
+        y1={base - 48.5 * k}
+        y2={base - 48.5 * k}
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+      />
+      <Say x={204} y={base - 48.5 * k - 4} tone="white">
+        any day 48.5
+      </Say>
+      <Say x={204} y={124} tone="muted">
+        three coins, ten days later
+      </Say>
+      <Say x={204} y={136} tone="muted">
+        before fees; our recipe
+      </Say>
+      <Say x={204} y={148} tone="amber">
+        more clues, fewer days
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 71 (chapter 20, 2026-12-22): reading a whole chart ───
+// Drawn, no chart. `readOrder` is the eight steps of the reading order, top to bottom, with one arrow beside them.
+
+const PeekReadSetup = peek([
+  { Icon: ListChecks, line1: 'Read in', line2: 'order' },
+  { Icon: Compass, line1: 'Plan the', line2: 'entry' },
+  { Icon: Target, line1: 'Stop and', line2: 'target' },
+  { Icon: Gauge, line1: 'Worth', line2: 'the risk?' },
+]);
+
+/** The eight steps of the reading order, one under the other, with one arrow down beside them */
+function ReadOrder() {
+  const steps = [
+    'bigger clock',
+    'the place',
+    'a shape',
+    'line’s two points',
+    'a candle',
+    'trigger, order',
+    'stop and room',
+    'target and size',
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {steps.map((name, i) => (
+        <g key={name}>
+          <rect x="100" y={12 + i * 17.5} width="132" height="15" rx="4" className={styles.panel} />
+          <Say x={166} y={23.5 + i * 17.5} tone="white">
+            {`${i + 1}. ${name}`}
+          </Say>
+        </g>
+      ))}
+      <PathArrow
+        points={[
+          [248, 16],
+          [248, 142],
+        ]}
+        className={styles.amber}
+      />
+      <Say x={284} y={70} tone="amber">
+        one fixed
+      </Say>
+      <Say x={284} y={83} tone="amber">
+        order
+      </Say>
+    </>
+  );
+}
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -14403,6 +15011,19 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   countBarsEntry: CountBarsEntry,
   entryStop: EntryStop,
   moveStop: MoveStop,
+  peekDivergence: PeekDivergence,
+  divergenceOne: DivergenceOne,
+  divergenceKinds: DivergenceKinds,
+  countBarsDivergence: CountBarsDivergence,
+  peekDivergencePlaces: PeekDivergencePlaces,
+  placeNotOdds: PlaceNotOdds,
+  countBarsPlace: CountBarsPlace,
+  peekConfluence: PeekConfluence,
+  clueSources: ClueSources,
+  clueCount: ClueCount,
+  countBarsStack: CountBarsStack,
+  peekReadSetup: PeekReadSetup,
+  readOrder: ReadOrder,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

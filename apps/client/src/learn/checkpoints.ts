@@ -30,6 +30,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch17',
   'checkpoint-ch18',
   'checkpoint-ch19',
+  'checkpoint-ch20',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -2602,6 +2603,138 @@ const checkpointCh19: Checkpoint = {
   ],
 };
 
+// Chapter 20's checkpoint (owner 2026-12-22, note 253 of the topic notes, fact checked against the
+// built Lessons 68 to 71): ten multiple-choice questions; pass at eight, as the others. Each question
+// stands alone, with made-up numbers (none repeats a lesson's sums).
+const checkpointCh20: Checkpoint = {
+  id: 'checkpoint-ch20',
+  title: 'Checkpoint: when clues agree',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question: 'A coin makes a higher high while its RSI makes a lower high. What is this called?',
+      options: ['Hidden bullish', 'Regular bullish', 'Hidden bearish', 'Regular bearish'],
+      correct: 3,
+      explain:
+        'A higher high in price with a lower high in the line is a regular bearish divergence: price makes a new extreme and the line does not follow (Lesson 68). The bullish kinds are about lows, and the hidden kinds turn the picture round inside a move already going on. It describes a weaker push, not a fall to come.',
+      taughtIn: { kind: 'lesson', id: 'lesson-divergence' },
+    },
+    {
+      question:
+        'SunCoin is made up and is in a climb. Its lows are 40.00, then 42.00. The RSI reads 45 at the first low and 38 at the second. Which is this?',
+      options: ['Regular bullish', 'Hidden bullish', 'Regular bearish', 'No divergence'],
+      correct: 1,
+      explain:
+        'Price made a higher low (42.00 over 40.00) and the line a lower one (38 under 45), inside a climb: a hidden bullish divergence (Lesson 68). A regular bullish one needs a lower low in price, and regular bearish is about highs. Price and line disagree, so it is not "no divergence". It is a clue, not a promise.',
+      taughtIn: { kind: 'lesson', id: 'lesson-divergence' },
+    },
+    {
+      question:
+        'One reader pairs Bitcoin’s two highs by their closes and finds an RSI divergence. Another pairs them by the swing highs and finds none, on the same chart. What does this teach?',
+      options: [
+        'Fix the pair’s rule before you look',
+        'The RSI was wrong on one of the days',
+        'The highs always beat the closes',
+        'A divergence only shows on the MACD',
+      ],
+      correct: 0,
+      explain:
+        'A different pair of points can give a different answer, so the rule for the pair is written first, as part of the plan (Lessons 28 and 68). A pair picked after looking can be picked to fit. Neither the line nor "highs over closes" is wrong in general, and the same idea works on the MACD line too.',
+      taughtIn: { kind: 'lesson', id: 'lesson-divergence' },
+    },
+    {
+      question:
+        'A bearish divergence shows at a three-touch ceiling. What does the ceiling add to Zoe’s plan?',
+      options: [
+        'Better odds, as our count showed',
+        'Permission to buy before the close',
+        'Proof, a place is a second voice',
+        'A price to watch, not proof',
+      ],
+      correct: 3,
+      explain:
+        'The zone gives the plan a price to watch: a close beyond its top is a break and proves the bearish reading wrong (Lessons 28 and 39). It is not extra proof, it never lets you skip the close (Lesson 32), and our count found no better odds near an old high (Lesson 69).',
+      taughtIn: { kind: 'lesson', id: 'lesson-divergence-places' },
+    },
+    {
+      question:
+        'Zoe counts regular bearish divergences on the RSI, three coins. Where the second high sat near an old high, 12 of 28 closed lower ten days later. On an ordinary day about half did. What does that say about the place?',
+      options: [
+        'It helped: a place makes it work',
+        'No sign the place helped',
+        'It proves divergence is useless',
+        'Far sets work every time',
+      ],
+      correct: 1,
+      explain:
+        '12 of 28 is 43%, under half and under an ordinary day, so there is no sign the place helped. But the sets are small, and the far set (17 of 24) is not all of them: the MACD line’s far set was 12 of 20. The count cannot show "useless" or "every time" either (Lesson 69). A place is for the plan’s price, not for better odds.',
+      taughtIn: { kind: 'lesson', id: 'lesson-divergence-places' },
+    },
+    {
+      question:
+        'SunCoin is made up. Zoe’s list has a low at its 60-day floor, a hammer, an RSI under 40 and a divergence on the MACD line. How many different kinds of clue is that?',
+      options: ['1 kind', '2 kinds', '3 kinds', '4 kinds'],
+      correct: 2,
+      explain:
+        'The floor is a place and the hammer is a candle. The RSI and the MACD divergence are both readings of a line made from the same closes: one kind. So three kinds, not four looks. Two clues that share their closes overlap (Lessons 57 and 70), so a count of four would be one opinion said twice.',
+      taughtIn: { kind: 'lesson', id: 'lesson-confluence' },
+    },
+    {
+      question:
+        'On a rare day three bullish clues show on a coin. What did our count find for the next ten days?',
+      options: [
+        'No better than after an ordinary day',
+        'Far more often higher, since it is rare',
+        'Always higher, three clues never fail',
+        'Always lower, clues cancel each other',
+      ],
+      correct: 0,
+      explain:
+        'Days with three or more clues were few (3.4% of days), and the close ten days later was higher about as often as after any day, or a little less (45.1% against 48.5%). More clues meant fewer days, not better odds. The sets are small and overlap, so "always" says more than we know. A stack is a clue, not a promise (Lesson 70).',
+      taughtIn: { kind: 'lesson', id: 'lesson-confluence' },
+    },
+    {
+      question:
+        'Zoe’s list, written before the chart, says a clean stack is two clues of different kinds. Today shows two clues, both readings of a line. A friend says buy anyway. What does her list say?',
+      options: [
+        'Buy half now, to be safe',
+        'Buy full size, since it is close enough',
+        'Leave it alone: the list came first',
+        'Count one kind twice to make two kinds',
+      ],
+      correct: 2,
+      explain:
+        'The list was fixed before the chart, so a day without a clean stack is left alone and she does not talk herself in afterwards (Lesson 70). Counting one kind twice is the slip of Lesson 51. Leaving a day alone may miss a move: our count does not show a stack wins, the rule only keeps her honest.',
+      taughtIn: { kind: 'lesson', id: 'lesson-confluence' },
+    },
+    {
+      question:
+        'Zoe reads a chart in one fixed order. Which question comes first, before any shape or line?',
+      options: [
+        'Where do I put the stop and size?',
+        'What does the bigger clock show?',
+        'How many coins should I buy now?',
+        'What does the RSI read today?',
+      ],
+      correct: 1,
+      explain:
+        'The order starts with the bigger clock (Lesson 64), then the place, a shape, the line’s pair, a candle, the trigger, the stop with room, and last the target and the size (Lesson 71). A fixed order means no clue hides another and no mood picks the order. The stop and the size come last: they are measured from the entry.',
+      taughtIn: { kind: 'lesson', id: 'lesson-read-setup' },
+    },
+    {
+      question:
+        'SunCoin is made up. Entry 20.00, stop 16.00, target 26.00, the nearest swing high above. What is reward ÷ risk?',
+      options: ['1.5', '0.67', '4.00', '6.00'],
+      correct: 0,
+      explain:
+        'Risk is 20.00 − 16.00 = 4.00. Reward is 26.00 − 20.00 = 6.00. 6.00 ÷ 4.00 = 1.5 (Lesson 22). 0.67 turns the division round, 4.00 is the risk alone and 6.00 the reward alone. It is counted before the click, so the plan passes a bar of 1.00 (Lesson 71); clues never change this sum.',
+      taughtIn: { kind: 'lesson', id: 'lesson-read-setup' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -2622,6 +2755,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh17,
   checkpointCh18,
   checkpointCh19,
+  checkpointCh20,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {
