@@ -2507,7 +2507,7 @@ trade and no Try it. Since 2026-12-21.
 **UI reproduction** — a new account with chapters 1 to 12's checkpoints passed and Lessons 45 to 48 done, on
 `http://localhost:5173`. Since 2026-12-21.
 
-1. Open the map → Expect the crown **Checkpoint: chart patterns** after Lesson 48 in chapter 13, open to test out; no "coming soon" title anywhere on the path.
+1. Open the map → Expect the crown **Checkpoint: chart patterns** after Lesson 48 in chapter 13, open to test out; no "coming soon" title in chapter 14 (since Lesson 52, 2026-12-22, chapter 15 after it shows three).
 2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try, and no chart.
 3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons 45 to 48). [checkpoint.retry]
    starts again.
@@ -2642,8 +2642,140 @@ practice trade and no Try it (the draft's "add VWAP" card is left out: **practic
 1. Open the map → Expect the crown **Checkpoint: indicators in plain words** after Lesson 51 in chapter 14, open to test out; no "coming soon" title anywhere on the path.
 2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try, and no chart.
 3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons 49 to 51). [checkpoint.retry] starts again.
-4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "More chapters are on the way." (no chapter is written after it); [checkpoint.done] → the map with the
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "the next chapter is open." (since Lesson 52, 2026-12-22, chapter 15 follows it; before, "More chapters are on the way."); [checkpoint.done] → the map with the
    crown ticked. Reload → still ticked (version 1 saved).
 5. Signed out, the landing page's path walk → Expect chapter 14 with its checkpoint as a built stop, no locked stop, and the card ticked ("Chapter 14 · 4 of 4 done"); all fourteen
-   cards ticked; the FAQ says "Fifty-one lessons in fourteen chapters".
+   cards ticked ("Fifty-two lessons in fifteen chapters" since Lesson 52, "Fifty-one lessons in fourteen chapters" before).
+6. Phone (390 px): no sideways scroll.
+
+### Learning path — Chapter 15, Lesson 52 "How deep was the dip?" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 14's checkpoints passed, on `http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade and no Try it (the draft's
+"draw a Fibonacci ladder" card is left out: **practice tour pending**, `draw-fib-retracement`; no Fibonacci tour exists). Since 2026-12-22.
+
+1. Open the map → Expect chapter 15 "Fibonacci levels" (amber band) with Lesson 52 "How deep was the dip?" built and the "coming soon" titles after it (since Lesson 53, 2026-12-22: Lesson 53 is built and two remain, "Aiming past the old high", "Checkpoint: Fibonacci levels"; since Lesson 54, one remains, the checkpoint; before, three, the first "When a level lines up"). [learn.card.start] Lesson 52 → Expect screen 1 of 19, **Where will the dip stop?**: Bitcoin's daily candles from 28 July to
+   15 August 2025, stopping on 15 August, with arrows "Low 111,915.70" below 3 August and "High 124,494.10" above 14 August; no dashed lines; "11.2%", "116,795.10", "As in Lesson 15,
+   nobody knew what came next."
+2. **What you will learn** (four stops: Fib / numbers · Share / given back · Two / clicks · Just a / mark; the four lines "Where the Fibonacci numbers come from" to "What our count says
+   about whether dips stop there") → **A dip is a share of the climb** (the drawn climb, dip and five dashed lines "23.6%", "38.2%", "50%", "61.8%", "78.6%", "lines at shares of the
+   climb"; _pullback_ and _Fibonacci retracement_ tappable; "In Lesson 41, a pullback gave back 26.9%", "Charting tools, ours too, mark five shares", "swing low to a swing high (Lesson 31)").
+3. **Math: the ladder** (the same drawing; "SunCoin is made up"; five steps: 60.00 − 40.00 = 20.00; 20.00 × 0.382 = 7.64; 60.00 − 7.64 = 52.36; 20.00 × 0.5 = 10.00; 60.00 − 10.00 = 50.00;
+   ends "the 38.2% line is **52.36** and the 50% line **50.00**") → **Where is the 61.8% line?** (options 161.80, 130.90, 119.10, 61.80; pick "119.10" → "Right." and the Why "130.90 slip adds
+   30.90 to the low; that dip would have given back only 38.2%"; any other → "Not quite." and **Try again**).
+4. **Where the numbers come from** (the drawn row 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89 with an arrow from 34 to 55, "34 ÷ 55 ≈ 0.618", "21 ÷ 55 ≈ 0.382", "0.5 is just half",
+   "arithmetic, not a law of markets"; "whether prices respect them is a question for data") → **Draw it in two clicks** (Bitcoin from 28 July to 22 August 2025 with five dashed lines
+   tagged "23.6%", "38.2%", "50%", "61.8%", "78.6%" on the price axis and arrows "Low 111,915.70", "High 124,494.10", "Dip low 116,795.10"; "In the Fib & Gann group, pick Fib Retracement",
+   "click the low first, then the high: the high sits on the 0 line", "ignore those", "You need not draw yet", "A swing is known late (Lesson 31)"). In the app, the left toolbar's Fib & Gann group has
+   Fib Retracement (two clicks, low then high); try it on a 1d chart and read each line's percent and price.
+5. **Which two candles mark the climb?** (the chart with arrows A (3 August), B (14 August), C (15 August), D (18 August), no dashed lines; pick "A, then B" → "Right." and the Why "The dip (C) is what
+   you read against the ladder, so it is not a click"; any other → "Not quite." and **Try again**) → **Marks, not magnets** (the drawn ladder again; "an idea, not a proven rule", "Lesson 38: a level
+   is a band"; Berwyn's analogy "Think of it as pencil marks on a door frame", ending "when you pick other points").
+6. **Two real dips** (Bitcoin 2025 beside Bitcoin 2026, each with its dashed lines; 2025 arrow "Close" below 18 August; 2026 arrows "Low", "Dip low",
+   "New high"; the five price tags stay off the half-width charts; _hindsight_ tappable; "74.45 above the 61.8% line, 0.06%", "30.3%", "738.23 under the 23.6% line", "2,025.61 above the 38.2% line", "(Lesson 15)") → **Which sentence is fair?**
+   (pick "Two dips are two cases: neither proves or disproves a mark" → "Right."; any other → "Not quite." and **Try again**).
+7. **We counted climbs** (the drawn bar of 411 split "129" and "282", "129 (31%): the low broke", "282 (69%): the low held", "BTC, SOL, LINK, daily, since 2021"; "411 climbs of at least 10%", "69%",
+   "54%", "24%", "Shallow dips are not counted") → **Did dips stop at the marks?** (the drawn ten bars 1, 2, 12, 32, 41, 35, 43, 54, 31, 31, the five amber dashed marks, "five marks", "moved 4 points";
+   "105 (37%)", "33% to 38%", "Depths were spread out", "a count, not a law").
+8. **What the count supports** (six tiles; the right three are "Of the dips that held the low, over half gave back at least half", "Depths were spread out, not bunched at the marks" and "Marks moved a few
+   points caught about as many dips"; a wrong pick, such as "Dips stop at 61.8%", → "Not quite." and **Try again**) → **Math: where to put the stop** (the drawn Lesson 32 picture, "The picture shows other prices";
+   six steps: 50.00 − 39.00 = 11.00; 22.00 ÷ 11.00 = 2; 2 × 50.00 = 100.00; 2 × 11.00 = 22.00; 60.00 − 50.00 = 10.00; 2 × 10.00 = 20.00; ends "Buy **2 coins**" and "here the target is closer than the stop").
+9. **Match: term to meaning** (four pairs: Depth of a dip, First click, Second click, The 50% line against their meanings; a wrong pairing → "Not quite." and **Try again**) → **Your call: "it touched 61.8%"**
+   (three options; pick "Keep the size small, put the stop just under the swing low, and wait for a sign" → "Right." and the Why "a place to look, not a promise", "54% of the dips that kept the low", "about three in ten
+   climbs were undone") → the summary ("What a retracement can and cannot tell you", four lines, the third "about three in ten undid the whole climb"; "Next up: Lesson 53, “When a level lines up”.") and the one-line
+   note sheet. No "Try it" screen.
+10. Phone (390 px): no sideways scroll; the five new pictures sit inside the picture box with every caption inside its frame; the two side-by-side charts show their five and four dashed lines without hiding the arrows.
+11. Chart offline (or the history request failing) → each chart shows the drawn ladder instead; no half-drawn chart.
+12. Signed out, the landing page's path walk → Expect a fifteenth row, "Chapter 15 · 1 of 4 done" (one built stop, three locked, no tick); fourteen cards ticked; the FAQ says
+    "Fifty-two lessons in fifteen chapters".
+
+### Learning path — Chapter 15, Lesson 53 "When a level lines up" (no Part B rows yet)
+
+**UI reproduction** — the same account as Lesson 52's, on `http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade and no Try it (**practice tour pending**: no Fibonacci tour exists; the
+lesson sends the learner to no tool). Since 2026-12-22.
+
+1. Open the map → Expect chapter 15 "Fibonacci levels" with Lessons 52 and 53 built ("When a level lines up" after "How deep was the dip?") and two "coming soon" titles ("Aiming past the old high",
+   "Checkpoint: Fibonacci levels"). [learn.card.start] Lesson 53 → Expect screen 1 of 16, **Three old highs, one new line**: Bitcoin's daily candles from 3 to 28 September 2026, stopping on 28 September,
+   one dashed line tagged "38.2%" on the price axis, arrows "82,280.10" (3 September), "74,961.20" (15 September), "87,401.90" (21 September), "82,539.10" (28 September); the text "16.6% in six days",
+   "82,649.55", "82,853.00 on 6 May", "82,478.10 on 10 May", "does a line beside old highs mean more than a line alone?".
+2. **What you will learn** (four stops: Lines up / with old · Which / points? · One / opinion · Look, / plan, wait; the four lines "What it means when a level lines up with an old floor or ceiling" to "The order
+   to work in: look, plan, then wait for your sign") → **A line beside an old line** (the drawn band with a dashed line inside it, "lines up", "old floor, a band", "far from it", "a line beside an old line";
+   _price zone_ and _Fibonacci retracement_ tappable; no teaser sentence at the end).
+3. **Spot the one that lines up** (the same picture above the question; options "The 23.6% line, 55.28", "The 38.2% line, 52.36", "The 50% line, 50.00", "The 61.8% line, 47.64"; pick the third → "Right." and the Why
+   "50.00 sits inside it", "1.96 above the band", "1.96 below it"; any other → "Not quite." and **Try again**).
+4. **We counted lined-up levels** (two drawn bars "Lined up: 59 of 289" 20.4% and "Not lined up: 53 of 360" 14.7%, "most dips ended elsewhere: 80% and 85%"; "the 282 dips of Lesson 52", "150 days", "A small tilt, not
+   proof. Most dips ended elsewhere.") → **Which reading is fair?** (pick the second, "A small tilt: …" → "Right." and the Why "the gap was uneven across the three lines (38.2%: 14 of 124 against 14 of 132; …)", "Lesson 38 counted
+   plain levels and found no gap"; any other → "Not quite." and **Try again**).
+5. **One real case, to its end** (Bitcoin from 3 September to 8 October 2026, the same dashed line "38.2%", arrows "Dip low" (28 September), "87,256.30" (2 October), "Close" (8 October); _hindsight_ tappable;
+   "held through 7 October", "two days after it (Lesson 31)", "145.60 under the 21 September high", "Lesson 42 names this stretch a stall") → **Your two points matter** (Bitcoin from 1 July to 31 August 2026 with
+   two dashed lines tagged "61.8% from 1 Jul" and "61.8% from 14 Aug", arrows "57,802.20", "62,532.80", "81,463.20"; "66,840.70", "69,764.21", "2,923.51 apart, 4.4%"; Berwyn's analogy "Think of it as two people measuring one hill
+   from two spots", ending "a chart has no one true spot").
+6. **Two traders, two ladders** (pick the fourth, "Both starts are fair, so a level is a band, and you write your two points down before the trade" → "Right." and the Why "that is why a level is a band (Lesson 38)",
+   "hindsight (Lesson 15)"; any other → "Not quite." and **Try again**) → **Five lines, one opinion** (the Lesson 52 ladder picture; _moving average_ tappable; "From Lesson 51", "an old floor or ceiling (Lesson 37) is a place where price turned before", "A trend line (Lesson 32) or a
+   moving average (Lesson 49) is read from the same prices", "None promise.").
+7. **Put the steps in order** (five steps, shown shuffled: "Find the swing points (Lesson 31)", "Draw the ladder between them", "Look for old floors or ceilings near a line", "Write your plan: stop, target, size
+   and sign (Lessons 28, 17, 32)", "Act only if your sign shows, or wait"; drag into that order → "Right."; a wrong order → "Not quite." and **Try again**).
+8. **Math: the plan at a line-up** (the Lesson 22 picture; "SunCoin is made up, and fees are left out"; five steps: 50.00 − 47.00 = 3.00; 57.00 − 50.00 = 7.00; 7.00 ÷ 3.00 ≈ 2.33; 3.00 + 7.00 = 10.00; 3.00 ÷ 10.00 =
+   30%; ends "this plan comes out even if it wins **3 trades in 10**" and "Our count says nothing about how often it would") → **Pick three: when a level lines up** (six tiles; the right three are
+   "Look closer at the floor and the line", "Wait for the sign she wrote down first", "Put the stop beyond both lines"; a wrong pick, such as "Buy at once, because two lines agree", → "Not quite." and **Try again**).
+9. **Your call: "three lines meet, so it must hold"** (three options; pick "Treat it as a reason to look: wait for her sign, size it by her plan, put the stop beyond all three" → "Right." and the Why "Trend lines were
+   not tested", "20.4% against 14.7%") → the summary ("When a level lines up", four lines; "Next up: Lesson 54, “Aiming past the old high”.") and the one-line note sheet. No "Try it" screen.
+10. Phone (390 px): no sideways scroll; the three new pictures sit inside the picture box with every caption inside its frame; the "61.8% from 14 Aug" axis tag stays readable beside its line.
+11. Chart offline (or the history request failing) → the first, fifth and sixth cards show the drawn picture instead (the band and line; the ladder for the two-point chart); no half-drawn chart.
+12. Signed out, the landing page's path walk → Expect "Chapter 15 · 2 of 4 done" (two built stops, two locked); the FAQ says "Fifty-three lessons in fifteen chapters" (since Lesson 54, 2026-12-22: "Chapter 15 · 3 of 4 done" and "Fifty-four lessons in fifteen chapters").
+
+### Learning path — Chapter 15, Lesson 54 "Aiming past the old high" (no Part B rows yet)
+
+**UI reproduction** — the same account as Lesson 52's, on `http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade and no Try it (**practice tour pending**: no extension or scale-out tour exists, so
+the draft's "draw the extension" card and the scale-out practice are left out). Since 2026-12-22.
+
+1. Open the map → Expect chapter 15 "Fibonacci levels" with Lessons 52 to 54 built ("Aiming past the old high" after "When a level lines up") and one "coming soon" title ("Checkpoint: Fibonacci levels").
+   [learn.card.start] Lesson 54 → Expect screen 1 of 20, **Sell at the old high?**: Bitcoin's daily candles from 16 April to 7 May 2025, stopping on 7 May, arrows "Low 83,102.70" (16 April),
+   (2 May), "Dip low" (6 May), "Buy" (7 May); no dashed lines; "862.40 (0.9%)", "Where could she put a target: at the old high, or higher?"
+2. **What you will learn** (four stops: Copy the / move · Three / clicks · How often / reached · Sell in / pieces; the four lines "How the first move is copied up from the dip low" to "How to take profit in
+   pieces") → **Copy the first move** (the drawn climb, dip and three dashed lines "1.0", "1.272", "1.618" above the old high, a bracket "copy", "first move, copied up"; _Fibonacci extension_ tappable;
+   "Like the measured move from Lesson 45", "what a break above the old high means is in Lesson 39").
+3. **Math: three targets** (the same drawing; "SunCoin is made up"; six steps: 60.00 − 40.00 = 20.00; 50.00 + 20.00 = 70.00; 20.00 × 1.272 = 25.44; 50.00 + 25.44 = 75.44; 20.00 × 1.618 = 32.36;
+   50.00 + 32.36 = 82.36; ends "The targets are **70.00, 75.44 and 82.36**, all above the old high of 60.00") → **Where is the 1.0 target?** (options 130.00, 160.00, 148.00, 156.16; pick "148.00" → "Right." and the Why
+   "The 160.00 starts the copy at the old high", "The 156.16 is the 1.272 line"; any other → "Not quite." and **Try again**).
+4. **Three clicks in the app** (Bitcoin from 16 April to 30 May 2025 with three dashed lines tagged "1.0", "1.272", "1.618" on the price axis (108,182.90, 112,206.65, 117,325.10; the chart widens to hold the top
+   one) and arrows "Click 1", "Click 2", "Click 3"; "Open the Fib & Gann group in the left toolbar and pick Trend-Based Fib Extension. Click the low, the high, then the dip low", "labelled 100.0", "161.8", "each with a percent sign", "Nothing to draw yet",
+   "The 1.272 line is off until you switch it on"). In the app, the left toolbar's Fib & Gann group has Trend-Based Fib Extension (three clicks); try it on the 1d chart: the pills read "100.0%" and "161.8%" with
+   the price, and 1.272 appears once its "Level shown" box is ticked in the drawing's settings.
+5. **The same move on a real chart** (the same lines; arrows "1.0 line passed" (21 May) and "Top 111,999.00" (22 May); _hindsight_ tappable; "(Lesson 15)", "207.65 (0.19%) under the second", "reached later, on 10
+   July") → **What did price do?** (the chart again; options "It passed the 1.0 line and stopped short of the 1.272 line", "It never reached the 1.0 line", "It passed both lines", "It closed under the dip low
+   first"; pick the first → "Right." and the Why "No day closed under the dip low, 93,389.70"; any other → "Not quite." and **Try again**).
+6. **We counted how often** (the drawn three bars "1.0" 48%, "1.272" 41%, "1.618" 32% with a white tick each, "white tick: a stop that sells on a touch", "of 282 dips, within 120 days", "how often reached, not a win
+   rate"; "135 times (48%)", "116 (41%)", "89 (32%)", "42%, 36% and 28%") → **What the count leaves out** (the same bars; "known two days late (Lesson 31)", "0.1% each way on spot", "not 282 tests",
+   "27 of 282 times (10%), against 6% to 12%", "Nothing here says price will reach one.").
+7. **A miss, and a target that came too late** (Bitcoin from 24 April to 18 May 2026, one dashed line tagged "1.0" far above the candles (87,096.20), arrows "Low 74,936.60", "High 82,853.00", "Dip low",
+   "Close"; "129 days after that close", "A target that comes after the stop does not count.") → **Pick three: what the counts support** (six tiles; the right three are "Nearer targets came first more
+   often than far ones", "A target that comes after the stop does not count" and "The count shows how often a line was reached, not a win rate"; a wrong pick, such as "Price always stops at the 1.618 line", →
+   "Not quite." and **Try again**).
+8. **Selling in pieces** (the drawn six coins in two rows "sell at 70.00" and "sell at 75.44", the dashed line "one stop at 47.00 under both", "two pieces, two targets"; _scale-out_ tappable; Pulin's analogy "Think of
+   it as picking half the fruit today", ending "a target may never come") → **Math: one exit or two** (the same drawing; "SunCoin is made up, before fees and any worse fill"; six steps: 3 × 20.00 = 60.00;
+   3 × 25.44 = 76.32; 60.00 + 76.32 = 136.32; 3 × 3.00 = 9.00; 60.00 − 9.00 = 51.00; 6 × 20.00 = 120.00; ends "Neither is better in every case" and "both plans lose 18.00").
+9. **Which statement is fair?** (the same picture; pick the second, "It keeps part of the gain if price turns, and sells half before a big run if price keeps going" → "Right." and the Why "both halves can use the same
+   stop price"; any other → "Not quite." and **Try again**) → **What the plan does at 70.00** (the same picture; pick the first, "Sells the first 3 coins at their target and keeps the other 3 waiting" → "Right." and
+   the Why "A pair does this by itself once it is set"; any other → "Not quite." and **Try again**). In the app, a spot holding takes two TP/SL pairs only if each asks for an amount in Assets (Lesson 22): to check
+   once by hand with a real holding.
+10. **The mirror in a fall** (the drawn fall and bounce with three dashed lines going down, "first move, copied down"; "Click the high, then the low, then the bounce high", "Our count covers climbs only", "Nothing here tells
+    you to short") → **Your call: "1.618 is where it always stops"** (three options; pick "Keep her plan: a line is a place to look, and in our count 32% reached it before the stop" → "Right." and the Why "89 of 282
+    climbs (32%)", "dropping the stop can turn a small loss into a bigger one") → the summary ("What a target can and cannot tell you", four lines; "Next up: the Fibonacci levels checkpoint.") and the one-line note
+    sheet. No "Try it" screen.
+11. Phone (390 px): no sideways scroll; the five new pictures sit inside the picture box with every caption inside its frame; the three dashed lines and their axis tags stay readable beside the arrows.
+12. Chart offline (or the history request failing) → each chart shows the drawn climb and three lines instead; no half-drawn chart.
+13. Signed out, the landing page's path walk → Expect "Chapter 15 · 3 of 4 done" (three built stops, one locked); the FAQ says "Fifty-four lessons in fifteen chapters".
+
+### Learning path — Chapter 15's checkpoint "Checkpoint: Fibonacci levels" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 14's checkpoints passed and Lessons 52 to 54 done, on
+`http://localhost:5173`. Since 2026-12-22.
+
+1. Open the map → Expect the crown **Checkpoint: Fibonacci levels** after Lesson 54 in chapter 15, open to test out; no "coming soon" title anywhere on the path.
+2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try, and no chart.
+3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons 52 to 54). [checkpoint.retry] starts again.
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "More chapters are on the way." (no chapter follows); [checkpoint.done] → the map with the
+   crown ticked. Reload → still ticked (version 1 saved).
+5. Signed out, the landing page's path walk → Expect chapter 15 with its checkpoint as a built stop, no locked stop, and the card ticked ("Chapter 15 · 4 of 4 done"); all fifteen
+   cards ticked; the FAQ says "Fifty-four lessons in fifteen chapters".
 6. Phone (390 px): no sideways scroll.

@@ -778,10 +778,154 @@ partial fills, ADL, insurance fund · VIP tiers, fee coupons, USDC / inverse con
 
 ---
 
+### 2026-12-22 — Chapter 15 opens with Lesson 52 "How deep was the dip?"
+
+First lesson of chapter 15, "Fibonacci levels" (outline notes 194, fact-checked text note 202, built from that text). Adds the chapter itself: its title, its band colour
+(amber, the cycle after chapter 14's green) and its row on the map and on the landing walk. Teaches a dip's depth as a share of the climb, the five usual marks (23.6, 38.2, 50, 61.8
+and 78.6 percent) as a `fibonacci-retracement`, the Fibonacci row as plain arithmetic (not a term), how to draw the ladder in the app, "a mark is a place to look, not a cause", and
+our count of how deep dips went.
+
+- **Lesson:** `lesson-fib-retracement`, 12 min, 16 cards plus the Your call, the summary and the close (19 screens; the draft's Try it card is left out), step base 60; first step 61.
+  Hook (Bitcoin, 3 to 15 August 2025, frozen on 15 August); the sneak peek; a dip is a share of the climb (`pullback` from Lesson 41, `fibonacci-retracement`); **Do the math**
+  (5 steps, SunCoin ladder 52.36 and 50.00); **multiple choice** (where is the 61.8% line: third); the Fibonacci row; draw it in two clicks (the chart with five dashed lines);
+  **multiple choice** (which two candles mark the climb: third); marks, not magnets (Berwyn in glasses, the one analogy: pencil marks on a door frame); two real dips (2025 beside 2026,
+  `hindsight` from Lesson 15); **multiple choice** (which sentence is fair: second); we counted climbs; did dips stop at the marks; **Pick three of six** (first tile wrong);
+  **Do the math** (6 steps, the stop under the swing low, 2 coins); **Match boxes** (four pairs); **Your call** ("it touched 61.8%": third); summary ("Next up: Lesson 53, “When a level
+  lines up”") and close with the note sheet. 11 teaching screens, 6 questions, `checks` stays empty. Every card at most 80 words (test-held), at most two terms, math labels at most 24
+  characters, no worried mood, no "guaranteed", no three-digit percent (the tool's level names stay under 100 percent; Lesson 54 owns the long ones).
+- **Practice tour pending** (`draw-fib-retracement`: Fib & Gann group, Fib Retracement, click a swing low then a swing high on the 1d chart, read the 61.8% label; no order; phone path
+  unverified): no Fibonacci tour exists, so the draft's Try it card is left out of the build. What the lesson says the app does is read from the code: `lib/libraryTools.ts` (group
+  "Fib & Gann", category "Fibonacci", item "Fib Retracement") and the vendored `fib.ts` (two clicks, the second click on the 0 line, defaults 0 to 1 plus the long lines past the low). The tool
+  was not clicked in a running app in this build: to check at the next manual run (the order of clicks, the pill "61.8% · price").
+- **Chart scenes** (no new field: `ChartScene.levels`, built with Lesson 38, draws the dashed lines): `BTC_DIP_AUG2025` (28 July to 22 August 2025, 26 bars, frozen on 15 August on card 1),
+  the same unfrozen with five `levels` (card 7), with markers A to D and no lines (the quiz), and with a marker on 18 August beside `BTC_DIP_AUG2026` (14 August to 6 September 2026, 24 bars,
+  four `levels`) on card 10. Fallback for every scene: the drawn `ladderDip`.
+- **Figures** (recomputed this build by script from the saved Bybit spot daily candles, closed days to 20 December 2026, not copied from the note): 3 August 2025 low 111,915.70, 14 August high
+  124,494.10 (+11.2%), 15 August dip low 116,795.10 (0.612 of the climb; 74.45 above the 61.8% line, 0.06%), 18 August close 116,229.40 (under the line); lines 121,525.60, 119,689.15, 118,204.90,
+  116,720.65, 114,607.48. 2026: low 62,532.80 (14 August), high 81,463.20 (28 August, +30.3%; the outline's 25 August high 81,272.00 was wrong, note 202), lines 76,995.63, 74,231.79, 71,998.00,
+  69,764.21, dip low 76,257.40 (738.23 under the 23.6% line, 2,025.61 above the 38.2% line), new high 82,280.10 on 3 September. Our count (Bitcoin, Solana, Chainlink; climbs of at least 10% from a
+  swing low to the next swing high by Lesson 31's two-candles-each-side rule; recomputed: **411** climbs, **129** (31%) fell under the low, **282** held; of those 194 (69%) gave back at least half, 153
+  (54%) at least 61.8%, 67 (24%) at least 78.6%; 105 (37%) ended within 3 points of a mark against 94, 108, 96 and 105 (33% to 38%) for a ladder moved 6 and 4 points down and up; tenths 1, 2, 12, 32, 41,
+  35, 43, 54, 31, 31). In-sample, three coins, overlapping legs, no costs, shallow dips missing; the cards say "our count", "a count, not a law" and "no sign that dips favour the marks", never
+  "studies show" (no peer-reviewed test of Fibonacci levels was found). Held by `lessons.test.ts` (the sums, lines, shares, scenes and callbacks).
+- **Concepts:** one new (`concepts.ts`, `// Chapter 15, Lesson 52`): `fibonacci-retracement`, FREE. Reused with their lesson named, each checked against the built text: `pullback` and its 26.9% given
+  back (Lesson 41), swing high and low and "a swing is known late" (Lesson 31), the stop just beyond the swing point (Lesson 32), "a level is a band, not a line" (Lesson 38), the size from the loss you
+  accept divided by the stop distance (Lesson 17), compare the gap from entry to target with the gap to the stop (Lesson 22), and `hindsight` (Lesson 15, never Lesson 3).
+- **Pictures** (the UX role's decisions): five flat drawings, 320 x 160, guide corner free, tokens only, white, muted and amber (no green or red), every caption inside its frame: `peekFibLevels`
+  (Fib/numbers, Share/given back, Two/clicks, Just a/mark), `ladderDip` (a made-up climb and dip with five dashed lines), `fibNumbers` (the row and the sums), `legSplit` (one bar of 411 split 129 and 282)
+  and `dipDepths` (the ten counts, the five marks and a faint moved ladder; axis words "none" and "all", never a three-digit percent). `stopFromLow` is reused from Lesson 32 (its prices differ from the
+  card's, so the card says "The picture shows other prices"). Guides: Pulin `tick`, Berwyn `tock`.
+- **Delegated decisions** (category, role, answer, why): (1) Chapter 15 is built lesson by lesson: the map's and the walk's row show one built stop and three locked "coming soon" titles (Lessons 53 and 54
+  and the checkpoint); workflow role. (2) Chapter 14's checkpoint now opens a chapter, so its result says "the next chapter is open" (its test changed); code role. (3) The landing test that every open
+  chapter has a checkpoint counts a checkpoint still to write; code role. (4) The pick's tiles are shuffled so no right tile leads; content role. (5) Chart labels read "23.6%" (no price): the axis tag
+  shows the price. (6) The Your call's Why says "a sure thing" for the draft's "guarantee"; content role. (7) The lesson count reads "Fifty-two lessons in fifteen chapters". (8) Outline note 194's decision 1
+  (three-digit percent names) does not bite in Lesson 52: no extension level is named. (9) No commit, push or PR from this build; workflow role.
+- **Lesson 53 follow-up:** its anchors move with the corrected 2026 high 81,463.20 (61.8% lines 66,840.70 and 69,764.21, 2,923.51 apart; 50% lines 69,632.70 and 71,998.00), as note 202 says.
+- **Ids:** `lesson-fib-retracement` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. `ch15` in
+  `learn/path.ts` and the landing walk. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-22 — Lesson 53 "When a level lines up" (chapter 15)
+
+Second lesson of chapter 15 (outline notes 194, fact-checked text note 203, built from that text). No new term and no practice. Teaches what it means when a Fibonacci line falls inside an old floor or
+ceiling ("lines up", no term: chapter 20 gives it a name), our count of lined-up levels, that the two points chosen move every level, that five levels from one move are one opinion, and the order to work in.
+
+- **Lesson:** `lesson-fib-lineup`, 11 min, 13 cards plus the Your call, the summary and the close (16 screens), step base 60; first step 61. Hook (Bitcoin, 3 to 28 September 2026, frozen on 28 September, one
+  38.2% line); the sneak peek; a line beside an old line (`price-zone` from Lesson 38, `fibonacci-retracement` from Lesson 52); **multiple choice** (spot the one that lines up: third); we counted lined-up levels;
+  **multiple choice** (which reading is fair: second); one real case to its end (`hindsight` from Lesson 15); your two points matter (Berwyn in glasses, the one analogy: two people measuring one hill from two spots);
+  **multiple choice** (two traders, two ladders: fourth); five lines, one opinion (`moving-average` from Lesson 49); **Drag and drop** (five steps; the plan before the act, as Lesson 32 orders it); **Do the math**
+  (5 steps, the plan at a line-up, 3 wins in 10 to break even); **Pick three of six** (first tile wrong); **Your call** ("three lines meet": third); summary ("Next up: Lesson 54, “Aiming past the old high”") and
+  close. 7 teaching screens, 6 questions, `checks` stays empty. Every card at most 80 words (test-held), at most two terms, math labels at most 24 characters, no worried mood, no "guaranteed", no three-digit percent.
+- **Practice tour pending:** the app's Fib Retracement tool exists (`lib/libraryTools.ts`, Fib & Gann group), but this lesson asks for no drawing and says "you can do X here" about nothing; no Try it, no tour.
+- **Chart scenes** (`ChartScene.levels` reused, no new field): `BTC_ZONE_2026` (3 September to 8 October 2026, 36 bars, one level 82,649.55 "38.2%", frozen on 28 September on card 1, unfrozen with three markers on
+  card 7; fallback `lineUp`) and `BTC_ANCHORS_2026` (1 July to 31 August 2026, 62 bars, two levels "61.8% from 1 Jul" and "61.8% from 14 Aug"; fallback `ladderDip`). The 6 and 10 May highs lie left of the picture:
+  they are in the text only.
+- **Figures** (recomputed this build by script from the saved Bybit spot daily candles, closed days to 20 December 2026): 15 September low 74,961.20, 21 September high 87,401.90 (+16.6%), 38.2% line 82,649.55, 28 September
+  dip low 82,539.10 (110.45 under it); older highs 82,853.00 (6 May), 82,478.10 (10 May), 82,280.10 (3 September); lows 29 September to 7 October all above 82,539.10; 2 October high 87,256.30; 8 October close
+  81,753.40; anchors 28 August high 81,463.20, lows 57,802.20 and 62,532.80, 61.8% lines 66,840.70 and 69,764.21 (2,923.51 apart, 4.4%). Our count (Bitcoin, Solana, Chainlink; the 282 dips of Lesson 52 at the 38.2, 50 and
+  61.8 lines; lined up = a swing point from the 150 days before the climb within 1%): **59 of 289 (20.4%)** against **53 of 360 (14.7%)**; at the 38.2% line alone 14 of 124 against 14 of 132 (no gap). Trend lines were
+  not tested, and the cards say so. Held by `lessons.test.ts`. Open item: 39 candles are both swing high and low under Lesson 31's rule, left as is (owner's call, would move Lesson 52's counts too).
+- **Callbacks checked against the built text:** Lessons 15, 17, 22, 28, 31, 32 (stop before the act), 36 ("did not sort"), 37, 38 (a band; levels held about as often as ordinary prices), 40 (target just short),
+  42 (the 37-day stall from 22 September), 49, 51 ("one opinion said three times"), 52. Lesson 52's "keep the size small" in its Your call is a wording the owner may want changed (Lesson 53 says "size it by her plan").
+- **Pictures:** three flat drawings, 320 x 160, tokens only, amber, white and grey (no green or red): `peekLineUp` (Lines up/with old, Which/points?, One/opinion, Look,/plan, wait), `lineUp` (a band with a dashed line
+  inside it and one far from it), `lineBars` (the two bars of the count). `ladderDip` and `rewardRisk` are reused. Guides: Pulin `tick`, Berwyn `tock`.
+- **Chapter 15 on the map and the walk:** the lesson joins its built stops; "When a level lines up" leaves the locked titles (two remain). The landing FAQ says "Fifty-three lessons in fifteen chapters".
+- **Ids:** `lesson-fib-lineup` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-22 — Lesson 54 "Aiming past the old high" (chapter 15)
+
+Third lesson of chapter 15 (outline notes 194, fact-checked text note 204, built from that text). Two new terms, `fibonacci-extension` and `scale-out`, and no practice. Teaches copying the first move up from the dip
+low into three targets (1.0, 1.272, 1.618), the app's three-click tool, our count of how often each target came before the stop (and what the count leaves out), a miss with a target that came too late, and selling in
+two pieces.
+
+- **Lesson:** `lesson-fib-targets`, 13 min, 17 cards plus the Your call, the summary and the close (20 screens), step base 60; first step 61. Hook (Bitcoin, 16 April to 7 May 2025, frozen on 7 May; the draft's 8 May
+  was moved because 8 May's close was already past the old high); the sneak peek; copy the first move (`fibonacci-extension`); **Do the math** (6 steps, SunCoin 70.00, 75.44, 82.36); **multiple choice** (where is the
+  1.0 target: third); three clicks in the app; the same move on a real chart (`hindsight`, Lesson 15); **multiple choice** (what did price do: first); we counted how often; what the count leaves out; a miss, and a
+  target that came too late; **Pick three of six** (first tile wrong); selling in pieces (`scale-out`, Pulin in glasses, the one analogy: half the fruit); **Do the math** (6 steps, one exit or two); **multiple choice**
+  (which statement is fair: second); **multiple choice** (what the plan does at 70.00: first); the mirror in a fall; **Your call** ("1.618 is where it always stops": third); summary ("Next up: the Fibonacci levels
+  checkpoint") and close. 12 teaching screens, 6 questions, `checks` stays empty. Every card at most 80 words (test-held), at most two terms, math labels at most 24 characters, no worried mood, no "guaranteed", no
+  three-digit percent (the tool's pill labels are named as "labelled 100.0" and "labelled 161.8", "each with a percent sign").
+  Second fact check and review fixes applied 2026-12-22 (notes 333 and 334, text only, no screen moved, 19, 16 and 20 screens as before): the ladder named on Lesson 52's card 3 and the five words
+  for one thing said once; "Where the numbers come from" cut to 34 ÷ 55 and 21 ÷ 55 (the art too); the busiest-tenth sentence cut; Lesson 52's stop sum ends "Not a good plan" (22.00 against 20.00); Lesson 53's
+  count card says what is counted (lines, not dips) and its Why gives the three levels (uneven gap); its stop rule and break-even card reworded (3 ÷ 10 = 30%); Lesson 54's count card leaves the 129 out in words,
+  its tool card says nothing is drawn yet, its scale-out Why compares with selling all six at one target; the Your calls of Lessons 52 and 53 each hold a believable middle option.
+- **Delegated decisions:** (1) The draft's Buy or sell (card 16) is a multiple choice: `BuySellView` needs a real chart with a freeze day (test-held) and SunCoin has none (the draft's own VERIFY 3 fallback); content
+  role. (2) `LessonChart` widens the price range to hold a flat level beyond the candles (a new `autoscaleInfoProvider` on the levels effect, tested): price lines never move the autoscale, and the 1.618 line
+  (117,325.10) and the 2026 line (87,096.20) lie above the candles; code role. (3) New art ids `extProject`, `extMirror` (the mirror for a fall), `targetBars`, `scaleOut`, `peekFibTargets`; `ChartScene.levels` reused,
+  no new field. (4) Level labels are "1.0", "1.272", "1.618" (the axis tag shows the price). (5) The lesson count reads "Fifty-four lessons in fifteen chapters". (6) No commit, push or PR; workflow role.
+- **Practice tour pending** (`draw-fib-extension` and `practice-scale-out`): the draft's Try it card and scale-out practice are left out until their tours exist. What the lesson says the app does is read from the code:
+  `lib/libraryTools.ts` (group "Fib & Gann", category "Fibonacci", item "Trend-Based Fib Extension"), the vendored `fib.ts` (three clicks: low, high, dip low; a line = third click + coefficient × (second − first);
+  1.272 hidden by default) and the pill text (`100 × coefficient` with one decimal, then the price). The tool was not clicked in a running app in this build, and two TP/SL pairs on one holding were not clicked
+  (the code accepts a quantity up to the free balance, `placeSpotExits` refuses only more than the free balance): to check at the next manual run.
+- **Chart scenes:** `BTC_EXT_2025` (16 April to 30 May 2025, 45 bars; frozen on 7 May on card 1; three `levels` and three click markers on card 6; the same lines with markers on 21 and 22 May on cards 7 and 8) and
+  `BTC_EXT_2026` (24 April to 18 May 2026, 25 bars, one level 87,096.20). Fallback for every scene: the drawn `extProject`.
+- **Figures** (recomputed this build by script from the saved Bybit spot daily candles, closed days to 20 December 2026): 16 April 2025 low 83,102.70, 2 May high 97,895.90 (+17.8%, move 14,793.20), 6 May dip low 93,389.70
+  (confirmed 8 May); lines 108,182.90, 112,206.65, 117,325.10; 7 May close 97,033.50 (862.40, 0.9%, under the old high), 8 May close 103,264.90; 21 May first high over the 1.0 line, 22 May high 111,999.00 (207.65, 0.19%,
+  under the 1.272 line, reached 10 July at 117,491.40); no close under the dip low from 7 to 30 May (the first on 17 November 2025). 2026: low 74,936.60 (29 April), high 82,853.00 (6 May), dip low 79,179.80 (8 May), close
+  79,110.40 (15 May), 1.0 line 87,096.20 first reached 21 September, 129 days later. Our count (Bitcoin, Solana, Chainlink; climbs of at least 10% by Lesson 31's rule; 411 climbs, 129 undone, **282** held; recomputed):
+  a target one first move above the dip low came, within 120 days, before a daily close under the dip low **135 (48%)**, **116 (41%)**, **89 (32%)** times for 1.0, 1.272 and 1.618; with a stop on a touch 119 (42%), 102
+  (36%), 78 (28%); the next swing high within 0.05 of a line 27 of 282 (9.6%) against 6.0% to 11.7% for lines moved. In-sample, three coins that move together, overlapping climbs, no costs, the exact low unknown; the cards
+  say "our count" and "not a win rate", never "studies show" (no test of extension levels was found). Held by `lessons.test.ts`.
+- **Callbacks checked against the built text:** Lessons 1 (a short sale on a perpetual), 15, 22 ("a pair can cover only part"), 31 (a swing is known two days late), 39 (what counts as a break), 45 (the measured-move
+  distance again from the neckline), 52 (the ratio 34 ÷ 55 and the 411 / 129 / 282 split).
+- **Concepts:** two new (`concepts.ts`, `// Chapter 15, Lesson 54`): `fibonacci-extension` and `scale-out`, FREE. Reused: `hindsight` (Lesson 15).
+- **Pictures** (the UX role's decisions): five flat drawings, 320 x 160, guide corner free, tokens only, white, muted and amber (no green or red), every caption inside its frame: `peekFibTargets` (Copy the/move, Three/clicks,
+  How often/reached, Sell in/pieces), `extProject` (a climb, a dip, the first move copied up as three dashed lines), `extMirror` (the same upside down, for a fall), `targetBars` (the three bars with a tick each) and
+  `scaleOut` (six coins in two rows, one stop line). Guides: Pulin `tick`, Berwyn `tock`.
+- **Chapter 15 on the map and the walk:** the lesson joins its built stops; "Aiming past the old high" leaves the locked titles (one remains: the checkpoint). The landing FAQ says "Fifty-four lessons in fifteen chapters".
+- **Ids:** `lesson-fib-targets` in the client's `LESSON_IDS`, the server's `LEARN_LESSON_IDS`, `LEARN_ITEM_IDS` and `LESSON_FIRST_STEP`, and the SDK's `LEARN_ITEM_IDS` and `LESSON_FIRST_STEPS`. No migration.
+- **Percent:** a new built stop lowers the map's percent for everyone who had finished what was there.
+- **Rollback:** as Lesson 10: the web app alone may be rolled back; the API alone may not.
+
+### 2026-12-22 — Chapter 15's checkpoint "Checkpoint: Fibonacci levels"
+
+`checkpoint-ch15`: ten multiple-choice questions across Lessons 52 to 54 (4, 3 and 3), pass at eight, question-set **version 1**, no context blocks, four options each,
+no right-answer position over three (0 x3, 1 x2, 2 x3, 3 x2). Text from note 208, built in the shape of chapter 14's checkpoint. No question has a chart: every number is made up.
+
+- **Questions** (`learn/checkpoints.ts`): a 61.8% line counted down from the high (115.28), what the level marks, how the 282 dips' depths looked (spread, no bunching), why orders
+  might bunch (an idea, not a rule) (52); a line inside an old floor, two ladders from two lows (102.92 and 109.10), five lines as one opinion (53); the 1.0 target (98.00), what a
+  scale-out trades, how often the 1.0 line came before a close under the dip low (a little under half) (54).
+- **Checked against the built lessons:** Lesson 52's ladder, "a mark, not a force", 282 dips, 33% to 38% against 37%; Lesson 53's 20.4% against 14.7%, "stop beyond both lines",
+  "a level is a band (Lesson 38)", "write the points first", "five lines, one opinion"; Lesson 54's first move copied from the dip low, "never removes the stop", 135 of 282 (48%), 42% on a touch.
+  Nothing differed from the note. **Trims:** the right options of Questions 3, 4, 5 and 6 were the longest, so each is shortened and its distractors lengthened. No question repeats a
+  lesson quiz (the test passes). No three-digit percent anywhere (the 1.0 line is named "1.0", never as a percent).
+- **Ids:** `checkpoint-ch15` in the client's `CHECKPOINT_IDS`, the map, the landing walk, the server's `LEARN_ITEM_IDS`, `LEARN_CHECKPOINT_IDS` and `CHECKPOINT_VERSION`,
+  and the SDK's `LEARN_ITEM_IDS` and `CHECKPOINT_VERSIONS`. No migration.
+- **The map and the pages:** the checkpoint closes chapter 15 and no stop is "coming soon"; the walk's fifteenth card reads "Chapter 15 · 4 of 4 done" and is ticked (all
+  fifteen cards carry the check). Passing it opens no chapter (none is built after it), so its result says "More chapters are on the way". The lesson count stays
+  "Fifty-four lessons in fifteen chapters".
+- **Delegated decisions:** (1) The trims above. (2) Version 1, as the other chapters. (3) No new chart field: no chart. (4) No commit, push or PR from this build; workflow role.
+- **Percent:** the map's percent moves down by a point for everyone who had finished what was there (a new counted stop).
+- **Rollback:** the web app alone may be rolled back. The API alone may not: an older API refuses the new checkpoint's pass (400), which the app keeps on the
+  device and sends again once the API is back.
+
 ## 🎓 Guided learning path — progress tracker
 
 The one place to see what is done, pending and not yet built. **Update it in the same change** whenever a lesson,
-stop or checkpoint moves a stage. Last updated 2026-12-21: chapters 3 to 8 (Lessons 10 to 28) released to production 2026-12-19 (release #365); picture and funnel fixes merged to `develop` 2026-12-21 (#366, #367), unreleased. Chapters 9 to 12 (Lessons 29 to 44) released to production 2026-12-22 (release #373, with the `mysql2` and `parse5` advisory floors); chapter 13 is merged to `develop` (#374) and chapter 14 is built, both unreleased.
+stop or checkpoint moves a stage. Last updated 2026-12-22 (chapter 15's checkpoint built): chapters 3 to 8 (Lessons 10 to 28) released to production 2026-12-19 (release #365); picture and funnel fixes merged to `develop` 2026-12-21 (#366, #367), unreleased. Chapters 9 to 12 (Lessons 29 to 44) released to production 2026-12-22 (release #373, with the `mysql2` and `parse5` advisory floors); chapter 13 is merged to `develop` (#374) and chapters 14 and 15 are built, all unreleased.
 
 **Stages:** Planned → Outlined → Drafted → Fact-checked → Owner OK → Built → Reviewed (`/code-review`, second fact check,
 coverage) → PR → Released. The per-lesson detail (what was built, the owner's decisions) is in the dated entries
@@ -846,7 +990,10 @@ further down this file, and the working notes are in the git-ignored `guided-lea
 | 14      | L50 "Early, late or noisy"                               | `lesson-early-late`                 | **Built** 2026-12-22, not yet released (18 screens, fact-checked text, notes 185, outline notes 169). **Practice tour pending** (`two-line-lengths`: the draft's card 16, Try it on the chart, is left out until the tour exists). `ChartScene.lines` now draws up to three lines. Chapter 14 shows two built stops; L51 and its checkpoint are locked "coming soon" titles (L51 built since). |
 | 14      | L51 "Price and the crowd, together"                      | `lesson-price-volume`               | **Built** 2026-12-22, not yet released (17 screens, fact-checked text, notes 186, outline notes 169). **Practice tour pending** (`add-vwap-line`: the draft's card 17, Try it on the chart, is left out until the tour exists). Adds `on-balance-volume` and `vwap`; eight pictures. Chapter 14 shows three built stops; its checkpoint is a locked "coming soon" title.                       |
 | 14      | Checkpoint: indicators in plain words                    | `checkpoint-ch14`                   | **Built** 2026-12-22, not yet released (ten questions, version 1, fact-checked note 191). Chapter 14 complete: Lessons 1–51 of the guided path are built.                                                                                                                                                                                                                                      |
-| 15      | Lessons 52–54 and checkpoint (Fibonacci levels)          | not assigned yet                    | **Fact-checked text**, not built.                                                                                                                                                                                                                                                                                                                                                              |
+| 15      | L52 "How deep was the dip?"                              | `lesson-fib-retracement`            | **Built** 2026-12-22, not yet released (19 screens, fact-checked text, notes 202, outline notes 194). **Practice tour pending** (`draw-fib-retracement`: the draft's Try it card is left out until the tour exists). Adds `fibonacci-retracement`; five pictures. Chapter 15 opens with it; L54 and its checkpoint (and, until L53, L53) are locked "coming soon" titles.                      |
+| 15      | L53 "When a level lines up"                              | `lesson-fib-lineup`                 | **Built** 2026-12-22, not yet released (16 screens, fact-checked text, notes 203, outline notes 194). **Practice tour pending** (no drawing practice is offered). No new term; three pictures. L54 and the checkpoint stay locked "coming soon" titles.                                                                                                                                        |
+| 15      | L54 "Aiming past the old high"                           | `lesson-fib-targets`                | **Built** 2026-12-22, not yet released (20 screens, fact-checked text, notes 204, outline notes 194). **Practice tour pending** (`draw-fib-extension` and `practice-scale-out`: the draft's Try it card and scale-out practice are left out until the tours exist). Adds `fibonacci-extension` and `scale-out`; five pictures. The checkpoint stays a locked "coming soon" title.              |
+| 15      | Checkpoint: Fibonacci levels                             | `checkpoint-ch15`                   | **Built** 2026-12-22, not yet released (ten questions, version 1, fact-checked note 208). Chapter 15 complete: Lessons 1–54 of the guided path are built.                                                                                                                                                                                                                                      |
 | 16      | Lessons 55–57 and checkpoint (How fast is price moving?) | not assigned yet                    | **Fact-checked text**, not built.                                                                                                                                                                                                                                                                                                                                                              |
 | 17      | Lessons 58–60 and checkpoint (How wide are the swings?)  | not assigned yet                    | **Fact-checked text**, not built.                                                                                                                                                                                                                                                                                                                                                              |
 | 18      | Lessons 61–64 and checkpoint (Choosing your entry)       | not assigned yet                    | **Fact-checked text**, not built.                                                                                                                                                                                                                                                                                                                                                              |

@@ -209,6 +209,18 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 15,
+    title: 'Fibonacci levels',
+    tone: 'amber',
+    stops: [
+      { kind: 'lesson', title: 'How deep was the dip?' },
+      { kind: 'lesson', title: 'When a level lines up' },
+      { kind: 'lesson', title: 'Aiming past the old high' },
+      { kind: 'checkpoint', title: 'Checkpoint: Fibonacci levels' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────

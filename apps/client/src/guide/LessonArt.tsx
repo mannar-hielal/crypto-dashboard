@@ -10849,6 +10849,571 @@ function CountBarsCrowd() {
   );
 }
 
+// ─── Lesson 52 (chapter 15, 2026-12-22): how deep was the dip? ───
+// The ladder and the Fibonacci row are made up or plain arithmetic; the two bars are drawn from our count (Bitcoin,
+// Solana and Chainlink, Bybit spot daily candles, closed days to 20 Dec 2026). Marks are amber, the count white or grey,
+// never green or red (they are not a profit or a loss).
+
+const PeekFibLevels = peek([
+  { Icon: Stack, line1: 'Fib', line2: 'numbers' },
+  { Icon: ChartPieSlice, line1: 'Share', line2: 'given back' },
+  { Icon: CursorClick, line1: 'Two', line2: 'clicks' },
+  { Icon: PencilSimple, line1: 'Just a', line2: 'mark' },
+]);
+
+/** A made-up climb and its dip, with five dashed lines under the high at set shares of the climb */
+function LadderDip() {
+  const high = 26;
+  const low = 122;
+  const marks: [string, number][] = [
+    ['23.6%', 0.236],
+    ['38.2%', 0.382],
+    ['50%', 0.5],
+    ['61.8%', 0.618],
+    ['78.6%', 0.786],
+  ];
+  const climb: readonly Point[] = [
+    [108, low],
+    [122, 108],
+    [134, 114],
+    [150, 78],
+    [160, 84],
+    [176, high],
+    [190, 48],
+    [198, 40],
+    [214, 76],
+  ];
+  const d = climb.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {marks.map(([name, share]) => {
+        const y = high + (low - high) * share;
+        return (
+          <g key={name}>
+            <line
+              x1="176"
+              x2="276"
+              y1={y}
+              y2={y}
+              className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+              strokeWidth="1.5"
+            />
+            <Say x={298} y={y + 4} tone="amber">
+              {name}
+            </Say>
+          </g>
+        );
+      })}
+      <path d={d} className={`${styles.stroke} ${styles.white}`} />
+      <Say x={176} y={19} tone="white">
+        high
+      </Say>
+      <Say x={108} y={136} tone="white">
+        low
+      </Say>
+      <Say x={232} y={83} tone="muted">
+        dip
+      </Say>
+      <Say x={204} y={149} tone="muted">
+        lines at shares of the climb
+      </Say>
+    </>
+  );
+}
+
+/** The row of Fibonacci numbers, each the sum of the two before, and the ratios it gives */
+function FibNumbers() {
+  const row = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89];
+  const x = (i: number) => 100 + i * 19;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={24} tone="muted">
+        each is the sum of the two before
+      </Say>
+      {row.map((n, i) => (
+        <g key={i}>
+          <rect
+            x={x(i)}
+            y="34"
+            width="17"
+            height="22"
+            rx="3"
+            className={`${styles.stroke} ${i >= 8 && i <= 9 ? styles.amber : styles.muted}`}
+            strokeWidth="1.5"
+          />
+          <Say x={x(i) + 8.5} y={49} tone={i >= 8 && i <= 9 ? 'amber' : 'white'}>
+            {String(n)}
+          </Say>
+        </g>
+      ))}
+      <PathArrow
+        points={[
+          [x(8) + 8.5, 60],
+          [x(8) + 8.5, 70],
+          [x(9) + 8.5, 70],
+          [x(9) + 8.5, 60],
+        ]}
+        className={styles.amber}
+      />
+      <Say x={204} y={92} tone="amber">
+        34 ÷ 55 ≈ 0.618
+      </Say>
+      <Say x={204} y={108} tone="white">
+        21 ÷ 55 ≈ 0.382
+      </Say>
+      <Say x={204} y={124} tone="white">
+        0.5 is just half
+      </Say>
+      <Say x={204} y={146} tone="muted">
+        arithmetic, not a law of markets
+      </Say>
+    </>
+  );
+}
+
+/** One bar of 411 climbs split in two: the 129 whose dip undid the climb and the 282 whose low held */
+function LegSplit() {
+  const left = 104;
+  const width = 200;
+  const undone = (129 / 411) * width;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={28} tone="white">
+        411 climbs of at least 10%
+      </Say>
+      <rect
+        x={left}
+        y="44"
+        width={undone}
+        height="30"
+        rx="3"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <rect
+        x={left + undone}
+        y="44"
+        width={width - undone}
+        height="30"
+        rx="3"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={left + undone / 2} y={63} tone="white">
+        129
+      </Say>
+      <Say x={left + undone + (width - undone) / 2} y={63} tone="white">
+        282
+      </Say>
+      <rect
+        x="106"
+        y="90"
+        width="9"
+        height="9"
+        rx="1"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <Say x={120} y={99} tone="white" anchor="start">
+        129 (31%): the low broke
+      </Say>
+      <rect
+        x="106"
+        y="108"
+        width="9"
+        height="9"
+        rx="1"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={120} y={117} tone="white" anchor="start">
+        282 (69%): the low held
+      </Say>
+      <Say x={204} y={146} tone="muted">
+        BTC, SOL, LINK, daily, since 2021
+      </Say>
+    </>
+  );
+}
+
+/** The 282 dips that held the low, counted by depth in tenths, with the five marks and a moved ladder */
+function DipDepths() {
+  const counts = [1, 2, 12, 32, 41, 35, 43, 54, 31, 31];
+  const base = 100;
+  const k = 1.1;
+  const left = 108;
+  const marks = [0.236, 0.382, 0.5, 0.618, 0.786];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={24} tone="white">
+        282 dips that held the low
+      </Say>
+      <g className={`${styles.stroke} ${styles.muted} ${styles.dashed}`} strokeWidth="1">
+        {marks.map((m) => (
+          <line
+            key={m}
+            x1={left + (m + 0.04) * 200}
+            x2={left + (m + 0.04) * 200}
+            y1="36"
+            y2={base}
+          />
+        ))}
+      </g>
+      {counts.map((n, i) => (
+        <g key={i}>
+          <rect
+            x={left + i * 20}
+            y={base - n * k}
+            width="18"
+            height={n * k}
+            rx="2"
+            className={`${styles.body} ${i === 7 ? styles.amber : styles.white}`}
+          />
+          <Say x={left + i * 20 + 9} y={base + 12} tone="white">
+            {String(n)}
+          </Say>
+        </g>
+      ))}
+      <g className={`${styles.stroke} ${styles.amber} ${styles.dashed}`} strokeWidth="1.5">
+        {marks.map((m) => (
+          <line key={m} x1={left + m * 200} x2={left + m * 200} y1="36" y2={base} />
+        ))}
+      </g>
+      <Say x={118} y={126} tone="muted">
+        none
+      </Say>
+      <Say x={298} y={126} tone="muted">
+        all
+      </Say>
+      <Say x={204} y={126} tone="muted">
+        how much was given back
+      </Say>
+      <line
+        x1="100"
+        x2="112"
+        y1="144"
+        y2="144"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+        strokeWidth="1.5"
+      />
+      <Say x={116} y={147} tone="amber" anchor="start">
+        five marks
+      </Say>
+      <line
+        x1="182"
+        x2="194"
+        y1="144"
+        y2="144"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+        strokeWidth="1"
+      />
+      <Say x={198} y={147} tone="muted" anchor="start">
+        moved 4 points
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 53 (chapter 15, 2026-12-22): when a level lines up ───
+// The band and lines are made up; the two bars are drawn from our count (Bitcoin, Solana and Chainlink, Bybit spot
+// daily candles, closed days to 20 Dec 2026). Amber and grey, never green or red (not a profit or a loss).
+
+const PeekLineUp = peek([
+  { Icon: MagnifyingGlass, line1: 'Lines up', line2: 'with old' },
+  { Icon: Ruler, line1: 'Which', line2: 'points?' },
+  { Icon: Stack, line1: 'One', line2: 'opinion' },
+  { Icon: ListChecks, line1: 'Look,', line2: 'plan, wait' },
+]);
+
+/** An old floor drawn as a band, a thin dashed line inside it and a second one well away from it */
+function LineUp() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <line
+        x1="104"
+        x2="304"
+        y1="34"
+        y2="34"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+        strokeWidth="1.5"
+      />
+      <Say x={204} y={26} tone="muted">
+        far from it
+      </Say>
+      <rect
+        x="104"
+        y="76"
+        width="200"
+        height="22"
+        rx="3"
+        className={`${styles.body} ${styles.amber}`}
+        opacity="0.28"
+      />
+      <line
+        x1="104"
+        x2="304"
+        y1="87"
+        y2="87"
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+        strokeWidth="1.5"
+      />
+      <Say x={204} y={116} tone="white">
+        lines up
+      </Say>
+      <Say x={204} y={134} tone="amber">
+        old floor, a band
+      </Say>
+      <Say x={204} y={149} tone="muted">
+        a line beside an old line
+      </Say>
+    </>
+  );
+}
+
+/** Our count: the share of reached levels where the dip low ended within 1% of them, lined up or not */
+function LineBars() {
+  const left = 104;
+  const k = 6;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={24} tone="muted">
+        dip low within 1% of the level
+      </Say>
+      <Say x={left} y={44} tone="white" anchor="start">
+        Lined up: 59 of 289
+      </Say>
+      <rect
+        x={left}
+        y="50"
+        width={20.4 * k}
+        height="18"
+        rx="3"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={left + 20.4 * k + 6} y={63} tone="amber" anchor="start">
+        20.4%
+      </Say>
+      <Say x={left} y={86} tone="white" anchor="start">
+        Not lined up: 53 of 360
+      </Say>
+      <rect
+        x={left}
+        y="92"
+        width={14.7 * k}
+        height="18"
+        rx="3"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <Say x={left + 14.7 * k + 6} y={105} tone="muted" anchor="start">
+        14.7%
+      </Say>
+      <Say x={204} y={132} tone="muted">
+        most dips ended elsewhere:
+      </Say>
+      <Say x={204} y={147} tone="muted">
+        80% and 85%
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 54 (chapter 15, 2026-12-22): aiming past the old high ───
+// The projection and the coins are made up; the bars are drawn from our count (Bitcoin, Solana and Chainlink, Bybit
+// spot daily candles, closed days to 20 Dec 2026). Amber and white, never green or red (not a profit or a loss).
+
+const PeekFibTargets = peek([
+  { Icon: Stack, line1: 'Copy the', line2: 'move' },
+  { Icon: CursorClick, line1: 'Three', line2: 'clicks' },
+  { Icon: Target, line1: 'How often', line2: 'reached' },
+  { Icon: Coins, line1: 'Sell in', line2: 'pieces' },
+]);
+
+/**
+ * A made-up climb, a dip, and the first move copied up from the dip low as three dashed lines. `flip` draws the
+ * mirror: a fall, a bounce, and the copies going down
+ */
+function ExtProject({ flip = false }: { flip?: boolean } = {}) {
+  const y = (v: number) => (flip ? 162 - v : v);
+  // A label sits above its point, or below it in the mirror
+  const dy = (n: number) => (flip ? -n : n);
+  const path: readonly Point[] = [
+    [116, 128],
+    [128, 114],
+    [136, 118],
+    [150, 88],
+    [160, 96],
+    [176, 108],
+  ];
+  const d = path.map(([x, v], i) => `${i ? 'L' : 'M'}${x} ${y(v)}`).join(' ');
+  const lines: [string, number][] = [
+    ['1.0', 68],
+    ['1.272', 57],
+    ['1.618', 43],
+  ];
+  const mid = (y(108) + y(68)) / 2;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {lines.map(([name, v]) => (
+        <g key={name}>
+          <line
+            x1="176"
+            x2="276"
+            y1={y(v)}
+            y2={y(v)}
+            className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+            strokeWidth="1.5"
+          />
+          <Say x={298} y={y(v) + 4} tone="amber">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <path d={d} className={`${styles.stroke} ${styles.white}`} />
+      <path
+        d={`M106 ${y(128)} L110 ${y(128)} L110 ${y(88)} L106 ${y(88)}`}
+        className={`${styles.stroke} ${styles.muted}`}
+        fill="none"
+        strokeWidth="1.5"
+      />
+      <path
+        d={`M190 ${y(108)} L194 ${y(108)} L194 ${y(68)} L190 ${y(68)}`}
+        className={`${styles.stroke} ${styles.amber}`}
+        fill="none"
+        strokeWidth="1.5"
+      />
+      <Say x={202} y={mid + 4} tone="amber" anchor="start">
+        copy
+      </Say>
+      <Say x={150} y={y(88) - dy(8)} tone="white">
+        {flip ? 'low' : 'high'}
+      </Say>
+      <Say x={122} y={y(128) + dy(13)} tone="white">
+        {flip ? 'high' : 'low'}
+      </Say>
+      <Say x={172} y={y(108) + dy(13)} tone="muted">
+        {flip ? 'bounce' : 'dip low'}
+      </Say>
+      <Say x={204} y={149} tone="muted">
+        {flip ? 'first move, copied down' : 'first move, copied up'}
+      </Say>
+    </>
+  );
+}
+
+const ExtMirror = () => <ExtProject flip />;
+
+/** Our count: how often a target came before a close under the dip low, and under a stop that fires on a touch */
+function TargetBars() {
+  const left = 136;
+  const k = 3;
+  const rows: [string, number, number][] = [
+    ['1.0', 48, 42],
+    ['1.272', 41, 36],
+    ['1.618', 32, 28],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={24} tone="muted">
+        target before a close under the dip low
+      </Say>
+      {rows.map(([name, close, touch], i) => {
+        const top = 34 + i * 24;
+        return (
+          <g key={name}>
+            <Say x={104} y={top + 12} tone="white" anchor="start">
+              {name}
+            </Say>
+            <rect
+              x={left}
+              y={top}
+              width={close * k}
+              height="16"
+              rx="3"
+              className={`${styles.body} ${styles.amber}`}
+            />
+            <line
+              x1={left + touch * k}
+              x2={left + touch * k}
+              y1={top - 3}
+              y2={top + 19}
+              className={`${styles.stroke} ${styles.white}`}
+              strokeWidth="2"
+            />
+            <Say x={left + close * k + 6} y={top + 12} tone="amber" anchor="start">
+              {`${close}%`}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={118} tone="muted">
+        white tick: a stop that sells on a touch
+      </Say>
+      <Say x={204} y={133} tone="muted">
+        of 282 dips, within 120 days
+      </Say>
+      <Say x={204} y={148} tone="muted">
+        how often reached, not a win rate
+      </Say>
+    </>
+  );
+}
+
+/** Six made-up coins in two rows, each row with its own target, and one stop line under both */
+function ScaleOut() {
+  const rows: [string, number, 'amber' | 'white'][] = [
+    ['sell at 70.00', 40, 'amber'],
+    ['sell at 75.44', 74, 'white'],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {rows.map(([label, cy, tone]) => (
+        <g key={label}>
+          {[0, 1, 2].map((i) => (
+            <circle
+              key={i}
+              cx={116 + i * 26}
+              cy={cy}
+              r="10"
+              className={`${styles.body} ${styles[tone]}`}
+              opacity="0.45"
+            />
+          ))}
+          <line
+            x1="196"
+            x2="206"
+            y1={cy}
+            y2={cy}
+            className={`${styles.stroke} ${styles[tone]}`}
+            strokeWidth="1.5"
+          />
+          <Say x={212} y={cy + 4} tone={tone} anchor="start">
+            {label}
+          </Say>
+        </g>
+      ))}
+      <line
+        x1="104"
+        x2="304"
+        y1="106"
+        y2="106"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+        strokeWidth="1.5"
+      />
+      <Say x={204} y={122} tone="muted">
+        one stop at 47.00 under both
+      </Say>
+      <Say x={204} y={148} tone="muted">
+        two pieces, two targets
+      </Say>
+    </>
+  );
+}
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -11161,6 +11726,19 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   vwapPull: VwapPull,
   oneOpinion: OneOpinion,
   countBarsCrowd: CountBarsCrowd,
+  peekFibLevels: PeekFibLevels,
+  ladderDip: LadderDip,
+  fibNumbers: FibNumbers,
+  legSplit: LegSplit,
+  dipDepths: DipDepths,
+  peekLineUp: PeekLineUp,
+  lineUp: LineUp,
+  lineBars: LineBars,
+  peekFibTargets: PeekFibTargets,
+  extProject: ExtProject,
+  extMirror: ExtMirror,
+  targetBars: TargetBars,
+  scaleOut: ScaleOut,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

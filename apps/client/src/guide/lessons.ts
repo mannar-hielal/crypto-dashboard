@@ -72,6 +72,9 @@ export const LESSON_IDS = [
   'lesson-indicators',
   'lesson-early-late',
   'lesson-price-volume',
+  'lesson-fib-retracement',
+  'lesson-fib-lineup',
+  'lesson-fib-targets',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -452,7 +455,23 @@ export type LessonArtId =
   | 'obvPanel'
   | 'vwapPull'
   | 'oneOpinion'
-  | 'countBarsCrowd';
+  | 'countBarsCrowd'
+  /** Lesson 52 (2026-12-22, chapter 15): a ladder of lines under a high, the Fibonacci row, one bar of climbs split, our count of dip depths */
+  | 'peekFibLevels'
+  | 'ladderDip'
+  | 'fibNumbers'
+  | 'legSplit'
+  | 'dipDepths'
+  /** Lesson 53 (2026-12-22, chapter 15): a line beside an old floor, two bars of our line-up count */
+  | 'peekLineUp'
+  | 'lineUp'
+  | 'lineBars'
+  /** Lesson 54 (2026-12-22, chapter 15): the first move copied up from the dip low and its mirror, our count of targets reached, coins sold in two pieces */
+  | 'peekFibTargets'
+  | 'extProject'
+  | 'extMirror'
+  | 'targetBars'
+  | 'scaleOut';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -996,6 +1015,32 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'On the left, one price path with three amber lines hugging it, tagged 3 lines, 1 opinion. On the right, a price line beside a crowd line, with the caption mix kinds: price, crowd, and keep your plan.',
   countBarsCrowd:
     'Three pairs of bars, higher 5 days later after a 20-day high close, a loud day against a quiet one: Bitcoin 57.4 against 39.5, Solana 67.1 against 59.4, LINK 50.0 against 46.0, each beside a dashed line for every 20-day high close, with the caption 12 comparisons, 10 lean this way.',
+  peekFibLevels:
+    'The lesson’s four topics as a numbered path: where the numbers come from, a share given back, two clicks, just a mark.',
+  ladderDip:
+    'A made-up climb from a low up to a high and then a dip, with five dashed lines under the high at 23.6%, 38.2%, 50%, 61.8% and 78.6% of the climb, with the caption lines at shares of the climb.',
+  fibNumbers:
+    'The row 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89 with an arrow from 34 to 55, and the sums 34 ÷ 55 about 0.618 and 21 ÷ 55 about 0.382, with the note 0.5 is just half.',
+  legSplit:
+    'One bar of 411 climbs split in two: 129 (31%) whose dip fell under the low and undid the climb, and 282 (69%) whose low held, for Bitcoin, Solana and Chainlink since 2021.',
+  dipDepths:
+    'Ten bars counting the 282 dips by how much of the climb they gave back, from none to all: 1, 2, 12, 32, 41, 35, 43, 54, 31 and 31, the busiest tenth in amber, with five dashed marks and a faint ladder moved 4 points.',
+  peekLineUp:
+    'The lesson’s four topics as a numbered path: what a line-up is, which two points, one opinion, look then plan then wait.',
+  lineUp:
+    'An old floor drawn as a band with a thin dashed line inside it, labelled lines up, and a second thin dashed line well above it, labelled far from it.',
+  lineBars:
+    'Two bars from our count of dips at the 38.2, 50 and 61.8 lines: lined-up levels, 59 of 289, 20.4%, and levels not lined up, 53 of 360, 14.7%, with the note that most dips ended elsewhere.',
+  peekFibTargets:
+    'The lesson’s four topics as a numbered path: copy the move, three clicks, how often reached, sell in pieces.',
+  extProject:
+    'A made-up climb from a low to a high and a dip, with a bracket on the first move, a bracket of the same size copied up from the dip low, and three dashed lines above the old high at 1.0, 1.272 and 1.618 times the move, with the caption first move, copied up.',
+  extMirror:
+    'The same drawing upside down: a fall from a high to a low and a bounce, with a bracket of the first move copied down from the bounce and three dashed lines at 1.0, 1.272 and 1.618 times the move, with the caption first move, copied down.',
+  targetBars:
+    'Three bars from our count of 282 dips: a target one first move above the dip low came before a close under the dip low 48% of the time for the 1.0 line, 41% for 1.272 and 32% for 1.618, each with a white tick for a stop that fires on a touch, at 42%, 36% and 28%.',
+  scaleOut:
+    'Six made-up coins in two rows of three: the first row marked sell at 70.00, the second sell at 75.44, with one dashed stop line at 47.00 under both rows.',
   countBarsWedges:
     'Four pairs of bars, ours against a random day: rising wedges broke down 17 of 22 (77%) against 65%, falling wedges broke up 12 of 18 (67%) against 60%, the target was reached 23 of 40 (58%) against 63%, and 20 days on the textbook way 15 of 40 (38%) against 50%.',
   stopLimitFork:
@@ -14687,6 +14732,938 @@ const lessonPriceVolume: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 52 — How deep was the dip? (chapter 15, 2026-12-22) ───────────────────────────────────────
+// Fact-checked text note 202 (outline notes 194). Owns `fibonacci-retracement`. Real figures: Bybit spot daily
+// candles (UTC; v5 kline, closed days to 20 Dec 2026), every figure recomputed at the build. 3 Aug 2025 low 111,915.70,
+// 14 Aug high 124,494.10 (+11.2%), 15 Aug dip low 116,795.10 (0.612 of the climb), 18 Aug close 116,229.40 under the
+// 61.8% line 116,720.65; the other lines 23.6% 121,525.60, 38.2% 119,689.15, 50% 118,204.90, 78.6% 114,607.48.
+// 14 Aug 2026 low 62,532.80, 28 Aug high 81,463.20 (+30.3%, the highest high of the window), 2 Sep dip low 76,257.40
+// (738.23 under the 23.6% line 76,995.63, 2,025.61 above the 38.2% line 74,231.79), 3 Sep high 82,280.10. Our count
+// (BTC, SOL, LINK, daily, since 2021; a climb is a swing low to the next swing high of at least 10%, the two-candles-
+// each-side rule of Lesson 31): 411 climbs, 129 (31%) fell under the climb's low, 282 held; of those 194 (69%) gave back
+// at least half, 153 (54%) at least 61.8%, 67 (24%) at least 78.6%; 105 (37%) ended within 3 points of one of the five
+// marks, against 94, 108, 96 and 105 (33% to 38%) for a ladder moved 6 and 4 points down and up; by tenths 1, 2, 12, 32,
+// 41, 35, 43, 54, 31, 31. The app's Fib Retracement tool (Fib & Gann group, two clicks: low, then high, the high on the 0
+// line) was read from `lib/libraryTools.ts` and the vendored `fib.ts`; the Try it card is left out until its practice
+// tour exists: practice tour pending. No cause is named for any move.
+
+const BTC_DIP_AUG2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-08-22',
+  bars: 26,
+  markers: [
+    { date: '2025-08-03', text: 'Low 111,915.70', position: 'below' },
+    { date: '2025-08-14', text: 'High 124,494.10', position: 'above' },
+  ],
+  freezeAt: '2025-08-15',
+  label:
+    'Bitcoin spot daily candles from 28 July to 15 August 2025: a climb from 111,915.70 to 124,494.10, then a dip to 116,795.10.',
+  fallback: 'ladderDip',
+};
+
+/** The five lines of the climb's ladder, each at its share of the 12,578.40 climb under the high */
+const BTC_LADDER_2025 = [
+  { price: 121_525.6, label: '23.6%' },
+  { price: 119_689.15, label: '38.2%' },
+  { price: 118_204.9, label: '50%' },
+  { price: 116_720.65, label: '61.8%' },
+  { price: 114_607.48, label: '78.6%' },
+];
+
+const BTC_DIP_LADDER_2025: ChartScene = {
+  ...BTC_DIP_AUG2025,
+  markers: [
+    ...BTC_DIP_AUG2025.markers,
+    { date: '2025-08-15', text: 'Dip low 116,795.10', position: 'below' },
+  ],
+  freezeAt: undefined,
+  levels: BTC_LADDER_2025,
+  label:
+    'Bitcoin spot daily candles from 28 July to 22 August 2025 with five dashed lines under the 124,494.10 high at 23.6%, 38.2%, 50%, 61.8% and 78.6% of the climb: the dip low of 15 August, 116,795.10, sits just over the 61.8% line.',
+};
+
+const BTC_DIP_PICK_2025: ChartScene = {
+  ...BTC_DIP_AUG2025,
+  markers: [
+    { date: '2025-08-03', text: 'A', position: 'below' },
+    { date: '2025-08-14', text: 'B', position: 'above' },
+    { date: '2025-08-15', text: 'C', position: 'below' },
+    { date: '2025-08-18', text: 'D', position: 'below' },
+  ],
+  freezeAt: undefined,
+  label:
+    'Bitcoin spot daily candles from 28 July to 22 August 2025 with four marked candles: A, the 3 August low, B, the 14 August high, C, the 15 August dip low, and D, the 18 August close.',
+};
+
+const BTC_DIP_CLOSE_2025: ChartScene = {
+  ...BTC_DIP_AUG2025,
+  markers: [{ date: '2025-08-18', text: 'Close', position: 'below' }],
+  freezeAt: undefined,
+  levels: BTC_LADDER_2025,
+  beside: {
+    symbol: 'BTCUSDT',
+    category: 'spot',
+    end: '2026-09-06',
+    bars: 24,
+    markers: [
+      { date: '2026-08-14', text: 'Low', position: 'below' },
+      { date: '2026-09-02', text: 'Dip low', position: 'below' },
+      { date: '2026-09-03', text: 'New high', position: 'above' },
+    ],
+    levels: [
+      { price: 76_995.63, label: '23.6%' },
+      { price: 74_231.79, label: '38.2%' },
+      { price: 71_998, label: '50%' },
+      { price: 69_764.21, label: '61.8%' },
+    ],
+    label:
+      'Bitcoin spot daily candles from 14 August to 6 September 2026: a climb to 81,463.20, a dip to 76,257.40, then a new high at 82,280.10.',
+    fallback: 'ladderDip',
+  },
+  label:
+    'Two daily charts with their ladders. Left, Bitcoin from 28 July to 22 August 2025: the 18 August close, 116,229.40, under the 61.8% line. Right, Bitcoin from 14 August to 6 September 2026: a dip under the 23.6% line that stopped above the 38.2% line, then a new high.',
+};
+
+const lessonFibRetracement: Lesson = {
+  id: 'lesson-fib-retracement',
+  number: 52,
+  title: 'How deep was the dip?',
+  stage: 'Fibonacci levels',
+  minutes: 12,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Where will the dip stop?',
+      chart: BTC_DIP_AUG2025,
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'Zoe watches Bitcoin. On 3 August 2025 its low was 111,915.70. On 14 August its high was 124,494.10, 11.2% above that low. The next day it traded as low as 116,795.10. Zoe wants to buy the dip. How far down is a sensible place to look? The chart stops on 15 August. As in Lesson 15, nobody knew what came next.',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekFibLevels',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      preview: [
+        'Where the Fibonacci numbers come from',
+        'How a dip’s depth is read as a share of the climb',
+        'How to draw the ladder with two clicks',
+        'What our count says about whether dips stop there',
+      ],
+    },
+    {
+      title: 'A dip is a share of the climb',
+      art: 'ladderDip',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'In Lesson 41, a [[pullback|pullback]] gave back 26.9% of its climb. That share is the dip’s depth. Charting tools, ours too, mark five shares as lines under the high: 23.6%, 38.2%, 50%, 61.8% and 78.6%. The set is a [[Fibonacci retracement|fibonacci-retracement]], also called a ladder. A line’s price is the high minus that share of the climb. The climb runs from a swing low to a swing high (Lesson 31). Line, level and mark mean the same here.',
+    },
+    {
+      title: 'Math: the ladder',
+      art: 'ladderDip',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Let’s do the math. SunCoin is made up. It climbed from a low of 40.00 to a high of 60.00. Where are two of the lines?',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'The climb', sum: '60.00 − 40.00 = 20.00' },
+          { label: '38.2% of it', sum: '20.00 × 0.382 = 7.64' },
+          { label: 'The 38.2% line', sum: '60.00 − 7.64 = 52.36' },
+          { label: '50% of it', sum: '20.00 × 0.5 = 10.00' },
+          { label: 'The 50% line', sum: '60.00 − 10.00 = 50.00' },
+        ],
+        answer:
+          'Counting down from the high, the 38.2% line is **52.36** and the 50% line **50.00**.',
+      },
+    },
+    {
+      title: 'Where is the 61.8% line?',
+      quiz: {
+        question:
+          'SunCoin (made up) climbed from 100.00 to 150.00. A dip then gave back 61.8% of that climb. Where did the dip stop?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: ['161.80', '130.90', '119.10', '61.80'],
+        correct: 2,
+        explain:
+          'The climb is 50.00. Of that, 61.8% is 30.90. Count down from the high: 150.00 − 30.90 = 119.10. The 130.90 slip adds 30.90 to the low; that dip would have given back only 38.2%. And a price is not the same number as a percent.',
+      },
+    },
+    {
+      title: 'Where the numbers come from',
+      art: 'fibNumbers',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Whether prices respect these numbers is a question for data, not a given. Each number is the sum of the two before: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. Divide a number by the next: 34 ÷ 55 is about 0.618. The 0.382 and 0.236 marks come the same way, from numbers two and three places on. The 0.5 mark is half, and 0.786 is the square root of 0.618.',
+    },
+    {
+      title: 'Draw it in two clicks',
+      chart: BTC_DIP_LADDER_2025,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'In the Fib & Gann group, pick Fib Retracement. For a climb, click the low first, then the high: the high sits on the 0 line. Each line shows its percent and its price. The tool also draws longer lines past the low; ignore those. You need not draw yet: this is where the tool lives. A swing is known late (Lesson 31), so the ladder is drawn after the fact. In a fall, click the high, then the low.',
+    },
+    {
+      title: 'Which two candles mark the climb?',
+      quiz: {
+        question:
+          'You want a ladder for the climb on this chart. Which two candles do you click, in order?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        chart: BTC_DIP_PICK_2025,
+        options: ['B, then C', 'C, then D', 'A, then B', 'A, then C'],
+        correct: 2,
+        explain:
+          'The ladder measures the climb, from its low (A) to its high (B). The dip (C) is what you read against the ladder, so it is not a click. The 18 August close (D) is a later day, not a turning point of the climb.',
+      },
+    },
+    {
+      title: 'Marks, not magnets',
+      art: 'ladderDip',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Many traders watch the same few prices, so orders may bunch there (Lesson 38: a level is a band). That is an idea, not a proven rule.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as pencil marks on a door frame, at a few chosen fractions of someone’s height. The marks show where a height falls; they do not make anyone grow. Where it stops matching: the frame’s marks stay put, but a ladder moves when you pick other points.',
+      },
+    },
+    {
+      title: 'Two real dips',
+      chart: BTC_DIP_CLOSE_2025,
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'August 2025: the dip low, 116,795.10, sat 74.45 above the 61.8% line, 0.06%. On 18 August, three days on, a close fell under that line. August 2026: Bitcoin climbed 30.3%, to 81,463.20. The dip went 738.23 under the 23.6% line, stopped 2,025.61 above the 38.2% line, and the next high was a new one. Same ladder, two stories. Both are [[hindsight|hindsight]] (Lesson 15).',
+    },
+    {
+      title: 'Which sentence is fair?',
+      quiz: {
+        question:
+          'The 2025 dip stopped near a mark. The 2026 dip stopped between two marks. Which sentence is fair?',
+        presenter: { who: 'tock', mood: 'curious', pose: 'point' },
+        options: [
+          'The 2025 dip proves 61.8% is a floor, because it stopped almost on that line',
+          'Two dips are two cases: neither proves or disproves a mark',
+          'The 2026 dip proves the marks never matter',
+          'A touched mark always holds',
+        ],
+        correct: 1,
+        explain:
+          'One dip, near a mark or far from it, is one case. Two cases cannot show a pattern in either direction. To see whether dips favour the marks you need many dips, which is what the next two cards count.',
+      },
+    },
+    {
+      title: 'We counted climbs',
+      art: 'legSplit',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'Bitcoin, Solana and Chainlink daily candles on Bybit spot since 2021: 411 climbs of at least 10%, from a swing low to the next swing high (Lesson 31). In 129 (31%), the dip fell under the climb’s low and undid it all. In the other 282 the low held. Of those, 69% gave back at least half, 54% at least 61.8%, and 24% at least 78.6%. Shallow dips are not counted.',
+    },
+    {
+      title: 'Did dips stop at the marks?',
+      art: 'dipDepths',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Of the 282 dips that held the low, 105 (37%) gave back a share within 3 percentage points of one of the five marks. Ladders moved 4 or 6 points up or down caught 33% to 38%: as many. Depths were spread out. This is a count, not a law: three coins, our own swing rule, no costs.',
+    },
+    {
+      title: 'What the count supports',
+      quiz: {
+        format: 'pick',
+        question: 'Which three statements does our count support? Pick three.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        tiles: [
+          { label: 'Dips stop at 61.8%', icon: 'pin', right: false },
+          {
+            label: 'Of the dips that held the low, over half gave back at least half',
+            icon: 'pie',
+            right: true,
+          },
+          {
+            label: 'Depths were spread out, not bunched at the marks',
+            icon: 'road',
+            right: true,
+          },
+          { label: 'A touch of a mark means a bounce', icon: 'lightning', right: false },
+          {
+            label: 'Marks moved a few points caught about as many dips',
+            icon: 'repeat',
+            right: true,
+          },
+          { label: 'Fibonacci levels never work', icon: 'cloud', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'In the 282 dips that held the low, 69% gave back at least half; depths were spread out; a ladder moved a few points caught 33% to 38% against 37% for the real one. Our count found no sign that dips favour the marks, which is not the same as proof that they never matter.',
+      },
+    },
+    {
+      title: 'Math: where to put the stop',
+      art: 'stopFromLow',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Let’s do the math. SunCoin is made up, and fees are left out. The climb ran from a low of 40.00 to a high of 60.00. You buy at the 50% line, 50.00. The stop goes just under the swing low (Lesson 32): 39.00. From Lesson 17, you accept a loss of 22.00. The picture shows other prices.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Distance to the stop', sum: '50.00 − 39.00 = 11.00' },
+          { label: 'Coins to buy', sum: '22.00 ÷ 11.00 = 2' },
+          { label: 'Cost of the buy', sum: '2 × 50.00 = 100.00' },
+          { label: 'Loss if stopped', sum: '2 × 11.00 = 22.00' },
+          { label: 'Room to the old high', sum: '60.00 − 50.00 = 10.00' },
+          { label: 'Gain at the old high', sum: '2 × 10.00 = 20.00' },
+        ],
+        answer:
+          'Not a good plan. Two coins risk **22.00** in SunCoin money, plus fees, and the old high pays only **20.00**: the target is closer than the stop. As in Lesson 22, check the room before you buy.',
+      },
+    },
+    {
+      title: 'Match: term to meaning',
+      quiz: {
+        format: 'match',
+        question: 'Match each word to what it means on a retracement ladder.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'point' },
+        pairs: [
+          { term: 'Depth of a dip', meaning: 'How much of the climb it gave back' },
+          { term: 'First click', meaning: 'The low, where the climb began' },
+          { term: 'Second click', meaning: 'The high, which sits on the 0% line' },
+          { term: 'The 50% line', meaning: 'Halfway down the climb' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The depth is the share of the climb given back. In a climb you click the low first, then the high, and the high sits on the 0% line. The 50% line is halfway down.',
+      },
+    },
+  ],
+  // Your call, after the last card: a friend says a touch of 61.8% must bounce
+  momentAfter: 15,
+  moment: {
+    context:
+      'A friend says: “Bitcoin just dipped to the 61.8% line, so it must bounce from here.” Zoe has her finger on a big buy.',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Buy half now with the stop just under the 61.8% line, because it should bounce',
+      'Ignore every level from now on, because levels are nonsense',
+      'Keep the size small, put the stop just under the swing low, and wait for a sign',
+    ],
+    correct: 2,
+    explain:
+      'A line is a place to look, not a promise. In our count, 54% of the dips that kept the low went as deep as 61.8% or deeper, and about three in ten climbs were undone altogether, so a stop just under the line would be hit by many dips. Under the swing low is the stop of Lesson 32, and Lesson 41’s test: the last swing low is what a dip must hold. Buying on the hope that a mark holds treats it as a sure thing; ignoring levels throws away a place to look.',
+  },
+  checks: [],
+  notePrompt:
+    'Pick a recent climb on a daily chart. How deep was its dip, as a share of the climb? Did it stop near one of the five marks, and what does that tell you? What does it not tell you?',
+  canDo: [],
+  recap: {
+    title: 'What a retracement can and cannot tell you',
+    points: [
+      { text: 'A retracement level marks how much of a climb a dip gave back.' },
+      { text: 'The usual marks are 23.6, 38.2, 50, 61.8 and 78.6 percent of the climb.' },
+      {
+        text: 'In our count, dips gave back all sorts of depths and did not favour the marks, and about three in ten undid the whole climb.',
+      },
+      { text: 'A level is a place to look, with a stop under the swing low.' },
+    ],
+    highlight: {
+      text: 'You can now read how deep a dip went, and why a mark is never a promise. Next up: Lesson 53, “When a level lines up”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 53 — When a level lines up (chapter 15, 2026-12-22) ───────────────────────────────────────
+// Fact-checked text note 203 (outline notes 194). No new term. Real figures: Bybit spot daily candles (UTC; v5
+// kline, closed days to 20 Dec 2026), every figure recomputed at the build. 15 Sep 2026 low 74,961.20, 21 Sep high
+// 87,401.90 (+16.6%, 12,440.70), 38.2% line 82,649.55, 28 Sep dip low 82,539.10 (110.45 under it, 0.13%); older highs
+// 6 May 82,853.00, 10 May 82,478.10, 3 Sep 82,280.10; lows 29 Sep to 7 Oct all above 82,539.10, 2 Oct high 87,256.30
+// (145.60 under 87,401.90), 8 Oct close 81,753.40 (785.70 under the dip low). Anchors: 28 Aug high 81,463.20, swing lows
+// 1 Jul 57,802.20 and 14 Aug 62,532.80, 61.8% lines 66,840.70 and 69,764.21 (2,923.51 apart, 4.4%). Our count (BTC,
+// SOL, LINK, daily, since 2021; the 282 dips of Lesson 52 at the 38.2, 50 and 61.8 lines; lined up = a swing point from
+// the 150 days before the climb, known by then, within 1%; reached = the dip low came within 1% above the level or
+// lower; turned = the dip low ended within 1% of it): 59 of 289 (20.4%) lined up against 53 of 360 (14.7%); by level at
+// the 38.2% line 14 of 124 against 14 of 132 (no gap). Trend lines were not tested. The app's Fib Retracement tool
+// exists, but the lesson asks for no practice: practice tour pending. No cause is named for any move.
+
+const BTC_ZONE_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-10-08',
+  bars: 36,
+  markers: [
+    { date: '2026-09-03', text: '82,280.10', position: 'above' },
+    { date: '2026-09-15', text: '74,961.20', position: 'below' },
+    { date: '2026-09-21', text: '87,401.90', position: 'above' },
+    { date: '2026-09-28', text: '82,539.10', position: 'below' },
+  ],
+  freezeAt: '2026-09-28',
+  levels: [{ price: 82_649.55, label: '38.2%' }],
+  label:
+    'Bitcoin spot daily candles from 3 September to 28 September 2026 with one dashed line at 82,649.55: a climb to 87,401.90, then a dip to 82,539.10.',
+  fallback: 'lineUp',
+};
+
+const BTC_ZONE_END_2026: ChartScene = {
+  ...BTC_ZONE_2026,
+  markers: [
+    { date: '2026-09-28', text: 'Dip low', position: 'below' },
+    { date: '2026-10-02', text: '87,256.30', position: 'above' },
+    { date: '2026-10-08', text: 'Close', position: 'below' },
+  ],
+  freezeAt: undefined,
+  label:
+    'Bitcoin spot daily candles from 3 September to 8 October 2026 with one dashed line at 82,649.55: a climb to 87,401.90, a dip to 82,539.10, then a fall under it.',
+};
+
+const BTC_ANCHORS_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-08-31',
+  bars: 62,
+  markers: [
+    { date: '2026-07-01', text: '57,802.20', position: 'below' },
+    { date: '2026-08-14', text: '62,532.80', position: 'below' },
+    { date: '2026-08-28', text: '81,463.20', position: 'above' },
+  ],
+  levels: [
+    { price: 66_840.7, label: '61.8% from 1 Jul' },
+    { price: 69_764.21, label: '61.8% from 14 Aug' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 1 July to 31 August 2026 with two dashed lines, 66,840.70 and 69,764.21, the 61.8% line from two different swing lows.',
+  fallback: 'ladderDip',
+};
+
+const lessonFibLineup: Lesson = {
+  id: 'lesson-fib-lineup',
+  number: 53,
+  title: 'When a level lines up',
+  stage: 'Fibonacci levels',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Three old highs, one new line',
+      chart: BTC_ZONE_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'Bitcoin climbed 16.6% in six days, from 74,961.20 on 15 September 2026 to 87,401.90 on 21 September. On 28 September the day’s low, 82,539.10, came just under the 38.2% line of that climb’s ladder (drawn as in Lesson 52): 82,649.55. Old highs sit in that same place: 82,853.00 on 6 May, 82,478.10 on 10 May and 82,280.10 on 3 September. Zoe wonders: does a line beside old highs mean more than a line alone?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekLineUp',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      preview: [
+        'What it means when a level lines up with an old floor or ceiling',
+        'How your choice of two points moves every level',
+        'Why five levels from one move are one opinion',
+        'The order to work in: look, plan, then wait for your sign',
+      ],
+    },
+    {
+      title: 'A line beside an old line',
+      art: 'lineUp',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 38, a floor or a ceiling is a [[price zone|price-zone]]: a band, not one exact price. A [[Fibonacci retracement|fibonacci-retracement]] line from Lesson 52 that falls inside such a band lines up with it. Two different reasons now point at one price: a place where price turned before, and a measured share of the climb. That is a reason to look closer, not a promise.',
+    },
+    {
+      title: 'Spot the one that lines up',
+      quiz: {
+        question:
+          'SunCoin (made up): low 40.00, high 60.00, an old floor from 49.60 to 50.40. Which level lines up with the floor?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        art: 'lineUp',
+        options: [
+          'The 23.6% line, 55.28',
+          'The 38.2% line, 52.36',
+          'The 50% line, 50.00',
+          'The 61.8% line, 47.64',
+        ],
+        correct: 2,
+        explain:
+          'The floor is a band from 49.60 to 50.40, and 50.00 sits inside it. The 38.2% line (52.36) is 1.96 above the band, the 61.8% line (47.64) is 1.96 below it, and the 23.6% line is far above. A line near a band is not a line inside it.',
+      },
+    },
+    {
+      title: 'We counted lined-up levels',
+      art: 'lineBars',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'We counted the 282 dips of Lesson 52. Each meets up to three lines, so we count lines. A line lined up if a swing point from the 150 days before the climb sat within 1% of it; it turned if the dip low ended within 1% of it. Lined-up lines the dip reached turned 20.4% of the time (59 of 289); the others 14.7% (53 of 360). A small tilt, not proof. Most dips ended elsewhere.',
+    },
+    {
+      title: 'Which reading is fair?',
+      quiz: {
+        question:
+          'Lined-up levels: 20.4% ended near the level. Others: 14.7%. Which reading is fair?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'A lined-up level holds, so buy there',
+          'A small tilt: lined-up levels turned a little more often, but most still did not turn',
+          'Lined-up and other levels turned equally often',
+          'Old highs cause the turns',
+        ],
+        correct: 1,
+        explain:
+          'In our count the gap is small, and it pointed the same way in every setting we tried. But four in five lined-up levels did not turn at all, the gap was uneven across the three lines (38.2%: 14 of 124 against 14 of 132; 50%: 24 of 98 against 17 of 124; 61.8%: 21 of 67 against 22 of 104), and the three lines of one dip are not separate tests. So it is a tilt: no rule, and no proof of cause. Lesson 38 counted plain levels and found no gap; this count only looks at levels beside old swing points. Both say a level is a place to look.',
+      },
+    },
+    {
+      title: 'One real case, to its end',
+      chart: BTC_ZONE_END_2026,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: '[[Hindsight|hindsight]], from Lesson 15: we know the end, and on 28 September nobody did. That low held through 7 October, and it only counted as a swing low two days after it (Lesson 31). On 2 October Bitcoin reached 87,256.30, 145.60 under the 21 September high. Then it fell: on 8 October it closed at 81,753.40, under the dip low. Lesson 42 names this stretch a stall. The line-up said where to look. It did not say what came next.',
+    },
+    {
+      title: 'Your two points matter',
+      chart: BTC_ANCHORS_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Same high: 81,463.20 on 28 August 2026. Two swing lows (Lesson 31) were already known: 57,802.20 on 1 July and 62,532.80 on 14 August. Start the ladder at the first and the 61.8% line is 66,840.70. Start at the second and it is 69,764.21. That is 2,923.51 apart, 4.4% of the lower line.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as two people measuring one hill from two spots: both are right. Where it stops matching: a chart has no one true spot.',
+      },
+    },
+    {
+      title: 'Two traders, two ladders',
+      quiz: {
+        question:
+          'Ana starts her ladder at the 1 July low, Ben at the 14 August low, with the same high. Their 61.8% lines are 2,923.51 apart. What is fair to say?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        options: [
+          'Ana is right, because her climb is bigger and her low is further back',
+          'Ben is right, because his low is newer',
+          'Neither: Fibonacci levels never work',
+          'Both starts are fair, so a level is a band, and you write your two points down before the trade',
+        ],
+        correct: 3,
+        explain:
+          'Both lows were swing lows known at the time, so both ladders are fair. That is why a level is a band (Lesson 38), not one price. Choosing the points after you have seen the result is hindsight (Lesson 15), so write them first. “Never work” claims more than our counts show: Lesson 52’s found no sign that dips favour the marks, and this lesson’s found a small tilt for lined-up levels.',
+      },
+    },
+    {
+      title: 'Five lines, one opinion',
+      art: 'ladderDip',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 51, three moving averages pointing up are one opinion said three times. Five levels from one move are the same: all five come from two points. A different kind of reason comes from a different source: an old floor or ceiling (Lesson 37) is a place where price turned before. A trend line (Lesson 32) or a [[moving average|moving-average]] (Lesson 49) is read from the same prices, so it adds less. None promise.',
+    },
+    {
+      title: 'Put the steps in order',
+      quiz: {
+        format: 'order',
+        question: 'Put the steps in the order you work.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        steps: [
+          'Find the swing points (Lesson 31)',
+          'Draw the ladder between them',
+          'Look for old floors or ceilings near a line',
+          'Write your plan: stop, target, size and sign (Lessons 28, 17, 32)',
+          'Act only if your sign shows, or wait',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The ladder needs its two swing points, and old floors and ceilings are checked against its lines, so the lines come first. The plan comes before any order: Lesson 32 puts the stop before the act, and the sign you act on is written down with it. Then you act only if that sign shows, or you wait. A level is a place to look, not a reason to act.',
+      },
+    },
+    {
+      title: 'Math: the plan at a line-up',
+      art: 'rewardRisk',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Let’s do the math. SunCoin is made up, and fees are left out. Entry at the 50% line, 50.00, inside an old floor from 49.60 to 50.40. Lesson 52 put the stop under the swing low; with a line-up the stop goes just beyond the zone: 47.00, under the floor and the 61.8% line (47.64). Target 57.00, under the old high of 60.00 (Lesson 40). The picture shows other prices.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Risk per coin', sum: '50.00 − 47.00 = 3.00' },
+          { label: 'Reward per coin', sum: '57.00 − 50.00 = 7.00' },
+          { label: 'Reward to risk', sum: '7.00 ÷ 3.00 ≈ 2.33' },
+          { label: 'Risk plus reward', sum: '3.00 + 7.00 = 10.00' },
+          { label: 'Share of wins needed', sum: '3.00 ÷ 10.00 = 30%' },
+        ],
+        answer:
+          'This plan comes out even if it wins **3 trades in 10**; fees (0.1% each way on spot) make it a little more. Our count says nothing about how often it would. A closer stop is hit more often than one under the swing low.',
+      },
+    },
+    {
+      title: 'Pick three: when a level lines up',
+      quiz: {
+        format: 'pick',
+        question:
+          'Zoe sees a Fibonacci line inside an old floor. Which three moves fit? Pick three.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'point' },
+        tiles: [
+          { label: 'Buy at once, because two lines agree', icon: 'lightning', right: false },
+          { label: 'Look closer at the floor and the line', icon: 'eye', right: true },
+          { label: 'Double the size, because it feels surer', icon: 'coins', right: false },
+          { label: 'Wait for the sign she wrote down first', icon: 'calendar', right: true },
+          { label: 'Skip the stop, because the level is strong', icon: 'safe', right: false },
+          { label: 'Put the stop beyond both lines', icon: 'pin', right: true },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Two lines agreeing is a reason to look closer, so she looks, waits for her sign and puts the stop beyond both lines, so a poke into the floor does not fire it and a real break does. Buying at once skips the sign, a bigger size raises the loss when the tilt does not show, and no level is strong enough to do without a stop: in our count most lined-up levels did not turn.',
+      },
+    },
+  ],
+  // Your call, after the last card: three lines meet
+  momentAfter: 12,
+  moment: {
+    context:
+      'In SunCoin (made up), the price dips to 50.00. There the 50% line, an old floor (49.60 to 50.40) and a rising trend line all meet. Zoe thinks: “Three lines meet, so it must hold.”',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Buy a medium size now with the stop just under the 50% line, because three lines meet',
+      'Skip it for good, because lines never work',
+      'Treat it as a reason to look: wait for her sign, size it by her plan, put the stop beyond all three',
+    ],
+    correct: 2,
+    explain:
+      'Three kinds of reason pointing at one price is worth a look. Our count tested only levels beside old swing points: they turned a little more often, 20.4% against 14.7%, and most still did not turn. Trend lines were not tested, and all three lines are read from past candles, so none can promise what comes next. Her plan from Lesson 28 still sets the size and the stop. Buying at once on the meeting treats a tilt as a promise, and skipping it throws a clue away.',
+  },
+  checks: [],
+  notePrompt:
+    'Open a chart and draw a ladder from two swing points. Does a line sit near an old floor or ceiling? What would you wait for, and where would the stop go?',
+  canDo: [],
+  recap: {
+    title: 'When a level lines up',
+    points: [
+      {
+        text: 'A level that lines up with an old floor or ceiling is a reason to look, not a promise.',
+      },
+      { text: 'In our count it turned a little more often, not reliably.' },
+      { text: 'Your choice of two points moves every level, so a level is a band.' },
+      { text: 'Five levels from one move are one opinion.' },
+    ],
+    highlight: {
+      text: 'You can now say what a line-up is worth, and what it is not. Next up: Lesson 54, “Aiming past the old high”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 54 — Aiming past the old high (chapter 15, 2026-12-22) ───────────────────────────────────────
+// Fact-checked text note 204 (outline notes 194). Owns `fibonacci-extension` and `scale-out`. Real figures: Bybit spot
+// daily candles (UTC; v5 kline, closed days to 20 Dec 2026), every figure recomputed at the build. 16 Apr 2025 low
+// 83,102.70, 2 May high 97,895.90 (+17.8%, move 14,793.20), 6 May dip low 93,389.70 (confirmed 8 May); lines 1.0
+// 108,182.90, 1.272 112,206.65, 1.618 117,325.10; 7 May close 97,033.50 (862.40, 0.9%, under the old high); 21 May the
+// first high over the 1.0 line, 22 May high 111,999.00 (207.65, 0.19%, under the 1.272 line, reached 10 Jul at 117,491.40);
+// no close under the dip low from 7 to 30 May. 2026: 29 Apr low 74,936.60, 6 May high 82,853.00, 8 May dip low 79,179.80,
+// 15 May close 79,110.40 (the first under it), 1.0 line 87,096.20 first reached 21 Sep, 129 days later. Our count (BTC,
+// SOL, LINK, daily, since 2021; a climb of at least 10%, swing low to swing high by Lesson 31's rule): 411 climbs, 129 undone,
+// 282 held; a target one first move above the dip low came, within 120 days, before a daily close under the dip low 135
+// (48%), 116 (41%) and 89 (32%) times for 1.0, 1.272 and 1.618; with a stop on a touch 119 (42%), 102 (36%), 78 (28%); the
+// next swing high within 0.05 of a line 27 of 282 (9.6%), against 6.0% to 11.7% for lines moved. The app's Trend-Based Fib
+// Extension tool (Fib & Gann group, three clicks: low, high, dip low; 1.272 is off until switched on) was read from
+// `lib/libraryTools.ts` and the vendored `fib.ts`; the Try it card and the scale-out practice are left out until their
+// tours exist: practice tour pending. No cause is named for any move; no study of extension levels is cited.
+
+const BTC_EXT_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-05-30',
+  bars: 45,
+  markers: [
+    { date: '2025-04-16', text: 'Low 83,102.70', position: 'below' },
+    { date: '2025-05-06', text: 'Dip low', position: 'below' },
+    { date: '2025-05-07', text: 'Buy', position: 'above' },
+  ],
+  freezeAt: '2025-05-07',
+  label:
+    'Bitcoin spot daily candles from 16 April to 7 May 2025: a climb from 83,102.70 to 97,895.90, a dip to 93,389.70, and the close of 97,033.50 on 7 May.',
+  fallback: 'extProject',
+};
+
+/** The first move of 14,793.20 copied up from the dip low: 1.0, 1.272 and 1.618 times the move */
+const BTC_EXT_LINES_2025 = [
+  { price: 108_182.9, label: '1.0' },
+  { price: 112_206.65, label: '1.272' },
+  { price: 117_325.1, label: '1.618' },
+];
+
+const BTC_EXT_TOOL_2025: ChartScene = {
+  ...BTC_EXT_2025,
+  markers: [
+    { date: '2025-04-16', text: 'Click 1', position: 'below' },
+    { date: '2025-05-02', text: 'Click 2', position: 'above' },
+    { date: '2025-05-06', text: 'Click 3', position: 'below' },
+  ],
+  freezeAt: undefined,
+  levels: BTC_EXT_LINES_2025,
+  label:
+    'Bitcoin spot daily candles from 16 April to 30 May 2025 with three dashed lines copied up from the dip low of 93,389.70: 1.0 at 108,182.90, 1.272 at 112,206.65 and 1.618 at 117,325.10, and the three click points marked.',
+};
+
+const BTC_EXT_REAL_2025: ChartScene = {
+  ...BTC_EXT_2025,
+  markers: [
+    { date: '2025-05-21', text: '1.0 line passed', position: 'below' },
+    { date: '2025-05-22', text: 'Top 111,999.00', position: 'above' },
+  ],
+  freezeAt: undefined,
+  levels: BTC_EXT_LINES_2025,
+  label:
+    'Bitcoin spot daily candles from 16 April to 30 May 2025 with three dashed lines at 108,182.90, 112,206.65 and 117,325.10: price passed the first line on 21 May and topped at 111,999.00 on 22 May, just under the second.',
+};
+
+const BTC_EXT_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-05-18',
+  bars: 25,
+  markers: [
+    { date: '2026-04-29', text: 'Low 74,936.60', position: 'below' },
+    { date: '2026-05-06', text: 'High 82,853.00', position: 'above' },
+    { date: '2026-05-08', text: 'Dip low', position: 'below' },
+    { date: '2026-05-15', text: 'Close', position: 'below' },
+  ],
+  levels: [{ price: 87_096.2, label: '1.0' }],
+  label:
+    'Bitcoin spot daily candles from 24 April to 18 May 2026: a climb to 82,853.00, a dip to 79,179.80, a close under the dip low on 15 May, and one dashed line far above at 87,096.20.',
+  fallback: 'extProject',
+};
+
+const lessonFibTargets: Lesson = {
+  id: 'lesson-fib-targets',
+  number: 54,
+  title: 'Aiming past the old high',
+  stage: 'Fibonacci levels',
+  minutes: 13,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Sell at the old high?',
+      chart: BTC_EXT_2025,
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'On 7 May 2025 Zoe buys Bitcoin at 97,033.50, that day’s close (a made-up trade at a real price). Bitcoin had climbed from 83,102.70 on 16 April to 97,895.90 on 2 May, then dipped to 93,389.70 on 6 May. The old high is only 862.40 (0.9%) above her price. Where could she put a target: at the old high, or higher? This lesson gives her numbers to weigh. The chart stops on 7 May.',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekFibTargets',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      preview: [
+        'How the first move is copied up from the dip low',
+        'How to draw the targets with three clicks',
+        'How often each target came before the stop in our count',
+        'How to take profit in pieces',
+      ],
+    },
+    {
+      title: 'Copy the first move',
+      art: 'extProject',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'The climb from the low to the high is the first move. A [[Fibonacci extension|fibonacci-extension]] copies that move up from the dip low. One copy lands on the 1.0 line. Bigger copies, 1.272 and 1.618 times the move, land higher. The swing low and high are from Lesson 31. Like the measured move from Lesson 45, it copies a size forward. These lines sit above the old high; what a break above the old high means is in Lesson 39.',
+    },
+    {
+      title: 'Math: three targets',
+      art: 'extProject',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Let’s do the math. SunCoin is made up. It climbed from 40.00 to 60.00, then dipped to 50.00. Copy the first move up from the dip low.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'The first move', sum: '60.00 − 40.00 = 20.00' },
+          { label: 'The 1.0 target', sum: '50.00 + 20.00 = 70.00' },
+          { label: '1.272 of the move', sum: '20.00 × 1.272 = 25.44' },
+          { label: 'The 1.272 target', sum: '50.00 + 25.44 = 75.44' },
+          { label: '1.618 of the move', sum: '20.00 × 1.618 = 32.36' },
+          { label: 'The 1.618 target', sum: '50.00 + 32.36 = 82.36' },
+        ],
+        answer: 'The targets are **70.00, 75.44 and 82.36**, all above the old high of 60.00.',
+      },
+    },
+    {
+      title: 'Where is the 1.0 target?',
+      quiz: {
+        question:
+          'SunCoin (made up) climbed from 100.00 to 130.00, then dipped to 118.00. Where is the 1.0 line, one copy of the first move?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        art: 'extProject',
+        options: ['130.00', '160.00', '148.00', '156.16'],
+        correct: 2,
+        explain:
+          'The first move is 130.00 − 100.00 = 30.00. One copy starts at the dip low: 118.00 + 30.00 = 148.00. The 130.00 is the old high, not a copy. The 160.00 starts the copy at the old high instead of the dip low. The 156.16 is the 1.272 line, not the 1.0 line.',
+      },
+    },
+    {
+      title: 'Three clicks in the app',
+      chart: BTC_EXT_TOOL_2025,
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Open the Fib & Gann group in the left toolbar and pick Trend-Based Fib Extension. Click the low, the high, then the dip low. Nothing to draw yet: this shows where the tool lives. Lines are labelled as shares of the first move: the 1.0 line is the one labelled 100.0, the 1.618 line 161.8, each with a percent sign. The 1.272 line is off until you switch it on in the drawing’s settings.',
+    },
+    {
+      title: 'The same move on a real chart',
+      chart: BTC_EXT_REAL_2025,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'This is [[hindsight|hindsight]], from Lesson 15. Bitcoin’s first move ran from 83,102.70 to 97,895.90 and the dip low was 93,389.70. The 1.0 line sat at 108,182.90, the 1.272 line at 112,206.65. By 30 May the highest high, 111,999.00 on 22 May, had passed the first line and stopped 207.65 (0.19%) under the second. That second line was reached later, on 10 July, a day that also passed the third.',
+    },
+    {
+      title: 'What did price do?',
+      quiz: {
+        question: 'On this chart, up to 30 May, what did Bitcoin do against the two lines?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        chart: BTC_EXT_REAL_2025,
+        options: [
+          'It passed the 1.0 line and stopped short of the 1.272 line',
+          'It never reached the 1.0 line',
+          'It passed both lines',
+          'It closed under the dip low first',
+        ],
+        correct: 0,
+        explain:
+          'The highest high, 111,999.00, is above the 1.0 line (108,182.90) and under the 1.272 line (112,206.65). Price first topped the 1.0 line on 21 May. No day closed under the dip low, 93,389.70, so the stop never came into it.',
+      },
+    },
+    {
+      title: 'We counted how often',
+      art: 'targetBars',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'We counted Bitcoin, Solana and Chainlink climbs of at least 10% since 2021: 411. In 129, the dip undid the whole climb (Lesson 52): we left them out. In the other 282, a target one first move above the dip low came, within 120 days, before a daily close under the dip low 135 times (48%). The 1.272 line: 116 (41%). The 1.618 line: 89 (32%). A stop that sells on a touch gives 42%, 36% and 28%.',
+    },
+    {
+      title: 'What the count leaves out',
+      art: 'targetBars',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'A dip low is known two days late (Lesson 31) and no one buys the exact low. Fees (0.1% each way on spot) come off. No one knows beforehand if a climb is one of the 129. Three coins move together, so 282 is not 282 tests. Lines moved a few points did as well: the next high ended near ours 27 of 282 times (10%), against 6% to 12%. Nothing here says price will reach one.',
+    },
+    {
+      title: 'A miss, and a target that came too late',
+      chart: BTC_EXT_2026,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'This is hindsight (Lesson 15). On 8 May 2026 Bitcoin’s dip low was 79,179.80, after a climb from 74,936.60 to 82,853.00. The 1.0 line sat at 87,096.20. On 15 May it closed at 79,110.40, under the dip low: the stop. The line was reached on 21 September, 129 days after that close. A target that comes after the stop does not count.',
+    },
+    {
+      title: 'Pick three: what the counts support',
+      quiz: {
+        format: 'pick',
+        question: 'Which three statements do our counts support? Pick three.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        tiles: [
+          { label: 'Price always stops at the 1.618 line', icon: 'lightning', right: false },
+          {
+            label: 'Nearer targets came first more often than far ones',
+            icon: 'road',
+            right: true,
+          },
+          { label: 'The lines tell you where the next high will be', icon: 'eye', right: false },
+          {
+            label: 'The count ignores a target that comes after the stop',
+            icon: 'calendar',
+            right: true,
+          },
+          { label: 'A count of 282 makes a target certain', icon: 'safe', right: false },
+          {
+            label: 'The count shows how often a line was reached, not a win rate',
+            icon: 'pie',
+            right: true,
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The count found 48% for the 1.0 line against 32% for the 1.618 line, and it counts only a target that comes before the stop. It does not include fees or the exact low, so it is not a win rate (how often a trade makes money). The next high ended near the lines no more often than near moved lines, and 282 cases still say nothing for sure.',
+      },
+    },
+    {
+      title: 'Selling in pieces',
+      art: 'scaleOut',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A [[scale-out|scale-out]] sells in two pieces: half at a near target, half at a far one. From Lesson 22, a take-profit and a stop-loss together are a pair, and a pair can cover part of your coins. So set two pairs: each half has its own target and the same stop.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as picking half the fruit today and leaving half to ripen. Where it stops matching: fruit ripens by itself, a target may never come.',
+      },
+    },
+    {
+      title: 'Math: one exit or two',
+      art: 'scaleOut',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Let’s do the math. SunCoin is made up, before fees and any worse fill. Zoe bought 6 coins at 50.00, with a stop at 47.00. Plan A sells all 6 at 70.00. Plan B sells 3 at 70.00 and 3 at 75.44. Moving a stop up is a later idea.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Half at 70.00', sum: '3 × 20.00 = 60.00' },
+          { label: 'Half at 75.44', sum: '3 × 25.44 = 76.32' },
+          { label: 'Both sold', sum: '60.00 + 76.32 = 136.32' },
+          { label: 'Second half stopped', sum: '3 × 3.00 = 9.00' },
+          { label: 'First sold, rest stopped', sum: '60.00 − 9.00 = 51.00' },
+          { label: 'All six at 70.00', sum: '6 × 20.00 = 120.00' },
+        ],
+        answer:
+          'Selling all 6 at the first target made **120.00**. Selling in pieces made more (136.32) if the second target came, and less (51.00) if the stop took the second half. If the stop came before either target, both plans lose 18.00. Neither is better in every case.',
+      },
+    },
+    {
+      title: 'Which statement is fair?',
+      quiz: {
+        question:
+          'Zoe sells half her coins at the first target and keeps half for the second. Which statement is fair?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        art: 'scaleOut',
+        options: [
+          'It always makes more than selling everything at the first target',
+          'It keeps part of the gain if price turns, and sells half before a big run if price keeps going',
+          'It takes the risk of the stop away',
+          'It forces a different stop price for each half, so two stops are needed',
+        ],
+        correct: 1,
+        explain:
+          'Half is sold at the near target, so that gain is held even if price falls to the stop. The other half can reach a higher target or be stopped, so, against selling all 6 at the far target, you give up some gain when price runs on; against selling all 6 at the near one, you gain more. It never removes the stop, and both halves can use the same stop price.',
+      },
+    },
+    {
+      title: 'What the plan does at 70.00',
+      quiz: {
+        question:
+          'Plan, written first: 3 of your 6 coins have a target at 70.00, the other 3 at 75.44, all with a stop at 47.00. Today price touched 70.00. What does the plan do?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        art: 'scaleOut',
+        options: [
+          'Sells the first 3 coins at their target and keeps the other 3 waiting',
+          'Sells all 6 coins, because the first target came',
+          'Moves the second target down to 70.00',
+        ],
+        correct: 0,
+        explain:
+          'The plan was written first, so there is nothing to guess: the first 3 coins sell at their 70.00 target, and the other 3 keep waiting for 75.44 with the stop at 47.00. Fees (0.1% each way on spot) come off. A pair does this by itself once it is set.',
+      },
+    },
+    {
+      title: 'The mirror in a fall',
+      art: 'extMirror',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'In a fall, copy the move down instead. Click the high, the low, then the high of the bounce: the lines mark places a falling price may pause. Our count covers climbs only, so it says nothing about falls. On spot a holder sells or stays out; selling a coin you do not own, with a perpetual contract (Lesson 1), has risks of its own. Nothing here tells you to.',
+    },
+  ],
+  // Your call, after the last card: a friend says 1.618 is where it always stops
+  momentAfter: 16,
+  moment: {
+    context:
+      'A friend posts: “Every climb stops at the 1.618 line. Sell it all there.” Zoe holds 6 SunCoin (made up) with her plan from earlier: two targets and one stop.',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Move both targets to the 1.618 line, because every climb stops there',
+      'Keep the targets but move the stop down, so price has room to reach the line',
+      'Keep her plan: a line is a place to look, and in our count 32% reached it before the stop',
+    ],
+    correct: 2,
+    explain:
+      'Our count found 89 of 282 climbs (32%) reached the 1.618 line before a close under the dip low, and the next high ended near it no more often than near a moved line. A line is a place to look, not a promise. Her plan already holds a stop and two targets; moving the stop down can turn a small loss into a bigger one.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of a climb you saw this week, or use SunCoin’s 100, 130 and 118. Where would the first move copied up from its dip low have put the target? What would have made you leave before it?',
+  canDo: [],
+  recap: {
+    title: 'What a target can and cannot tell you',
+    points: [
+      {
+        text: 'A Fibonacci extension copies the first move up from the dip low: 1.0, 1.272 and 1.618.',
+      },
+      {
+        text: 'In our count the nearer target came before the stop about half the time, the far one less often, before fees and without the exact low.',
+      },
+      { text: 'A target that comes after the stop does not count.' },
+      { text: 'Selling in pieces trades the biggest gain for a gain already held.' },
+    ],
+    highlight: {
+      text: 'You can now place three targets above the old high, say how often they came before the stop, and plan an exit in two pieces. Next up: the Fibonacci levels checkpoint.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -14739,6 +15716,9 @@ export const LESSONS: readonly Lesson[] = [
   lessonIndicators,
   lessonEarlyLate,
   lessonPriceVolume,
+  lessonFibRetracement,
+  lessonFibLineup,
+  lessonFibTargets,
 ];
 
 export function getLesson(id: LessonId): Lesson {

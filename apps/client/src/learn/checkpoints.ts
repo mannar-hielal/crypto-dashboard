@@ -25,6 +25,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch12',
   'checkpoint-ch13',
   'checkpoint-ch14',
+  'checkpoint-ch15',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -1915,6 +1916,141 @@ const checkpointCh14: Checkpoint = {
   ],
 };
 
+// Chapter 15's checkpoint (owner 2026-12-22, note 208 of the topic notes, fact checked against the
+// built Lessons 52 to 54): ten multiple-choice questions; pass at eight, as the others. Each question
+// stands alone, with made-up numbers (none repeats a lesson's sums).
+const checkpointCh15: Checkpoint = {
+  id: 'checkpoint-ch15',
+  title: 'Checkpoint: Fibonacci levels',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'A coin climbed from a swing low of 100.00 to a swing high of 140.00. Where is the 61.8% retracement line, counted down from the high?',
+      options: ['120.00', '100.00', '115.28', '124.72'],
+      correct: 2,
+      explain:
+        'The climb is 40.00. Of that, 61.8% is 24.72. Count down from the high: 140.00 − 24.72 = 115.28. 124.72 counts the same share up from the low, and 120.00 is the 50% line.',
+      taughtIn: { kind: 'lesson', id: 'lesson-fib-retracement' },
+    },
+    {
+      question: 'What does a 61.8% retracement level mark?',
+      options: [
+        'The price where a dip has given back 61.8% of the climb',
+        'The price where the coin must bounce',
+        'A price 61.8% under the high, as a percent of the price',
+        'A signal to sell',
+      ],
+      correct: 0,
+      explain:
+        'The level is measured on the climb, not on the price: the high minus 61.8% of the move. It is a mark, not a force, and not a signal.',
+      taughtIn: { kind: 'lesson', id: 'lesson-fib-retracement' },
+    },
+    {
+      question:
+        'In our count of dips that stayed above the climb’s low in Bitcoin, Solana and Chainlink, how did the depths of the dips look?',
+      options: [
+        'Nearly all of them stopped at the 61.8% mark',
+        'Most of them stopped at the 50% mark',
+        'None of them went deeper than the 38.2% mark',
+        'Spread out, with no sign of bunching at the marks',
+      ],
+      correct: 3,
+      explain:
+        'In the 282 dips that held the low, depths ran from shallow to deep, and a ladder moved a few points caught as many as the real one (33% to 38% against 37%). The count found no sign that dips favour the marks.',
+      taughtIn: { kind: 'lesson', id: 'lesson-fib-retracement' },
+    },
+    {
+      question: 'Why might orders bunch at a Fibonacci line?',
+      options: [
+        'The exchange defends every line it lists',
+        'Many watch the same prices: an idea, not a rule',
+        'The line numbers are held in the order book',
+        'Regulators set the levels for every coin',
+      ],
+      correct: 1,
+      explain:
+        'If many traders mark the same prices, orders may gather there. That is an idea (a level is a band, Lesson 38), and our count of dip depths found no sign that dips favour the marks. No exchange or regulator sets the lines.',
+      taughtIn: { kind: 'lesson', id: 'lesson-fib-retracement' },
+    },
+    {
+      question: 'A Fibonacci line sits inside an old floor. What is the fairest reading?',
+      options: [
+        'A reason to look: wait for your sign, stop beyond both',
+        'The floor must hold, so buy at once and in full',
+        'Two lines agree, so the size can double for it',
+        'The level is strong enough to skip the stop here',
+      ],
+      correct: 0,
+      explain:
+        'A line-up is two reasons at one price. In our count lined-up levels turned a little more often (20.4% against 14.7%) and most still did not turn, so it is a place to look, with a plan, not a promise.',
+      taughtIn: { kind: 'lesson', id: 'lesson-fib-lineup' },
+    },
+    {
+      question:
+        'Two traders draw a ladder to the same high of 140.00, one from a swing low of 80.00 and one from 90.00. Their 61.8% lines are 102.92 and 109.10. What follows?',
+      options: [
+        'One misread the chart, and the higher line is the right one',
+        'The lower line is right, because it comes from the bigger climb',
+        'Both starts are fair: a level is a band, so write the points first',
+        'The gap proves that Fibonacci levels never work at all',
+      ],
+      correct: 2,
+      explain:
+        'Both lows can be swing lows, so both ladders are fair: from 80.00 the 61.8% line is 140.00 − 0.618 × 60.00 = 102.92, from 90.00 it is 109.10. Pick the points first, because choosing after the result is hindsight. “Never work” claims more than our counts show.',
+      taughtIn: { kind: 'lesson', id: 'lesson-fib-lineup' },
+    },
+    {
+      question:
+        'A trader draws a ladder of five lines from one climb. How many separate reasons to act is that?',
+      options: ['Five', 'Three', 'Four', 'One: all five come from the same two prices'],
+      correct: 3,
+      explain:
+        'The lines are different shares of one move, so they say the same thing five times. A different kind of reason, like an old floor or a moving average, adds a different view.',
+      taughtIn: { kind: 'lesson', id: 'lesson-fib-lineup' },
+    },
+    {
+      question:
+        'A coin climbed from 50.00 to 80.00, then dipped to 68.00. Where is the 1.0 target, one copy of the first move up from the dip low?',
+      options: ['80.00', '98.00', '106.16', '110.00'],
+      correct: 1,
+      explain:
+        'The first move is 80.00 − 50.00 = 30.00. One copy from the dip low: 68.00 + 30.00 = 98.00. 80.00 is the old high, 110.00 starts the copy at the old high, and 106.16 is the 1.272 line.',
+      taughtIn: { kind: 'lesson', id: 'lesson-fib-targets' },
+    },
+    {
+      question:
+        'You sell half your coins at the first target and keep half for the second. What are you trading?',
+      options: [
+        'Nothing: it always earns more than selling everything at the first target',
+        'The stop: it is no longer needed',
+        'Part of the biggest gain, for a gain you already hold',
+        'The risk of the stop, which is gone for both halves',
+      ],
+      correct: 2,
+      explain:
+        'The sold half is held even if price falls to the stop. The kept half may reach the far target or be stopped, and if price runs on, the plan gives up part of that gain. The stop stays.',
+      taughtIn: { kind: 'lesson', id: 'lesson-fib-targets' },
+    },
+    {
+      question:
+        'In our count of 282 dips, how often did a target one first move above the dip low come before a close under the dip low?',
+      options: [
+        'A little under half the time',
+        'Almost always',
+        'Almost never',
+        'Only after a dip as deep as 61.8%',
+      ],
+      correct: 0,
+      explain:
+        'The 1.0 line came first 135 times in 282 (48%), and 42% if a touch fires the stop. The farther lines did so less often (41% and 32% for 1.272 and 1.618). It is how often a line was reached, not a win rate.',
+      taughtIn: { kind: 'lesson', id: 'lesson-fib-targets' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -1930,6 +2066,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh12,
   checkpointCh13,
   checkpointCh14,
+  checkpointCh15,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

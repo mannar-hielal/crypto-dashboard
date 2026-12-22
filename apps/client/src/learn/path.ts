@@ -298,6 +298,22 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'checkpoint', id: 'checkpoint-ch14', access: FREE },
     ],
   },
+  {
+    // Chapter 15 (outline notes 194, 2026-12-22): our own title, amber (the tones cycle green, amber, purple).
+    // Built lesson by lesson, one PR each; its checkpoint closes it (2026-12-22)
+    id: 'ch15',
+    number: 15,
+    title: 'Fibonacci levels',
+    tone: 'amber',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-fib-retracement', access: FREE },
+      { kind: 'lesson', id: 'lesson-fib-lineup', access: FREE },
+      { kind: 'lesson', id: 'lesson-fib-targets', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch15', access: FREE },
+    ],
+  },
 ];
 
 /**

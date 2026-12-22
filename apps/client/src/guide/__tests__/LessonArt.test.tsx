@@ -317,6 +317,19 @@ const ARTS: LessonArtId[] = [
   'vwapPull',
   'oneOpinion',
   'countBarsCrowd',
+  'peekFibLevels',
+  'ladderDip',
+  'fibNumbers',
+  'legSplit',
+  'dipDepths',
+  'peekLineUp',
+  'lineUp',
+  'lineBars',
+  'peekFibTargets',
+  'extProject',
+  'extMirror',
+  'targetBars',
+  'scaleOut',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -616,6 +629,19 @@ const TELLING: LessonArtId[] = [
   'vwapPull',
   'oneOpinion',
   'countBarsCrowd',
+  'peekFibLevels',
+  'ladderDip',
+  'fibNumbers',
+  'legSplit',
+  'dipDepths',
+  'peekLineUp',
+  'lineUp',
+  'lineBars',
+  'peekFibTargets',
+  'extProject',
+  'extMirror',
+  'targetBars',
+  'scaleOut',
 ];
 
 describe('the guides', () => {
@@ -843,6 +869,8 @@ describe('LessonArt', () => {
       'peekIndicators',
       'peekEarlyLate',
       'peekPriceVolume',
+      'peekFibLevels',
+      'peekFibTargets',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -1263,6 +1291,37 @@ describe('LessonArt', () => {
     );
     expect(words('countBarsCrowd')).toMatch(
       /higher 5 days later.*57\.4.*39\.5.*BTC.*67\.1.*59\.4.*SOL.*50\.0.*46\.0.*LINK.*amber: loud day, grey: quiet day.*dashed: every 20-day high close.*12 comparisons, 10 lean this way/
+    );
+    // Lesson 52: the ladder, the Fibonacci row, the split of climbs and the count of dip depths
+    expect(words('ladderDip')).toMatch(
+      /23\.6%.*38\.2%.*50%.*61\.8%.*78\.6%.*high.*low.*dip.*lines at shares of the climb/
+    );
+    expect(words('fibNumbers')).toMatch(
+      /each is the sum of the two before.*1.*1.*2.*3.*5.*8.*13.*21.*34.*55.*89.*34 ÷ 55 ≈ 0\.618.*21 ÷ 55 ≈ 0\.382.*0\.5 is just half.*arithmetic, not a law of markets/
+    );
+    expect(words('legSplit')).toMatch(
+      /411 climbs of at least 10%.*129.*282.*129 \(31%\): the low broke.*282 \(69%\): the low held.*BTC, SOL, LINK, daily, since 2021/
+    );
+    expect(words('dipDepths')).toMatch(
+      /282 dips that held the low.*1.*2.*12.*32.*41.*35.*43.*54.*31.*31.*none.*all.*how much was given back.*five marks.*moved 4 points/
+    );
+    // Lesson 53: a line beside an old floor, and our line-up count
+    expect(words('lineUp')).toMatch(/far from it.*lines up.*old floor, a band/);
+    expect(words('lineBars')).toMatch(
+      /dip low within 1% of the level.*Lined up: 59 of 289.*20\.4%.*Not lined up: 53 of 360.*14\.7%.*most dips ended elsewhere:.*80% and 85%/
+    );
+    // Lesson 54: the first move copied up, its mirror, our count of targets reached, coins sold in two pieces
+    expect(words('extProject')).toMatch(
+      /1\.0.*1\.272.*1\.618.*copy.*high.*low.*dip low.*first move, copied up/
+    );
+    expect(words('extMirror')).toMatch(
+      /1\.0.*1\.272.*1\.618.*copy.*low.*high.*bounce.*first move, copied down/
+    );
+    expect(words('targetBars')).toMatch(
+      /target before a close under the dip low.*1\.0.*48%.*1\.272.*41%.*1\.618.*32%.*white tick: a stop that sells on a touch.*of 282 dips, within 120 days.*how often reached, not a win rate/
+    );
+    expect(words('scaleOut')).toMatch(
+      /sell at 70\.00.*sell at 75\.44.*one stop at 47\.00 under both.*two pieces, two targets/
     );
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
