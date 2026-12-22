@@ -221,6 +221,18 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 16,
+    title: 'How fast is price moving?',
+    tone: 'purple',
+    stops: [
+      { kind: 'lesson', title: 'How hard is price pushing?' },
+      { kind: 'lesson', title: 'Two averages and the gap between them' },
+      { kind: 'lesson', title: 'Speed lines in a plan' },
+      { kind: 'checkpoint', title: 'Checkpoint: how fast is price moving?' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────

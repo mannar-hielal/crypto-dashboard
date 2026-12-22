@@ -11,6 +11,7 @@ import { useEffect, useRef, useState, type ReactNode, useMemo } from 'react';
 import {
   CandlestickSeries,
   createChart,
+  HistogramSeries,
   createSeriesMarkers,
   LineSeries,
   LineStyle,
@@ -32,8 +33,9 @@ import {
   markersUpTo,
   type LessonBar,
   type SceneLine,
+  type ScenePane,
 } from './lessonChartData';
-import { loadScene, loadSceneLines } from './lessonChartLoader';
+import { loadScene, loadSceneLines, loadScenePanes } from './lessonChartLoader';
 import type { ChartScene } from './lessons';
 import styles from './LessonChart.module.css';
 
@@ -60,6 +62,16 @@ const MAX_TREND_LINES = 2;
 
 /** The moving-average lines' colours, in order: the app's own indicator tokens (Lesson 49; a third from Lesson 50) */
 const LINE_COLORS = [chartColors.ema20, chartColors.vwap, chartColors.ema200] as const;
+
+/** The series one pane draws: its line, and for MACD the signal line and the gap bars (Lesson 56) */
+interface PaneSeries {
+  line: ISeriesApi<'Line'>;
+  signal?: ISeriesApi<'Line'>;
+  bars?: ISeriesApi<'Histogram'>;
+}
+
+/** An RSI pane's three dashed lines: the two marks and the even split (Lesson 55) */
+const RSI_LINES = [30, 50, 70] as const;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -158,18 +170,24 @@ function SingleChart({
   const markersRef = useRef<ISeriesMarkersPluginApi<Time> | null>(null);
   const [bars, setBars] = useState<LessonBar[] | null>(null);
   const [lineData, setLineData] = useState<SceneLine[]>([]);
+  const [paneData, setPaneData] = useState<ScenePane[]>([]);
   const [failed, setFailed] = useState(false);
   const [shown, setShown] = useState(0);
 
   // ── Load the history ───────────────────────────────────────────────────────
   useEffect(() => {
     let cancelled = false;
-    // A scene with lines needs them too: without its line the card's words don't match the picture
-    Promise.all([loadScene(scene), scene.lines?.length ? loadSceneLines(scene) : []])
-      .then(([loaded, lines]) => {
+    // A scene with lines or panes needs them too: without its line the card's words don't match the picture
+    Promise.all([
+      loadScene(scene),
+      scene.lines?.length ? loadSceneLines(scene) : [],
+      scene.panes?.length ? loadScenePanes(scene) : [],
+    ])
+      .then(([loaded, lines, panes]) => {
         if (cancelled) return;
         setBars(loaded);
         setLineData(lines);
+        setPaneData(panes);
         setShown(frozenCount(loaded, scene));
       })
       .catch(() => {
@@ -223,7 +241,12 @@ function SingleChart({
         horzLines: { color: border.divider },
       },
       // Room above and below the candles for the markers
-      rightPriceScale: { borderVisible: false, scaleMargins: { top: 0.2, bottom: 0.2 } },
+      // `entireTextOnly` drops a tick label that a pane's edge would cut in half
+      rightPriceScale: {
+        borderVisible: false,
+        entireTextOnly: true,
+        scaleMargins: { top: 0.2, bottom: 0.2 },
+      },
       timeScale: { borderVisible: false, tickMarkFormatter: tickLabel },
       crosshair: { vertLine: { visible: false }, horzLine: { visible: false } },
       handleScroll: false,
@@ -377,6 +400,90 @@ function SingleChart({
     };
   }, [ready, lineData]);
 
+  // ── Lines in panes under the candles (Lesson 55, 2026-12-22): Momentum, RSI or MACD, each in a pane of its own ──
+  const panesRef = useRef<PaneSeries[]>([]);
+  useEffect(() => {
+    const chart = chartRef.current;
+    if (!ready || !chart || paneData.length === 0) return;
+    const dashed = (series: ISeriesApi<'Line'>, price: number) =>
+      series.createPriceLine({
+        price,
+        color: chartColors.lessonMarker,
+        lineStyle: LineStyle.Dashed,
+        lineWidth: 1,
+        axisLabelVisible: false,
+        title: '',
+      });
+    const drawn: PaneSeries[] = paneData.map((pane, i) => {
+      // MACD: the gap bars first so both lines draw over them (Lesson 56, 2026-12-22)
+      const bars =
+        pane.kind === 'macd'
+          ? chart.addSeries(
+              HistogramSeries,
+              {
+                priceLineVisible: false,
+                lastValueVisible: false,
+                priceFormat: { type: 'price' as const, precision: 2, minMove: 0.01 },
+              },
+              i + 1
+            )
+          : undefined;
+      const line = chart.addSeries(
+        LineSeries,
+        {
+          color: pane.kind === 'macd' ? chartColors.macdLine : chartColors.vwap,
+          lineWidth: 2,
+          title: pane.label,
+          priceLineVisible: false,
+          lastValueVisible: true,
+          crosshairMarkerVisible: false,
+          // RSI always reads on its own 0 to 100 scale, Momentum and MACD round zero
+          ...(pane.kind === 'rsi'
+            ? {
+                autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 100 } }),
+                priceFormat: { type: 'price' as const, precision: 1, minMove: 0.1 },
+              }
+            : {}),
+          ...(pane.kind === 'macd'
+            ? { priceFormat: { type: 'price' as const, precision: 2, minMove: 0.01 } }
+            : {}),
+        },
+        i + 1
+      );
+      const signal =
+        pane.kind === 'macd'
+          ? chart.addSeries(
+              LineSeries,
+              {
+                color: chartColors.macdSignal,
+                lineWidth: 2,
+                title: 'Signal',
+                priceLineVisible: false,
+                lastValueVisible: true,
+                crosshairMarkerVisible: false,
+                priceFormat: { type: 'price' as const, precision: 2, minMove: 0.01 },
+              },
+              i + 1
+            )
+          : undefined;
+      // Dashed lines: 30, 50 and 70 for RSI, zero for Momentum and MACD
+      for (const price of pane.kind === 'rsi' ? RSI_LINES : [0]) dashed(line, price);
+      return { line, signal, bars };
+    });
+    // The candles keep the larger share, the panes share the rest
+    const panes = chart.panes();
+    panes[0]?.setStretchFactor(drawn.length > 1 ? 3 : 2);
+    panesRef.current = drawn;
+    return () => {
+      panesRef.current = [];
+      // The chart may already be gone (the creating effect's cleanup runs too)
+      if (chartRef.current === chart)
+        for (const { line, signal, bars } of drawn) {
+          for (const series of [line, signal, bars]) if (series) chart.removeSeries(series);
+        }
+    };
+  }, [ready, paneData]);
+
   // ── Push what's shown, and the markers on it ───────────────────────────────
   useEffect(() => {
     const series = seriesRef.current;
@@ -400,6 +507,24 @@ function SingleChart({
           .map((p) => ({ time: p.time as UTCTimestamp, value: p.value }))
       )
     );
+    paneData.forEach((pane, i) => {
+      const upTo = <T extends { time: number }>(points: T[] | undefined) =>
+        (points ?? []).filter((p) => p.time <= lastTime);
+      const drawn = panesRef.current[i];
+      drawn?.line.setData(
+        upTo(pane.points).map((p) => ({ time: p.time as UTCTimestamp, value: p.value }))
+      );
+      drawn?.signal?.setData(
+        upTo(pane.signal).map((p) => ({ time: p.time as UTCTimestamp, value: p.value }))
+      );
+      drawn?.bars?.setData(
+        upTo(pane.histogram).map((p) => ({
+          time: p.time as UTCTimestamp,
+          value: p.value,
+          color: p.color,
+        }))
+      );
+    });
     markersRef.current?.setMarkers(
       markersUpTo(scene.markers, visible[visible.length - 1]?.time).map((m) => ({
         time: daySeconds(m.date) as UTCTimestamp,
@@ -424,7 +549,7 @@ function SingleChart({
       to: bars.length - 1 + rightRoom,
     });
     if (chartRef.current) onReady?.({ chart: chartRef.current, series, bars });
-  }, [bars, count, scene, onReady, half, lineData]);
+  }, [bars, count, scene, onReady, half, lineData, paneData]);
 
   if (failed) return <>{fallback}</>;
   return (
@@ -435,7 +560,9 @@ function SingleChart({
           ? `${styles.chart} ${styles.tall}`
           : half
             ? `${styles.chart} ${styles.half}`
-            : styles.chart
+            : scene.panes?.length
+              ? `${styles.chart} ${styles.paned}`
+              : styles.chart
       }
       role="img"
       aria-label={half ? `${COIN_NAMES[scene.symbol]} daily candles` : scene.label}

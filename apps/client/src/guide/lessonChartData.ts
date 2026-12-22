@@ -5,6 +5,9 @@
  */
 
 import { simpleMovingAverage } from '@/lib/indicators/primitives/moving-average-calculation';
+import { calculateMomentumIndicatorValues } from '@/lib/indicators/primitives/momentum-calculation';
+import { calculateMacd, macdHistogramColor } from '@/lib/indicators/primitives/macd-calculation';
+import type { UTCTimestamp } from 'lightweight-charts';
 import type { ChartMarker, ChartScene } from './lessons';
 
 export interface LessonBar {
@@ -104,4 +107,140 @@ export function sceneLineCandles(scene: ChartScene): number {
     ...(scene.lines ?? []).slice(0, MAX_SCENE_LINES).map((l) => l.length)
   );
   return Math.min(1000, scene.bars + longest - 1);
+}
+
+// ─── Lines under the candles (Lesson 55, 2026-12-22) ─────────────────────────────
+
+/** The most panes one scene draws under its candles */
+export const MAX_SCENE_PANES = 2;
+
+/** The Indicators menu's Momentum default, and Wilder's RSI period */
+export const MOMENTUM_LENGTH = 10;
+export const RSI_LENGTH = 14;
+
+/** The Indicators menu's MACD defaults: Fast, Slow and Signal length (Lesson 56) */
+export const MACD_INPUTS = {
+  fast: 12,
+  slow: 26,
+  signalLength: 9,
+  source: 'close',
+  oscMaType: 'ema',
+  signalMaType: 'ema',
+} as const;
+
+/** Candles asked for before the first bar, so the RSI's smoothing has settled (the full history gives the same values to 10 decimals) */
+const PANE_WARMUP = 400;
+
+/**
+ * Wilder's RSI: the first value (on candle `length`) is the average gain over the average loss of the first
+ * `length` changes; after that each average is (previous × (length − 1) + now) ÷ length. RSI = 100 − 100 ÷ (1 + RS),
+ * and 100 when there was no loss. Blank before candle `length`. The lessons only; the Indicators menu has no RSI.
+ */
+export function calcRsi(closes: number[], length = RSI_LENGTH): (number | undefined)[] {
+  const out: (number | undefined)[] = closes.map(() => undefined);
+  if (closes.length <= length) return out;
+  const value = (gain: number, loss: number) => (loss === 0 ? 100 : 100 - 100 / (1 + gain / loss));
+  let gain = 0;
+  let loss = 0;
+  for (let i = 1; i <= length; i++) {
+    const change = closes[i] - closes[i - 1];
+    gain += Math.max(change, 0);
+    loss += Math.max(-change, 0);
+  }
+  gain /= length;
+  loss /= length;
+  out[length] = value(gain, loss);
+  for (let i = length + 1; i < closes.length; i++) {
+    const change = closes[i] - closes[i - 1];
+    gain = (gain * (length - 1) + Math.max(change, 0)) / length;
+    loss = (loss * (length - 1) + Math.max(-change, 0)) / length;
+    out[i] = value(gain, loss);
+  }
+  return out;
+}
+
+/** One pane's line, ready to draw: a point for each shown candle that has a value */
+export interface ScenePane {
+  kind: NonNullable<ChartScene['panes']>[number]['kind'];
+  /** The pane's legend title */
+  label: string;
+  points: { time: number; value: number }[];
+  /** MACD only (Lesson 56): the signal line, and the gap bars each with the app's own colour */
+  signal?: { time: number; value: number }[];
+  histogram?: { time: number; value: number; color: string }[];
+}
+
+/** How many candles a scene's panes need: its bars and the warm-up before them */
+export function scenePaneCandles(scene: ChartScene): number {
+  return Math.min(1000, scene.bars + PANE_WARMUP);
+}
+
+/**
+ * The scene's panes from candles that begin before its first bar: Momentum is the app's own
+ * `calculateMomentumIndicatorValues` (Length 10, on the closes), RSI is `calcRsi`; only the last
+ * `scene.bars` days are kept.
+ */
+export function scenePanes(
+  scene: ChartScene,
+  candles: { timestamp: number; close: number }[]
+): ScenePane[] {
+  const closes = candles.map((c) => c.close);
+  const first = Math.max(0, candles.length - scene.bars);
+  return (scene.panes ?? []).slice(0, MAX_SCENE_PANES).map(({ kind }) => {
+    const at = (i: number) => Math.floor(candles[i].timestamp / 1000);
+    if (kind === 'macd') {
+      // The app's own MACD (Fast 12, Slow 26, Signal 9, on the closes) and its bar colours
+      const { macd, signal, histogram } = calculateMacd(
+        candles.map((c) => ({
+          time: Math.floor(c.timestamp / 1000) as UTCTimestamp,
+          open: c.close,
+          high: c.close,
+          low: c.close,
+          close: c.close,
+        })),
+        MACD_INPUTS
+      );
+      const lines: ScenePane = {
+        kind,
+        label: `MACD (${MACD_INPUTS.fast}, ${MACD_INPUTS.slow}, ${MACD_INPUTS.signalLength})`,
+        points: [],
+        signal: [],
+        histogram: [],
+      };
+      for (let i = first; i < candles.length; i++) {
+        const [m, s, h] = [macd[i], signal[i], histogram[i]];
+        if (m !== undefined) lines.points.push({ time: at(i), value: m });
+        if (s !== undefined) lines.signal?.push({ time: at(i), value: s });
+        if (h !== undefined)
+          lines.histogram?.push({
+            time: at(i),
+            value: h,
+            color: macdHistogramColor(histogram[i - 1], h),
+          });
+      }
+      return lines;
+    }
+    let values: (number | undefined)[];
+    if (kind === 'momentum') {
+      values = calculateMomentumIndicatorValues(
+        candles.map((c) => ({
+          time: Math.floor(c.timestamp / 1000) as UTCTimestamp,
+          close: c.close,
+        })),
+        { length: MOMENTUM_LENGTH, source: 'close' }
+      ).map((p) => ('value' in p ? p.value : undefined));
+    } else {
+      values = calcRsi(closes);
+    }
+    const points: ScenePane['points'] = [];
+    for (let i = first; i < candles.length; i++) {
+      const value = values[i];
+      if (value !== undefined) points.push({ time: at(i), value });
+    }
+    return {
+      kind,
+      label: kind === 'momentum' ? `Momentum (${MOMENTUM_LENGTH})` : `RSI (${RSI_LENGTH})`,
+      points,
+    };
+  });
 }

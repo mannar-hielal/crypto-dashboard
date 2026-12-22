@@ -330,6 +330,21 @@ const ARTS: LessonArtId[] = [
   'extMirror',
   'targetBars',
   'scaleOut',
+  'peekMomentumRsi',
+  'pushGauge',
+  'speedometer',
+  'rsiGauge',
+  'rsiMarks',
+  'upDownBars',
+  'countBarsRsi',
+  'peekMacd',
+  'macdParts',
+  'twoRunners',
+  'countBarsMacd',
+  'peekSpeedPlan',
+  'twoThermometers',
+  'clashPanes',
+  'countBarsAgree',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -642,6 +657,21 @@ const TELLING: LessonArtId[] = [
   'extMirror',
   'targetBars',
   'scaleOut',
+  'peekMomentumRsi',
+  'pushGauge',
+  'speedometer',
+  'rsiGauge',
+  'rsiMarks',
+  'upDownBars',
+  'countBarsRsi',
+  'peekMacd',
+  'macdParts',
+  'twoRunners',
+  'countBarsMacd',
+  'peekSpeedPlan',
+  'twoThermometers',
+  'clashPanes',
+  'countBarsAgree',
 ];
 
 describe('the guides', () => {
@@ -871,6 +901,8 @@ describe('LessonArt', () => {
       'peekPriceVolume',
       'peekFibLevels',
       'peekFibTargets',
+      'peekMomentumRsi',
+      'peekMacd',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -1322,6 +1354,57 @@ describe('LessonArt', () => {
     );
     expect(words('scaleOut')).toMatch(
       /sell at 70\.00.*sell at 75\.44.*one stop at 47\.00 under both.*two pieces, two targets/
+    );
+    // Lesson 55: a gap over ten candles, a speedometer, the 0 to 100 dial with and without its marks, 14 real changes, our count
+    expect(words('pushGauge')).toMatch(/gap.*10 ago.*now.*now minus 10 ago/);
+    expect(words('speedometer')).toMatch(/now.*the road ahead.*is not on the dial.*how fast now/);
+    expect(words('rsiGauge')).toMatch(
+      /all down.*all up.*even.*0 = all down, 100 = all up.*share of the movement that was up/
+    );
+    expect(words('rsiGauge')).not.toMatch(/30|70/);
+    expect(words('rsiMarks')).toMatch(/30.*70.*all down.*all up.*even.*the 30 and 70 marks/);
+    const changes = words('upDownBars');
+    expect(changes).toContain('Bitcoin, 14 daily changes');
+    for (const figure of [
+      '334.60',
+      '595.60',
+      '40.10',
+      '55.10',
+      '929.10',
+      '376.70',
+      '112.30',
+      '2.60',
+      '446.30',
+      '45.90',
+      '184.60',
+      '1,632.70',
+      '192.80',
+      '4,612.40',
+    ]) {
+      expect(changes, figure).toContain(figure);
+    }
+    // Seven up days in green above the line, seven down days in red below it
+    const bars = render(<LessonArt id="upDownBars" />).container;
+    expect(bars.querySelectorAll('rect[class*="up"]')).toHaveLength(7);
+    expect(bars.querySelectorAll('rect[class*="down"]')).toHaveLength(7);
+    expect(words('countBarsRsi')).toMatch(
+      /higher 10 days later.*67\.9.*50\.6.*BTC.*57\.9.*47\.7.*SOL.*56\.8.*47\.2.*LINK.*amber: after RSI over 70, grey: any day.*days overlap: a tendency, not a rule/
+    );
+    // Lesson 56: two lines and the gap between them, two runners, our count of signal crosses
+    expect(words('macdParts')).toMatch(
+      /fast.*slow.*fast minus slow.*0.*the gap, drawn as one line/
+    );
+    expect(words('twoRunners')).toMatch(/the gap.*sprinter.*jogger.*one track, one gap/);
+    expect(words('countBarsMacd')).toMatch(
+      /higher 10 days later.*52\.2.*Cross up.*55\.1.*Cross down.*50\.9.*Any day.*Bitcoin, daily closes.*days overlap: a tendency, not a rule/
+    );
+    // Lesson 57: two thermometers, the two panes' fallback, our count after both lines lean the same way
+    expect(words('twoThermometers')).toMatch(/22.*24.*one room.*same air|same air.*22.*24/);
+    expect(words('clashPanes')).toMatch(
+      /RSI 80\.1.*MACD gap.*still wider.*two lines, two readings/
+    );
+    expect(words('countBarsAgree')).toMatch(
+      /higher 10 days later.*55.*48.*52.*BTC.*50.*48.*48.*SOL.*44.*48.*47.*LINK.*amber: both up, white: both down.*grey: any day.*days overlap: a tendency, not a rule/
     );
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);

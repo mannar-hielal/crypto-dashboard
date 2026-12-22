@@ -21,6 +21,7 @@ import {
   Bus,
   Camera,
   Certificate,
+  ChartLine,
   ChartLineUp,
   ChartPieSlice,
   Clock,
@@ -60,6 +61,7 @@ import {
   Notebook,
   Package,
   PencilSimple,
+  PersonSimpleRun,
   PlugsConnected,
   Prohibit,
   Receipt,
@@ -11414,6 +11416,701 @@ function ScaleOut() {
   );
 }
 
+// ─── Lesson 55 (chapter 16, 2026-12-22): how hard is price pushing? ───
+// The candles, the dial and the road are made up; the 14 bars are Bitcoin's real daily changes (Bybit spot, 5 to 19
+// August 2026) and the three pairs of bars are drawn from our count (Bitcoin, Solana and Chainlink, Bybit spot daily
+// candles, closed days to 20 Dec 2026). Green and red only for an up or a down day; amber and white elsewhere.
+
+const PeekMomentumRsi = peek([
+  { Icon: Gauge, line1: 'Speed', line2: 'of price' },
+  { Icon: ChartPieSlice, line1: 'RSI', line2: '0 to 100' },
+  { Icon: Ruler, line1: '70 and', line2: '30' },
+  { Icon: TrendDown, line1: 'Weaker', line2: 'push' },
+]);
+
+/** Eleven made-up candles, a bracket from the oldest close to the newest, and the gap named */
+function PushGauge() {
+  const bars = fromCloses([20, 21, 19.6, 21.2, 22.6, 21.4, 23, 24.4, 23.8, 26, 27.4, 29]);
+  const hi = Math.max(...bars.map((b) => b.high));
+  const lo = Math.min(...bars.map((b) => b.low));
+  const top = 30;
+  const height = 84;
+  const sy = (v: number) => top + ((hi - v) / (hi - lo)) * height;
+  const first = bars[0].close;
+  const last = bars[bars.length - 1].close;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Candles bars={bars} x={104} y={top} width={150} height={height} />
+      <line
+        x1="104"
+        x2="268"
+        y1={sy(first)}
+        y2={sy(first)}
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+        strokeWidth="1"
+      />
+      <line
+        x1="248"
+        x2="268"
+        y1={sy(last)}
+        y2={sy(last)}
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+        strokeWidth="1"
+      />
+      <path
+        d={`M262 ${sy(first)} L270 ${sy(first)} L270 ${sy(last)} L262 ${sy(last)}`}
+        className={`${styles.stroke} ${styles.amber}`}
+        fill="none"
+        strokeWidth="2"
+      />
+      <Say x={276} y={(sy(first) + sy(last)) / 2 + 4} tone="amber" anchor="start">
+        gap
+      </Say>
+      <Say x={112} y={130} tone="muted">
+        10 ago
+      </Say>
+      <Say x={246} y={130} tone="muted">
+        now
+      </Say>
+      <Say x={204} y={149} tone="white">
+        now minus 10 ago
+      </Say>
+    </>
+  );
+}
+
+/** A point on a half-dial: 0 at the left end, 100 at the right end, 50 straight up */
+function dialPoint(cx: number, cy: number, r: number, v: number): Point {
+  const angle = Math.PI * (1 - v / 100);
+  return [cx + r * Math.cos(angle), cy - r * Math.sin(angle)];
+}
+
+/** An arc of the half-dial from one reading to another */
+function dialArc(cx: number, cy: number, r: number, from: number, to: number): string {
+  const [x1, y1] = dialPoint(cx, cy, r, from);
+  const [x2, y2] = dialPoint(cx, cy, r, to);
+  return `M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}`;
+}
+
+/** A dial with a needle and a road behind it that runs off the edge: how fast now, not where the road ends */
+function Speedometer() {
+  const cx = 168;
+  const cy = 98;
+  const r = 52;
+  const tip = dialPoint(cx, cy, r - 8, 72);
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <path
+        d={dialArc(cx, cy, r, 0, 100)}
+        className={`${styles.stroke} ${styles.muted}`}
+        fill="none"
+        strokeWidth="3"
+      />
+      {[0, 25, 50, 75, 100].map((v) => {
+        const [x1, y1] = dialPoint(cx, cy, r, v);
+        const [x2, y2] = dialPoint(cx, cy, r - 8, v);
+        return (
+          <line
+            key={v}
+            x1={x1}
+            y1={y1}
+            x2={x2}
+            y2={y2}
+            className={`${styles.stroke} ${styles.muted}`}
+            strokeWidth="1.5"
+          />
+        );
+      })}
+      <line
+        x1={cx}
+        y1={cy}
+        x2={tip[0]}
+        y2={tip[1]}
+        className={`${styles.stroke} ${styles.amber}`}
+        strokeWidth="3"
+      />
+      <circle cx={cx} cy={cy} r="5" className={`${styles.body} ${styles.amber}`} />
+      <Say x={cx - 26} y={cy - 18} tone="amber">
+        now
+      </Say>
+      <PathArrow
+        points={[
+          [206, 118],
+          [300, 118],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={256} y={110} tone="muted">
+        the road ahead
+      </Say>
+      <Say x={256} y={134} tone="muted">
+        is not on the dial
+      </Say>
+      <Say x={204} y={149} tone="white">
+        how fast now
+      </Say>
+    </>
+  );
+}
+
+/** A half-dial from 0 to 100 with the needle at 50; `marks` lights the 30 and 70 marks */
+function RsiGauge({ marks = false }: { marks?: boolean } = {}) {
+  const cx = 204;
+  const cy = 104;
+  const r = 62;
+  const tip = dialPoint(cx, cy, r - 10, 50);
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <path
+        d={dialArc(cx, cy, r, 0, 100)}
+        className={`${styles.stroke} ${styles.muted}`}
+        fill="none"
+        strokeWidth="4"
+      />
+      {marks && (
+        <>
+          {[
+            [0, 30],
+            [70, 100],
+          ].map(([a, b]) => (
+            <path
+              key={a}
+              d={dialArc(cx, cy, r, a, b)}
+              className={`${styles.stroke} ${styles.amber}`}
+              fill="none"
+              strokeWidth="4"
+            />
+          ))}
+          {[30, 70].map((v) => {
+            const [x, y] = dialPoint(cx, cy, r + 12, v);
+            return (
+              <Say key={v} x={x} y={y + 4} tone="amber">
+                {String(v)}
+              </Say>
+            );
+          })}
+        </>
+      )}
+      <line
+        x1={cx}
+        y1={cy}
+        x2={tip[0]}
+        y2={tip[1]}
+        className={`${styles.stroke} ${styles.white}`}
+        strokeWidth="3"
+      />
+      <circle cx={cx} cy={cy} r="5" className={`${styles.body} ${styles.white}`} />
+      <Say x={cx - r} y={cy + 14} tone="white">
+        all down
+      </Say>
+      <Say x={cx + r} y={cy + 14} tone="white">
+        all up
+      </Say>
+      <Say x={cx} y={cy - r - 22} tone="white">
+        even
+      </Say>
+      <Say x={cx} y={cy + 30} tone="muted">
+        0 = all down, 100 = all up
+      </Say>
+      <Say x={204} y={149} tone="muted">
+        {marks ? 'the 30 and 70 marks' : 'share of the movement that was up'}
+      </Say>
+    </>
+  );
+}
+
+/** Bitcoin's 14 real daily changes, 6 to 19 August 2026 (Bybit spot closes): up days above the line, down days below */
+const UP_DOWN_CHANGES: readonly [string, number][] = [
+  ['6', -334.6],
+  ['7', 595.6],
+  ['8', 40.1],
+  ['9', -55.1],
+  ['10', -929.1],
+  ['11', -376.7],
+  ['12', -112.3],
+  ['13', 2.6],
+  ['14', -446.3],
+  ['15', 45.9],
+  ['16', -184.6],
+  ['17', 1632.7],
+  ['18', 192.8],
+  ['19', 4612.4],
+];
+
+function UpDownBars() {
+  const base = 96;
+  const k = 0.0075;
+  const left = 108;
+  const gap = 14;
+  const money = (n: number) => Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2 });
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <line
+        x1="100"
+        x2="308"
+        y1={base}
+        y2={base}
+        className={`${styles.stroke} ${styles.muted}`}
+        strokeWidth="1"
+      />
+      {UP_DOWN_CHANGES.map(([day, change], i) => {
+        const x = left + i * gap;
+        const h = Math.max(Math.abs(change) * k, 1.5);
+        const up = change > 0;
+        const cx = x + 4.5;
+        return (
+          <g key={day}>
+            <rect
+              x={x}
+              y={up ? base - h : base}
+              width="9"
+              height={h}
+              rx="1"
+              className={`${styles.body} ${up ? styles.up : styles.down}`}
+            />
+            <text
+              x={0}
+              y={0}
+              transform={`translate(${cx + 3.5} ${up ? base - h - 3 : base + h + 3}) rotate(-90)`}
+              textAnchor={up ? 'start' : 'end'}
+              className={`${styles.tiny} ${styles.white}`}
+            >
+              {money(change)}
+            </text>
+            <text x={cx} y={150} textAnchor="middle" className={`${styles.tiny} ${styles.muted}`}>
+              {day}
+            </text>
+          </g>
+        );
+      })}
+      <Say x={200} y={22} tone="muted">
+        Bitcoin, 14 daily changes
+      </Say>
+    </>
+  );
+}
+
+/** Our count: the share of days with a higher close 10 days later, after an RSI over 70 against any day */
+function CountBarsRsi() {
+  const base = 90;
+  const k = 0.7;
+  const pairs: [number, string, number, number][] = [
+    [136, 'BTC', 67.9, 50.6],
+    [204, 'SOL', 57.9, 47.7],
+    [272, 'LINK', 56.8, 47.2],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        higher 10 days later
+      </Say>
+      {pairs.map(([cx, name, over, any]) => (
+        <g key={name}>
+          <rect
+            x={cx - 21}
+            y={base - over * k}
+            width="19"
+            height={over * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <rect
+            x={cx + 2}
+            y={base - any * k}
+            width="19"
+            height={any * k}
+            rx="2"
+            className={`${styles.body} ${styles.muted}`}
+          />
+          <Say x={cx - 16} y={base + 11} tone="white">
+            {over.toFixed(1)}
+          </Say>
+          <Say x={cx + 16} y={base + 11} tone="white">
+            {any.toFixed(1)}
+          </Say>
+          <Say x={cx} y={base + 23} tone="muted">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={126} tone="amber">
+        amber: after RSI over 70, grey: any day
+      </Say>
+      <Say x={204} y={138} tone="muted">
+        daily closes, Bybit spot
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        days overlap: a tendency, not a rule
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 56 (chapter 16, 2026-12-22): two averages and the gap between them ───
+// The two lines, the track and the runners are made up (no figures in them); the three bars are drawn from our count
+// of Bitcoin's daily signal crosses (Bybit spot, closed days to 20 Dec 2026). Amber and white; green and red only
+// for an up or a down day, so none here.
+
+const PeekMacd = peek([
+  { Icon: ChartLine, line1: 'Fast', line2: 'minus slow' },
+  { Icon: Waves, line1: 'Signal', line2: 'line' },
+  { Icon: ArrowsVertical, line1: 'Gap', line2: 'bars' },
+  { Icon: Swap, line1: 'Cross', line2: 'and zero' },
+]);
+
+/** A line through made-up points, x spread across the panel */
+function polyline(ys: number[], x0: number, x1: number): string {
+  return ys
+    .map((y, i) => `${i ? 'L' : 'M'}${x0 + ((x1 - x0) * i) / (ys.length - 1)} ${y}`)
+    .join(' ');
+}
+
+/** A fast line close to a made-up price and a slow one behind it, the gap between them named, and under it the gap as one line round a dashed zero */
+function MacdParts() {
+  const fast = [72, 66, 62, 54, 48, 42, 38, 34, 30];
+  const slow = [76, 74, 72, 68, 64, 60, 56, 52, 50];
+  const zero = 128;
+  const gap = fast.map((f, i) => zero - (slow[i] - f) * 1.3);
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <path
+        d={polyline(fast, 104, 288)}
+        className={`${styles.stroke} ${styles.amber}`}
+        fill="none"
+        strokeWidth="2.5"
+      />
+      <path
+        d={polyline(slow, 104, 288)}
+        className={`${styles.stroke} ${styles.white}`}
+        fill="none"
+        strokeWidth="2.5"
+      />
+      <path
+        d={`M296 30 L302 30 L302 50 L296 50`}
+        className={`${styles.stroke} ${styles.muted}`}
+        fill="none"
+        strokeWidth="1.5"
+      />
+      <Say x={112} y={30} tone="amber" anchor="start">
+        fast
+      </Say>
+      <Say x={112} y={92} tone="white" anchor="start">
+        slow
+      </Say>
+      <Say x={226} y={84} tone="muted">
+        fast minus slow
+      </Say>
+      <line
+        x1="104"
+        x2="300"
+        y1={zero}
+        y2={zero}
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+        strokeWidth="1"
+      />
+      <path
+        d={polyline(gap, 104, 288)}
+        className={`${styles.stroke} ${styles.amber}`}
+        fill="none"
+        strokeWidth="2.5"
+      />
+      <Say x={304} y={zero + 4} tone="muted">
+        0
+      </Say>
+      <Say x={204} y={149} tone="white">
+        the gap, drawn as one line
+      </Say>
+    </>
+  );
+}
+
+/** A sprinter ahead of a jogger on one oval track, a bracket between them tagged "the gap" */
+function TwoRunners() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <ellipse
+        cx="204"
+        cy="78"
+        rx="84"
+        ry="40"
+        className={`${styles.stroke} ${styles.muted}`}
+        fill="none"
+        strokeWidth="2"
+      />
+      <PersonSimpleRun weight={DUO} x={252} y={26} size={28} className={styles.amber} />
+      <PersonSimpleRun weight={DUO} x={150} y={26} size={28} className={styles.white} />
+      <path
+        d="M178 34 L178 28 L266 28 L266 34"
+        className={`${styles.stroke} ${styles.muted}`}
+        fill="none"
+        strokeWidth="1.5"
+      />
+      <Say x={222} y={22} tone="muted">
+        the gap
+      </Say>
+      <Say x={252} y={74} tone="amber">
+        sprinter
+      </Say>
+      <Say x={156} y={74} tone="white">
+        jogger
+      </Say>
+      <Say x={204} y={149} tone="white">
+        one track, one gap
+      </Say>
+    </>
+  );
+}
+
+/** Our count: the share of signal crosses with a higher close 10 days later, after a cross up, a cross down and on any day */
+function CountBarsMacd() {
+  const base = 100;
+  const k = 0.9;
+  const bars: [number, string, number, string][] = [
+    [140, 'Cross up', 52.2, styles.amber],
+    [204, 'Cross down', 55.1, styles.amber],
+    [268, 'Any day', 50.9, styles.muted],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        higher 10 days later
+      </Say>
+      {bars.map(([cx, name, value, tone]) => (
+        <g key={name}>
+          <rect
+            x={cx - 20}
+            y={base - value * k}
+            width="40"
+            height={value * k}
+            rx="3"
+            className={`${styles.body} ${tone}`}
+          />
+          <Say x={cx} y={base - value * k - 4} tone="white">
+            {value.toFixed(1)}
+          </Say>
+          <Say x={cx} y={base + 13} tone="white">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={128} tone="muted">
+        Bitcoin, daily closes, Bybit spot
+      </Say>
+      <Say x={204} y={146} tone="muted">
+        days overlap: a tendency, not a rule
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 57 (chapter 16, 2026-12-22): speed lines in a plan ───
+// The candles, the thermometers and the panes are made up (no figures but the two readings the caption names, which are
+// Bitcoin's on 22 August 2026); the nine bars are drawn from our count of Bitcoin, Solana and LINK (Bybit spot daily
+// candles, closed days to 20 Dec 2026). Amber and white; green and red only for an up or a down candle.
+
+const PeekSpeedPlan = peek([
+  { Icon: Swap, line1: 'Agree', line2: 'or clash' },
+  { Icon: Stack, line1: 'Same', line2: 'closes' },
+  { Icon: Waves, line1: 'Flat or', line2: 'trend' },
+  { Icon: Target, line1: 'Plan', line2: 'sets size' },
+]);
+
+/** Two thermometers on one wall with a window between them, reading 22 and 24 */
+function TwoThermometers() {
+  const reading = (cx: number, value: number) => {
+    const fill = 20 + (value - 20) * 6;
+    return (
+      <g key={cx}>
+        <rect
+          x={cx - 6}
+          y="22"
+          width="12"
+          height="84"
+          rx="6"
+          className={`${styles.stroke} ${styles.white}`}
+          fill="none"
+          strokeWidth="2"
+        />
+        <circle cx={cx} cy="114" r="11" className={`${styles.body} ${styles.amber}`} />
+        <rect
+          x={cx - 3}
+          y={106 - fill}
+          width="6"
+          height={fill + 4}
+          rx="3"
+          className={`${styles.body} ${styles.amber}`}
+        />
+        <Say x={cx} y={141} tone="white">
+          {String(value)}
+        </Say>
+      </g>
+    );
+  };
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <rect
+        x="176"
+        y="30"
+        width="56"
+        height="60"
+        rx="3"
+        className={`${styles.stroke} ${styles.muted}`}
+        fill="none"
+        strokeWidth="2"
+      />
+      <line
+        x1="204"
+        x2="204"
+        y1="30"
+        y2="90"
+        className={`${styles.stroke} ${styles.muted}`}
+        strokeWidth="1.5"
+      />
+      <line
+        x1="176"
+        x2="232"
+        y1="60"
+        y2="60"
+        className={`${styles.stroke} ${styles.muted}`}
+        strokeWidth="1.5"
+      />
+      {reading(130, 22)}
+      {reading(278, 24)}
+      <Say x={204} y={141} tone="muted">
+        one room
+      </Say>
+      <Say x={204} y={106} tone="amber">
+        same air
+      </Say>
+    </>
+  );
+}
+
+/** The fallback for the two-pane scenes: candles climbing, an RSI line high over its 70 line, MACD gap bars widening */
+function ClashPanes() {
+  const candles = fromCloses([20, 21, 22.4, 21.6, 23, 24.6, 24, 25.8, 27, 26.4, 28, 29, 30]);
+  const rsi = [58, 64, 61, 68, 74, 71, 77, 80, 78, 82, 86, 80];
+  const rsiTop = 70;
+  const rsiH = 26;
+  const ry = (v: number) => rsiTop + rsiH - ((v - 50) / 40) * rsiH;
+  const zero = 128;
+  const gaps = [3, 6, 9, 13, 16, 14, 18, 22, 24, 27, 28, 30];
+  const bx = (i: number) => 104 + (146 / 12) * i;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Candles bars={candles} x={104} y={14} width={146} height={44} />
+      <line
+        x1="104"
+        x2="250"
+        y1={ry(70)}
+        y2={ry(70)}
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+        strokeWidth="1"
+      />
+      <path
+        d={rsi.map((v, i) => `${i ? 'L' : 'M'}${bx(i) + 6} ${ry(v)}`).join(' ')}
+        className={`${styles.stroke} ${styles.amber}`}
+        fill="none"
+        strokeWidth="2"
+      />
+      <Say x={258} y={ry(80) + 4} tone="amber" anchor="start">
+        RSI 80.1
+      </Say>
+      <line
+        x1="104"
+        x2="250"
+        y1={zero}
+        y2={zero}
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+        strokeWidth="1"
+      />
+      {gaps.map((g, i) => (
+        <rect
+          key={i}
+          x={bx(i) + 1}
+          y={zero - g}
+          width="9"
+          height={g}
+          rx="1"
+          className={`${styles.body} ${styles.white}`}
+        />
+      ))}
+      <Say x={258} y={zero - 14} tone="white" anchor="start">
+        MACD gap
+      </Say>
+      <Say x={258} y={zero - 2} tone="white" anchor="start">
+        still wider
+      </Say>
+      <Say x={204} y={149} tone="white">
+        two lines, two readings
+      </Say>
+    </>
+  );
+}
+
+/** Our count: the share of days with a higher close 10 days later, after both lines leaned up, both leaned down, and on any day */
+function CountBarsAgree() {
+  const base = 90;
+  const k = 0.7;
+  const groups: [number, string, number, number, number][] = [
+    [134, 'BTC', 55, 48, 52],
+    [204, 'SOL', 50, 48, 48],
+    [274, 'LINK', 44, 48, 47],
+  ];
+  const tones = [styles.amber, styles.white, styles.muted];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        higher 10 days later
+      </Say>
+      {groups.map(([cx, name, ...values]) => (
+        <g key={name}>
+          {values.map((v, i) => (
+            <g key={i}>
+              <rect
+                x={cx - 29 + i * 20}
+                y={base - v * k}
+                width="18"
+                height={v * k}
+                rx="2"
+                className={`${styles.body} ${tones[i]}`}
+              />
+              <Say x={cx - 20 + i * 20} y={base + 11} tone="white">
+                {String(v)}
+              </Say>
+            </g>
+          ))}
+          <Say x={cx} y={base + 23} tone="muted">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={126} tone="amber">
+        amber: both up, white: both down
+      </Say>
+      <Say x={204} y={138} tone="muted">
+        grey: any day, daily closes, Bybit
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        days overlap: a tendency, not a rule
+      </Say>
+    </>
+  );
+}
+
+const RsiMarks = () => <RsiGauge marks />;
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -11739,6 +12436,21 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   extMirror: ExtMirror,
   targetBars: TargetBars,
   scaleOut: ScaleOut,
+  peekMomentumRsi: PeekMomentumRsi,
+  pushGauge: PushGauge,
+  speedometer: Speedometer,
+  rsiGauge: RsiGauge,
+  rsiMarks: RsiMarks,
+  upDownBars: UpDownBars,
+  countBarsRsi: CountBarsRsi,
+  peekMacd: PeekMacd,
+  macdParts: MacdParts,
+  twoRunners: TwoRunners,
+  countBarsMacd: CountBarsMacd,
+  peekSpeedPlan: PeekSpeedPlan,
+  twoThermometers: TwoThermometers,
+  clashPanes: ClashPanes,
+  countBarsAgree: CountBarsAgree,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

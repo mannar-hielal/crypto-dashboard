@@ -75,6 +75,9 @@ export const LESSON_IDS = [
   'lesson-fib-retracement',
   'lesson-fib-lineup',
   'lesson-fib-targets',
+  'lesson-momentum-rsi',
+  'lesson-macd',
+  'lesson-speed-together',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -471,7 +474,25 @@ export type LessonArtId =
   | 'extProject'
   | 'extMirror'
   | 'targetBars'
-  | 'scaleOut';
+  | 'scaleOut'
+  /** Lesson 55 (2026-12-22, chapter 16): a gap over ten candles, a speedometer, a 0 to 100 dial (with its two marks), 14 real daily changes, our count after an RSI over 70 */
+  | 'peekMomentumRsi'
+  | 'pushGauge'
+  | 'speedometer'
+  | 'rsiGauge'
+  | 'rsiMarks'
+  | 'upDownBars'
+  | 'countBarsRsi'
+  /** Lesson 56 (2026-12-22, chapter 16): two lines and the gap between them, two runners on one track, our count of signal crosses */
+  | 'peekMacd'
+  | 'macdParts'
+  | 'twoRunners'
+  | 'countBarsMacd'
+  /** Lesson 57 (2026-12-22, chapter 16): two thermometers in one room, the two panes' fallback, our count after both lines lean the same way */
+  | 'peekSpeedPlan'
+  | 'twoThermometers'
+  | 'clashPanes'
+  | 'countBarsAgree';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -1041,6 +1062,36 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'Three bars from our count of 282 dips: a target one first move above the dip low came before a close under the dip low 48% of the time for the 1.0 line, 41% for 1.272 and 32% for 1.618, each with a white tick for a stop that fires on a touch, at 42%, 36% and 28%.',
   scaleOut:
     'Six made-up coins in two rows of three: the first row marked sell at 70.00, the second sell at 75.44, with one dashed stop line at 47.00 under both rows.',
+  peekMomentumRsi:
+    'The lesson’s four topics as a numbered path: the speed of price, RSI from 0 to 100, the 70 and 30 marks, a weaker push.',
+  pushGauge:
+    'Eleven made-up candles climbing, with a dashed line at the oldest close, a short one at the newest close and a bracket between them marked gap, with the caption now minus 10 ago.',
+  speedometer:
+    'A dial with an amber needle marked now, and a road arrow running off its right side marked the road ahead is not on the dial, with the caption how fast now.',
+  rsiGauge:
+    'A half-dial from 0 on the left, all down, to 100 on the right, all up, with the needle straight up at 50, even, and the caption share of the movement that was up.',
+  rsiMarks:
+    'The same half-dial with the stretches from 0 to 30 and from 70 to 100 lit in amber and labelled 30 and 70, the needle at 50, the note 0 = all down, 100 = all up, and the caption the 30 and 70 marks.',
+  upDownBars:
+    'Bitcoin, 14 daily changes: fourteen bars for the days from 6 to 19 August 2026, seven up days above a line and seven down days below it, each marked in dollars: 334.60, 595.60, 40.10, 55.10, 929.10, 376.70, 112.30, 2.60, 446.30, 45.90, 184.60, 1,632.70, 192.80 and 4,612.40.',
+  countBarsRsi:
+    'Three pairs of bars, higher 10 days later after an RSI over 70 against any day: Bitcoin 67.9 against 50.6, Solana 57.9 against 47.7, LINK 56.8 against 47.2, with the caption days overlap, a tendency, not a rule.',
+  peekMacd:
+    'The lesson’s four topics as a numbered path: the fast line minus the slow, the signal line, the gap bars, a cross and the zero line.',
+  macdParts:
+    'Two smooth lines, a fast one in amber and a slow one in white behind it, with a bracket marked fast minus slow at their right end, and under them one line drawn from that gap round a dashed zero, with the caption the gap, drawn as one line.',
+  twoRunners:
+    'Two runners on one oval track, a sprinter in amber ahead and a jogger in white behind, with a bracket between them marked the gap and the caption one track, one gap.',
+  countBarsMacd:
+    'Three bars for Bitcoin, higher 10 days later: after a cross up 52.2, after a cross down 55.1 and on any day 50.9, with the caption days overlap: a tendency, not a rule.',
+  peekSpeedPlan:
+    'The lesson’s four topics as a numbered path: agree or clash, the same closes, a flat stretch or a trend, a plan that sets the size.',
+  twoThermometers:
+    'Two thermometers on one wall with a window between them, one reading 22 and the other 24, with the words same air and one room.',
+  clashPanes:
+    'Rising candles, and under them an amber RSI line high above its dashed 70 line, marked RSI 80.1, and a row of white gap bars that keep getting taller, marked MACD gap still wider, with the caption two lines, two readings.',
+  countBarsAgree:
+    'Three groups of three bars, higher 10 days later after both lines leaned up, both leaned down, and on any day: Bitcoin 55, 48 and 52, Solana 50, 48 and 48, LINK 44, 48 and 47, with the caption days overlap, a tendency, not a rule.',
   countBarsWedges:
     'Four pairs of bars, ours against a random day: rising wedges broke down 17 of 22 (77%) against 65%, falling wedges broke up 12 of 18 (67%) against 60%, the target was reached 23 of 40 (58%) against 63%, and 20 days on the textbook way 15 of 40 (38%) against 50%.',
   stopLimitFork:
@@ -1171,6 +1222,16 @@ export interface ChartScene {
    * line is full from the first candle shown. The first line is blue, the second orange, the third purple
    */
   lines?: { kind: 'sma'; length: number; label: string }[];
+  /**
+   * Lines drawn under the candles in their own panes (Lesson 55, 2026-12-22): up to two, in order, each
+   * sharing the candles' dates. `momentum` is the Indicators menu's Momentum (Length 10, worked out by
+   * the app's own function); `rsi` is Wilder's RSI over 14 days (not in the app: the lessons draw it
+   * from the same closes), with its 30, 50 and 70 lines. The loader asks for extra candles before the
+   * first bar so a line is settled from the first day shown. `macd` (Lesson 56, 2026-12-22) is the Indicators
+   * menu's MACD (12, 26, 9) worked out by the app's own `calculateMacd`: the MACD line, its signal line and
+   * the gap bars in the app's colours, with a dashed zero, all in one pane
+   */
+  panes?: { kind: 'momentum' | 'rsi' | 'macd' }[];
   /** What the chart shows, for screen readers */
   label: string;
   /** The drawn picture shown instead when the history can't be loaded */
@@ -15664,6 +15725,934 @@ const lessonFibTargets: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 55 — How hard is price pushing? (chapter 16, 2026-12-22) ───────────────────────────────────────
+// Fact-checked text note 205 (outline notes 195). Owns `momentum`, `rsi`, `overbought` and `oversold`. Real figures: Bybit
+// spot daily candles (UTC; v5 kline, closed days to 20 Dec 2026), every figure recomputed at the build. Closes 17 Aug
+// 64,533.20, 24 Aug 78,986.40, 27 Aug 80,246.60, 3 Sep 81,264.60; Momentum(10) 15,713.40 and 2,278.20 (the app's
+// `v - values[i - length]`). The 14 changes from the 5 Aug close (64,655.00) to the 19 Aug close (69,338.40): ups 7,122.10,
+// downs 2,438.70, share 0.7449; the full Wilder RSI that day 73.5. RSI over 70 on 19 to 29 Aug (11 days), peak 86.0 on 21 Aug,
+// close +12.8%; 6 May close 81,435.00 with RSI 69.0. Our count (BTC, SOL, LINK, daily, from each coin's 100th candle): the
+// close 10 days later was higher after RSI over 70 in 110 of 162 (67.9%) against 953 of 1,885 (50.6%) for Bitcoin, 70 of 121
+// against 847 of 1,777 for Solana, 46 of 81 against 852 of 1,806 for LINK; 123 of 162 Bitcoin days sit in stays of 5 days or
+// more; after RSI under 30: 43 of 99, 43 of 84, 34 of 58. The 27-day stay under 30 (12 Nov to 8 Dec 2026): RSI 29.6 to 11.4
+// on 5 Dec, close 71,463.60 to 43,081.30 (-39.7%). RSI 82.0 on 27 Aug, 73.0 on 3 Sep; 13 Sep 76,834.40 (-5.5%), 21 Sep
+// 86,616.30 (+6.6%). RSI is not in the Indicators menu (EMA, SMA, three prices, VWAP, Momentum, ROC, MACD are): the lesson
+// says so and draws it from the same closes, as Wilder defined it (`calcRsi`). The Try it card (the Momentum line) is left
+// out until its tour exists: practice tour pending (no tour adds an indicator). No cause is named for any move.
+
+/** Bitcoin 31 July to 10 September 2026: the Momentum line under the candles, two closes marked (the hook and the sum) */
+const BTC_PUSH_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-09-10',
+  bars: 42,
+  markers: [
+    { date: '2026-08-27', text: 'Close 80,246.60', position: 'above' },
+    { date: '2026-09-03', text: 'Close 81,264.60', position: 'below' },
+  ],
+  panes: [{ kind: 'momentum' }],
+  label:
+    'Bitcoin spot daily candles from 31 July to 10 September 2026, with the 10-day Momentum line under them: the close of 80,246.60 on 27 August and the higher close of 81,264.60 on 3 September, with the line lower on 3 September.',
+  fallback: 'pushGauge',
+};
+
+/** The same days with the 14-day RSI under them: above 70 from 19 to 29 August */
+const BTC_PUSH_RSI_2026: ChartScene = {
+  ...BTC_PUSH_2026,
+  markers: [
+    { date: '2026-08-19', text: 'RSI 73.5', position: 'below' },
+    { date: '2026-08-21', text: 'RSI 86.0', position: 'above' },
+    { date: '2026-08-29', text: '11th day', position: 'below' },
+  ],
+  panes: [{ kind: 'rsi' }],
+  label:
+    'Bitcoin spot daily candles from 31 July to 10 September 2026, with the 14-day RSI under them, above 70 from 19 to 29 August and peaking at 86.0 on 21 August.',
+  fallback: 'rsiGauge',
+};
+
+/** The hook's days again with the RSI, stopped on 3 September: the reading fell while the close rose */
+const BTC_PUSH_FROZEN_2026: ChartScene = {
+  ...BTC_PUSH_2026,
+  end: '2026-09-22',
+  bars: 54,
+  freezeAt: '2026-09-03',
+  markers: [
+    { date: '2026-08-27', text: 'RSI 82.0', position: 'above' },
+    { date: '2026-09-03', text: 'RSI 73.0', position: 'below' },
+  ],
+  panes: [{ kind: 'rsi' }],
+  label:
+    'Bitcoin spot daily candles from 31 July to 3 September 2026, with the 14-day RSI under them: 82.0 on 27 August, then 73.0 on 3 September at a higher close. Later days appear after the question is answered.',
+  fallback: 'rsiGauge',
+};
+
+/** The same scene with the two days that came next, shown once the learner has answered */
+const BTC_PUSH_REVEAL_2026: ChartScene = {
+  ...BTC_PUSH_FROZEN_2026,
+  markers: [
+    ...BTC_PUSH_FROZEN_2026.markers,
+    { date: '2026-09-13', text: '−5.5%', position: 'below' },
+    { date: '2026-09-21', text: '+6.6%', position: 'above' },
+  ],
+};
+
+/** Bitcoin 26 October to 10 December 2026: the RSI under 30 for 27 days in a row */
+const BTC_STRETCH_DOWN_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-12-10',
+  bars: 46,
+  markers: [
+    { date: '2026-11-12', text: 'RSI 29.6', position: 'above' },
+    { date: '2026-12-05', text: 'RSI 11.4', position: 'below' },
+    { date: '2026-12-08', text: '27th day', position: 'above' },
+  ],
+  panes: [{ kind: 'rsi' }],
+  label:
+    'Bitcoin spot daily candles from 26 October to 10 December 2026 with the 14-day RSI under them, under 30 from 12 November to 8 December and lowest at 11.4 on 5 December.',
+  fallback: 'rsiGauge',
+};
+
+const lessonMomentumRsi: Lesson = {
+  id: 'lesson-momentum-rsi',
+  number: 55,
+  title: 'How hard is price pushing?',
+  stage: 'How fast is price moving?',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'A higher price, a weaker push',
+      chart: BTC_PUSH_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'Zoe checks Bitcoin on Bybit spot. On 3 September 2026 it closed at 81,264.60, higher than the 80,246.60 of 27 August. Yet the line under the chart sits far lower on 3 September than it did on 27 August. The price is higher, but the line says the push is weaker. How can both be true?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekMomentumRsi',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'What momentum shows about a move',
+        'How RSI turns the last 14 days into a number from 0 to 100',
+        'What 70 and 30 mean, and why a line can stay past them',
+        'What a higher price with a weaker push says',
+      ],
+    },
+    {
+      title: 'How far, in how many days',
+      art: 'pushGauge',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: '[[Momentum|momentum]] is how far price moved over the last N candles: today’s close minus the close N candles ago. From Lesson 49, this is the “how fast?” job. The Indicators menu has a Momentum line, Length 10 to start, and ROC (rate of change), the same gap as a percent of the old close. Like the lines of Lesson 50, both are built from past closes.',
+    },
+    {
+      title: 'Think of it as a speedometer',
+      art: 'speedometer',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Momentum answers one question: how strong is the push right now?',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a speedometer: it shows how fast you are going now, not where the road ends. Where it stops matching: a speedometer reads one moment, while momentum compares today with N days back.',
+      },
+    },
+    {
+      title: 'What does a smaller number say?',
+      quiz: {
+        question:
+          'SunCoin is made up. Its Momentum (Length 10) read 12.00 ten days ago and reads 3.00 today. Both are above zero. What does the smaller number say?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        art: 'speedometer',
+        options: [
+          'The price fell over the last ten days',
+          'The price is still higher than ten candles ago, but by less than before',
+          'The climb is over for good',
+          'The line is broken',
+        ],
+        correct: 1,
+        explain:
+          'Plus 3.00 means today’s close is 3.00 above the close ten candles back, so the price is still higher. The gap was 12.00 before, so the push is weaker. A fall would show as a number under zero, a smaller gap does not say the climb is over, and a line made from closes is not broken by moving.',
+      },
+    },
+    {
+      title: 'Math: two days, one coin',
+      chart: BTC_PUSH_2026,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Let’s do the math. Real Bitcoin closes on Bybit spot. On the Spot market’s 1d chart (normal candles), a Momentum line with Length 10 shows these two figures. Let’s compare 27 August with 3 September 2026.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: '27 Aug: now minus 10 ago', sum: '80,246.60 − 64,533.20 = 15,713.40' },
+          { label: '3 Sep: now minus 10 ago', sum: '81,264.60 − 78,986.40 = 2,278.20' },
+          { label: 'Price gain, 3 Sep', sum: '81,264.60 − 80,246.60 = 1,018.00' },
+          { label: 'Push lost since 27 Aug', sum: '15,713.40 − 2,278.20 = 13,435.20' },
+        ],
+        answer:
+          'On 3 September the price was **1,018.00** higher, yet its 10-day push was **13,435.20** smaller.',
+      },
+    },
+    {
+      title: 'Squeezed into 0 to 100',
+      art: 'rsiGauge',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Momentum, a gap in dollars, cannot compare a 70,000 coin with a 7 coin. The [[RSI|rsi]] (Relative Strength Index) is about the share of the last 14 days’ movement that went up. 100 means all of it was up, 0 all of it down, 50 an even split. Lesson 24 also looked back 14 days. RSI is not in the Indicators menu: here you work it out and see it in pictures.',
+    },
+    {
+      title: 'The marks at 70 and 30',
+      art: 'rsiMarks',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Traders mark 70 and 30. [[Overbought|overbought]] means over 70: the last days were very one-sided up. [[Oversold|oversold]] means under 30: very one-sided down. The marks are a habit set by the line’s inventor, not a law of the market. “Stretched” is the plain word for both: they say one-sided, not too high. Around 50, ups and downs are in balance.',
+    },
+    {
+      title: 'Match: reading to meaning',
+      quiz: {
+        format: 'match',
+        question: 'Match each RSI reading to what it says about the last 14 days.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        pairs: [
+          { term: 'Near 100', meaning: 'Nearly all the movement lately was up' },
+          { term: 'Near 50', meaning: 'Ups and downs about equal' },
+          { term: 'Near 0', meaning: 'Nearly all the movement lately was down' },
+          { term: 'Around 65', meaning: 'More up than down, but not one-sided' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'RSI is about how much of the recent movement was up. Near 100 is nearly all up, near 50 an even mix, near 0 nearly all down. Around 65 sits between the even mix and the 70 mark: more up than down, not yet one-sided.',
+      },
+    },
+    {
+      title: 'Math: 14 days of Bitcoin',
+      art: 'upDownBars',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Let’s do the math. Real Bitcoin closes on Bybit spot, from 5 to 19 August 2026: 14 daily changes. RSI compares the up moves with all the moves. We add the seven up days and the seven down days from the picture, then take the up share.',
+      math: {
+        who: 'tock',
+        steps: [
+          {
+            label: 'Add the up moves',
+            sum: '595.60 + 40.10 + 2.60 + 45.90 + 1,632.70 + 192.80 + 4,612.40 = 7,122.10',
+          },
+          {
+            label: 'Add the down moves',
+            sum: '334.60 + 55.10 + 929.10 + 376.70 + 112.30 + 446.30 + 184.60 = 2,438.70',
+          },
+          { label: 'Add both', sum: '7,122.10 + 2,438.70 = 9,560.80' },
+          { label: 'Up share', sum: '7,122.10 ÷ 9,560.80 = 0.7449' },
+          { label: 'Out of 100', sum: '0.7449 × 100 = 74.5' },
+        ],
+        answer:
+          'About **74.5**: nearly three quarters of the movement was up. The full RSI line read **73.5** that day, because it weighs the newest days a little more.',
+      },
+    },
+    {
+      title: 'Stretched, and still going',
+      chart: BTC_PUSH_RSI_2026,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'From 19 to 29 August 2026, Bitcoin’s RSI read over 70 for 11 days in a row. It peaked at 86.0 on 21 August, and the close rose 12.8%, from 69,338.40 to 78,235.80. A mark is not a switch.',
+    },
+    {
+      title: 'We counted',
+      art: 'countBarsRsi',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'We counted on Bybit spot daily closes. After a day with RSI over 70, the close 10 days later was higher for Bitcoin 68% of the time (110 of 162), against 51% on any day. Solana 58%, LINK 57%. Most of those days fall inside a few long stretches, so they are not 162 separate tests. After a reading under 30: mixed. Not a buy signal: a stretch can end any day. A tendency (Lesson 29), not a rule.',
+    },
+    {
+      title: 'A sixth day at 78',
+      quiz: {
+        question:
+          'A coin’s RSI reads 78 for a sixth day, and its price is still rising. What is the fairest reading?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        art: 'rsiMarks',
+        options: [
+          'Sell now: anything over 70 must fall',
+          'RSI is broken, so ignore it',
+          'The last 14 days were one-sided and a stretch can last: look at your plan again',
+          'It will fall tomorrow',
+        ],
+        correct: 2,
+        explain:
+          'A reading of 78 says most of the recent movement was up. Our count found a stretch can last, and that 10 days after a reading over 70 the price was higher more often than on any day. So it is a reason to look at your plan, not a sell order. RSI is not broken, and no reading knows tomorrow.',
+      },
+    },
+    {
+      title: 'Oversold is no floor',
+      chart: BTC_STRETCH_DOWN_2026,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'From 12 November to 8 December, Bitcoin’s RSI read under 30 for 27 days in a row, down to 11.4 on 5 December. The close fell 39.7%, from 71,463.60 to 43,081.30, the lowest of the stretch. A very low reading can sit near a low, but the first day under 30 was no floor. Our counts after readings under 30 are mixed: the close was higher 10 days later 43% of the time for Bitcoin, 51% Solana, 59% LINK.',
+    },
+    {
+      title: 'Higher price, lower reading',
+      chart: BTC_PUSH_FROZEN_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Back to Zoe’s chart. On 27 August 2026 Bitcoin’s RSI read 82.0. On 3 September the close was higher, yet RSI read 73.0. Over the last 14 days a smaller share of the movement was up, so the push was weaker, even with a higher price. A later lesson gives this pattern a name.',
+    },
+    {
+      title: 'What is the honest reading?',
+      quiz: {
+        question:
+          'On 3 September the price closed higher, but RSI fell from 82.0 to 73.0. What is the honest reading?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        chart: BTC_PUSH_REVEAL_2026,
+        options: [
+          'The push is weaker: a reason to look again, and it could go either way',
+          'The price must fall now',
+          'RSI under 80 means it is safe',
+          'The chart is wrong',
+        ],
+        correct: 0,
+        explain:
+          'Less of the recent movement was up, so the push was weaker: a reason to look again, nothing more. Ten days later, on 13 September, the close was 5.5% under 3 September, but by 21 September it was 6.6% above it. This is one case, picked afterwards (as in Lesson 15): it shows the reading could go either way, not that it predicts.',
+      },
+    },
+    {
+      title: 'Pick three: what an RSI reading can tell you',
+      quiz: {
+        format: 'pick',
+        question: 'Which three things can an RSI reading tell you? Pick three.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        tiles: [
+          { label: 'How one-sided the last 14 days were', icon: 'pie', right: true },
+          { label: 'How far it sits from the 30 and 70 marks', icon: 'pin', right: true },
+          { label: 'Whether the push is weaker than it was', icon: 'lightning', right: true },
+          { label: 'The day the price will turn', icon: 'eye', right: false },
+          { label: 'That a trade is safe', icon: 'safe', right: false },
+          { label: 'The right price to buy', icon: 'coins', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'RSI shows how one-sided the recent days were, where that sits against the 30 and 70 marks, and whether the push is fading. It cannot name the day a price turns, it cannot make a trade safe, and it does not give a buying price: that comes from your plan and your stop.',
+      },
+    },
+  ],
+  // Your call, after the last card: a friend says over 70 means sell it all
+  momentAfter: 16,
+  moment: {
+    context:
+      'Zoe holds a coin that has climbed all month. Its RSI reads 85. A friend says: “Over 70 means sell it all, now.”',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Sell everything, because 85 is far past 70',
+      'Treat it as one clue: decide from her plan and her stop, and size from the stop',
+      'Ignore RSI from now on, because it cannot predict',
+    ],
+    correct: 1,
+    explain:
+      'A reading of 85 says the last days were very one-sided up. Our count found a stretch can last, and that price was higher 10 days later more often than on any day. So it is a clue, not an order. Her plan from Lesson 28 sets the exit, and the size comes from the stop (Lesson 17), not from a number. Ignoring RSI throws away a clue.',
+  },
+  checks: [],
+  notePrompt:
+    'Open a chart you know. Is price rising faster or slower than ten days ago? What would you need besides that to act?',
+  canDo: [],
+  recap: {
+    title: 'How hard is price pushing?',
+    points: [
+      { text: 'Momentum is how far price moved over the last N candles.' },
+      { text: 'RSI is about the share of the last 14 days’ movement that was up, from 0 to 100.' },
+      { text: '70 and 30 are marks: a line can sit past them for weeks.' },
+      { text: 'A higher price with a weaker push is a reason to look again.' },
+    ],
+    highlight: {
+      text: 'You can now read a push, and know why no reading is an order. Next up: Lesson 56, “Two averages and the gap between them”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 56 — Two averages and the gap between them (chapter 16, 2026-12-22) ─────────────────────────────────
+// Fact-checked text note 206 (outline notes 195). Owns `macd`, `signal-line` and `macd-histogram`. Real figures: Bybit
+// spot daily candles (UTC; v5 kline, closed days to 20 Dec 2026), the MACD worked out exactly as the app's `calculateMacd`
+// (Fast 12, Slow 26, Signal 9, on the closes, each EMA seeded with the first candle), every figure recomputed at the build.
+// 12 May 2026: close 80,496.40, EMA 12 80,131.66, EMA 26 78,269.26, MACD 1,862.40, signal 1,870.50, bar −8.10; bars 6 to 10
+// May 197.59, 128.97, 74.64, 50.36, 114.67; crosses under 28 Apr (+5.1% ten days on), over 4 May (+1.5%), under 12 May (−6.2%,
+// −24.1% by 5 June); zero cross 22 May. 27 Jun to 1 Jul: four crosses, closes 60,023.70, 60,259.60, 58,631.00, 60,027.70.
+// 18 Aug 64,726.00 cross over, 28 Aug 77,841.30 (+20.3%); 11 Aug cross under, +23.2% ten days on. Our count (BTC, SOL, LINK,
+// daily, from each coin's 151st candle, closes 10 days on): after a cross up 36 of 69 (52.2%), 30 of 56, 27 of 65; after a
+// cross down 38 of 69 (55.1%), 33 of 57, 32 of 65; any day 934 of 1,835 (50.9%), 823 of 1,727, 835 of 1,756; 139 crosses and
+// 138 with ten days after for Bitcoin, 30 of 139 undone within 3 days; 58 zero crosses; a cross up under zero higher 25 of 43,
+// 18 of 34, 19 of 43, over zero 11 of 26, 12 of 22, 8 of 22. The MACD pane (`panes: [{ kind: 'macd' }]`) is drawn by the
+// app's own function. The Try it card (add MACD from the Indicators menu) is left out until its tour exists: practice tour
+// pending (no tour adds an indicator). No cause is named for any move.
+
+/** Bitcoin 1 April to 12 May 2026: the MACD pane under the candles, stopped on the day the line slipped under its signal */
+const BTC_MACD_MAY_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-05-12',
+  bars: 42,
+  markers: [{ date: '2026-05-12', text: '8.10 under', position: 'below' }],
+  panes: [{ kind: 'macd' }],
+  label:
+    'Bitcoin spot daily candles from 1 April to 12 May 2026, with the MACD pane under them: on 12 May the MACD line slipped 8.10 under its signal line, on a close of 80,496.40.',
+  fallback: 'macdParts',
+};
+
+/** The same days with four gap bars marked (the strong and pale colours) */
+const BTC_MACD_BARS_2026: ChartScene = {
+  ...BTC_MACD_MAY_2026,
+  markers: [
+    { date: '2026-05-06', text: '197.59', position: 'above' },
+    { date: '2026-05-09', text: '50.36', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 1 April to 12 May 2026, with the MACD pane under them: the gap bars read 197.59 on 6 May and 50.36 on 9 May, and the lines crossed on 12 May.',
+};
+
+/** Bitcoin 20 April to 22 May 2026: exactly three signal crosses */
+const BTC_MACD_CROSSES_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-05-22',
+  bars: 33,
+  markers: [
+    { date: '2026-04-28', text: 'under', position: 'below' },
+    { date: '2026-05-04', text: 'over', position: 'above' },
+    { date: '2026-05-12', text: 'under', position: 'below' },
+  ],
+  panes: [{ kind: 'macd' }],
+  label:
+    'Bitcoin spot daily candles from 20 April to 22 May 2026, with the MACD pane under them: the MACD line crossed under its signal line on 28 April, over it on 4 May and under it on 12 May.',
+  fallback: 'macdParts',
+};
+
+/** Bitcoin 1 April to 22 May 2026: the signal cross of 12 May, then the zero line ten days later */
+const BTC_MACD_ZERO_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-05-22',
+  bars: 52,
+  markers: [
+    { date: '2026-05-12', text: 'crossed under signal', position: 'above' },
+    { date: '2026-05-22', text: 'under zero', position: 'below' },
+  ],
+  panes: [{ kind: 'macd' }],
+  label:
+    'Bitcoin spot daily candles from 1 April to 22 May 2026, with the MACD pane under them: the MACD line crossed under its signal line on 12 May and under the zero line on 22 May.',
+  fallback: 'macdParts',
+};
+
+/** Bitcoin 31 July to 28 August 2026, stopped on 18 August: the cross over, then the rise that came next (shown after the answer) */
+const BTC_MACD_AUG_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-08-28',
+  bars: 29,
+  freezeAt: '2026-08-18',
+  markers: [
+    { date: '2026-08-18', text: 'crossed over', position: 'above' },
+    { date: '2026-08-28', text: '+20.3% (hindsight)', position: 'above' },
+  ],
+  panes: [{ kind: 'macd' }],
+  label:
+    'Bitcoin spot daily candles from 31 July to 18 August 2026 with the MACD pane under them: on 18 August the MACD line crossed over its signal line, on a close of 64,726.00. Later days appear after the question is answered.',
+  fallback: 'macdParts',
+};
+
+/** Bitcoin 17 June to 6 July 2026: four crosses in five days */
+const BTC_MACD_CHOP_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-07-06',
+  bars: 20,
+  markers: [
+    { date: '2026-06-27', text: '1', position: 'below' },
+    { date: '2026-06-29', text: '2', position: 'above' },
+    { date: '2026-06-30', text: '3', position: 'below' },
+    { date: '2026-07-01', text: '4', position: 'above' },
+  ],
+  panes: [{ kind: 'macd' }],
+  label:
+    'Bitcoin spot daily candles from 17 June to 6 July 2026 with the MACD pane under them: four crosses, numbered 1 to 4, between 27 June and 1 July while the close stayed between 58,631.00 and 60,259.60.',
+  fallback: 'macdParts',
+};
+
+const lessonMacd: Lesson = {
+  id: 'lesson-macd',
+  number: 56,
+  title: 'Two averages and the gap between them',
+  stage: 'How fast is price moving?',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'An 8.10 gap',
+      chart: BTC_MACD_MAY_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'Zoe is watching Bitcoin on 12 May 2026. It closed at 80,496.40. Under the chart, two lines have run side by side for days. Today one slipped under the other, by just 8.10. On a price that size, that is a hairline. Is a gap this thin a warning, or nothing at all?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekMacd',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'How two EMAs make the MACD line',
+        'What the signal line and the gap bars show',
+        'What a cross and the zero line mean',
+        'What our count says about a cross',
+      ],
+    },
+    {
+      title: 'Fast average minus slow average',
+      art: 'macdParts',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 50, the [[EMA|exponential-moving-average]] is an average that weighs the newest closes more. Take a 12-day EMA, the fast one, and a 26-day EMA, the slow one. Subtract slow from fast. Drawn day after day, that number is [[MACD|macd]]. Above zero, fast is over slow. Both are late, so their gap is late too. The name is short for moving average convergence divergence. The Indicators menu has MACD.',
+    },
+    {
+      title: 'Think of it as two runners',
+      art: 'twoRunners',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'The gap is what MACD draws.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a sprinter and a jogger on one track. The gap between them grows when the sprinter pulls away and shrinks when the jogger catches up. Where it stops matching: runners have their own legs. Our two averages are made from the same closes, so the gap is only arithmetic.',
+      },
+    },
+    {
+      title: 'Which sign means fast over slow?',
+      quiz: {
+        question: 'SunCoin’s MACD line (12 and 26) reads +0.30. Made up. What does that say?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        art: 'macdParts',
+        options: [
+          'The price will rise from here',
+          'The 12-day EMA is over the 26-day EMA',
+          'The price is high',
+          'The 26-day EMA is over the 12-day EMA',
+        ],
+        correct: 1,
+        explain:
+          'MACD is fast minus slow, so a number above zero means the fast line sits over the slow one. It does not say what comes next, and it does not say the price is high: it compares two averages with each other, not the price with anything. A reading under zero means the opposite: slow over fast.',
+      },
+    },
+    {
+      title: 'Math: fast minus slow',
+      chart: BTC_MACD_MAY_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Let’s do the math. Real Bitcoin on Bybit spot, 12 May 2026. Worked from the daily closes, the 12-day EMA is about 80,131.66 and the 26-day EMA about 78,269.26. On the Spot 1d chart, with the Candles chart type, MACD with its defaults shows their gap on that day.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Fast minus slow', sum: '80,131.66 − 78,269.26 = 1,862.40' },
+          { label: 'Share of the close', sum: '1,862.40 ÷ 80,496.40 ≈ 0.0231' },
+          { label: 'As a percent', sum: '0.0231 × 100 = 2.31' },
+        ],
+        answer:
+          'The MACD line read **1,862.40** on 12 May, about 2.3% of that day’s close. It is in price units, so it grows with the coin’s price.',
+      },
+    },
+    {
+      title: 'A signal line and gap bars',
+      art: 'macdParts',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'A second line makes a cross easy to see. The [[signal line|signal-line]] is a 9-day EMA of the MACD line: a slower copy of it. The bars, the [[histogram|macd-histogram]], are the MACD line minus the signal line. Where the MACD line is over its signal, the bars are above zero. Where it is under, they are below. Where the two lines cross, the bars change sign.',
+    },
+    {
+      title: 'Math: the 12 May gap',
+      chart: BTC_MACD_MAY_2026,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Let’s do the math. On 12 May 2026 the MACD line read 1,862.40 and its signal line 1,870.50, about, on the same chart. The bars show the gap between them.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Line minus signal', sum: '1,862.40 − 1,870.50 = −8.10' },
+          { label: 'Gap as a share', sum: '−8.10 ÷ 1,862.40 ≈ −0.0043' },
+          { label: 'As a percent', sum: '−0.0043 × 100 = −0.43' },
+        ],
+        answer:
+          'The MACD line sat **8.10 under** its signal, **0.4%** of its own size: a hairline.',
+      },
+    },
+    {
+      title: 'Match: reading to meaning',
+      quiz: {
+        format: 'match',
+        question: 'Match each reading to what it says.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'stand' },
+        pairs: [
+          { term: 'MACD line over its signal line', meaning: 'The bars are above zero' },
+          { term: 'MACD line under its signal line', meaning: 'The bars are below zero' },
+          {
+            term: 'Bars shrinking toward zero',
+            meaning: 'The MACD line and its signal line are closing in',
+          },
+          {
+            term: 'MACD line over the zero line',
+            meaning: 'The 12-day EMA is over the 26-day EMA',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The bars are the MACD line minus the signal line, so over means above zero and under means below. Shrinking bars mean the gap is closing. And a MACD line over the zero line is fast minus slow above zero: the fast EMA over the slow one. Each one describes the lines. None forecasts.',
+      },
+    },
+    {
+      title: 'Strong colour, pale colour',
+      chart: BTC_MACD_BARS_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'In the app, the bars change colour. Above zero, a full teal bar means the gap grew since yesterday, a pale one that it shrank. Below zero it mirrors: full red means the gap is widening, pale red closing. On 6 May the bar was 197.59. Three days later it was 50.36, and the lines crossed on 12 May. Shrinking bars show a slowing gap, not a turn.',
+    },
+    {
+      title: 'Three crosses in two weeks',
+      chart: BTC_MACD_CROSSES_2026,
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'Three crosses in two weeks. On 28 April the MACD line crossed under its signal. Ten days later the close was 5.1% higher. On 4 May it crossed over: 1.5% higher ten days on. On 12 May it crossed under again: 6.2% lower ten days on, and 24.1% lower by 5 June. Only the last was followed by a real fall. That is [[hindsight]], from Lesson 15. On 12 May nobody knew which cross this was.',
+    },
+    {
+      title: 'What happened next?',
+      quiz: {
+        question:
+          'On 18 August 2026 Bitcoin’s MACD line crosses over its signal line, on a close of 64,726.00. It is the third cross in 12 days (7, 11 and 18 August). What is the fairest reading?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        chart: BTC_MACD_AUG_2026,
+        options: [
+          'It will rise: a cross over always means that',
+          'Ignore it: crosses never matter',
+          'A reason to look closer: price may go either way, and your stop still sets the size',
+        ],
+        correct: 2,
+        explain:
+          'A cross says two lines changed sides, nothing more. Price did rise 20.3% by 28 August, but we picked this day knowing that (hindsight, from Lesson 15). The cross under on 11 August was followed by a rise too: 23.2% in ten days. Size comes from your stop (Lesson 17), not from a cross. Our count comes later in this lesson.',
+      },
+    },
+    {
+      title: 'Zero is slower',
+      chart: BTC_MACD_ZERO_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Zero crosses come later and less often: the MACD line crosses zero when the fast EMA crosses the slow. The zero cross after the 12 May signal cross came 22 May. Bitcoin since December 2021: 58 zero crosses, 139 signal crosses. A cross up was followed by a higher close ten days on 25 of 43 times with the line under zero and 11 of 26 over it. Solana and LINK split differently. Any day: 51%. No steady tilt.',
+    },
+    {
+      title: 'Four crosses in five days',
+      chart: BTC_MACD_CHOP_2026,
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'From 27 June to 1 July 2026 the MACD line crossed its signal four times: under at 60,023.70, over at 60,259.60, under at 58,631.00, over at 60,027.70. Each cross undid the last, and the close ended within 4.00 of where it began. That is a [[whipsaw|whipsaw]], from Lesson 50. When price goes nowhere, the lines cross for nothing.',
+    },
+    {
+      title: 'We counted',
+      art: 'countBarsMacd',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Bitcoin’s daily candles on Bybit spot, from December 2021: 139 signal crosses, 138 with ten days after. Ten days after a cross up, the close was higher 36 times in 69 (52%). After a cross down: 38 of 69 (55%). On any day: 51%. Gaps this small can be chance. Solana and LINK also rose after a cross down at least as often. One cross in five was undone within 3 days. Little to lean on.',
+    },
+    {
+      title: 'A friend says “it crossed up”',
+      quiz: {
+        question:
+          'A friend says: “The MACD just crossed up, so it will rise.” What is the fairest reply?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        art: 'countBarsMacd',
+        options: [
+          'A cross up only says two averages changed sides. It was followed by a rise no more often than a cross down',
+          'You are right: after a cross up, price rises',
+          'Crosses mean nothing, so MACD is useless',
+        ],
+        correct: 0,
+        explain:
+          'Bitcoin was higher ten days after a cross up 52% of the time, and after a cross down 55%. Solana and LINK did not turn it around. So a cross is a fact about two averages, not a forecast. Calling MACD useless goes too far: it describes the gap well. It just does not predict.',
+      },
+    },
+  ],
+  // Your call, after the last card: a thin cross on a made-up coin
+  momentAfter: 15,
+  moment: {
+    context:
+      'Made-up numbers (SunCoin). You hold SunCoin, bought at 40.00. Your plan from Lesson 28 puts the stop at 37.00. Today it closes at 41.50, and its MACD line dips 0.04 under its signal line.',
+    question: 'What do you do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Sell everything now: a cross under means a fall',
+      'Look again, and keep your plan and stop: a thin cross is not a sell order',
+      'Switch MACD off for good: it is never right',
+    ],
+    correct: 1,
+    explain:
+      'A cross this thin is a fact about two averages. In our count a rise followed a cross down 55% of the time on Bitcoin, no less often than on any day (51%), so selling everything treats a hint as an order. Your plan sets the stop at 37.00 and the price is above it, so the plan still holds. Switching MACD off throws away a clue. Look again, and let the plan decide.',
+  },
+  checks: [],
+  notePrompt:
+    'Open a chart with MACD on it. Where did the line last cross its signal? What did price do in the ten days after? What would your plan have said anyway?',
+  canDo: [],
+  recap: {
+    title: 'Two averages, one gap',
+    points: [
+      { text: 'MACD is a fast EMA minus a slow one, drawn with a signal line and gap bars.' },
+      { text: 'Above zero means the fast line is over the slow one.' },
+      { text: 'A cross and shrinking bars describe the averages. They do not forecast.' },
+      { text: 'In our count, a cross up was not followed by a rise more often than a cross down.' },
+    ],
+    highlight: {
+      text: 'You can now say how MACD is built and what a cross does and does not tell you. Next up: Lesson 57, “Speed lines in a plan”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 57 — Speed lines in a plan (chapter 16, 2026-12-22) ─────────────────────────────────────────────
+// Fact-checked text note 207 (outline notes 195). Owns no new concept: it reuses `rsi`, `macd`, `trade-plan`, `take-profit`.
+// Real figures: Bybit spot daily candles (UTC; v5 kline, closed days to 20 Dec 2026), RSI by Wilder (14), MACD exactly as the
+// app's `calculateMacd`, every figure recomputed at the build. 21 Aug close 78,344.80, RSI 85.99, bar 1,369.24; 22 Aug close
+// 77,067.20, RSI 80.06 (80.1), MACD 2,503.70, signal 937.58, bar 1,566.12; path to 80,246.60 on 27 Aug (+4.1%) and 77,432.10
+// on 1 Sep (+0.47%, 0.5%). Sideways 5 Jul to 16 Aug 2026 (43 bars): RSI 41.95 to 61.52, three crosses (27 Jul, 7 Aug, 11 Aug),
+// 63,642.50 to 62,900.50 (-1.17%). RSI over 70 on 19 to 29 Aug (11 days, 29 Aug 71.5, 30 Aug 69.0). Match of the two lines
+// (RSI over 50 with the bar over zero, or both under), from each coin's 200th candle: 3,592 of 5,201 days (69.1%; unrelated
+// lines about 50%). Our count (BTC, SOL, LINK, 10 days on): both up 331 of 600, 280 of 557, 254 of 572; both down 297 of 615,
+// 279 of 580, 314 of 657; mixed 297 of 570, 254 of 540, 241 of 477; any day 925 of 1,785, 813 of 1,678, 809 of 1,707. The
+// Try it card (Momentum and MACD on the chart) is left out until its tour exists: practice tour pending (no tour adds an
+// indicator). The RSI is not in the app (the Indicators menu has Momentum, ROC and MACD). No cause is named for any move.
+
+/** Bitcoin 11 to 22 August 2026: RSI and MACD panes under the candles, ending on the mixed message of 22 August */
+const BTC_CLASH_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-08-22',
+  bars: 12,
+  markers: [{ date: '2026-08-22', text: 'RSI 80.1', position: 'above' }],
+  panes: [{ kind: 'rsi' }, { kind: 'macd' }],
+  label:
+    'Bitcoin spot daily candles from 11 to 22 August 2026 with an RSI pane and a MACD pane under them: on 22 August RSI reads 80.1 and the MACD gap bars are still widening.',
+  fallback: 'clashPanes',
+};
+
+/** The same chart to 1 September: ten days after the mixed message */
+const BTC_CLASH_END_2026: ChartScene = {
+  ...BTC_CLASH_2026,
+  end: '2026-09-01',
+  bars: 22,
+  markers: [
+    { date: '2026-08-22', text: 'Mixed', position: 'below' },
+    { date: '2026-09-01', text: '+0.5%', position: 'above' },
+  ],
+  label:
+    'The same chart to 1 September: ten days after the mixed message, Bitcoin closes 0.5% higher.',
+};
+
+/** Bitcoin 5 July to 16 August 2026 (Lesson 31’s sideways stretch): RSI between 42 and 62, three MACD crosses */
+const BTC_SIDE_PANES_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-08-16',
+  bars: 43,
+  markers: [
+    { date: '2026-07-27', text: '1', position: 'below' },
+    { date: '2026-08-07', text: '2', position: 'below' },
+    { date: '2026-08-11', text: '3', position: 'above' },
+  ],
+  panes: [{ kind: 'rsi' }, { kind: 'macd' }],
+  label:
+    'Bitcoin spot daily candles from 5 July to 16 August 2026, moving sideways, with an RSI pane that stays between 42 and 62 and a MACD pane that crosses three times, numbered 1 to 3.',
+  fallback: 'clashPanes',
+};
+
+const lessonSpeedTogether: Lesson = {
+  id: 'lesson-speed-together',
+  number: 57,
+  title: 'Speed lines in a plan',
+  stage: 'How fast is price moving?',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Two lines, two readings',
+      chart: BTC_CLASH_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'It is 22 August 2026. Bitcoin closes at 77,067.20. Under the chart Zoe has two speed lines, which show how fast price is moving. RSI (from Lesson 55) reads 80.1: stretched. The MACD gap bars (from Lesson 56) are still widening: 1,566.12 today, 1,369.24 yesterday. One line says the rise is stretched. The other says the averages are still pulling apart. Which one should Zoe trust?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekSpeedPlan',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      preview: [
+        'What it means when RSI and MACD agree or clash',
+        'Why two lines from the same closes are largely one opinion',
+        'Which market each line suits',
+        'Why your plan sets the size, not the lines',
+      ],
+    },
+    {
+      title: 'One set of closes',
+      art: 'oneOpinion',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: '[[RSI|rsi]] (from Lesson 55) is a level: how one-sided the last 14 days were. [[MACD|macd]] (from Lesson 56) is a gap: how far the fast average sits from the slow. Different shapes, one source: the same closes. We call RSI over 50 with MACD over its signal line "both lean up", both under "both lean down". They matched on 69% of days on three coins. Unrelated lines match about half. From Lesson 51, lines of one kind overlap.',
+    },
+    {
+      title: 'Think of it as two thermometers',
+      art: 'twoThermometers',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Two lines under one chart feel like two votes. They are less than that. Both are worked out from the same closing prices, only weighed differently.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as two thermometers in one room. If both read warm, you have learned little more than the first one told you. Where it stops matching: two thermometers read the same air, but our two lines weigh the same closes differently, so they can still disagree.',
+      },
+    },
+    {
+      title: 'Match: reading to name',
+      quiz: {
+        format: 'match',
+        question:
+          'Match each made-up SunCoin reading to what it says. From Lesson 51, a line can agree or disagree with what another shows; here, one leaning up while the other leans down is called a clash.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        pairs: [
+          { term: 'RSI 62, MACD over its signal line', meaning: 'Both lean up' },
+          { term: 'RSI 38, MACD under its signal line', meaning: 'Both lean down' },
+          { term: 'RSI 74', meaning: 'Stretched: over the 70 mark' },
+          { term: 'RSI 45, MACD over its signal line', meaning: 'A clash: they disagree' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Over 50 and over the signal line both lean up. Under 50 and under the signal line both lean down. A reading of 74 is over the 70 mark: stretched. Under 50 with MACD over its signal line is a clash: RSI leans down while MACD leans up. A clash names the disagreement, it does not pick a winner.',
+      },
+    },
+    {
+      title: 'We counted',
+      art: 'countBarsAgree',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'We looked 10 days ahead from every day, on Bitcoin since January 2022, Solana since May 2022 and LINK since April 2022. After "both lean up", the next close was higher 55% of the time on Bitcoin (331 of 600). After "both lean down": 48%. Any day: 52%. Solana and LINK are in the picture: almost no lean in Solana, the other way in LINK. Neighbouring days overlap, so these are not separate tests.',
+    },
+    {
+      title: 'What do the counts say?',
+      quiz: {
+        question: 'What did two lines that agree tell us about the next ten days?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        art: 'countBarsAgree',
+        options: [
+          'When both lean up, the price rises',
+          'It barely separated them: a clue, not a promise',
+          'When they clash, a crash follows',
+          'RSI and MACD are useless',
+        ],
+        correct: 1,
+        explain:
+          'Bitcoin leaned a little, Solana barely, and LINK leaned the other way, so agreeing separated the next ten days only a little and unevenly. Days with a clash closed higher ten days later about as often as any day on Bitcoin, Solana and LINK (52%, 47%, 51% against 52%, 48%, 47%), and we did not measure crashes at all. "Useless" goes too far: both lines describe the last days well. They are a clue, not a promise.',
+      },
+    },
+    {
+      title: 'A flat stretch, a quiet line',
+      chart: BTC_SIDE_PANES_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Back to Lesson 31’s sideways Bitcoin, 5 July to 16 August 2026. RSI stayed between 42 and 62, never near 70 or 30. MACD crossed its signal 3 times in 43 days, and the price ended 1.2% under where it began. In a flat stretch the 70 and 30 marks stay quiet and the crosses flip back and forth. In a trend (Lesson 55) a line can sit at one end for days or weeks.',
+    },
+    {
+      title: 'A mixed message, then nothing',
+      chart: BTC_CLASH_END_2026,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Zoe’s mixed message on 22 August closed at 77,067.20. It climbed to 80,246.60 on 27 August. On 1 September, ten days on, it closed at 77,432.10, 0.5% higher. One day proves nothing, and we picked it afterwards ([[hindsight]], Lesson 15). A stretched line with a pull still going is a mixed message, not a clash. Either is a reason to look at your plan, or to wait for a sign (Lesson 32), not to pick a side.',
+    },
+    {
+      title: 'Math: the size does not change',
+      art: 'planThree',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Let’s do the math. Made-up SunCoin at 80.00, with a stop at 76.00, before fees. The most you accept losing is 20.00. Both lines agree and look strong. Does that change the sum? Here is the sum (Lesson 17).',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Distance to the stop', sum: '80.00 − 76.00 = 4.00' },
+          { label: 'Coins to buy', sum: '20.00 ÷ 4.00 = 5' },
+          { label: 'Cost of the buy', sum: '5 × 80.00 = 400.00' },
+          { label: 'Loss if stopped out', sum: '5 × 4.00 = 20.00' },
+        ],
+        answer:
+          '**5 coins**, and a loss of 20.00 at the stop, whether the two lines agree or clash. The lines never entered the sum.',
+      },
+    },
+    {
+      title: 'Both lines agree. How many coins?',
+      quiz: {
+        question:
+          'SunCoin at 80.00, stop at 76.00, you accept losing 20.00, and both lines lean up. How many coins does the sum give?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          '10 coins, because two lines agree',
+          '8 coins, a little more than usual',
+          '5 coins, the same as when they clash',
+        ],
+        correct: 2,
+        explain:
+          'The size is the loss you accept divided by the distance to the stop: 20.00 ÷ 4.00 = 5. Neither line is in that sum, so a clash or an agreement changes nothing about it. Buying more because lines agree treats a feeling as a number, and from Lesson 17 the stop sets the size.',
+      },
+    },
+    {
+      title: 'A winner you hold',
+      art: 'planThree',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Before you enter, write in your [[trade plan|trade-plan]] (Lesson 28) what you will do if the trade works and RSI reads stretched: hold to the [[take-profit|take-profit]] (Lesson 22), take part and let the rest run (Lesson 54), or keep the stop where it is. A stretched RSI is a prompt to read your plan, not a plan. From Lesson 55, a stretch can last.',
+    },
+    {
+      title: 'Order: a read, step by step',
+      quiz: {
+        format: 'order',
+        question: 'Put a chart read in order, from the first step to the size.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        steps: [
+          'Pick the clock you will trade on (Lesson 26)',
+          'Mark the swing highs and lows (Lesson 31)',
+          'Read the speed lines as one clue',
+          'Write your entry, stop and target (Lesson 28)',
+          'Size from the stop (Lesson 17)',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The clock comes first, because every candle and line depends on it. Swing points show where price has paused. The speed lines come next, as one clue about the push. The plan writes the stop, the one price that proves you wrong. The size comes last and comes from that stop, never from the lines.',
+      },
+    },
+    {
+      title: 'Pick three: a speed line helps when',
+      quiz: {
+        format: 'pick',
+        question: 'When does a speed line help? Pick three.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'stand' },
+        tiles: [
+          { label: 'It describes what the last days did', icon: 'eye', right: true },
+          { label: 'It makes me look at my plan', icon: 'note', right: true },
+          { label: 'I read it with the swing points', icon: 'pin', right: true },
+          { label: 'It replaces my stop', icon: 'safe', right: false },
+          { label: 'It lets me size up', icon: 'coins', right: false },
+          { label: 'It calls the turn', icon: 'lightning', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A speed line describes what the last days did, it prompts a look at the plan, and it is read with the swing points. It cannot replace a stop, because the stop is the exit you wrote. It cannot raise the size, because the stop sets that. And no line calls the turn: our counts found small leans, never certainty.',
+      },
+    },
+  ],
+  // Your call, after the last card: a friend says two lines agree, so buy big
+  momentAfter: 13,
+  moment: {
+    context:
+      'A friend says: “RSI reads 74 and the MACD line is over its signal. Two lines agree, so buy big.” Zoe has a plan with a stop.',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Treat it as one clue: both lines come from the same closes, so she keeps her plan and sizes from her stop',
+      'Buy big, because two lines agree',
+      'Sell, because RSI over 70 always means a fall',
+    ],
+    correct: 0,
+    explain:
+      'RSI and MACD often say the same thing, since both come from the same closes, and in our count agreeing lines separated the next ten days only a little. From Lesson 55 a stretch can last: RSI stayed at 70 or over for 11 days in a row, 19 to 29 August 2026. From Lesson 17, the stop and the loss she accepts set the size. Going big treats a feeling as a number, and "always a fall" is as certain as "always works".',
+  },
+  checks: [],
+  notePrompt:
+    'Think of a trade you might plan. Which speed line would you glance at, and which part of your plan would it not change?',
+  canDo: [],
+  recap: {
+    title: 'Two lines, one plan',
+    points: [
+      { text: 'RSI and MACD are two shapes of the same closes, so agreeing adds little.' },
+      { text: 'A clash or a mixed message is a reason to look at your plan, not to pick a side.' },
+      {
+        text: 'A flat stretch keeps the 70 and 30 marks quiet, and a trend can keep a line at one end.',
+      },
+      { text: 'Your stop and the loss you accept set the size, never the lines.' },
+    ],
+    highlight: {
+      text: 'You can now read a clash between RSI and MACD as a prompt to check your plan, and say why no speed line sets your size. Next up: the checkpoint, “Checkpoint: how fast is price moving?”.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -15719,6 +16708,9 @@ export const LESSONS: readonly Lesson[] = [
   lessonFibRetracement,
   lessonFibLineup,
   lessonFibTargets,
+  lessonMomentumRsi,
+  lessonMacd,
+  lessonSpeedTogether,
 ];
 
 export function getLesson(id: LessonId): Lesson {

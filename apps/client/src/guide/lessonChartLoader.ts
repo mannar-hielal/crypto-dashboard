@@ -9,6 +9,9 @@ import {
   sceneEndMs,
   sceneLineCandles,
   sceneLines,
+  scenePaneCandles,
+  scenePanes,
+  type ScenePane,
   toBars,
   type LessonBar,
   type SceneLine,
@@ -62,8 +65,33 @@ export function loadSceneLines(scene: ChartScene): Promise<SceneLine[]> {
   return promise;
 }
 
+const paneCache = new Map<string, Promise<ScenePane[]>>();
+
+/**
+ * A scene's panes (Lesson 55, 2026-12-22): the same request as the candles with the warm-up before the
+ * first bar, cached the same way. A failed load is forgotten.
+ */
+export function loadScenePanes(scene: ChartScene): Promise<ScenePane[]> {
+  const category = scene.category ?? 'linear';
+  const wanted = scenePaneCandles(scene);
+  const key = `${category}:${scene.symbol}:${scene.end}:${scene.bars}:${(scene.panes ?? []).map((p) => p.kind).join(',')}`;
+  const hit = paneCache.get(key);
+  if (hit) return hit;
+  if (paneCache.size >= CACHE_MAX) paneCache.clear();
+  const promise = marketApi
+    .getCandles(scene.symbol, '1d', wanted, category, sceneEndMs(scene))
+    .then((r) => scenePanes(scene, r.candles))
+    .catch((err: unknown) => {
+      paneCache.delete(key);
+      throw err;
+    });
+  paneCache.set(key, promise);
+  return promise;
+}
+
 /** Test seam: forget what was loaded */
 export function clearLessonChartCache(): void {
   cache.clear();
   lineCache.clear();
+  paneCache.clear();
 }
