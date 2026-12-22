@@ -192,6 +192,10 @@ export const LEARN_ITEM_IDS = [
   'lesson-public-ledger',
   'lesson-holder-costs',
   'lesson-coin-profit',
+  'lesson-why-journal',
+  'lesson-what-to-write',
+  'lesson-your-numbers',
+  'lesson-pattern-or-luck',
   // A chapter's checkpoint on the learning path: passed, it opens the next chapter
   'checkpoint-ch1',
   'checkpoint-ch2',
@@ -215,6 +219,7 @@ export const LEARN_ITEM_IDS = [
   'checkpoint-ch20',
   'checkpoint-ch21',
   'checkpoint-ch22',
+  'checkpoint-ch23',
 ] as const;
 export type LearnItemId = (typeof LEARN_ITEM_IDS)[number];
 
@@ -248,6 +253,7 @@ export const CHECKPOINT_VERSIONS = {
   'checkpoint-ch20': 1,
   'checkpoint-ch21': 1,
   'checkpoint-ch22': 1,
+  'checkpoint-ch23': 1,
 } as const;
 
 /**
@@ -343,6 +349,10 @@ export const LESSON_FIRST_STEPS = {
   'lesson-public-ledger': 61,
   'lesson-holder-costs': 61,
   'lesson-coin-profit': 61,
+  'lesson-why-journal': 61,
+  'lesson-what-to-write': 61,
+  'lesson-your-numbers': 61,
+  'lesson-pattern-or-luck': 61,
 } as const;
 
 /**

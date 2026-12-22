@@ -33,6 +33,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch20',
   'checkpoint-ch21',
   'checkpoint-ch22',
+  'checkpoint-ch23',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -3008,6 +3009,136 @@ const checkpointCh22: Checkpoint = {
   ],
 };
 
+// Chapter 23's checkpoint (owner 2026-12-22, note 324 of the topic notes, fact checked against the built Lessons 79 to 82):
+// ten multiple-choice questions; pass at eight, as the others. Every figure is made up (Max, Ana, Zoe), so no live
+// number and no date is asked and nothing goes stale. The app has no tag field, R or expectancy view and no question says it has.
+const checkpointCh23: Checkpoint = {
+  id: 'checkpoint-ch23',
+  title: 'Checkpoint: learn from your own trades',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'Max remembers one +30.00 win and feels ahead. His six practice results, made up, after fees: +30.00, −10.00, −12.00, +8.00, −14.00, −9.00. Is he ahead?',
+      options: ['Yes, by 30.00', 'No, he is 7.00 down', 'Yes, by 7.00', 'No, he is 45.00 down'],
+      correct: 1,
+      explain:
+        'The wins add to 30.00 + 8.00 = 38.00 and the losses to 10.00 + 12.00 + 14.00 + 9.00 = 45.00, so 38.00 − 45.00 = −7.00. 30.00 is the one win he remembers, 45.00 counts only the losses, and +7.00 gets the sign wrong. A feeling is not a sum (Lesson 79): add every line.',
+      taughtIn: { kind: 'lesson', id: 'lesson-why-journal' },
+    },
+    {
+      question: 'Why write your reason before the click and a line right after the close?',
+      options: [
+        'The app only takes notes before a trade',
+        'A longer note is always better',
+        'A note at the time predicts the price',
+        'Once you know the ending, memory bends',
+      ],
+      correct: 3,
+      explain:
+        'Hindsight (Lesson 15) makes an ending feel obvious: in 1975 experiments, people told how an event ended judged it more likely (Fischhoff). A line written at the time keeps what you meant. The app takes notes at any time, length does not make a note better, and a note predicts nothing.',
+      taughtIn: { kind: 'lesson', id: 'lesson-why-journal' },
+    },
+    {
+      question: 'Which of these can the app never write in your Journal for you?',
+      options: [
+        'Why you went in',
+        'A stop you placed at 8.00',
+        'The result of a close',
+        'A fill price',
+      ],
+      correct: 0,
+      explain:
+        'The app writes what happened to your orders: fills, stops and targets placed or moved, and closes with the result (Lesson 80). It cannot know your reason, your feeling or whether you kept the plan. Only you write those.',
+      taughtIn: { kind: 'lesson', id: 'lesson-what-to-write' },
+    },
+    {
+      question:
+        'After a close, Zoe’s plan check says yes to entry, size, target and exit, and no to the stop. The trade made 12.00. What does it say?',
+      options: [
+        'The plan was kept, because it paid',
+        'It proves she is a bad trader',
+        'The stop was missed, win or not',
+        'There is nothing to learn here',
+      ],
+      correct: 2,
+      explain:
+        'A plan check gives each of the five a yes or no, and the plan is scored first, the result second (Lessons 28 and 80). One no names what to look at; the gain says what the price did, not what she did. It is no verdict on her: the next lines show whether the same no returns.',
+      taughtIn: { kind: 'lesson', id: 'lesson-what-to-write' },
+    },
+    {
+      question:
+        'A trader tags some lines “bounce” and others “bouncing off the floor”, all for the same setup. What goes wrong?',
+      options: [
+        'Tags may only be a single short letter',
+        'The app refuses any tag it has seen before',
+        'A tag cannot name a setup at all',
+        'Two words for one setup split the count',
+      ],
+      correct: 3,
+      explain:
+        'A tag is useful because lines can be counted: use the same word every time (Lesson 80). Two spellings give two small counts instead of one bigger one. The app has no tag field: a tag is just a word in your note, so it has no rules of its own.',
+      taughtIn: { kind: 'lesson', id: 'lesson-what-to-write' },
+    },
+    {
+      question:
+        'Ana won 7 of 10 practice trades, made up. Each win made 10.00, each loss lost 30.00, after fees. Where does her account stand on these ten?',
+      options: ['20.00 down', '70.00 up', '90.00 down', '20.00 up'],
+      correct: 0,
+      explain:
+        'The wins add to 7 × 10.00 = 70.00 and the losses to 3 × 30.00 = 90.00, so 70.00 − 90.00 = −20.00. 70 in 100 is a high win rate, and it still loses: the win rate says how often, not how much (Lesson 81). Ten trades also show only the arithmetic, not who Ana is as a trader.',
+      taughtIn: { kind: 'lesson', id: 'lesson-your-numbers' },
+    },
+    {
+      question:
+        'Zoe plans to lose 40.00 on a trade and it closes +30.00, after fees. What is the result in R?',
+      options: ['+1.33R', '+0.75R', '−0.75R', '+0.25R'],
+      correct: 1,
+      explain:
+        'R divides the result by the loss you planned (Lesson 81): 30.00 ÷ 40.00 = 0.75, so +0.75R. +1.33R turns the division round (40.00 ÷ 30.00), −0.75R gets the sign wrong, and +0.25R is the 10.00 gap over 40.00, not the result over the plan.',
+      taughtIn: { kind: 'lesson', id: 'lesson-your-numbers' },
+    },
+    {
+      question:
+        'A list of trades shows 30% wins, an average win of 50.00 and an average loss of 15.00, made up, after fees. What did the average trade pay on that list?',
+      options: ['35.00 up', '4.50 down', '4.50 up', '10.50 up'],
+      correct: 2,
+      explain:
+        'Expectancy is the share of wins times the average win, minus the share of losses times the average loss: 0.30 × 50.00 = 15.00, 0.70 × 15.00 = 10.50, 15.00 − 10.50 = +4.50. 35.00 is the two averages subtracted, 10.50 the loss side alone, and 4.50 down the wrong sign. It describes that list, not the next trades (Lesson 81).',
+      taughtIn: { kind: 'lesson', id: 'lesson-your-numbers' },
+    },
+    {
+      question:
+        'If trades were a fair flip, 400 trades would show 180 to 220 wins in at least 95 lists in 100. A list shows 230 wins. What does that say?',
+      options: [
+        'It proves real skill, for sure',
+        'Luck rarely gives it; look closer',
+        'It means nothing: any count would fit',
+        'It shows the fair-flip model is wrong',
+      ],
+      correct: 1,
+      explain:
+        'Counting exact flips, 230 or more wins in 400 turns up in about 0.16 lists in 100 (0.31 in 100 for a gap that size either way), so luck alone rarely does it. That makes it a lead, not a proof: the model is only a model, trades may lean or depend on each other, and one list is one list (Lesson 82).',
+      taughtIn: { kind: 'lesson', id: 'lesson-pattern-or-luck' },
+    },
+    {
+      question: 'An account peaks at 800.00 and its next low is 600.00. Which pair is right?',
+      options: [
+        'A 25% fall needs the same 25% back',
+        'A 33% fall needs only 25% back',
+        'A 25% fall needs 50% back',
+        'A 25% fall needs about 33% back',
+      ],
+      correct: 3,
+      explain:
+        'The fall is 800.00 − 600.00 = 200.00, and 200.00 ÷ 800.00 = 0.25, or 25% of the peak. The climb back is measured from the low: 200.00 ÷ 600.00 = 0.333, about 33%. A bigger fall needs a bigger climb (Lessons 15, 17 and 82).',
+      taughtIn: { kind: 'lesson', id: 'lesson-pattern-or-luck' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -3031,6 +3162,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh20,
   checkpointCh21,
   checkpointCh22,
+  checkpointCh23,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

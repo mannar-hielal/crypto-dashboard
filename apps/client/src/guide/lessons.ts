@@ -99,6 +99,10 @@ export const LESSON_IDS = [
   'lesson-public-ledger',
   'lesson-holder-costs',
   'lesson-coin-profit',
+  'lesson-why-journal',
+  'lesson-what-to-write',
+  'lesson-your-numbers',
+  'lesson-pattern-or-luck',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -647,7 +651,36 @@ export type LessonArtId =
   | 'ownRatio'
   | 'thinReading'
   | 'chainRead'
-  | 'tvlBars';
+  | 'tvlBars'
+  // Chapter 23, Lesson 79 (2026-12-22)
+  | 'peekWhyJournal'
+  | 'twelveTrades'
+  | 'memoryScale'
+  | 'lineAtTheTime'
+  | 'journalMap'
+  | 'loopFour'
+  // Chapter 23, Lesson 80 (2026-12-22)
+  | 'peekWhatToWrite'
+  | 'entryCard'
+  | 'appVsYou'
+  | 'planCheck'
+  | 'tagStrip'
+  | 'halfJournal'
+  | 'markedChart'
+  // Chapter 23, Lesson 81 (2026-12-22)
+  | 'peekYourNumbers'
+  | 'threeInFour'
+  | 'twentyTrades'
+  | 'winRateTrap'
+  | 'rLadder'
+  | 'expectancyBars'
+  // Chapter 23, Lesson 82 (2026-12-22)
+  | 'peekPatternLuck'
+  | 'luckBars'
+  | 'trueRates'
+  | 'lossRunBars'
+  | 'peakAndLow'
+  | 'tagTable';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -1464,6 +1497,56 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'Four made-up SunCoin readings with no arrow: MVRV 0.90 and NUPL −0.111, joined by a bracket labelled one reading, two scales, then 8% of the coins on exchanges and a net flow that goes up and down, and the note that a clue each, none says what comes next.',
   tvlBars:
     'Left, DefiLlama’s real all-chains total value locked, read 22 December 2026: 66.10 billion dollars on 3 December 2026 and 57.25 billion on 5 December, down 13.4%. Right, made-up SunCoin with 1,000 coins: 10,000.00 at a price of 10.00 and 8,000.00 at 8.00, down 20%.',
+  peekWhyJournal:
+    'The lesson’s four topics as a numbered path: a record beats memory, what the app already holds, read it back and change one, and twelve is a small sample.',
+  twelveTrades:
+    'Twelve made-up SunCoin results after fees as chips on a line: three wins above it, one tall one marked +96.00, and nine small losses below it.',
+  memoryScale:
+    'A balance for made-up SunCoin: the feeling, I’m up, against the list, 23.50 down, with the words add up every line.',
+  lineAtTheTime:
+    'Two numbered note lines, one before the click with my reason and one after the close with what I did, then fix a typo: yes and never change a reason.',
+  journalMap:
+    'Three boxes: the Journal tab with your lines and the app’s, the newest 200; Closed P&L with closed trades, the newest 100; and Balance History with the balance before and after a close.',
+  loopFour:
+    'Four steps round a loop with an arrow from the last back to the first: 1 trade and write, 2 read, 3 change one, 4 trade again, with the words read it back, or it is a diary.',
+  peekWhatToWrite:
+    'The lesson’s four topics as a numbered path: the parts of a line, what the app writes and what only you can, five answers after every close, and tags you can count.',
+  entryCard:
+    'Two journal lines about one made-up SunCoin trade: line A, Bought SunCoin, lost 15.61, and a longer line B with why in, the entry 8.20, stop 8.00 and target 8.60, 100 coins and the 20.00 accepted, why out and the sale at 8.06, the result −15.61 after fees, the feeling rushed, and the plan check: four yes and exit no.',
+  appVsYou:
+    'Two columns: the app writes fills, stops and targets, and closes with a P&L pill; only you write your reason, your feeling and your plan check.',
+  planCheck:
+    'Five made-up answers after a close: entry yes, stop yes, size yes, target no and exit no.',
+  tagStrip:
+    'One made-up journal line, Bought over 8.15, calm, ending in three word chips, SunCoin, break and 14 UTC, with the words the coin, the setup, the hour.',
+  halfJournal:
+    'Six journal lines with every other one missing: a win, written down, then a loss, left out as a dashed outline, three times, with the words half a journal.',
+  markedChart:
+    'A price line with two horizontal marks drawn before the click: an amber dashed line for the entry and a grey dashed line for the stop.',
+  peekYourNumbers:
+    'The lesson’s four topics as a numbered path: how often you win, results in R, the average per trade, and why paper is not real.',
+  threeInFour:
+    'Four made-up results of Lena’s as chips on a line: three short ones marked win and one tall one marked loss, then two bars, her balance at the start and a lower one now.',
+  twentyTrades:
+    'Twenty made-up SunCoin results after fees as bars on a zero line, each with its figure: eight wins above it and twelve losses below it, with the totals 8 wins 367.00, 12 losses 273.00 and net +94.00.',
+  winRateTrap:
+    'Two made-up accounts as bars on a line. Account A won 6 of 8 trades, 75%, and is 18.00 down: six short wins of 12.00 and two long losses of 45.00. Account B won 8 of 20, 40%, and is 94.00 up.',
+  rLadder:
+    'A made-up ruler in units of the planned loss of 25.00: a 38.00 win sits at +1.52R, a stop that filled as planned at minus 1.00R and a 37.50 loss at minus 1.50R.',
+  expectancyBars:
+    'Two made-up SunCoin bars, win side 18.35 and loss side 13.65, with a bracket for the 4.70 a trade between them, and a strip of wins in 100 that marks 33 to break even and 40 won.',
+  peekPatternLuck:
+    'The lesson’s four topics as a numbered path: luck or skill, how many trades, streaks and falls, and change one thing.',
+  luckBars:
+    'Five made-up ranges that a fair flipper’s win rate stays inside, at least 95 in 100 times, on a line from 0% to 100% with a dashed line at half: 10 trades, 2 to 8 wins; 20 trades, 6 to 14; 50 trades, 18 to 32; 100 trades, 40 to 60; 400 trades, 180 to 220. The bars get narrower as the list grows, and a dot marks 12 wins in 20.',
+  trueRates:
+    'Two made-up ranges of true win rates that a list cannot rule out, on a line from 0% to 100% with a dashed line at 50%: 9 wins in 20, about 23% to 68%, and 90 wins in 200, about 38% to 52%, each with a dot at 45%.',
+  lossRunBars:
+    'Three made-up bars for lists of 100 trades with a run of losses, if trades are independent: 5 in a row at 50% wins, 81.0%; 7 in a row at 50% wins, 31.8%; 5 in a row at 40% wins, 97.6%.',
+  peakAndLow:
+    'An account line over 20 made-up SunCoin trades that peaks at 1,041.50 after trade 4, falls to 977.00 after trade 9, reaches 1,115.00 after trade 19 and ends at 1,094.00, with a bracket for the fall from the peak, 64.50, which is 6.19%, and the climb back of 6.60%.',
+  tagTable:
+    'Zoe’s made-up tags in two tables of lost trades. In 24 trades, chased lost 5 of 6, 83%, and the others 7 of 18, 39%; luck alone shows a gap this big 15.5 times in 100. In 120 trades, chased lost 25 of 30, 83%, and the others 35 of 90, 39%; luck alone shows it 4 times in 100,000.',
   cancelRule:
     'Two ways to take a waiting order down: five day boxes with the line cancel after 5 days, and a price line with cancel if price trades up to 118.25, 10% over a limit buy at 107.50, with the caption our examples, not a rule.',
   squeezeExits:
@@ -23010,6 +23093,967 @@ const lessonCoinProfit: Lesson = {
   access: FREE,
 };
 
+// Fact-checked text note 305 (outline notes 281), with the reconciliation edits of note 349. Chapter 23 opens: why a record beats a
+// memory. Every figure is made up (SunCoin, after fees), so no Bybit price or licence is involved. Two studies are named by author and
+// year only, at the level of their abstracts: Goetzmann and Peles (1997, J. Financial Research 20(2), 145-158: fund investors recalled
+// their own funds' returns as better than their records showed) and Fischhoff (1975, JEP: Human Perception and Performance 1(3), 288-299).
+// The caps (200 journal lines, 100 closed trades) are `paperStore.ts` MAX_JOURNAL and MAX_HISTORY. No practice tour exists for writing a
+// note ("practice tour pending: practice-journal-note"), so no button is offered.
+const lessonWhyJournal: Lesson = {
+  id: 'lesson-why-journal',
+  number: 79,
+  title: 'What memory forgets',
+  stage: 'Learn from your own trades',
+  minutes: 9,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'I’m up this month',
+      art: 'twelveTrades',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: '“I’m up this month,” says Zoe. “That SunCoin trade made 96.00.” Her notes list 12 trades, with made-up results after fees. Her feeling says she is ahead. The list has 12 lines. Who is right, her memory or the list? Let’s find out.',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekWhyJournal',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'Why a record can beat a memory',
+        'What your notes and the app already hold',
+        'Read it back, change one thing',
+        'Why twelve trades are a small sample',
+      ],
+    },
+    {
+      title: 'Math: what she forgot',
+      art: 'twelveTrades',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Zoe’s 12 SunCoin results, made up, after fees. Three wins: +96.00, +18.50, +22.00. Nine losses: −21.00, −14.50, −18.00, −12.00, −25.50, −16.00, −19.50, −13.00, −20.50. Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Wins added', sum: '96.00 + 18.50 + 22.00 = 136.50' },
+          { label: 'First five losses', sum: '21.00 + 14.50 + 18.00 + 12.00 + 25.50 = 91.00' },
+          { label: 'Last four losses', sum: '16.00 + 19.50 + 13.00 + 20.50 = 69.00' },
+          { label: 'All losses', sum: '91.00 + 69.00 = 160.00' },
+          { label: 'Net', sum: '136.50 − 160.00 = −23.50' },
+        ],
+        answer:
+          'Three wins and nine losses leave Zoe **23.50** down. The 96.00 win is the one she remembers. The list says what the month was.',
+      },
+    },
+    {
+      title: 'Pick the sum',
+      quiz: {
+        context: 'Made-up SunCoin results, after fees.',
+        question:
+          'Sam writes his eight results: +40.00, −12.00, −15.00, +18.00, −14.00, −10.00, +16.00, −13.00. What is his net after eight trades?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        options: ['+74.00', '+10.00', '−64.00', '+138.00'],
+        correct: 1,
+        explain:
+          'Add the wins (40.00 + 18.00 + 16.00 = 74.00) and the losses (12.00 + 15.00 + 14.00 + 10.00 + 13.00 = 64.00), then take one from the other: 74.00 − 64.00 = +10.00. +74.00 counts only the wins, −64.00 only the losses, and +138.00 adds every size as if all were gains. The list gives one number, and you do not have to guess it.',
+      },
+    },
+    {
+      title: 'A feeling is not a sum',
+      art: 'memoryScale',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A month can feel like its loudest trade. That is [[selective memory|selective-memory]]: some trades stay in mind and others fade. In one survey, people who held funds (shared pots of money) recalled their returns as better than their records showed (Goetzmann and Peles, 1997). One study, not a law, and it does not say why. But Zoe’s list shows the cheap cure: add up every line.',
+    },
+    {
+      title: 'Write it at the time',
+      art: 'lineAtTheTime',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'From Lesson 15: [[hindsight]] makes an ending feel obvious. In 1975 experiments, people told how an event ended judged it more likely than people who were not told (Fischhoff). So write your reason before the click and a line right after the close, while you remember not knowing. From Lesson 28, a line you wrote can be edited: fix a typo, never the reasons once you have seen the result.',
+    },
+    {
+      title: 'Memory or record?',
+      quiz: {
+        format: 'match',
+        question:
+          'Some things you say are memories (a feeling, a story); some are records (a count, a written line). Match each to its kind.',
+        presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+        pairs: [
+          { term: '“It feels like a good month”', meaning: 'A feeling' },
+          { term: '“It only fell because of that headline”', meaning: 'A story' },
+          { term: '“9 of 12 closed at a loss”', meaning: 'A count' },
+          { term: '“Bought at 8.60, stop planned at 8.40”', meaning: 'A written line' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A feeling and a story come from memory and can drift: one says how it felt, the other says why it happened. A count and a written line can be checked against the list. “Good” cannot be added up; 9 of 12 can. (The prices are made-up SunCoin ones.)',
+      },
+    },
+    {
+      title: 'What a record can show',
+      art: 'journalMap',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Besides the result, a list can show how many trades you took, in which hours and in which coins. Balance History shows the balance before and after each close. Closed P&L shows each perpetual close with its exit price. The Journal tab holds the app’s lines and yours. The app counts nothing per day or hour, so read that off the list. It keeps your newest 200 journal lines and 100 closed trades.',
+    },
+    {
+      title: 'Where is it?',
+      quiz: {
+        format: 'match',
+        question: 'Where does each thing live? Match them.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        pairs: [
+          { term: 'The balance before and after a close', meaning: 'Balance History' },
+          { term: 'Your reason for the trade', meaning: 'A line you type in the Journal' },
+          { term: 'The exit price of a perpetual close', meaning: 'Closed P&L' },
+          {
+            term: 'The line the app adds when an order fills',
+            meaning: 'A line the app adds in the Journal',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The app records what happened: balances, fills, closes, the P&L. It writes its own lines in the Journal (Lesson 28), but it cannot know why you clicked: only you can write that.',
+      },
+    },
+    {
+      title: 'Read it back',
+      art: 'loopFour',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      text: 'A [[feedback loop|feedback-loop]] has four steps: trade and write it down, read the last lines, pick one thing to change, trade again with that one change. A journal never read back is a diary.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a fuel log in a car: one fill-up tells you little, a page shows how much fuel it uses. It stops matching here: a car does not change when you read its log. You do.',
+      },
+    },
+    {
+      title: 'Order the loop',
+      quiz: {
+        format: 'order',
+        question: 'Put the loop in order, first to last.',
+        presenter: { who: 'tick', mood: 'calm', pose: 'stand' },
+        steps: [
+          'Trade and write it down',
+          'Read the last lines',
+          'Pick one thing to change',
+          'Trade again with that one change',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Writing comes first, because the line must exist. Reading comes before changing, so you change what the lines show, not what you feel. One change at a time shows which change did what. Then you trade again, and the loop starts over.',
+      },
+    },
+    {
+      title: 'Twelve is a small number',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'From Lesson 28: a few trades prove little. Twelve trades show the arithmetic of a month. They do not say who you are as a trader, or what next month will do. Practice results are not real results either (Lesson 81). Lesson 82 counts how many trades are enough to say more.',
+    },
+    {
+      title: 'Pick three: a journal is for',
+      quiz: {
+        format: 'pick',
+        question: 'What is a journal for? Pick three.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        tiles: [
+          { label: 'Seeing what you actually did', icon: 'eye', right: true },
+          { label: 'Proving you were right', icon: 'certificate', right: false },
+          { label: 'Finding what repeats', icon: 'repeat', right: true },
+          { label: 'Predicting next week’s price', icon: 'calendar', right: false },
+          { label: 'Checking your memory against a list', icon: 'note', right: true },
+          { label: 'Showing off a streak', icon: 'lightning', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A journal shows what you did, what repeats and where memory and list disagree. It cannot predict the price, and a journal kept to prove you were right will only record the wins.',
+      },
+    },
+    {
+      title: 'A line a day',
+      presenter: { who: 'tick', mood: 'smile', pose: 'wave' },
+      text: 'Start small: one sentence per trade, what you did, not how much you made (Lesson 28’s words). A note on seven different days earns the “A week of notes” badge. These are practice trades with no money at stake; real trades feel different. If trading or money is weighing on you, talk to someone you trust or a local money-advice service.',
+    },
+  ],
+  // Your call, after the pick
+  momentAfter: 12,
+  moment: {
+    context:
+      'Zoe is sure she is up this month and wants to skip the list. Another SunCoin trade looks good today.',
+    question: 'What does she do?',
+    presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+    options: [
+      'Trust the feeling and take the new trade',
+      'Stop trading for good',
+      'Add up her 12 lines before deciding',
+      'Double her size to catch up',
+    ],
+    correct: 2,
+    explain:
+      'The list takes a few minutes and settles it with a number. Trusting the feeling is guessing, doubling the size to win it back is chasing a loss with a bigger bet, and quitting throws the records away. Count first, then decide.',
+  },
+  checks: [],
+  notePrompt:
+    'Write one line about the next trade you take, before you click: what you will do and why. No trade yet? Write it for a made-up one.',
+  canDo: [
+    { text: 'check a feeling about a month against the list of results' },
+    { text: 'say what to write at the time, and what a line may and may not change' },
+    { text: 'say what the app holds and what only you can write' },
+    { text: 'run the loop: write, read back, change one thing, trade again' },
+    { text: 'say why twelve trades are a small sample' },
+  ],
+  recap: {
+    title: 'What memory forgets',
+    points: [
+      { text: 'A feeling about a month can disagree with the list, so add it up.' },
+      { text: 'Write at the time and read it back later.' },
+      { text: 'The app holds the results; you write the reasons.' },
+      { text: 'Twelve trades are a small sample.' },
+    ],
+    highlight: {
+      text: 'You can now check a feeling against a list. Next up: Lesson 80, “What to write down”.',
+    },
+  },
+  access: FREE,
+};
+
+// Fact-checked text note 306 (outline notes 281), with the reconciliation edits of note 349 (card 11 ends on "Practice results differ
+// from real ones (Lesson 81)" and loses the help sentence; card 14 starts "From Lesson 79"). Every figure is made up (SunCoin), so no Bybit
+// price or licence is involved. The sums use the engine's spot rule (`engine/spot.ts`): the 0.1% buy fee comes off the coins received,
+// the 0.1% sell fee off the proceeds, so a trade in at 8.20 and sold by hand at 8.06 reads −15.61 after fees. The app's lines are the
+// spot ones ("Spot sell SunCoin @ $… (qty: …)", "Stop-Loss order placed — Sell SunCoin @ $…"). Settings, Data & Privacy, Export My Data
+// (`SettingsModal.tsx`). No practice tour exists for writing a line ("practice tour pending: practice-journal-note"): no button.
+const lessonWhatToWrite: Lesson = {
+  id: 'lesson-what-to-write',
+  number: 80,
+  title: 'What to write down',
+  stage: 'Learn from your own trades',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'The line that says nothing',
+      art: 'entryCard',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Zoe closed a made-up SunCoin trade at a loss. She wrote two lines about it, shown side by side. Line A says what happened. Line B says what happened and why. Next month she wants to find out what went wrong, and what to change. Which line can she learn from?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekWhatToWrite',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      preview: [
+        'What a good journal line holds',
+        'What the app writes and what only you can',
+        'Five yes-or-no questions after every close',
+        'A tag you can count, and a copy to keep',
+      ],
+    },
+    {
+      title: 'The parts of a line',
+      art: 'entryCard',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Line B is the one she can learn from: it holds these parts. When, and which coin. Why you went in. The stop and the target. The size, from the loss you accept (Lesson 17). Why you came out. The result after fees. One word for how it felt. Was the plan kept? The entry, stop, target and size are Lesson 28’s plan; the rest is the after. It takes about thirty seconds.',
+    },
+    {
+      title: 'Order: one trade, one line',
+      quiz: {
+        format: 'order',
+        question:
+          'Zoe writes about one trade from start to finish. Drag the five steps into the order she does them.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        steps: [
+          'The plan, before the order',
+          'Any change while the trade is open',
+          'How it ended, why, and the result after fees',
+          'One word for the feeling, and the plan check',
+          'A week later: read the line back with the others (Lesson 28)',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The plan comes first, before the click (Lesson 28), so it says what she meant. A change while the trade is open comes next, with its reason. Once it has closed she writes how it ended and the result after fees, then the feeling and the plan check, when she can compare. The weekly read comes last, because it needs several lines. Written in this order, the line is not bent by how it ended (hindsight, Lesson 15).',
+      },
+    },
+    {
+      title: 'What the app writes for you',
+      art: 'appVsYou',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'The app writes some lines itself: fills, stops and targets you place or move, and closes, with a P&L pill that shows the trade’s result after fees. You cannot edit those lines (Lesson 28). The app never writes your reason, your feeling or your plan check. Those are yours. A line you wrote can be edited, so fix a typo, never the reasons after you see the result.',
+    },
+    {
+      title: 'Match: whose line is it?',
+      quiz: {
+        format: 'match',
+        question: 'Each line in a Journal came from somewhere. Match each line to its source.',
+        presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+        pairs: [
+          {
+            term: 'Spot sell SunCoin @ $… (qty: …), with a P&L pill',
+            meaning: 'The app, when a trade closes',
+          },
+          {
+            term: 'Stop-Loss order placed — Sell SunCoin @ $…',
+            meaning: 'The app, when you set a stop',
+          },
+          {
+            term: 'Bought because the hourly closed over the ceiling',
+            meaning: 'Only you: the reason',
+          },
+          { term: 'Felt rushed, skipped my check', meaning: 'Only you: the feeling' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The app records what happened to your orders: a fill, a stop or target set or moved, a close and its result. It cannot know why you acted or how you felt. Those two lines only you can write, and they are the ones you will want when you read the journal back.',
+      },
+    },
+    {
+      title: 'Five answers after the close',
+      art: 'planCheck',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 28: after a close you compare your line with what happened: entry, stop and size. A [[plan check|plan-check]] adds target and exit, and gives each of the five a yes or a no. Entry: bought where I wrote? Stop: placed where I wrote? Size: the one my plan gave? Target: kept as I wrote it? Exit: ended the way the plan said? Your plan comes before the click; the plan check comes after the close.',
+    },
+    {
+      title: 'Read the five answers',
+      quiz: {
+        context:
+          'Zoe’s next SunCoin line: entry 8.20, stop 8.00, target 8.60, 100 coins. Entry yes, stop yes, size yes. Target no: she moved it to 8.30 after buying. Exit no: she sold by hand at 8.28 on a worry. It closed with a gain of 6.34 after fees.',
+        question: 'What does the line say?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'She is a bad trader, because three yeses do not count',
+          'It was a good trade, because it made money',
+          'Two parts of the plan broke, whatever the gain',
+          'There is nothing to learn, because a gain is a gain',
+        ],
+        correct: 2,
+        explain:
+          'Three of five answers are yes and two are no: the target and the exit. The gain says what the price did that day. The five answers say what Zoe did. Lesson 28 scored the plan first and the result second. This is no verdict on her: the next lines will show whether the same two answers turn up again.',
+      },
+    },
+    {
+      title: 'Tags: a word you can count',
+      art: 'tagStrip',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A [[journal tag|journal-tag]] is one short word at the end of a line, so you can count lines later. Useful kinds: the coin, the setup (such as break or bounce), the hour, or a habit, such as chased. Use the same word every time. The app has no tag field: a tag is just a word in your line. The Journal shows your device’s clock: write the hour you see, and your offset from UTC (Lesson 19) once.',
+    },
+    {
+      title: 'Pick three: worth a tag',
+      quiz: {
+        format: 'pick',
+        question: 'Zoe wants to count her lines later. Which three are worth a tag? Pick three.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'point' },
+        tiles: [
+          { label: 'The coin', icon: 'coins', right: true },
+          { label: 'The setup, such as a break or a bounce', icon: 'road', right: true },
+          { label: 'The hour you traded', icon: 'calendar', right: true },
+          { label: 'The price I hoped for', icon: 'image', right: false },
+          { label: 'The exact second I clicked', icon: 'lightning', right: false },
+          { label: 'How big the gain was', icon: 'cloud', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A tag helps when many lines can share it. The coin, the setup and the hour all repeat, so you can count them later and see what repeats. No two lines share an exact second, a hoped-for price is a wish, and the size of the gain is known only after the close.',
+      },
+    },
+    {
+      title: 'One word for the feeling',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Give each line one word for the feeling: calm, rushed, bored, sure. Lesson 18 named the crowd’s fear and greed; here you see your own. The app has no mood field, so the word goes in your line. Practice results differ from real ones (Lesson 81).',
+    },
+    {
+      title: 'Half a journal',
+      art: 'halfJournal',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A journal with only the wins, or only the numbers, shows half the story. The loss and the skipped stop are where the lesson is, and a line for a loss takes the same thirty seconds. Keep one place, not three: a notebook, a spreadsheet or the Journal tab. Pick the one you will really keep.',
+    },
+    {
+      title: 'Which line can you learn from?',
+      quiz: {
+        context: 'Four lines on the same made-up SunCoin trade.',
+        question: 'Which one can Zoe learn from next month?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          '“+38.22. Nice one! Best trade of my month, and I knew the coin would bounce there. I will do the same again next week, for sure.”',
+          '“Bounce off 8.45, 14:00 UTC. In 8.50, stop 8.30, 100 coins. Target hit: +38.22 after fees. Calm. Five yes.”',
+          '“Great trade. I knew it would work from the first minute, and I told all my friends I would win, and I did.”',
+          '“Lost again. I should have known better. Never again. I am so stupid.”',
+        ],
+        correct: 1,
+        explain:
+          'The second line holds the reason, the plan, the size, the result, the feeling and the plan check, so she can compare it with other lines and count tags. The others hold only a result, a verdict or a feeling. “I knew it would work” is what hindsight (Lesson 15) says after a win. A gain is not a reason to write less.',
+      },
+    },
+    {
+      title: 'Keep a copy',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 79: the Journal shows your newest 200 lines and the app your newest 100 closed trades. To count them, copy them out. In Settings, under Data & Privacy, Export My Data downloads one JSON file with the journal and closed trades you see in the app. The file is plain text, made on this device; the app sends it nowhere. It also holds your profile details, so keep it private. A notebook works too.',
+    },
+    {
+      title: 'Mark the chart too',
+      art: 'markedChart',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'A line can have a picture. Drawings stay on this device, saved for each coin. Before you click, draw a horizontal line at your entry and one at your stop. The chart has no screenshot button; your own device’s screenshot tool works. A line drawn before the click shows the levels you planned, not the ones you remember now.',
+    },
+  ],
+  // Your call, after the last card
+  momentAfter: 14,
+  moment: {
+    context:
+      'Zoe bought SunCoin at 8.40 with a stop planned at 8.20 and 100 coins, so the loss she accepts is 20.00 before fees. Then she took the stop off and sold by hand at 8.10, a result of −31.62 after fees. She feels silly. She wonders what to put in her journal.',
+    question: 'What does she do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Leave the trade out, because one bad trade changes nothing in the end',
+      'Write only the number, −31.62, and nothing else about what she did',
+      'Write it in full, with the removed stop and a feeling word',
+      'Write it, then fix the reasons later so the line looks better',
+    ],
+    correct: 2,
+    explain:
+      'The removed stop is the lesson in this trade: with it, she would have lost about 21.64 after fees (the 20.00 she accepts, plus fees); without it she lost 31.62. A full line costs thirty seconds, and it shows next month whether stops go missing again. Leaving the trade out, or writing only the number, hides what to change. Rewriting the reasons later bends the record (hindsight, Lesson 15). One word for the feeling is enough: none is wrong.',
+  },
+  checks: [],
+  notePrompt: 'In one word, how did my last trade feel?',
+  canDo: [
+    { text: 'say which parts a journal line needs' },
+    { text: 'tell the lines the app writes from the ones only you can write' },
+    { text: 'answer the five plan-check questions after a close' },
+    { text: 'use the same tag words every time, and keep a copy' },
+    {
+      text: 'take a closed trade (or a made-up one) and write its line, with all five answers, in the Journal tab',
+    },
+  ],
+  recap: {
+    title: 'What to write down',
+    points: [
+      {
+        text: 'Write the reason, stop, size, result, one word for the feeling and whether you kept the plan.',
+      },
+      { text: 'The app writes fills and closes; only you write why.' },
+      { text: 'After every close, answer five yes-or-no questions.' },
+      { text: 'Use the same tag words every time, and keep a copy.' },
+    ],
+    highlight: {
+      text: 'You can now write a line you can learn from. Next up: Lesson 81, “Your numbers”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 81 — Your numbers (chapter 23, 2026-12-22) ───
+// Fact-checked text note 307 (outline notes 281), with the reconciliation edits of note 349 (card 12 retitled "How often you must win";
+// card 15 says "Fees come on every trade (Lesson 26)", "Practice trading is also called paper trading" and "Lesson 91 lists what practice
+// leaves out"). Every figure is made up (SunCoin, Lena, Zoe, Sam): no Bybit price or licence is involved. The Win Rate box
+// (`winRateFrom`, `lib/funding.ts`) counts the kept balance log, whose close P&L on a perpetual is after the closing fee only; Closed P&L
+// (perpetual only, newest 100) is after both fees and funding; Balance History (spot too, newest 200). The app has no expectancy or R view.
+// No practice tour exists for reading closes ("practice tour pending: practice-read-closes"): no button.
+const lessonYourNumbers: Lesson = {
+  id: 'lesson-your-numbers',
+  number: 81,
+  title: 'Your numbers',
+  stage: 'Learn from your own trades',
+  minutes: 12,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Three in four, still down',
+      art: 'threeInFour',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Lena trades on her practice account and wins three trades out of every four. She adds up her balance and finds it lower than when she started. She checks the sums twice, and they are right. Can a trader who wins most of her trades still be losing money?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekYourNumbers',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'How often you win, and what that leaves out',
+        'Measuring a result in R, the loss you planned',
+        'The average per trade, and what an edge needs',
+        'Why paper numbers do not carry over one to one',
+      ],
+    },
+    {
+      title: 'How often you win',
+      art: 'twentyTrades',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Zoe closes 20 SunCoin trades, made up, results after fees. The Win Rate box counts a close as a win when its Realized P&L in Balance History is above zero. Divide the wins by all the closed trades and you have the [[win rate|win-rate]]: 8 wins in 20 is 8 ÷ 20 = 40%. It shows whole percent over the last 200 balance events, and says how often you win, not how much.',
+    },
+    {
+      title: 'Math: win rate and sizes',
+      art: 'twentyTrades',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Zoe’s 20 results are in the picture: 8 wins add up to 367.00 and 12 losses to 273.00. Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Win rate', sum: '8 ÷ 20 = 0.40' },
+          { label: 'Average win', sum: '367.00 ÷ 8 = 45.875' },
+          { label: 'Average loss', sum: '273.00 ÷ 12 = 22.75' },
+        ],
+        answer:
+          'Zoe wins **40** trades in 100. A win averages **45.88**, a loss **22.75**. Her wins are bigger than her losses; the next cards ask whether that is enough.',
+      },
+    },
+    {
+      title: 'A high win rate can still lose',
+      art: 'winRateTrap',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Back to Lena. She has 8 closed trades. She won 6, each +12.00: 6 × 12.00 = 72.00. She lost 2, each −45.00: 2 × 45.00 = 90.00. That is 75 wins in 100, and the account is 72.00 − 90.00 = 18.00 down. Her small wins were wiped out by two big losses. Eight trades are far too few to say anything about Lena; they only show the arithmetic.',
+    },
+    {
+      title: 'Pick the account',
+      quiz: {
+        question:
+          'Account A won 6 of 8 trades (75%) and is 18.00 down. Account B won 8 of 20 (40%) and is 94.00 up. Which one made money?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'Account A, because it wins more often',
+          'Account B, whose wins paid for its losses',
+          'Both did the same, because both win sometimes',
+          'Neither, because 40% is too low to count',
+        ],
+        correct: 1,
+        explain:
+          'B ended 94.00 up and A ended 18.00 down. How often you win does not decide the result; the sizes of the wins and losses do. A’s two losses of 45.00 beat its six wins of 12.00. B’s wins averaged 45.88 against losses of 22.75, so 40% was enough.',
+      },
+    },
+    {
+      title: 'Size the result in R',
+      art: 'rLadder',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Money results are hard to compare when your size changes. So measure each result in R, the loss you planned (Lesson 17): the [[R multiple|r-multiple]]. Zoe plans to lose 25.00 a trade. A 38.00 win is 38.00 ÷ 25.00 = 1.52R. A stop that fills as planned is about −1R.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a ruler made from your planned loss. Where it stops matching: a ruler never changes, but your planned loss may change as your account grows.',
+      },
+    },
+    {
+      title: 'Math: three trades in R',
+      art: 'rLadder',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Zoe plans to lose 25.00 a trade. Three results, after fees: a win of 38.00, a stop that filled as planned at −25.00, and a loss of 37.50, past the plan because a woken stop can fill below its price (Lesson 21). Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'A win', sum: '38.00 ÷ 25.00 = 1.52' },
+          { label: 'A planned loss', sum: '−25.00 ÷ 25.00 = −1.00' },
+          { label: 'A loss past the plan', sum: '−37.50 ÷ 25.00 = −1.50' },
+        ],
+        answer:
+          'The three results are **+1.52R**, **−1.00R** and **−1.50R**. A result of −1.50R is a prompt to look at why the exit went past the plan.',
+      },
+    },
+    {
+      title: 'Match: result to R',
+      quiz: {
+        format: 'match',
+        question:
+          'Zoe plans to lose 25.00 a trade. Match each result, after fees, to its size in R.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        pairs: [
+          { term: '+62.50', meaning: '+2.50R' },
+          { term: '−10.00', meaning: '−0.40R' },
+          { term: '+12.50', meaning: '+0.50R' },
+          { term: '−31.25', meaning: '−1.25R' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Divide each result by the planned loss, 25.00: 62.50 ÷ 25.00 = 2.50, −10.00 ÷ 25.00 = −0.40, 12.50 ÷ 25.00 = 0.50 and −31.25 ÷ 25.00 = −1.25. A loss under 1R, such as −0.40R, often means an exit before the stop. A loss past 1R means the loss was bigger than planned.',
+      },
+    },
+    {
+      title: 'The average per trade',
+      art: 'expectancyBars',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'What is the average result of one trade? That is the [[expectancy|expectancy]], despite the name not a forecast. Take the share of wins times the average win, then subtract the share of losses times the average loss. It equals the net result divided by the number of trades. A positive number on a list means that list paid. It does not mean the next trades will.',
+    },
+    {
+      title: 'Math: expectancy',
+      art: 'expectancyBars',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Zoe’s 20 trades again: 40% wins, 60% losses, an average win of 45.875 and an average loss of 22.75. Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Win side', sum: '0.40 × 45.875 = 18.35' },
+          { label: 'Loss side', sum: '0.60 × 22.75 = 13.65' },
+          { label: 'Expectancy', sum: '18.35 − 13.65 = 4.70' },
+          { label: 'Check by net', sum: '94.00 ÷ 20 = 4.70' },
+          { label: 'In R', sum: '4.70 ÷ 25.00 = 0.188' },
+        ],
+        answer: 'Zoe’s average trade paid **4.70**, about **0.19R**, on these 20 trades.',
+      },
+    },
+    {
+      title: 'How often you must win',
+      art: 'expectancyBars',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 22: a plan with smaller wins must win more often to break even. Zoe’s average loss is 22.75 and her average win 45.88. Break even is where wins share × 45.88 = losses share × 22.75, so the wins share is 22.75 ÷ (45.88 + 22.75) = 22.75 ÷ 68.63 ≈ 0.33, or 33 wins in 100. She won 40. That gap, 7 in 100, is where her profit came from.',
+    },
+    {
+      title: 'Read a list',
+      quiz: {
+        question:
+          'A list of 20 trades shows 40% wins, an average win of 45.88 and an average loss of 22.75, so about 4.70 a trade. What does that tell you?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'It will keep earning 4.70 on every trade from now on',
+          'Luck is ruled out',
+          'On these 20, the average trade paid 4.70',
+          'A 40% win rate is too low to count',
+        ],
+        correct: 2,
+        explain:
+          'It describes what happened over these 20 trades. Twenty is a short list, so the next 20 could be better or worse, and Lesson 82 counts how short. Luck is not ruled out. And 40% is not too low: with wins bigger than losses it was above the 33 in 100 needed.',
+      },
+    },
+    {
+      title: 'Edge, said carefully',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'An [[edge|edge]] is an average result per trade above zero that keeps holding over many trades, after costs. Twenty trades cannot show that: Zoe’s 4.70 could be luck, and Lesson 82 counts how many trades it takes. A small lean in your favour that fades as you collect more trades was never an edge.',
+    },
+    {
+      title: 'Paper is not the real thing',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lessons 13 and 14: practice fills a market order in full at the best bid or ask, with no depth and no partial fills. Fees come on every trade (Lesson 26). A real exchange may fill and charge differently, and real money feels different. Practice trading is also called paper trading. Paper results do not carry over one to one. Later lessons list what practice leaves out. A real-money step is a separate decision, under your own country’s rules.',
+    },
+    {
+      title: 'Pick three: say it carefully',
+      quiz: {
+        format: 'pick',
+        question:
+          'Zoe reads her 20 trades back. Which three sentences are fair to write in her journal? Pick three.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        tiles: [
+          { label: 'On these 20 trades, my average was positive', icon: 'note', right: true },
+          { label: 'This proves I have an edge', icon: 'lightning', right: false },
+          { label: 'A high win rate can still lose money', icon: 'coins', right: true },
+          { label: 'I will make 4.70 a trade from now on', icon: 'eye', right: false },
+          { label: 'My average could be luck', icon: 'calm', right: true },
+          { label: 'Paper profit means real profit', icon: 'pin', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The three fair ones say what the list shows: the average on these 20, that win rate alone does not decide the result, and that a short list can mislead. The others claim too much: a proof from 20 trades, a promise about the future, and a link from paper to real money that the last card said does not hold one to one.',
+      },
+    },
+    {
+      title: 'Count your own',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'To copy your closes, open Balance History: it lists every change, spot or perpetual (last 200). On USDT Perpetual, Closed P&L lists each close (last 100) after more costs, so its numbers can differ. The app has no expectancy or R: work them out as on the math cards.',
+    },
+  ],
+  // Your call, after the pick
+  momentAfter: 15,
+  moment: {
+    context:
+      'Sam shows Zoe his practice account: 7 wins in 10 trades, a 70% win rate. He says she should copy his rules. She does not know his average win, his average loss or whether the account is up.',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+    options: [
+      'Copy his rules, because 70% is high',
+      'Ask for his average win, loss and trade count',
+      'Decide his rules are bad, without looking at his numbers',
+    ],
+    correct: 1,
+    explain:
+      'A win rate alone does not say whether his account is up: Lena’s 75% was 18.00 down. Ten trades is also few (Lesson 28: a few prove little). With the three numbers Zoe can work out his average per trade, and still treat it as a short list. Copying is a choice made without them. Calling his rules bad without his numbers is the same guess in the other direction.',
+  },
+  checks: [],
+  notePrompt: 'What are my win rate, average win and average loss, and how many trades is that?',
+  canDo: [
+    { text: 'work out a win rate, and say what it leaves out' },
+    { text: 'measure a result in R, the loss you planned' },
+    { text: 'work out the average per trade from a list' },
+    { text: 'say why 20 trades cannot show an edge, and why paper does not carry over one to one' },
+    {
+      text: 'from your own Balance History (or Closed P&L on a perpetual), list your last closes (made-up ones if you have none), then write your win rate, average win and average loss, and how many trades you counted',
+    },
+  ],
+  recap: {
+    title: 'Your numbers',
+    points: [
+      { text: 'Win rate says how often you win, not how much.' },
+      { text: 'R measures each trade in units of the loss you planned.' },
+      { text: 'Expectancy is the average per trade: 4.70 on these 20.' },
+      { text: 'Twenty trades cannot show an edge, and paper does not carry over one to one.' },
+    ],
+    highlight: {
+      text: 'You can now read a list of closed trades as numbers. Next up: Lesson 82, “Pattern or luck?”',
+    },
+  },
+  access: FREE,
+};
+
+const lessonPatternOrLuck: Lesson = {
+  id: 'lesson-pattern-or-luck',
+  number: 82,
+  title: 'Pattern or luck?',
+  stage: 'Learn from your own trades',
+  minutes: 12,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Twelve wins in twenty',
+      art: 'luckBars',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Max picks buy or sell for each practice trade by flipping a coin. After 20 trades he has won 12 and says he has found a skill. A coin has no skill. So is 12 wins in 20 a lot, or just what a coin does? Hold the question. This lesson counts how often luck alone looks like skill, and what to do when your own notes show a pattern.',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekPatternLuck',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'How often luck alone looks like skill',
+        'How many trades before a rate means something',
+        'Why streaks and falls are normal',
+        'Change one thing, then count again',
+      ],
+    },
+    {
+      title: 'What luck alone does',
+      art: 'luckBars',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Picture each trade as a fair coin flip, win or lose, half and half. That is a model, not the market: real trades can lean one way, or depend on each other. Even so, a fair flipper gets 12 or more wins in 20 trades about 1 time in 4 (25.2%). Getting 60 or more in 100 is rarer: 2.8%. A short list can look like skill, or like failure, by luck alone.',
+    },
+    {
+      title: 'Pick the chance',
+      quiz: {
+        question: 'A fair 50% flipper trades 20 times. How often does he win 12 or more?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'Almost never',
+          'About 1 time in 4',
+          'About 1 time in 100',
+          'Only if he has some skill',
+        ],
+        correct: 1,
+        explain:
+          'Counting every possible list of 20 flips, 12 or more wins turns up in 25.2% of them, about 1 in 4. So Max’s 12 wins is not rare, and a list of 20 cannot tell luck from modest skill. Skill may exist; this list is too short to say. Lesson 28 said a few trades prove little. Next we count how few.',
+      },
+    },
+    {
+      title: 'How wide is luck?',
+      art: 'luckBars',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: '[[Sample size|sample-size]] is how many trades you count from. If 100 fair flippers each made 20 trades, at least 95 would win 6 to 14 (30% to 70%). With 100 trades, 40 to 60; with 400, 180 to 220. It narrows as the list grows.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as tasting soup: one spoonful tells little, a bowl tells more. Where it stops matching: soup is stirred, but trades change with the market.',
+      },
+    },
+    {
+      title: 'Math: the range',
+      art: 'luckBars',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'For a fair flipper, 20 trades give 6 to 14 wins and 400 trades give 180 to 220 (at least 95 in 100 lists each). How wide is each range, as a share of the trades? Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Low, 20 trades', sum: '6 ÷ 20 = 0.30' },
+          { label: 'High, 20 trades', sum: '14 ÷ 20 = 0.70' },
+          { label: 'Width, 20 trades', sum: '0.70 − 0.30 = 0.40' },
+          { label: 'Low, 400 trades', sum: '180 ÷ 400 = 0.45' },
+          { label: 'High, 400 trades', sum: '220 ÷ 400 = 0.55' },
+          { label: 'Width, 400 trades', sum: '0.55 − 0.45 = 0.10' },
+        ],
+        answer:
+          'With 20 times the trades, luck’s range is **four times narrower**: 40 points wide against 10. Other lengths: 10 trades give 2 to 8 wins, 50 give 18 to 32, 100 give 40 to 60. To halve the range you need about four times the trades. Even 400 trades leave 10 points of luck.',
+      },
+    },
+    {
+      title: 'Turn it around',
+      art: 'trueRates',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A real win rate is what you would see over endless trades. A list can only point near it. So far we knew it was 50%; with your own list you do not. Counting backwards, 9 wins in 20 (45%) fits real rates from about 23% to 68%, which a list cannot rule out at the 95% level. 90 wins in 200, also 45%, narrows it to about 38% to 52%.',
+    },
+    {
+      title: 'Read a win rate',
+      quiz: {
+        question:
+          'Ana won 9 of her first 20 practice trades. What does that say about her true win rate?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'It is exactly 45%, because 9 of 20 is 45%',
+          'It is below 50%, so her plan is losing',
+          'It is above 40%, so her plan is working',
+          'It fits anything from about 23% to 68%',
+        ],
+        correct: 3,
+        explain:
+          '9 of 20 is 45% for this list, but the true rate behind it could sit well below or above that. A 95% range from exact counts runs from 23% to 68%, so below 50, above 50, below 40 and above 40 all still fit. More trades narrow it: 90 of 200 would give 38% to 52%.',
+      },
+    },
+    {
+      title: 'Streaks are normal',
+      art: 'lossRunBars',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'A [[losing streak|losing-streak]] is losses in a row. Flip a fair coin 100 times: five tails in a row show up somewhere about 8 times in 10 (81.0%), seven in a row about 3 times in 10 (31.8%). That holds if one trade does not change the next. At 40% wins, five in a row is 97.6%. A streak alone does not mean the plan broke. In Lesson 81’s 20 trades the longest losing streak was 2.',
+    },
+    {
+      title: 'Which streak is a warning?',
+      quiz: {
+        question:
+          'Sam’s plan wins about half its trades. In his next 100 trades he loses 5 in a row somewhere. What does he do first?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'Read the plan checks of those five trades',
+          'Change the whole plan today, to be safe',
+          'Double the size on the next trade to win it back',
+          'Stop trading for good, before it gets worse',
+        ],
+        correct: 0,
+        explain:
+          'Somewhere in a list of 100 trades, a streak of 5 losses is common (81 in 100 lists, if one trade does not change the next), so the streak alone says little. The plan checks (Lesson 80) show whether he kept his plan: one “no” names what broke. Doubling the size adds risk on top of a feeling; size comes from the loss you accept (Lesson 17). Stopping for good drops the records that would tell him more.',
+      },
+    },
+    {
+      title: 'The fall from the top',
+      art: 'peakAndLow',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A [[drawdown|drawdown]] is the fall from the highest account value so far to the next low. The app shows none, so copy the Balance After of each close (Balance History). Lesson 81’s 20 trades: peak 1,041.50, low 977.00, a fall of 64.50 (6.19%), the biggest in the list, though it ended 94.00 up.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as the drop from a hilltop to the next valley floor. Where it stops matching: your peak moves up as you win.',
+      },
+    },
+    {
+      title: 'Math: the fall',
+      art: 'peakAndLow',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Lesson 81’s 20 trades, on a made-up account of 1,000.00 that risks 25.00 (2.5%) a trade: more than Lesson 17’s often 1% to 2%, chosen for readable numbers, not a suggestion. After trade 4 it stood at 1,041.50, the highest point so far. After trade 9 it stood at 977.00, the next low. Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Fall', sum: '1,041.50 − 977.00 = 64.50' },
+          { label: 'Share of the peak', sum: '64.50 ÷ 1,041.50 ≈ 0.0619' },
+          { label: 'As a percent', sum: '0.0619 × 100 ≈ 6.19%' },
+          { label: 'Climb back', sum: '64.50 ÷ 977.00 ≈ 0.0660' },
+          { label: 'As a percent, again', sum: '0.0660 × 100 ≈ 6.60%' },
+        ],
+        answer:
+          'The fall was **6.19%** of the peak, yet the account ended 94.00 up. To return to the peak it needed a **6.60%** climb from the low, a little more than the fall, as in Lessons 15 and 17. This measures closed results only: a trade still open can fall further.',
+      },
+    },
+    {
+      title: 'Pick three: about drawdowns',
+      quiz: {
+        format: 'pick',
+        question: 'Which three statements about a drawdown are true? Pick three.',
+        presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+        tiles: [
+          { label: 'It is measured from the highest point so far', icon: 'pin', right: true },
+          { label: 'A bigger fall needs a bigger climb back', icon: 'repeat', right: true },
+          { label: 'A list that ends in profit can still contain one', icon: 'coins', right: true },
+          { label: 'It only counts losing trades', icon: 'moon', right: false },
+          { label: 'A stop makes one impossible', icon: 'safe', right: false },
+          { label: 'It is the same as the loss on one trade', icon: 'note', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A drawdown starts at the highest value the account has reached so far, so it can come from several losses in a row, and a list can end up and still hold one (the 6.19% above). A fall of 6.19% needs 6.60% to return (Lessons 15 and 17). It is not one trade’s loss, and a stop limits one loss but not a streak of them.',
+      },
+    },
+    {
+      title: 'A pattern in your tags',
+      art: 'tagTable',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 28: once a week, read your lines for what repeats. Zoe adds a [[journal tag|journal-tag]], “chased”, from Lesson 80, when she bought at market above her written price. In 24 trades: chased 6, lost 5; the other 18, lost 7. If the tag meant nothing, a gap this big, either way, shows 15.5 times in 100. Look at many tags and one will look odd by chance: a lead, not a result.',
+    },
+    {
+      title: 'More lines, same rates',
+      art: 'tagTable',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Say the same rates held over 120 trades: chased 30, lost 25; the other 90, lost 35. The rates are the same, 83% and 39%. Now luck alone would show a gap this big about 4 times in 100,000. The rates did not change; the list did. A gap shows a link, not the cause. Collect more lines: the next 30 trades is a start, still small. Weekly, read the lines; monthly, copy and count; then change one thing.',
+    },
+    {
+      title: 'Math: many tags',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Zoe tracks 10 tags that mean nothing, made up. Each has a 15.5 in 100 chance of showing a gap this big by luck, and one does not change another. Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'One tag, none odd', sum: '1 − 0.155 = 0.845' },
+          { label: 'Two tags', sum: '0.845 × 0.845 ≈ 0.714' },
+          { label: 'Four tags', sum: '0.714 × 0.714 ≈ 0.510' },
+          { label: 'Eight tags', sum: '0.510 × 0.510 ≈ 0.260' },
+          { label: 'Ten tags, none odd', sum: '0.260 × 0.714 ≈ 0.186' },
+          { label: 'At least one odd', sum: '1 − 0.186 = 0.814' },
+        ],
+        answer:
+          'About **81** times in 100, roughly 8 in 10, one of ten unrelated tags will look odd by luck. A lone odd tag is a lead to test, not a rule.',
+      },
+    },
+    {
+      title: 'Order the review',
+      quiz: {
+        format: 'order',
+        question: 'Put a review rhythm in the order a trader does it.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        steps: [
+          'After each close, write a line',
+          'Once a week, read the last lines for what repeats',
+          'Once a month, copy the numbers out, then count win rate, average win and loss',
+          'Pick one thing to change',
+          'Keep it for your next 30 trades, then count again',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Lesson 28’s habit comes first: a line after each close, the start of the loop of Lesson 79. The weekly read finds what repeats. The monthly count comes after you copy the numbers out, because the app keeps only the last 100 closed trades, 200 balance events and 200 journal lines. Then change one thing, so you can tell what moved. Thirty trades is still small, so count again before you trust it. Lesson 81 gave the numbers to count.',
+      },
+    },
+  ],
+  // Your call, after the two tables' math
+  momentAfter: 15,
+  moment: {
+    context:
+      'After 24 trades, Zoe’s “chased” lines show 5 lost of 6, against 7 of 18 for the rest. She knows 24 is a small list, and she has looked at several tags.',
+    question: 'What does she do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+    options: [
+      'Ban every trade like it for ever, since 5 of 6 lost',
+      'Keep the tag, enter only at her price for 30 trades, count again',
+      'Change her entry, stop, size and timeframe all at once to be sure',
+    ],
+    correct: 1,
+    explain:
+      'A gap this big shows up 15.5 times in 100 from luck alone, and looking at many tags makes one odd one likely (the math card). So it is a lead to test, not a rule to ban. Changing one thing lets her tell what moved the numbers; changing four hides it. For her next 30 trades she buys only at her written price, then compares them with the 24 before. Thirty trades is still a small list: for a fair flipper, 30 trades range from 10 to 20 wins.',
+  },
+  checks: [],
+  notePrompt:
+    'Count your tags: how many lines carry each, and how many of them lost. What are the numbers, and how many trades is that?',
+  canDo: [
+    {
+      text: 'say how many trades a rate needs before it means much, and why a short list misleads',
+    },
+    { text: 'measure a drawdown from a list of closed results' },
+    { text: 'count a tag, change one thing, and count again' },
+    {
+      text: 'in the Journal tab and Balance History, count how many lines carry each of your tags and how many of them lost, then write the numbers and the count',
+    },
+  ],
+  recap: {
+    title: 'Pattern or luck?',
+    points: [
+      { text: 'A short list can look like skill or failure by luck alone.' },
+      {
+        text: 'The range around a win rate narrows as the list grows: for a fair flip, 6 to 14 wins in 20, 180 to 220 in 400.',
+      },
+      {
+        text: 'Streaks and drawdowns are normal, and a fall needs a bigger rise to return.',
+      },
+      { text: 'Count your tags, change one thing, count again.' },
+    ],
+    highlight: {
+      text: 'You can now say how often luck alone looks like skill, why streaks and falls are normal, and how to test a pattern in your own tags. Next up: the checkpoint, “Checkpoint: learn from your own trades”.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -23089,6 +24133,10 @@ export const LESSONS: readonly Lesson[] = [
   lessonPublicLedger,
   lessonHolderCosts,
   lessonCoinProfit,
+  lessonWhyJournal,
+  lessonWhatToWrite,
+  lessonYourNumbers,
+  lessonPatternOrLuck,
 ];
 
 export function getLesson(id: LessonId): Lesson {

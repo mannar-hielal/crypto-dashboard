@@ -266,6 +266,21 @@ export const CONCEPT_IDS = [
   // Chapter 22, Lesson 78 (2026-12-22)
   'sopr',
   'tvl',
+  // Chapter 23, Lesson 79 (2026-12-22)
+  'selective-memory',
+  'feedback-loop',
+  // Chapter 23, Lesson 80 (2026-12-22)
+  'journal-tag',
+  'plan-check',
+  // Chapter 23, Lesson 81 (2026-12-22)
+  'win-rate',
+  'r-multiple',
+  'expectancy',
+  'edge',
+  // Chapter 23, Lesson 82 (2026-12-22)
+  'sample-size',
+  'losing-streak',
+  'drawdown',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -1651,6 +1666,90 @@ export const CONCEPTS: readonly Concept[] = [
     peek: 'TVL: the dollar value of the assets users have deposited in an app’s smart contracts, added up. A price fall lowers it, even if nobody leaves.',
     think:
       'the goods on a self-service shop’s shelves, priced in dollars: when prices drop the shelves are worth less, though nobody took anything.',
+    access: FREE,
+  },
+  // Chapter 23, Lesson 79 (2026-12-22)
+  {
+    id: 'selective-memory',
+    term: 'Selective memory',
+    peek: 'A month can feel like its loudest trade. The list of results often tells a different story.',
+    think:
+      'a holiday photo album: it keeps the sunny days and skips the queues. The list is the full camera roll.',
+    access: FREE,
+  },
+  {
+    id: 'feedback-loop',
+    term: 'Feedback loop',
+    peek: 'Trade, write it down, read it back, change one thing, trade again. Reading it back is the step that makes it a loop.',
+    think: 'a fuel log in a car: a page of fill-ups shows the car’s real thirst.',
+    access: FREE,
+  },
+  // Chapter 23, Lesson 80 (2026-12-22)
+  {
+    id: 'journal-tag',
+    term: 'Journal tag',
+    peek: 'One short word at the end of a journal line, the same word every time, so lines can be counted later: the coin, the reason, the hour.',
+    think: 'a label on a storage box: you can count the boxes by label without opening them.',
+    access: FREE,
+  },
+  {
+    id: 'plan-check',
+    term: 'Plan check',
+    peek: 'Five yes-or-no questions after a close: did I keep the entry, the stop, the size, the target and the exit as I wrote them?',
+    think: 'a teacher marking the method, not only the answer.',
+    access: FREE,
+  },
+  // Chapter 23, Lesson 81 (2026-12-22)
+  {
+    id: 'win-rate',
+    term: 'Win rate',
+    peek: 'The share of your closed trades that ended in a gain. Wins divided by all closed trades. It says how often you win, not how much.',
+    think: 'counting how many matches a team won, without looking at the scores.',
+    access: FREE,
+  },
+  {
+    id: 'r-multiple',
+    term: 'R multiple',
+    peek: 'A trade’s result divided by the loss you planned on it. A 38.00 win on a planned 25.00 loss is 1.52R; a stop hit as planned is about −1R.',
+    think: 'a ruler made from your planned loss.',
+    access: FREE,
+  },
+  {
+    id: 'expectancy',
+    term: 'Expectancy',
+    peek: 'The average result of one trade over a list: win share × average win, minus loss share × average loss. It equals the net result divided by the number of trades.',
+    think: 'the average mark over a school term, not one test.',
+    access: FREE,
+  },
+  {
+    id: 'edge',
+    term: 'Edge',
+    peek: 'An average result per trade above zero that keeps holding over many trades, after costs. A short list cannot show it.',
+    think:
+      'a coin that lands your way a little more than half the time, which only tens of thousands of throws can show.',
+    access: FREE,
+  },
+  // Chapter 23, Lesson 82 (2026-12-22)
+  {
+    id: 'sample-size',
+    term: 'Sample size',
+    peek: 'How many trades a number is counted from. The fewer, the wider the range that luck alone can give around a win rate.',
+    think: 'tasting soup: one spoonful tells little, a bowl tells more.',
+    access: FREE,
+  },
+  {
+    id: 'losing-streak',
+    term: 'Losing streak',
+    peek: 'Losses in a row. In a long enough list they are normal even for a plan that wins half its trades: a run of at least 5 turns up in 81 of 100 lists of 100 trades, if the trades are independent.',
+    think: 'a run of heads from a coin: it happens, and it does not mean the coin changed.',
+    access: FREE,
+  },
+  {
+    id: 'drawdown',
+    term: 'Drawdown',
+    peek: 'The fall from the highest account value so far to the next low, as a share of that peak. A list that ends up can still contain one.',
+    think:
+      'the drop from a hilltop to the next valley floor, measured from the highest point you stood on.',
     access: FREE,
   },
 ];

@@ -308,6 +308,19 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 23,
+    title: 'Learn from your own trades',
+    tone: 'green',
+    stops: [
+      { kind: 'lesson', title: 'What memory forgets' },
+      { kind: 'lesson', title: 'What to write down' },
+      { kind: 'lesson', title: 'Your numbers' },
+      { kind: 'lesson', title: 'Pattern or luck?' },
+      { kind: 'checkpoint', title: 'Checkpoint: learn from your own trades' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────
