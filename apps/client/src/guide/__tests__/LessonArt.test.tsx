@@ -405,6 +405,38 @@ const ARTS: LessonArtId[] = [
   'countBarsStack',
   'peekReadSetup',
   'readOrder',
+  'peekSupply',
+  'priceTags',
+  'threeCounts',
+  'supplyRules',
+  'newCoinsFlow',
+  'supplyCurve',
+  'burnRule',
+  'oldNumbers',
+  'capSizes',
+  'halfOut',
+  'peekUnlocks',
+  'unlockCalendar',
+  'vestingGrid',
+  'splitBar',
+  'arbSplit',
+  'unlockSize',
+  'unlockDay',
+  'unlockAfter',
+  'peekRealUse',
+  'usersBanner',
+  'usageBars',
+  'sixBlocks',
+  'addressVsPerson',
+  'storyOrCount',
+  'factSheet',
+  'peekBehindPrice',
+  'priceAndThing',
+  'chartVsFacts',
+  'behindQuestions',
+  'sourceLadder',
+  'canCannot',
+  'factNote',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -792,6 +824,38 @@ const TELLING: LessonArtId[] = [
   'countBarsStack',
   'peekReadSetup',
   'readOrder',
+  'peekSupply',
+  'priceTags',
+  'threeCounts',
+  'supplyRules',
+  'newCoinsFlow',
+  'supplyCurve',
+  'burnRule',
+  'oldNumbers',
+  'capSizes',
+  'halfOut',
+  'peekUnlocks',
+  'unlockCalendar',
+  'vestingGrid',
+  'splitBar',
+  'arbSplit',
+  'unlockSize',
+  'unlockDay',
+  'unlockAfter',
+  'peekRealUse',
+  'usersBanner',
+  'usageBars',
+  'sixBlocks',
+  'addressVsPerson',
+  'storyOrCount',
+  'factSheet',
+  'peekBehindPrice',
+  'priceAndThing',
+  'chartVsFacts',
+  'behindQuestions',
+  'sourceLadder',
+  'canCannot',
+  'factNote',
 ];
 
 describe('the guides', () => {
@@ -1037,6 +1101,10 @@ describe('LessonArt', () => {
       'peekDivergencePlaces',
       'peekConfluence',
       'peekReadSetup',
+      'peekBehindPrice',
+      'peekSupply',
+      'peekUnlocks',
+      'peekRealUse',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -1770,6 +1838,126 @@ describe('LessonArt', () => {
     expect(
       render(<LessonArt id="readOrder" />).container.querySelectorAll('rect[class*="panel"]')
     ).toHaveLength(9);
+    // Lesson 72: what the lesson covers, two coins with one chart, a chart beside a fact sheet, four questions, a ladder of sources, can and cannot, the note
+    expect(words('priceAndThing')).toMatch(
+      /BrightCoin.*PlumCoin.*team.*app.*plan.*a logo only.*both made up/
+    );
+    expect(words('chartVsFacts')).toMatch(
+      /the price’s past.*what it does.*how many exist.*who uses it.*the coin’s facts/
+    );
+    expect(words('behindQuestions')).toMatch(
+      /1.*What does.*it do\?.*2.*How many.*exist\?.*3.*When do locked.*coins open\?.*4.*Who really.*uses it\?/
+    );
+    expect(words('sourceLadder')).toMatch(
+      /docs, code, the chain.*a post repeating it.*a rumour.*start here.*read on: write the date/
+    );
+    expect(words('canCannot')).toMatch(
+      /a fact can say.*what the coin is.*what changes slowly.*a fact cannot say.*tomorrow’s price.*buy or sell/
+    );
+    expect(words('factNote')).toMatch(
+      /1\. the fact.*2\. the date you read it.*3\. where you read it.*and: what would change my mind/
+    );
+    // Three ticks in the fact sheet, two in the can box, two crosses in the cannot box
+    expect(
+      render(<LessonArt id="chartVsFacts" />).container.querySelectorAll('path[d^="M2"]')
+    ).toHaveLength(3);
+    expect(
+      render(<LessonArt id="behindQuestions" />).container.querySelectorAll(
+        'circle[class*="badge"]'
+      )
+    ).toHaveLength(4);
+    // Lesson 73: what the lesson covers, two price tags, three counts, five coins' rules, the ledger's pay, the schedule, a burn, old numbers, two sizes, a bar half out
+    expect(words('priceTags')).toMatch(
+      /bigger\?.*MintCoin.*1\.00 USDT.*bigger\?.*OakCoin.*100\.00 USDT.*\?.*both made up/
+    );
+    expect(words('threeCounts')).toMatch(
+      /max supply.*the most that can ever exist.*total supply.*made so far.*circulating supply.*out now/
+    );
+    expect(words('supplyRules')).toMatch(
+      /Bitcoin · its code.*halves every 210,000 blocks.*Avalanche · its FAQ.*720 million cap.*XRP · xrpl\.org.*100 billion at the start.*Ethereum · ethereum\.org.*no maximum stated on its page.*Dogecoin · its code.*10,000 new coins a block.*read 22 December 2026/
+    );
+    expect(words('newCoinsFlow')).toMatch(/ledger.*new coins.*fees.*keepers/);
+    expect(words('supplyCurve')).toMatch(
+      /new coins in each step, millions.*10\.5.*to 2012.*5\.25.*to 2016.*2\.625.*to 2020.*1\.3125.*to 2024.*next.*out in all, millions:.*10\.5, 15\.75, 18\.375, 19\.6875.*210,000 blocks, about four years/
+    );
+    expect(words('burnRule')).toMatch(/Ethereum: a base fee.*XRP, Avalanche: fees/);
+    expect(words('oldNumbers')).toMatch(
+      /Bitcoin’s reward a block.*6\.25 before 20 April 2024.*3\.125 since.*New ether a day.*the Merge, September 2022.*down about 88%.*read the date on every page/
+    );
+    expect(words('capSizes')).toMatch(
+      /MintCoin: 1\.00 × 5,000 million.*= 5,000 million.*OakCoin: 100\.00 × 20 million.*= 2,000 million.*Bitcoin at the 20 December close:.*about 934\.85 billion USDT.*made up/
+    );
+    expect(words('halfOut')).toMatch(
+      /SunCoin: 2\.00 USDT.*1,000 million will ever exist.*500 million.*out.*500 million.*not out yet/
+    );
+    // Lesson 74: what the lesson covers, a calendar, 36 months, a split, Arbitrum's split, a piece's size, two views of the closes
+    expect(words('unlockCalendar')).toMatch(
+      /100 million.*SunCoin unlock.*on Friday!.*no source.*SunCoin is made up/
+    );
+    expect(words('vestingGrid')).toMatch(
+      /year 1: 12 months, nothing opens.*year 2: month 13 is the first piece.*year 3: month 36 is the last piece.*one piece at each month’s end/
+    );
+    expect(words('splitBar')).toMatch(
+      /SunCoin: 1,000 million coins.*40%.*24%.*20%.*16%.*40% community · 24% team.*20% early backers · 16% project fund.*made up/
+    );
+    expect(words('arbSplit')).toMatch(
+      /DAO treasury 35\.28%.*team, contributors, advisors 26\.94%.*investors 17\.53%.*users \(airdrop\) 11\.62%.*Foundation 7\.5%.*DAOs \(airdrop\) 1\.13%.*read 22 Dec 2026.*striped: on a vesting lock.*not a coin you can trade here/
+    );
+    expect(words('unlockSize')).toMatch(
+      /500 million out.*\+ 100 million = 20% of 500 million.*4,000 million out.*\+ 100 million = 2\.5% of 4,000 million.*each long bar is the coins already out/
+    );
+    expect(words('unlockDay')).toMatch(
+      /16 Mar: first unlock starts.*1: 12 Mar close 2\.017.*2: 13 Mar close 2\.116.*3: 16 Mar close 1\.757.*spot daily closes, UTC.*not a coin you can trade here/
+    );
+    expect(words('unlockAfter')).toMatch(
+      /16 Mar: first unlock starts.*−10\.7%.*−7\.6%.*−1\.9%.*15 Mar: against the 13 Mar close.*18 and 25 Mar: against the 16 Mar close.*not a coin you can trade here/
+    );
+    // Lesson 75: what the lesson covers, a banner, three bars, six real blocks, addresses and people, a story beside a count, the fact sheet
+    expect(words('usersBanner')).toMatch(
+      /1,000,000 users!.*no date, link or source.*people\? phones\? payments\? clicks\?.*what was counted\?.*AppCoin is made up/
+    );
+    expect(words('usageBars')).toMatch(
+      /Transactions.*Fees paid.*Active.*addresses.*made-up heights/
+    );
+    expect(words('sixBlocks')).toMatch(
+      /4,434.*3,885.*3,074.*fewest.*8,262.*most.*4,401.*3,892.*blocks 981,087 to 981,092, 21 Dec 2026.*27,948 transactions · 0\.10558 BTC fees.*16:22 to 17:18 UTC.*mempool\.space.*counts include each miner’s payout/
+    );
+    expect(words('addressVsPerson')).toMatch(
+      /one person,.*many addresses.*one address,.*many people.*addresses are not people/
+    );
+    expect(words('storyOrCount')).toMatch(
+      /partnered with.*a big company.*a story.*source · date.*a count.*could a stranger redo it\?/
+    );
+    expect(words('factSheet')).toMatch(
+      /each line: a date and a source.*what it does.*coins out, and the most.*when locked coins open.*how it is used: one count.*what would change my mind/
+    );
+    // Six bars, the counts add up to the card's 27,948, and the bars say who is most and fewest
+    expect(
+      render(<LessonArt id="sixBlocks" />).container.querySelectorAll('rect[class*="amber"]')
+    ).toHaveLength(6);
+    expect([4434, 3885, 3074, 8262, 4401, 3892].reduce((a, b) => a + b)).toBe(27_948);
+    // Three people and one address, one person and three addresses: six arrows
+    expect(
+      render(<LessonArt id="addressVsPerson" />).container.querySelectorAll('g[class*="muted"]')
+    ).toHaveLength(6);
+    // The closes are drawn as 14 dots, one a day from 12 to 25 March, and the stripes mark exactly three locked parts
+    expect(
+      render(<LessonArt id="unlockDay" />).container.querySelectorAll('circle[class*="white"]')
+    ).toHaveLength(14);
+    expect(
+      render(<LessonArt id="arbSplit" />).container.querySelectorAll('rect[fill^="url(#"]')
+    ).toHaveLength(6);
+    // The grid: 12 empty boxes and 24 filled, two ringed
+    expect(
+      render(<LessonArt id="vestingGrid" />).container.querySelectorAll('rect[class*="dashed"]')
+    ).toHaveLength(12);
+    // The schedule's bars fall by half: five bars, the last one dashed
+    expect(
+      render(<LessonArt id="supplyCurve" />).container.querySelectorAll('rect[class*="amber"]')
+    ).toHaveLength(5);
+    expect(
+      render(<LessonArt id="threeCounts" />).container.querySelectorAll('rect[class*="panel"]')
+    ).toHaveLength(3);
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it

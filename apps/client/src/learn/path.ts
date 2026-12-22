@@ -398,6 +398,24 @@ export const CHAPTERS: readonly Chapter[] = [
     ],
     soon: [],
   },
+  {
+    // Chapter 21 (outline notes 256, 2026-12-22): our own title, amber (the tones cycle green, amber, purple). Built
+    // lesson by lesson, one PR each; Lessons 72 to 75 and the checkpoint close it
+    id: 'ch21',
+    number: 21,
+    title: 'What sits behind the price',
+    tone: 'amber',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-behind-the-price', access: FREE },
+      { kind: 'lesson', id: 'lesson-supply-rules', access: FREE },
+      { kind: 'lesson', id: 'lesson-token-unlocks', access: FREE },
+      { kind: 'lesson', id: 'lesson-real-use', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch21', access: FREE },
+    ],
+    soon: [],
+  },
 ];
 
 /**

@@ -393,6 +393,12 @@
   fill: var(--color-brand-amber); /* color.amber */
 }
 
+.hatchLine {
+  stroke: var(--color-brand-white); /* color.white, the stripes of a locked part */
+  stroke-width: 1.5;
+  opacity: 0.55;
+}
+
 .tagText {
   fill: var(--color-bg-page); /* bg.page, dark text on the amber tag */
   font-size: 11px;

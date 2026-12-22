@@ -31,6 +31,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch18',
   'checkpoint-ch19',
   'checkpoint-ch20',
+  'checkpoint-ch21',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -2735,6 +2736,142 @@ const checkpointCh20: Checkpoint = {
   ],
 };
 
+// Chapter 21's checkpoint (owner 2026-12-22, note 272 of the topic notes, fact checked against the built
+// Lessons 72 to 75): ten multiple-choice questions; pass at eight, as the others. Each question stands
+// alone, with made-up numbers; the only dated facts are the halving of 20 April 2024 and the closes
+// Lessons 72 and 73 print. No live figure and no price is asked, so nothing goes stale.
+const checkpointCh21: Checkpoint = {
+  id: 'checkpoint-ch21',
+  title: 'Checkpoint: what sits behind the price',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'A page last updated before 20 April 2024 says Bitcoin’s reward is 6.25 coins a block. What is the fair reading?',
+      options: [
+        'It is right: the reward is still 6.25 coins a block today',
+        'It is right, because a page never goes out of date today',
+        'It is out of date: the reward is 3.125 since April 2024',
+        'It is out of date: the reward is 12.5 coins a block now',
+      ],
+      correct: 2,
+      explain:
+        'The halving of 20 April 2024 cut the reward from 6.25 to 3.125, so a page not updated since before it shows the old figure. Pages go out of date, which is why you write the date you read a fact (Lessons 72 and 73). 12.5 was the reward before the 6.25 step, not the one after.',
+      taughtIn: { kind: 'lesson', id: 'lesson-behind-the-price' },
+    },
+    {
+      question: 'Zoe writes a fact about a coin in her journal. Which three things go with it?',
+      options: [
+        'The fact, the date she read it, and where',
+        'The fact, today’s price, and a price target',
+        'The fact, how many people liked it, and a guess',
+        'The fact, a chart pattern, and a rough size',
+      ],
+      correct: 0,
+      explain:
+        'A fact you cannot find again is hard to trust, so it carries the date you read it and where you read it, and a line on what would change your mind. A price target is a prediction, likes are a crowd (Lesson 18), and a pattern and a size belong to the plan (Lessons 17 and 28).',
+      taughtIn: { kind: 'lesson', id: 'lesson-behind-the-price' },
+    },
+    {
+      question:
+        'The halving of 20 April 2024 was known for years. What is the fairest thing to say about it?',
+      options: [
+        'It showed that the price would rise right afterwards',
+        'It showed that the price would fall in the weeks after',
+        'It was certain, so the price had to stay still',
+        'Certain, but it gave no sign of the price’s way',
+      ],
+      correct: 3,
+      explain:
+        'The fact was true and certain, yet after the 19 April close of 63,775 Bitcoin fell to 58,299 by 1 May and rose to 71,437 by 20 May: it did not tell which way the price would go. A date everyone can read may already be in the price (Lesson 29). This is not a prediction either way.',
+      taughtIn: { kind: 'lesson', id: 'lesson-behind-the-price' },
+    },
+    {
+      question:
+        'A coin’s rules made 900 million coins at the start and will never make more. 600 million are out now. What is its max supply?',
+      options: ['600 million', '900 million', '300 million', '1,500 million'],
+      correct: 1,
+      explain:
+        'Max supply is the most that can ever exist. Nothing more will be made, so it is the 900 million made at the start. The 600 million is the circulating supply, the coins out now, and the other 300 million are made but not out yet.',
+      taughtIn: { kind: 'lesson', id: 'lesson-supply-rules' },
+    },
+    {
+      question:
+        'A made-up coin costs 4.00 USDT. 250 million coins are out and 1,000 million can ever exist. What is its market cap?',
+      options: [
+        '1,000 million USDT',
+        '4,000 million USDT',
+        '250 million USDT',
+        '62.5 million USDT',
+      ],
+      correct: 0,
+      explain:
+        'Market cap is the price times the coins out: 4.00 × 250 million = 1,000 million USDT. The 4,000 million is the fully diluted value, 4.00 × 1,000 million, which pretends every coin is out already. 250 million is the coin count, and 62.5 million divides where it should multiply.',
+      taughtIn: { kind: 'lesson', id: 'lesson-supply-rules' },
+    },
+    {
+      question: 'A friend says a coin with a fixed cap can only go up. What does a cap tell you?',
+      options: [
+        'That its price can only rise, since few coins can exist',
+        'That its price has already reached its top',
+        'How many coins can exist, not what buyers pay',
+        'That each coin must be worth more each year',
+      ],
+      correct: 2,
+      explain:
+        'A cap says how many coins can exist, never how much people will pay: Bitcoin’s cap did not change while its price fell about 71% between the 10 November 2021 and 18 June 2022 closes (Lesson 1). A rare coin still needs buyers (Lesson 15). A cap is not a prediction.',
+      taughtIn: { kind: 'lesson', id: 'lesson-supply-rules' },
+    },
+    {
+      question:
+        'A group holds 90 million locked coins, to open in 18 equal monthly pieces. How many coins does each piece open?',
+      options: ['18 million', '72 million', '50 million', '5 million'],
+      correct: 3,
+      explain:
+        'Each piece is the locked total divided by the number of pieces: 90 million ÷ 18 = 5 million. 18 million is the piece count read as coins, 72 million is 90 million less 18 million, and 50 million adds a zero.',
+      taughtIn: { kind: 'lesson', id: 'lesson-token-unlocks' },
+    },
+    {
+      question:
+        '30 million coins open on one day. 150 million coins are out now. What share of the coins out is that piece?',
+      options: ['15%', '20%', '25%', '30%'],
+      correct: 1,
+      explain:
+        'The piece is measured against the coins already out: 30 million ÷ 150 million = 0.2, or 20%. 25% divides by 120 million, which is not a count the lesson uses. The same headline number is a smaller share on a coin with more out. The share says how big the piece is, not what holders will do.',
+      taughtIn: { kind: 'lesson', id: 'lesson-token-unlocks' },
+    },
+    {
+      question:
+        'A coin’s transaction count doubles the week a free reward starts. What is the careful reading?',
+      options: [
+        'Use has truly doubled, and it will stay that way',
+        'The count must be false, so it should be ignored entirely',
+        'A reason to look closer: a reward can push a count',
+        'The price will double as well',
+      ],
+      correct: 2,
+      explain:
+        'A free reward can fill a count with users who leave when it ends, and one program can send thousands of transactions, so a rising count is a reason to look closer, not proof of use. It is not proof of falsehood either, and no count predicts a price.',
+      taughtIn: { kind: 'lesson', id: 'lesson-real-use' },
+    },
+    {
+      question: 'Which line does not belong on a coin’s one-page fact sheet?',
+      options: [
+        'A price target for next month',
+        'What the coin does',
+        'Its supply counts, with a date',
+        'The next unlock’s size and source',
+      ],
+      correct: 0,
+      explain:
+        'A fact sheet records facts, each with its date and source: what the coin does, how many exist, when locked coins open, one usage count, and what would change your mind. It does not rank coins and never says buy, so a price target, which is a prediction, has no place on it.',
+      taughtIn: { kind: 'lesson', id: 'lesson-real-use' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -2756,6 +2893,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh18,
   checkpointCh19,
   checkpointCh20,
+  checkpointCh21,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

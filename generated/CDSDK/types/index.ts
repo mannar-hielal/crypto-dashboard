@@ -185,6 +185,10 @@ export const LEARN_ITEM_IDS = [
   'lesson-divergence-places',
   'lesson-confluence',
   'lesson-read-setup',
+  'lesson-behind-the-price',
+  'lesson-supply-rules',
+  'lesson-token-unlocks',
+  'lesson-real-use',
   // A chapter's checkpoint on the learning path: passed, it opens the next chapter
   'checkpoint-ch1',
   'checkpoint-ch2',
@@ -206,6 +210,7 @@ export const LEARN_ITEM_IDS = [
   'checkpoint-ch18',
   'checkpoint-ch19',
   'checkpoint-ch20',
+  'checkpoint-ch21',
 ] as const;
 export type LearnItemId = (typeof LEARN_ITEM_IDS)[number];
 
@@ -237,6 +242,7 @@ export const CHECKPOINT_VERSIONS = {
   'checkpoint-ch18': 1,
   'checkpoint-ch19': 1,
   'checkpoint-ch20': 1,
+  'checkpoint-ch21': 1,
 } as const;
 
 /**
@@ -325,6 +331,10 @@ export const LESSON_FIRST_STEPS = {
   'lesson-divergence-places': 61,
   'lesson-confluence': 61,
   'lesson-read-setup': 61,
+  'lesson-behind-the-price': 61,
+  'lesson-supply-rules': 61,
+  'lesson-token-unlocks': 61,
+  'lesson-real-use': 61,
 } as const;
 
 /**

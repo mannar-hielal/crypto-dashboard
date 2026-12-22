@@ -237,6 +237,23 @@ export const CONCEPT_IDS = [
   'hidden-divergence',
   // Chapter 20, Lesson 70 (2026-12-22)
   'confluence',
+  // Chapter 21, Lesson 72 (2026-12-22)
+  'fundamental-analysis',
+  'primary-source',
+  // Chapter 21, Lesson 73 (2026-12-22)
+  'circulating-supply',
+  'max-supply',
+  'issuance',
+  'burn',
+  'market-cap',
+  'fully-diluted-value',
+  // Chapter 21, Lesson 74 (2026-12-22)
+  'vesting',
+  'cliff',
+  'token-unlock',
+  // Chapter 21, Lesson 75 (2026-12-22)
+  'usage-count',
+  'fact-sheet',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -1456,6 +1473,105 @@ export const CONCEPTS: readonly Concept[] = [
     peek: 'Two or more clues of different kinds pointing the same way: a place, a candle, a reading of a line. Two clues worked out from the same closes overlap, so they count as less than two. It is a filter, not a forecast.',
     think:
       'three witnesses who each saw something different and tell one story. Where it stops matching: they watched one price, so they can all be wrong together.',
+    access: FREE,
+  },
+  // Chapter 21, Lesson 72 (2026-12-22)
+  {
+    id: 'fundamental-analysis',
+    term: 'Fundamental analysis',
+    peek: 'Judging a coin by facts about the coin itself: what it does, how many exist, who uses it. A chart studies the price’s past; this studies the thing behind it. It is a set of clues, not a prediction.',
+    think:
+      'reading a house’s survey, not its sale prices. The survey says what the house is. Where it stops matching: a house’s survey does not change when the market moves, while a coin’s facts can.',
+    access: FREE,
+  },
+  {
+    id: 'primary-source',
+    term: 'Primary source',
+    peek: 'The place a fact starts: a project’s own docs, its code, or the chain itself. A post or article repeating it is second-hand. Write the date you read it, because pages go out of date.',
+    think:
+      'a recipe from the cook’s own kitchen, not a friend retelling it. Where it stops matching: a cook can be wrong too, so a primary source is where to start, not proof.',
+    access: FREE,
+  },
+  // Chapter 21, Lesson 73 (2026-12-22)
+  {
+    id: 'circulating-supply',
+    term: 'Circulating supply',
+    peek: 'The coins out in the world now. Each data site decides what counts as out, so read its definition.',
+    think: 'the tickets sold for a hall, not the seats the plans allow.',
+    access: FREE,
+  },
+  {
+    id: 'max-supply',
+    term: 'Max supply',
+    peek: 'The most coins that can ever exist under a coin’s rules. Not every coin has one.',
+    think: 'the seat count on the hall’s plans.',
+    access: FREE,
+  },
+  {
+    id: 'issuance',
+    term: 'Issuance',
+    peek: 'New coins made by a coin’s rules, mostly to pay the people who keep the ledger.',
+    think: 'wages paid in new coins at a published rate.',
+    access: FREE,
+  },
+  {
+    id: 'burn',
+    term: 'Burn',
+    peek: 'Coins destroyed by a coin’s rules, so they leave the supply for good.',
+    think: 'a bank tearing up banknotes it has taken back.',
+    access: FREE,
+  },
+  {
+    id: 'market-cap',
+    term: 'Market cap',
+    peek: 'The price times the coins out now: a coin’s size, not its price.',
+    think: 'the price of one apple times all the apples in the orchard.',
+    access: FREE,
+  },
+  {
+    id: 'fully-diluted-value',
+    term: 'Fully diluted value',
+    peek: 'The price times the most coins that can exist, as if all were out already.',
+    think: 'the orchard’s value if every tree had already borne fruit.',
+    access: FREE,
+  },
+  // Chapter 21, Lesson 74 (2026-12-22)
+  {
+    id: 'vesting',
+    term: 'Vesting',
+    peek: 'Coins locked at the start that open in pieces over time instead of all at once. The schedule is in the project’s docs.',
+    think: 'an allowance paid in instalments.',
+    access: FREE,
+  },
+  {
+    id: 'cliff',
+    term: 'Cliff',
+    peek: 'The wait before a vesting schedule’s first piece opens. Nothing moves until it ends.',
+    think: 'the quiet months before the first instalment.',
+    access: FREE,
+  },
+  {
+    id: 'token-unlock',
+    term: 'Token unlock',
+    peek: 'A day when locked coins become free to move. Holders may keep, send or sell them; the schedule cannot say which.',
+    think: 'a door that opens, not a sale.',
+    access: FREE,
+  },
+  // Chapter 21, Lesson 75 (2026-12-22)
+  {
+    id: 'usage-count',
+    term: 'Usage count',
+    peek: 'A number that counts how much a chain is used, such as transactions, fees paid or active addresses.',
+    think:
+      'a till tally at a shop: it tells you something was rung up, not who the customers were.',
+    access: FREE,
+  },
+  {
+    id: 'fact-sheet',
+    term: 'Fact sheet',
+    peek: 'One page about one coin: what it does, how many exist, when locked coins open and how it is used, each line with a date and a source.',
+    think:
+      'a car’s service record: it lists what is known, and does not say whether to buy the car.',
     access: FREE,
   },
 ];

@@ -92,6 +92,10 @@ export const LESSON_IDS = [
   'lesson-divergence-places',
   'lesson-confluence',
   'lesson-read-setup',
+  'lesson-behind-the-price',
+  'lesson-supply-rules',
+  'lesson-token-unlocks',
+  'lesson-real-use',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -580,7 +584,43 @@ export type LessonArtId =
   | 'countBarsStack'
   /** Lesson 71 (2026-12-22, chapter 20): what the lesson covers, the eight steps of the reading order */
   | 'peekReadSetup'
-  | 'readOrder';
+  | 'readOrder'
+  /** Lesson 72 (2026-12-22, chapter 21): what the lesson covers, two coins with one chart and different things behind them, a chart beside a fact sheet, four questions to ask about a coin, a ladder of sources, what a fact can and cannot say, a fact written with its date */
+  | 'peekBehindPrice'
+  | 'priceAndThing'
+  | 'chartVsFacts'
+  | 'behindQuestions'
+  | 'sourceLadder'
+  | 'canCannot'
+  | 'factNote'
+  /** Lesson 73 (2026-12-22, chapter 21): what the lesson covers, two coins with two prices, the three supply counts, how five coins set their supply, where new coins go, the five steps of Bitcoin's schedule, a burn, numbers that go out of date, two coins' sizes, a coin's coins out and not out */
+  | 'peekSupply'
+  | 'priceTags'
+  | 'threeCounts'
+  | 'supplyRules'
+  | 'newCoinsFlow'
+  | 'supplyCurve'
+  | 'burnRule'
+  | 'oldNumbers'
+  | 'capSizes'
+  | 'halfOut'
+  /** Lesson 74 (2026-12-22, chapter 21): what the lesson covers, a calendar with one day circled, 36 months of a schedule, a coin's coins split by group (made up, then Arbitrum's), a piece beside the coins already out, a real coin's closes around its first unlock */
+  | 'peekUnlocks'
+  | 'unlockCalendar'
+  | 'vestingGrid'
+  | 'splitBar'
+  | 'arbSplit'
+  | 'unlockSize'
+  | 'unlockDay'
+  | 'unlockAfter'
+  /** Lesson 75 (2026-12-22, chapter 21): what the lesson covers, a banner with a big number and no source, three bars of use, six real blocks, one person with many addresses and one address with many people, a story beside a count, a one-page fact sheet */
+  | 'peekRealUse'
+  | 'usersBanner'
+  | 'usageBars'
+  | 'sixBlocks'
+  | 'addressVsPerson'
+  | 'storyOrCount'
+  | 'factSheet';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -1292,6 +1332,70 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'The lesson’s four topics as a numbered path: read in order, plan the entry, stop and target, and is it worth the risk.',
   readOrder:
     'Eight boxes one under the other in a fixed order: 1 bigger clock, 2 the place, 3 a shape, 4 line’s two points, 5 a candle, 6 trigger, order, 7 stop and room, 8 target and size, with one arrow down beside them and the words one fixed order.',
+  peekBehindPrice:
+    'The lesson’s four topics as a numbered path: a price and the thing behind it, four questions, where to look, and not a signal.',
+  priceAndThing:
+    'Two coin charts with the same rising line. BrightCoin has three tags under it, team, app and plan. PlumCoin has only a logo circle under it. Both are made up.',
+  chartVsFacts:
+    'A candle chart marked the price’s past beside a fact sheet marked the coin’s facts, with three ticks: what it does, how many exist, who uses it.',
+  behindQuestions:
+    'Four numbered tiles, four questions to ask about any coin: 1 what does it do, 2 how many exist, 3 when do locked coins open, 4 who really uses it.',
+  sourceLadder:
+    'A ladder of three rungs, top to bottom: docs, code, the chain, marked start here; a post repeating it; a rumour. A dashed stamp at the bottom says read on: write the date.',
+  canCannot:
+    'Two boxes. The top, it can say, has two ticks: what the coin is and what changes slowly. The bottom, it cannot say, has two crosses: tomorrow’s price and buy or sell.',
+  factNote:
+    'A note with four rows: 1 the fact, 2 the date you read it, 3 where you read it, and one more line, what would change my mind.',
+  peekSupply:
+    'The lesson’s four topics as a numbered path: the most that can exist and what is out now, coins made new, coins destroyed, and the size of a coin.',
+  priceTags:
+    'Two coin price tags: MintCoin at 1.00 USDT and OakCoin at 100.00 USDT, with the word bigger over each, a question mark between them and the words both made up.',
+  threeCounts:
+    'Three bars of different length, longest on top: max supply, the most that can ever exist; total supply, made so far; circulating supply, out now.',
+  supplyRules:
+    'Five rows, a coin and where its rule is written. Bitcoin, its code: halves every 210,000 blocks. Avalanche, its FAQ: a 720 million cap. XRP, xrpl.org: 100 billion at the start. Ethereum, ethereum.org: no maximum stated on its page. Dogecoin, its code: 10,000 new coins a block. A caption says read 22 December 2026.',
+  newCoinsFlow:
+    'A ledger on the left and two arrows into one box called keepers: one arrow is new coins, the other is fees.',
+  supplyCurve:
+    'Five bars of new coins in each step of 210,000 blocks, in millions, each half the one before: 10.5 to 2012, 5.25 to 2016, 2.625 to 2020, 1.3125 to 2024, and a dashed bar with no label for the next step. Below them, the coins out in all after each step: 10.5, 15.75, 18.375 and 19.6875 million. A caption says 210,000 blocks, about four years, and a title says the bars are new coins in each step, in millions.',
+  burnRule:
+    'A coin dropping into a flame, with two labels: Ethereum burns a base fee, and XRP and Avalanche destroy fees.',
+  oldNumbers:
+    'Two boxes of numbers that changed, with a note to read the date. Bitcoin’s reward a block: 6.25 before 20 April 2024, 3.125 since. New ether a day: the Merge, September 2022, down about 88%. A caption says read the date on every page.',
+  capSizes:
+    'Two bars for two made-up coins, with the sum under each: MintCoin, 1.00 × 5,000 million, equals 5,000 million, a long bar; OakCoin, 100.00 × 20 million, equals 2,000 million, a short bar. Below them, as text only: Bitcoin at the 20 December close, about 934.85 billion USDT, and a line saying MintCoin and OakCoin are made up.',
+  halfOut:
+    'One bar for SunCoin at a price of 2.00 USDT, under a line saying 1,000 million will ever exist: the left half is 500 million out, the right half, dashed, is 500 million not out yet.',
+  peekUnlocks:
+    'The lesson’s four topics as a numbered path: locked coins, a cliff and months, a piece’s size against the coins out, and not a signal.',
+  unlockCalendar:
+    'A calendar of three rows of seven days with one day circled, and an arrow to it from a post saying 100 million SunCoin unlock on Friday, with the words no source under the post and the words SunCoin is made up under the picture.',
+  vestingGrid:
+    'A grid of 36 months in three rows of 12. Year 1: twelve empty boxes, nothing opens. Year 2: twelve filled boxes, month 13 ringed as the first piece. Year 3: twelve filled boxes, month 36 ringed as the last piece. A caption says one piece at each month’s end.',
+  splitBar:
+    'A bar of 1,000 million SunCoin, made up, split four ways: community 40%, team 24%, early backers 20% and project fund 16%, each named in a line under the bar.',
+  arbSplit:
+    'A bar of Arbitrum’s 10 billion starting coins, split six ways: DAO treasury 35.28%, team, contributors and advisors 26.94%, investors 17.53%, users (airdrop) 11.62%, Foundation 7.5% and DAOs (airdrop) 1.13%. The team, investors and Foundation parts are striped, meaning on a vesting lock. Captions: Arbitrum docs, read 22 Dec 2026; striped means on a vesting lock; not a coin you can trade here.',
+  unlockSize:
+    'Two long bars, each the coins already out: 500 million in the first and 4,000 million in the second. A short piece of 100 million sits at the end of each: a fifth of the first bar, 20%, and a sliver of the second, 2.5%. A caption says each bar is the coins already out.',
+  unlockDay:
+    'Arbitrum’s daily closes from 12 to 25 March 2024 as a line with dots, and a dashed line on 16 March where the first unlock starts. Three numbered dots: 1 is 12 March at 2.017, 2 is 13 March at 2.116, 3 is 16 March at 1.757. Captions: Bybit spot daily closes, UTC; not a coin you can trade here.',
+  unlockAfter:
+    'Arbitrum’s daily closes from 12 to 25 March 2024 as a line with dots, and a dashed line on 16 March where the first unlock starts. Three notes on the line: 15 March, minus 10.7%, against the 13 March close; 18 March, minus 7.6%, and 25 March, minus 1.9%, against the 16 March close. Captions: Bybit spot daily closes, UTC; not a coin you can trade here.',
+  peekRealUse:
+    'The lesson’s four topics as a numbered path: counting use, one person with many addresses, a story or a count, and a one-page fact sheet.',
+  usersBanner:
+    'A shop-window banner reading 1,000,000 users!, with the words no date, link or source under it and a question mark in a ring beside it. Under the banner: people? phones? payments? clicks?, what was counted?, and AppCoin is made up.',
+  usageBars:
+    'Three amber bars of made-up heights, labelled Transactions, Fees paid and Active addresses, with the caption made-up heights.',
+  sixBlocks:
+    'Six bars for six real Bitcoin blocks, 981,087 to 981,092, with their transaction counts 4,434, 3,885, 3,074, 8,262, 4,401 and 3,892; the 8,262 bar is marked most and the 3,074 bar fewest. Lines under them: 27,948 transactions and 0.10558 BTC in fees in all, 16:22 to 17:18 UTC on 21 Dec 2026 from mempool.space, and counts include each miner’s payout.',
+  addressVsPerson:
+    'On the left, one person with three arrows to three addresses: one person, many addresses. On the right, three people with arrows to one address: one address, many people. Caption: addresses are not people.',
+  storyOrCount:
+    'A speech bubble saying partnered with a big company, labelled a story, beside a tally of four strokes with the words source and date, labelled a count, and the question could a stranger redo it?',
+  factSheet:
+    'A one-page sheet headed each line: a date and a source, with five lines: what it does, coins out and the most, when locked coins open, how it is used: one count, and, in amber, what would change my mind.',
   cancelRule:
     'Two ways to take a waiting order down: five day boxes with the line cancel after 5 days, and a price line with cancel if price trades up to 118.25, 10% over a limit buy at 107.50, with the caption our examples, not a rule.',
   squeezeExits:
@@ -21197,6 +21301,939 @@ const lessonReadSetup: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 72 — What sits behind a price (chapter 21, 2026-12-22) ────────────────────────────────────────────────
+// Fact-checked text note 265 (outline note 256), built from it. Facts re-read at the build on 2026-12-22: Bitcoin Core
+// `src/consensus/amount.h` (MAX_MONEY 21,000,000 × COIN, whose own comment calls it a sanity check) and `src/validation.cpp`
+// GetBlockSubsidy (50 coins, shifted right once per 210,000 blocks: 6.25 for blocks 630,000 to 839,999, 3.125 from
+// 840,000), with the interval in `src/kernel/chainparams.cpp`; block 840,000 at 2024-04-20 00:09:27 UTC from
+// blockstream.info/api; the 19 April, 1 May and 20 May closes from Bybit's linear BTCUSDT daily candles, the same
+// scene as Lesson 3 (spot differs by under 0.1%). The app has no supply or market-cap data outside the lessons and the
+// Blog (9 markets in lib/markets.ts; the ticker bar shows market data, not coin facts). BrightCoin and PlumCoin are made up.
+
+const lessonBehindPrice: Lesson = {
+  id: 'lesson-behind-the-price',
+  number: 72,
+  title: 'What sits behind a price',
+  stage: 'What sits behind the price',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Two coins, one chart',
+      art: 'priceAndThing',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Zoe, from Lesson 4, opens two charts. This week both coins rose 12% in the same shape. BrightCoin (made up) has a named team, a working app and a written plan for its coins. PlumCoin (made up) has a logo and a chat group. The two lines look alike. Are the two coins alike?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekBehindPrice',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'Why a price and the thing behind it are two different things',
+        'Four questions to ask about any coin',
+        'Where a fact lives, and why it needs a date',
+        'Why a fact is a clue, never a prediction',
+      ],
+    },
+    {
+      title: 'A price and the thing behind it',
+      art: 'chartVsFacts',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 4: a chart studies the price’s past. [[Fundamental analysis|fundamental-analysis]] studies facts about the coin itself: what it does, how many exist, who uses it. The chart answers “what did buyers pay?” The facts answer “what is this thing?” The next lessons are about the second kind: where a beginner can look the facts up for free, and what each one can and cannot tell you.',
+    },
+    {
+      title: 'A price is not a fact',
+      art: 'crowdLast',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'A price is the last deal: one buyer and one seller agreed on it. A fact about the coin says what it is. A price can rise with no new fact behind it, as in Lesson 15’s ten-times week. And a fact can stay the same while the price moves both ways. So two coins with one chart, like Zoe’s, can be very different things. The chart alone cannot tell you which.',
+    },
+    {
+      title: 'Which is a fact about the coin?',
+      quiz: {
+        question: 'Which of these says what a coin is, not what its price did or how people feel?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'People say it feels strong right now',
+          'It closed higher yesterday than the day before',
+          'Bitcoin’s code caps it at 21 million coins',
+          'Everyone is posting about it today',
+        ],
+        correct: 2,
+        explain:
+          'The cap is written in Bitcoin’s code, so you can look it up, and it reads the same tomorrow (Lesson 2). “Feels strong” and a crowd’s posts say how people feel today. “Closed higher yesterday” is a fact about the price, the chart’s past, not about what the coin is.',
+      },
+    },
+    {
+      title: 'Four questions',
+      art: 'behindQuestions',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Four questions to ask about any coin. What does it do? How many exist, and when do more arrive? When do locked coins (held back for a time) open? Who really uses it? The first you met in Lessons 5 and 15; the next three lessons take the others. Each answer is a fact with a date. The app shows prices, not coin facts: look them up outside. We say coin for tokens too.',
+    },
+    {
+      title: 'A fact needs a place and a date',
+      art: 'sourceLadder',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'A [[primary source|primary-source]] is where a fact starts: the project’s own docs, its code, or the chain itself, the ledger from Lesson 2. A white paper is the founders’ plan, not proof it works (Lesson 15). A post repeating a fact is second-hand. Write the date you read it: pages go out of date. One last updated between 2020 and April 2024 still shows the old reward a miner got (Lesson 3), 6.25 coins, not 3.125.',
+    },
+    {
+      title: 'Where does it live, for free?',
+      quiz: {
+        format: 'match',
+        question: 'Match each question to the place that answers it first.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'stand' },
+        pairs: [
+          { term: 'What sets bitcoin’s 21 million limit', meaning: 'Bitcoin’s own code' },
+          { term: 'What is the newest block', meaning: 'A free website that lists every block' },
+          { term: 'How does a token’s lock work', meaning: 'The project’s own docs' },
+          { term: 'What does a headline claim', meaning: 'The page it quotes' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Bitcoin’s code sets its limit (read on 22 December 2026). The newest block is on the chain, and free websites list every block and payment. A token’s lock rules are in the project’s docs. A headline is second-hand, so find the page it quotes, as in Lesson 18. Note the date you read each one.',
+      },
+    },
+    {
+      title: 'A fact is not a signal',
+      chart: HALVING_2024,
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'From Lesson 29: a date everyone knows may already be in the price. The halving of 20 April 2024 (block 840,000, the reward cut from 6.25 to 3.125) was known for years. After the 19 April close at 63,775, Bitcoin fell to 58,299 by 1 May, then rose to 71,437 by 20 May. The fact was true and certain. It did not tell which way the price would go.',
+    },
+    {
+      title: 'What a fact can and cannot say',
+      art: 'canCannot',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'A fact can tell you what a coin is, and what changes slowly: how it makes new coins, who is behind it, what its rules say. Some facts move fast, such as a fee on a busy day, so date those too. A fact cannot tell you tomorrow’s price, or whether to buy. It is not a prediction and not advice. A true fact is one clue among several.',
+    },
+    {
+      title: 'Fact or buzz?',
+      quiz: {
+        format: 'pick',
+        question:
+          'A friend sends six lines about a coin. Pick the three you could look up and check.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        tiles: [
+          { label: 'Most coins that can exist', icon: 'coins', right: true },
+          { label: 'The day a rule starts', icon: 'calendar', right: true },
+          { label: 'Who pays the fee', icon: 'gear', right: true },
+          { label: 'Everyone says so', icon: 'cloud', right: false },
+          { label: 'Big things are coming', icon: 'lightning', right: false },
+          { label: 'Insiders know something', icon: 'eye', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A fact has a place you can check and a date: how many coins can exist, the day a rule starts, who pays a fee. Buzz has neither: “everyone says”, “big things are coming” and “insiders know” name no page and no date, as in Lesson 18.',
+      },
+    },
+    {
+      title: 'Write it down',
+      art: 'factNote',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A fact you cannot find again is hard to trust. In the Journal tab, write three things: the fact, the date you read it, and where you read it. Then one line: what would change my mind. The app shows market data, not coin facts, so those come from outside and a line about them goes in your own notes.',
+    },
+    {
+      title: 'Where does a chart still fit?',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Facts can help you choose what is worth studying. The chart still shows where the price has been and helps you place the entry. Your plan (Lesson 28), your size (Lesson 17) and your stop (Lesson 21) stay yours. A coin with good facts can still fall, and a stop is where you know your idea has failed (Lesson 28).',
+    },
+  ],
+  // Your call, after the last card: a friend says the facts are great, so buy
+  moment: {
+    context:
+      'A friend says: “I read BrightCoin’s docs. The facts are great. Just buy it now.” You have read them too. BrightCoin is made up.',
+    question: 'What do you do?',
+    presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Buy now, because the facts are great and the friend is sure',
+      'Write down the fact, the date and where you read it',
+      'Wait for one more post that says the same, then buy',
+    ],
+    correct: 1,
+    explain:
+      'Good facts say what a coin is, not when or whether its price rises. Writing the fact, its date and its place lets you check it later and see if it changed. Add what you will do if it is wrong, so your plan (Lesson 28), not the friend’s hurry (Lesson 18), stays in charge. A second post that repeats the first is still second-hand.',
+  },
+  checks: [],
+  notePrompt:
+    'Pick one coin from the app’s market list. Write one fact about it, the date you read it, and where you read it.',
+  canDo: [
+    { text: 'say what fundamental analysis studies, and what a chart studies' },
+    { text: 'name the four questions to ask about any coin' },
+    { text: 'tell a primary source from a post repeating it' },
+    { text: 'write a fact with its date and where you read it' },
+    { text: 'say why a true fact is not a prediction' },
+  ],
+  recap: {
+    title: 'What sits behind a price',
+    points: [
+      { text: 'A price is the last deal; a fact says what the coin is.' },
+      {
+        text: 'Four questions: what it does, how many exist, when locked coins open, who uses it.',
+      },
+      { text: 'A fact needs a place and a date: the project’s own pages first.' },
+      { text: 'A fact is a clue, never a prediction and never advice.' },
+    ],
+    highlight: {
+      text: 'You can now tell a fact from buzz and say where to look one up, free. Next up: Lesson 73, “How many coins exist”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 73 — How many coins exist (chapter 21, 2026-12-22) ────────────────────────────────────────────────
+// Fact-checked text note 266 (outline note 256), built from it. Facts re-read at the build on 2026-12-22: Bitcoin Core
+// `src/validation.cpp` GetBlockSubsidy (50 coins shifted right once per 210,000 blocks), `src/kernel/chainparams.cpp`
+// (interval 210,000) and `src/consensus/amount.h` (MAX_MONEY is "a sanity check", not the supply, so the card says the
+// total ends just under 21 million); Bitcoin Wiki "Controlled supply" (the 2140 guess and its condition; 21 million
+// "slightly less") and "Genesis block"; Dogecoin Core `src/dogecoin.cpp` GetDogecoinBlockSubsidy (a constant 10,000 coins
+// from block 600,000 = 6 × 100,000) and `src/chainparams.cpp`; ethereum.org "Merge: issuance" (page last update 14 October
+// 2026: about 1,700 ETH a day, down about 88%, London burn August 2021, no maximum stated); the Avalanche support
+// tokenomics FAQ (720 million hard cap, 360 million at genesis, fees burned); xrpl.org "What is XRP" and "Transaction
+// Cost"; blockstream.info (block 981,093 at 2026-12-21 17:55:21 UTC; the halving blocks); Bybit v5 kline BTCUSDT daily
+// (spot 20 Dec 2026 close 46,444.3; linear 10 Nov 2021 and 18 Jun 2022 closes as Lesson 1). The app has no supply or
+// market-cap data. MintCoin, OakCoin and SunCoin are made up. Cardano and Solana are left out: not read from a primary page.
+
+/** Bitcoin 10 November 2021 to 18 June 2022, the same candles as Lesson 1's short (the perpetual's closes) with the two closes the card quotes */
+const BTC_CAP_2021: ChartScene = {
+  symbol: 'BTCUSDT',
+  end: '2022-06-25',
+  bars: 256,
+  markers: [
+    { date: '2021-11-10', text: '64,894', position: 'above' },
+    { date: '2022-06-18', text: '18,965', position: 'below' },
+  ],
+  label:
+    'Bitcoin daily candles from mid October 2021 to June 2022: a close of 64,894 on 10 November and 18,965 on 18 June.',
+  fallback: 'swings',
+};
+
+const lessonSupplyRules: Lesson = {
+  id: 'lesson-supply-rules',
+  number: 73,
+  title: 'How many coins exist',
+  stage: 'What sits behind the price',
+  minutes: 12,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'A 1 USDT coin and a 100 USDT coin',
+      art: 'priceTags',
+      presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
+      text: 'Zoe sees two made-up coins. MintCoin costs 1.00 USDT. OakCoin costs 100.00 USDT. A friend says OakCoin is the big one, because it costs a hundred times more. Zoe is not so sure. What would she have to know, besides the price, to say which coin is bigger?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekSupply',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      preview: [
+        'What “out now” and “the most that can ever exist” mean for a coin',
+        'How new coins arrive by rule, and how some are destroyed',
+        'How price times coins out gives a coin’s size',
+        'Why a cap is not a prediction',
+      ],
+    },
+    {
+      title: 'Three counts',
+      art: 'threeCounts',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A coin has three counts. [[Circulating supply|circulating-supply]]: the coins out in the world now. Total supply: the coins made so far, locked ones too (made, but not free to move yet). [[Max supply|max-supply]]: the most that can ever exist. Sites differ: read each one’s definition.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a hall with 1,000 seats. The plans allow 1,000, 800 are built, 600 tickets are sold. It stops matching: coins are not seats, and each site decides what counts as sold.',
+      },
+    },
+    {
+      title: 'Capped and open',
+      art: 'supplyRules',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Rules differ by coin. Bitcoin: the reward halves every 210,000 blocks, so the total ends just under 21 million. Ethereum: its issuance page states no maximum. Dogecoin: since block 600,000 its code adds 10,000 new coins a block. The picture adds two more. Read each in its own docs.',
+    },
+    {
+      title: 'Which count is it?',
+      quiz: {
+        context:
+          'SunCoin is made up. Its rules made 1,000 million coins at the start and will never make more. 500 million are out now; the rest are still locked.',
+        question: 'What is SunCoin’s circulating supply?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          '1,000 million',
+          '500 million',
+          'Zero, because none more will ever be made',
+          'It cannot be known',
+        ],
+        correct: 1,
+        explain:
+          'Circulating supply counts the coins out now: 500 million. The 1,000 million is the coins made, which is also the max, because the rules will never make more. Locked coins are made, but they are not out yet. Those 1,000 million are also the total supply: all made, locked ones too.',
+      },
+    },
+    {
+      title: 'New coins: how they arrive',
+      art: 'newCoinsFlow',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Lesson 5 said the people who keep a ledger are paid in the coin. Part comes from fees. Part can be new coins made by the rules: [[issuance|issuance]]. On Bitcoin the miners get a reward each block; Lesson 3’s halving cut it. On many chains stakers and validators get new coins. The rate is written in the docs.',
+    },
+    {
+      title: 'Bitcoin’s schedule drawn',
+      art: 'supplyCurve',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Every step of 210,000 blocks, about four years, pays half the reward before it. New coins made in each step: 10.5 million, 5.25, 2.625 and 1.3125 million, so 19.6875 million were out in April 2024. The last coin comes somewhere near 2140, the Bitcoin Wiki’s guess: it assumes mining power stays the same.',
+    },
+    {
+      title: 'Next step of the curve',
+      quiz: {
+        question:
+          'The steps made 10.5, 5.25, 2.625 and 1.3125 million coins. The April 2024 halving began the next step. How many new coins will it make?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        options: [
+          '2.625 million, the same as before',
+          '1.3125 million, the same again',
+          '0.5 million, a round half',
+          '0.65625 million',
+        ],
+        correct: 3,
+        explain:
+          'Each step pays half the reward before it, so it makes half the coins: 1.3125 ÷ 2 = 0.65625 million. Check it with the reward: 3.125 coins × 210,000 blocks = 656,250 coins.',
+      },
+    },
+    {
+      title: 'Math: how many bitcoin are out',
+      art: 'supplyCurve',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A site shows this number; here is how to check it from the schedule. Bitcoin on 21 December 2026 at 17:55. Blocks are numbered from 0 and the latest is number 981,093, so 981,094 blocks exist. When the reward fell to 3.125 in April 2024, 19,687,500 coins were out (the curve you just saw). Block 840,000 was the first at 3.125. Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Blocks since April 2024', sum: '981,094 − 840,000 = 141,094' },
+          { label: 'Coins made since', sum: '141,094 × 3.125 = 440,918.75' },
+          { label: 'Coins out in all', sum: '19,687,500 + 440,918.75 = 20,128,418.75' },
+        ],
+        answer:
+          'About **20.13 million** bitcoin are out. A data site may show a little less, as some coins can never be spent. A snapshot of 21 December 2026, not a forecast.',
+      },
+    },
+    {
+      title: 'Burning',
+      art: 'burnRule',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'Some coins also leave. A [[burn|burn]] is coins destroyed by the rules (Lessons 5 and 8). Ethereum has burned a base fee since August 2021. On busy days its page says the burn can cancel the roughly 1,700 ETH issued that day. XRP’s transaction cost and Avalanche’s fees are destroyed too. A burn is a rule, not a promise: fewer fees, less burned.',
+    },
+    {
+      title: 'Old pages show old numbers',
+      art: 'oldNumbers',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A number on a page has a date. A scheduled step moves it: before 20 April 2024 Bitcoin’s reward was 6.25, now it is 3.125 (Lesson 3). An agreed change moves it too: the Merge, September 2022 (Lesson 18), cut new ETH by about 88% (ethereum.org), and changes need most of the network (Lesson 2). A page written before either is out of date: read its date.',
+    },
+    {
+      title: 'Match the words',
+      quiz: {
+        format: 'match',
+        question: 'Match each word to what it means.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        pairs: [
+          { term: 'Circulating supply', meaning: 'The coins out now' },
+          { term: 'Max supply', meaning: 'The most that can ever exist' },
+          { term: 'Issuance', meaning: 'New coins made by the rules' },
+          { term: 'Burn', meaning: 'Coins destroyed by the rules' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Circulating counts what is out now, max what the rules allow at most. Issuance adds coins by rule and a burn removes them by rule.',
+      },
+    },
+    {
+      title: 'Same price, different size',
+      art: 'capSizes',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Lesson 5’s “total value” has a name: [[market cap|market-cap]], the price times the coins out. [[Fully diluted value|fully-diluted-value]] uses the most that can exist instead. Zoe looks up her two coins. MintCoin: 1.00 × 5,000 million out = 5,000 million. OakCoin: 100.00 × 20 million out = 2,000 million. The cheap coin is bigger. Bitcoin: 20,128,418.75 coins (21 December count) × 46,444.30 USDT (20 December Bybit spot close) is about 934.85 billion USDT.',
+    },
+    {
+      title: 'Math: SunCoin, out and not out',
+      art: 'halfOut',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'SunCoin (made up) costs 2.00 USDT. 500 million are out and 1,000 million will ever exist. How big is it today, and how much is not out yet? Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Market cap', sum: '500 million × 2.00 = 1,000 million' },
+          { label: 'Fully diluted value', sum: '1,000 million × 2.00 = 2,000 million' },
+          { label: 'Coins not out yet', sum: '1,000 million − 500 million = 500 million' },
+          { label: 'Share not out', sum: '500 million ÷ 1,000 million = 0.5' },
+        ],
+        answer:
+          'SunCoin’s market cap is 1,000 million USDT and its fully diluted value is 2,000 million. Half of its coins are not out yet, and the market cap counts only the half that is out. Fully diluted value is a size if every coin were out already.',
+      },
+    },
+    {
+      title: 'A cap is not a promise',
+      chart: BTC_CAP_2021,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'A cap says how many coins can exist, never how much people will pay. From Lesson 15, a rising price is not value, and a rare coin still needs buyers. Bitcoin’s cap did not change between the 10 November 2021 close of 64,894 and the 18 June 2022 close of 18,965 (Lesson 1): down about 71%. After the 2024 halving it fell from 63,775 to 58,299, then rose to 71,437 (Lesson 3).',
+    },
+    {
+      title: 'Which coin is bigger?',
+      quiz: {
+        context:
+          'Two made-up coins. Coin A costs 5 USDT, with 100 million coins out. Coin B costs 1 USDT, with 1,000 million coins out.',
+        question: 'Which coin has the bigger market cap?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        options: [
+          'Coin A, because its price is five times higher',
+          'Coin B, 1,000 million against 500 million',
+          'They are the same size',
+          'It cannot be known',
+        ],
+        correct: 1,
+        explain:
+          'Market cap is price times coins out. Coin A: 5 × 100 million = 500 million. Coin B: 1 × 1,000 million = 1,000 million. The cheaper coin is bigger. To find the coins out for a real coin, read the project’s own docs, its public code or a free site that lists the chain, not a post that says “I heard”.',
+      },
+    },
+  ],
+  // Your call, after the last card: a friend says a capped coin can only rise
+  moment: {
+    context:
+      'A friend writes: “Bitcoin stops at 21 million, so it can only go up. Buy now!” Zoe has no plan written for it yet.',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Buy now, because a cap means the price can only go up',
+      'Wait for the next halving, then buy, since it comes every four years',
+      'Note the cap, its date and source; plan before buying',
+    ],
+    correct: 2,
+    explain:
+      'A cap says what is allowed, not what people will pay: Bitcoin’s cap held while its price fell about 71% (Lesson 1). Waiting for a halving treats one event as a rule, and Lesson 3’s chart went both ways. The fact goes in her notes with its date and source (Lesson 72); whether to buy waits for her plan (Lesson 28), size (Lesson 17) and stop (Lesson 21).',
+  },
+  checks: [],
+  notePrompt:
+    'Pick one coin from the app’s market list. Open the project’s own site and find the page with its supply. Write its max supply, if it has one, and the supply out now, the date and the page.',
+  canDo: [
+    { text: 'tell circulating supply from max supply, and know what total supply adds' },
+    { text: 'say how new coins arrive and what a burn does' },
+    { text: 'work out a market cap and a fully diluted value from a price and two counts' },
+    { text: 'say where to read a coin’s cap and schedule for free, and why a page’s date matters' },
+    { text: 'say why a cap is not a prediction' },
+  ],
+  recap: {
+    title: 'How many coins exist',
+    points: [
+      { text: 'Circulating supply is out now. Max supply is the most that can ever exist.' },
+      { text: 'New coins arrive by rule, and some chains destroy coins: a burn.' },
+      {
+        text: 'Price times coins out is market cap. Fully diluted value uses the most that can exist.',
+      },
+      { text: 'A cap says how many, not how much people will pay.' },
+    ],
+    highlight: {
+      text: 'You can now read a coin’s supply counts, work out a market cap and say what a cap does and does not tell you. Next up: Lesson 74, “Locked coins and the day they open”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 74 — Locked coins and the day they open (chapter 21, 2026-12-22) ──────────────────────────────────────
+// Fact-checked text note 267 (outline note 256), built from it. Re-read at the build on 2026-12-22: the Arbitrum
+// Foundation docs "Airdrop eligibility and distribution" (10 billion initial supply cap; the split 35.28 / 26.94 team,
+// contributors and advisors / 17.53 investors / 11.62 / 7.5 Foundation / 1.13; "4 year lockups, with the first unlocks
+// happening one year after the token generation event (3/16/2023) and then monthly unlocks for the remaining three
+// years"; the Foundation's lockup "began on 4/17/2023 and linearly unlocks over the course of four years", enforced by
+// its Vesting Budget Smart Contract Wallet) and "Token Circulating Supply" (the first unlock starts 16 March 2024;
+// 1,537,398,145 out on 7 March 2024 and an expected 2,653,939,384 on 17 March, team 673,500,000 and investors
+// 438,250,000, "a best estimate"); Bybit v5 kline spot ARBUSDT and BTCUSDT daily (UTC) closes, 12 to 25 March 2024.
+// ARB is not one of the app's nine markets, so its scene is drawn from the closes (no ChartScene). The app has no
+// unlock data. SunCoin is made up (its 1,000 million coins and its 500 million out match Lesson 73's).
+
+const lessonTokenUnlocks: Lesson = {
+  id: 'lesson-token-unlocks',
+  number: 74,
+  title: 'Locked coins and the day they open',
+  stage: 'What sits behind the price',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'The ten-day countdown',
+      art: 'unlockCalendar',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Zoe sees a post: “100 million SunCoin unlock on Friday! Ten days left!” It comes with a countdown clock, an arrow and no source. Is that scary, or ordinary? Some coins keep part of their supply locked until set days. Today you read such a schedule: what opens, how big it is next to the coins already out, and what it can never tell you.',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekUnlocks',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What vesting and a cliff are',
+        'What an unlock opens, and what it does not',
+        'How to size a piece against the coins already out',
+        'What one real unlock did, and why it is not a rule',
+      ],
+    },
+    {
+      title: 'Who gets the coins at the start',
+      art: 'splitBar',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'When a project makes a coin or token (Lesson 5), it also decides who gets which share. SunCoin, made up, starts with 1,000 million coins: 40% to the community, 24% to the team, 20% to early backers and 16% to a project fund. The project’s own docs, a primary source from Lesson 72, show the split. Each group can have its own lock.',
+    },
+    {
+      title: 'Locked, then handed out',
+      art: 'vestingGrid',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Locked coins are not free to move yet. [[Vesting|vesting]] means they open in pieces. A [[cliff|cliff]] is the wait before the first piece. SunCoin’s team coins: nothing opens for 12 months, then one piece at the end of each month for 24 months. First piece: end of month 13. Last: end of month 36.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as an allowance paid in instalments. It stops matching where an opened coin is the holder’s own, to keep or spend.',
+      },
+    },
+    {
+      title: 'Read the schedule',
+      quiz: {
+        question:
+          'SunCoin’s advisors’ coins: nothing opens for 6 months, then one piece at the end of each month for 12 months. When does the last piece open?',
+        presenter: { who: 'tock', mood: 'curious', pose: 'stand' },
+        options: [
+          'At the end of month 6, when the wait ends',
+          'At the end of month 12, after one year',
+          'At the end of month 17, in the last stretch',
+          'At the end of month 18',
+        ],
+        correct: 3,
+        explain:
+          'The 6 quiet months come first. Then 12 pieces follow, one at the end of each month: the first at the end of month 7, the 12th at the end of month 18. Month 17 is the 11th piece. Month 12 forgets the wait. Month 6 is where the wait ends, and the first piece comes a month later.',
+      },
+    },
+    {
+      title: 'Math: a schedule',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'SunCoin’s team holds 240 million coins, to open in 24 equal monthly pieces. How big is each piece? How many coins are open after six pieces, and how many are still locked? Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Piece a month', sum: '240,000,000 ÷ 24 = 10,000,000' },
+          { label: 'Open after 6 pieces', sum: '10,000,000 × 6 = 60,000,000' },
+          { label: 'Still locked', sum: '240,000,000 − 60,000,000 = 180,000,000' },
+        ],
+        answer:
+          'Each piece is **10 million** coins. After six pieces, 60 million are open and **180 million** are still locked.',
+      },
+    },
+    {
+      title: 'An unlock opens, it does not sell',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A [[token unlock|token-unlock]] is a day when locked coins become free to move. Their holders may keep them, send them somewhere or sell them, and the schedule cannot say which. Coins sent to an exchange are one clue, and a later lesson reads it, but even that does not say what comes next. Opened is not sold.',
+    },
+    {
+      title: 'What does an unlock tell you for sure?',
+      quiz: {
+        question:
+          'Say the schedule is right: 100 million SunCoin unlock on Friday. What does the unlock itself tell you for sure?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'All of those coins will be sold that day',
+          'The coins are free to move from then',
+          'The price will fall once the coins open',
+          'The price will rise once the coins open',
+        ],
+        correct: 1,
+        explain:
+          'If the schedule is right, those coins are free to move from that day: that is all it says. Their holders may keep, send or sell them, and no schedule can say which. So it does not say the price will fall, and it does not say it will rise.',
+      },
+    },
+    {
+      title: 'Math: big or small?',
+      art: 'unlockSize',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A headline says 100 million coins unlock. Is that big? It depends on what is already out. SunCoin has 500 million out now (its circulating supply, Lesson 73). How many are out after the piece opens, and what share of the coins out is the piece? Then try the same piece on a coin with 4,000 million out. Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Out after the piece', sum: '500,000,000 + 100,000,000 = 600,000,000' },
+          { label: 'Piece, share of out', sum: '100,000,000 ÷ 500,000,000 = 0.2' },
+          { label: 'As a percent', sum: '0.2 × 100 = 20%' },
+          { label: 'Same piece, bigger coin', sum: '100,000,000 ÷ 4,000,000,000 = 0.025' },
+          { label: 'As a percent', sum: '0.025 × 100 = 2.5%' },
+        ],
+        answer:
+          'The piece is **20%** of SunCoin’s coins out, and **2.5%** on the coin with 4,000 million out: the same headline number, a share eight times smaller. SunCoin’s coins out grow by a fifth. Opened coins are free to move, not sold.',
+      },
+    },
+    {
+      title: 'Where to look',
+      art: 'sourceLadder',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Start with the project’s own docs or tokenomics page (how its coins are shared out), and the blog of the foundation behind it: primary sources (Lesson 72). A lock can be a program on the chain that anyone can read. A third-party unlock calendar is second-hand: check its dates against the project’s page. Write down the date you read it. Some sites charge, none is needed, and we name none.',
+    },
+    {
+      title: 'Which page do you trust first?',
+      quiz: {
+        question:
+          'A video counts down to a big unlock. Which page do you trust first for the date?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        options: [
+          'The project’s own docs',
+          'A chat post that quotes the date',
+          'A “leaked” image of a schedule',
+          'The countdown video itself',
+        ],
+        correct: 0,
+        explain:
+          'The project’s own docs are the primary source (Lesson 72). The other three repeat it second-hand or show no source, and any of them can be wrong or old. Even the docs carry a date, so write down when you read them.',
+      },
+    },
+    {
+      title: 'One real unlock',
+      art: 'arbSplit',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Arbitrum’s ARB, a governance token (Lesson 5), started with 10 billion coins. Its docs give team, contributors and advisors 26.94% and investors 17.53%, on four-year locks, the first unlock one year in. Its supply page says it starts on 16 March 2024 and expects a quarter of both groups out by 17 March. That adds 1,111.75 million to the 1,537.4 million out on 7 March: 72.3% more (our sum; the docs call theirs an estimate).',
+    },
+    {
+      title: 'Math: two starts, one fall',
+      art: 'unlockDay',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Arbitrum closed at 2.017 on 12 March 2024, 2.116 on 13 March and 1.757 on 16 March, the day the first unlock starts (daily closes, UTC; the docs give no hour). How far did it fall to 16 March if you start from the 13th? And if you start from the 12th? Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Fall from 13 March', sum: '1.757 − 2.116 = −0.359' },
+          { label: 'Divide by the 13th', sum: '−0.359 ÷ 2.116 ≈ −0.170' },
+          { label: 'As a percent', sum: '−0.170 × 100 = −17.0%' },
+          { label: 'Fall from 12 March', sum: '1.757 − 2.017 = −0.260' },
+          { label: 'Divide by the 12th', sum: '−0.260 ÷ 2.017 ≈ −0.129' },
+          { label: 'As a percent', sum: '−0.129 × 100 = −12.9%' },
+        ],
+        answer:
+          'The same fall reads as **17.0%** or **12.9%**, depending on the day you start. Bitcoin fell 10.6% from 13 to 16 March (73,079.40 to 65,304.54), so much of the market fell too. The start day is a choice, and it changes the story.',
+      },
+    },
+    {
+      title: 'One episode is not a rule',
+      art: 'unlockAfter',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'By the 15 March close, the day before, ARB was already 10.7% under the 13th. On 18 March it closed 7.6% under the unlock day’s close, and on 25 March 1.9% under. We picked this month afterwards (hindsight, from Lesson 15). One coin, one month: we cannot say unlocks move prices up or down. A date everyone can read may already be in the price (Lesson 29). This is not advice to buy or sell before one.',
+    },
+    {
+      title: 'What can a schedule tell you?',
+      quiz: {
+        format: 'pick',
+        question: 'Which three things can an unlock schedule tell you? Pick three.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        tiles: [
+          { label: 'When each piece opens', icon: 'calendar', right: true },
+          { label: 'How many coins each piece opens', icon: 'coins', right: true },
+          { label: 'Which group the coins belong to', icon: 'people', right: true },
+          { label: 'Which way the price will go', icon: 'lightning', right: false },
+          { label: 'The best day to sell', icon: 'repeat', right: false },
+          { label: 'Which wallet will sell', icon: 'safe', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A schedule is a list of dates, sizes and groups, and anyone can read it. Set a size beside the coins already out (Lesson 73) to get its share. A schedule cannot tell you what holders will do, so it cannot say which way the price goes, the best day to sell, or which wallet will sell.',
+      },
+    },
+  ],
+  // Your call, after the last card: a chat says an unlock is Friday and everyone should sell
+  moment: {
+    context:
+      'A chat group says SunCoin has an unlock on Friday and everyone should sell at once. You hold some SunCoin, and you wrote a trade plan (Lesson 28).',
+    question: 'What do you do first?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Sell everything now, before everyone else in the chat does',
+      'Ignore it, because unlock schedules never matter to any price',
+      'Read the docs’ schedule, size the piece, note your plan',
+      'Buy now, because a drop like that must bounce straight back',
+    ],
+    correct: 2,
+    explain:
+      'A schedule is public and worth reading: is the post even true, how big is the piece next to what is out, and what does your plan say? Selling everything because a chat said so, or buying because it “must bounce”, lets a guess decide. Ignoring it throws away a fact you can look up. Nothing here says the price will rise or fall.',
+  },
+  checks: [],
+  notePrompt:
+    'Pick one coin from the app’s market list. Outside the app, find the project’s docs or tokenomics page. Write in your journal whether it says anything about locked coins (some have none), and the date you read it.',
+  canDo: [
+    { text: 'say what vesting, a cliff and a token unlock are' },
+    { text: 'read a schedule: when pieces open and how big each one is' },
+    { text: 'turn a piece into a share of the coins already out' },
+    { text: 'say what an unlock does, and does not, tell you' },
+    { text: 'find a schedule in the project’s own docs and write the date you read it' },
+  ],
+  recap: {
+    title: 'Locked coins and the day they open',
+    points: [
+      { text: 'Locked coins can open in pieces over months: vesting, after a cliff.' },
+      { text: 'Compare a piece with the coins already out: the share matters, not the headline.' },
+      { text: 'An unlock opens coins. It does not sell them.' },
+      { text: 'One real unlock is one episode, and the start day you pick changes the story.' },
+    ],
+    highlight: {
+      text: 'You can now say what vesting, a cliff and an unlock are, and read a schedule’s pieces against the coins already out. You know an unlock is not a signal. Next up: Lesson 75, “Is anyone using it?”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 75 — Is anyone using it? (chapter 21, 2026-12-22) ─────────────────────────────────────────────────────
+// Fact-checked text note 268 (outline note 256), built from it. Re-read at the build on 2026-12-22: Bitcoin blocks
+// 981,087 to 981,092 on mempool.space (`/api/v1/block/<hash>`: tx_count, extras.totalFees, timestamp) with the hashes
+// from blockstream.info: transactions 4,434 + 3,885 + 3,074 + 8,262 + 4,401 + 3,892 = 27,948; fees 676,696 + 3,415,121 +
+// 1,941,114 + 1,009,403 + 1,738,195 + 1,777,719 = 10,558,248 satoshi = 0.10558248 BTC; reward 3.125 BTC a block; header
+// times 21 December 2026, 16:22:46 to 17:18:38 UTC. Coin Metrics' community catalogue (definitions only, no figure):
+// TxCnt "initiated by a user (human or machine)", FeeTotNtv "do not include new issuance", AdrActCnt "either as a
+// recipient or originator of a ledger change". Arbitrum Foundation docs, "Airdrop eligibility and distribution": "To
+// prevent bots from taking advantage of the airdrop, a number of anti-Sybil rules were established". Bitcoin white paper
+// section 10 ("a new key pair should be used for each transaction") and the Bitcoin Wiki, Address reuse ("send a brand
+// new address to each person who pays you"). One address serving many people has only secondary sources, so it stays
+// "can". The app has no on-chain data. AppCoin and SunCoin are made up. Practice tour pending (none exists).
+
+const lessonRealUse: Lesson = {
+  id: 'lesson-real-use',
+  number: 75,
+  title: 'Is anyone using it?',
+  stage: 'What sits behind the price',
+  minutes: 12,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'A busy shop?',
+      art: 'usersBanner',
+      presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
+      text: 'AppCoin is a made-up coin. Its website shows a big banner: “1,000,000 users!” Zoe, our trader friend, reads it twice. A million people, in a week? She wonders what was counted. People? Phones? Payments? Clicks anyone could repeat? The banner has no date, no link and no word on how the number was made. A coin can look busy on its banner. How would you check whether anyone really uses it?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekRealUse',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'Three ways to count how much a coin is used',
+        'Where to look those numbers up for free',
+        'Why an address is not a person',
+        'How to tell a story from a count',
+      ],
+    },
+    {
+      title: 'Three ways to count use',
+      art: 'usageBars',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A chain that people use leaves a [[usage count|usage-count]], and there are three common ones. Transactions: how many actions were recorded. Fees paid: what users paid for room in the blocks (the [[network fee|network-fee]] of Lesson 8). Active addresses: how many addresses took part, as sender or receiver (an address is where coins sit, Lesson 7). A count says that something happened, not why. Each site writes its own rule for what counts, so read it first.',
+    },
+    {
+      title: 'Which count answers it?',
+      quiz: {
+        context:
+          'AppCoin, made up. A site lists three numbers for this week: 120,000 transactions, 4.2 coins of fees paid, 30,000 active addresses.',
+        question: 'Which one answers “how much did people pay to use the chain”?',
+        presenter: { who: 'tock', mood: 'curious', pose: 'stand' },
+        options: [
+          'Fees paid: 4.2 coins',
+          'Transactions: 120,000',
+          'Active addresses: 30,000',
+          'The coin’s price',
+        ],
+        correct: 0,
+        explain:
+          'Fees paid adds up what users paid for room in the blocks (Lesson 8). Transactions count the actions, whatever each one cost. Active addresses count who took part. The price is what the last deal paid, not what the chain charged.',
+      },
+    },
+    {
+      title: 'Where to look, free',
+      art: 'sourceLadder',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A public chain is written in the open: look its use up yourself, free, no account. A free website lists every block and payment: for Bitcoin, mempool.space and blockstream.info are two. Type the address yourself; never follow a link in a post. This is the ledger of Lesson 2 seen through a window, a primary source (Lesson 72). Write the date you looked. None of it is in this app. A later lesson shows how to read one.',
+    },
+    {
+      title: 'Math: six real blocks',
+      art: 'sixBlocks',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Are fees big or small next to the new coins? Real Bitcoin, six blocks in a row, numbers 981,087 to 981,092, found between 16:22 and 17:18 UTC on 21 December 2026. Together they held 27,948 transactions, and users paid 0.10558 BTC in fees. Each block also pays 3.125 new coins to its miner, since the 2024 halving (Lesson 3). Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Fees a block', sum: '0.10558 ÷ 6 ≈ 0.0176' },
+          { label: 'Share of the new coins', sum: '0.0176 ÷ 3.125 ≈ 0.0056' },
+          { label: 'As a percent', sum: '0.0056 × 100 = 0.56%' },
+        ],
+        answer:
+          'Small: fees were about **0.56%** of the 3.125 new coins a block pays. One afternoon, not a rate.',
+      },
+    },
+    {
+      title: 'What that tells you, and not',
+      art: 'sixBlocks',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'In these six blocks, miners were paid almost all in new coins, not fees. The blocks also differ: one held 8,262 transactions, another 3,074, and fees ran from 0.0068 to 0.0342 BTC a block. So a few blocks are no rate. Nor do they say if a price should be higher or lower. Another chain’s “transactions” may count different things: read what each site counts before you set two numbers side by side.',
+    },
+    {
+      title: 'What can six blocks tell you?',
+      quiz: {
+        format: 'pick',
+        question: 'Six real blocks are all you have. Which two things can you say? Pick two.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        tiles: [
+          { label: 'Fees were small next to the new coins', icon: 'coins', right: true },
+          { label: 'One afternoon is not a rate', icon: 'calendar', right: true },
+          { label: 'Fees will stay this small', icon: 'eye', right: false },
+          { label: 'The chain is unused', icon: 'people', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The sample did show fees at 0.56% of the new coins, and the blocks differ a lot (3,074 to 8,262 transactions), so an afternoon is not a rate. Nothing here says what fees will do next, and 27,948 transactions in under an hour is not an unused chain.',
+      },
+    },
+    {
+      title: 'One address, one person?',
+      art: 'addressVsPerson',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A count of active addresses counts addresses, not people. One person can use many: a wallet can make a fresh address for each payment. One address can serve many: a company can keep its customers’ coins together at shared addresses.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as counting mailbox slots (Lesson 7) to guess how many people live in a building. It stops matching where a new slot costs nothing and takes seconds.',
+      },
+    },
+    {
+      title: 'Read the count',
+      quiz: {
+        context: 'AppCoin, made up, shows 8,000 active addresses this week.',
+        question: 'What does that count tell you?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'Exactly 8,000 buyers',
+          'Its price will rise',
+          'It counts addresses; people may be fewer or more',
+          '8,000 different people each used it once this week',
+        ],
+        correct: 2,
+        explain:
+          'The count is of addresses. One person can use many, and one address can serve many people, so 8,000 addresses can be fewer or more than 8,000 people. A count says nothing about the price: it is a fact about use, not a prediction.',
+      },
+    },
+    {
+      title: 'Math: one group, many addresses',
+      art: 'addressVsPerson',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'AppCoin, made up, shows 50,000 active addresses in a week. A wallet can make many addresses. Suppose, made up, one group of 1,500 people each uses 20 of them. How much of the count is that group? Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Group’s addresses', sum: '1,500 × 20 = 30,000' },
+          { label: 'Other addresses', sum: '50,000 − 30,000 = 20,000' },
+          { label: 'Share from the group', sum: '30,000 ÷ 50,000 = 0.6' },
+          { label: 'As a percent', sum: '0.6 × 100 = 60%' },
+        ],
+        answer:
+          '**60%** of AppCoin’s addresses come from 1,500 people. The address count says little about how many people use it.',
+      },
+    },
+    {
+      title: 'A story, or a count?',
+      art: 'storyOrCount',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'A story says what might happen: a roadmap, a partner’s name, a promise. A count is a number a stranger can redo from a public source, with a date. Stories can be true, but they are not yet use. Lesson 15’s checks ask the same: what does it do, and does it work today? Ask of any claim: could someone else count this, and where?',
+    },
+    {
+      title: 'Sort the claims',
+      quiz: {
+        format: 'match',
+        question: 'Match each claim on a made-up coin’s page to what it is.',
+        presenter: { who: 'tock', mood: 'calm', pose: 'stand' },
+        pairs: [
+          {
+            term: '“AppCoin has partnered with a big company”',
+            meaning: 'A story: a name, no count behind it',
+          },
+          {
+            term: '“4,300 transactions in an hour”, from a public site',
+            meaning: 'A count of actions, anyone can redo',
+          },
+          {
+            term: '“Our roadmap ends in March”',
+            meaning: 'A story: a plan for later, not use yet',
+          },
+          {
+            term: '“2,000 addresses paid a fee this week”, listed',
+            meaning: 'A count of addresses, not people',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A partner’s name and a roadmap are stories: nobody has counted anything yet (a roadmap is a plan, as in Lesson 15, check 3). The hourly transactions are a count a stranger can redo on a public site. The listed fee payers are a count too, but of addresses, so they cannot say how many people paid.',
+      },
+    },
+    {
+      title: 'Counts can be pushed',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'A count can be inflated. A free reward for using an app can fill it with users who leave when the reward ends. One program can send thousands of transactions, and a data provider’s own definition counts a transaction started by “a user (human or machine)”. Teams know it: Lesson 74’s Arbitrum docs list rules against bots for its 2023 giveaway. A rising count is a reason to look closer: see if it holds after a reward ends.',
+    },
+    {
+      title: 'Put it on one page',
+      art: 'factSheet',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A [[fact sheet|fact-sheet]] is one page about one coin. What it does (Lesson 15, check 1). How many coins exist and when more come (Lesson 73). When locked coins open (Lesson 74). How it is used: one count, with its rule. Each line carries its date and its source (Lesson 72). The last line is what would change your mind. A sheet records facts. It does not rank coins, and it never says buy.',
+    },
+    {
+      title: 'Order: the sheet',
+      quiz: {
+        format: 'order',
+        question: 'Put the steps of a fact sheet in the order the sheet lists its lines.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        steps: [
+          'Pick one market and write what the coin does',
+          'Write its max and circulating supply, dated',
+          'Write the next unlock as a share of what is out',
+          'Set one usage count and its source beside those lines',
+          'Write what would change your mind',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'What the coin does comes first: every other number is about that thing (Lesson 15, check 1). The supply comes next (Lesson 73), because an unlock is measured against what is already out (Lesson 74). The sheet lists the usage count after the job, the supply and the unlock, so you set it beside them. What would change your mind goes last, written while the facts are in front of you.',
+      },
+    },
+  ],
+  // Your call, after the last card: a neat sheet and a friend who says buy now
+  moment: {
+    context:
+      'SunCoin, made up. Zoe’s one-page sheet is neat: a clear job, a dated supply, an unlock far away, a usage count rising for three weeks. A friend says: “Perfect sheet. Buy now.” She has no plan yet.',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Buy now: every line looks good',
+      'Wait for one more rising week of the count, then buy',
+      'Ask a chat what it thinks',
+      'Write her plan, size and stop first',
+    ],
+    correct: 3,
+    explain:
+      'The sheet says what the coin is. It does not give her entry, stop or size: those come from the plan (Lesson 28), the loss she accepts, the stop (Lesson 21) and the size (Lesson 17). A good sheet can sit beside a trade that loses, as passing Lesson 15’s checks proves nothing. A chat’s answer is a crowd, not a source (Lesson 18).',
+  },
+  checks: [],
+  notePrompt:
+    'Pick one coin from the app’s market list. In your journal, write one usage count for it, with its date, its source and what it counts.',
+  canDo: [
+    { text: 'name three ways to count how much a chain is used' },
+    { text: 'say why an address count is not a head count' },
+    { text: 'tell a story from a count a stranger can redo' },
+    { text: 'find a count free, and write its date and source' },
+    { text: 'keep a one-page fact sheet beside your plan' },
+  ],
+  recap: {
+    title: 'Is anyone using it?',
+    points: [
+      { text: 'Use can be counted three ways: transactions, fees paid, active addresses.' },
+      { text: 'Each count says something happened, not why or by whom.' },
+      { text: 'An address is not a person: the people behind a count could be fewer or more.' },
+      {
+        text: 'A story is not yet use, and a fact sheet sits beside your plan, never instead of it.',
+      },
+    ],
+    highlight: {
+      text: 'You can now name three ways to count use, say what each cannot tell you, and keep a one-page fact sheet beside your plan. No count predicts a price. Next up: the checkpoint on what sits behind the price.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -21269,6 +22306,10 @@ export const LESSONS: readonly Lesson[] = [
   lessonDivergencePlaces,
   lessonConfluence,
   lessonReadSetup,
+  lessonBehindPrice,
+  lessonSupplyRules,
+  lessonTokenUnlocks,
+  lessonRealUse,
 ];
 
 export function getLesson(id: LessonId): Lesson {
