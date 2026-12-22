@@ -346,6 +346,23 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'checkpoint', id: 'checkpoint-ch17', access: FREE },
     ],
   },
+  {
+    // Chapter 18 (outline notes 215, 2026-12-22): our own title, amber (the tones cycle green, amber, purple).
+    id: 'ch18',
+    number: 18,
+    title: 'Choosing your entry',
+    tone: 'amber',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-entry-styles', access: FREE },
+      { kind: 'lesson', id: 'lesson-early-or-proof', access: FREE },
+      { kind: 'lesson', id: 'lesson-style-to-order', access: FREE },
+      { kind: 'lesson', id: 'lesson-entry-traps', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch18', access: FREE },
+    ],
+    soon: [],
+  },
 ];
 
 /**

@@ -3045,8 +3045,170 @@ ATR is not in the app). Since 2026-12-22.
 1. Open the map → Expect the crown **Checkpoint: how wide are the swings?** after Lesson 60 in chapter 17, open to test out; no "coming soon" title in chapter 17.
 2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try, and no chart.
 3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons 58 to 60). [checkpoint.retry] starts again.
-4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "More chapters are on the way." (no next chapter yet); [checkpoint.done] → the map with the crown ticked. Reload → still
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "the next chapter is open." (chapter 18, since Lesson 61, 2026-12-22; "More chapters are on the way." before); [checkpoint.done] → the map with the crown ticked. Reload → still
    ticked (version 1 saved).
-5. Signed out, the landing page's path walk → Expect chapter 17 with its checkpoint as a built stop, no locked stop, and the card ticked ("Chapter 17 · 4 of 4 done"); all seventeen cards ticked; the FAQ
-   still says "Sixty lessons in seventeen chapters".
+5. Signed out, the landing page's path walk → Expect chapter 17 with its checkpoint as a built stop, no locked stop, and the card ticked ("Chapter 17 · 4 of 4 done"); the seventeen cards before chapter 18 ticked;
+   the FAQ said "Sixty lessons in seventeen chapters" ("Sixty-one lessons in eighteen chapters" since Lesson 61).
+6. Phone (390 px): no sideways scroll.
+
+### Learning path — Chapter 18, Lesson 61 "Four ways to get in" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 17's checkpoints passed, on `http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade and no Try it (no trade is taught; Lesson 63 holds the order).
+Since 2026-12-22.
+
+1. Open the map → Expect chapter 18 "Choosing your entry" (amber band) with Lesson 61 built and four locked "coming soon" titles after it ("Go early, or wait for proof", "From a way to an order", "Traps before you buy", "Checkpoint: choosing your entry"). [learn.card.start] Lesson 61 "Four ways to get in" → Expect screen 1 of 16, **Three ideas, one candle**: Solana's daily candles from 31 August to 18 September 2026
+   with a dashed line "Top of the zone" at 107.37 and an arrow "Close 112.74"; the text says "up 10.9% on the day", "5.0% over the ceiling zone of Lessons 39 and 40", the three ideas "Buy now.", "Wait for it to
+   come back.", "Skip it." and ends "What would make one of them a plan?".
+2. **What you will learn** (four stops: Entry / trigger · Break / or return · Floor / or turn · Our / count; the four lines "What an entry trigger is, and why you write it first" to "What our count found when
+   buying the return, not the break") → **An entry is one event** (a drawing: a dashed "zone top", a candle that closes over it, "close above: trigger met", a candle with only a wick over it, "wick only: not yet",
+   "one event, written before"; _Entry trigger_ tappable; "From Lesson 28"; Berwyn in glasses: "Think of it as a starting gun ... It stops matching here: everyone hears one gun, but you write your own.").
+3. **Which is a trigger?** (four options; pick the third, "A close above 52.00, the zone's top" → "Right." and the Why "an event you can check on a chart, written before"; any other → "Not quite." and **Try again**)
+   → **Way 1: buy the break** (the Solana chart to 18 September with arrows "Zone bottom 105.78" and "Close 112.74"; _Breakout_ tappable; "From Lesson 39", "5.0% over", "Zoe puts the stop just under the zone's bottom", "105.50", "7.24 under her entry", "more than a usual day's swing, 4.2 (Lesson 24)").
+4. **Way 2: buy the return** (the chart to 20 September, arrows "Close 112.74" and "Low 107.42"; _Retest_ tappable; "The trigger is the price back near 107.37", "Zoe's order would be a limit buy at 107.50, just above it", "Lesson 63 shows
+   how to place it") → **Math: a closer stop** (the same chart; Pulin in glasses; 4 steps: 107.50 − 105.50 = 2.00; 112.74 − 105.50 = 7.24; 14.00 ÷ 2.00 = 7;
+   14.00 ÷ 7.24 ≈ 1.93; ends "**7 coins** at the return entry and **1.93 coins** at the break entry, before fees. The 7 coins cost 752.50 ... an ordinary day can reach it"; "Lesson 24 calls it too tight").
+5. **Which stop goes with it?** (four options; pick the first, "Just under 40.00, past the zone's far edge" → "Right." and the Why "From Lesson 40", "(Lesson 39's break plan put the stop back inside the zone: a nearer
+   choice, for a different plan.)", "(Lesson 38)"; any other → "Not quite.") → **Way 3: buy the floor** (Bitcoin from 8 July to 2 August 2025, arrows "Filled 116,000.00" on 15 July, "Target 119,500.00" on 16 July
+   and "Stop 114,500.00" on 1 August; "116,100.10", "115,735.50", "a limit buy at 116,000.00 (100.10 under it)", "A second order at the same price filled on 30 July and was stopped out on 1 August").
+6. **Way 4: buy the turn** (Bitcoin from 14 November to 3 December 2026, arrows "Hammer", "Close 61,273.70" and "Stop hit, low 50,848.00"; _Hammer_ tappable; Berwyn worried; "6,273.70 under that close, 10.2%",
+   "Hindsight (Lesson 15) shows a stop can fill worse (Lesson 21)") → **Match: way to trigger** (four ways to four events; a wrong pairing → "Not quite." and **Try again**).
+7. **We counted** (two bars, "+1.1" for "buy the return, no fill = 0" and "+1.8" for "buy at the close"; captions "10-day return a confirmed break, in %", "before fees; our recipe", "overlapping days", "three coins, Bybit spot"; the text says "167
+   pushes above a 20-day high (a wick counts)", "124 closed above it", "filled in 106; 18 never did", "+1.1% a confirmed break", "17 rose in 10 days", "Before fees; not a rule.") → **Pick three: a way to get in sets** (six tiles; the right three are "What
+   you wait for", "Where the stop sits" and "How many coins the stop lets you hold"; "Which coin to pick" → "Not quite.").
+8. **Your call: just buy it** (three options; pick the second, "Write which way she is using, and its trigger, before she clicks" → "Right." and the Why "Writing the way and the trigger first turns a mood into a
+   rule (Lesson 28)"; any other → "Not quite.") → the summary ("One trigger, written first", four lines; "Next up: Lesson 62, “Go early, or wait for proof”.") and the close with four "You can now" lines and the note
+   sheet. No "Try it" screen.
+9. Phone (390 px): no sideways scroll; the three charts keep their arrows apart; the three new pictures sit inside the picture box with every caption inside its frame.
+10. Chart offline (or the history request failing) → each chart shows its drawn picture instead (a break and a retest, a floor and a ceiling, a hammer).
+11. Finish the lesson, then pass chapter 17's checkpoint on a fresh account → "the next chapter is open." and chapter 18 opens on the map.
+12. Signed out, the landing page's path walk → Expect "Chapter 18 · 1 of 5 done" (one built stop, four locked; not ticked; "2 of 5 done" since Lesson 62); the FAQ says "Sixty-one lessons in eighteen chapters" ("Sixty-two" since Lesson 62) and ends its list with "four ways to
+    get in: the break, the return, the floor and the turn".
+
+### Learning path — Chapter 18, Lesson 62 "Go early, or wait for proof" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 17's checkpoints passed and Lesson 61 done, on `http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade and no Try it (a **practice tour is
+pending**: `scale-in-two-buys`, buy a little twice on Spot and read Avg cost in Assets). Since 2026-12-22.
+
+1. Open the map → Expect chapter 18 "Choosing your entry" (amber band) with Lessons 61 and 62 built and three locked "coming soon" titles after them ("From a way to an order", "Traps before you buy", "Checkpoint:
+   choosing your entry"). [learn.card.start] Lesson 62 "Go early, or wait for proof" → Expect screen 1 of 17, **Two friends, one break**: Bitcoin's daily candles from 10 February to 4 March 2026 with a dashed line
+   "Zone top 70,973.40" and arrows "70,973.40", "70,000.90" and "Close 72,668.20"; the text says "six daily highs", "no day closed above it", "2.4% over the top", "Lena bought the moment price crossed the zone.
+   Zoe waited for the close." and ends "Who was smarter?".
+2. **What you will learn** (four stops: Early / entry · Stop / and size · Our / count · Two / pieces; the four lines "What going early costs, and what waiting for proof costs" to "How buying in two pieces works,
+   and its average cost") → **Boarding before the gate** (a drawing: a dashed "level", a candle still forming with a dashed top, an arrow "early: before the close" and one "proof: after the close", "a candle is
+   final at its close"; _Early entry_ tappable; "On Spot there is no stop buy (Lesson 21)", "click Market"; Berwyn in glasses: "Think of it as boarding before the gate opens ... It stops matching here: a gate
+   announcement is a fact, and a price break can be taken back.").
+3. **Waiting for the close** (Solana from 31 August to 27 September 2026, a dashed line "Zone top 107.37", arrows "Close 112.74" and "121.99"; "From Lesson 32, a close counts and a wick does not", "paid 5.37 less a
+   coin", "up 13.6% for the early buyer, 8.2% for the waiting one", "hindsight (Lesson 15)") → **Math: the price of waiting** (3 steps: 112.74 − 107.37 = 5.37; 5.37 ÷ 107.37 ≈ 0.05; 0.05 × 100 = 5.0; ends "Waiting
+   for the close cost about **5.0%** of the early price, before fees").
+4. **What does waiting cost?** (four options; pick the third, "A higher price for each coin" → "Right." and the Why "5.37 more a coin, 5.0%", "the same 0.1% each way"; any other → "Not quite." and **Try again**)
+   → **The other side** (Bitcoin to 6 March, a dashed line "Stop 69,900.00", arrows "Close 70,879.20" and "Low 67,744.90" (the 4 March close is no longer labelled here: it overlapped); Berwyn worried; "Back to Bitcoin. Its 4 March close is Lesson 32's confirmation of a turn",
+   "94.20 under the zone's top: a false breakout (Lesson 39)", "Lena lost 1,075.00 a coin (1.5%), Zoe 2,768.20 (3.8%)", "a real stop fills lower (Lesson 21)", "Lena's stop may have fired on 4 March").
+5. **Math: how many coins** (the same chart; Pulin in glasses; 4 steps: 70,975.00 − 69,900.00 = 1,075.00; 72,668.20 − 69,900.00 = 2,768.20; 100.00 ÷ 1,075.00 ≈ 0.093; 100.00 ÷ 2,768.20 ≈ 0.036; ends "**0.093
+   BTC** and Zoe **0.036 BTC**, before fees. The closer stop buys more coins, and an ordinary day reaches it sooner. 0.093 BTC costs about 6,600 USDT ...") → **Who can hold more?** (three options; pick the second, "The buyer at 50.00: 5 coins against 2" → "Right." and the Why "10.00 ÷
+   2.00 = 5 coins ... 10.00 ÷ 5.00 = 2 coins"; any other → "Not quite.").
+6. **We counted** (two bars, "+1.5" for "buy at the level, best case" and "+1.4" for "wait for the close above"; captions "average 10-day return a push, in %", "before fees; our recipe", "overlapping days, 167
+   pushes", "three coins, Bybit spot"; the text says "167 pushes above a 20-day high (a wick counts)", "that day or within 3 days, no trade as zero", "The 0.1-point gap is smaller than the noise", "not a rule"; the 43 and the 39 sit in the next Why) → **Pick three:
+   waiting for proof** (six tiles; the right three are "It raises your entry price", "It can put your stop farther away" and "It can miss the first part of the move"; "It removes every false break" →
+   "Not quite.").
+7. **Two pieces** (a drawing: two rows of three coins, "first piece, early" and "second piece, after the close", a line "average cost" between them and a dashed line "one stop price under both"; _Scale-in_
+   tappable; "Assets then shows one Avg cost", "A buy's Exits cover that buy (Lesson 22)") → **Math: two pieces, one average** (the same drawing; Berwyn in glasses; 6 steps: 10 ×
+   100.00 = 1,000.00; 10 × 104.00 = 1,040.00; 1,000.00 + 1,040.00 = 2,040.00; 2,040.00 ÷ 20 = 102.00; 102.00 − 96.00 = 6.00; 6.00 × 20 = 120.00; "The second price is not known yet, so you size the whole for the highest one you accept: here 104.00"; ends "One average cost of **102.00**, and one stop price at
+   96.00 puts **120.00** at risk across all 20 coins"). No "Try it" button on it.
+8. **Order: a two-piece plan** (drag and drop, five steps shuffled: "Write the stop, the early price, the highest second price you accept and the whole size" first, then "Buy the first piece at the early trigger, with the
+   stop", "Wait for a close above the level", "Buy the second piece, with the same stop price", "Check Assets: one Avg cost, both stops at one price"; a wrong order → "Not quite." and **Try again**).
+9. **Your call: it fell back** (three options; pick the first, "Keep the stop, add nothing, and wait for a close above 100.00" → "Right." and the Why "The second half was for proof, and the proof has not come",
+   "76 of 167 pushes (39 of the 43 that never closed above, 37 of the 124 that did)"; any other → "Not quite.") → the summary ("Early or proof: both cost something", four lines; "Next up: Lesson 63, “From a way to an order”.") and the close with four "You can now" lines and
+   the note sheet. No "Try it" screen.
+10. Phone (390 px): no sideways scroll; the three charts keep their arrows apart; the four new pictures sit inside the picture box with every caption inside its frame.
+11. Chart offline (or the history request failing) → each chart shows its drawn picture instead (a drawn chart for the two Bitcoin scenes, a floor and a ceiling for Solana).
+12. Signed out, the landing page's path walk → Expect "Chapter 18 · 2 of 5 done" (two built stops, three locked; not ticked); the FAQ says "Sixty-two lessons in eighteen chapters" and ends its list with "what
+    going early and waiting for proof each cost, and how a two-piece entry shares one average cost".
+
+### Learning path — Chapter 18, Lesson 63 "From a way to an order" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 17's checkpoints passed and Lessons 61 and 62 done, on `http://localhost:5173/dashboard/spot/BTC/USDT`. One practice card (`practice-buy`, optional) and no Try
+it screen; a **practice tour is pending**: `practice-limit-at-level` (a limit buy just over a level, then see it waiting). Since 2026-12-22.
+
+1. Open the map → Expect chapter 18 "Choosing your entry" (amber band) with Lessons 61 to 63 built and two locked "coming soon" titles after them ("Traps before you buy", "Checkpoint: choosing your entry"; one, the checkpoint, since Lesson 64).
+   [learn.card.start] Lesson 63 "From a way to an order" → Expect screen 1 of 16, **Five cents short**: Solana's daily candles from 31 August to 20 September 2026 with a dashed line "Zoe's limit" at 107.37 and arrows
+   "Close 112.74" and "Low 107.42"; the text says "places a limit buy at 107.37, the zone's top, and leaves it", "The day's low is 107.42", "the gap, 0.05, is too thin to see on this chart", "The retest came, as she planned. So why did she
+   miss it?".
+2. **What you will learn** (four stops: Pick the / order · Inside / the band · Cancel / rule · Write / it down; the four lines "Which order each way of getting in uses here" to "What to write down before you click")
+   → **One order for each way** (a drawing: "break, turn" to "market buy, after the close", "return, floor" to "limit buy, waits below the price", a faint "early break" to "stop buy, Perpetual only"; _Market order_ and
+   _Limit order_ tappable; "Spot has a Market tab and a Limit tab, and no Stop tab", "A stop buy starts when the price touches your level", "(Lesson 21)").
+3. **Match: plan to order** (four plans on the left: "Buy right after a close above 52.00", "Buy if the price comes back to 52.00", "Buy if it rises to 56.00, on Perpetual", "Sell if the buy falls to 49.50"; the
+   meanings "Market buy", "Limit buy at 52.00", "Stop buy", "A Stop loss, in the Exits section of a buy" are shuffled; all four right → "Right." and the Why "A close is a fact, so you act after it with a market buy"; any wrong → "Not quite."
+   and **Try again**).
+4. **A limit can miss** (a drawing: a magnified strip "107.30 to 107.60", a solid line "107.50 fills", a down candle with its "low", a dashed line "107.37 no fill", a bracket "gap 0.05, no fill", "gap enlarged to show
+   it"; "From Lesson 38, a level is a band", "A limit at 107.50, just above the zone's top, would have", "a real exchange may not fill an order the price only touches") → **Math: the miss, on paper** (Solana to 27
+   September, arrows "Low 107.42" and "Close 121.99"; 3 steps: 121.99 − 107.37 = 14.62; 14.62 ÷ 107.37 ≈ 0.1362; 0.1362 × 100 = 13.62%; ends "a rise of about **13.6%** on paper, before fees ... The next card shows what the same order did next").
+5. **It kept waiting** (Solana to 12 October, arrows "High 124.96", "Order fills" and "Stop fires"; Berwyn worried; "fell through 107.37 and the order filled", "a loss of about 1.87 a coin, 1.7%, before fees, and a
+   stop can fill lower (Lesson 21)", "it waits until you cancel it (Lesson 13)", "Fills and stops are daily-candle readings.") → **The order did not fill** (four options; pick the second, "Leave it waiting: the plan said
+   this price or no coin" → "Right." and the Why "the order simply waits (Lesson 13)"; any other → "Not quite.").
+6. **Put the stop in the same step** (the three-part plan picture of Lesson 22; "A spot buy has an Exits section with a Stop loss field (Lesson 21)", "Zoe's is 105.50"; Pulin in glasses: "Think of it as a seat belt,
+   buckled before you move ... may fill a little lower.") → **Cancel if it fails** (a drawing: five day boxes, "cancel after 5 days", a dashed line "cancel if price trades up to 118.25", "10% over the limit,
+   unfilled", a solid line "limit buy 107.50, waiting", "our examples, not a rule"; "Zoe's order on card 7 filled 18 days late"; the text ends "Both numbers are our examples.").
+7. **Order: write the entry note** (drag and drop, five lines shuffled: "The way and its trigger", "The order and its price", "The stop and its distance", "The size, from the stop", "The cancel line, once the order is sized"; a wrong order
+   → "Not quite." and **Try again**; right → the Why ends "Zoe's note: the return; limit buy 107.50, 0.13 over the zone's top; stop 105.50, 2.00 away (tight, as Lesson 61 said); 7 coins, losing 14.00 at the stop; cancel after 5 days or at 118.25") → **Pick three: write down before you click** (six tiles; the right three are "The way and its trigger", "The stop" and
+   "The size, from the stop"; "Today's news" → "Not quite.").
+8. **Your call: it ran away** (three options; pick the third, "Follow the note: take the order down, and accept the miss" → "Right." and the Why "the line (57.20) has been passed"; "Move the limit up to 60.00 so it
+   fills" or "Buy at market now, before it runs further" → "Not quite.") → **Try it: a market buy** (Pulin pointing; "It has no stop step, and no cancel: those lines stay in your note for your next real order."; the "Try it on the chart" button starts the
+   $100 Bitcoin Spot buy, then the Assets look) → the summary ("From a way to an order", four lines; "Next up: Lesson 64, “Traps before you buy”.") and the close with five "You can now" lines and the note sheet.
+9. Phone (390 px): no sideways scroll; the three charts keep their arrows apart; the four new pictures sit inside the picture box with every caption inside its frame.
+10. Chart offline (or the history request failing) → each chart shows its drawn picture instead (a break and a return for the first two Solana scenes, a floor and a ceiling for the third).
+11. Signed out, the landing page's path walk → Expect "Chapter 18 · 3 of 5 done" (three built stops, two locked; not ticked; "4 of 5 done" since Lesson 64); the FAQ says "Sixty-three lessons in eighteen chapters" ("Sixty-four" since Lesson 64) and ends its list with "which
+    order carries each way in, why a limit set at the exact level can miss, and when to cancel an order that is still waiting".
+
+### Learning path — Chapter 18, Lesson 64 "Traps before you buy" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 17's checkpoints passed and Lessons 61 to 63 done, on `http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade and no Try it screen: the practice tour
+it wants (`read-candle-clocks`: pick 1h, then 1d, hover the newest candle) is **pending**, so the close's note stands in. Since 2026-12-22.
+
+1. Open the map → Expect chapter 18 "Choosing your entry" (amber band) with Lessons 61 to 64 built and one locked "coming soon" title after them ("Checkpoint: choosing your entry").
+   [learn.card.start] Lesson 64 "Traps before you buy" → Expect screen 1 of 18, **The same jump, twice**: two Solana daily charts side by side, captioned "Solana, to 7 Mar" and "Solana, to 29 Aug", each stopped on its
+   jump (the left on 25 February with the arrow "88.06", the right on 19 August with "85.39"); the text says "rose 11.5% in one day and closed at 88.06", "rose 10.8% and closed at 85.39", "Would you buy at the
+   close of both days?".
+2. **What you will learn** (four stops: Chasing / a jump · Small / clocks · Bigger / clock · Check / the map; the four lines "What chasing is, and what our count says about a big jump" to "How to check a break against
+   a level on the bigger clock") → **Chasing** (Solana from 6 February to 7 March 2026 with arrows "88.06", "77.09" and "83.22"; _Chasing_ tappable; "From Lesson 13", "A break you wrote down first (Lesson 61) is a plan, not a chase", "greed says you will miss out (Lesson 18)", "closed at 85.89 and 81.85, then touched 77.09 on 28 February, 12.5% under the 88.06 close", "On 7 March it closed at 83.22, 5.5% under", "That is hindsight (Lesson 15)").
+3. **The other ending** (Solana from 2 to 29 August 2026, arrows "85.39" and "105.60"; "Ten days later, on 29 August, it closed at 105.60, which is 23.7% higher", "We name no cause for either move") → **What can you
+   say?** (four options; pick the third, "Nothing you can count on: the same size ended both ways" → "Right." and the Why "One pair of examples is not a rule either way"; any other → "Not quite.").
+4. **We counted: jumps** (a drawing: three amber bars "5% jump 47.4", "8% jump 44.0", "10% jump 44.9" under a dashed line "any day: 48.4", "higher 10 days later, in %", "our recipe; overlapping days", "three
+   coins, Bybit spot"; "184 days that closed 8% or more over the day before", "81 (44.0%) were higher ten days later", "On any day it is 48.4%", "the gap is small enough to be luck", "on three coins", "Our recipe is the rule we tested, and days overlap: not a rule.").
+5. **Waiting has a cost too** (the two Solana charts again, played on, each with a dashed line: "Limit 85.42" with the arrows "88.06" and "Filled" on the left, "Never filled" at 82.83 with "85.39" on the
+   right; "A limit order waits for your price (Lesson 13)", "It filled on 143 of 184 jumps (77.7%); 66 of those closed above the limit ten days later (46.2%)", "Of the 41 that never dipped, 30 closed higher (73.2%)", "(Lesson 61)",
+   "Waiting avoids the chase and misses some climbs.") → **Math: chase and wait in February** (Solana, February chart with "Chase 88.06", "Limit 85.42" and "83.22"; Berwyn in glasses; 4 steps: 83.22 − 88.06 =
+   −4.84; −4.84 ÷ 88.06 ≈ −0.055; 83.22 − 85.42 = −2.20; −2.20 ÷ 85.42 ≈ −0.026; ends "the chaser was **5.5%** down and the buyer with a limit **2.6%** down, before fees", "the 28 February low of 77.09", "up 23.7%").
+6. **Pick three: keeping your plan in charge** (six tiles; the right three are "Write the price you want before you look", "Let a limit order wait for that price" and "Size the coins from the stop"; "Buy because
+   the candle is green" → "Not quite."; all three right → "Right." and the Why "each let something else pick your entry") → **Small clocks, more signals** (a drawing: three rows "hourly", "4-hour", "daily" with
+   bars "75.4", "18.4", "2.9" and "flipped back 47.8%", "44.9%", "40.2%", "signals per 100 days of one coin", "three coins; one rule; our recipe", "daily sample is small"; "The time menu (Lesson 30) sets your clock", "(20 hours, about 3 days, 20 days)", "it signalled 75.4 times hourly", "A flip-back is a close back under within 3 candles, as in Lesson 39", "a tilt, not a law").
+7. **Think of it as a map** (a drawing: a daily chart with a dashed amber "zone" and a dashed "swing low", "daily: levels and swings", a boxed hourly window with an arrow "entry here" and "hourly: place the entry";
+   _Top-down_ tappable; Pulin in glasses: "Think of it as a map before a street view ... a map cannot tell you if the road is closed today.") → **Match: clock to job** (four on the left: "The bigger clock", "The
+   smaller clock", "The stop", "The size"; the meanings "Where the levels and swings are", "The entry price", "The price that proves you wrong", "Loss accepted ÷ stop distance" are shuffled; all four right →
+   "Right." and the Why "Each part has one job"; any wrong → "Not quite." and **Try again**).
+8. **We counted: the bigger clock** (a drawing: two bars "39.7" over "already over / daily 20-day high" and "48.3" over "more than 3% / under it", "hourly breaks that flipped back, in %", "flip-back test; our
+   recipe", "a tilt, not a filter"; "3,092 hourly breaks on three coins", "fewer flipped back: 39.7% (131 of 330)", "48.3% (1,109 of 2,296)", "held on Bitcoin and Solana, not on LINK, and not in every year", "The daily
+   50-day line (Lesson 49) ... made no difference: 48.1% and 47.2%", "A map, not a filter: it shows where to look.") → **Math: a small clock's close stop** (the map drawing; Pulin in glasses; 4 steps: 104.00 − 100.00 = 4.00; 104.00 −
+   103.00 = 1.00; 20.00 ÷ 4.00 = 5; 20.00 ÷ 1.00 = 20; ends "**5 coins** on the daily stop and **20 coins** on the hourly one", "Fees (0.1% each way) ... about 4.14 on 20 coins against 1.02 on 5, buying at 104.00 and selling at the stop", "20 coins cost 2,080.00").
+9. **Order: a top-down read** (drag and drop, five lines shuffled: "Open the daily chart and mark the zone and the last swing low", "Find the nearest level above and the nearest below", "Zoom in only to place the
+   entry", "Write the trigger and the stop, then size the coins from it", "Act only when the trigger shows"; a wrong order → "Not quite." and **Try again**; right → "Right." and the Why "The click waits for the
+   trigger you wrote (Lesson 61)").
+10. **Your call: a "perfect" five-minute break** (three options; pick the second, "Open the daily chart: find the ceiling and the stop" → "Right." and the Why "breaks gave a signal about 26 times as often
+    as on the daily"; "Buy at once, because it has just broken out of its range" or "Skip the daily chart, because it is too slow to matter here" → "Not quite.") → the summary ("Traps before you buy", four lines; "Next up: the checkpoint, “Checkpoint: choosing your
+    entry”.") and the close with five "You can now" lines and the note sheet ("Pick any coin and open its 1d chart, then its 1h chart (the time menu, Lesson 30). Write one thing the daily chart shows that the hourly chart does not.").
+11. Phone (390 px): no sideways scroll; the two side-by-side charts keep their captions and arrows apart; the five new pictures sit inside the picture box with every caption inside its frame.
+12. Chart offline (or the history request failing) → each chart shows its drawn picture instead (two small charts side by side for the paired scenes, a page of candles for the single ones).
+13. Signed out, the landing page's path walk → Expect "Chapter 18 · 4 of 5 done" (four built stops, one locked; not ticked); the FAQ says "Sixty-four lessons in eighteen chapters" and ends its list with "and what
+    chasing a big jump does and does not give you, and why a small clock shows more break signals, and why you read the bigger clock first".
+
+### Learning path — Chapter 18's checkpoint "Checkpoint: choosing your entry" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 17's checkpoints passed and Lessons 61 to 64 done, on
+`http://localhost:5173`. Since 2026-12-22.
+
+1. Open the map → Expect the crown **Checkpoint: choosing your entry** after Lesson 64 in chapter 18, open to test out; no "coming soon" title in chapter 18.
+2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try, and no chart.
+3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons 61 to 64). [checkpoint.retry] starts again.
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "More chapters are on the way." (chapter 18 is the last); [checkpoint.done] → the map with the crown ticked. Reload → still
+   ticked (version 1 saved).
+5. Signed out, the landing page's path walk → Expect chapter 18 with its checkpoint as a built stop, no locked stop, and the card ticked ("Chapter 18 · 5 of 5 done"); all eighteen cards ticked.
 6. Phone (390 px): no sideways scroll.

@@ -217,6 +217,14 @@ export const CONCEPT_IDS = [
   // Chapter 17, Lesson 60 (2026-12-22)
   'true-range',
   'atr',
+  // Chapter 18, Lesson 61 (2026-12-22)
+  'entry-trigger',
+  // Chapter 18, Lesson 62 (2026-12-22)
+  'early-entry',
+  'scale-in',
+  // Chapter 18, Lesson 64 (2026-12-22)
+  'chasing',
+  'top-down',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -1343,6 +1351,44 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'ATR (average true range)',
     peek: 'The true range of the last 14 days, smoothed so newer days count most. It says how far a day usually travels, never which way.',
     think: 'a river’s usual width.',
+    access: FREE,
+  },
+  // Chapter 18, Lesson 61 (2026-12-22)
+  {
+    id: 'entry-trigger',
+    term: 'Entry trigger',
+    peek: 'The one event your plan waits for before buying, written before it happens: a close above a price, or a price reached. It is a price or a candle, never a feeling.',
+    think: 'a starting gun: runners go at the shot, not when they feel ready.',
+    access: FREE,
+  },
+  // Chapter 18, Lesson 62 (2026-12-22)
+  {
+    id: 'early-entry',
+    term: 'Early entry',
+    peek: 'Buying before the sign you would wait for, such as the close above a level. It can give a closer stop and a better price, and it is stopped out on the breaks that fail.',
+    think: 'boarding before the gate opens.',
+    access: FREE,
+  },
+  {
+    id: 'scale-in',
+    term: 'Scale-in',
+    peek: 'Buying in two or more pieces, such as half early and half after the close. The pieces share one average cost, and one stop price covers them all.',
+    think: 'filling a bucket in two pours.',
+    access: FREE,
+  },
+  // Chapter 18, Lesson 64 (2026-12-22). The word first appears in Lesson 13's Why; this entry owns it
+  {
+    id: 'chasing',
+    term: 'Chasing',
+    peek: 'Paying more than the price you chose, often after a big jump, because of a feeling. It lets the crowd, not your plan, set the entry.',
+    think: 'running after a bus that has already left: you spend the effort and may still be late.',
+    access: FREE,
+  },
+  {
+    id: 'top-down',
+    term: 'Top-down',
+    peek: 'Reading the bigger clock first for levels and swings, then the smaller one to place the entry.',
+    think: 'a map before a street view.',
     access: FREE,
   },
 ];

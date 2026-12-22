@@ -12803,6 +12803,633 @@ function AtrBars() {
   );
 }
 
+// ─── Lesson 61 (chapter 18, 2026-12-22): four ways to get in ───
+// The candles are made up; the two bars are drawn from our count of Bitcoin, Solana and LINK (Bybit spot daily
+// candles, closed days to 20 Dec 2026). Amber and white; green and red only for an up or a down candle.
+
+const PeekEntryStyles = peek([
+  { Icon: Target, line1: 'Entry', line2: 'trigger' },
+  { Icon: TrendUp, line1: 'Break', line2: 'or return' },
+  { Icon: Compass, line1: 'Floor', line2: 'or turn' },
+  { Icon: ListChecks, line1: 'Our', line2: 'count' },
+]);
+
+/** A made-up zone top: one candle that closes above it (the trigger is met), one that only pokes a wick over it */
+function EntryTrigger() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <line
+        x1="104"
+        x2="304"
+        y1="62"
+        y2="62"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={204} y={57} tone="amber">
+        zone top
+      </Say>
+      <g className={styles.up}>
+        <line x1="150" x2="150" y1="36" y2="88" className={styles.wick} />
+        <rect x="143" y="42" width="14" height="40" rx="1" className={styles.body} />
+      </g>
+      <g className={styles.up}>
+        <line x1="258" x2="258" y1="40" y2="100" className={styles.wick} />
+        <rect x="251" y="72" width="14" height="22" rx="1" className={styles.body} />
+      </g>
+      <Say x={150} y={116} tone="white">
+        close above:
+      </Say>
+      <Say x={150} y={128} tone="amber">
+        trigger met
+      </Say>
+      <Say x={258} y={116} tone="white">
+        wick only:
+      </Say>
+      <Say x={258} y={128} tone="muted">
+        not yet
+      </Say>
+      <Say x={204} y={147} tone="muted">
+        one event, written before
+      </Say>
+    </>
+  );
+}
+
+/** Our count of buying a return to the old high, against buying at the close, mean 10-day return a confirmed break */
+function CountBarsReturn() {
+  const base = 88;
+  const k = 26;
+  const groups: [number, string, string, number, string][] = [
+    [160, 'buy the return,', 'no fill = 0', 1.1, styles.amber],
+    [248, 'buy at the', 'close', 1.8, styles.white],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        10-day return a confirmed break, in %
+      </Say>
+      {groups.map(([cx, line1, line2, v, tone]) => (
+        <g key={line1}>
+          <rect
+            x={cx - 22}
+            y={base - v * k}
+            width="44"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${tone}`}
+          />
+          <Say x={cx} y={base - v * k - 4} tone="white">
+            {`+${v.toFixed(1)}`}
+          </Say>
+          <Say x={cx} y={base + 13} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 25} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={126} tone="amber">
+        before fees; our recipe
+      </Say>
+      <Say x={204} y={138} tone="muted">
+        overlapping days
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        three coins, Bybit spot
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 62 (chapter 18, 2026-12-22): go early, or wait for proof ───
+// The candle and the coins are made up; the two bars are drawn from our count of Bitcoin, Solana and LINK (Bybit spot
+// daily candles, closed days to 20 Dec 2026). Amber and white; green only for the up candle.
+
+const PeekEarlyProof = peek([
+  { Icon: Clock, line1: 'Early', line2: 'entry' },
+  { Icon: Ruler, line1: 'Stop', line2: 'and size' },
+  { Icon: ListChecks, line1: 'Our', line2: 'count' },
+  { Icon: Stack, line1: 'Two', line2: 'pieces' },
+]);
+
+/** A candle still forming above a dashed level: an arrow before its close (early) and one after it (proof) */
+function EarlyOrProof() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <line
+        x1="104"
+        x2="304"
+        y1="64"
+        y2="64"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={106} y={58} tone="amber" anchor="start">
+        level
+      </Say>
+      <line
+        x1="204"
+        x2="204"
+        y1="30"
+        y2="52"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      <g className={styles.up}>
+        <line x1="204" x2="204" y1="52" y2="104" className={styles.wick} />
+        <rect x="196" y="56" width="16" height="36" rx="1" className={styles.body} />
+      </g>
+      <PathArrow
+        points={[
+          [148, 112],
+          [188, 94],
+        ]}
+        className={styles.amber}
+      />
+      <PathArrow
+        points={[
+          [260, 112],
+          [220, 94],
+        ]}
+        className={styles.white}
+      />
+      <Say x={104} y={126} tone="amber" anchor="start">
+        early:
+      </Say>
+      <Say x={104} y={138} tone="muted" anchor="start">
+        before the close
+      </Say>
+      <Say x={226} y={126} tone="white" anchor="start">
+        proof:
+      </Say>
+      <Say x={226} y={138} tone="muted" anchor="start">
+        after the close
+      </Say>
+      <Say x={204} y={22} tone="muted">
+        a candle is final at its close
+      </Say>
+    </>
+  );
+}
+
+/** Our count of buying at the level (a best case) against waiting for a close above, mean 10-day return a push */
+function CountBarsEarly() {
+  const base = 88;
+  const k = 30;
+  const groups: [number, string, string, number, string][] = [
+    [160, 'buy at the', 'level, best case', 1.5, styles.amber],
+    [248, 'wait for the', 'close above', 1.4, styles.white],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        average 10-day return a push, in %
+      </Say>
+      {groups.map(([cx, line1, line2, v, tone]) => (
+        <g key={line1}>
+          <rect
+            x={cx - 22}
+            y={base - v * k}
+            width="44"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${tone}`}
+          />
+          <Say x={cx} y={base - v * k - 4} tone="white">
+            {`+${v.toFixed(1)}`}
+          </Say>
+          <Say x={cx} y={base + 13} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 25} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={126} tone="amber">
+        before fees; our recipe
+      </Say>
+      <Say x={204} y={138} tone="muted">
+        overlapping days, 167 pushes
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        three coins, Bybit spot
+      </Say>
+    </>
+  );
+}
+
+/** Two rows of three coins bought at two prices, one average cost line between them and one stop line under both */
+function SplitEntry() {
+  const rows: [number, string, string, string][] = [
+    [40, 'first piece,', 'early', styles.white],
+    [96, 'second piece,', 'after the close', styles.amber],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {rows.map(([y, line1, line2, tone]) => (
+        <g key={line1}>
+          {[126, 152, 178].map((cx) => (
+            <circle key={cx} cx={cx} cy={y} r="9" className={`${styles.body} ${tone}`} />
+          ))}
+          <Say x={206} y={y - 2} tone="white" anchor="start">
+            {line1}
+          </Say>
+          <Say x={206} y={y + 10} tone="muted" anchor="start">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <line x1="108" x2="300" y1="68" y2="68" className={`${styles.stroke} ${styles.white}`} />
+      <Say x={112} y={80} tone="white" anchor="start">
+        average cost
+      </Say>
+      <line
+        x1="108"
+        x2="300"
+        y1="124"
+        y2="124"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={204} y={140} tone="amber">
+        one stop price under both
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 63 (chapter 18, 2026-12-22): from a way to an order ───
+// The map and the day boxes are drawn; the strip is a magnified piece of Solana's 20 September 2026 candle (Bybit spot
+// daily, low 107.42), the gap enlarged. Amber and white; red only for the down candle.
+
+const PeekStyleOrder = peek([
+  { Icon: CursorClick, line1: 'Pick the', line2: 'order' },
+  { Icon: ArrowsVertical, line1: 'Inside', line2: 'the band' },
+  { Icon: Prohibit, line1: 'Cancel', line2: 'rule' },
+  { Icon: PencilSimple, line1: 'Write', line2: 'it down' },
+]);
+
+/** Four ways to get in, each joined to its order: two to a market buy, two to a limit buy, one faint line to a Perpetual stop buy */
+function OrderMap() {
+  const rows: [number, string, string, string, string, 'amber' | 'muted'][] = [
+    [40, 'break, turn', 'market buy', 'after the close', styles.white, 'amber'],
+    [82, 'return, floor', 'limit buy', 'waits below the price', styles.white, 'amber'],
+    [124, 'early break', 'stop buy', 'Perpetual only', styles.muted, 'muted'],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {rows.map(([y, way, order, note, arrow, tone]) => (
+        <g key={way}>
+          <Say x={104} y={y + 3} tone="white" anchor="start">
+            {way}
+          </Say>
+          <PathArrow
+            points={[
+              [170, y],
+              [196, y],
+            ]}
+            className={arrow}
+          />
+          <Say x={204} y={y - 3} tone={tone} anchor="start">
+            {order}
+          </Say>
+          <Say x={204} y={y + 10} tone="muted" anchor="start">
+            {note}
+          </Say>
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** A magnified price strip: a down candle's low sits over Zoe's line, so it does not fill; a line over the low does */
+function LimitMiss() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={21} tone="muted">
+        magnified strip, 107.30 to 107.60
+      </Say>
+      <line x1="104" x2="304" y1="67" y2="67" className={`${styles.stroke} ${styles.white}`} />
+      <Say x={106} y={62} tone="white" anchor="start">
+        107.50 fills
+      </Say>
+      <g className={styles.down}>
+        <line x1="204" x2="204" y1="28" y2="96" className={styles.wick} />
+        <rect x="196" y="28" width="16" height="34" rx="1" className={styles.body} />
+      </g>
+      <Say x={190} y={99} tone="muted" anchor="start">
+        low
+      </Say>
+      <line
+        x1="104"
+        x2="304"
+        y1="114"
+        y2="114"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={106} y={127} tone="amber" anchor="start">
+        107.37 no fill
+      </Say>
+      <line x1="238" x2="238" y1="96" y2="114" className={`${styles.stroke} ${styles.muted}`} />
+      <Say x={244} y={108} tone="white" anchor="start">
+        gap 0.05
+      </Say>
+      <Say x={204} y={147} tone="muted">
+        gap enlarged to show it
+      </Say>
+    </>
+  );
+}
+
+/** Two ways to take a waiting order down: five day boxes, and a price line ten percent over the limit */
+function CancelRule() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <g key={i}>
+          <rect
+            x={118 + i * 36}
+            y="20"
+            width="28"
+            height="22"
+            rx="3"
+            className={`${styles.stroke} ${styles.white}`}
+          />
+          <Say x={132 + i * 36} y={35} tone="white">
+            {String(i + 1)}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={58} tone="amber">
+        cancel after 5 days
+      </Say>
+      <line
+        x1="104"
+        x2="304"
+        y1="84"
+        y2="84"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={204} y={78} tone="amber">
+        cancel if price trades up to 118.25
+      </Say>
+      <Say x={204} y={104} tone="muted">
+        10% over the limit, unfilled
+      </Say>
+      <line x1="104" x2="304" y1="134" y2="134" className={`${styles.stroke} ${styles.white}`} />
+      <Say x={204} y={128} tone="white">
+        limit buy 107.50, waiting
+      </Say>
+      <Say x={204} y={148} tone="muted">
+        our examples, not a rule
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 64 (chapter 18, 2026-12-22): traps at the door ───
+// The bars are drawn from our counts of Bitcoin, Solana and LINK (Bybit spot daily, 4-hour and hourly candles, closed
+// periods to 20 Dec 2026); the map's candles are made up. Amber and white; green and red only for an up or a down candle.
+
+const PeekEntryTraps = peek([
+  { Icon: Lightning, line1: 'Chasing', line2: 'a jump' },
+  { Icon: Clock, line1: 'Small', line2: 'clocks' },
+  { Icon: Compass, line1: 'Bigger', line2: 'clock' },
+  { Icon: Eye, line1: 'Check', line2: 'the map' },
+]);
+
+/** Our count of a close 8% or more over the day before (and 5%, 10%), higher 10 days later, against any day */
+function CountBarsJumps() {
+  const base = 88;
+  const k = 1;
+  const groups: [number, string, string, number][] = [
+    [140, '5% jump', '47.4', 47.4],
+    [204, '8% jump', '44.0', 44.0],
+    [268, '10% jump', '44.9', 44.9],
+  ];
+  const any = 48.4;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={21} tone="muted">
+        higher 10 days later, in %
+      </Say>
+      {groups.map(([cx, line1, line2, v]) => (
+        <g key={line1}>
+          <rect
+            x={cx - 20}
+            y={base - v * k}
+            width="40"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={base + 13} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 25} tone="white">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <line
+        x1="104"
+        x2="304"
+        y1={base - any * k}
+        y2={base - any * k}
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+      />
+      <Say x={204} y={base - any * k - 5} tone="white">
+        any day: 48.4
+      </Say>
+      <Say x={204} y={140} tone="amber">
+        our recipe; overlapping days
+      </Say>
+      <Say x={204} y={151} tone="muted">
+        three coins, Bybit spot
+      </Say>
+    </>
+  );
+}
+
+/** Three clocks, one rule: a bar for the signals per 100 coin-days and the share that flipped back */
+function ClockFlips() {
+  const rows: [number, string, number, string][] = [
+    [40, 'hourly', 75.4, '47.8%'],
+    [68, '4-hour', 18.4, '44.9%'],
+    [96, 'daily', 2.9, '40.2%'],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={21} tone="muted">
+        signals per 100 days of one coin
+      </Say>
+      {rows.map(([y, name, v, flip]) => (
+        <g key={name}>
+          <Say x={104} y={y + 4} tone="white" anchor="start">
+            {name}
+          </Say>
+          <rect
+            x="148"
+            y={y - 6}
+            width={Math.max(v * 1.4, 3)}
+            height="12"
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={148 + Math.max(v * 1.4, 3) + 5} y={y + 4} tone="white" anchor="start">
+            {v.toFixed(1)}
+          </Say>
+          <Say x={148} y={y + 18} tone="muted" anchor="start">
+            {`flipped back ${flip}`}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={136} tone="amber">
+        three coins; one rule; our recipe
+      </Say>
+      <Say x={204} y={147} tone="muted">
+        daily sample is small
+      </Say>
+    </>
+  );
+}
+
+/** A made-up daily chart with a zone and a last swing low, and a small hourly window under it with the entry */
+function TopDownMap() {
+  const sy = (v: number) => 80 - (v - 50) * 5;
+  const daily: [number, number, number, number][] = [
+    [52, 55, 56, 51],
+    [55, 57, 58, 54],
+    [57, 54, 58, 53],
+    [54, 56, 57, 53],
+    [56, 59, 60, 55],
+    [59, 57, 60, 56],
+    [57, 59, 60, 56],
+    [59, 58, 60, 57],
+  ];
+  const sh = (v: number) => 135 - (v - 10) * 3;
+  const hourly: [number, number, number, number][] = [
+    [12, 14, 15, 11],
+    [14, 13, 16, 12],
+    [13, 17, 18, 12],
+    [17, 16, 19, 15],
+    [16, 20, 21, 15],
+    [20, 22, 23, 19],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={104} y={21} tone="muted" anchor="start">
+        daily: levels and swings
+      </Say>
+      <line
+        x1="104"
+        x2="304"
+        y1={sy(59.5)}
+        y2={sy(59.5)}
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={290} y={sy(59.5) - 4} tone="amber">
+        zone
+      </Say>
+      <line
+        x1="104"
+        x2="304"
+        y1={sy(51)}
+        y2={sy(51)}
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      <Say x={286} y={sy(51) - 4} tone="muted">
+        swing low
+      </Say>
+      {daily.map(([o, c, h, l], i) => (
+        <Ohlc key={i} c={{ open: o, close: c, high: h, low: l }} cx={118 + i * 22} w={10} sy={sy} />
+      ))}
+      <rect
+        x="120"
+        y="88"
+        width="104"
+        height="52"
+        rx="4"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      {hourly.map(([o, c, h, l], i) => (
+        <Ohlc key={i} c={{ open: o, close: c, high: h, low: l }} cx={136 + i * 16} w={7} sy={sh} />
+      ))}
+      <PathArrow
+        points={[
+          [248, 102],
+          [232, 102],
+        ]}
+        className={styles.amber}
+      />
+      <Say x={252} y={105} tone="amber" anchor="start">
+        entry here
+      </Say>
+      <Say x={172} y={151} tone="muted">
+        hourly: place the entry
+      </Say>
+    </>
+  );
+}
+
+/** Our count of hourly breaks that flipped back, already over the daily 20-day high against well under it */
+function CountBarsMap() {
+  const base = 88;
+  const k = 1;
+  const groups: [number, string, string, number, string][] = [
+    [160, 'already over', 'daily 20-day high', 39.7, styles.amber],
+    [248, 'more than 3%', 'under it', 48.3, styles.white],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={21} tone="muted">
+        hourly breaks that flipped back, in %
+      </Say>
+      {groups.map(([cx, line1, line2, v, tone]) => (
+        <g key={line1}>
+          <rect
+            x={cx - 22}
+            y={base - v * k}
+            width="44"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${tone}`}
+          />
+          <Say x={cx} y={base - v * k - 4} tone="white">
+            {v.toFixed(1)}
+          </Say>
+          <Say x={cx} y={base + 13} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 25} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={128} tone="amber">
+        flip-back test; our recipe
+      </Say>
+      <Say x={204} y={140} tone="muted">
+        hourly breaks, three coins
+      </Say>
+      <Say x={204} y={151} tone="muted">
+        a tilt, not a filter
+      </Say>
+    </>
+  );
+}
+
 const RsiMarks = () => <RsiGauge marks />;
 
 const ART: Record<LessonArtId, () => JSX.Element> = {
@@ -13162,6 +13789,22 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   atrStopSum: AtrStopSum,
   countBarsTarget: CountBarsTarget,
   atrBars: AtrBars,
+  peekEntryStyles: PeekEntryStyles,
+  entryTrigger: EntryTrigger,
+  countBarsReturn: CountBarsReturn,
+  peekEarlyProof: PeekEarlyProof,
+  earlyOrProof: EarlyOrProof,
+  countBarsEarly: CountBarsEarly,
+  splitEntry: SplitEntry,
+  peekStyleOrder: PeekStyleOrder,
+  orderMap: OrderMap,
+  limitMiss: LimitMiss,
+  cancelRule: CancelRule,
+  peekEntryTraps: PeekEntryTraps,
+  countBarsJumps: CountBarsJumps,
+  clockFlips: ClockFlips,
+  topDownMap: TopDownMap,
+  countBarsMap: CountBarsMap,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

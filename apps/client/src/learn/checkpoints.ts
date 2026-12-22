@@ -28,6 +28,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch15',
   'checkpoint-ch16',
   'checkpoint-ch17',
+  'checkpoint-ch18',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -2322,6 +2323,144 @@ const checkpointCh17: Checkpoint = {
   ],
 };
 
+// Chapter 18's checkpoint (owner 2026-12-22, note 231 of the topic notes, fact checked against the
+// built Lessons 61 to 64): ten multiple-choice questions; pass at eight, as the others. Each question
+// stands alone, with made-up numbers (none repeats a lesson's sums).
+const checkpointCh18: Checkpoint = {
+  id: 'checkpoint-ch18',
+  title: 'Checkpoint: choosing your entry',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'SunCoin is made up. Zoe writes her plan before the price moves. Which line names an entry trigger?',
+      options: [
+        'Buy when the chart looks ready',
+        'Buy when price returns to 30.00',
+        'Buy when it feels like the bottom',
+        'Buy when a friend tells you to',
+      ],
+      correct: 1,
+      explain:
+        'A trigger is one event you can check on a chart, written before it happens: here a price. “Looks ready”, a feeling and a friend’s word are not prices or candles, so you could never point at them on the chart.',
+      taughtIn: { kind: 'lesson', id: 'lesson-entry-styles' },
+    },
+    {
+      question:
+        'SunCoin is made up. Its price closed above an old ceiling at 90.00. Max rests a limit buy at 90.00 and waits for the price to come back. Which way of getting in is this?',
+      options: ['Buying the break', 'Buying the floor', 'Buying the turn', 'Buying the return'],
+      correct: 3,
+      explain:
+        'Buying the return waits for the price to come back to the old ceiling’s top after a close above it. The break buys after that close, the floor buys near a zone that held price up before, with no close beyond it first, and the turn waits for a close above a hammer’s high.',
+      taughtIn: { kind: 'lesson', id: 'lesson-entry-styles' },
+    },
+    {
+      question:
+        'SunCoin is made up. A hammer has a low of 30.00 and a high of 34.00. The next candle closes at 34.50 and Zoe buys on that close. Where does her stop sit?',
+      options: [
+        'Just under 30.00, the low',
+        'At 34.00, the hammer’s high',
+        'At 34.50, her own entry',
+        'Nowhere, a hammer is a promise',
+      ],
+      correct: 0,
+      explain:
+        'The turn’s stop sits just under the hammer’s low, the price that proves the idea wrong. A stop at the entry or just under it fires on any dip, and a hammer is only a clue (Lesson 34), never a promise.',
+      taughtIn: { kind: 'lesson', id: 'lesson-entry-styles' },
+    },
+    {
+      question:
+        'SunCoin is made up. Zoe accepts losing 16.00 with a stop at 70.00. She waits for the close and buys at 78.00. How many coins can she hold, before fees?',
+      options: ['16', '4', '2', '0.5'],
+      correct: 2,
+      explain:
+        'The size is the loss accepted divided by the distance to the stop (Lesson 17): 78.00 − 70.00 = 8.00, then 16.00 ÷ 8.00 = 2 coins. 4 is what a buyer at 74.00 could hold (distance 4.00), 16 is the loss itself, and 0.5 turns the division round. Waiting put the stop farther away, so fewer coins fit.',
+      taughtIn: { kind: 'lesson', id: 'lesson-early-or-proof' },
+    },
+    {
+      question:
+        'In our count of 167 pushes above a 20-day high on Bitcoin, Solana and LINK, how did buying early at the level compare with waiting for a close above?',
+      options: [
+        'About the same, a tiny gap',
+        'Early won by a wide margin',
+        'Waiting won by a wide margin',
+        'Waiting never lost any money',
+      ],
+      correct: 0,
+      explain:
+        'Early earned about +1.5% a push, waiting about +1.4%, and a 0.1-point gap is smaller than the noise. Of the 43 pushes that never closed above in time, 39 stopped the early buyer, yet 50 of the 124 that did close above still hit the waiting buyer’s stop. No winner: your plan decides.',
+      taughtIn: { kind: 'lesson', id: 'lesson-early-or-proof' },
+    },
+    {
+      question:
+        'SunCoin is made up. Zoe buys 5 coins at 40.00, then 15 coins at 44.00. What is her average cost, before fees?',
+      options: ['40.00', '42.00', '43.00', '44.00'],
+      correct: 2,
+      explain:
+        '5 × 40.00 = 200.00 and 15 × 44.00 = 660.00; together 860.00 over 20 coins is 43.00. 42.00 is the plain middle of the two prices, which ignores that she bought three times as many at the higher one.',
+      taughtIn: { kind: 'lesson', id: 'lesson-early-or-proof' },
+    },
+    {
+      question:
+        'SunCoin is made up and trades at 70.00 on Spot. Zoe wants to buy only if it rises to 74.00. What can she do?',
+      options: [
+        'Rest a limit buy at 74.00 and let it wait',
+        'Open the Stop tab on Spot and set 74.00',
+        'Put 74.00 in Exits as a stop loss',
+        'Watch it, then press a market buy',
+      ],
+      correct: 3,
+      explain:
+        'Spot has a Market tab and a Limit tab and no Stop tab: a stop buy lives on Perpetual only (Lesson 21). A limit buy above the price fills at once at the market price (Lesson 13), and a stop loss in Exits is a sell. So she watches the price and presses the market buy herself.',
+      taughtIn: { kind: 'lesson', id: 'lesson-style-to-order' },
+    },
+    {
+      question:
+        'SunCoin is made up. Max rests a limit buy at 50.00, the top of a zone. The day’s lowest price is 50.04. Where does the order stand that evening?',
+      options: [
+        'Filled at 50.04',
+        'Waiting, not filled',
+        'Half filled at 50.00',
+        'Cancelled by itself',
+      ],
+      correct: 1,
+      explain:
+        'The price never reached 50.00 (0.04 short), so the order keeps waiting and its money stays reserved until she cancels it (Lesson 13). A limit buy never fills above its price, and it does not cancel itself. A limit a little higher, such as 50.10, would have filled.',
+      taughtIn: { kind: 'lesson', id: 'lesson-style-to-order' },
+    },
+    {
+      question:
+        'In our count of days that closed 8% or more over the day before, how often was the close ten days later higher than after any day?',
+      options: [
+        'Far more often, so a jump is a buy sign',
+        'Far less often, so a jump is a sell sign',
+        'Exactly as often, to the day',
+        'Not more often: no better day to buy',
+      ],
+      correct: 3,
+      explain:
+        '81 of 184 jumps (44.0%) were higher ten days later, against 48.4% after any day, and 5% and 10% jumps gave 47.4% and 44.9%. The gap is small enough to be luck, so a jump alone says little about the next ten days. Our count, not a rule.',
+      taughtIn: { kind: 'lesson', id: 'lesson-entry-traps' },
+    },
+    {
+      question:
+        'A coin’s hourly chart breaks out of a small range, and its daily chart shows a ceiling 1.5% above. What does the daily chart add?',
+      options: [
+        'A map: little room above it',
+        'A sign that the break will fail',
+        'A sign that the break will run on',
+        'Nothing, only the hourly chart counts',
+      ],
+      correct: 0,
+      explain:
+        'Read top-down, the bigger clock shows where the levels are: here a ceiling close above, so little room to a target. That is a reason to check the target and the stop again. It does not predict: in our count it tilted one measure and not the other, so it is a map, not a filter.',
+      taughtIn: { kind: 'lesson', id: 'lesson-entry-traps' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -2340,6 +2479,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh15,
   checkpointCh16,
   checkpointCh17,
+  checkpointCh18,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {
