@@ -2511,8 +2511,139 @@ trade and no Try it. Since 2026-12-21.
 2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try, and no chart.
 3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons 45 to 48). [checkpoint.retry]
    starts again.
-4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "More chapters are on the way." (no chapter after 13); [checkpoint.done] → the map
-   with the crown ticked. Reload → still ticked (version 1 saved).
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "…to revisit, and the next chapter is open." (chapter 14, since Lesson 49, 2026-12-22; before it,
+   "More chapters are on the way."); [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
 5. Signed out, the landing page's path walk → Expect chapter 13 with its checkpoint as a built stop, no locked stop, and the card ticked ("Chapter 13 · 5 of 5
-   done"); thirteen cards ticked; the FAQ says "Forty-eight lessons in thirteen chapters" and "Each chapter ends with a checkpoint".
+   done"); thirteen cards ticked (and, since Lesson 49, a fourteenth, "Chapter 14 · 1 of 4 done", not ticked; "2 of 4 done" since Lesson 50, "3 of 4 done" since Lesson 51); the FAQ says "Forty-eight lessons in thirteen chapters" ("Forty-nine lessons in fourteen chapters" since Lesson 49, "Fifty lessons in fourteen chapters" since Lesson 50, "Fifty-one lessons in fourteen chapters" since Lesson 51) and "Each chapter ends with a checkpoint".
+6. Phone (390 px): no sideways scroll.
+
+### Learning path — Chapter 14, Lesson 49 "Lines worked out from the chart" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 13's checkpoints passed, on `http://localhost:5173/dashboard/spot/BTC/USDT`. No practice
+trade and no Try it (the draft's "add a line" card is left out: **practice tour pending**, `add-sma-line`). Since 2026-12-22.
+
+1. Open the map → Expect chapter 14 "Indicators in plain words" (green band) with Lesson 49 built and three "coming soon" titles after it (before Lesson 50: "Early, late or
+   noisy", "Price and the crowd, together", "Checkpoint: indicators in plain words"). [learn.card.start] Lesson 49 → Expect screen 1 of 18, **A chart with a line
+   on it**: Bitcoin's daily candles from 22 March to 20 May 2026 with one smooth blue line over them, labelled "20-day line" on the price axis; no arrows; "Nobody
+   drew it by hand."
+2. **What you will learn** (four stops: Lines / from math · Averages / of closes · Crosses / counted · Not a / forecast; the four lines "What an indicator is" to
+   "Why no indicator can forecast") → **A sum, drawn as a line** (the drawn candles into a "sum" box into one line, "same candles, same settings, same line";
+   _indicator_ tappable; "From Lesson 29, a chart is a record").
+3. **The simple moving average** (the drawn strip of 20 closes, "oldest out", "newest in", "add the 20, divide by 20"; _moving average_ tappable; "From Lesson 24,
+   you added 14 daily ranges", "or SMA", "The Indicators menu starts at Length 20.") → **What does the line use?** (pick "The last 20 daily closes: the newest in, the oldest
+   out" → "Right." and the Why; any other option → "Not quite." and **Try again**).
+4. **Math: one day’s line** (Bitcoin from 17 March to 5 April 2026, arrows "$73,906.30" and "$69,035.30" above, no line; three steps: 73,906.30 + … + 69,035.30 =
+   1,376,179.20; 1,376,179.20 ÷ 20 = 68,808.96; 69,035.30 − 68,808.96 = 226.34; ends "**226.34** above its 20-day line" and "after 10 closes under it") → **Think of it as a season** (the drawn jagged dots with one smooth curve, "season"; Berwyn's analogy "Think of it as the average temperature of the
+   last 20 days", ending "a price follows people").
+5. **A close across the line** (the 22 March to 20 May chart with the blue line, arrows "Close above" below on 5 April and "Close under" above on 15 May; _crossover_
+   and _hindsight_ tappable; "above its line (68,808.96), and stayed above for 40 days", "under the line (about 79,352)", "The two crossings at the left edge lasted three days", "We chose these two days afterwards", "hindsight (Lesson 15)") → **What does a close under the line say?** (pick "It ended the day weaker than its recent average: a warning, not a forecast" → "Right." and the Why; any
+   other option → "Not quite." and **Try again**).
+6. **Two lines** (the same candles with a blue "20-day line" and an orange "10-day line" hugging the price, one arrow "10 under 20" below on 19 May; "79,341.44",
+   "79,416.45", "four days after the price itself crossed"; no golden or death cross yet) → **We counted: lines crossing** (three bars:
+   "Cross up" 53.8% "28 of 52", "Cross down" 57.7% "30 of 52", "Any day" 51.4% "1,010 of 1,966", a dashed 50% line, "our count, overlapping days"; "(52 times)",
+   "58%", "On an ordinary day: 51%", "So a cross down was no warning", "golden cross: of 5, 4 were higher 90 days on", "(8 September 2026) fell 39.5%").
+7. **Four jobs** (the drawn four icons: Trend which way? · Momentum how fast? · Volume how many? · Volatility how wide?, trend marked, "this lesson’s lines: trend"; "do the trend job";
+   "Lesson 36", "Lesson 1", "Lesson 24") → **Match: job to question** (four pairs: Trend, Momentum, Volume, Volatility against their questions; a wrong pairing → "Not
+   quite." and **Try again**).
+8. **They describe, they do not forecast** (the drawn one candle with its three faded tags; "Lesson 33", "Lesson 29", "never a promise", "nearly 90 years of US share
+   prices"; "which side of its average the price is on") → **Which three things can a line do?** (six tiles, one of them "Show which coin to buy"; pick "Sum up the last closes in one line", "Show which side of its recent average the price is on" and "Give
+   everyone the same numbers from the same candles" → "Right."; any other mix → "Not quite." and **Try again**).
+9. **Your call: "the 50 crossed over the 200"** (three options, the first "Wait for one more close above the line, then buy with everything") → "Treat it as one clue: keep her plan, her stop and a size she can afford" → "Right." and the Why ("five
+   golden crosses, four higher 90 days on, but the newest fell 39.5%", "Lesson 28") → the summary ("What a line can and cannot tell you", four lines, the second "A 20-day moving average adds the last 20 closes and divides by 20."; "Next up: Lesson
+   50, “Early, late or noisy”.") and the one-line note sheet. No "Try it" screen.
+10. Phone (390 px): no sideways scroll; the six new pictures sit inside the picture box with every caption inside its frame; the chart's two line tags sit on the price
+    axis without covering the candles' arrows.
+11. Chart offline (or the history failing, or the second, longer request for the line failing) → the charts show the drawn strip of 20 closes instead; no half-drawn line.
+12. Signed out, the landing page's path walk → Expect a fourteenth row, "Chapter 14 · 1 of 4 done" (one built stop, three locked, no tick); the FAQ says
+    "Forty-nine lessons in fourteen chapters".
+
+### Learning path — Chapter 14, Lesson 50 "Early, late or noisy" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 13's checkpoints passed and Lesson 49 finished, on `http://localhost:5173/dashboard/spot/BTC/USDT`. No practice
+trade and no Try it (the draft's "two lengths" card is left out: **practice tour pending**, `two-line-lengths`). Since 2026-12-22.
+
+1. Open the map → Expect chapter 14 "Indicators in plain words" (green band) with Lessons 49 and 50 built and two "coming soon" titles after them ("Price and the
+   crowd, together", "Checkpoint: indicators in plain words"). [learn.card.start] Lesson 50 → Expect screen 1 of 18, **Eight flips against none**: Bitcoin's daily
+   candles from 20 April to 19 May 2026 with three lines over them, labelled "5-day line" (blue), "20-day line" (orange) and "50-day line" (purple) on the price axis;
+   "crossed the 5-day line 8 times, the 20-day line once and the 50-day line never", "Which one is right?".
+2. **What you will learn** (four stops: Always / late · Short / or long · Noisy / or slow · Fit your / plan; the four lines "Why every indicator line runs late" to
+   "How to pick a length that fits your plan") → **Late by design** (the drawn price path, a lagging line with "late" marked, a dashed leading line, "leading line: more
+   false alarms"; _lagging indicator_ and _leading indicator_ tappable; "always runs behind price", "The lines in this lesson are lagging").
+3. **Think of it as a weather vane** (the drawn vane tagged 5 beside a windmill tagged 50, "a line’s length is its weight"; "From Lesson 49"; Pulin's analogy "Think
+   of it as a little weather vane and a heavy windmill", "every puff of wind", ending "you choose a line’s length") → **Which line moves most?** (SunCoin, made up; pick "The 5-day line,
+   because each close is a bigger share of it" → "Right." and the Why "30 ÷ 5 = 6, 30 ÷ 20 = 1.5 and 30 ÷ 50 = 0.6"; any other option → "Not quite." and **Try again**).
+4. **Math: one day’s pull** (the drawn bars: 5-day line at 0.2 each, 20-day line at 0.05 each, 20-day EMA from 0.095 to 0.014; four steps: 1 ÷ 20 = 0.05; 1 ÷ 5 =
+   0.2; 10 × 0.05 = 0.50; 10 × 0.2 = 2.00; ends "**4 times** as far: 2.00 against 0.50").
+5. **A fall, and a line that barely noticed** (Bitcoin from 12 April to 10 June 2026 with the blue "20-day line" and an arrow "close 66,754.80" below on 2 June;
+   "down 6.5%", "76,362.96 to 75,734.60", "11.9% under the line", "a slow witness") → **The price of waiting** (the drawn three bars: 5-day line 2 days, 28%; 20-day
+   line 7 days, 40%; 50-day line 11 days, 45%; "Bitcoin, about 30 lows, hindsight"; _hindsight_ tappable; "(Lesson 31)", "(Lesson 15)", "a typical 2 days later", "28% ... for the 5-day line, 45% for the 50-day").
+6. **Which line gave the first sign?** ("After a major low, price closed back above which line first?"; pick "The 5-day line, at a median of 2 days" → "Right." and the Why; any other option → "Not quite." and **Try again**) → **The
+   cost of being early** (Bitcoin from 5 July to 16 August 2026 with the blue "5-day line" and the orange "20-day line"; _whipsaw_ tappable; "(Lesson 39)",
+   "sideways (Lesson 31)", "9 times", "13", "60%", "45% and 43%", "those two are alike").
+7. **Heavier at the end: the EMA** (the same drawn bars; _exponential moving average_ tappable; "about 0.095 of the line (nearly a tenth)", "0.05", "1.1%", "0.8%", "On Bitcoin in our count", "a median 7 days late", "The
+   length mattered more than the type") → **Match each word to what it means** (four pairs: 5-day line, Whipsaw, EMA, Lagging indicator against their meanings; a wrong
+   pairing → "Not quite." and **Try again**).
+8. **A clock for your plan** (the drawn four windows from Lesson 26; "From Lesson 26, a time-frame is a clock", "(Lesson 28)", "A start, not a rule: on the 1-day chart Length 10 for days, 20 for weeks; for hours, Length 5 on the 1-hour chart") → **Which line
+   fits?** (SunCoin, made up; pick "As noise for her plan, so she watches the longer line" → "Right." and the Why; any other → "Not quite." and **Try again**).
+9. **Order: use a line sensibly** (four steps shown shuffled: pick how long you plan to hold, choose a Length that fits that time, note which side of the line the close
+   is on, if you act, act on a close past the line with the stop already written; the right order → "Right."; any other → "Not quite." and **Try again**; the Why names Lessons
+   26, 32 and 28).
+10. **Your call: "my 5-day line predicted the low"** (a friend; three options, the first "Trust the line and buy a large size, because it predicted the low") → "Treat one hit as little proof: pick the length from her hold, and size from her stop" →
+    "Right." and the Why ("the same line flipped 8 times in a month") → the summary ("Early, late or noisy", four lines, the last "The EMA moves a little more on a big day"; "Next up: Lesson 51, “Price and the crowd, together”.") and the one-line
+    note sheet. No "Try it" screen.
+11. Phone (390 px): no sideways scroll; the five new pictures sit inside the picture box with every caption inside its frame; the hook chart's three line tags sit on the
+    price axis.
+12. Chart offline (or the history or the longer line request failing) → the charts show the drawn price path and lines (`earlyLate`) instead; no half-drawn line.
+13. Signed out, the landing page's path walk → Expect "Chapter 14 · 2 of 4 done" (two built stops, two locked, no tick); the FAQ says "Fifty lessons in fourteen chapters".
+
+### Learning path — Chapter 14, Lesson 51 "Price and the crowd, together" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 13's checkpoints passed and Lessons 49 and 50 finished, on `http://localhost:5173/dashboard/spot/BTC/USDT`. No
+practice trade and no Try it (the draft's "add VWAP" card is left out: **practice tour pending**, `add-vwap-line`). Since 2026-12-22.
+
+1. Open the map → Expect chapter 14 "Indicators in plain words" (green band) with Lessons 49, 50 and 51 built and, until its checkpoint was built, one "coming soon" title after them ("Checkpoint:
+   indicators in plain words"). [learn.card.start] Lesson 51 → Expect screen 1 of 19, **Up 16%, on a thinner crowd**: the drawn Bitcoin closes with a volume bar a day under
+   them and two dashed averages ("avg 11,440", "avg 7,380"; "drawn from real numbers; the app draws no volume bars"); "70,742.70", "82,215.50", "up 16.2%", "down 35.5%",
+   "Does a thinner crowd matter?".
+2. **What you will learn** (four stops: Price / lines · Crowd / lines · Running / total · Agree / or not; the four lines "How price lines differ from crowd lines, VWAP included" to "Why one
+   view is never a system") → **Two kinds of input** (the drawn shop shelf, a price tag "price, what one pays" and a crate "volume, how much leaves"; _volume_ tappable; "Lesson
+   36"; Berwyn's analogy "Think of it as a shop", ending "one big pile").
+3. **A running total of the crowd** (the drawn five-day table, "up adds, down takes away"; _on-balance volume_ tappable; "the chart draws no volume bars (Lesson 36)"; "you can start it anywhere"; the picture's last column reads "total") →
+   **Math: five days of the running total** (five steps: 0 + 11,030.35 = 11,030.35; 11,030.35 + 7,011.13 = 18,041.48; 18,041.48 + 7,990.61 = 26,032.09; 26,032.09 − 8,293.15 =
+   17,738.94; 17,738.94 + 7,633.98 = 25,372.92; ends "**25,372.92 BTC**").
+4. **A lower close on 9,000 coins** (pick "It goes down by 9,000" → "Right." and the Why; any other → "Not quite." and **Try again**) → **Two readings of one climb** (the
+   drawn climb again; "another start than before", "about 35,071 BTC") → **Thinner, yet still leaning up?** (pick "The crowd was thinner, but its up days still outweighed its down days" →
+   "Right.").
+5. **When they disagree** (Bitcoin from 24 July to 22 August 2025 beside LINK from 20 July to 18 August, each with an arrow "20-day high" above and "−2.7%" /
+   "+29.6%" below; _hindsight_ tappable; "from Lesson 15"; "55,500 BTC", "2.6 million LINK"; "a reason to look again, not a verdict") → **We counted** (the drawn
+   bars: 57.4 against 39.5, 67.1 against 59.4, 50.0 against 46.0, dashed lines, "12 comparisons, 10 lean this way"; "was the crowd big or small that day", "57%", "(39 of 68)", "40%", "(32 of 81)", "a tilt, not a rule").
+6. **Match: reading to meaning** (four pairs, the readings against "The crowd agrees", "Caution: less crowd behind it", "A thin move: hold it loosely", "A lot is trading and
+   price is not moving: look again"; a wrong pairing → "Not quite." and **Try again**) → **Math: VWAP against a plain average** (the drawn candles with volume bars and an amber
+   VWAP line, _VWAP_ tappable, "The picture uses other made-up days"; six steps: 10 × 1 = 10; 12 × 3 = 36; 11 × 2 = 22; 10 + 36 + 22 = 68; 1 + 3 + 2 = 6; 68 ÷ 6 ≈ 11.33; ends "**11.33**,
+   above the plain average of 11").
+7. **A price line weighted by the crowd** (the same picture; "still an average of price", "Anchor Period", "pick Week: it restarts each Monday, UTC", "about 80,592", "above
+   what that week’s crowd paid on average") → **One view is not a system** (the drawn three amber lines, "3 lines, 1 opinion"; "like the crowd (on-balance volume)", "clock first, then
+   swing points, one line, the crowd, and last the stop", "plan from Lesson 28").
+8. **Order: a read, step by step** (five steps shown shuffled: pick the clock, mark the swing highs and lows, add one moving average, check the crowd, write your stop and plan; the right
+   order → "Right."; any other → "Not quite." and **Try again**) → **A second line adds something when** (six tiles; the right three are "It measures something else, like the
+   crowd", "She can say what job it does in her plan", "It answers a question the first cannot"; a wrong pick → "Not quite.").
+9. **Your call: three lines, all up** (an SMA, an EMA and VWAP; three options) → "Treat them as mostly one price view, and size the trade from her stop and the loss she accepts"
+   → "Right." and the Why ("not a size") → the summary ("Two kinds of lines, one plan", four lines, the first "On-balance volume measures the crowd, and VWAP weights price by it."; "Next up: the Indicators in plain words checkpoint.") and the one-line note
+   sheet. No "Try it" screen.
+10. Phone (390 px): no sideways scroll; the eight new pictures sit inside the picture box with every caption inside its frame.
+11. Chart offline (or the history request failing) → the two charts show the drawn `obvPanel` instead; no half-drawn chart.
+12. Signed out, the landing page's path walk → Expect "Chapter 14 · 3 of 4 done" until its checkpoint is built (since then "4 of 4 done"); the FAQ says "Fifty-one lessons in fourteen chapters".
+
+### Learning path — Chapter 14's checkpoint "Checkpoint: indicators in plain words" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 13's checkpoints passed and Lessons 49 to 51 done, on
+`http://localhost:5173`. Since 2026-12-22.
+
+1. Open the map → Expect the crown **Checkpoint: indicators in plain words** after Lesson 51 in chapter 14, open to test out; no "coming soon" title anywhere on the path.
+2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try, and no chart.
+3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons 49 to 51). [checkpoint.retry] starts again.
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "More chapters are on the way." (no chapter is written after it); [checkpoint.done] → the map with the
+   crown ticked. Reload → still ticked (version 1 saved).
+5. Signed out, the landing page's path walk → Expect chapter 14 with its checkpoint as a built stop, no locked stop, and the card ticked ("Chapter 14 · 4 of 4 done"); all fourteen
+   cards ticked; the FAQ says "Fifty-one lessons in fourteen chapters".
 6. Phone (390 px): no sideways scroll.

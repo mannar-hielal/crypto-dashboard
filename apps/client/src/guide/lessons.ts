@@ -69,6 +69,9 @@ export const LESSON_IDS = [
   'lesson-pause-shapes',
   'lesson-triangles',
   'lesson-pattern-fails',
+  'lesson-indicators',
+  'lesson-early-late',
+  'lesson-price-volume',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -427,7 +430,29 @@ export type LessonArtId =
   | 'peekPatternFails'
   | 'countBarsFailed'
   | 'countBarsShapeLean'
-  | 'cloudFaces';
+  | 'cloudFaces'
+  /** Lesson 49 (2026-12-22, chapter 14): lines worked out from candles, a window of closes sliding, a season, the four jobs, our count in bars */
+  | 'peekIndicators'
+  | 'fromCandles'
+  | 'windowSlide'
+  | 'seasonLine'
+  | 'indicatorKinds'
+  | 'countBarsCross'
+  /** Lesson 50 (2026-12-22, chapter 14): every line runs late, a vane and a windmill, the weight of each close, the price of waiting */
+  | 'peekEarlyLate'
+  | 'earlyLate'
+  | 'windVanes'
+  | 'weightBars'
+  | 'lagBars'
+  /** Lesson 51 (2026-12-22, chapter 14): price and the crowd, a climb on a thinner crowd, a shop, a running volume total, two coins' disagreements, a weighted line, one opinion said three times, our count */
+  | 'peekPriceVolume'
+  | 'climbVolume'
+  | 'shopDoor'
+  | 'obvSteps'
+  | 'obvPanel'
+  | 'vwapPull'
+  | 'oneOpinion'
+  | 'countBarsCrowd';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -933,6 +958,44 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'Two bars of shape breaks that closed back inside within five days: with the 90 days before them, 31 of 87, and against them, 33 of 75, with the caption a small gap: a question, not a rule.',
   cloudFaces:
     'Three clouds in a row, the middle one shaped like a face, with a question mark above and the caption the cloud never promised one.',
+  peekIndicators:
+    'The lesson’s four topics as a numbered path: lines from math, averages of closes, crosses counted, not a forecast.',
+  fromCandles:
+    'A row of candles feeding a small sum box that draws one smooth line, with the caption same candles, same settings, same line.',
+  windowSlide:
+    'A strip of 20 daily closes with the oldest leaving at the left and a new one entering at the right, an arrow marking one place of slide and the caption add 20, divide by 20.',
+  seasonLine:
+    'Jagged daily temperature dots with one smooth curve through them tagged season, with the caption the season, not tomorrow’s weather.',
+  indicatorKinds:
+    'Four icons in a row: an arrow for trend, a gauge for momentum, a stack of coins for volume and a wide bracket for volatility, with this lesson’s trend marked.',
+  countBarsCross:
+    'Three bars of how often the price was higher 10 days later: after the 10-day line crossed over the 20-day line 53.8%, after it crossed under 57.7%, on any day 51.4%, with the caption our count, Bitcoin spot since July 2021, overlapping days.',
+  peekEarlyLate:
+    'The lesson’s four topics as a numbered path: always late, short or long, noisy or slow, fit your plan.',
+  earlyLate:
+    'One made-up price path in white, a smooth amber line trailing behind it with the gap marked late, and a dashed line a little ahead that zigzags, tagged more false alarms.',
+  windVanes:
+    'A small weather vane tagged 5 that swings at every gust beside a heavy windmill tagged 50 that turns late and steadily, with the caption a line’s length is its weight.',
+  weightBars:
+    'Three rows of bars, how much each close counts: a 5-day line of five bars at 0.2 each, a 20-day line of twenty bars at 0.05 each, and a 20-day EMA sloping from 0.095 to 0.014, newest on the right.',
+  lagBars:
+    'Three bars for the days to the first close back above each line after a major low, with the share of the climb already gone: the 5-day line 2 days and 28%, the 20-day line 7 days and 40%, the 50-day line 11 days and 45%, with the caption Bitcoin, about 30 lows, hindsight.',
+  peekPriceVolume:
+    'The lesson’s four topics as a numbered path: price lines, crowd lines, a running total, agree or not.',
+  climbVolume:
+    'Bitcoin’s closes from 8 April to 10 May 2026 as a line rising from 70,743 to 82,216, with a volume bar for each day under it and two dashed averages: about 11,440 coins a day for 9 to 15 April and about 7,380 for 4 to 10 May, with the caption drawn from real numbers, the app draws no volume bars.',
+  shopDoor:
+    'A shop shelf with a price tag marked price, what one pays, and a crate leaving it marked volume, how much leaves.',
+  obvSteps:
+    'A table of five real Bitcoin days, 4 to 8 May 2026, with each close, an up or down arrow, the day’s volume and the running total: 11,030, 18,041, 26,032, 17,739 and 25,373, with the caption up adds, down takes away.',
+  obvPanel:
+    'Two panels, Bitcoin on 12 August 2025 and LINK on 8 August 2025, each with its close above its on-balance total and a dashed line at the total’s early high: the total sat 55,500 BTC under it for Bitcoin and 2.6 million under it for LINK.',
+  vwapPull:
+    'Five candles of different heights, each with a volume bar, the tallest bar under the highest candle, a grey dashed plain average and an amber dashed VWAP pulled toward the biggest crowd.',
+  oneOpinion:
+    'On the left, one price path with three amber lines hugging it, tagged 3 lines, 1 opinion. On the right, a price line beside a crowd line, with the caption mix kinds: price, crowd, and keep your plan.',
+  countBarsCrowd:
+    'Three pairs of bars, higher 5 days later after a 20-day high close, a loud day against a quiet one: Bitcoin 57.4 against 39.5, Solana 67.1 against 59.4, LINK 50.0 against 46.0, each beside a dashed line for every 20-day high close, with the caption 12 comparisons, 10 lean this way.',
   countBarsWedges:
     'Four pairs of bars, ours against a random day: rising wedges broke down 17 of 22 (77%) against 65%, falling wedges broke up 12 of 18 (67%) against 60%, the target was reached 23 of 40 (58%) against 63%, and 20 days on the textbook way 15 of 40 (38%) against 50%.',
   stopLimitFork:
@@ -1056,6 +1119,13 @@ export interface ChartScene {
    * one price with a label. Two of them make a band. `planLine` stays for a single plan price
    */
   levels?: { price: number; label: string }[];
+  /**
+   * Moving-average lines over the candles (Lesson 49, 2026-12-22): up to three simple averages of the
+   * closes (Lesson 50 draws three), each worked out exactly as the Indicators menu's SMA works (the mean of the last `length`
+   * closes, today's included). The loader asks for `length - 1` candles before the first bar, so a
+   * line is full from the first candle shown. The first line is blue, the second orange, the third purple
+   */
+  lines?: { kind: 'sma'; length: number; label: string }[];
   /** What the chart shows, for screen readers */
   label: string;
   /** The drawn picture shown instead when the history can't be loaded */
@@ -13796,6 +13866,827 @@ const lessonPatternFails: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 49 — Lines worked out from the chart (chapter 14, 2026-12-22) ──────────────────────────────
+// Fact-checked text note 184 (outline notes 169). Owns `indicator`, `moving-average` and `crossover`. Real scenes:
+// Bybit spot daily candles (UTC; v5 kline, re-fetched 2026-12-22, the open 21 Dec candle left out), every figure
+// recomputed with the app's own `simpleMovingAverage` (the mean of the last N closes, today's included): the 20 closes
+// of 17 Mar to 5 Apr 2026 add to 1,376,179.20, line 68,808.96, close 69,035.30 (226.34, 0.33% over; the first close
+// above after 10 under); 40 closes above from 5 Apr to 14 May; 15 May close 79,110.40 under the line, 79,352.085;
+// the picture's crosses 23 Mar up, 26 Mar down, 5 Apr up, 15 May down; 19 May the 10-day line 79,341.44 under the
+// 20-day 79,416.45 (18 May 79,724.47 over 79,363.65). Our count (BTC spot since July 2021, our recipe, overlapping
+// days, not a test): the 10-day line over the 20-day line 52 times, higher 10 days later 28 (53.8%); under it 52 times,
+// higher 30 (57.7%); any day 1,010 of 1,966 (51.4%); 50-day over 200-day five times (7 Feb 2023, 30 Oct 2023,
+// 28 Oct 2024, 22 May 2025, 8 Sep 2026), higher 90 days later in four; the newest, close 78,455.00, 47,426.60 on
+// 7 Dec 2026, 39.5% lower. The Try it card (add an SMA from the Indicators menu) is left out until its practice tour
+// exists: practice tour pending. No cause is named for any move.
+
+const BTC_LINE_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-05-20',
+  bars: 60,
+  markers: [],
+  lines: [{ kind: 'sma', length: 20, label: '20-day line' }],
+  label:
+    'Bitcoin spot daily candles from 22 March to 20 May 2026 with a smooth 20-day average line drawn over them.',
+  fallback: 'windowSlide',
+};
+
+const BTC_WINDOW_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-04-05',
+  bars: 20,
+  markers: [
+    { date: '2026-03-17', text: '$73,906.30', position: 'above' },
+    { date: '2026-04-05', text: '$69,035.30', position: 'above' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 17 March to 5 April 2026, the 20 closes behind one point of the line.',
+  fallback: 'windowSlide',
+};
+
+const BTC_CROSS_2026: ChartScene = {
+  ...BTC_LINE_2026,
+  markers: [
+    { date: '2026-04-05', text: 'Close above', position: 'below' },
+    { date: '2026-05-15', text: 'Close under', position: 'above' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 22 March to 20 May 2026 with a 20-day line: a close above it on 5 April and a close under it on 15 May.',
+};
+
+const BTC_TWO_LINES_2026: ChartScene = {
+  ...BTC_LINE_2026,
+  markers: [{ date: '2026-05-19', text: '10 under 20', position: 'below' }],
+  lines: [
+    { kind: 'sma', length: 20, label: '20-day line' },
+    { kind: 'sma', length: 10, label: '10-day line' },
+  ],
+  label:
+    'The same candles with a 20-day line and a 10-day line that hugs the price: on 19 May the 10-day line crossed under the 20-day line.',
+};
+
+const lessonIndicators: Lesson = {
+  id: 'lesson-indicators',
+  number: 49,
+  title: 'Lines worked out from the chart',
+  stage: 'Indicators in plain words',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'A chart with a line on it',
+      chart: BTC_LINE_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'Zoe’s friend sends her a Bitcoin chart. On top of the candles runs one smooth line. Zoe asks the question any of us would ask: what is that line? And who told it where to go? Nobody drew it by hand.',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekIndicators',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      preview: [
+        'What an indicator is',
+        'How a moving average is worked out',
+        'What a crossover is, and how crosses did in our count',
+        'Why no indicator can forecast',
+      ],
+    },
+    {
+      title: 'A sum, drawn as a line',
+      art: 'fromCandles',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'An [[indicator|indicator]] is a sum worked out from the candles (their prices, sometimes their volume) and drawn on the chart. Give two people the same candles and the same settings, and they get the same line. From Lesson 29, a chart is a record. An indicator re-shapes that record. It adds nothing the candles did not already hold.',
+    },
+    {
+      title: 'The simple moving average',
+      art: 'windowSlide',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'From Lesson 24, you added 14 daily ranges and divided by 14. Do the same with closes: add the last 20 closes and divide by 20. That is a [[moving average|moving-average]], or SMA. Tomorrow the oldest close drops out and the newest comes in, so the number moves. Join the numbers day after day and you get the line. The Indicators menu starts at Length 20.',
+    },
+    {
+      title: 'What does the line use?',
+      quiz: {
+        question: 'What numbers does a 20-day line use?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'Every close since the coin first traded',
+          'The last 20 daily closes: the newest in, the oldest out',
+          'The next 20 daily closes',
+          'The 20 highest highs of the year',
+        ],
+        correct: 1,
+        explain:
+          'A 20-day line adds the last 20 closes and divides by 20, and each new day pushes the oldest close out. It cannot use the next 20 days: they have not happened. Every close ever would barely move, and highs are a different sum.',
+      },
+    },
+    {
+      title: 'Math: one day’s line',
+      chart: BTC_WINDOW_2026,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Real Bitcoin daily closes. The 20 closes from 17 March to 5 April 2026 add up to 1,376,179.20. An SMA with Length 20 draws that day’s figure on the chart.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Add the 20 closes', sum: '73,906.30 + … + 69,035.30 = 1,376,179.20' },
+          { label: 'Divide by 20', sum: '1,376,179.20 ÷ 20 = 68,808.96' },
+          { label: 'Close minus line', sum: '69,035.30 − 68,808.96 = 226.34' },
+        ],
+        answer:
+          'The 5 April close sat **226.34** above its 20-day line. It was the first close above the line after 10 closes under it.',
+      },
+    },
+    {
+      title: 'Think of it as a season',
+      art: 'seasonLine',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A moving average smooths the daily jumps into one calm line. A price above its line is higher than its own recent average.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as the average temperature of the last 20 days. It tells you the season, not tomorrow’s weather. Where it stops matching: weather follows physics, and a price follows people.',
+      },
+    },
+    {
+      title: 'A close across the line',
+      chart: BTC_CROSS_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A [[crossover|crossover]] is a close that ends on the other side of the line. On 5 April Bitcoin closed at 69,035.30, above its line (68,808.96), and stayed above for 40 days. The two crossings at the left edge lasted three days. On 15 May it closed at 79,110.40, under the line (about 79,352). We chose these two days afterwards, so they look neat. Choosing after the fact is [[hindsight|hindsight]] (Lesson 15). A cross says what happened, not what comes.',
+    },
+    {
+      title: 'What does a close under the line say?',
+      quiz: {
+        question: 'Bitcoin closes under its 20-day line. What does that say?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        options: [
+          'It ended the day weaker than its recent average: a warning, not a forecast',
+          'It will keep falling tomorrow',
+          'The coin is broken',
+          'The line was drawn wrong',
+        ],
+        correct: 0,
+        explain:
+          'The close is under the average of the last 20 closes, so the price is below its recent average. That is a fact about the past days. It does not say what the next day does, and a line is a sum of past closes, so a close under it does not mean anything is broken. Treat it as a warning.',
+      },
+    },
+    {
+      title: 'Two lines',
+      chart: BTC_TWO_LINES_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Add a 10-day line. It averages fewer closes, so it hugs the price. On 19 May the 10-day line (79,341.44) crossed under the 20-day line (79,416.45), four days after the price itself crossed. That is a crossover too.',
+    },
+    {
+      title: 'We counted: lines crossing',
+      art: 'countBarsCross',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'We counted on Bitcoin since July 2021. After the 10-day line crossed over the 20-day line (52 times), the price was higher 10 days later 54% of the time. After it crossed under (52 times): 58%. On an ordinary day: 51%. So a cross down was no warning. A 50-day over a 200-day is a golden cross: of 5, 4 were higher 90 days on, but the newest (8 September 2026) fell 39.5%.',
+    },
+    {
+      title: 'Four jobs',
+      art: 'indicatorKinds',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Indicators do four main jobs. Trend: which way is it going? Momentum: how fast is it moving? Volume: how many traded (Lesson 36)? Volatility: how wide are the swings (Lesson 1)? This lesson’s moving averages do the trend job. The others come in later lessons. The average range of Lesson 24 is a plain cousin of the last one.',
+    },
+    {
+      title: 'Match: job to question',
+      quiz: {
+        format: 'match',
+        question: 'Match each job to the question it answers.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'point' },
+        pairs: [
+          { term: 'Trend', meaning: 'Which way is it going?' },
+          { term: 'Momentum', meaning: 'How fast is it moving?' },
+          { term: 'Volume', meaning: 'How many traded?' },
+          { term: 'Volatility', meaning: 'How wide are the swings?' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Trend is about direction, momentum about speed, volume about how many traded, and volatility about how wide the swings run. Our moving average is a trend line: it smooths price to show the way it has been heading.',
+      },
+    },
+    {
+      title: 'They describe, they do not forecast',
+      art: 'chartCannot',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Every indicator is a sum of past candles, so it describes the past. The newest point uses a candle that is still open (Lesson 33), so it can move until the day closes. Traders use a line to see which side of its average the price is on, as a tendency (Lesson 29), never a promise. Studies disagree: the best rules on nearly 90 years of US share prices did not carry over into the next ten years.',
+    },
+    {
+      title: 'Which three things can a line do?',
+      quiz: {
+        format: 'pick',
+        question: 'Which three things can a line do? Pick three.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        tiles: [
+          { label: 'Tell you tomorrow’s close', icon: 'eye', right: false },
+          { label: 'Sum up the last closes in one line', icon: 'pie', right: true },
+          { label: 'Show which coin to buy', icon: 'lightning', right: false },
+          {
+            label: 'Show which side of its recent average the price is on',
+            icon: 'pin',
+            right: true,
+          },
+          { label: 'Remove the risk from a trade', icon: 'safe', right: false },
+          {
+            label: 'Give everyone the same numbers from the same candles',
+            icon: 'people',
+            right: true,
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A line sums past closes, shows which side of that average the price is on, and gives everyone with the same candles and settings the same numbers. It cannot know tomorrow’s close, it cannot pick the coin, and no line takes the risk out of a trade: that comes from your size and your stop.',
+      },
+    },
+  ],
+  // Your call, after the last card: a golden cross and a friend who says it is going up for sure
+  momentAfter: 14,
+  moment: {
+    context:
+      'A friend says: “The 50-day line just crossed over the 200-day line. That is a golden cross, so it is going up for sure.” Zoe is about to buy.',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Wait for one more close above the line, then buy with everything',
+      'Ignore every line from now on, because lines cannot predict',
+      'Treat it as one clue: keep her plan, her stop and a size she can afford',
+    ],
+    correct: 2,
+    explain:
+      'Our count found no sure result: five golden crosses, four higher 90 days on, but the newest fell 39.5%. It is a tendency and one clue among others. Her plan from Lesson 28 still sets the stop and the size. Buying with everything treats a tendency as a promise. Ignoring lines throws away a clue.',
+  },
+  checks: [],
+  notePrompt:
+    'Open a chart with a line on it. Which side of the line is the price on, and what does that tell you? What does it not tell you?',
+  canDo: [],
+  recap: {
+    title: 'What a line can and cannot tell you',
+    points: [
+      { text: 'An indicator is a sum worked out from candles and drawn on the chart.' },
+      { text: 'A 20-day moving average adds the last 20 closes and divides by 20.' },
+      { text: 'A cross says what happened. Our count found it was no forecast.' },
+      { text: 'No indicator forecasts.' },
+    ],
+    highlight: {
+      text: 'You can now say how a line is worked out, and why it never promises. Next up: Lesson 50, “Early, late or noisy”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 50 — Early, late or noisy (chapter 14, 2026-12-22) ─────────────────────────────────────────
+// Fact-checked text note 185 (outline notes 169). Owns `lagging-indicator`, `leading-indicator`,
+// `exponential-moving-average` and `whipsaw`. Real scenes: Bybit spot daily candles (UTC; v5 kline, last complete day
+// 20 Dec 2026), lines worked out with the app's own `simpleMovingAverage`. Figures recomputed 2026-12-22: 20 Apr to
+// 19 May 2026 the close crossed the 5-day line 8 times, the 20-day line once (15 May), the 50-day line never; 2 Jun
+// close 66,754.80 from 71,407.50 (-6.5%), SMA 20 76,362.96 to 75,734.60 (-0.8%, the close that dropped out was 13 May,
+// 79,322.00: (66,754.80 - 79,322.00) / 20 = -628.36; the 19 older closes were all higher), 8,979.80 under the line
+// (11.9%), EMA 20 about 75,701.33 to 74,849.28 (-1.1%, seeded with the first loaded close). Our count (BTC spot from
+// the 61st candle, 3 Sep 2021 to 20 Dec 2026, 1,935 days, overlapping, not a test): major low = lowest low of 41 days
+// (33), after one whose own close is under the line the first later close above it, median days 2 (28 lows), 7 (33),
+// 11 (30) with 28%, 40%, 45% of the climb to the next major high gone; crossings per 100 days 27.8, 11.2, 5.6; undone
+// within 3 days 323 of 537 (60%), 97 of 217 (45%), 47 of 109 (43%); EMA 20 against SMA 20 11.2 crossings per 100 days
+// both, median 7 days both. 5 Jul to 16 Aug 2026 (43 bars, closes 62,290.30 to 66,556.30): 13 crosses of the 5-day line,
+// 9 of the 20-day. The Try it card (two SMA lengths) is left out until its practice tour exists: practice tour pending.
+
+const BTC_HOOK_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-05-19',
+  bars: 30,
+  markers: [],
+  lines: [
+    { kind: 'sma', length: 5, label: '5-day line' },
+    { kind: 'sma', length: 20, label: '20-day line' },
+    { kind: 'sma', length: 50, label: '50-day line' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 20 April to 19 May 2026 with a 5-day, a 20-day and a 50-day line: the close crossed the 5-day line 8 times, the 20-day line once and the 50-day line never.',
+  fallback: 'earlyLate',
+};
+
+const BTC_FALL_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-06-10',
+  bars: 60,
+  markers: [{ date: '2026-06-02', text: 'close 66,754.80', position: 'below' }],
+  lines: [{ kind: 'sma', length: 20, label: '20-day line' }],
+  label:
+    'Bitcoin spot daily candles from 12 April to 10 June 2026 with a 20-day line: on 2 June the close fell 6.5% to 66,754.80 and the line fell 0.8%.',
+  fallback: 'earlyLate',
+};
+
+const BTC_WHIPSAW_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-08-16',
+  bars: 43,
+  markers: [],
+  lines: [
+    { kind: 'sma', length: 5, label: '5-day line' },
+    { kind: 'sma', length: 20, label: '20-day line' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 5 July to 16 August 2026, drifting sideways between 62,290.30 and 66,556.30 (closes), with a 5-day and a 20-day line crossing the close 13 and 9 times.',
+  fallback: 'earlyLate',
+};
+
+const lessonEarlyLate: Lesson = {
+  id: 'lesson-early-late',
+  number: 50,
+  title: 'Early, late or noisy',
+  stage: 'Indicators in plain words',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Eight flips against none',
+      chart: BTC_HOOK_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'Zoe has three lines on her Bitcoin chart: a 5-day, a 20-day and a 50-day line. In the 30 days from 20 April to 19 May 2026, the close crossed the 5-day line 8 times, the 20-day line once and the 50-day line never. Same coin, same days. Three lines told three very different stories. Which one is right?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekEarlyLate',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'Why every indicator line runs late',
+        'How a line’s length changes how it behaves',
+        'The price of waiting, and the price of false alarms',
+        'How to pick a length that fits your plan',
+      ],
+    },
+    {
+      title: 'Late by design',
+      art: 'earlyLate',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Every line is worked out from past prices, so it always runs behind price. A [[lagging indicator|lagging-indicator]] follows price and confirms a move after it has begun. A [[leading indicator|leading-indicator]] is the name for a line meant to turn sooner. It is still built from past prices, so sooner tends to mean more false alarms. The lines in this lesson are lagging.',
+    },
+    {
+      title: 'Think of it as a weather vane',
+      art: 'windVanes',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A line’s length decides how heavy it is. From Lesson 49: a 20-day line is the average of 20 closes, so each close is one twentieth of it.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a little weather vane and a heavy windmill. The vane swings at every puff of wind. The windmill turns late, but steadily. Where it stops matching: each one’s weight is built in, but you choose a line’s length.',
+      },
+    },
+    {
+      title: 'Which line moves most?',
+      quiz: {
+        question:
+          'SunCoin’s newest close is 30 above the close that drops out of each line. Which line moves the most? (SunCoin is made up.)',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'The 50-day line, because it holds the most closes',
+          'The 5-day line, because each close is a bigger share of it',
+          'All three, by the same amount, because the jump is the same',
+        ],
+        correct: 1,
+        explain:
+          'A line moves by the jump divided by its length: 30 ÷ 5 = 6, 30 ÷ 20 = 1.5 and 30 ÷ 50 = 0.6. The fewer closes a line holds, the more each one counts. The same jump, three different pulls. The next screen works the sum.',
+      },
+    },
+    {
+      title: 'Math: one day’s pull',
+      art: 'weightBars',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Made-up numbers. SunCoin’s newest close is 10 above the close that drops out of the window. Each line moves by that jump divided by its length.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Weight in a 20-day line', sum: '1 ÷ 20 = 0.05' },
+          { label: 'Weight in a 5-day line', sum: '1 ÷ 5 = 0.2' },
+          { label: '20-day line moves by', sum: '10 × 0.05 = 0.50' },
+          { label: '5-day line moves by', sum: '10 × 0.2 = 2.00' },
+        ],
+        answer: 'The same jump moves the 5-day line **4 times** as far: 2.00 against 0.50.',
+      },
+    },
+    {
+      title: 'A fall, and a line that barely noticed',
+      chart: BTC_FALL_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'On 2 June 2026 Bitcoin closed at 66,754.80, down 6.5% from the day before. Its 20-day line fell only 0.8%, from 76,362.96 to 75,734.60, because the new close is just one of the 20 in it and the other 19 were all higher. The close now sat 11.9% under the line. A line is a slow witness: it reports a fall after it has happened.',
+    },
+    {
+      title: 'The price of waiting',
+      art: 'lagBars',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'A swing is known late (Lesson 31). A big low is one nothing beat for 20 days either side, so you learn of it 20 days late: [[hindsight]] (Lesson 15). On about 30 such Bitcoin lows, price closed back above the 5-day line a typical 2 days later, the 20-day line 7, the 50-day line 11. By then 28% of the climb to the next big high had gone for the 5-day line, 45% for the 50-day.',
+    },
+    {
+      title: 'Which line gave the first sign?',
+      quiz: {
+        question: 'On Bitcoin, after a major low, price closed back above which line first?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        options: [
+          'The 50-day line, at a median of 11 days',
+          'The 20-day line, at a median of 7 days',
+          'The 5-day line, at a median of 2 days',
+        ],
+        correct: 2,
+        explain:
+          'The 5-day line, at 2 days against 7 and 11. It follows price most closely, so it is earliest. That also makes it the line that flips back most, as the next screen counts.',
+      },
+    },
+    {
+      title: 'The cost of being early',
+      chart: BTC_WHIPSAW_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A cross undone days later is a [[whipsaw|whipsaw]]: the line says one thing, then the opposite. It is a false breakout (Lesson 39) for a line. From 5 July to 16 August 2026 Bitcoin drifted sideways (Lesson 31): its close crossed the 20-day line 9 times and the 5-day line 13. Over five years, 60% of the 5-day line’s crosses were undone within 3 days, against 45% and 43% for the 20-day and 50-day lines: those two are alike.',
+    },
+    {
+      title: 'Heavier at the end: the EMA',
+      art: 'weightBars',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'The [[exponential moving average|exponential-moving-average]], or EMA, gives the newest close more say. At Length 20 the newest close counts about 0.095 of the line (nearly a tenth), against 0.05 in the simple line from Lesson 49. The Indicators menu has both. On 2 June the EMA fell about 1.1%, the simple line 0.8%. On Bitcoin in our count they crossed equally often and both turned a median 7 days late. The length mattered more than the type.',
+    },
+    {
+      title: 'Match: line to character',
+      quiz: {
+        format: 'match',
+        question: 'Match each word to what it means.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        pairs: [
+          { term: '5-day line', meaning: 'Turns soonest, flips most' },
+          { term: 'Whipsaw', meaning: 'A cross undone days later' },
+          { term: 'EMA', meaning: 'Weights the newest close more' },
+          { term: 'Lagging indicator', meaning: 'Confirms a move after it began' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A short line follows price closely, so it turns soon and flips often. A whipsaw is the cross that flip undoes. The EMA is the one that gives the newest close more say. A lagging indicator is any line that confirms after the move has begun.',
+      },
+    },
+    {
+      title: 'A clock for your plan',
+      art: 'fourWindows',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'From Lesson 26, a time-frame is a clock. Add how long you plan to hold to your plan (Lesson 28), and pick the length from it. A start, not a rule: on the 1-day chart Length 10 for days, 20 for weeks; for hours, Length 5 on the 1-hour chart. A line far shorter than your hold mostly shows noise, one far longer is late for you. Length counts candles.',
+    },
+    {
+      title: 'Which line fits?',
+      quiz: {
+        question:
+          'Emi holds SunCoin for weeks (made up). Its 5-day line flipped four times in a fortnight, while its 50-day line kept rising. How should she read it?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'As noise for her plan, so she watches the longer line',
+          'As four signals, so she acts on every flip',
+          'As proof the 50-day line is wrong, because it never flipped',
+          'As a reason to drop lines, because they disagree',
+        ],
+        correct: 0,
+        explain:
+          'A line far shorter than her hold shows noise, not her trade. The 5-day line flips often because it follows price closely; the 50-day line fits a hold of weeks. The lines do not disagree about the coin: they answer different clocks.',
+      },
+    },
+    {
+      title: 'Order: use a line sensibly',
+      quiz: {
+        format: 'order',
+        question: 'Put these steps in order.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        steps: [
+          'Pick how long you plan to hold',
+          'Choose a Length that fits that time',
+          'Note which side of the line the close is on',
+          'If you act, act on a close past the line, with the stop already written',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The clock comes first, because it decides the length (Lesson 26). Then you read the line. If you act on it, use a close, not a touch (Lesson 32), and a stop written before the trade (Lesson 28), because a line never promises.',
+      },
+    },
+  ],
+  // Your call, after the last card: a friend whose 5-day line "called the low"
+  momentAfter: 14,
+  moment: {
+    context:
+      'A friend says her 5-day line “predicted” last month’s low, because it crossed up two days later. In the 30 days before, the same line crossed price 8 times. She wants to buy a large size at its next cross up.',
+    question: 'What is the sensible move?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Trust the line and buy a large size, because it predicted the low',
+      'Treat one hit as little proof: pick the length from her hold, and size from her stop',
+      'Drop all lines, because they are always wrong',
+    ],
+    correct: 1,
+    explain:
+      'One hit proves little: the same line flipped 8 times in a month, and any cross can be one of the flips. Her length should come from how long she holds, and her size from the loss she accepts at her stop (Lesson 28), not from a good feeling. Dropping lines would throw away what a line does show.',
+  },
+  checks: [],
+  notePrompt: 'Think of a line you might use. How long would you hold, and which length fits that?',
+  canDo: [],
+  recap: {
+    title: 'Early, late or noisy',
+    points: [
+      { text: 'Every line is built from past prices, so every line runs late.' },
+      { text: 'A shorter line turns sooner and flips often; a longer one turns later.' },
+      { text: 'Choose the length from how long you plan to hold.' },
+      {
+        text: 'The EMA moves a little more on a big day, but the length matters more than the type.',
+      },
+    ],
+    highlight: {
+      text: 'You can now say why a line is late, and how to pick its length. Next up: Lesson 51, “Price and the crowd, together”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 51 — Price and the crowd, together (chapter 14, 2026-12-22) ───────────────────────────────
+// Fact-checked text note 186 (outline notes 169). Owns `on-balance-volume` and `vwap`. Real figures: Bybit spot
+// daily candles (UTC; v5 kline, re-fetched 2026-12-22, the open 21 Dec candle left out), every figure recomputed:
+// BTC close 12 Apr 2026 70,742.70, 10 May 82,215.50 (+16.2%); mean daily volume 9 to 15 Apr 11,439.58 BTC, 4 to 10 May
+// 7,379.56 (-35.5%); the tally from 0 at the 3 May close 78,570.40 over 4 to 8 May, volumes rounded to 2 decimals:
+// 11,030.35, 7,011.13, 7,990.61, 8,293.15 (a down close), 7,633.98 = 25,372.92; OBV counted from 8 Apr stood at its
+// window high, 119,616.84, on 10 May, 35,070.63 over 4 to 10 May. 12 Aug 2025 BTC close 120,146.40, the highest of 20,
+// tally 55,515.8 under its 24 Jul level, 22 Aug 116,935.10 (-2.67%); 8 Aug 2025 LINK close 19.895, tally 2,634,286
+// under its 22 Jul level, 18 Aug 25.782 (+29.59%). Our count (BTC, SOL, LINK, 1,816 closed days each from 31 Dec 2021,
+// 20-day high closes from the 60th day, usual = the five days before, days overlap): BTC 5 days higher 39 of 68
+// (57.4%) at 1.5 times usual or more against 32 of 81 (39.5%) under 1 times; SOL 47 of 70 (67.1%) against 38 of 64
+// (59.4%); LINK 34 of 68 (50.0%) against 23 of 50 (46.0%); all 20-day highs 49.4%, 56.6%, 47.0%; 10 of 12 comparisons
+// (volume or on-balance volume, 5 or 10 days) lean toward the crowd agreeing. VWAP, week of 4 to 10 May 2026, on
+// 10 May: 80,592.12 (spot 1d, Source (H+L+C)/3, Anchor Period Week, as `vwap.ts` works it). The Try it card (add
+// VWAP from the Indicators menu) is left out until its practice tour exists: practice tour pending. No cause is
+// named for any move.
+
+const BTC_OBV_AGREE_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-08-22',
+  bars: 30,
+  markers: [
+    { date: '2025-08-12', text: '20-day high', position: 'above' },
+    { date: '2025-08-22', text: '−2.7%', position: 'below' },
+  ],
+  beside: {
+    symbol: 'LINKUSDT',
+    category: 'spot',
+    end: '2025-08-18',
+    bars: 30,
+    markers: [
+      { date: '2025-08-08', text: '20-day high', position: 'above' },
+      { date: '2025-08-18', text: '+29.6%', position: 'below' },
+    ],
+    label: 'Chainlink spot daily candles from 20 July to 18 August 2025.',
+    fallback: 'obvPanel',
+  },
+  label:
+    'Two daily charts, Bitcoin around 12 August 2025 and LINK around 8 August 2025, each with a close at a 20-day high marked, and the change in the price ten days later (−2.7% and +29.6%).',
+  fallback: 'obvPanel',
+};
+
+const lessonPriceVolume: Lesson = {
+  id: 'lesson-price-volume',
+  number: 51,
+  title: 'Price and the crowd, together',
+  stage: 'Indicators in plain words',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Up 16%, on a thinner crowd',
+      art: 'climbVolume',
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'On 12 April 2026 Bitcoin closed at 70,742.70. By 10 May it closed at 82,215.50, up 16.2%. Zoe is pleased. Then she checks the crowd. An average day from 9 to 15 April traded about 11,440 BTC. An average day from 4 to 10 May traded only about 7,380, down 35.5%. Fewer coins changing hands, and still a climb. Does a thinner crowd matter?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekPriceVolume',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'How price lines differ from crowd lines, VWAP included',
+        'How a running total of volume works',
+        'What it says when price and the crowd disagree',
+        'Why one view is never a system',
+      ],
+    },
+    {
+      title: 'Two kinds of input',
+      art: 'shopDoor',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Every line in Lessons 49 and 50 used only prices: the open, high, low and close. Call that price-based. A line that also uses the amount traded, the [[volume]] from Lesson 36, is volume-based.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a shop. The price is what each shopper pays. The volume is how much leaves the shelves. Where it stops matching: a shop counts customers, but volume counts coins, so one huge trade is one big pile.',
+      },
+    },
+    {
+      title: 'A running total of the crowd',
+      art: 'obvSteps',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Start a running total at zero. When a day closes above the day before, add that day’s volume. When it closes below, take the volume away. When it closes level, change nothing. That running total is [[on-balance volume|on-balance-volume]]. The number itself means little, because you can start it anywhere. Read its direction against the price. The Indicators menu has no such line and the chart draws no volume bars (Lesson 36), so we work it from a picture.',
+    },
+    {
+      title: 'Math: five days of the running total',
+      art: 'obvSteps',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Real Bitcoin days on Bybit’s spot market, volume in BTC, rounded to 2 decimals. The running total starts at 0 on 3 May 2026, when Bitcoin closed at 78,570.40. Each day is compared with the day before.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: '4 May closed up', sum: '0 + 11,030.35 = 11,030.35' },
+          { label: '5 May closed up', sum: '11,030.35 + 7,011.13 = 18,041.48' },
+          { label: '6 May closed up', sum: '18,041.48 + 7,990.61 = 26,032.09' },
+          { label: '7 May closed down', sum: '26,032.09 − 8,293.15 = 17,738.94' },
+          { label: '8 May closed up', sum: '17,738.94 + 7,633.98 = 25,372.92' },
+        ],
+        answer:
+          'The running total ended the five days at **25,372.92 BTC**. One down day took back part of the gain.',
+      },
+    },
+    {
+      title: 'A lower close on 9,000 coins',
+      quiz: {
+        question:
+          'A day closes lower than the day before, on 9,000 coins of volume. What happens to on-balance volume?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'It goes up by 9,000',
+          'It goes down by 9,000',
+          'It stays the same',
+          'It goes down by the size of the price drop',
+        ],
+        correct: 1,
+        explain:
+          'A lower close takes the whole day’s volume off the running total, whatever the size of the drop. Only the direction of the close counts, never its size. A level close would change nothing.',
+      },
+    },
+    {
+      title: 'Two readings of one climb',
+      art: 'climbVolume',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Back to Zoe’s climb. Average daily volume fell 35.5% from the week of 9 April to the week of 4 May, yet on-balance volume (counted from 8 April, another start than before) stood at its highest of the window on 10 May. Up days carried more volume than down days: 4 to 10 May added about 35,071 BTC. One reading asks how big the crowd is; the other, which way its days lean. They can differ.',
+    },
+    {
+      title: 'Thinner, yet still leaning up?',
+      quiz: {
+        question:
+          'Zoe’s week of 4 to 10 May had far less volume per day than the week of 9 to 15 April. On-balance volume still added about 35,000 BTC. What does that say?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        options: [
+          'The crowd grew bigger each day',
+          'The price must fall next',
+          'The crowd was thinner, but its up days still outweighed its down days',
+          'On-balance volume breaks whenever volume falls',
+        ],
+        correct: 2,
+        explain:
+          'The running total adds volume on up closes and takes it off on down closes, so it can rise even when every day is smaller. It describes which way the crowd leaned, not how big it was, and not what comes next.',
+      },
+    },
+    {
+      title: 'When they disagree',
+      chart: BTC_OBV_AGREE_2025,
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Two alike warnings, seen in [[hindsight]], from Lesson 15. On 12 August 2025 Bitcoin closed at 120,146.40, its highest close in 20 days, yet on-balance volume sat about 55,500 BTC under where it stood on 24 July. Ten days later: down 2.7%. LINK did the same on 8 August, about 2.6 million LINK under its 22 July level. Ten days later: up 29.6%. Same warning, two outcomes: a reason to look again, not a verdict.',
+    },
+    {
+      title: 'We counted',
+      art: 'countBarsCrowd',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'We counted days that closed at a 20-day high on Bitcoin, Solana and LINK since the end of 2021: was the crowd big or small that day, and did the close rise over the next 5 days? On Bitcoin it did 57% of the time when volume was at least 1.5 times usual (39 of 68), against 40% when under 1 times (32 of 81). Of 12 comparisons, 10 leaned toward the crowd agreeing: a tilt, not a rule.',
+    },
+    {
+      title: 'Match: reading to meaning',
+      quiz: {
+        format: 'match',
+        question: 'Match each reading to what it suggests.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        pairs: [
+          { term: 'A new high, and on-balance volume at a high too', meaning: 'The crowd agrees' },
+          {
+            term: 'A new high, but on-balance volume well under its high',
+            meaning: 'Caution: less crowd behind it',
+          },
+          { term: 'A big move on tiny volume', meaning: 'A thin move: hold it loosely' },
+          {
+            term: 'A flat price on huge volume',
+            meaning: 'A lot is trading and price is not moving: look again',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Each reading compares price with the crowd. When both point the same way, the crowd agrees. When they split, or a move comes with too little crowd, take more care. A flat price on a huge crowd is odd enough to look at again. All four are clues. None is a forecast.',
+      },
+    },
+    {
+      title: 'Math: VWAP against a plain average',
+      art: 'vwapPull',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Made-up numbers. [[VWAP|vwap]], the volume-weighted average price, lets a candle that traded more count for more. SunCoin closes three days at 10, 12 and 11, trading 1, 3 and 2 coins. A plain average of the three is 11. The picture uses other made-up days.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Day 1: price × volume', sum: '10 × 1 = 10' },
+          { label: 'Day 2: price × volume', sum: '12 × 3 = 36' },
+          { label: 'Day 3: price × volume', sum: '11 × 2 = 22' },
+          { label: 'Add the three', sum: '10 + 36 + 22 = 68' },
+          { label: 'Add the volumes', sum: '1 + 3 + 2 = 6' },
+          { label: 'Divide', sum: '68 ÷ 6 ≈ 11.33' },
+        ],
+        answer:
+          'VWAP is about **11.33**, above the plain average of 11, because the biggest crowd traded at 12.',
+      },
+    },
+    {
+      title: 'A price line weighted by the crowd',
+      art: 'vwapPull',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'VWAP is in the Indicators menu. It is still an average of price: the crowd only sets how much each candle counts. A candle’s price is by default (high + low + close) ÷ 3. Anchor Period says where the count restarts. A daily chart’s Session restarts every candle, so pick Week: it restarts each Monday, UTC. On Bitcoin’s spot 1-day chart, VWAP on 10 May 2026 shows about 80,592. A price above it is above what that week’s crowd paid on average.',
+    },
+    {
+      title: 'One view is not a system',
+      art: 'oneOpinion',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'An SMA, an EMA and a longer SMA, all pointing up, are one opinion said three times. By default all use closing prices. A line adds something when it measures something else, like the crowd (on-balance volume). Mix kinds: one line from price, one on the crowd. A read runs: clock first, then swing points, one line, the crowd, and last the stop. Hold every line to your plan from Lesson 28.',
+    },
+    {
+      title: 'Order: a read, step by step',
+      quiz: {
+        format: 'order',
+        question: 'Put Zoe’s chart read in order.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        steps: [
+          'Pick the clock you will trade on (Lesson 26)',
+          'Mark the swing highs and lows (Lesson 31)',
+          'Add one moving average, its length fitted to your hold (Lessons 49 and 50)',
+          'Check the crowd against its usual (Lesson 36)',
+          'Write your stop and plan, then act or wait for a close (Lessons 28 and 32)',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The clock comes first, because every candle and line depends on it. Swing points show where price has paused. One line adds a trend view, and the crowd checks it. The stop comes last in the read, and you write it before the order: it is the one price that proves you wrong, and you size from it, not from the lines.',
+      },
+    },
+    {
+      title: 'A second line adds something when',
+      quiz: {
+        format: 'pick',
+        question:
+          'Zoe already has one line on her chart. When does a second line add something? Pick three.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        tiles: [
+          { label: 'It is the same line in another colour', icon: 'image', right: false },
+          { label: 'It measures something else, like the crowd', icon: 'people', right: true },
+          { label: 'It has a clever name', icon: 'lightning', right: false },
+          { label: 'She can say what job it does in her plan', icon: 'note', right: true },
+          { label: 'It agrees with the first, so she feels surer', icon: 'calm', right: false },
+          { label: 'It answers a question the first cannot', icon: 'eye', right: true },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A second line helps when it brings new information, answers a new question, or has a named job in the plan. A copy in another colour adds nothing. A line that agrees only adds a feeling of certainty. A clever name changes nothing about what the line is worked out from.',
+      },
+    },
+  ],
+  // Your call, after the last card: three lines, all pointing up
+  momentAfter: 15,
+  moment: {
+    context: 'Zoe’s chart shows an SMA, an EMA and VWAP, all pointing up. She feels certain.',
+    question: 'What does she do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Treat them as mostly one price view, and size the trade from her stop and the loss she accepts',
+      'Go bigger than usual, because three lines agree',
+      'Drop the stop, because the lines will warn her in time',
+    ],
+    correct: 0,
+    explain:
+      'An SMA and an EMA come from the same closes, and VWAP, though weighted by the crowd, is still an average price that tends to follow the same closes. Three lines up feel like three votes but are nearer one. From Lesson 17, the size comes from the stop and the loss she accepts. A feeling of certainty is not a size.',
+  },
+  checks: [],
+  notePrompt: 'In your own words: why is a second line not a second proof?',
+  canDo: [],
+  recap: {
+    title: 'Two kinds of lines, one plan',
+    points: [
+      {
+        text: 'Price lines use prices. On-balance volume measures the crowd, and VWAP weights price by it.',
+      },
+      {
+        text: 'On-balance volume adds a day’s volume on an up close and takes it off on a down close.',
+      },
+      { text: 'When price and the crowd disagree, look again. It is a clue, not a verdict.' },
+      { text: 'One kind of line is one opinion. Mix kinds, and keep your plan.' },
+    ],
+    highlight: {
+      text: 'You can now tell price lines from crowd lines, work a running volume total, and read agree or disagree as a clue. Next up: the Indicators in plain words checkpoint.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -13845,6 +14736,9 @@ export const LESSONS: readonly Lesson[] = [
   lessonPauseShapes,
   lessonTriangles,
   lessonPatternFails,
+  lessonIndicators,
+  lessonEarlyLate,
+  lessonPriceVolume,
 ];
 
 export function getLesson(id: LessonId): Lesson {

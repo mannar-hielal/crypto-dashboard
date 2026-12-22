@@ -25,8 +25,14 @@ import type {
 } from 'lightweight-charts';
 import { guide } from '@/lib/guideAnchors';
 import { border, chart as chartColors, font } from '@/lib/tokens';
-import { daySeconds, frozenCount, markersUpTo, type LessonBar } from './lessonChartData';
-import { loadScene } from './lessonChartLoader';
+import {
+  daySeconds,
+  frozenCount,
+  markersUpTo,
+  type LessonBar,
+  type SceneLine,
+} from './lessonChartData';
+import { loadScene, loadSceneLines } from './lessonChartLoader';
 import type { ChartScene } from './lessons';
 import styles from './LessonChart.module.css';
 
@@ -50,6 +56,9 @@ const MAX_LEVELS = 6;
 
 /** The most sloped lines one scene draws (chapter 13's wedges and triangles use two) */
 const MAX_TREND_LINES = 2;
+
+/** The moving-average lines' colours, in order: the app's own indicator tokens (Lesson 49; a third from Lesson 50) */
+const LINE_COLORS = [chartColors.ema20, chartColors.vwap, chartColors.ema200] as const;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -147,16 +156,19 @@ function SingleChart({
   const seriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null);
   const markersRef = useRef<ISeriesMarkersPluginApi<Time> | null>(null);
   const [bars, setBars] = useState<LessonBar[] | null>(null);
+  const [lineData, setLineData] = useState<SceneLine[]>([]);
   const [failed, setFailed] = useState(false);
   const [shown, setShown] = useState(0);
 
   // ── Load the history ───────────────────────────────────────────────────────
   useEffect(() => {
     let cancelled = false;
-    loadScene(scene)
-      .then((loaded) => {
+    // A scene with lines needs them too: without its line the card's words don't match the picture
+    Promise.all([loadScene(scene), scene.lines?.length ? loadSceneLines(scene) : []])
+      .then(([loaded, lines]) => {
         if (cancelled) return;
         setBars(loaded);
+        setLineData(lines);
         setShown(frozenCount(loaded, scene));
       })
       .catch(() => {
@@ -318,6 +330,29 @@ function SingleChart({
     };
   }, [ready, trendKey]);
 
+  // ── Moving-average lines over the candles (Lesson 49, 2026-12-22): the app's own SMA of the closes ──
+  const linesRef = useRef<ISeriesApi<'Line'>[]>([]);
+  useEffect(() => {
+    const chart = chartRef.current;
+    if (!ready || !chart || lineData.length === 0) return;
+    const drawn = lineData.map((line, i) =>
+      chart.addSeries(LineSeries, {
+        color: LINE_COLORS[i % LINE_COLORS.length],
+        lineWidth: 2,
+        title: line.label,
+        priceLineVisible: false,
+        lastValueVisible: true,
+        crosshairMarkerVisible: false,
+      })
+    );
+    linesRef.current = drawn;
+    return () => {
+      linesRef.current = [];
+      // The chart may already be gone (the creating effect's cleanup runs too)
+      if (chartRef.current === chart) for (const line of drawn) chart.removeSeries(line);
+    };
+  }, [ready, lineData]);
+
   // ── Push what's shown, and the markers on it ───────────────────────────────
   useEffect(() => {
     const series = seriesRef.current;
@@ -331,6 +366,15 @@ function SingleChart({
         low: b.low,
         close: b.close,
       }))
+    );
+    // A line shows no further than the last candle shown (a frozen scene keeps its outcome hidden)
+    const lastTime = visible[visible.length - 1]?.time ?? 0;
+    lineData.forEach((line, i) =>
+      linesRef.current[i]?.setData(
+        line.points
+          .filter((p) => p.time <= lastTime)
+          .map((p) => ({ time: p.time as UTCTimestamp, value: p.value }))
+      )
     );
     markersRef.current?.setMarkers(
       markersUpTo(scene.markers, visible[visible.length - 1]?.time).map((m) => ({
@@ -356,7 +400,7 @@ function SingleChart({
       to: bars.length - 1 + rightRoom,
     });
     if (chartRef.current) onReady?.({ chart: chartRef.current, series, bars });
-  }, [bars, count, scene, onReady, half]);
+  }, [bars, count, scene, onReady, half, lineData]);
 
   if (failed) return <>{fallback}</>;
   return (

@@ -48,7 +48,7 @@ describe('pathState', () => {
       'open',
     ]);
     expect(view.chapters[0].done).toBe(1);
-    expect(view.percent).toBe(2);
+    expect(view.percent).toBe(1); // 1 of the built stops (Lesson 49 added one, 2026-12-22)
   });
 
   it('should let a tour skipped on a phone stop blocking the path, without counting it as done', () => {
@@ -67,7 +67,7 @@ describe('pathState', () => {
       'current',
       'open',
     ]);
-    expect(view.percent).toBe(5); // 3 finished of the built stops (Lesson 40 added one, 2026-12-21)
+    expect(view.percent).toBe(4); // 3 finished of the built stops (Lesson 49 added one, 2026-12-22)
   });
 
   it('should keep Sell locked until Buy is done, then make it the next step (owner 2026-11-17)', () => {
@@ -124,7 +124,7 @@ describe('pathState', () => {
     expect(view.chapters[0].done).toBe(1);
     // Passing the checkpoint opens chapter 2: its first lesson is the next step (owner 2026-11-19)
     expect(view.current).toBe('lesson:lesson-coins');
-    expect(view.percent).toBe(2);
+    expect(view.percent).toBe(1);
   });
 
   it('should keep a chapter that is coming soon inert', () => {
@@ -372,6 +372,27 @@ describe('pathState', () => {
     ]);
     expect((thirteen.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
     expect(thirteen.locked).toBe(false);
+  });
+
+  it('should open chapter 14 on chapter 13’s checkpoint, with Lessons 49 to 51 and the checkpoint closing it (2026-12-22)', () => {
+    const upTo = (n: number) =>
+      Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
+    expect(pathState({ ...empty(), checkpoints: upTo(12) }).chapters[13].locked).toBe(true);
+    const fourteen = pathState({ ...empty(), checkpoints: upTo(13) }).chapters[13];
+    expect(fourteen.chapter).toMatchObject({
+      id: 'ch14',
+      number: 14,
+      title: 'Indicators in plain words',
+      tone: 'green',
+    });
+    expect(fourteen.nodes.map((n) => n.key)).toEqual([
+      'lesson:lesson-indicators',
+      'lesson:lesson-early-late',
+      'lesson:lesson-price-volume',
+      'checkpoint:checkpoint-ch14',
+    ]);
+    expect((fourteen.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
+    expect(fourteen.locked).toBe(false);
   });
 
   it('should count a chapter’s unwritten stops after its built ones, for the zig-zag', () => {

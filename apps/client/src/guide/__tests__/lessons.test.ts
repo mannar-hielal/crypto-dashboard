@@ -266,7 +266,10 @@ describe('lessons', () => {
           lesson.id === 'lesson-turn-shapes' ||
           lesson.id === 'lesson-pause-shapes' ||
           lesson.id === 'lesson-triangles' ||
-          lesson.id === 'lesson-pattern-fails'
+          lesson.id === 'lesson-pattern-fails' ||
+          lesson.id === 'lesson-indicators' ||
+          lesson.id === 'lesson-early-late' ||
+          lesson.id === 'lesson-price-volume'
         ) {
           expect([lesson.tour, lesson.tryWidget, lesson.tryIntro]).toEqual([
             undefined,
@@ -401,6 +404,9 @@ describe('lessons', () => {
       ['lesson-pause-shapes', 46, 'Boxes and wedges: a pause in the move'],
       ['lesson-triangles', 47, 'Squeezed between two lines'],
       ['lesson-pattern-fails', 48, 'When a shape does not play out'],
+      ['lesson-indicators', 49, 'Lines worked out from the chart'],
+      ['lesson-early-late', 50, 'Early, late or noisy'],
+      ['lesson-price-volume', 51, 'Price and the crowd, together'],
     ]);
   });
 
@@ -566,6 +572,10 @@ describe('lessons', () => {
       'The way out, and a measure',
       'The way out, and a target',
       'Math: how far was the wrong price?',
+      'Math: one day’s line',
+      'Math: one day’s pull',
+      'Math: five days of the running total',
+      'Math: VWAP against a plain average',
     ]);
   });
 
@@ -3043,6 +3053,350 @@ describe('lessons', () => {
       /Lesson 28 asks for the price that proves the plan wrong/
     );
     expect(l.recap?.highlight?.text).toMatch(/Next up: Checkpoint: chart patterns/);
+  });
+
+  it('should keep Lesson 49’s sums, scenes, lines, counts and callbacks true to the data and to the built lessons (2026-12-22)', () => {
+    const l = getLesson('lesson-indicators');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    // The 20 closes of 17 March to 5 April 2026 (Bybit spot, UTC days), their sum, line and distance
+    const closes = [
+      73_906.3, 71_248.4, 69_923.3, 70_509.9, 68_919.7, 67_862.0, 70_898.7, 70_561.5, 71_336.7,
+      68_820.1, 66_408.2, 66_372.0, 66_011.9, 66_795.9, 68_281.5, 68_119.0, 66_903.1, 66_965.0,
+      67_300.7, 69_035.3,
+    ];
+    expect(closes).toHaveLength(20);
+    const sum = closes.reduce((t, c) => t + c, 0);
+    const line = sum / 20;
+    expect([r(sum), r(line), r(69_035.3 - line), r((69_035.3 - line) / line, 4)]).toEqual([
+      '1376179.20',
+      '68808.96',
+      '226.34',
+      '0.0033',
+    ]);
+    const math = card('Math: one day’s line').math!;
+    expect(math.steps.map((x) => x.sum)).toEqual([
+      '73,906.30 + … + 69,035.30 = 1,376,179.20',
+      '1,376,179.20 ÷ 20 = 68,808.96',
+      '69,035.30 − 68,808.96 = 226.34',
+    ]);
+    for (const step of math.steps) expect(step.label.length).toBeLessThanOrEqual(24);
+    // The 15 May close against its line (the mean of the 20 closes ending 15 May), the share the cards omit
+    expect(r(79_352.085 - 79_110.4, 3)).toBe('241.685');
+    // The two lines on 19 May, four days after the price crossed on 15 May
+    // 18 May: the 10-day line still over the 20-day line; 19 May: under it
+    expect([79_724.47 > 79_363.65, 79_341.44 < 79_416.45]).toEqual([true, true]);
+    expect(Date.parse('2026-05-19') - Date.parse('2026-05-15')).toBe(4 * 86_400_000);
+    // Our count, as the card and the picture say it
+    expect([
+      r((28 / 52) * 100, 1),
+      r((30 / 52) * 100, 1),
+      r((1_010 / 1_966) * 100, 1),
+      r(((78_455 - 47_426.6) / 78_455) * 100, 1),
+    ]).toEqual(['53.8', '57.7', '51.4', '39.5']);
+    const count = card('We counted: lines crossing').text ?? '';
+    expect(count).toMatch(
+      /52 times\).*54% of the time.*under \(52 times\): 58%.*ordinary day: 51%.*golden cross: of 5, 4 were higher 90 days on.*8 September 2026\) fell 39\.5%/is
+    );
+    expect(count).toMatch(/no warning/);
+    expect(card('Two lines').text).toMatch(/79,341\.44.*79,416\.45.*four days after/);
+    expect(card('We counted: lines crossing').text).toMatch(/golden cross/);
+    // Review 2026-12-22: the quiz on what a line uses comes before the sum that shows it
+    const t49 = l.cards.map((c) => c.title);
+    expect(t49.indexOf('What does the line use?')).toBe(t49.indexOf('Math: one day’s line') - 1);
+    // Scenes: bar counts by date arithmetic, the lines asked for, a fallback that matches the picture
+    const days = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / 86_400_000 + 1;
+    const scene = (title: string) => card(title).chart!;
+    expect(scene('A chart with a line on it').bars).toBe(days('2026-03-22', '2026-05-20'));
+    expect(scene('A chart with a line on it').lines).toEqual([
+      { kind: 'sma', length: 20, label: '20-day line' },
+    ]);
+    expect(scene('Math: one day’s line').bars).toBe(days('2026-03-17', '2026-04-05'));
+    expect(scene('Math: one day’s line').lines).toBeUndefined();
+    expect(scene('A close across the line').markers.map((m) => m.date)).toEqual([
+      '2026-04-05',
+      '2026-05-15',
+    ]);
+    expect(scene('A close across the line').freezeAt).toBeUndefined();
+    expect(scene('Two lines').lines?.map((x) => x.length)).toEqual([20, 10]);
+    expect(scene('Two lines').markers.map((m) => m.date)).toEqual(['2026-05-19']);
+    expect(days('2026-04-05', '2026-05-14')).toBe(40);
+    expect(scene('A chart with a line on it').fallback).toBe('windowSlide');
+    // Answer positions: second, first, match, the pick has three right and one in the first three, the Your call third
+    expect(card('What does the line use?').quiz!.correct).toBe(1);
+    expect(card('What does a close under the line say?').quiz!.correct).toBe(0);
+    expect(card('Match: job to question').quiz!.pairs).toHaveLength(4);
+    const pick = card('Which three things can a line do?').quiz!;
+    expect(pick.tiles!.filter((t) => t.right)).toHaveLength(3);
+    expect(pick.tiles!.slice(0, 3).filter((t) => t.right)).toHaveLength(1);
+    expect(l.moment.correct).toBe(2);
+    expect(l.moment.options).toHaveLength(3);
+    expect(l.momentAfter).toBe(l.cards.length - 1);
+    // Three new terms, each on one card; hindsight is named from Lesson 15 (not Lesson 3)
+    expect(termIds(card('A sum, drawn as a line').text ?? '')).toEqual(['indicator']);
+    expect(termIds(card('The simple moving average').text ?? '')).toEqual(['moving-average']);
+    expect(termIds(card('A close across the line').text ?? '')).toEqual(['crossover', 'hindsight']);
+    expect(card('A close across the line').text).toMatch(/hindsight\]\] \(Lesson 15\)/);
+    expect(JSON.stringify(l)).not.toMatch(/Lesson 3\b/);
+    // No Try it and no practice offer: practice tour pending
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect([l.tour, l.tryWidget, l.tryIntro]).toEqual([undefined, undefined, undefined]);
+    // The one analogy: Berwyn's season
+    expect(l.cards.filter((c) => c.analogy).map((c) => [c.title, c.analogy!.who])).toEqual([
+      ['Think of it as a season', 'tock'],
+    ]);
+    // Statistics say plainly that a tool does not predict
+    expect(card('They describe, they do not forecast').text).toMatch(/describes the past/);
+    expect(card('They describe, they do not forecast').text).toMatch(/never a promise/);
+    expect(l.moment.explain).toMatch(/tendency/);
+    // Built text of the lessons it names backs each callback
+    const built = (id: Parameters<typeof getLesson>[0]) => JSON.stringify(getLesson(id));
+    expect(built('lesson-volatility-sizing')).toMatch(
+      /Add up the last 14 daily ranges and divide by 14/
+    );
+    expect(built('lesson-chart-ideas')).toMatch(/A chart is a record/);
+    expect(built('lesson-chart-ideas')).toMatch(/tendency/);
+    expect(built('lesson-read-chart')).toMatch(
+      /Sell if a day closes under the last swing low, 79,179\.80/
+    );
+    expect(built('lesson-doji-pause')).toMatch(/A candle is a draft until it/);
+    expect(built('lesson-hype-trap')).toMatch(/\[\[hindsight\]\]/);
+    expect(built('lesson-01')).toMatch(/volatility/);
+    expect(built('lesson-volume-check')).toMatch(/volume/i);
+    expect(built('lesson-trade-plan')).toMatch(/stop/i);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 50, “Early, late or noisy”/);
+  });
+
+  it('should keep Lesson 50’s sums, scenes, counts and callbacks true to the data and to the built lessons (2026-12-22)', () => {
+    const l = getLesson('lesson-early-late');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    // The quiz and the math, worked here
+    expect([30 / 5, 30 / 20, 30 / 50]).toEqual([6, 1.5, 0.6]);
+    const math = card('Math: one day’s pull').math!;
+    expect(math.steps.map((x) => x.sum)).toEqual([
+      '1 ÷ 20 = 0.05',
+      '1 ÷ 5 = 0.2',
+      '10 × 0.05 = 0.50',
+      '10 × 0.2 = 2.00',
+    ]);
+    expect([r(10 * 0.05), r(10 * 0.2), (10 * 0.2) / (10 * 0.05)]).toEqual(['0.50', '2.00', 4]);
+    for (const step of math.steps) {
+      expect(step.label.length).toBeLessThanOrEqual(24);
+      expect(step.sum).toMatch(/^[^=≈]+ [−+×÷] [^=≈]+ [=≈] [^=≈]+$/);
+    }
+    // The 2 June fall: the line moved by (new close - dropped close) ÷ 20
+    expect([r(66_754.8 - 71_407.5), r(((66_754.8 - 71_407.5) / 71_407.5) * 100, 1)]).toEqual([
+      '-4652.70',
+      '-6.5',
+    ]);
+    expect([
+      r((66_754.8 - 79_322) / 20),
+      r(75_734.6 - 76_362.96),
+      r((75_734.6 / 76_362.96 - 1) * 100, 1),
+    ]).toEqual(['-628.36', '-628.36', '-0.8']);
+    expect([r(75_734.6 - 66_754.8), r(((75_734.6 - 66_754.8) / 75_734.6) * 100, 1)]).toEqual([
+      '8979.80',
+      '11.9',
+    ]);
+    expect([r((74_849.28 / 75_701.33 - 1) * 100, 1), r(2 / 21, 3)]).toEqual(['-1.1', '0.095']);
+    // Our count: the share undone within 3 days
+    expect([r((323 / 537) * 100, 0), r((97 / 217) * 100, 0), r((47 / 109) * 100, 0)]).toEqual([
+      '60',
+      '45',
+      '43',
+    ]);
+    // Scenes: bars by date arithmetic, the lines asked for, a fallback that matches the picture
+    const days = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / 86_400_000 + 1;
+    const scene = (title: string) => card(title).chart!;
+    expect(scene('Eight flips against none').bars).toBe(days('2026-04-20', '2026-05-19'));
+    expect(scene('Eight flips against none').lines?.map((x) => x.length)).toEqual([5, 20, 50]);
+    expect(scene('A fall, and a line that barely noticed').bars).toBe(
+      days('2026-04-12', '2026-06-10')
+    );
+    expect(scene('A fall, and a line that barely noticed').lines?.map((x) => x.length)).toEqual([
+      20,
+    ]);
+    expect(scene('A fall, and a line that barely noticed').markers.map((m) => m.date)).toEqual([
+      '2026-06-02',
+    ]);
+    expect(scene('The cost of being early').bars).toBe(days('2026-07-05', '2026-08-16'));
+    expect(scene('The cost of being early').lines?.map((x) => x.length)).toEqual([5, 20]);
+    for (const t of ['Eight flips against none', 'The cost of being early']) {
+      expect(scene(t).fallback).toBe('earlyLate');
+    }
+    // Answer positions: second, third, first, the order, and the Your call second
+    expect(card('Which line moves most?').quiz!.correct).toBe(1);
+    expect(card('Which line gave the first sign?').quiz!.correct).toBe(2);
+    expect(card('Which line fits?').quiz!.correct).toBe(0);
+    expect(card('Match: line to character').quiz!.pairs).toHaveLength(4);
+    expect(card('Order: use a line sensibly').quiz!.steps).toHaveLength(4);
+    expect(l.moment.correct).toBe(1);
+    expect(l.momentAfter).toBe(l.cards.length - 1);
+    // Four new terms, at most two a card; hindsight from Lesson 15, never Lesson 3
+    expect(termIds(card('Late by design').text ?? '')).toEqual([
+      'lagging-indicator',
+      'leading-indicator',
+    ]);
+    expect(termIds(card('The cost of being early').text ?? '')).toEqual(['whipsaw']);
+    expect(termIds(card('Heavier at the end: the EMA').text ?? '')).toEqual([
+      'exponential-moving-average',
+    ]);
+    expect(termIds(card('The price of waiting').text ?? '')).toEqual(['hindsight']);
+    expect(card('The price of waiting').text).toMatch(/hindsight\]\] \(Lesson 15\)/);
+    expect(JSON.stringify(l)).not.toMatch(/Lesson 3\b/);
+    // No Try it and no practice offer: practice tour pending
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect([l.tour, l.tryWidget, l.tryIntro]).toEqual([undefined, undefined, undefined]);
+    // The one analogy: Pulin's weather vane
+    expect(l.cards.filter((c) => c.analogy).map((c) => [c.title, c.analogy!.who])).toEqual([
+      ['Think of it as a weather vane', 'tick'],
+    ]);
+    // A tool that does not predict, said plainly
+    expect(card('Late by design').text).toMatch(/always runs behind price/);
+    expect(l.moment.explain).toMatch(/proves little/);
+    expect(JSON.stringify(l)).not.toMatch(/guaranteed/i);
+    // Built text of the lessons it names backs each callback
+    const built = (id: Parameters<typeof getLesson>[0]) => JSON.stringify(getLesson(id));
+    expect(built('lesson-indicators')).toMatch(/average of the last 20|add the last 20 closes/i);
+    expect(built('lesson-hype-trap')).toMatch(/\[\[hindsight\]\]/);
+    expect(built('lesson-trading-speeds')).toMatch(/the clock a trader works by/);
+    expect(built('lesson-trade-plan')).toMatch(/stop/i);
+    expect(built('lesson-swings-trends')).toMatch(/known|late/i);
+    expect(built('lesson-breakouts')).toMatch(/false breakout/);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 51/);
+  });
+
+  it('should keep Lesson 51’s sums, scenes, counts and callbacks true to the data and to the built lessons (2026-12-22)', () => {
+    const l = getLesson('lesson-price-volume');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    // The climb: close 12 April to 10 May 2026, and the two weeks' mean volume
+    expect([r(82_215.5 / 70_742.7 - 1, 3), r(7_379.56 / 11_439.58 - 1, 3)]).toEqual([
+      '0.162',
+      '-0.355',
+    ]);
+    // The tally over 4 to 8 May: add on an up close, take away on a down close, volumes as the card says them
+    const days: [number, boolean][] = [
+      [11_030.35, true],
+      [7_011.13, true],
+      [7_990.61, true],
+      [8_293.15, false],
+      [7_633.98, true],
+    ];
+    let tally = 0;
+    const tallies = days.map(
+      ([v, up]) => (tally = Math.round((tally + (up ? v : -v)) * 100) / 100)
+    );
+    expect(tallies).toEqual([11_030.35, 18_041.48, 26_032.09, 17_738.94, 25_372.92]);
+    const math = card('Math: five days of the running total').math!;
+    expect(math.steps.map((x) => x.sum.split(' = ')[1])).toEqual(
+      tallies.map((t) => t.toLocaleString('en-US', { minimumFractionDigits: 2 }))
+    );
+    expect(r(119_616.84 - 84_546.21)).toBe('35070.63');
+    // VWAP of SunCoin against a plain average
+    expect([
+      10 * 1,
+      12 * 3,
+      11 * 2,
+      10 + 36 + 22,
+      1 + 3 + 2,
+      r(68 / 6),
+      (10 + 12 + 11) / 3,
+    ]).toEqual([10, 36, 22, 68, 6, '11.33', 11]);
+    const vwap = card('Math: VWAP against a plain average').math!;
+    expect(vwap.steps.map((x) => x.sum)).toEqual([
+      '10 × 1 = 10',
+      '12 × 3 = 36',
+      '11 × 2 = 22',
+      '10 + 36 + 22 = 68',
+      '1 + 3 + 2 = 6',
+      '68 ÷ 6 ≈ 11.33',
+    ]);
+    for (const step of [...math.steps, ...vwap.steps]) {
+      expect(step.label.length).toBeLessThanOrEqual(24);
+      expect(step.sum).toMatch(/^[^=≈]+ [−+×÷] [^=≈]+ [=≈] [^=≈]+$/);
+    }
+    // Our count, as the card and the picture say it
+    expect([
+      r((39 / 68) * 100, 1),
+      r((32 / 81) * 100, 1),
+      r((47 / 70) * 100, 1),
+      r((38 / 64) * 100, 1),
+      r((34 / 68) * 100, 1),
+      r((23 / 50) * 100, 1),
+    ]).toEqual(['57.4', '39.5', '67.1', '59.4', '50.0', '46.0']);
+    expect(card('We counted').text).toMatch(
+      /57%.*\(39 of 68\).*40%.*\(32 of 81\).*12 comparisons.*10 leaned.*a tilt, not a rule/
+    );
+    // The two disagreements: ten days on
+    expect([r((116_935.1 / 120_146.4 - 1) * 100, 1), r((25.782 / 19.895 - 1) * 100, 1)]).toEqual([
+      '-2.7',
+      '29.6',
+    ]);
+    expect(120_146.4 - 118_348.4 > 0).toBe(true);
+    // Scenes: bars by date arithmetic, a fallback that matches the picture, no lines drawn
+    const days2 = (from: string, to: string) =>
+      (Date.parse(to) - Date.parse(from)) / 86_400_000 + 1;
+    const scene = card('When they disagree').chart!;
+    expect(scene.bars).toBe(days2('2025-07-24', '2025-08-22'));
+    expect(scene.beside!.bars).toBe(days2('2025-07-20', '2025-08-18'));
+    expect([scene.fallback, scene.beside!.fallback]).toEqual(['obvPanel', 'obvPanel']);
+    expect(scene.lines).toBeUndefined();
+    expect(days2('2026-04-12', '2026-05-10') - 1).toBe(28);
+    // Answer positions: second, third, match, order, pick (three right, not first), the Your call first
+    expect(card('A lower close on 9,000 coins').quiz!.correct).toBe(1);
+    expect(card('Thinner, yet still leaning up?').quiz!.correct).toBe(2);
+    expect(card('Match: reading to meaning').quiz!.pairs).toHaveLength(4);
+    expect(card('Order: a read, step by step').quiz!.steps).toHaveLength(5);
+    const pick = card('A second line adds something when').quiz!;
+    expect(pick.tiles!.filter((t) => t.right)).toHaveLength(3);
+    expect(pick.tiles![0].right).toBe(false);
+    expect(l.moment.correct).toBe(0);
+    expect(l.moment.options).toHaveLength(3);
+    expect(l.momentAfter).toBe(l.cards.length - 1);
+    // Two new terms, one card each; hindsight is named from Lesson 15 (not Lesson 3)
+    expect(termIds(card('A running total of the crowd').text ?? '')).toEqual(['on-balance-volume']);
+    expect(termIds(card('Math: VWAP against a plain average').text ?? '')).toEqual(['vwap']);
+    expect(termIds(card('A price line weighted by the crowd').text ?? '')).toEqual([]);
+    // Review 2026-12-22: the sum comes before the settings, the title says a thinner crowd (not half), VWAP stays a price average
+    const titles = l.cards.map((c) => c.title);
+    expect(titles.indexOf('Math: VWAP against a plain average')).toBe(
+      titles.indexOf('A price line weighted by the crowd') - 1
+    );
+    expect(l.cards[0].title).toBe('Up 16%, on a thinner crowd');
+    expect(card('A price line weighted by the crowd').text).toMatch(/still an average of price/);
+    expect(termIds(card('Two kinds of input').text ?? '')).toEqual(['volume']);
+    expect(termIds(card('When they disagree').text ?? '')).toEqual(['hindsight']);
+    expect(card('When they disagree').text).toMatch(/from Lesson 15/);
+    expect(JSON.stringify(l)).not.toMatch(/Lesson 3\b/);
+    // No Try it and no practice offer: practice tour pending
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect([l.tour, l.tryWidget, l.tryIntro]).toEqual([undefined, undefined, undefined]);
+    // The one analogy: Berwyn's shop
+    expect(l.cards.filter((c) => c.analogy).map((c) => [c.title, c.analogy!.who])).toEqual([
+      ['Two kinds of input', 'tock'],
+    ]);
+    // A tool that does not predict, said plainly; nothing is promised
+    expect(card('We counted').text).toMatch(/a tilt, not a rule/);
+    expect(card('When they disagree').text).toMatch(/not a verdict/);
+    expect(l.moment.explain).toMatch(/not a size/);
+    expect(JSON.stringify(l)).not.toMatch(/guaranteed/i);
+    // Built text of the lessons it names backs each callback
+    const built = (id: Parameters<typeof getLesson>[0]) => JSON.stringify(getLesson(id));
+    expect(built('lesson-hype-trap')).toMatch(/\[\[hindsight\]\]/);
+    expect(built('lesson-volume-check')).toMatch(/This chart draws no volume bars/);
+    expect(built('lesson-volume-check')).toMatch(/the same coin’s five days before/);
+    expect(built('lesson-volatility-sizing')).toMatch(
+      /Lesson 17’s rule: size is the loss you accept/
+    );
+    expect(built('lesson-trade-plan')).toMatch(/Is my stop set\?/);
+    expect(built('lesson-trading-speeds')).toMatch(/the clock a trader works by/);
+    expect(built('lesson-swings-trends')).toMatch(/swing high/);
+    expect(built('lesson-read-chart')).toMatch(/a wick is not a close/);
+    expect(built('lesson-indicators')).toMatch(/moving average|average of/i);
+    expect(built('lesson-early-late')).toMatch(/exponential-moving-average/);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: the Indicators in plain words checkpoint/);
   });
 
   it('should keep every funnel step id within the server’s pattern, past each earlier version', () => {

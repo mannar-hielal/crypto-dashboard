@@ -181,6 +181,18 @@ export const CONCEPT_IDS = [
   'ascending-triangle',
   'descending-triangle',
   'symmetrical-triangle',
+  // Chapter 14, Lesson 49 (2026-12-22)
+  'indicator',
+  'moving-average',
+  'crossover',
+  // Chapter 14, Lesson 50 (2026-12-22)
+  'lagging-indicator',
+  'leading-indicator',
+  'exponential-moving-average',
+  'whipsaw',
+  // Chapter 14, Lesson 51 (2026-12-22)
+  'on-balance-volume',
+  'vwap',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -1109,6 +1121,75 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Symmetrical triangle',
     peek: 'Falling tops and rising lows, so both lines lean in. Neither side is flat, and it can break up or down.',
     think: 'a spring pressed from both sides.',
+    access: FREE,
+  },
+  // Chapter 14, Lesson 49 (2026-12-22)
+  {
+    id: 'indicator',
+    term: 'Indicator',
+    peek: 'A sum worked out from the candles and drawn on the chart. Same candles and settings, same line for everyone. It re-shapes the record and adds nothing new.',
+    think: 'a thermometer reading: it reports what is there, it does not say what comes.',
+    access: FREE,
+  },
+  {
+    id: 'moving-average',
+    term: 'Moving average',
+    peek: 'The last N closes added up and divided by N, joined day after day into one line. Each new day, the oldest close drops out.',
+    think: 'the average temperature of the last 20 days: the season, not tomorrow’s weather.',
+    access: FREE,
+  },
+  {
+    id: 'crossover',
+    term: 'Crossover',
+    peek: 'A close ending on the other side of a line, or one line crossing another. It says what happened, not what comes.',
+    think:
+      'a runner stepping over a line on the track: you know where they are now, not where they will stop.',
+    access: FREE,
+  },
+  // Chapter 14, Lesson 50 (2026-12-22)
+  {
+    id: 'lagging-indicator',
+    term: 'Lagging indicator',
+    peek: 'A line that follows price and confirms a move after it has begun. Every line built from past prices runs behind price; some run further behind.',
+    think: 'an echo: it comes back after the shout.',
+    access: FREE,
+  },
+  {
+    id: 'leading-indicator',
+    term: 'Leading indicator',
+    peek: 'A name for a line meant to turn sooner than price. It is still built from past prices, so turning sooner tends to bring more false alarms. It does not forecast.',
+    think: 'a touchy smoke alarm: it sounds sooner, and sometimes for burnt toast.',
+    access: FREE,
+  },
+  {
+    id: 'exponential-moving-average',
+    term: 'Exponential moving average (EMA)',
+    peek: 'A moving average that gives the newest close more weight and older closes less. At the same length it behaves much like the simple one.',
+    think: 'a talk where the latest remark counts most and older ones fade.',
+    access: FREE,
+  },
+  {
+    id: 'whipsaw',
+    term: 'Whipsaw',
+    peek: 'A cross of a line that is undone a few days later, so the line says one thing and then the opposite. Short lines and sideways stretches make it likelier.',
+    think: 'a saw: forward, then back.',
+    access: FREE,
+  },
+  // Chapter 14, Lesson 51 (2026-12-22)
+  {
+    id: 'on-balance-volume',
+    term: 'On-balance volume',
+    peek: 'A running total of volume: add a day’s volume when it closes above the day before, take it away when it closes below. Its direction against price is what you read.',
+    think:
+      'a scoreboard that goes up on a day price rises and down on a day it falls, by the size of that day’s crowd.',
+    access: FREE,
+  },
+  {
+    id: 'vwap',
+    term: 'VWAP',
+    peek: 'The average price over a stretch where each candle counts by its volume. The Indicators menu has it, and its Anchor Period says where the count restarts.',
+    think:
+      'an average where each basket counts by its size: a big basket pulls the average more than a small one.',
     access: FREE,
   },
 ];

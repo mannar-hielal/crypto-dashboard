@@ -298,6 +298,25 @@ const ARTS: LessonArtId[] = [
   'countBarsFailed',
   'countBarsShapeLean',
   'cloudFaces',
+  'peekIndicators',
+  'fromCandles',
+  'windowSlide',
+  'seasonLine',
+  'indicatorKinds',
+  'countBarsCross',
+  'peekEarlyLate',
+  'earlyLate',
+  'windVanes',
+  'weightBars',
+  'lagBars',
+  'peekPriceVolume',
+  'climbVolume',
+  'shopDoor',
+  'obvSteps',
+  'obvPanel',
+  'vwapPull',
+  'oneOpinion',
+  'countBarsCrowd',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -578,6 +597,25 @@ const TELLING: LessonArtId[] = [
   'countBarsFailed',
   'countBarsShapeLean',
   'cloudFaces',
+  'peekIndicators',
+  'fromCandles',
+  'windowSlide',
+  'seasonLine',
+  'indicatorKinds',
+  'countBarsCross',
+  'peekEarlyLate',
+  'earlyLate',
+  'windVanes',
+  'weightBars',
+  'lagBars',
+  'peekPriceVolume',
+  'climbVolume',
+  'shopDoor',
+  'obvSteps',
+  'obvPanel',
+  'vwapPull',
+  'oneOpinion',
+  'countBarsCrowd',
 ];
 
 describe('the guides', () => {
@@ -802,6 +840,9 @@ describe('LessonArt', () => {
       'peekPauseShapes',
       'peekTriangles',
       'peekPatternFails',
+      'peekIndicators',
+      'peekEarlyLate',
+      'peekPriceVolume',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -1172,6 +1213,57 @@ describe('LessonArt', () => {
       /back inside within five days.*31 of 87.*with the 90 days.*33 of 75.*against them.*a small gap: a question, not a rule/
     );
     expect(words('cloudFaces')).toMatch(/a cloud.*a face\?.*a cloud.*the cloud never promised one/);
+    // Lesson 49: a made-up line from candles, a window of closes, a season, the four jobs, and our count
+    expect(words('fromCandles')).toMatch(
+      /candles in, one line out.*same candles, same settings, same line/
+    );
+    expect(words('windowSlide')).toMatch(
+      /the last 20 closes.*oldest out.*newest in.*add the 20, divide by 20.*one place a day: the line moves/
+    );
+    expect(words('seasonLine')).toMatch(
+      /daily temperature.*season.*the season, not tomorrow’s weather/
+    );
+    expect(words('indicatorKinds')).toMatch(
+      /Trend.*which way\?.*Momentum.*how fast\?.*Volume.*how many\?.*Volatility.*how wide\?.*this lesson’s lines: trend/
+    );
+    expect(words('countBarsCross')).toMatch(
+      /price higher 10 days later.*50%.*53\.8%.*Cross up.*28 of 52.*57\.7%.*Cross down.*30 of 52.*51\.4%.*Any day.*1,010 of 1,966.*our count, overlapping days/
+    );
+    // Lesson 50: a line that runs late, a vane and a windmill, the weight of each close, the price of waiting
+    expect(words('earlyLate')).toMatch(
+      /price.*lagging line: late.*leading line: more false alarms/
+    );
+    expect(words('windVanes')).toMatch(
+      /5.*50.*swings at every gust.*turns late, steadily.*a line’s length is its weight/
+    );
+    expect(words('weightBars')).toMatch(
+      /how much each close counts.*5-day line.*0\.2 each.*20-day line.*0\.05 each.*20-day EMA.*0\.095 to 0\.014.*newest on the right/
+    );
+    expect(words('lagBars')).toMatch(
+      /5-day line.*2 days, 28% of the climb gone.*20-day line.*7 days, 40%.*50-day line.*11 days, 45%.*Bitcoin, about 30 lows, hindsight/
+    );
+    // Lesson 51: price and the crowd
+    expect(words('climbVolume')).toMatch(
+      /closes 70,743 to 82,216.*avg 11,440.*avg 7,380.*drawn from real numbers;.*the app draws no volume bars/
+    );
+    expect(words('shopDoor')).toMatch(
+      /price.*what one pays.*volume.*how much leaves.*the shop shelf/
+    );
+    expect(words('obvSteps')).toMatch(
+      /day.*close.*volume.*total.*4 May.*79,861.*\+11,030.*11,030.*7 May.*80,012.*−8,293.*17,739.*8 May.*25,373.*up adds, down takes away/
+    );
+    expect(words('obvPanel')).toMatch(
+      /Bitcoin, 12 Aug.*55,500 BTC under.*LINK, 8 Aug.*2\.6 million under.*dashed: the total’s early high/
+    );
+    expect(words('vwapPull')).toMatch(
+      /VWAP: pulled to the big crowd.*grey dashed: a plain average/
+    );
+    expect(words('oneOpinion')).toMatch(
+      /3 lines, 1 opinion.*a price line,.*a crowd line.*mix kinds: price, crowd.*and keep your plan/
+    );
+    expect(words('countBarsCrowd')).toMatch(
+      /higher 5 days later.*57\.4.*39\.5.*BTC.*67\.1.*59\.4.*SOL.*50\.0.*46\.0.*LINK.*amber: loud day, grey: quiet day.*dashed: every 20-day high close.*12 comparisons, 10 lean this way/
+    );
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it
