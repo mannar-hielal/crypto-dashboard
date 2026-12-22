@@ -458,6 +458,54 @@ const ARTS: LessonArtId[] = [
   'sourceLadder',
   'canCannot',
   'factNote',
+  'peekWhyJournal',
+  'twelveTrades',
+  'memoryScale',
+  'lineAtTheTime',
+  'journalMap',
+  'loopFour',
+  'peekWhatToWrite',
+  'entryCard',
+  'appVsYou',
+  'planCheck',
+  'tagStrip',
+  'halfJournal',
+  'markedChart',
+  'peekYourNumbers',
+  'threeInFour',
+  'twentyTrades',
+  'winRateTrap',
+  'rLadder',
+  'expectancyBars',
+  'peekPatternLuck',
+  'luckBars',
+  'trueRates',
+  'lossRunBars',
+  'peakAndLow',
+  'tagTable',
+  'peekRuleSheet',
+  'ruleOrFeel',
+  'ruleSheet',
+  'tradeTally',
+  'julyTrade',
+  'peekBacktest',
+  'twoTrades',
+  'tradeLog',
+  'levelGap',
+  'btTally',
+  'coinTally',
+  'windowRange',
+  'logCurve',
+  'peekHoldUp',
+  'bestOfMany',
+  'stopSweep',
+  'splitHistory',
+  'yearBars',
+  'fallBars',
+  'ruinBars',
+  'peekForward',
+  'oneInEight',
+  'batchBars',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -898,6 +946,54 @@ const TELLING: LessonArtId[] = [
   'sourceLadder',
   'canCannot',
   'factNote',
+  'peekWhyJournal',
+  'twelveTrades',
+  'memoryScale',
+  'lineAtTheTime',
+  'journalMap',
+  'loopFour',
+  'peekWhatToWrite',
+  'entryCard',
+  'appVsYou',
+  'planCheck',
+  'tagStrip',
+  'halfJournal',
+  'markedChart',
+  'peekYourNumbers',
+  'threeInFour',
+  'twentyTrades',
+  'winRateTrap',
+  'rLadder',
+  'expectancyBars',
+  'peekPatternLuck',
+  'luckBars',
+  'trueRates',
+  'lossRunBars',
+  'peakAndLow',
+  'tagTable',
+  'peekRuleSheet',
+  'ruleOrFeel',
+  'ruleSheet',
+  'tradeTally',
+  'julyTrade',
+  'peekBacktest',
+  'twoTrades',
+  'tradeLog',
+  'levelGap',
+  'btTally',
+  'coinTally',
+  'windowRange',
+  'logCurve',
+  'peekHoldUp',
+  'bestOfMany',
+  'stopSweep',
+  'splitHistory',
+  'yearBars',
+  'fallBars',
+  'ruinBars',
+  'peekForward',
+  'oneInEight',
+  'batchBars',
 ];
 
 describe('the guides', () => {
@@ -1150,6 +1246,10 @@ describe('LessonArt', () => {
       'peekPublicLedger',
       'peekHolderCosts',
       'peekCoinProfit',
+      'peekWhyJournal',
+      'peekWhatToWrite',
+      'peekYourNumbers',
+      'peekPatternLuck',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -2031,6 +2131,260 @@ describe('LessonArt', () => {
     expect(words('tvlBars')).toMatch(
       /DefiLlama.*all chains, real.*SunCoin, made up.*1,000 coins.*3 Dec.*66\.10 bn.*5 Dec.*57\.25 bn.*at 10\.00.*10,000\.00.*at 8\.00.*8,000\.00.*down 13\.4%.*down 20%/
     );
+    // Lesson 80: two lines, the app against you, five answers, one tagged line, half a journal, two marks on a chart
+    expect(words('entryCard')).toMatch(
+      /A · Bought SunCoin, lost 15\.61\..*B · SunCoin, 14:00 UTC, made up.*Why in: a break over 8\.15.*In 8\.20, stop 8\.00, target 8\.60.*100 coins, I accept 20\.00.*Why out: worry, sold at 8\.06.*Result: −15\.61 after fees.*Felt: rushed.*Plan kept: 4 yes, exit no/
+    );
+    expect(words('appVsYou')).toMatch(
+      /The app writes.*Only you write.*fills.*stops, targets.*closes, P&L pill.*your reason.*your feeling.*your plan check/
+    );
+    expect(words('planCheck')).toMatch(
+      /five answers, made up.*Entry.*yes.*Stop.*yes.*Size.*yes.*Target.*no.*Exit.*no/
+    );
+    expect(words('tagStrip')).toMatch(
+      /one line, made up.*Bought over 8\.15, calm.*SunCoin.*break.*14 UTC.*the coin · the setup · the hour/
+    );
+    expect(words('halfJournal')).toMatch(
+      /a win, written down.*a loss, left out.*a win, written down.*a loss, left out.*a win, written down.*a loss, left out.*half a journal/
+    );
+    expect(words('markedChart')).toMatch(/drawn before the click.*entry.*stop/);
+    // Six lines of half a journal: three written and three left out, as dashed outlines
+    expect(
+      render(<LessonArt id="halfJournal" />).container.querySelectorAll('rect[class*="dashed"]')
+    ).toHaveLength(3);
+    // Lesson 81: Lena's four, twenty results, two accounts, a ruler in R, win side against loss side
+    expect(words('threeInFour')).toMatch(
+      /Lena, made up.*win.*win.*loss.*win.*start.*now.*wins most, balance lower/
+    );
+    expect(words('twentyTrades')).toMatch(
+      /SunCoin, made up, after fees.*\+38\.00.*−25\.00.*−22\.50.*\+51\.00.*−25\.00.*−18\.00.*\+27\.50.*−25\.00.*−24\.00.*\+70\.00.*−25\.00.*\+62\.50.*−20\.00.*−25\.00.*\+33\.00.*−23\.00.*\+41\.00.*−19\.50.*\+44\.00.*−21\.00.*8 wins 367\.00 · 12 losses 273\.00.*net \+94\.00/
+    );
+    expect(words('winRateTrap')).toMatch(
+      /Made up.*A · 75% won · 6 of 8.*72\.00 − 90\.00 = −18\.00.*B · 40% won · 8 of 20 · \+94\.00/
+    );
+    expect(words('rLadder')).toMatch(
+      /1R = the loss planned, 25\.00.*\+1\.52R.*\+38\.00 win.*0.*−1\.00R.*−25\.00 as planned.*−1\.50R.*−37\.50 past the plan/
+    );
+    expect(words('expectancyBars')).toMatch(
+      /SunCoin, made up.*4\.70 a trade.*win side.*18\.35.*loss side.*13\.65.*33 in 100 to break even.*40 won/
+    );
+    // The twenty bars: eight up (wins) and twelve down (losses)
+    const tradeBars = Array.from(
+      render(<LessonArt id="twentyTrades" />).container.querySelectorAll('rect[class*="body"]')
+    );
+    expect(tradeBars.filter((r) => /up/.test(r.getAttribute('class') ?? ''))).toHaveLength(8);
+    expect(tradeBars.filter((r) => /down/.test(r.getAttribute('class') ?? ''))).toHaveLength(12);
+    // Lesson 82: the luck ranges, the true rates, the streak odds, the account line, the two tag tables
+    expect(words('luckBars')).toMatch(
+      /a fair flip, made up.*10 trades · 2 to 8 wins.*20 trades · 6 to 14 wins.*50 trades · 18 to 32 wins.*100 trades · 40 to 60 wins.*400 trades · 180 to 220 wins.*half.*dot: 12 wins in 20/
+    );
+    expect(words('trueRates')).toMatch(
+      /what the list cannot rule out.*9 wins in 20 · about 23% to 68%.*90 wins in 200 · about 38% to 52%.*50%.*dot: the list’s 45%/
+    );
+    expect(words('lossRunBars')).toMatch(
+      /lists of 100 trades with the run.*5 in a row · 50% wins.*81\.0%.*7 in a row · 50% wins.*31\.8%.*5 in a row · 40% wins.*97\.6%.*if trades are independent/
+    );
+    expect(words('peakAndLow')).toMatch(
+      /SunCoin, made up · 20 trades.*1,115\.00 after trade 19.*Peak 1,041\.50.*after trade 4.*Low 977\.00.*after trade 9.*Fall 64\.50 = 6\.19%.*climb back 6\.60%/
+    );
+    expect(words('tagTable')).toMatch(
+      /24 trades.*chased 5 of 6.*83% lost.*others 7 of 18.*39% lost.*luck alone.*15\.5 in 100.*120 trades.*chased 25 of 30.*83% lost.*others 35 of 90.*39% lost.*luck alone.*4 in 100,000/
+    );
+    // The account line of Lesson 81's 20 results from 1,000.00: the peak after trade 4, the low after 9, 1,115.00 after 19, the end 1,094.00
+    const results = [
+      38, -25, -22.5, 51, -25, -18, 27.5, -25, -24, 70, -25, 62.5, -20, -25, 33, -23, 41, -19.5, 44,
+      -21,
+    ];
+    const account = results.reduce<number[]>((a, r) => [...a, a[a.length - 1] + r], [1000]);
+    expect([account[4], account[9], account[19], account[20]]).toEqual([1041.5, 977, 1115, 1094]);
+    expect(Math.max(...account.slice(0, 10))).toBe(1041.5);
+    expect(Math.round(((1041.5 - 977) / 1041.5) * 10000) / 100).toBe(6.19);
+    expect(Math.round((64.5 / 977) * 10000) / 100).toBe(6.6);
+    // Zoe's tables: 5 of 6 against 7 of 18, 25 of 30 against 35 of 90 (83% and 39%, a gap of 0.44)
+    expect([5 / 6, 7 / 18, 25 / 30, 35 / 90].map((v) => Math.round(v * 100))).toEqual([
+      83, 39, 83, 39,
+    ]);
+    expect(Math.round((5 / 6 - 7 / 18) * 100) / 100).toBe(0.44);
+    // The ranges as a share of the trades, and the bars on the picture's line
+    expect([6 / 20, 14 / 20, 180 / 400, 220 / 400]).toEqual([0.3, 0.7, 0.45, 0.55]);
+    expect(
+      render(<LessonArt id="luckBars" />).container.querySelectorAll('rect[class*="amber"]')
+    ).toHaveLength(5);
+    expect(
+      render(<LessonArt id="tagTable" />).container.querySelectorAll('rect[class*="down"]')
+    ).toHaveLength(4);
+    // Lesson 83: two plans, a sheet of five lines, ten trades in R, one real trade as three lines
+    expect(words('ruleOrFeel')).toMatch(
+      /Zoe’s plan.*buy when it.*looks strong.*Mia’s plan.*a close above the.*highest price of.*the 20 days before.*then buy at.*the next open.*same chart, two plans/
+    );
+    expect(words('ruleSheet')).toMatch(
+      /1 Trigger \(Lesson 61\).*2 Stop \(Lesson 65\).*3 Exit \(Lesson 66\).*4 Size \(Lesson 17\).*5 What I skip.*same.*trades.*one sheet, two readers/
+    );
+    expect(words('tradeTally')).toMatch(
+      /SunCoin, made up, in R.*−1.*\+2.*−1.*−1.*\+2.*−1.*\+1\.5.*−1.*−1.*\+2.*wins \+7\.5R · losses −6\.0R.*total \+1\.5R.*line: the running total/
+    );
+    expect(words('julyTrade')).toMatch(
+      /Bitcoin, 10 July 2025, before fees.*Target 120,156\.80.*Entry 111,256\.30.*Stop 106,806\.05.*\+2\.00R.*−1\.00R.*twice as far/
+    );
+    // Ten bars: four wins (green) and six losses (red), and the sums the card says
+    const tally = Array.from(
+      render(<LessonArt id="tradeTally" />).container.querySelectorAll('rect[class*="body"]')
+    );
+    expect(tally.filter((r) => /up/.test(r.getAttribute('class') ?? ''))).toHaveLength(4);
+    expect(tally.filter((r) => /down/.test(r.getAttribute('class') ?? ''))).toHaveLength(6);
+    const rs = [-1, 2, -1, -1, 2, -1, 1.5, -1, -1, 2];
+    expect([
+      rs.filter((r) => r > 0).reduce((a, b) => a + b),
+      rs.filter((r) => r < 0).reduce((a, b) => a + b),
+      rs.reduce((a, b) => a + b),
+    ]).toEqual([7.5, -6, 1.5]);
+    // The trade's lines: 111,256.30 × 0.96 and × 1.08, the target twice as far as the stop
+    expect([
+      Math.round(111_256.3 * 0.96 * 100) / 100,
+      Math.round(111_256.3 * 1.08 * 100) / 100,
+      Math.round((120_156.8 - 111_256.3) * 100) /
+        100 /
+        (Math.round((111_256.3 - 106_806.05) * 100) / 100),
+    ]).toEqual([106_806.05, 120_156.8, 2]);
+    // Lesson 84: two real days, four log rows, the gap to the level, 63 trades, three coins, ranges, the fall
+    expect(words('twoTrades')).toMatch(
+      /10 Jul 2025.*Target 120,156\.80.*Buy 111,256\.30.*Stop 106,806\.05.*target hit: \+2\.00R.*17 Sep 2025.*Target 126,135\.90.*Buy 116,792\.50.*Stop 112,120\.80.*stop hit: −1\.00R.*the same rule, two real days/
+    );
+    expect(words('tradeLog')).toMatch(
+      /4 of 63 trades.*10 Jul.*111,256\.30.*14 Jul.*target.*\+2\.00.*14 Aug.*123,319\.00.*stop.*−1\.00.*17 Sep.*116,792\.50.*22 Sep.*2 Oct.*118,584\.00.*10 Oct.*Net, one win in four.*−1\.00/
+    );
+    expect(words('levelGap')).toMatch(
+      /9 July 2025.*Level 110,520\.80.*Close 111,256\.30.*= next open.*735\.50.*0\.67%/
+    );
+    expect(words('coinTally')).toMatch(
+      /Bitcoin.*Solana.*Chainlink.*all 195.*solid: before fees · faded: after fees/
+    );
+    expect(words('windowRange')).toMatch(
+      /63 trades: win rate 30% to 56%.*windows of 25: win rate 36% to 52%.*windows of 25: R −0\.05 to \+0\.44.*39 overlapping windows/
+    );
+    expect(words('logCurve')).toMatch(
+      /High \+3\.00R, trade 3.*9 Aug 2021.*Low −3\.36R, trade 17.*16 Dec 2022.*End \+7\.80R.*fall 6\.36R/
+    );
+    expect(words('btTally')).toMatch(
+      /5 Jul 2021 to 20 Dec 2026.*\+7\.80R.*63 trades: 27 up, 36 down/
+    );
+    // The 63 bars: 27 green, 36 red; the running total ends at 7.80 R (104 − 7.8 × 6 = 57.2) and the 63 results add to it
+    const bt = Array.from(
+      render(<LessonArt id="btTally" />).container.querySelectorAll('rect[class*="body"]')
+    );
+    expect(bt.filter((r) => /up/.test(r.getAttribute('class') ?? ''))).toHaveLength(27);
+    expect(bt.filter((r) => /down/.test(r.getAttribute('class') ?? ''))).toHaveLength(36);
+    expect(
+      Number(
+        render(<LessonArt id="btTally" />)
+          .container.querySelector('path')!
+          .getAttribute('d')!
+          .split(' L ')
+          .pop()!
+          .split(' ')[1]
+      )
+    ).toBeCloseTo(57.2, 6);
+    // The log curve's last point is the same +7.80R, at 100 − 7.8 × 6.2
+    expect(
+      Number(
+        render(<LessonArt id="logCurve" />)
+          .container.querySelector('path')!
+          .getAttribute('d')!
+          .split(' L ')
+          .pop()!
+          .split(' ')[1]
+      )
+    ).toBeCloseTo(51.64, 6);
+    // Three coins, each a pair: four groups of two bars, the pooled after-fees bar the thinnest (about zero)
+    expect(
+      render(<LessonArt id="coinTally" />).container.querySelectorAll('rect[class*="body"]')
+    ).toHaveLength(8);
+    // Lesson 85: the best of many, six stops, the split, six years, nine falls, four sizes
+    const cls = (id: LessonArtId, sel: string) =>
+      Array.from(render(<LessonArt id={id} />).container.querySelectorAll(sel)).map(
+        (r) => r.getAttribute('class') ?? ''
+      );
+    expect(words('bestOfMany')).toMatch(
+      /average R a trade, made up.*\+0\.62R.*\+0\.00R.*best of 200,.*first 30 trades.*the same system,.*next 30 trades.*1,000 repeats/
+    );
+    expect(cls('bestOfMany', 'rect[class*="body"]').filter((c) => /up/.test(c))).toHaveLength(1);
+    expect(words('stopSweep')).toMatch(
+      /by stop.*−0\.17.*2%.*237.*−0\.08.*3%.*218.*0\.00.*4%.*195.*\+0\.10.*5%.*178.*\+0\.19.*6%.*169.*\+0\.09.*8%.*159.*after fees/
+    );
+    // Wins above the line, losses below: 3 green, 2 red, the flat 4% neither
+    const sweep = cls('stopSweep', 'rect[class*="body"]');
+    expect(sweep.filter((c) => /up/.test(c))).toHaveLength(3);
+    expect(sweep.filter((c) => /down/.test(c))).toHaveLength(2);
+    expect(words('splitHistory')).toMatch(
+      /504 settings, after fees.*choose.*kept aside.*5 Jul 2021.*31 Dec 2023.*20 Dec 2026.*best ten, average R.*\+0\.24R.*\+0\.14R.*the very best one.*\+0\.25R.*\+0\.07R.*127th of 504/
+    );
+    expect(words('yearBars')).toMatch(
+      /by year.*−0\.41.*2021.*14.*−0\.43.*2022.*27.*\+0\.26.*2023.*49.*\+0\.21.*2024.*48.*−0\.17.*2025.*28.*−0\.03.*2026.*29.*after fees/
+    );
+    const years = cls('yearBars', 'rect[class*="body"]');
+    expect(years.filter((c) => /up/.test(c))).toHaveLength(2);
+    expect(years.filter((c) => /down/.test(c))).toHaveLength(4);
+    // Nine falls: six hollow, one green, two red
+    expect(cls('fallBars', 'rect[class*="hollow"]')).toHaveLength(6);
+    const falls = cls('fallBars', 'rect[class*="body"]');
+    expect(falls.filter((c) => /up/.test(c))).toHaveLength(1);
+    expect(falls.filter((c) => /down/.test(c))).toHaveLength(2);
+    expect(words('fallBars')).toMatch(
+      /in %.*−28.*−28.*−25.*−59.*−43.*−32.*−36.*−33.*−32.*Bitcoin.*Solana.*Chainlink.*hollow: no trade open.*green \+0\.64R · red −1R stop/
+    );
+    expect(words('ruinBars')).toMatch(
+      /chance of falling to half.*about 0%.*1%.*about 0\.2%.*2%.*about 14%.*5%.*about 50%.*10%.*share risked a trade.*made up, worked out exactly/
+    );
+    // Lesson 86 (2026-12-22): one win in eight, and a batch of 25, made up; wins above the line, losses below
+    expect(words('oneInEight')).toMatch(
+      /Zoe’s first eight trades.*\+2R.*seven stops, −1R each.*−5R in all.*made up/
+    );
+    const eight = cls('oneInEight', 'rect[class*="body"]');
+    expect(eight.filter((c) => /up/.test(c))).toHaveLength(1);
+    expect(eight.filter((c) => /down/.test(c))).toHaveLength(7);
+    expect(2 - 7).toBe(-5);
+    expect(words('batchBars')).toMatch(
+      /one batch of 25 trades, in R.*low −3\.0R.*low −3\.0R.*ends \+0\.5R.*9 wins, 16 losses.*made up, rounded, fees in/
+    );
+    const batch = cls('batchBars', 'rect[class*="body"]');
+    expect(batch.filter((c) => /up/.test(c))).toHaveLength(9);
+    expect(batch.filter((c) => /down/.test(c))).toHaveLength(16);
+    expect(6 * 2 + 3 * 1.5 - 16).toBe(0.5);
+    // 5% a trade: 0.95^14 is under one half and 0.95^13 is over it
+    expect([0.95 ** 13 > 0.5, 0.95 ** 14 < 0.5, (0.95 ** 14).toFixed(3)]).toEqual([
+      true,
+      true,
+      '0.488',
+    ]);
+    // Lesson 79: twelve results, a balance, a note at the time, where it lives in the app, a loop of four
+    expect(words('twelveTrades')).toMatch(
+      /SunCoin, made up, after fees.*\+96\.00.*3 wins.*9 losses/
+    );
+    expect(words('memoryScale')).toMatch(
+      /Zoe’s month, made up.*feeling.*“I’m up”.*list.*23\.50 down.*add up every line/
+    );
+    expect(words('lineAtTheTime')).toMatch(
+      /Made up.*1.*before the click: my reason.*2.*after the close: what I did.*fix a typo: yes.*never change a reason/
+    );
+    expect(words('journalMap')).toMatch(
+      /Journal tab · newest 200.*your lines and the app’s.*Closed P&L · newest 100.*closed trades.*Balance History.*balance before, after a close/
+    );
+    expect(words('loopFour')).toMatch(
+      /1 trade \+ write.*2 read.*3 change one.*4 trade again.*the loop.*read it back, or it is a diary/
+    );
+    // Zoe's 12 results: 96.00 + 18.50 + 22.00 = 136.50; the nine losses add to 160.00; net −23.50; one chip each, one tall one
+    const zoe = [-21, -14.5, 96, -18, -12, -25.5, 18.5, -16, -19.5, -13, 22, -20.5];
+    expect(zoe).toHaveLength(12);
+    expect(zoe.filter((v) => v > 0).reduce((a, b) => a + b)).toBe(136.5);
+    expect(-zoe.filter((v) => v < 0).reduce((a, b) => a + b)).toBe(160);
+    expect(zoe.reduce((a, b) => a + b)).toBe(-23.5);
+    const chips = render(<LessonArt id="twelveTrades" />).container.querySelectorAll(
+      'rect[class*="body"]'
+    );
+    expect(chips).toHaveLength(12);
+    expect(
+      render(<LessonArt id="loopFour" />).container.querySelectorAll('rect[class*="body"]')
+    ).toHaveLength(4);
     // 12 + 15 + 10 = 37; 10 + 20 + 8 = 38; 37 ÷ 38 = 0.97; 45 ÷ 50 = 0.90; (30 + 20) ÷ (30 + 2) = 1.56; the bars keep their scale
     expect([12 + 15 + 10, 10 + 20 + 8, Math.round((37 / 38) * 100) / 100]).toEqual([37, 38, 0.97]);
     expect([45 / 50, Math.round((50 / 32) * 100) / 100]).toEqual([0.9, 1.56]);

@@ -566,6 +566,50 @@ describe('pathState', () => {
     expect(twentyTwo.locked).toBe(false);
   });
 
+  it('should open chapter 23 on chapter 22’s checkpoint, with Lessons 79 to 82 and its checkpoint (2026-12-22)', () => {
+    const upTo = (n: number) =>
+      Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
+    expect(pathState({ ...empty(), checkpoints: upTo(21) }).chapters[22].locked).toBe(true);
+    const twentyThree = pathState({ ...empty(), checkpoints: upTo(22) }).chapters[22];
+    expect(twentyThree.chapter).toMatchObject({
+      id: 'ch23',
+      number: 23,
+      title: 'Learn from your own trades',
+      tone: 'green',
+    });
+    expect(twentyThree.nodes.map((n) => n.key)).toEqual([
+      'lesson:lesson-why-journal',
+      'lesson:lesson-what-to-write',
+      'lesson:lesson-your-numbers',
+      'lesson:lesson-pattern-or-luck',
+      'checkpoint:checkpoint-ch23',
+    ]);
+    expect((twentyThree.chapter as Chapter & { status: 'open' }).soon).toEqual([]);
+    expect(twentyThree.locked).toBe(false);
+  });
+
+  it('should open chapter 24 on chapter 23’s checkpoint, with Lessons 83 to 86 and its checkpoint (2026-12-22)', () => {
+    const upTo = (n: number) =>
+      Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
+    expect(pathState({ ...empty(), checkpoints: upTo(22) }).chapters[23].locked).toBe(true);
+    const twentyFour = pathState({ ...empty(), checkpoints: upTo(23) }).chapters[23];
+    expect(twentyFour.chapter).toMatchObject({
+      id: 'ch24',
+      number: 24,
+      title: 'Your rules, tested',
+      tone: 'amber',
+    });
+    expect(twentyFour.nodes.map((n) => n.key)).toEqual([
+      'lesson:lesson-rule-sheet',
+      'lesson:lesson-backtest',
+      'lesson:lesson-hold-up',
+      'lesson:lesson-forward-test',
+      'checkpoint:checkpoint-ch24',
+    ]);
+    expect((twentyFour.chapter as Chapter & { status: 'open' }).soon).toEqual([]);
+    expect(twentyFour.locked).toBe(false);
+  });
+
   it('should count a chapter’s unwritten stops after its built ones, for the zig-zag', () => {
     const open = CHAPTERS[0] as Chapter & { status: 'open' };
     const partly: Chapter = { ...open, id: 'p', soon: [{ kind: 'lesson', title: 'Later' }] };

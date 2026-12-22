@@ -123,6 +123,14 @@ export const LEARN_ITEM_IDS = [
   'lesson-public-ledger',
   'lesson-holder-costs',
   'lesson-coin-profit',
+  'lesson-why-journal',
+  'lesson-what-to-write',
+  'lesson-your-numbers',
+  'lesson-pattern-or-luck',
+  'lesson-rule-sheet',
+  'lesson-backtest',
+  'lesson-hold-up',
+  'lesson-forward-test',
   // A chapter's checkpoint on the learning path: passed, it opens the next chapter
   'checkpoint-ch1',
   'checkpoint-ch2',
@@ -146,6 +154,8 @@ export const LEARN_ITEM_IDS = [
   'checkpoint-ch20',
   'checkpoint-ch21',
   'checkpoint-ch22',
+  'checkpoint-ch23',
+  'checkpoint-ch24',
 ] as const;
 
 /** The guided tours (the offers have no steps) */
@@ -244,6 +254,14 @@ export const LEARN_LESSON_IDS = [
   'lesson-public-ledger',
   'lesson-holder-costs',
   'lesson-coin-profit',
+  'lesson-why-journal',
+  'lesson-what-to-write',
+  'lesson-your-numbers',
+  'lesson-pattern-or-luck',
+  'lesson-rule-sheet',
+  'lesson-backtest',
+  'lesson-hold-up',
+  'lesson-forward-test',
 ] as const;
 
 /**
@@ -344,6 +362,14 @@ export const LESSON_FIRST_STEP: Record<(typeof LEARN_LESSON_IDS)[number], number
   'lesson-public-ledger': 61,
   'lesson-holder-costs': 61,
   'lesson-coin-profit': 61,
+  'lesson-why-journal': 61,
+  'lesson-what-to-write': 61,
+  'lesson-your-numbers': 61,
+  'lesson-pattern-or-luck': 61,
+  'lesson-rule-sheet': 61,
+  'lesson-backtest': 61,
+  'lesson-hold-up': 61,
+  'lesson-forward-test': 61,
 };
 
 /** The learning path's chapter checkpoints: progress only, never events */
@@ -370,6 +396,8 @@ export const LEARN_CHECKPOINT_IDS = [
   'checkpoint-ch20',
   'checkpoint-ch21',
   'checkpoint-ch22',
+  'checkpoint-ch23',
+  'checkpoint-ch24',
 ] as const;
 
 /**
@@ -400,6 +428,8 @@ export const CHECKPOINT_VERSION: Record<(typeof LEARN_CHECKPOINT_IDS)[number], n
   'checkpoint-ch20': 1,
   'checkpoint-ch21': 1,
   'checkpoint-ch22': 1,
+  'checkpoint-ch23': 1,
+  'checkpoint-ch24': 1,
 };
 
 /** Events are only accepted for these: a lesson reports its screens like a tour reports its steps */
