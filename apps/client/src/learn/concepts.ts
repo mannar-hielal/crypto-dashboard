@@ -207,6 +207,16 @@ export const CONCEPT_IDS = [
   'macd',
   'signal-line',
   'macd-histogram',
+  // Chapter 17, Lesson 58 (2026-12-22)
+  'standard-deviation',
+  'bollinger-bands',
+  'bandwidth',
+  'band-walk',
+  // Chapter 17, Lesson 59 (2026-12-22)
+  'band-squeeze',
+  // Chapter 17, Lesson 60 (2026-12-22)
+  'true-range',
+  'atr',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -1280,6 +1290,59 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Histogram',
     peek: 'The gap bars under MACD: the MACD line minus the signal line. Zero where the two lines cross.',
     think: 'the distance between a runner and its shadow, drawn as bars.',
+    access: FREE,
+  },
+  // Chapter 17, Lesson 58 (2026-12-22)
+  {
+    id: 'standard-deviation',
+    term: 'Standard deviation',
+    peek: 'A usual gap from the average: small when closes stay near it, bigger when a few sit far out. It is never a limit.',
+    think: 'how far a dog usually roams from its walker.',
+    access: FREE,
+  },
+  {
+    id: 'bollinger-bands',
+    term: 'Bollinger Bands',
+    peek: 'Three lines: the 20-day average of closes, with a line two usual gaps above it and one two below. They are not in the app; its SMA at Length 20 is the middle line.',
+    think: 'a dog on a long lead, where the lead changes length with the swings.',
+    access: FREE,
+  },
+  {
+    id: 'bandwidth',
+    term: 'Bandwidth',
+    peek: 'The width between the outer lines divided by the middle line, as a share. A big share says closes were spread out lately, a small one says they stayed close to their average.',
+    think:
+      'a tape measure held against the price: the same gap is big for a cheap coin and small for a dear one.',
+    access: FREE,
+  },
+  {
+    id: 'band-walk',
+    term: 'Band walk',
+    peek: 'A run of closes along one outer line. A strong move can sit on a line for days, so a touch is not a turn.',
+    think: 'a hiker following a fence line for miles, not one who touched it and turned back.',
+    access: FREE,
+  },
+  // Chapter 17, Lesson 59 (2026-12-22)
+  {
+    id: 'band-squeeze',
+    term: 'Band squeeze',
+    peek: 'The bands at their narrowest in the last 125 days: swings have been small for a while. It says nothing about the direction.',
+    think: 'a long quiet in a classroom: someone may speak, but the quiet cannot say who.',
+    access: FREE,
+  },
+  // Chapter 17, Lesson 60 (2026-12-22)
+  {
+    id: 'true-range',
+    term: 'True range',
+    peek: 'The biggest of three distances for one day: high minus low, high minus yesterday’s close, and yesterday’s close minus low. On Bybit’s daily candles it equals the plain range.',
+    think: 'a tape measure that also counts the jump from where yesterday ended.',
+    access: FREE,
+  },
+  {
+    id: 'atr',
+    term: 'ATR (average true range)',
+    peek: 'The true range of the last 14 days, smoothed so newer days count most. It says how far a day usually travels, never which way.',
+    think: 'a river’s usual width.',
     access: FREE,
   },
 ];

@@ -233,6 +233,18 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 17,
+    title: 'How wide are the swings?',
+    tone: 'green',
+    stops: [
+      { kind: 'lesson', title: 'Two lines round the average' },
+      { kind: 'lesson', title: 'After the calm' },
+      { kind: 'lesson', title: 'How far a day usually travels' },
+      { kind: 'checkpoint', title: 'Checkpoint: how wide are the swings?' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────

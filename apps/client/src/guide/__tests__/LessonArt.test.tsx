@@ -345,6 +345,23 @@ const ARTS: LessonArtId[] = [
   'twoThermometers',
   'clashPanes',
   'countBarsAgree',
+  'peekBands',
+  'distanceBars',
+  'bandLines',
+  'bandsInside',
+  'countBarsBands',
+  'peekSqueeze',
+  'countBarsSqueeze',
+  'countBarsPoke',
+  'squeezeExits',
+  'peekAtr',
+  'fixedStops',
+  'trueRange',
+  'atrSmooth',
+  'atrStops',
+  'atrStopSum',
+  'countBarsTarget',
+  'atrBars',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -672,6 +689,23 @@ const TELLING: LessonArtId[] = [
   'twoThermometers',
   'clashPanes',
   'countBarsAgree',
+  'peekBands',
+  'distanceBars',
+  'bandLines',
+  'bandsInside',
+  'countBarsBands',
+  'peekSqueeze',
+  'countBarsSqueeze',
+  'countBarsPoke',
+  'squeezeExits',
+  'peekAtr',
+  'fixedStops',
+  'trueRange',
+  'atrSmooth',
+  'atrStops',
+  'atrStopSum',
+  'countBarsTarget',
+  'atrBars',
 ];
 
 describe('the guides', () => {
@@ -903,6 +937,9 @@ describe('LessonArt', () => {
       'peekFibTargets',
       'peekMomentumRsi',
       'peekMacd',
+      'peekBands',
+      'peekSqueeze',
+      'peekAtr',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -1406,6 +1443,62 @@ describe('LessonArt', () => {
     expect(words('countBarsAgree')).toMatch(
       /higher 10 days later.*55.*48.*52.*BTC.*50.*48.*48.*SOL.*44.*48.*47.*LINK.*amber: both up, white: both down.*grey: any day.*days overlap: a tendency, not a rule/
     );
+    // Lesson 58: four closes round their average, three lines round made-up candles, 100 squares, our count after a first close beyond a line
+    expect(words('distanceBars')).toMatch(
+      /SunCoin, made up.*96.*104.*96.*104.*average 100: every close is 4 away/
+    );
+    expect(words('bandLines')).toMatch(
+      /three lines round the price.*top, middle and bottom line.*close: calm, far apart: wild/
+    );
+    expect(words('bandsInside')).toMatch(/87 inside.*13 outside.*of 100 closes.*3 coins/);
+    const squares = render(<LessonArt id="bandsInside" />).container;
+    expect(squares.querySelectorAll('rect[class*="amber"]')).toHaveLength(87);
+    expect(squares.querySelectorAll('rect[class*="muted"]')).toHaveLength(13);
+    expect(words('countBarsBands')).toMatch(
+      /after a first close beyond a line.*44\.7.*33\.9.*back to middle.*in 10 days.*62\.1.*53\.7.*next close.*also beyond.*over the top line.*white: under the bottom line.*132 and 121 events/
+    );
+    // Lesson 59: our counts after a squeeze, and after a first close beyond a band; a made-up squeeze with two ways out
+    expect(words('countBarsSqueeze')).toMatch(
+      /wider swings in the next 10 days.*74\.5.*after a.*squeeze.*80\.4.*any very.*calm stretch.*48\.5.*any.*day.*47 squeezes, 3 coins.*a squeeze spots a calm, not a special one/
+    );
+    expect(words('countBarsPoke')).toMatch(
+      /first close beyond a band.*36.*back inside.*66\.7.*further on.*50\.2.*any first.*amber: after a squeeze \(45\).*grey: any first close beyond a band \(253\).*a small lean, not a rule/
+    );
+    expect(words('squeezeExits')).toMatch(
+      /three lines round the price.*top, middle and bottom line.*same calm, two ways out/
+    );
+    const exits = render(<LessonArt id="squeezeExits" />).container;
+    // Five calm candles (three up, two down), four candles climbing and four falling
+    expect(exits.querySelectorAll('g[class*="up"]').length).toBe(3 + 4);
+    expect(exits.querySelectorAll('g[class*="down"]').length).toBe(2 + 4);
+    // Lesson 60: our count of a flat 3% stop, three distances, fourteen days smoothed, our counts of stops and targets, a stop sum, Bitcoin's real days
+    expect(words('fixedStops')).toMatch(
+      /a stop 3% under the close.*54.*Bitcoin.*75.*Solana.*75.*LINK.*reached within 5 days.*the same 3%, three very different coins/
+    );
+    expect(words('trueRange')).toMatch(
+      /SunCoin, made up.*4\.00.*high.*− low.*6\.00.*high −.*close.*−2\.00.*close.*− low.*the biggest counts: 6\.00/
+    );
+    expect(words('atrSmooth')).toMatch(
+      /14 true ranges and one wild day, made up.*one wild day lifts the line a little.*by a 14th of how far it beat the line/
+    );
+    expect(words('atrStops')).toMatch(
+      /1, 2 or 3 × ATR.*44\.4.*1 × ATR.*15\.7.*2 × ATR.*6\.0.*3 × ATR.*reached within 5 days, 5,603 days/
+    );
+    expect(words('atrStopSum')).toMatch(
+      /SunCoin, made up.*ATR 4\.36.*ATR 4\.36.*entry 100\.00.*stop 91\.28.*stop 2 × ATR below the entry.*before fees and any fill below the stop/
+    );
+    expect(words('countBarsTarget')).toMatch(
+      /touched within 5 days.*43\.4.*target.*44\.4.*stop.*16\.6.*15\.7.*a distance, not an edge.*3 coins, 5,603 days/
+    );
+    expect(words('atrBars')).toMatch(/Bitcoin, 1 to 6 December 2026.*bars: true range · line: ATR/);
+    // Six candles over six bars of true range, and one line through the six ATR values
+    const real = render(<LessonArt id="atrBars" />).container;
+    expect(real.querySelectorAll('g[class*="up"], g[class*="down"]')).toHaveLength(6);
+    expect(real.querySelectorAll('path[class*="amber"]')).toHaveLength(1);
+    // Fourteen short bars and one tall one
+    expect(
+      render(<LessonArt id="atrSmooth" />).container.querySelectorAll('rect[class*="body"]')
+    ).toHaveLength(15);
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it

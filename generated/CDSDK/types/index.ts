@@ -171,6 +171,9 @@ export const LEARN_ITEM_IDS = [
   'lesson-momentum-rsi',
   'lesson-macd',
   'lesson-speed-together',
+  'lesson-bollinger-bands',
+  'lesson-squeeze',
+  'lesson-atr',
   // A chapter's checkpoint on the learning path: passed, it opens the next chapter
   'checkpoint-ch1',
   'checkpoint-ch2',
@@ -188,6 +191,7 @@ export const LEARN_ITEM_IDS = [
   'checkpoint-ch14',
   'checkpoint-ch15',
   'checkpoint-ch16',
+  'checkpoint-ch17',
 ] as const;
 export type LearnItemId = (typeof LEARN_ITEM_IDS)[number];
 
@@ -215,6 +219,7 @@ export const CHECKPOINT_VERSIONS = {
   'checkpoint-ch14': 1,
   'checkpoint-ch15': 1,
   'checkpoint-ch16': 1,
+  'checkpoint-ch17': 1,
 } as const;
 
 /**
@@ -289,6 +294,9 @@ export const LESSON_FIRST_STEPS = {
   'lesson-momentum-rsi': 61,
   'lesson-macd': 61,
   'lesson-speed-together': 61,
+  'lesson-bollinger-bands': 61,
+  'lesson-squeeze': 61,
+  'lesson-atr': 61,
 } as const;
 
 /**

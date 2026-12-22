@@ -159,6 +159,38 @@ export function calcRsi(closes: number[], length = RSI_LENGTH): (number | undefi
   return out;
 }
 
+/** Wilder's ATR period (Lesson 60) */
+export const ATR_LENGTH = 14;
+
+/**
+ * Wilder's average true range: the true range of a day is the biggest of high − low, high − yesterday's close and
+ * yesterday's close − low (the first day has only high − low); the first ATR (on candle `length`, counting from 1) is the
+ * plain mean of the first `length` true ranges, then each is (previous × (length − 1) + today's true range) ÷ length.
+ * Blank before that. Not in the Indicators menu: the lessons draw it from the same candles.
+ */
+export function calcAtr(
+  candles: { high: number; low: number; close: number }[],
+  length = ATR_LENGTH
+): (number | undefined)[] {
+  const out: (number | undefined)[] = candles.map(() => undefined);
+  if (candles.length < length) return out;
+  const range = (i: number) => {
+    const { high, low } = candles[i];
+    if (i === 0) return high - low;
+    const before = candles[i - 1].close;
+    return Math.max(high - low, high - before, before - low);
+  };
+  let atr = 0;
+  for (let i = 0; i < length; i++) atr += range(i);
+  atr /= length;
+  out[length - 1] = atr;
+  for (let i = length; i < candles.length; i++) {
+    atr = (atr * (length - 1) + range(i)) / length;
+    out[i] = atr;
+  }
+  return out;
+}
+
 /** One pane's line, ready to draw: a point for each shown candle that has a value */
 export interface ScenePane {
   kind: NonNullable<ChartScene['panes']>[number]['kind'];
@@ -168,6 +200,8 @@ export interface ScenePane {
   /** MACD only (Lesson 56): the signal line, and the gap bars each with the app's own colour */
   signal?: { time: number; value: number }[];
   histogram?: { time: number; value: number; color: string }[];
+  /** ATR only (Lesson 60): decimals on the pane's scale, whole coins for a price in the hundreds or more */
+  precision?: number;
 }
 
 /** How many candles a scene's panes need: its bars and the warm-up before them */
@@ -182,7 +216,7 @@ export function scenePaneCandles(scene: ChartScene): number {
  */
 export function scenePanes(
   scene: ChartScene,
-  candles: { timestamp: number; close: number }[]
+  candles: { timestamp: number; close: number; high?: number; low?: number }[]
 ): ScenePane[] {
   const closes = candles.map((c) => c.close);
   const first = Math.max(0, candles.length - scene.bars);
@@ -220,6 +254,24 @@ export function scenePanes(
       }
       return lines;
     }
+    if (kind === 'atr') {
+      // Wilder's ATR (14) from the highs, lows and closes (Lesson 60); a candle with no high or low counts as flat
+      const values = calcAtr(
+        candles.map((c) => ({ high: c.high ?? c.close, low: c.low ?? c.close, close: c.close }))
+      );
+      const points: ScenePane['points'] = [];
+      for (let i = first; i < candles.length; i++) {
+        const value = values[i];
+        if (value !== undefined) points.push({ time: at(i), value });
+      }
+      const top = points.reduce((t, p) => Math.max(t, p.value), 0);
+      return {
+        kind,
+        label: `ATR (${ATR_LENGTH})`,
+        points,
+        precision: top >= 100 ? 0 : top >= 1 ? 2 : 4,
+      };
+    }
     let values: (number | undefined)[];
     if (kind === 'momentum') {
       values = calculateMomentumIndicatorValues(
@@ -243,4 +295,85 @@ export function scenePanes(
       points,
     };
   });
+}
+
+// ─── Bollinger Bands over the candles (Lesson 58, 2026-12-22) ─────────────────────
+
+/** The only band setting a lesson draws: the middle line is the 20-day SMA, the outer ones two usual gaps either side */
+export const BAND_LENGTH = 20;
+export const BAND_MULT = 2;
+
+/** One day's three lines: the middle (the app's own SMA), and the middle plus and minus `mult` standard deviations */
+export interface BandPoint {
+  middle: number;
+  upper: number;
+  lower: number;
+}
+
+/**
+ * Bollinger Bands: the middle line is the app's own `simpleMovingAverage` of the closes (Length 20, today's
+ * included), the outer ones sit `mult` population standard deviations above and below it (the sum divided by
+ * `length`, not `length - 1`, as Bollinger's own default and TradingView's `ta.bb` do). Blank before candle
+ * `length`. Not in the Indicators menu: the lessons draw it from the same closes.
+ */
+export function calcBollinger(
+  closes: number[],
+  length = BAND_LENGTH,
+  mult = BAND_MULT
+): (BandPoint | undefined)[] {
+  const middles = simpleMovingAverage(closes, length);
+  return closes.map((_, i) => {
+    const middle = middles[i];
+    if (middle === undefined) return undefined;
+    let squares = 0;
+    for (let j = i - length + 1; j <= i; j++) squares += (closes[j] - middle) ** 2;
+    const gap = Math.sqrt(squares / length);
+    return { middle, upper: middle + mult * gap, lower: middle - mult * gap };
+  });
+}
+
+/** The three lines of one scene, ready to draw: a point for each shown candle that has a full window */
+export interface SceneBands {
+  upper: { time: number; value: number }[];
+  middle: { time: number; value: number }[];
+  lower: { time: number; value: number }[];
+}
+
+/** How many candles a scene's bands need: its bars and the window before them */
+export function sceneBandCandles(scene: ChartScene): number {
+  return Math.min(1000, scene.bars + (scene.bands ? scene.bands.length - 1 : 0));
+}
+
+/** The scene's bars from the bands' candles: only the last `scene.bars` days */
+export function sceneBandBars(
+  scene: ChartScene,
+  candles: { timestamp: number; open: number; high: number; low: number; close: number }[]
+): LessonBar[] {
+  return toBars(candles.slice(-scene.bars));
+}
+
+/**
+ * The scene's bands from candles that begin `length - 1` days before its first bar, so the lines are full
+ * from the first candle shown; only the last `scene.bars` days are kept
+ */
+export function sceneBands(
+  scene: ChartScene,
+  candles: { timestamp: number; close: number }[]
+): SceneBands {
+  const { length, mult } = scene.bands ?? { length: BAND_LENGTH, mult: BAND_MULT };
+  const values = calcBollinger(
+    candles.map((c) => c.close),
+    length,
+    mult
+  );
+  const out: SceneBands = { upper: [], middle: [], lower: [] };
+  for (let i = Math.max(0, candles.length - scene.bars); i < candles.length; i++) {
+    const v = values[i];
+    if (!v) continue;
+    const time = Math.floor(candles[i].timestamp / 1000);
+    out.upper.push({ time, value: v.upper });
+    out.middle.push({ time, value: v.middle });
+    out.lower.push({ time, value: v.lower });
+  }
+  return out;
 }

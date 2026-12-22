@@ -78,6 +78,9 @@ export const LESSON_IDS = [
   'lesson-momentum-rsi',
   'lesson-macd',
   'lesson-speed-together',
+  'lesson-bollinger-bands',
+  'lesson-squeeze',
+  'lesson-atr',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -492,7 +495,27 @@ export type LessonArtId =
   | 'peekSpeedPlan'
   | 'twoThermometers'
   | 'clashPanes'
-  | 'countBarsAgree';
+  | 'countBarsAgree'
+  /** Lesson 58 (2026-12-22, chapter 17): four closes round their average, three lines round made-up candles (the charts' fallback), 100 squares of our inside count, our count after a first close beyond a line */
+  | 'peekBands'
+  | 'distanceBars'
+  | 'bandLines'
+  | 'bandsInside'
+  | 'countBarsBands'
+  /** Lesson 59 (2026-12-22): what the lesson covers, our count after a squeeze, our count of a first close beyond a band, a made-up squeeze with two ways out */
+  | 'peekSqueeze'
+  | 'countBarsSqueeze'
+  | 'countBarsPoke'
+  | 'squeezeExits'
+  /** Lesson 60 (2026-12-22): what the lesson covers, our count of a flat 3% stop, three distances of one day, fourteen days smoothed, our count of stops in ATRs, a stop two ATRs under an entry, our count of a target against a stop, and Bitcoin's real days with an ATR line (the charts' fallback) */
+  | 'peekAtr'
+  | 'fixedStops'
+  | 'trueRange'
+  | 'atrSmooth'
+  | 'atrStops'
+  | 'atrStopSum'
+  | 'countBarsTarget'
+  | 'atrBars';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -1088,6 +1111,40 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'The lesson’s four topics as a numbered path: agree or clash, the same closes, a flat stretch or a trend, a plan that sets the size.',
   twoThermometers:
     'Two thermometers on one wall with a window between them, one reading 22 and the other 24, with the words same air and one room.',
+  peekBands:
+    'The lesson’s four topics as a numbered path: an average and a gap, wide or narrow lines, not a fence, a touch is no signal.',
+  distanceBars:
+    'SunCoin, made up: four closes, 96, 104, 96 and 104, round a dashed average line at 100, each with a bar showing it sits 4 from the average, with the caption average 100: every close is 4 away.',
+  bandLines:
+    'Made-up candles with three lines round them, a white middle line and two amber outer ones, close together on the left and far apart on the right, with the captions top, middle and bottom line and close: calm, far apart: wild.',
+  bandsInside:
+    'A grid of 100 small squares, 87 amber and 13 grey, marked 87 inside, 13 outside, of 100 closes, with the caption 3 coins, daily closes, Bybit spot.',
+  countBarsBands:
+    'Two pairs of bars after a first close beyond a line: back to the middle in 10 days, 44.7 after a close over the top line and 33.9 after one under the bottom line, and the next close also beyond, 62.1 and 53.7, with the captions amber: over the top line, white: under the bottom line, and 132 and 121 events, Bybit spot.',
+  peekSqueeze:
+    'The lesson’s four topics as a numbered path: a calm and what comes after, which way, a close and not a poke, a plan first.',
+  countBarsSqueeze:
+    'Three bars: after a squeeze, wider swings followed 74.5% of the time; after any very calm stretch, 80.4%; after any day, 48.5%, on Bitcoin, Solana and LINK.',
+  countBarsPoke:
+    'Three bars: after a squeeze, 36% of first closes beyond a band were followed by a close back inside; 10 days later 66.7% had gone further the same way, against 50.2% for any first close beyond a band.',
+  peekAtr:
+    'The lesson’s four topics as a numbered path: true range, the 14-day ATR, a stop at some multiple of ATR, swings carry on.',
+  fixedStops:
+    'Three bars for a stop 3% under the close, reached within five days: Bitcoin 54, Solana 75 and LINK 75, with the captions reached within 5 days and the same 3%, three very different coins, Bybit spot, daily.',
+  trueRange:
+    'One made-up SunCoin candle that opened at 54.00 after a close of 50.00, with three dashed lines for its high, its low and yesterday’s close and three arrows between them: high minus low 4.00, high minus yesterday’s close 6.00 (lit) and yesterday’s close minus low −2.00, with the caption the biggest counts: 6.00.',
+  atrSmooth:
+    'Fourteen short made-up bars and one tall amber bar, with a white line that sits across the short ones and steps up a little at the tall one, with the captions one wild day lifts the line a little, by a 14th of how far it beat the line.',
+  atrStops:
+    'Three bars for a stop 1, 2 or 3 ATRs under the close, reached within five days: 44.4, 15.7 and 6.0, with the captions reached within 5 days, 5,603 days, Bitcoin, Solana and LINK ended close, Bybit spot, daily.',
+  atrStopSum:
+    'Made-up SunCoin: a white entry line at 100.00, two brackets of ATR 4.36 under it and an amber dashed stop line at 91.28, with the captions stop 2 × ATR below the entry and before fees and any fill below the stop.',
+  countBarsTarget:
+    'Four bars of days a target or a stop the same distance from the close was touched within five days: at 1 × ATR target 43.4 and stop 44.4, at 2 × ATR target 16.6 and stop 15.7, with the captions a distance, not an edge, and 3 coins, 5,603 days.',
+  atrBars:
+    'Bitcoin’s daily candles from 1 to 6 December 2026, each with a white bar of its true range under it and an amber line that climbs from the ATR of 2,827 to 3,940, with the caption bars: true range · line: ATR.',
+  squeezeExits:
+    'Made-up candles with three lines round them, close together on the left and then opening: one path of closes climbs over the top line, the other falls under the bottom line, with the caption same calm, two ways out.',
   clashPanes:
     'Rising candles, and under them an amber RSI line high above its dashed 70 line, marked RSI 80.1, and a row of white gap bars that keep getting taller, marked MACD gap still wider, with the caption two lines, two readings.',
   countBarsAgree:
@@ -1229,9 +1286,19 @@ export interface ChartScene {
    * from the same closes), with its 30, 50 and 70 lines. The loader asks for extra candles before the
    * first bar so a line is settled from the first day shown. `macd` (Lesson 56, 2026-12-22) is the Indicators
    * menu's MACD (12, 26, 9) worked out by the app's own `calculateMacd`: the MACD line, its signal line and
-   * the gap bars in the app's colours, with a dashed zero, all in one pane
+   * the gap bars in the app's colours, with a dashed zero, all in one pane. `atr` (Lesson 60, 2026-12-22) is Wilder's
+   * average true range over 14 days (not in the app: the lessons draw it from the same candles), one line in a pane of its
+   * own, in the coin's own units; a failed pane request leaves the candles and their markers, which carry its figures
    */
-  panes?: { kind: 'momentum' | 'rsi' | 'macd' }[];
+  panes?: { kind: 'momentum' | 'rsi' | 'macd' | 'atr' }[];
+  /**
+   * Bollinger Bands over the candles (Lesson 58, 2026-12-22): three lines, the 20-day SMA (worked out as the
+   * Indicators menu's SMA is) and two population standard deviations above and below it, from `calcBollinger`.
+   * Not in the Indicators menu: the lessons draw them from the same closes. The loader asks for the bars and the
+   * 19 candles before them in one request, so the lines are full from the first candle shown. The middle line
+   * is blue, the outer two purple, their prices to the nearest coin
+   */
+  bands?: { length: 20; mult: 2 };
   /** What the chart shows, for screen readers */
   label: string;
   /** The drawn picture shown instead when the history can't be loaded */
@@ -16653,6 +16720,954 @@ const lessonSpeedTogether: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 58 — Two lines round the average (chapter 17, 2026-12-22) ───────────────────────────────────────
+// Fact-checked text note 223 (outline notes 214). Owns `standard-deviation`, `bollinger-bands`, `bandwidth` and
+// `band-walk`. Real figures: Bybit spot daily candles (UTC; v5 kline, closed days to 20 Dec 2026), the lines worked out
+// by `calcBollinger` (the app's SMA of the last 20 closes, plus and minus two POPULATION standard deviations: the sum of
+// squares divided by 20, as TradingView's `ta.bb` does; 19 would give 689.08 on 15 Aug), every figure recomputed at the
+// build. 15 Aug 2026: the 20 closes 27 Jul to 15 Aug add up to 1,277,764.50, middle 63,888.225, usual gap 671.63, upper
+// 65,231.48, lower 62,544.97, bandwidth 4.21% (the lowest of 125 days, 12 Aug 4.22%); 15 Dec 2026 bandwidth 49.17%.
+// Closes inside the lines (from each coin's 20th candle): BTC 1,739 of 1,976, SOL 1,620 of 1,868, LINK 1,658 of 1,897,
+// 5,017 of 5,741 = 87.4%. After a first close beyond a line (none in the 5 days before), 3 coins: above 132 events,
+// back at or under the middle within 10 days 59 (44.7%), next close also above 82 (62.1%), 10 days later higher 63
+// (47.7%) against 2,757 of 5,687 (48.5%) on any day; below 121 events, back in 10 days 41 (33.9%), next also below 65
+// (53.7%). 18 Aug close 64,726.00 (bandwidth 4.66%); 19 to 23 Aug five closes over the top line (19 Aug 69,338.40 over
+// 66,923.77, bandwidth 8.68%; 23 Aug 77,733.20, +12.1% from the 19th), 29 Aug bandwidth 39.85%; 165 of 412 closes over
+// the top line also had an RSI over 70. Bollinger Bands are NOT in the Indicators menu (EMA, SMA, three prices, VWAP,
+// Momentum, ROC, MACD are): the lesson says so, and the middle line is the menu's SMA at its defaults (Length 20, Source
+// Close). The Try it card (add the SMA) is left out until its tour exists: practice tour pending (no tour adds an
+// indicator). Every real scene was picked afterwards (hindsight, Lesson 15). No cause is named for any move.
+
+/** Bitcoin 5 July to 15 August 2026: the three lines hug the candles, 4.2% apart on the last day */
+const BTC_QUIET_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-08-15',
+  bars: 42,
+  bands: { length: 20, mult: 2 },
+  markers: [{ date: '2026-08-15', text: '4.2%', position: 'above' }],
+  label:
+    'Bitcoin spot daily candles from 5 July to 15 August 2026 with three lines round the price, close together: the top and bottom lines are 4.2% apart on 15 August.',
+  fallback: 'bandLines',
+};
+
+/** Bitcoin 24 November to 15 December 2026: the same three lines far apart, 49.2% on the last day */
+const BTC_WILD_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-12-15',
+  bars: 22,
+  bands: { length: 20, mult: 2 },
+  markers: [{ date: '2026-12-15', text: '49.2%', position: 'above' }],
+  label:
+    'Bitcoin spot daily candles from 24 November to 15 December 2026, the three lines far apart: 49.2% on 15 December.',
+  fallback: 'bandLines',
+};
+
+/** The two months side by side (the hook and the width card) */
+const BTC_QUIET_WILD_2026: ChartScene = {
+  ...BTC_QUIET_2026,
+  label:
+    'Two charts of Bitcoin spot daily candles with three lines round the price. To 15 August 2026 the lines are close together, 4.2% apart. To 15 December 2026 they are far apart, 49.2%.',
+  beside: BTC_WILD_2026,
+};
+
+/** Bitcoin 12 July to 30 August 2026: five closes in a row over the top line, 19 to 23 August, while the lines open up */
+const BTC_WALK_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-08-30',
+  bars: 50,
+  bands: { length: 20, mult: 2 },
+  markers: [
+    { date: '2026-08-19', text: '1st', position: 'above' },
+    { date: '2026-08-23', text: '5th', position: 'above' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 12 July to 30 August 2026: five closes in a row, 19 to 23 August, finish over the top line while the lines open up.',
+  fallback: 'bandLines',
+};
+
+const lessonBollingerBands: Lesson = {
+  id: 'lesson-bollinger-bands',
+  number: 58,
+  title: 'Two lines round the average',
+  stage: 'How wide are the swings?',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Same coin, two months',
+      chart: BTC_QUIET_WILD_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'Zoe draws three lines round Bitcoin’s price. On 15 August 2026 they hug the candles: the gap between the top and bottom lines is only 4.2% of the middle line. On 15 December the same lines sit far apart: 49.2%. Nobody typed in “calm” or “wild”. How can lines show how wild a month was, with no ruler? (We picked both months afterwards: hindsight, Lesson 15.)',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekBands',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      preview: [
+        'How a standard deviation measures a usual gap from the average',
+        'How the three lines are drawn and what their width says',
+        'How often closes stay inside, and what a touch did in our count',
+        'Why a close beyond a line is not a sell or a buy',
+      ],
+    },
+    {
+      title: 'A usual gap from the average',
+      art: 'distanceBars',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'In Lesson 24 you averaged daily ranges. Now measure something else: how far closes sit from their own average. The [[standard deviation|standard-deviation]] is a usual gap from the average. Closes that stay near it give a small gap. A few far-out closes make it bigger. It is a usual gap, never a limit: a close can sit farther out.',
+    },
+    {
+      title: 'Which coin has the larger usual gap?',
+      quiz: {
+        question:
+          'Two made-up SunCoin coins both average 100 over four days. Coin A closed at 99, 101, 99, 101. Coin B closed at 90, 110, 90, 110. Which has the larger usual gap?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        options: [
+          'Coin A',
+          'Coin B',
+          'Both the same, because both average 100',
+          'It cannot be told without the direction',
+        ],
+        correct: 1,
+        explain:
+          'Every A close sits 1 from the average, every B close 10. B has the larger usual gap. The same average does not mean the same gap, and the gap says nothing about direction.',
+      },
+    },
+    {
+      title: 'Math: one usual gap',
+      art: 'distanceBars',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Let’s do the math. Four made-up SunCoin closes: 96, 104, 96, 104. They add up to 400. All four sit 4 away, so the usual gap is 4; the squares are how gaps that differ are handled. The chart does this sum for you.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Divide by 4', sum: '400 ÷ 4 = 100' },
+          { label: 'Gap of one close', sum: '104 − 100 = 4' },
+          { label: 'Square the gap', sum: '4 × 4 = 16' },
+          { label: 'Add the four squares', sum: '16 + 16 + 16 + 16 = 64' },
+          { label: 'Divide by 4', sum: '64 ÷ 4 = 16' },
+          { label: 'Square root of 16', sum: '4 × 4 = 16, so 4' },
+        ],
+        answer:
+          'The usual gap is **4**. A close under 100 is 4 away too, and squaring makes every gap a positive number. The square root is the number that times itself makes 16. Two usual gaps are 8, how far each outer line sits from the average. When the gaps differ, the answer is above their plain average, never below.',
+      },
+    },
+    {
+      title: 'Three lines round the average',
+      chart: BTC_QUIET_2026,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: '[[Bollinger Bands|bollinger-bands]] are three lines. The middle one is the 20-day average of closes (from Lesson 49). The upper line sits two usual gaps above it, the lower one two below. They are not in the app; its SMA at Length 20 is the middle line.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a dog on a long lead. The walker is the average, the lead is how far it usually roams. Where it stops matching: this lead changes length with the swings.',
+      },
+    },
+    {
+      title: 'Where is the upper line?',
+      quiz: {
+        question:
+          'A made-up SunCoin has a 20-day average of 80 and a usual gap of 3. Where is the upper line?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: ['83', '74', '86', '89'],
+        correct: 2,
+        explain:
+          'The upper line is the average plus two usual gaps: 80 + 2 × 3 = 86. 83 adds only one gap. 89 adds three. 74 is the lower line.',
+      },
+    },
+    {
+      title: 'Math: the lines on 15 August',
+      chart: BTC_QUIET_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Let’s do the math. Real Bitcoin on Bybit spot. The 20 closes from 27 July to 15 August 2026 add up to 1,277,764.50. Worked from them, the usual gap is 671.63. We round to whole numbers so every line matches the chart.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Divide by 20', sum: '1,277,764.50 ÷ 20 ≈ 63,888' },
+          { label: 'Two usual gaps', sum: '2 × 671.63 ≈ 1,343' },
+          { label: 'Upper line', sum: '63,888 + 1,343 = 65,231' },
+          { label: 'Lower line', sum: '63,888 − 1,343 = 62,545' },
+          { label: 'Width', sum: '65,231 − 62,545 = 2,686' },
+          { label: 'Width as a share', sum: '2,686 ÷ 63,888 ≈ 0.042' },
+        ],
+        answer:
+          'The lines were **4.2%** apart, the narrowest of the last 125 days (Lesson 59 puts a name on that).',
+      },
+    },
+    {
+      title: 'Wide or narrow',
+      chart: BTC_QUIET_WILD_2026,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Divide the width by the middle line and you get the [[bandwidth|bandwidth]]: 4.2% on 15 August, 49.2% on 15 December. Wide lines say closes were spread out lately: big swings (volatility, from Lesson 1), or a steady climb or fall. Narrow lines say they stayed close to their average. A close beyond a line means today’s move was big next to the last 20 closes. Like Lesson 24’s average range, it follows what already happened (Lesson 50).',
+    },
+    {
+      title: 'What do narrow lines say?',
+      quiz: {
+        question: 'A coin’s lines have drawn closer over three weeks. What does that say?',
+        presenter: { who: 'tock', mood: 'curious', pose: 'stand' },
+        options: [
+          'Price has swung less lately',
+          'A fall is coming',
+          'A rise is coming',
+          'Price cannot move now',
+        ],
+        correct: 0,
+        explain:
+          'The width follows the last 20 closes, so narrower lines mean the closes stayed closer to their average: smaller swings lately. They say nothing about the direction, and a calm can end any day.',
+      },
+    },
+    {
+      title: 'Not a fence',
+      art: 'bandsInside',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'We counted every day of Bybit spot history for Bitcoin, Solana and LINK, from the 20th candle of each. The close sat between the lines on 5,017 of 5,741 days: 87.4% (Bitcoin 88.0, Solana 86.7, LINK 87.4). A bell curve would put about 95% there, but prices trend and jump more than a bell curve allows. About one close in eight sat outside. The lines are a usual range, not a fence.',
+    },
+    {
+      title: 'A touch is not a bounce',
+      art: 'countBarsBands',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'We counted the first close beyond a line, with none on that side in the five days before: 132 above, 121 below, on three coins. After a close above, the price was back at the middle line within 10 days 44.7% (33.9% after a close below), and the next close was also over the top line 62.1%. Ten days later it was higher 47.7%, against 48.5% on any day. A touch pulled back less than half the time.',
+    },
+    {
+      title: 'Riding the band',
+      chart: BTC_WALK_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A [[band walk|band-walk]] is a run of closes along one line. Bitcoin closed over the top line five days in a row, 19 to 23 August 2026, while the close rose 12.1% from the first of them to the fifth (69,338.40 to 77,733.20). In Lesson 55 the RSI also read over 70 for 11 days: one push, seen two ways. A strong move can sit on a line. Both views were picked afterwards (hindsight, Lesson 15).',
+    },
+    {
+      title: 'Pick three: what a close beyond a line can show',
+      quiz: {
+        format: 'pick',
+        question: 'A close lands beyond a Bollinger line. What can that show? Pick three.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        tiles: [
+          { label: 'Price is far from its recent average', icon: 'pin', right: true },
+          { label: 'Today’s move is big next to recent swings', icon: 'lightning', right: true },
+          { label: 'A strong push may be under way', icon: 'road', right: true },
+          { label: 'It will turn back now', icon: 'repeat', right: false },
+          { label: 'It is a sell signal', icon: 'certificate', right: false },
+          { label: 'It is a buy signal', icon: 'vote', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A close beyond a line says price is far from its 20-day average, that today’s move is big next to recent swings, and that a push may be strong. It does not say the price will turn (our walk rode the line for five days) and it is neither a sell nor a buy on its own: in our count the next close was also beyond the line more often than not.',
+      },
+    },
+    {
+      title: 'Match: line to meaning',
+      quiz: {
+        format: 'match',
+        question: 'Match each part of the Bollinger lines to what it says.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'stand' },
+        pairs: [
+          { term: 'The middle line', meaning: 'The average of the last 20 closes' },
+          { term: 'The upper line', meaning: 'Two usual gaps above the average' },
+          { term: 'Lines close together', meaning: 'Swings were small lately' },
+          { term: 'Lines far apart', meaning: 'Swings were wide lately' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The middle line is the SMA of Lesson 49. The outer lines sit two usual gaps from it. Close lines mean a small usual gap, so small swings lately; far-apart lines mean the reverse. None of them says which way price goes next.',
+      },
+    },
+    {
+      title: 'The lines open with the move',
+      chart: BTC_WALK_2026,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'The lines are built from closes (Lesson 50: every line runs late). On 18 August the bandwidth was 4.66%. On the 19 August jump it read 8.68%; on 29 August, 39.85%. It did not open before the move, only with it. The top line and RSI over 70 come from the same closes: of 412 closes over the top line (every one, not only the first of a run), 165 (40%) also had RSI over 70. They overlap (Lesson 51).',
+    },
+  ],
+  // Your call, after the last card: a friend sells at the touch of the top line
+  moment: {
+    context:
+      'A friend says: “The price just closed over the top Bollinger line. It always comes back to the middle, so I am selling.” Zoe has a plan with a stop.',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Sell at once, because a touch means a drop and the price always comes back',
+      'Treat it as one clue: keep her plan and stop, and size from the stop',
+      'Buy at once, because a close beyond a line means a strong push has begun',
+    ],
+    correct: 1,
+    explain:
+      'In our count, after a first close above the top line the price was back at the middle within 10 days under half the time (44.7%), and the next close was also above 62.1% of the time. A close beyond a line can mean a pull back, a ride (19 to 23 August), or nothing. A plan and a stop (Lessons 17 and 28) decide what Zoe does, and the stop sets her size, not the lines. “Always” is as certain as “never”.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of a coin you might watch. Would its lines be close or far apart this week, and what would that say, and not say, about its next move?',
+  canDo: [],
+  recap: {
+    title: 'Two lines round the average',
+    points: [
+      { text: 'A standard deviation is a usual gap from the average.' },
+      {
+        text: 'The three lines are the 20-day average with two usual gaps above and below; wide lines mean wide swings lately.',
+      },
+      { text: 'About 87 closes in 100 sat inside, not 95, and a touch is no signal.' },
+      { text: 'A strong move can ride a line, and the lines open with the move.' },
+    ],
+    highlight: {
+      text: 'You can now read how wide the lines are as how wild the swings were, and say why a touch is not a sell or a buy. Next up: Lesson 59, “After the calm”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 59 — After the calm (chapter 17, 2026-12-22) ────────────────────────────────────────────────────
+// Fact-checked text note 224 (outline notes 214). Owns `band-squeeze`. Real figures: Bybit spot daily candles (UTC; v5
+// kline, closed days to 20 Dec 2026), the lines worked out by `calcBollinger` (the app's SMA 20 plus and minus two
+// POPULATION standard deviations), every figure recomputed at the build (scratchpad l59: calc.py, counts.py, ep.py).
+// 5 Jul to 18 Aug 2026: 45 closes between 62,290.30 and 66,556.30 (6.85%); bandwidth 12.60% on 5 Jul, 4.21% on 15 Aug
+// (the lowest of 125 days); 19 Aug range 70,059.30 − 64,164.00 = 5,895.30 against the 14 ranges of 5 to 18 Aug (sum
+// 14,534.10, mean 1,038.15): 5.68 times; 29 Aug close 78,235.80 = +12.8% from 19 Aug's 69,338.40. 2025: 23 Feb bandwidth
+// 3.07%, 24 Feb close 91,514.37 under the lower line 93,759.32, 2 Mar +9.56%, 3 Mar −8.57%, 6 Mar 89,931.67 = −1.7%.
+// 2023: 27 May 5.25%, 28 May close 28,064.09 over 27,815.44, 29 May 27,737.11 under 27,838.18, 7 Jun 26,343.37 = −6.1%.
+// Counts (125-day line, one squeeze a stretch, up to 30 days before the end; BTC 17, SOL 15, LINK 15): 47 squeezes, the
+// next 10 days' mean daily range wider than the 10 before in 35 (74.5%); any day 2,615 of 5,390 (48.5%); the control,
+// any very calm stretch (the quietest 8%), 341 of 424 (80.4%); first close beyond a band within 20 days: 26 above, 19
+// below, 2 none; 10 days after the squeeze day higher 23 of 47 (48.9%); after the first close beyond a band the next
+// close back inside 16 of 45 (35.6%) and 10 days later further the same way 30 of 45 (66.7%) against 127 of 253 (50.2%)
+// for any first close beyond a band; mean daily range next 10 days 5.13% against 5.94% for all days. Windows of 60 and
+// 180 days give the same picture. Every real scene was picked afterwards (hindsight, Lesson 15). No cause is named
+// for any move. No practice is possible (the lines are not in the app).
+
+/** Bitcoin 5 July to 30 August 2026, no lines, stopped on 18 August: 45 closes in a narrow band */
+const BTC_SQUEEZE_PLAIN_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-08-30',
+  bars: 57,
+  markers: [{ date: '2026-08-18', text: 'Close 64,726.00', position: 'above' }],
+  freezeAt: '2026-08-18',
+  label:
+    'Bitcoin spot daily candles from 5 July to 18 August 2026, all closing in a narrow band between about 62,300 and 66,600.',
+  fallback: 'chartRecord',
+};
+
+/** The same days with the three lines, stopped on 18 August: close together on 15 August */
+const BTC_SQUEEZE_BANDS_2026: ChartScene = {
+  ...BTC_SQUEEZE_PLAIN_2026,
+  bands: { length: 20, mult: 2 },
+  markers: [
+    { date: '2026-07-05', text: '12.6%', position: 'above' },
+    { date: '2026-08-15', text: '4.21%', position: 'below' },
+  ],
+  label:
+    'The same chart with the three Bollinger lines drawn: wide apart on 5 July, close together on 15 August.',
+  fallback: 'bandLines',
+};
+
+/** The same days played on to 30 August, no lines: the range of the 19 August jump against the 14 days before it */
+const BTC_SQUEEZE_RANGE_2026: ChartScene = {
+  ...BTC_SQUEEZE_PLAIN_2026,
+  markers: [{ date: '2026-08-19', text: 'Range 5,895.30', position: 'above' }],
+  freezeAt: '2026-08-19',
+  label:
+    'Bitcoin spot daily candles from 5 July to 30 August 2026. The 14 daily ranges from 5 to 18 August were 1,152.70, 831.90, 1,253.50, 369.70, 771.90, 1,582.80, 1,268.90, 1,191.70, 1,170.10, 1,086.80, 270.10, 673.50, 1,882.90 and 1,027.60. On 19 August, the jump, the range was 5,895.30.',
+  fallback: 'chartRecord',
+};
+
+/** The same days with the lines, played on to 30 August: the first close over the top line was 19 August */
+const BTC_SQUEEZE_UP_2026: ChartScene = {
+  ...BTC_SQUEEZE_BANDS_2026,
+  markers: [
+    { date: '2026-08-19', text: 'Close 69,338.40', position: 'above' },
+    { date: '2026-08-29', text: '+12.8%', position: 'above' },
+  ],
+  freezeAt: undefined,
+  label: 'Bitcoin in August 2026, closing above the top line on 19 August.',
+  fallback: 'squeezeExits',
+};
+
+/** Bitcoin 8 February to 6 March 2025: a squeeze on 23 February, then a close under the bottom line on 24 February */
+const BTC_SQUEEZE_DOWN_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-03-06',
+  bars: 27,
+  bands: { length: 20, mult: 2 },
+  markers: [
+    { date: '2025-02-23', text: '3.07%', position: 'above' },
+    { date: '2025-02-24', text: 'Close 91,514.37', position: 'below' },
+    { date: '2025-03-02', text: '+9.6% day', position: 'above' },
+    { date: '2025-03-03', text: '−8.6% day', position: 'below' },
+    { date: '2025-03-06', text: '−1.7%', position: 'below' },
+  ],
+  label: 'Bitcoin in February 2025, closing under the bottom line on 24 February.',
+  fallback: 'squeezeExits',
+};
+
+/** The two squeezes side by side: out through the top line in 2026, through the bottom line in 2025 */
+const BTC_TWO_EXITS: ChartScene = {
+  ...BTC_SQUEEZE_UP_2026,
+  // Arrows only: each chart is half as wide as the card, so a price label overlaps its neighbour (the numbers are in the card)
+  markers: [{ date: '2026-08-19', text: '', position: 'above' }],
+  label:
+    'Left, Bitcoin in August 2026, closing above the top line on 19 August. Right, Bitcoin in February 2025, closing under the bottom line on 24 February.',
+  beside: {
+    ...BTC_SQUEEZE_DOWN_2025,
+    markers: [{ date: '2025-02-24', text: '', position: 'below' }],
+  },
+};
+
+/** Bitcoin 12 July to 30 August 2026 again, with its width at five days: narrow on 18 August, wide on 29 August */
+const BTC_OPEN_2026: ChartScene = {
+  ...BTC_WALK_2026,
+  markers: [
+    { date: '2026-08-18', text: '4.66%', position: 'below' },
+    { date: '2026-08-19', text: '8.68%', position: 'above' },
+    { date: '2026-08-29', text: '39.85%', position: 'above' },
+  ],
+  label:
+    'Bitcoin spot daily candles, 12 July to 30 August 2026, with the bands narrow until 18 August, then opening wide with the jump.',
+};
+
+/** Bitcoin 8 May to 10 June 2023, stopped on 29 May: a close over the top line, then back inside */
+const BTC_FALSE_ALARM_2023: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2023-06-10',
+  bars: 34,
+  bands: { length: 20, mult: 2 },
+  markers: [
+    { date: '2023-05-27', text: 'Narrowest 5.25%', position: 'below' },
+    { date: '2023-05-28', text: 'Close 28,064.09', position: 'above' },
+    { date: '2023-05-29', text: 'Close 27,737.11', position: 'above' },
+  ],
+  freezeAt: '2023-05-29',
+  label:
+    'Bitcoin spot daily candles from 8 May to 29 May 2023 with the three lines: the narrowest on 27 May, a close over the top line on 28 May, then back inside on 29 May; once answered, on to 10 June.',
+  fallback: 'bandLines',
+};
+
+const lessonSqueeze: Lesson = {
+  id: 'lesson-squeeze',
+  number: 59,
+  title: 'After the calm',
+  stage: 'How wide are the swings?',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'More than six weeks of nothing',
+      chart: BTC_SQUEEZE_PLAIN_2026,
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'It is 18 August 2026. Zoe has watched Bitcoin drift sideways since 5 July (Lesson 31): 45 daily closes, all between 62,290.30 and 66,556.30, a range of 6.8%. Nothing has happened for more than six weeks. Will the next move be up, down, or more of the same? We chose this day afterwards (hindsight, Lesson 15).',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekSqueeze',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      preview: [
+        'What a band squeeze is, and how long the calm lasted',
+        'How often wider swings followed a calm, and that any calm did the same',
+        'Why the bands do not say which way the price goes',
+        'Why a close beyond a band counts and a brief touch does not',
+      ],
+    },
+    {
+      title: 'The narrowest bands in 125 days',
+      chart: BTC_SQUEEZE_BANDS_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: '[[Bandwidth|bandwidth]] (from Lesson 58) fell from 12.6% on 5 July to 4.21% on 15 August, the lowest of the last 125 days. That is a [[band squeeze|band-squeeze]]. The 125 is our line, not a law. The app has no Bollinger Bands; this chart draws them.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a long quiet in a classroom. Someone may speak, but the quiet cannot say who. Where it stops matching: a class ends when the bell rings. A market never rings one.',
+      },
+    },
+    {
+      title: 'Math: how wide was the first wide day?',
+      chart: BTC_SQUEEZE_RANGE_2026,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 24, the [[average range|average-range]] is how far a coin usually travels in a day. On 19 August Bitcoin left its quiet. Compare that day with the 14 days before it, 5 to 18 August.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Range of 19 August', sum: '70,059.30 − 64,164.00 = 5,895.30' },
+          { label: 'Add the 14 ranges', sum: '1,152.70 + 831.90 + … + 1,027.60 = 14,534.10' },
+          { label: 'Divide by 14', sum: '14,534.10 ÷ 14 = 1,038.15' },
+          { label: 'How many times bigger', sum: '5,895.30 ÷ 1,038.15 = 5.68' },
+        ],
+        answer:
+          'The first wide day was about **5.7 times** the usual swing of the 14 days before it.',
+      },
+    },
+    {
+      title: 'What does a squeeze tell you?',
+      quiz: {
+        question: 'The bands are at their narrowest in 125 days. What does that tell you?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'A rise is coming',
+          'Swings have been small for a long time, and which way price goes next is not known',
+          'A fall is coming',
+          'Nothing can move until the bands open',
+        ],
+        correct: 1,
+        explain:
+          'The bands are made from the last 20 closes, so a squeeze describes the past: swings have been small for a while. It has no direction in it, so “rise” and “fall” are guesses. And price can move on any day. On 19 August Bitcoin jumped, and the day before the bands were still close to their narrowest (4.66%, against 4.21% on 15 August).',
+      },
+    },
+    {
+      title: 'We counted: calm, then wider',
+      art: 'countBarsSqueeze',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'We found 47 band squeezes on Bitcoin, Solana and LINK. In 35 (74.5%) the next 10 days had a wider average daily range, as a share of the price, than the 10 days before. Any day: 48.5%. But any very calm stretch, squeeze or not, saw wider swings next in 341 of 424 (80.4%). So a squeeze is a way to spot a calm, not a special one. Coins often squeezed together, so these are not 47 separate tests.',
+    },
+    {
+      title: 'Which way? Two squeezes, two exits',
+      chart: BTC_TWO_EXITS,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'August 2026: the first close beyond a band was above (19 August, 69,338.40); ten days later, 12.8% higher. February 2025: the first close was below (24 February, 91,514.37); ten days later, 1.7% lower, after a 9.6% jump day and an 8.6% drop the day after. We picked both afterwards. Of 47 squeezes, 45 had a close beyond a band within 20 days: 26 times above first, 19 below.',
+    },
+    {
+      title: 'Up or down?',
+      quiz: {
+        question: 'The bands are at their narrowest in 125 days. Which way out is more likely?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        options: [
+          'Up, because a quiet market is saving its strength',
+          'Down, because calm comes before a fall',
+          'Either: in our count it was close to a coin toss',
+        ],
+        correct: 2,
+        explain:
+          'Of the 45 squeezes (of 47) with a close beyond a band within 20 days, 26 went above first and 19 below: close to a coin toss on a small sample. Ten days after the squeeze day the price was higher in 23 of 47 (48.9%), about the same as on any day (48.5%). Nothing in the bands points up or down; they only measure how wide the swings were.',
+      },
+    },
+    {
+      title: 'The bands open with the move',
+      chart: BTC_OPEN_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Bandwidth was 4.66% on 18 August and 8.68% on 19 August, the day of the jump, then 33.88% on 24 August. The bands are built from closes, so they do not open before the move, only with it: like every line, they run late (Lesson 50). A band moves with price; a floor or ceiling (Lesson 37) stays put.',
+    },
+    {
+      title: 'A close, not a poke',
+      art: 'countBarsPoke',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'The bands are made from closes, so count a close beyond one, not a wick poking out (Lesson 32). After a squeeze, ten days on from the first close beyond a band, the close was further the same way in 30 of 45 (66.7%). Any first close beyond a band: 127 of 253 (50.2%). A small lean, not a rule: 16 of 45 (36%) had closed back inside. Coins often squeezed together, so these events overlap.',
+    },
+    {
+      title: 'Real move or false alarm?',
+      quiz: {
+        context:
+          'It is 29 May 2023. The bands hit a 125-day narrowest on 27 May (5.25%). On 28 May Bitcoin closed at 28,064.09, over the top line (27,815.44). Today it closed at 27,737.11, back inside (top line 27,838.18). Your plan, written before: “Count a break only if the next close is also beyond the band.”',
+        question: 'What does your plan say about 28 May?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        options: [
+          'It was not a break: the next close came back inside',
+          'It was a break: it closed beyond the top line once',
+          'A fall is now certain, because the move failed',
+        ],
+        correct: 0,
+        chart: BTC_FALSE_ALARM_2023,
+        explain:
+          'The plan said a break needs two closes beyond the band in a row. 28 May closed beyond it; 29 May did not, so by your own rule it was not a break. It echoes Lesson 39’s false breakout, only against a band, not a floor or ceiling. The price did drop 6.1% by 7 June, which closed at 26,343.37 (hindsight: we picked this one because it failed, Lesson 15). In 30 of our 45 squeezes the move did carry on, so a rule like this can miss part of a real one. The plan is for the day you cannot know which.',
+      },
+    },
+    {
+      title: 'Put the reading in order',
+      quiz: {
+        format: 'order',
+        question:
+          'The bandwidth has just hit a 125-day low. Put what comes next in order, from first to last.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'stand' },
+        steps: [
+          'Mark the nearest floor and ceiling (Lesson 37)',
+          'Write your plan, with the stop at the floor or ceiling you marked: what counts as a break, your size (Lessons 28 and 17)',
+          'Wait for a close beyond a band, not a poke (Lessons 32 and 39)',
+          'Act only if the close fits your plan',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Floors and ceilings first, because they are where a stop could go. The plan comes next, while nothing is moving: what counts as a break (a close, Lesson 32), your stop, and the size that stop gives (Lesson 17). Then you wait for the close, and only act if it fits the plan. A squeeze has no direction in it, so the plan has to carry it.',
+      },
+    },
+    {
+      title: 'Pick three: what a squeeze can tell you',
+      quiz: {
+        format: 'pick',
+        question: 'What can a band squeeze tell you? Pick three.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        tiles: [
+          { label: 'Swings have been small for a long time', icon: 'calm', right: true },
+          {
+            label: 'A calm like this usually gave way to wider swings',
+            icon: 'repeat',
+            right: true,
+          },
+          { label: 'Which way it goes next is not known', icon: 'eye', right: true },
+          { label: 'The way out is up', icon: 'lightning', right: false },
+          { label: 'It is time to buy before it moves', icon: 'coins', right: false },
+          { label: 'The quiet will last', icon: 'moon', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A squeeze shows how small the swings were, and in our count a calm like it usually gave way to wider swings, though any very calm stretch did the same. The direction is not in it. “Up” and “buy before it moves” treat a guess as a signal, and “the quiet will last” is the opposite of what we counted.',
+      },
+    },
+  ],
+  // Your call, after the last card: a friend says the bands are squeezed, so go all in
+  moment: {
+    context:
+      'A friend says: “Bitcoin’s bands are at their narrowest in four months, so a big move is coming. Go all in on a long today.” Zoe has a plan with a stop.',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Not on a squeeze alone: it has no direction. She writes a plan with a stop and sizes from it (Lessons 28 and 17)',
+      'Go big on a long, because a squeeze means a rise is coming and the quiet is over',
+      'Short it at once, because calm always ends in a fall',
+    ],
+    correct: 0,
+    explain:
+      'In our count the swings usually got wider (35 of 47), but not always, and within 20 days the first close beyond a band was above 26 times and below 19: no direction. “All in” has no stop, and the stop sets the size (Lesson 17). A squeeze is a reason to watch and to write your plan, not to guess.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of a coin you watch. If its bands squeezed tomorrow, what would you write in your plan before you did anything?',
+  canDo: [
+    { text: 'say what a band squeeze is, and what it does not tell you' },
+    { text: 'say how often wider swings followed a calm, and that any calm did the same' },
+    { text: 'say why the bands open with the move, not before' },
+    { text: 'tell a close beyond a band from a poke' },
+    { text: 'put the steps after a squeeze in order' },
+  ],
+  recap: {
+    title: 'After the calm',
+    points: [
+      {
+        text: 'A band squeeze is the narrowest bands in 125 days: the swings have been small for a while.',
+      },
+      {
+        text: 'A calm like it usually gave way to wider swings, but any very calm stretch did the same, and the direction did not show.',
+      },
+      { text: 'The bands do not open before the move, only with it.' },
+      {
+        text: 'Bands are made from closes: count a close beyond one, not a poke, and write your plan first.',
+      },
+    ],
+    highlight: {
+      text: 'You can now say what a band squeeze does and does not tell you, and why you write your plan before the close. Next up: Lesson 60, “How far a day usually travels”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 60 — How far a day usually travels (chapter 17, 2026-12-22) ───────────────────────────────────────
+// Fact-checked text note 225 (outline notes 214). Owns `true-range` and `atr`. Real figures: Bybit spot daily candles
+// (UTC; v5 kline, closed days to 20 Dec 2026, BTCUSDT, SOLUSDT, LINKUSDT), the ATR worked out by `calcAtr` (Wilder 14:
+// the mean of the first 14 true ranges, then (yesterday's ATR × 13 + today's true range) ÷ 14, warmed up over 400
+// candles: 2 Dec 2026 is 2,765.5927 either way), every figure recomputed at the build (scratchpad l60: calc.py, fifth.py).
+// True range differs from high − low on 0 of 5,798 days (BTC 1,995, SOL 1,887, LINK 1,916) and no candle opens off the
+// last close. A flat 3% stop below the close, reached within 5 days: BTC 1,033 of 1,930 (53.5%), SOL 1,360 of 1,822
+// (74.6%), LINK 1,379 of 1,851 (74.5003%). A stop k × ATR below, 5 days (5,603 days, from each coin's 61st candle): 1 ×
+// 2,486 (44.4%; 44.0, 43.6, 45.5), 2 × 878 (15.7%; 16.3, 15.2, 15.5), 3 × 334 (6.0%; 6.5, 5.7, 5.7); a target the same
+// distance above: 2,434 (43.4%), 928 (16.6%), 386 (6.9%). BTC 2 Dec 2026: close 58,934.20, ATR 2,765.59 (4.69%); 3 Dec
+// true range 8,800.40, ATR 3,196.65 (15.6% up), low 50,848.00; 4 Dec true range 11,798.70, ATR 3,811.08, low 41,858.00;
+// 6 Dec ATR 3,939.60 (42% over 2 Dec). Stops from the 2 Dec close: 1 × 56,168.61, 2 × 53,403.01, 3 × 50,637.42. ATR share
+// of the close, 15 Aug and 2 Dec: BTC 2.00 and 4.69, SOL 2.81 and 5.81, LINK 3.49 and 6.21. Fifths by ATR share, then the
+// next 10 days' mean daily range: BTC 2.50 to 2.87 (bottom), 5.89 to 5.04 (top), all days 3.94 (from the 61st candle, as every other count); SOL 8.69 and 5.37;
+// LINK 8.71 and 5.42. Every real scene was picked afterwards (hindsight, Lesson 15). No cause is named for any move.
+// ATR is NOT in the Indicators menu: no practice is possible (the scenes draw it from the same candles).
+
+/** Bitcoin 1 November to 3 December 2026: the ATR pane under the candles, a tall candle on 3 December lifts the line */
+const BTC_ATR_BUILD_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-12-03',
+  bars: 33,
+  panes: [{ kind: 'atr' }],
+  markers: [
+    { date: '2026-12-02', text: 'ATR 2,766', position: 'below' },
+    { date: '2026-12-03', text: 'ATR 3,197', position: 'above' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 1 November to 3 December 2026 with an ATR pane under them: on 3 December a tall candle lifts the ATR from 2,766 to 3,197.',
+  fallback: 'atrBars',
+};
+
+/** The same chart played to 6 December, frozen at 2 December: the ATR reads 2,766 on a close of 58,934, 4.7% of the price */
+const BTC_ATR_SHARE_2026: ChartScene = {
+  ...BTC_ATR_BUILD_2026,
+  end: '2026-12-06',
+  bars: 36,
+  freezeAt: '2026-12-02',
+  markers: [{ date: '2026-12-02', text: 'ATR 2,766 = 4.7%', position: 'above' }],
+  label:
+    'The same chart frozen at 2 December: the ATR reads 2,766 on a close of 58,934, 4.7% of the price.',
+};
+
+/** Bitcoin to 6 December 2026 with a line at 53,403, two ATRs under the 2 December close: 3 and 4 December both reached under it */
+const BTC_ATR_STOP_2026: ChartScene = {
+  ...BTC_ATR_BUILD_2026,
+  end: '2026-12-06',
+  bars: 36,
+  planLine: { price: 53403, label: '2 × ATR stop' },
+  markers: [
+    { date: '2026-12-02', text: 'Close 58,934', position: 'above' },
+    { date: '2026-12-03', text: '', position: 'below' },
+    { date: '2026-12-04', text: 'Low 41,858', position: 'below' },
+  ],
+  label:
+    'Bitcoin from 1 November to 6 December 2026: a line at about 53,403 marks a stop two ATRs under the 2 December close; 3 December’s low of 50,848 is under it and 4 December’s low of 41,858 is far under it.',
+};
+
+/** The same chart to 6 December: after the fall the ATR keeps climbing, 3,940 on 6 December */
+const BTC_ATR_AFTER_2026: ChartScene = {
+  ...BTC_ATR_BUILD_2026,
+  end: '2026-12-06',
+  bars: 36,
+  markers: [{ date: '2026-12-06', text: 'ATR 3,940', position: 'above' }],
+  label:
+    'After the fall, the ATR pane keeps climbing to 3,940 on 6 December, 42% above its 2 December level.',
+};
+
+const lessonAtr: Lesson = {
+  id: 'lesson-atr',
+  number: 60,
+  title: 'How far a day usually travels',
+  stage: 'How wide are the swings?',
+  minutes: 12,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'One stop, three coins',
+      art: 'fixedStops',
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'Zoe puts a stop 3% under the close on three coins, one after another, on every day in our history. Then she asks one thing: did a low reach that stop within five days? On Bitcoin it did on 54% of days. On Solana and LINK, about 75%. The same 3%, yet the coins treat it very differently. Is 3% really the same distance on each one?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekAtr',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'How one day’s true range is found',
+        'How ATR smooths 14 days, in coins and in percent',
+        'How stops set in ATRs behaved in our count',
+        'Why the size of swings carries on, but not the direction',
+      ],
+    },
+    {
+      title: 'Three distances, one day',
+      art: 'trueRange',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'The plain range (Lesson 19) is high minus low. [[True range|true-range]] takes the biggest of three distances: today’s high minus low, today’s high minus yesterday’s close, yesterday’s close minus today’s low. A distance below zero cannot win. On a market that shuts at night the open can jump past yesterday’s close, and this counts the jump. On Bybit’s daily candles each one opens at the last close (Lesson 30), so we found 0 differences in 5,798 days.',
+    },
+    {
+      title: 'Which distance is biggest?',
+      quiz: {
+        question:
+          'A made-up SunCoin trades on a market that shuts overnight. Yesterday it closed at 40.00. Today it opened at 45.00, with a high of 47.00 and a low of 43.00. What is today’s true range?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        options: [
+          '4.00, high minus low',
+          '7.00, today’s high minus yesterday’s close',
+          '3.00, yesterday’s close against today’s low',
+        ],
+        correct: 1,
+        explain:
+          'The three distances are 4.00 (47.00 − 43.00), 7.00 (47.00 − 40.00) and −3.00 (40.00 − 43.00, below zero, so it cannot win). The biggest is 7.00: the jump up at the open is part of the day’s travel, and the plain range of 4.00 would miss it.',
+      },
+    },
+    {
+      title: 'Fourteen days, smoothed',
+      art: 'atrSmooth',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: '[[ATR|atr]], the average true range, is Lesson 24’s average range of true range, smoothed. It starts as the plain average of 14 true ranges. After that a new day moves it a little: yesterday’s ATR × 13, plus today’s true range, divided by 14. 13 parts old, 1 new.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a river’s usual width. A stop a little wider than its usual width survives an ordinary day. Where it stops matching: floods come on any day.',
+      },
+    },
+    {
+      title: 'Math: one day moves the line',
+      chart: BTC_ATR_BUILD_2026,
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Real Bitcoin, picked afterwards (Lesson 15). The ATR on 2 December 2026 was 2,765.59. On 3 December the high was 59,648.40 and the low 50,848.00, a true range of 8,800.40.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Old ATR times 13', sum: '2,765.59 × 13 = 35,952.67' },
+          { label: 'Add today’s range', sum: '35,952.67 + 8,800.40 = 44,753.07' },
+          { label: 'Divide by 14', sum: '44,753.07 ÷ 14 = 3,196.65' },
+        ],
+        answer:
+          'One wild day lifted the ATR from 2,765.59 to **3,196.65**, about 16%. The next day, 4 December, lifts it again to 3,811.08.',
+      },
+    },
+    {
+      title: 'In coins and in percent',
+      chart: BTC_ATR_SHARE_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'ATR comes out in price units: 2,765.59 for Bitcoin on 2 December, which is 4.69% of that day’s close (58,934.20). Price units suit a stop. Percent suits comparing coins. On 15 August it was only 2.00% of the close. Solana and LINK also read higher on 2 December than on 15 August. ATR is not in the app: these are worked sums. On the app’s chart, hover a candle to read its high and low.',
+    },
+    {
+      title: 'What does a high ATR say?',
+      quiz: {
+        question: 'A coin’s 14-day ATR is high. What does that say?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'The price is about to rise',
+          'The coin is overpriced',
+          'The days have been travelling far lately, and it says nothing about direction',
+          'The price is about to fall',
+        ],
+        correct: 2,
+        explain:
+          'ATR adds up distances, never directions. A coin that rose for 14 days and one that fell for 14 days can have the same ATR. “Overpriced” is a view about value, which a distance cannot measure.',
+      },
+    },
+    {
+      title: 'A stop in ATRs',
+      art: 'atrStops',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'On three coins we put a stop under every close: did a low reach it within five days? A stop 1 × ATR below: reached on 44.4% of days. 2 ×: 15.7%. 3 ×: 6.0%. The three coins ended within two points of each other, where a flat 3% split 54% from 75%. A multiple of ATR is the same usual travel on every coin. A wider stop is hit less often, and costs a smaller size (Lesson 24).',
+    },
+    {
+      title: 'Math: stop, distance, size',
+      art: 'atrStopSum',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Made-up SunCoin at 100.00. Its ATR is 4.36 (from an old ATR of 4.00 and a true range of 9.00 today: (4.00 × 13 + 9.00) ÷ 14). You accept losing 20.00 and put the stop 2 × ATR below the entry.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Stop distance', sum: '2 × 4.36 = 8.72' },
+          { label: 'Stop price', sum: '100.00 − 8.72 = 91.28' },
+          { label: 'Coins to buy', sum: '20.00 ÷ 8.72 ≈ 2.29' },
+          { label: 'Cost of the buy', sum: '2.29 × 100.00 = 229.00' },
+          { label: 'Check the loss', sum: '2.29 × 8.72 ≈ 20' },
+        ],
+        answer:
+          'Buy about **2.29 coins**, for about 229.00. If the stop is hit the loss is about 20 plus fees, and a late fill can make it larger (Lesson 21).',
+      },
+    },
+    {
+      title: 'Which stop costs what?',
+      quiz: {
+        question:
+          'Same SunCoin, ATR 4.36, same 20.00 you accept losing. You compare a stop 1 × ATR away with one 3 × ATR away. Which is true?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        options: [
+          'The 3 × stop is hit less often and buys a third as many coins',
+          'The 3 × stop is safer, so the same size is fine',
+          'The 1 × stop loses more than 20.00 when it is hit',
+          'The multiple does not change the size',
+        ],
+        correct: 0,
+        explain:
+          'The 1 × stop is 4.36 away: 20.00 ÷ 4.36 ≈ 4.59 coins. The 3 × stop is 13.08 away: 20.00 ÷ 13.08 ≈ 1.53 coins, a third as many. In our count the 3 × stop was reached on 6.0% of days against 44.4%. Keep the old size on the wider stop and a hit would cost three times 20.00 (Lesson 17: the stop sets the size).',
+      },
+    },
+    {
+      title: 'A day that beat the stop',
+      chart: BTC_ATR_STOP_2026,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Picked afterwards (Lesson 15). Bitcoin closed at 58,934.20 on 2 December 2026, ATR 2,765.59. A stop 2 × ATR below sits at about 53,403. On 3 December the low was 50,848.00: reached. A stop 3 × ATR below, about 50,637, survived that day, but not 4 December (low 41,858.00). No distance is safe on every day. Size keeps the loss small, and a fill can land below the stop (Lesson 21). No cause is given for the fall.',
+    },
+    {
+      title: 'A target the same distance up',
+      art: 'countBarsTarget',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Does a distance alone give an edge? From each close we set a target 2 × ATR above and a stop 2 × ATR below, and watched five days. The target was touched on 16.6% of days, the stop on 15.7%. At 1 ×: 43.4% against 44.4%. Up and down were about equally likely in our count. A distance is a measure, not an edge: reward against risk (Lesson 22) still decides whether a plan is worth taking.',
+    },
+    {
+      title: 'Put the steps in order',
+      quiz: {
+        format: 'order',
+        question: 'Put the steps of an ATR stop in order.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'stand' },
+        steps: [
+          'Write the trade’s idea down as a plan (Lesson 28)',
+          'Read the ATR',
+          'Pick a multiple and find the stop price',
+          'Compare the target’s distance with the stop’s (Lesson 22); if it is too small, stop here',
+          'For a trade you keep, divide the loss you accept by the stop distance (Lesson 17)',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The plan comes first, because the stop serves it. The ATR gives the usual swing, and the multiple turns it into a stop price. Next you check the trade is worth taking: the target against the stop (Lesson 22); a trade that fails the check ends here. The size comes last, from the loss you accept and the stop distance (Lesson 17), and only for a trade you keep.',
+      },
+    },
+    {
+      title: 'The size of swings carries on',
+      chart: BTC_ATR_AFTER_2026,
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'We sorted days by ATR as a share of the close and looked 10 days on. Bitcoin’s top fifth (the highest 20%): ATR 5.89%, then a daily range of 5.04%. Its bottom fifth: 2.50%, then 2.87%. All days: a range of 3.94%. Solana: 8.69% after its top fifth, 5.37% after its bottom. LINK: 8.71% and 5.42%. Width tends to last, then drifts back toward usual (Lesson 59). Direction is not in it, so re-measure (Lesson 24).',
+    },
+    {
+      title: 'Pick three: what ATR can do',
+      quiz: {
+        format: 'pick',
+        question: 'What can ATR do for you? Pick three.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'stand' },
+        tiles: [
+          { label: 'Show how far a day usually travels', icon: 'eye', right: true },
+          { label: 'Help set a stop past the usual noise', icon: 'pin', right: true },
+          { label: 'Compare coins by share of price', icon: 'pie', right: true },
+          { label: 'Say which way price will go', icon: 'lightning', right: false },
+          { label: 'Make sure a stop is never hit', icon: 'safe', right: false },
+          { label: 'Decide when to buy', icon: 'calendar', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'ATR measures how far a day usually travels, so it can place a stop past the usual noise and compare coins by share of price. It says nothing about direction. No stop distance is safe on every day (3 and 4 December), and when to buy is a plan question (Lesson 28), not a distance.',
+      },
+    },
+  ],
+  // Your call, after the last card: the ATR climbed after a wild week
+  moment: {
+    context:
+      'Zoe plans to buy SunCoin at 100.00 with a stop 2 × ATR below, and to lose at most 20.00 (Lesson 17). A week ago the ATR was 4.00: stop at 92.00, size 20.00 ÷ 8.00 = 2.5 coins. After a wild week the ATR reads 6.00, so 2 × ATR is 12.00. She wants to keep 2.5 coins and just move the stop to 88.00.',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Keep the old stop at 92.00 and the old size',
+      'Move the stop to 88.00 and cut the size to about 1.67 coins, or wait for swings to calm down',
+      'Keep 2.5 coins and move the stop to 88.00, because the plan is the same',
+    ],
+    correct: 1,
+    explain:
+      'A wider stop on the same size risks more: 2.5 coins × 12.00 = 30.00, not 20.00. The old stop at 92.00 now sits inside the new usual swing (Lesson 24). So the stop widens and the size shrinks: 20.00 ÷ 12.00 ≈ 1.67 coins. Waiting is also a plan. Neither choice promises the trade works: they only keep the loss you accepted.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of a coin you follow. Is a stop of 3% the same distance on it as on a calmer coin? What would you use to compare them?',
+  canDo: [
+    { text: 'find the true range of a day from its three distances' },
+    { text: 'say what ATR is, in price units and as a share of the price' },
+    { text: 'turn an ATR and a loss you accept into a stop price and a size' },
+    { text: 'say why a stop two ATRs away can still be reached' },
+    { text: 'say why ATR never tells you which way price will go' },
+  ],
+  recap: {
+    title: 'How far a day usually travels',
+    points: [
+      {
+        text: 'True range is the biggest of three distances, and on Bybit’s daily candles it equals the plain range.',
+      },
+      {
+        text: 'ATR is the 14-day smoothed average of true range, in price units or as a share of the price.',
+      },
+      {
+        text: 'A stop set in ATRs was hit about as often on three coins, where a flat 3% was not, and a wider stop means a smaller size.',
+      },
+      { text: 'ATR says how far, never which way.' },
+    ],
+    highlight: {
+      text: 'You can now read an ATR as the usual size of a day, turn it into a stop and a size, and say why it never tells you the direction. Next up: the checkpoint, “Checkpoint: how wide are the swings?”.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -16711,6 +17726,9 @@ export const LESSONS: readonly Lesson[] = [
   lessonMomentumRsi,
   lessonMacd,
   lessonSpeedTogether,
+  lessonBollingerBands,
+  lessonSqueeze,
+  lessonAtr,
 ];
 
 export function getLesson(id: LessonId): Lesson {

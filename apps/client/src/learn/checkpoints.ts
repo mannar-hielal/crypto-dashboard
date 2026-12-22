@@ -27,6 +27,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch14',
   'checkpoint-ch15',
   'checkpoint-ch16',
+  'checkpoint-ch17',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -2186,6 +2187,141 @@ const checkpointCh16: Checkpoint = {
   ],
 };
 
+// Chapter 17's checkpoint (owner 2026-12-22, note 230 of the topic notes, fact checked against the
+// built Lessons 58 to 60): ten multiple-choice questions; pass at eight, as the others. Each question
+// stands alone, with made-up numbers (none repeats a lesson's sums).
+const checkpointCh17: Checkpoint = {
+  id: 'checkpoint-ch17',
+  title: 'Checkpoint: how wide are the swings?',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question: 'In the usual Bollinger Bands setting, what is the middle line?',
+      options: [
+        'The highest price of the last 20 days',
+        'The close of the latest candle',
+        'The simple average of the last 20 closes',
+        'The lowest price of the last 20 days',
+      ],
+      correct: 2,
+      explain:
+        'The middle line is the 20-day simple average of closes, the same line as the app’s SMA at Length 20. The outer lines sit two usual gaps above and below it. Bollinger Bands themselves are not in the app.',
+      taughtIn: { kind: 'lesson', id: 'lesson-bollinger-bands' },
+    },
+    {
+      question:
+        'SunCoin is made up. Four closes are 47, 53, 47 and 53, and they average 50. Worked as in the lesson, what is the usual gap?',
+      options: ['3', '9', '36', '50'],
+      correct: 0,
+      explain:
+        'Each close is 3 from 50. Square it: 9, and four of them add to 36. Divide by 4: 9. Square root: 3. 9 stops one step short, 36 is the sum of squares, and 50 is only the average.',
+      taughtIn: { kind: 'lesson', id: 'lesson-bollinger-bands' },
+    },
+    {
+      question: 'A coin closes above its upper Bollinger line. Which reading is fairest?',
+      options: [
+        'A sell signal, since price must fall back to the middle line',
+        'A buy signal, since strong moves never fade',
+        'The lines are broken and no longer work',
+        'Far above its average; it may carry on or turn back',
+      ],
+      correct: 3,
+      explain:
+        'A close beyond a line says price is far from its 20-day average. In our count the price was back at the middle within 10 days 44.7% of the time, and Bitcoin rode the top line for five closes in August 2026. It is neither a sell nor a buy on its own: keep your plan and stop.',
+      taughtIn: { kind: 'lesson', id: 'lesson-bollinger-bands' },
+    },
+    {
+      question:
+        'SunCoin is made up. Its bandwidth was 18% a month ago and reads 6% today. What does that say?',
+      options: [
+        'Its price has lost two thirds of its value',
+        'Closes sit closer to their average, so swings were smaller',
+        'The price will rise next',
+        'The lines have stopped working',
+      ],
+      correct: 1,
+      explain:
+        'Bandwidth is the width of the lines as a share of the middle line, so 6% against 18% means the closes stayed much closer to their average: smaller swings lately. It is not a price change and it holds no direction (Lesson 58).',
+      taughtIn: { kind: 'lesson', id: 'lesson-bollinger-bands' },
+    },
+    {
+      question: 'In this course, what is a band squeeze?',
+      options: [
+        'A sign that a rise is coming',
+        'A sign that a fall is coming',
+        'A day of very busy trading',
+        'The narrowest bands in about 125 days',
+      ],
+      correct: 3,
+      explain:
+        'A band squeeze is the bandwidth at its lowest in about 125 days: swings have been small for a long time. The 125 is our line, not a law. It has no direction in it.',
+      taughtIn: { kind: 'lesson', id: 'lesson-squeeze' },
+    },
+    {
+      question:
+        'A coin’s bandwidth has just hit its lowest in 125 days. Which statement is fairest?',
+      options: [
+        'A calm like this usually gave way to wider swings',
+        'It forecasts a rise',
+        'Only after a squeeze did swings widen',
+        'It forecasts a fall',
+      ],
+      correct: 0,
+      explain:
+        'After 35 of 47 squeezes (74.5%) the next 10 days were wider, against 48.5% after any day. But any very calm stretch did the same (341 of 424, 80.4%), so a squeeze is a way to spot a calm, not a special one. Which way it went was close to a coin toss: 26 above first, 19 below.',
+      taughtIn: { kind: 'lesson', id: 'lesson-squeeze' },
+    },
+    {
+      question:
+        'SunCoin is made up. Its upper line is 80. Today its high was 82, but it closed at 79. Your plan counts only a close beyond a band. What does the plan say?',
+      options: [
+        'It counts, since the price went past the line',
+        'It counts twice, since the poke was 2',
+        'Nothing yet: it closed inside the line',
+        'Sell at once, since a poke always turns back',
+      ],
+      correct: 2,
+      explain:
+        'The bands are made from closes, so count a close beyond one, not a wick poking out (Lesson 32). A close of 79 is inside the line of 80. A poke is not a reason to sell either: a plan decides, not a pattern.',
+      taughtIn: { kind: 'lesson', id: 'lesson-squeeze' },
+    },
+    {
+      question:
+        'SunCoin is made up and its market shuts overnight. It closed at 30.00 yesterday. Today its high is 36.00 and its low is 33.00. What is today’s true range?',
+      options: ['3.00', '6.00', '9.00', '33.00'],
+      correct: 1,
+      explain:
+        'True range is the biggest of three distances: 36.00 − 33.00 = 3.00, 36.00 − 30.00 = 6.00 and 30.00 − 33.00 = −3.00, which is below zero and cannot win. So 6.00. 3.00 is the plain range, 9.00 only adds two distances, and 33.00 is a price.',
+      taughtIn: { kind: 'lesson', id: 'lesson-atr' },
+    },
+    {
+      question:
+        'SunCoin is made up and trades at 80.00, with an ATR of 2.50. You put the stop 2 × ATR below the entry and accept losing 30.00. Before fees, how many coins?',
+      options: ['0.375', '2.5', '12', '6'],
+      correct: 3,
+      explain:
+        'The stop distance is 2 × 2.50 = 5.00. The size is the loss you accept divided by that distance: 30.00 ÷ 5.00 = 6 coins (Lesson 17). 12 uses one ATR, 0.375 divides by the price, and 2.5 is the ATR itself.',
+      taughtIn: { kind: 'lesson', id: 'lesson-atr' },
+    },
+    {
+      question:
+        'A coin’s ATR, as a share of its price, climbs from 1.5% to 3% over three days. Which reading is fairest?',
+      options: [
+        'Days travel farther lately; no direction',
+        'The price is about to rise',
+        'The price has doubled',
+        'Tighter stops are now safer',
+      ],
+      correct: 0,
+      explain:
+        'ATR adds up distances, never directions, so a doubling of ATR as a share of price says days travel about twice as far, not that the price moved. A wider usual swing calls for a wider stop and a smaller size (Lesson 60), and no stop is safe on every day.',
+      taughtIn: { kind: 'lesson', id: 'lesson-atr' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -2203,6 +2339,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh14,
   checkpointCh15,
   checkpointCh16,
+  checkpointCh17,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

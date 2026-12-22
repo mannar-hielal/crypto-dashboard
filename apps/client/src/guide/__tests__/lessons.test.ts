@@ -275,7 +275,10 @@ describe('lessons', () => {
           lesson.id === 'lesson-fib-targets' ||
           lesson.id === 'lesson-momentum-rsi' ||
           lesson.id === 'lesson-macd' ||
-          lesson.id === 'lesson-speed-together'
+          lesson.id === 'lesson-speed-together' ||
+          lesson.id === 'lesson-bollinger-bands' ||
+          lesson.id === 'lesson-squeeze' ||
+          lesson.id === 'lesson-atr'
         ) {
           expect([lesson.tour, lesson.tryWidget, lesson.tryIntro]).toEqual([
             undefined,
@@ -419,6 +422,9 @@ describe('lessons', () => {
       ['lesson-momentum-rsi', 55, 'How hard is price pushing?'],
       ['lesson-macd', 56, 'Two averages and the gap between them'],
       ['lesson-speed-together', 57, 'Speed lines in a plan'],
+      ['lesson-bollinger-bands', 58, 'Two lines round the average'],
+      ['lesson-squeeze', 59, 'After the calm'],
+      ['lesson-atr', 60, 'How far a day usually travels'],
     ]);
   });
 
@@ -598,6 +604,11 @@ describe('lessons', () => {
       'Math: fast minus slow',
       'Math: the 12 May gap',
       'Math: the size does not change',
+      'Math: one usual gap',
+      'Math: the lines on 15 August',
+      'Math: how wide was the first wide day?',
+      'Math: one day moves the line',
+      'Math: stop, distance, size',
     ]);
   });
 
@@ -4380,6 +4391,545 @@ describe('lessons', () => {
     expect(l.recap?.highlight?.text).toMatch(
       /Next up: the checkpoint, “Checkpoint: how fast is price moving\?”/
     );
+  });
+
+  it('should keep Lesson 58’s sums, scenes, counts and callbacks true to the data and to the built lessons (2026-12-22)', () => {
+    const l = getLesson('lesson-bollinger-bands');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    const days = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / 86_400_000 + 1;
+    // The made-up sums: 96, 104, 96, 104 round 100 give a usual gap of 4; A and B; 80 plus two gaps of 3
+    const closes = [96, 104, 96, 104];
+    const mean = closes.reduce((a, b) => a + b, 0) / 4;
+    const squares = closes.map((c) => (c - mean) ** 2);
+    expect([
+      closes.reduce((a, b) => a + b, 0),
+      mean,
+      squares[0],
+      squares.reduce((a, b) => a + b, 0),
+    ]).toEqual([400, 100, 16, 64]);
+    expect([Math.sqrt(64 / 4), 2 * Math.sqrt(64 / 4)]).toEqual([4, 8]);
+    expect([80 + 2 * 3, 80 + 3, 80 + 3 * 3, 80 - 2 * 3]).toEqual([86, 83, 89, 74]);
+    const gap = (xs: number[]) => {
+      const m = xs.reduce((a, b) => a + b, 0) / xs.length;
+      return Math.sqrt(xs.reduce((a, x) => a + (x - m) ** 2, 0) / xs.length);
+    };
+    expect([gap([99, 101, 99, 101]), gap([90, 110, 90, 110])]).toEqual([1, 10]);
+    const small = card('Math: one usual gap').math!;
+    expect(small.steps.map((x) => x.sum)).toEqual([
+      '400 ÷ 4 = 100',
+      '104 − 100 = 4',
+      '4 × 4 = 16',
+      '16 + 16 + 16 + 16 = 64',
+      '64 ÷ 4 = 16',
+      '4 × 4 = 16, so 4',
+    ]);
+    expect(small.answer).toMatch(/usual gap is \*\*4\*\*.*Two usual gaps are 8.*never below/);
+    // The real sum, 15 August 2026, to the nearest coin (the closes are in lessonChartData.test.ts)
+    expect([
+      r(1_277_764.5 / 20, 3),
+      r(2 * 671.63),
+      63_888 + 1_343,
+      63_888 - 1_343,
+      65_231 - 62_545,
+      r(2_686 / 63_888, 3),
+    ]).toEqual(['63888.225', '1343.26', 65_231, 62_545, 2_686, '0.042']);
+    const real = card('Math: the lines on 15 August').math!;
+    expect(real.steps.map((x) => x.sum)).toEqual([
+      '1,277,764.50 ÷ 20 ≈ 63,888',
+      '2 × 671.63 ≈ 1,343',
+      '63,888 + 1,343 = 65,231',
+      '63,888 − 1,343 = 62,545',
+      '65,231 − 62,545 = 2,686',
+      '2,686 ÷ 63,888 ≈ 0.042',
+    ]);
+    expect(real.answer).toMatch(/4\.2%.*narrowest of the last 125 days/);
+    for (const m of [small, real]) {
+      for (const step of m.steps) {
+        expect(step.label.length).toBeLessThanOrEqual(24);
+        expect(step.sum).toMatch(/^[^=≈]+ [−+×÷] [^=≈]+ [=≈] [^=≈]+$/);
+      }
+    }
+    // Our counts, rounded as the cards say them
+    expect([1739 / 1976, 1620 / 1868, 1658 / 1897, 5017 / 5741].map((x) => r(x * 100, 1))).toEqual([
+      '88.0',
+      '86.7',
+      '87.4',
+      '87.4',
+    ]);
+    expect(card('Not a fence').text).toMatch(
+      /5,017 of 5,741 days: 87\.4% \(Bitcoin 88\.0, Solana 86\.7, LINK 87\.4\).*about 95%.*one close in eight/
+    );
+    expect(
+      [59 / 132, 82 / 132, 63 / 132, 2757 / 5687, 41 / 121, 65 / 121].map((x) => r(x * 100, 1))
+    ).toEqual(['44.7', '62.1', '47.7', '48.5', '33.9', '53.7']);
+    expect(card('A touch is not a bounce').text).toMatch(
+      /132 above, 121 below.*44\.7%.*33\.9%.*62\.1%.*47\.7%, against 48\.5%/
+    );
+    // The walk: five closes over the top line, 19 to 23 August, +12.1%; the widths; the RSI overlap
+    expect(days('2026-08-19', '2026-08-23')).toBe(5);
+    expect(days('2026-08-19', '2026-08-29')).toBe(11);
+    expect([r(((77_733.2 - 69_338.4) / 69_338.4) * 100, 1), r((165 / 412) * 100, 0)]).toEqual([
+      '12.1',
+      '40',
+    ]);
+    expect(card('Riding the band').text).toMatch(
+      /19 to 23 August 2026.*12\.1%.*69,338\.40 to 77,733\.20.*Lesson 55.*over 70 for 11 days/
+    );
+    expect(card('The lines open with the move').text).toMatch(
+      /4\.66%.*8\.68%.*39\.85%.*412.*165 \(40%\)/
+    );
+    // Scenes: bars by date arithmetic, the lines asked for, spot, the drawn fallback, no freeze
+    const quiet = card('Three lines round the average').chart!;
+    expect([quiet.bands, quiet.category, quiet.fallback, quiet.end, quiet.bars]).toEqual([
+      { length: 20, mult: 2 },
+      'spot',
+      'bandLines',
+      '2026-08-15',
+      days('2026-07-05', '2026-08-15'),
+    ]);
+    const pair = card('Same coin, two months').chart!;
+    expect([pair.end, pair.bars, pair.beside?.end, pair.beside?.bars, pair.beside?.beside]).toEqual(
+      ['2026-08-15', 42, '2026-12-15', days('2026-11-24', '2026-12-15'), undefined]
+    );
+    expect(card('Wide or narrow').chart).toEqual(pair);
+    expect(pair.markers.map((m) => m.text)).toEqual(['4.2%']);
+    expect(pair.beside?.markers.map((m) => m.text)).toEqual(['49.2%']);
+    const walk = card('Riding the band').chart!;
+    expect([walk.end, walk.bars, walk.freezeAt, walk.bands]).toEqual([
+      '2026-08-30',
+      days('2026-07-12', '2026-08-30'),
+      undefined,
+      { length: 20, mult: 2 },
+    ]);
+    expect(walk.markers.map((m) => m.date)).toEqual(['2026-08-19', '2026-08-23']);
+    expect(card('The lines open with the move').chart).toEqual(walk);
+    // The 15 December bandwidth is far wider than the 15 August one, as the hook says
+    expect(card('Same coin, two months').text).toMatch(
+      /4\.2% of the middle line.*49\.2%.*Lesson 15/
+    );
+    // Right answers: second, third, first; a pick of three; a match of four; the Your call second
+    expect(card('Which coin has the larger usual gap?').quiz!.correct).toBe(1);
+    expect(card('Where is the upper line?').quiz!.correct).toBe(2);
+    expect(card('Where is the upper line?').quiz!.options[2]).toBe('86');
+    expect(card('What do narrow lines say?').quiz!.correct).toBe(0);
+    expect(card('Match: line to meaning').quiz!.pairs).toHaveLength(4);
+    expect(
+      card('Pick three: what a close beyond a line can show').quiz!.tiles!.filter((t) => t.right)
+    ).toHaveLength(3);
+    expect(l.moment.correct).toBe(1);
+    expect(l.moment.options).toHaveLength(3);
+    expect(l.momentAfter).toBeUndefined();
+    // One analogy, Pulin's dog on a lead, that says where it stops matching
+    expect(l.cards.filter((c) => c.analogy).map((c) => [c.title, c.analogy!.who])).toEqual([
+      ['Three lines round the average', 'tick'],
+    ]);
+    expect(card('Three lines round the average').analogy!.text).toMatch(
+      /^Think of it as a dog on a long lead.*Where it stops matching/
+    );
+    // Terms, one a card; the four new ones, each once
+    expect(l.cards.flatMap((c) => termIds(c.text ?? ''))).toEqual([
+      'standard-deviation',
+      'bollinger-bands',
+      'bandwidth',
+      'band-walk',
+    ]);
+    // Bollinger Bands are not in the app, said plainly, and no practice is offered (its tour is pending)
+    expect(card('Three lines round the average').text).toMatch(
+      /not in the app; its SMA at Length 20 is the middle line/
+    );
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect([l.tour, l.tryWidget, l.tryIntro]).toEqual([undefined, undefined, undefined]);
+    // No forecast wording, no worried mood, no hype, no chapter numbers, no names from other lessons' ground
+    const all = JSON.stringify(l);
+    expect(all).not.toMatch(/worried/);
+    expect(all).not.toMatch(/(?<![\d.])\d{3,}%/);
+    expect(all).not.toMatch(/guaranteed/i);
+    expect(all).not.toMatch(/[Cc]hapter \d/);
+    expect(all).not.toMatch(/divergence|confluence|breakout/i);
+    // Built text of the lessons it names backs each callback
+    const built = (id: Parameters<typeof getLesson>[0]) => JSON.stringify(getLesson(id));
+    expect(built('lesson-volatility-sizing')).toMatch(
+      /last 14 daily ranges and divide by 14.*usual swing, not a limit/
+    );
+    expect(built('lesson-indicators')).toMatch(
+      /add the last 20 closes and divide by 20.*Length 20/
+    );
+    expect(built('lesson-early-late')).toMatch(/every line runs late/);
+    expect(built('lesson-price-volume')).toMatch(/one opinion said three times/);
+    expect(built('lesson-momentum-rsi')).toMatch(/over 70 for 11 days in a row/);
+    expect(built('lesson-hype-trap')).toMatch(/hindsight/);
+    expect(built('lesson-position-size')).toMatch(/stop/);
+    expect(built('lesson-trade-plan')).toMatch(/plan/);
+    expect(l.moment.explain).toMatch(/44\.7%.*62\.1%.*19 to 23 August.*Lessons 17 and 28/);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 59, “After the calm”/);
+    expect(l.stepBase).toBe(60);
+    expect(LESSON_FIRST_STEPS['lesson-bollinger-bands']).toBe(61);
+  });
+
+  it('should keep Lesson 59’s sums, scenes, counts and callbacks true to the data and to the built lessons (2026-12-22)', () => {
+    const l = getLesson('lesson-squeeze');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    const days = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / 86_400_000 + 1;
+    // The math: the 19 August range against the 14 ranges of 5 to 18 August (all from the candles)
+    const ranges = [
+      1_152.7, 831.9, 1_253.5, 369.7, 771.9, 1_582.8, 1_268.9, 1_191.7, 1_170.1, 1_086.8, 270.1,
+      673.5, 1_882.9, 1_027.6,
+    ];
+    const sum = ranges.reduce((a, b) => a + b, 0);
+    expect(ranges).toHaveLength(14);
+    expect([r(70_059.3 - 64_164.0), r(sum), r(sum / 14), r(5_895.3 / (sum / 14))]).toEqual([
+      '5895.30',
+      '14534.10',
+      '1038.15',
+      '5.68',
+    ]);
+    const math = card('Math: how wide was the first wide day?').math!;
+    expect(math.steps.map((x) => x.sum)).toEqual([
+      '70,059.30 − 64,164.00 = 5,895.30',
+      '1,152.70 + 831.90 + … + 1,027.60 = 14,534.10',
+      '14,534.10 ÷ 14 = 1,038.15',
+      '5,895.30 ÷ 1,038.15 = 5.68',
+    ]);
+    for (const step of math.steps) {
+      expect(step.label.length).toBeLessThanOrEqual(24);
+      expect(step.sum).toMatch(/^[^=≈]+ [−+×÷] [^=≈]+ [=≈] [^=≈]+$/);
+    }
+    expect(math.answer).toMatch(/5\.7 times.*14 days before it/);
+    // The list of the 14 ranges sits with the chart, for the learner who adds them
+    const fmt = (x: number) => x.toLocaleString('en-US', { minimumFractionDigits: 2 });
+    expect(card('Math: how wide was the first wide day?').chart!.label).toContain(
+      `${ranges.slice(0, 13).map(fmt).join(', ')} and ${fmt(ranges[13])}`
+    );
+    // The hook: 45 closes between two prices, a spread of 6.8%
+    expect(days('2026-07-05', '2026-08-18')).toBe(45);
+    expect(r(((66_556.3 - 62_290.3) / 62_290.3) * 100, 1)).toBe('6.8');
+    // Moves: +12.8% from 19 to 29 August; 2025's -1.7%, +9.6% and -8.6%; 2023's -6.1%
+    expect([
+      r(((78_235.8 - 69_338.4) / 69_338.4) * 100, 1),
+      r(((89_931.67 - 91_514.37) / 91_514.37) * 100, 1),
+      r(((94_287.51 - 86_061.73) / 86_061.73) * 100, 1),
+      r(((86_211.35 - 94_287.51) / 94_287.51) * 100, 1),
+      r(((26_343.37 - 28_064.09) / 28_064.09) * 100, 1),
+    ]).toEqual(['12.8', '-1.7', '9.6', '-8.6', '-6.1']);
+    // Our counts, rounded as the cards say them
+    expect(
+      [35 / 47, 2_615 / 5_390, 341 / 424, 23 / 47, 16 / 45, 30 / 45, 127 / 253].map((x) =>
+        r(x * 100, 1)
+      )
+    ).toEqual(['74.5', '48.5', '80.4', '48.9', '35.6', '66.7', '50.2']);
+    expect([26 + 19 + 2, 26 + 19, 45 - 30]).toEqual([47, 45, 15]);
+    expect(card('We counted: calm, then wider').text).toMatch(
+      /47 band squeezes.*35 \(74\.5%\).*Any day: 48\.5%.*341 of 424 \(80\.4%\).*a way to spot a calm, not a special one.*not 47 separate tests/
+    );
+    expect(card('Which way? Two squeezes, two exits').text).toMatch(
+      /69,338\.40.*12\.8% higher.*91,514\.37.*1\.7% lower.*9\.6% jump day.*8\.6% drop.*within 20 days: 26 times above first, 19 below/
+    );
+    expect(card('Up or down?').quiz!.explain).toMatch(
+      /26 went above first and 19 below.*23 of 47 \(48\.9%\).*\(48\.5%\)/
+    );
+    expect(card('A close, not a poke').text).toMatch(
+      /30 of 45 \(66\.7%\).*127 of 253 \(50\.2%\).*16 of 45 \(36%\) had closed back inside.*overlap/
+    );
+    // The widths: 18 and 19 August, 24 August; bands that open with the move, not after it
+    expect(card('The bands open with the move').text).toMatch(
+      /4\.66%.*8\.68%.*the day of the jump.*33\.88%.*do not open before the move, only with it.*Lesson 50.*Lesson 37/
+    );
+    expect(JSON.stringify(l)).not.toMatch(/open after the move|open after it/);
+    // Scenes: bars by date arithmetic, spot, bands where the lines are drawn, a drawn fallback each, the freezes
+    const hook = card('More than six weeks of nothing').chart!;
+    expect([hook.end, hook.bars, hook.freezeAt, hook.bands, hook.category]).toEqual([
+      '2026-08-30',
+      days('2026-07-05', '2026-08-30'),
+      '2026-08-18',
+      undefined,
+      'spot',
+    ]);
+    const bands = card('The narrowest bands in 125 days').chart!;
+    expect([bands.bands, bands.freezeAt, bands.fallback]).toEqual([
+      { length: 20, mult: 2 },
+      '2026-08-18',
+      'bandLines',
+    ]);
+    expect(bands.markers.map((m) => m.text)).toEqual(['12.6%', '4.21%']);
+    const range = card('Math: how wide was the first wide day?').chart!;
+    expect([range.freezeAt, range.bands, range.markers.map((m) => m.text)]).toEqual([
+      '2026-08-19',
+      undefined,
+      ['Range 5,895.30'],
+    ]);
+    const pair = card('Which way? Two squeezes, two exits').chart!;
+    expect([pair.end, pair.bars, pair.beside?.end, pair.beside?.bars]).toEqual([
+      '2026-08-30',
+      days('2026-07-05', '2026-08-30'),
+      '2025-03-06',
+      days('2025-02-08', '2025-03-06'),
+    ]);
+    expect([pair.bands, pair.beside?.bands, pair.fallback]).toEqual([
+      { length: 20, mult: 2 },
+      { length: 20, mult: 2 },
+      'squeezeExits',
+    ]);
+    // Arrows only: each chart is half as wide as the card, so price labels overlapped (numbers are in the card)
+    expect(pair.markers.map((m) => [m.date, m.text])).toEqual([['2026-08-19', '']]);
+    expect(pair.beside?.markers.map((m) => [m.date, m.text])).toEqual([['2025-02-24', '']]);
+    const open = card('The bands open with the move').chart!;
+    expect([open.end, open.bars, open.freezeAt, open.bands]).toEqual([
+      '2026-08-30',
+      days('2026-07-12', '2026-08-30'),
+      undefined,
+      { length: 20, mult: 2 },
+    ]);
+    expect(open.markers.map((m) => m.text)).toEqual(['4.66%', '8.68%', '39.85%']);
+    const alarm = card('Real move or false alarm?').quiz!.chart!;
+    expect([alarm.end, alarm.bars, alarm.freezeAt, alarm.bands]).toEqual([
+      '2023-06-10',
+      days('2023-05-08', '2023-06-10'),
+      '2023-05-29',
+      { length: 20, mult: 2 },
+    ]);
+    expect(alarm.markers.map((m) => m.text)).toEqual([
+      'Narrowest 5.25%',
+      'Close 28,064.09',
+      'Close 27,737.11',
+    ]);
+    // Right answers: second, third, first; an order of four; a pick of three; the Your call first
+    expect(card('What does a squeeze tell you?').quiz!.correct).toBe(1);
+    expect(card('Up or down?').quiz!.correct).toBe(2);
+    expect(card('Real move or false alarm?').quiz!.correct).toBe(0);
+    expect(card('Real move or false alarm?').quiz!.explain).toMatch(
+      /two closes beyond the band in a row.*6\.1% by 7 June.*26,343\.37.*hindsight.*Lesson 15.*30 of our 45/
+    );
+    expect(card('Put the reading in order').quiz!.steps).toHaveLength(4);
+    expect(
+      card('Pick three: what a squeeze can tell you').quiz!.tiles!.filter((t) => t.right)
+    ).toHaveLength(3);
+    expect(l.moment.correct).toBe(0);
+    expect(l.moment.options).toHaveLength(3);
+    expect(l.momentAfter).toBeUndefined();
+    expect(l.moment.explain).toMatch(/35 of 47.*26 times and below 19.*Lesson 17/);
+    // The three multiple choices are never in a row
+    const kinds = l.cards.map((c) => (c.quiz && !c.quiz.format ? 'mc' : '-'));
+    expect(kinds.join('').includes('mcmc')).toBe(false);
+    // One analogy, Berwyn's quiet classroom, that says where it stops matching
+    expect(l.cards.filter((c) => c.analogy).map((c) => [c.title, c.analogy!.who])).toEqual([
+      ['The narrowest bands in 125 days', 'tock'],
+    ]);
+    expect(card('The narrowest bands in 125 days').analogy!.text).toMatch(
+      /^Think of it as a long quiet in a classroom.*may speak.*Where it stops matching/
+    );
+    // Terms: the two on card 3 and the average range, each reused one defined elsewhere, the new one once
+    expect(l.cards.flatMap((c) => termIds(c.text ?? ''))).toEqual([
+      'bandwidth',
+      'band-squeeze',
+      'average-range',
+    ]);
+    expect(card('The narrowest bands in 125 days').text).toMatch(
+      /\(from Lesson 58\).*The app has no Bollinger Bands; this chart draws them/
+    );
+    // No practice is possible, and no forecast wording, worried mood, hype or chapter numbers
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect([l.tour, l.tryWidget, l.tryIntro]).toEqual([undefined, undefined, undefined]);
+    const all = JSON.stringify(l);
+    expect(all).not.toMatch(/worried/);
+    expect(all).not.toMatch(/(?<![\d.])\d{3,}%/);
+    expect(all).not.toMatch(/guaranteed/i);
+    expect(all).not.toMatch(/[Cc]hapter \d/);
+    expect(all).not.toMatch(/\bentry\b|\btrigger\b|divergence|confluence/i);
+    // Built text of the lessons it names backs each callback
+    const built = (id: Parameters<typeof getLesson>[0]) => JSON.stringify(getLesson(id));
+    expect(built('lesson-bollinger-bands')).toMatch(
+      /Divide the width by the middle line and you get the \[\[bandwidth\|bandwidth\]\]/
+    );
+    expect(built('lesson-bollinger-bands')).toMatch(/narrowest of the last 125 days/);
+    expect(built('lesson-bollinger-bands')).toMatch(/not in the app/);
+    expect(built('lesson-bollinger-bands')).toMatch(/Next up: Lesson 59, “After the calm”/);
+    expect(built('lesson-swings-trends')).toMatch(/sideways/);
+    expect(getLesson('lesson-swings-trends').number).toBe(31);
+    expect(built('lesson-hype-trap')).toMatch(/hindsight/);
+    expect(built('lesson-volatility-sizing')).toMatch(/average range.*usual swing, not a limit/);
+    expect(built('lesson-trade-plan')).toMatch(/stop is the price where the idea has failed/);
+    expect(built('lesson-read-chart')).toMatch(/a wick is not a close/i);
+    expect(built('lesson-read-chart')).toMatch(/just under the last swing low/);
+    expect(built('lesson-floors-ceilings')).toMatch(/floor/);
+    expect(built('lesson-breakouts')).toMatch(
+      /breakout\|breakout\]\] is a close beyond the zone.*false breakout/
+    );
+    expect(built('lesson-early-late')).toMatch(/every line runs late/);
+    expect(built('lesson-position-size')).toMatch(/stop/);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 60, “How far a day usually travels”/);
+    expect(l.canDo).toHaveLength(5);
+    expect(l.stepBase).toBe(60);
+    expect(LESSON_FIRST_STEPS['lesson-squeeze']).toBe(61);
+  });
+
+  it('should keep Lesson 60’s sums, scenes, counts and callbacks true to the data and to the built lessons (2026-12-22)', () => {
+    const l = getLesson('lesson-atr');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const r = (n: number, d = 2) => n.toFixed(d);
+    const days = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / 86_400_000 + 1;
+    // Card 4: the three distances of a SunCoin that jumped over yesterday's close
+    expect([47 - 43, 47 - 40, 40 - 43]).toEqual([4, 7, -3]);
+    expect(card('Which distance is biggest?').quiz!.correct).toBe(1);
+    // Card 6: one wild day moves the ATR (every figure from the candles)
+    const math = card('Math: one day moves the line').math!;
+    expect(math.steps.map((x) => x.sum)).toEqual([
+      '2,765.59 × 13 = 35,952.67',
+      '35,952.67 + 8,800.40 = 44,753.07',
+      '44,753.07 ÷ 14 = 3,196.65',
+    ]);
+    expect([
+      r(59_648.4 - 50_848.0),
+      r(2_765.59 * 13),
+      r(35_952.67 + 8_800.4),
+      r(44_753.07 / 14),
+    ]).toEqual(['8800.40', '35952.67', '44753.07', '3196.65']);
+    expect(r(((3_196.65 - 2_765.59) / 2_765.59) * 100, 0)).toBe('16');
+    expect(math.answer).toMatch(/2,765\.59 to \*\*3,196\.65\*\*, about 16%.*3,811\.08/);
+    // Card 10: ATR 4.36 from 4.00 and a 9.00 day, a stop 2 ATRs under 100.00, the size for a loss of 20.00
+    const sum = card('Math: stop, distance, size').math!;
+    expect(r((4 * 13 + 9) / 14)).toBe('4.36');
+    expect([r(2 * 4.36), r(100 - 8.72), r(20 / 8.72), r(2.29 * 100), r(2.29 * 8.72)]).toEqual([
+      '8.72',
+      '91.28',
+      '2.29',
+      '229.00',
+      '19.97',
+    ]);
+    expect(sum.steps.map((x) => x.sum)).toEqual([
+      '2 × 4.36 = 8.72',
+      '100.00 − 8.72 = 91.28',
+      '20.00 ÷ 8.72 ≈ 2.29',
+      '2.29 × 100.00 = 229.00',
+      '2.29 × 8.72 ≈ 20',
+    ]);
+    for (const step of [...math.steps, ...sum.steps]) {
+      expect(step.label.length).toBeLessThanOrEqual(24);
+      expect(step.sum).toMatch(/^[^=≈]+ [−+×÷] [^=≈]+ [=≈] [^=≈]+$/);
+    }
+    expect(sum.steps).toHaveLength(5);
+    expect(card('Math: stop, distance, size').text).toMatch(/\(4\.00 × 13 \+ 9\.00\) ÷ 14/);
+    // Card 11: a third as many coins on the 3 × stop
+    expect([r(20 / 4.36), r(20 / 13.08), r(20 / 13.08 / (20 / 4.36), 3)]).toEqual([
+      '4.59',
+      '1.53',
+      '0.333',
+    ]);
+    expect(card('Which stop costs what?').quiz!.correct).toBe(0);
+    // Card 12: the stops from the 2 December close, to the whole coin, and the lows of 3 and 4 December
+    expect([r(58_934.2 - 2 * 2_765.59, 0), r(58_934.2 - 3 * 2_765.59, 0)]).toEqual([
+      '53403',
+      '50637',
+    ]);
+    const [low3, low4] = [50_848.0, 41_858.0];
+    expect([low3 < 53_403, low3 > 50_637, low4 < 50_637]).toEqual([true, true, true]);
+    expect(card('A day that beat the stop').text).toMatch(
+      /58,934\.20.*2,765\.59.*about 53,403.*50,848\.00: reached.*about 50,637.*41,858\.00.*No distance is safe on every day.*Lesson 21.*No cause is given/
+    );
+    // Cards 7, 9, 13 and 15: our counts, rounded as the cards say them
+    expect(r((2_765.59 / 58_934.2) * 100)).toBe('4.69');
+    expect([3_939.6 / 2_765.59 - 1].map((x) => r(x * 100, 0))).toEqual(['42']);
+    expect(
+      [2_486 / 5_603, 878 / 5_603, 334 / 5_603, 2_434 / 5_603, 928 / 5_603, 1_033 / 1_930].map(
+        (x) => r(x * 100, 1)
+      )
+    ).toEqual(['44.4', '15.7', '6.0', '43.4', '16.6', '53.5']);
+    expect([1_360 / 1_822, 1_379 / 1_851].map((x) => r(x * 100, 0))).toEqual(['75', '75']);
+    expect(1_995 + 1_887 + 1_916).toBe(5_798);
+    expect(card('One stop, three coins').text).toMatch(/54% of days.*Solana and LINK, about 75%/);
+    expect(card('A stop in ATRs').text).toMatch(
+      /44\.4% of days.*2 ×: 15\.7%.*3 ×: 6\.0%.*within two points.*54% from 75%.*Lesson 24/
+    );
+    expect(card('A target the same distance up').text).toMatch(
+      /16\.6% of days, the stop on 15\.7%.*43\.4% against 44\.4%.*about equally likely in our count.*Lesson 22/
+    );
+    expect(card('The size of swings carries on').text).toMatch(
+      /5\.89%, then a daily range of 5\.04%.*2\.50%, then 2\.87%.*3\.94%.*8\.69%.*5\.37%.*8\.71%.*5\.42%.*Lesson 59.*Lesson 24/
+    );
+    expect(card('In coins and in percent').text).toMatch(
+      /4\.69% of that day’s close \(58,934\.20\).*2\.00% of the close.*Solana and LINK also read higher.*not in the app.*hover a candle/
+    );
+    // Scenes: spot, an ATR pane and its drawn fallback, bars by date arithmetic, the stop line, the freeze
+    const scenes = l.cards.flatMap((c) => (c.chart ? [c.chart] : []));
+    expect(scenes.map((s) => [s.end, s.bars, s.freezeAt, s.planLine?.price])).toEqual([
+      ['2026-12-03', days('2026-11-01', '2026-12-03'), undefined, undefined],
+      ['2026-12-06', days('2026-11-01', '2026-12-06'), '2026-12-02', undefined],
+      ['2026-12-06', days('2026-11-01', '2026-12-06'), undefined, 53_403],
+      ['2026-12-06', days('2026-11-01', '2026-12-06'), undefined, undefined],
+    ]);
+    for (const s of scenes) {
+      expect([s.symbol, s.category, s.panes, s.fallback]).toEqual([
+        'BTCUSDT',
+        'spot',
+        [{ kind: 'atr' }],
+        'atrBars',
+      ]);
+      expect(s.label.length).toBeGreaterThan(40);
+    }
+    // Cards: at most 80 words (text and analogy), two terms at most, the right positions, the formats
+    const words = (t: string) =>
+      t
+        .replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1')
+        .trim()
+        .split(/\s+/).length;
+    for (const c of l.cards) {
+      expect(words(`${c.text ?? ''} ${c.analogy?.text ?? ''}`), c.title).toBeLessThanOrEqual(80);
+      expect(termIds(c.text ?? '').length).toBeLessThanOrEqual(2);
+    }
+    expect(l.cards.flatMap((c) => termIds(c.text ?? ''))).toEqual(['true-range', 'atr']);
+    expect(l.cards).toHaveLength(16);
+    expect(card('What does a high ATR say?').quiz!.correct).toBe(2);
+    expect(card('Put the steps in order').quiz!.steps).toHaveLength(5);
+    expect(card('Pick three: what ATR can do').quiz!.tiles!.filter((t) => t.right)).toHaveLength(3);
+    expect(l.moment.correct).toBe(1);
+    expect(l.moment.options).toHaveLength(3);
+    expect(l.momentAfter).toBeUndefined();
+    expect([2.5 * 12, 20 / 12].map((x) => r(x))).toEqual(['30.00', '1.67']);
+    expect(l.moment.explain).toMatch(
+      /2\.5 coins × 12\.00 = 30\.00.*Lesson 24.*20\.00 ÷ 12\.00 ≈ 1\.67/
+    );
+    // No three multiple choices in a row
+    const kinds = l.cards.map((c) => (c.quiz && !c.quiz.format ? 'mc' : '-'));
+    expect(kinds.join('').includes('mcmc')).toBe(false);
+    // One analogy, Pulin's river, that says where it stops matching
+    expect(l.cards.filter((c) => c.analogy).map((c) => [c.title, c.analogy!.who])).toEqual([
+      ['Fourteen days, smoothed', 'tick'],
+    ]);
+    expect(card('Fourteen days, smoothed').analogy!.text).toMatch(
+      /^Think of it as a river’s usual width.*Where it stops matching/
+    );
+    // No practice is possible (ATR is not in the app), and no forecast wording, worried mood, hype or chapter numbers
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect([l.tour, l.tryWidget, l.tryIntro]).toEqual([undefined, undefined, undefined]);
+    const all = JSON.stringify(l);
+    expect(all).not.toMatch(/worried/);
+    expect(all).not.toMatch(/(?<![\d.])\d{3,}%/);
+    expect(all).not.toMatch(/guaranteed/i);
+    expect(all).not.toMatch(/[Cc]hapter \d/);
+    // Built text of the lessons it names backs each callback
+    const built = (id: Parameters<typeof getLesson>[0]) => JSON.stringify(getLesson(id));
+    expect(built('lesson-squeeze')).toMatch(/wider swings|usually gave way to wider swings/);
+    expect(getLesson('lesson-squeeze').number).toBe(59);
+    expect(built('lesson-squeeze')).toMatch(/Next up: Lesson 60, “How far a day usually travels”/);
+    expect(built('lesson-momentum-rsi')).toMatch(/weighs the newest days a little more/);
+    expect(built('lesson-volatility-sizing')).toMatch(/average range.*usual swing, not a limit/);
+    expect(built('lesson-volatility-sizing')).toMatch(/Measure again now and then/);
+    expect(built('lesson-volatility-sizing')).toMatch(
+      /a quick move can fill below your stop \(Lesson 21\)/
+    );
+    expect(built('lesson-trade-plan')).toMatch(/the stop distance \(Lesson 17\)/);
+    expect(built('lesson-order-plan')).toMatch(/risk-reward/);
+    expect(built('lesson-read-candle')).toMatch(
+      /each one opened at exactly the price the last one closed at/
+    );
+    expect(built('lesson-hype-trap')).toMatch(/hindsight/);
+    expect(l.recap?.highlight?.text).toMatch(
+      /Next up: the checkpoint, “Checkpoint: how wide are the swings\?”/
+    );
+    expect(l.canDo).toHaveLength(5);
+    expect(l.stepBase).toBe(60);
+    expect(LESSON_FIRST_STEPS['lesson-atr']).toBe(61);
   });
 
   it('should keep every funnel step id within the server’s pattern, past each earlier version', () => {
