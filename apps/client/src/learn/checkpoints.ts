@@ -31,6 +31,8 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch18',
   'checkpoint-ch19',
   'checkpoint-ch20',
+  'checkpoint-ch21',
+  'checkpoint-ch22',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -2735,6 +2737,277 @@ const checkpointCh20: Checkpoint = {
   ],
 };
 
+// Chapter 21's checkpoint (owner 2026-12-22, note 272 of the topic notes, fact checked against the built
+// Lessons 72 to 75): ten multiple-choice questions; pass at eight, as the others. Each question stands
+// alone, with made-up numbers; the only dated facts are the halving of 20 April 2024 and the closes
+// Lessons 72 and 73 print. No live figure and no price is asked, so nothing goes stale.
+const checkpointCh21: Checkpoint = {
+  id: 'checkpoint-ch21',
+  title: 'Checkpoint: what sits behind the price',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'A page last updated before 20 April 2024 says Bitcoin’s reward is 6.25 coins a block. What is the fair reading?',
+      options: [
+        'It is right: the reward is still 6.25 coins a block today',
+        'It is right, because a page never goes out of date today',
+        'It is out of date: the reward is 3.125 since April 2024',
+        'It is out of date: the reward is 12.5 coins a block now',
+      ],
+      correct: 2,
+      explain:
+        'The halving of 20 April 2024 cut the reward from 6.25 to 3.125, so a page not updated since before it shows the old figure. Pages go out of date, which is why you write the date you read a fact (Lessons 72 and 73). 12.5 was the reward before the 6.25 step, not the one after.',
+      taughtIn: { kind: 'lesson', id: 'lesson-behind-the-price' },
+    },
+    {
+      question: 'Zoe writes a fact about a coin in her journal. Which three things go with it?',
+      options: [
+        'The fact, the date she read it, and where',
+        'The fact, today’s price, and a price target',
+        'The fact, how many people liked it, and a guess',
+        'The fact, a chart pattern, and a rough size',
+      ],
+      correct: 0,
+      explain:
+        'A fact you cannot find again is hard to trust, so it carries the date you read it and where you read it, and a line on what would change your mind. A price target is a prediction, likes are a crowd (Lesson 18), and a pattern and a size belong to the plan (Lessons 17 and 28).',
+      taughtIn: { kind: 'lesson', id: 'lesson-behind-the-price' },
+    },
+    {
+      question:
+        'The halving of 20 April 2024 was known for years. What is the fairest thing to say about it?',
+      options: [
+        'It showed that the price would rise right afterwards',
+        'It showed that the price would fall in the weeks after',
+        'It was certain, so the price had to stay still',
+        'Certain, but it gave no sign of the price’s way',
+      ],
+      correct: 3,
+      explain:
+        'The fact was true and certain, yet after the 19 April close of 63,775 Bitcoin fell to 58,299 by 1 May and rose to 71,437 by 20 May: it did not tell which way the price would go. A date everyone can read may already be in the price (Lesson 29). This is not a prediction either way.',
+      taughtIn: { kind: 'lesson', id: 'lesson-behind-the-price' },
+    },
+    {
+      question:
+        'A coin’s rules made 900 million coins at the start and will never make more. 600 million are out now. What is its max supply?',
+      options: ['600 million', '900 million', '300 million', '1,500 million'],
+      correct: 1,
+      explain:
+        'Max supply is the most that can ever exist. Nothing more will be made, so it is the 900 million made at the start. The 600 million is the circulating supply, the coins out now, and the other 300 million are made but not out yet.',
+      taughtIn: { kind: 'lesson', id: 'lesson-supply-rules' },
+    },
+    {
+      question:
+        'A made-up coin costs 4.00 USDT. 250 million coins are out and 1,000 million can ever exist. What is its market cap?',
+      options: [
+        '1,000 million USDT',
+        '4,000 million USDT',
+        '250 million USDT',
+        '62.5 million USDT',
+      ],
+      correct: 0,
+      explain:
+        'Market cap is the price times the coins out: 4.00 × 250 million = 1,000 million USDT. The 4,000 million is the fully diluted value, 4.00 × 1,000 million, which pretends every coin is out already. 250 million is the coin count, and 62.5 million divides where it should multiply.',
+      taughtIn: { kind: 'lesson', id: 'lesson-supply-rules' },
+    },
+    {
+      question: 'A friend says a coin with a fixed cap can only go up. What does a cap tell you?',
+      options: [
+        'That its price can only rise, since few coins can exist',
+        'That its price has already reached its top',
+        'How many coins can exist, not what buyers pay',
+        'That each coin must be worth more each year',
+      ],
+      correct: 2,
+      explain:
+        'A cap says how many coins can exist, never how much people will pay: Bitcoin’s cap did not change while its price fell about 71% between the 10 November 2021 and 18 June 2022 closes (Lesson 1). A rare coin still needs buyers (Lesson 15). A cap is not a prediction.',
+      taughtIn: { kind: 'lesson', id: 'lesson-supply-rules' },
+    },
+    {
+      question:
+        'A group holds 90 million locked coins, to open in 18 equal monthly pieces. How many coins does each piece open?',
+      options: ['18 million', '72 million', '50 million', '5 million'],
+      correct: 3,
+      explain:
+        'Each piece is the locked total divided by the number of pieces: 90 million ÷ 18 = 5 million. 18 million is the piece count read as coins, 72 million is 90 million less 18 million, and 50 million adds a zero.',
+      taughtIn: { kind: 'lesson', id: 'lesson-token-unlocks' },
+    },
+    {
+      question:
+        '30 million coins open on one day. 150 million coins are out now. What share of the coins out is that piece?',
+      options: ['15%', '20%', '25%', '30%'],
+      correct: 1,
+      explain:
+        'The piece is measured against the coins already out: 30 million ÷ 150 million = 0.2, or 20%. 25% divides by 120 million, which is not a count the lesson uses. The same headline number is a smaller share on a coin with more out. The share says how big the piece is, not what holders will do.',
+      taughtIn: { kind: 'lesson', id: 'lesson-token-unlocks' },
+    },
+    {
+      question:
+        'A coin’s transaction count doubles the week a free reward starts. What is the careful reading?',
+      options: [
+        'Use has truly doubled, and it will stay that way',
+        'The count must be false, so it should be ignored entirely',
+        'A reason to look closer: a reward can push a count',
+        'The price will double as well',
+      ],
+      correct: 2,
+      explain:
+        'A free reward can fill a count with users who leave when it ends, and one program can send thousands of transactions, so a rising count is a reason to look closer, not proof of use. It is not proof of falsehood either, and no count predicts a price.',
+      taughtIn: { kind: 'lesson', id: 'lesson-real-use' },
+    },
+    {
+      question: 'Which line does not belong on a coin’s one-page fact sheet?',
+      options: [
+        'A price target for next month',
+        'What the coin does',
+        'Its supply counts, with a date',
+        'The next unlock’s size and source',
+      ],
+      correct: 0,
+      explain:
+        'A fact sheet records facts, each with its date and source: what the coin does, how many exist, when locked coins open, one usage count, and what would change your mind. It does not rank coins and never says buy, so a price target, which is a prediction, has no place on it.',
+      taughtIn: { kind: 'lesson', id: 'lesson-real-use' },
+    },
+  ],
+};
+
+// Chapter 22's checkpoint (owner 2026-12-22, note 273 of the topic notes, fact checked against the built Lessons 76 to 78):
+// ten multiple-choice questions; pass at eight, as the others. Every figure is a made-up SunCoin sum, so no live
+// number and no date is asked and nothing goes stale. The app has no on-chain feature and no question says it has.
+const checkpointCh22: Checkpoint = {
+  id: 'checkpoint-ch22',
+  title: 'Checkpoint: what the chain shows',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'A friend opens a block explorer on one Bitcoin payment. Which of these can she read there?',
+      options: [
+        'The name of the person behind an address',
+        'Why the sender sent it',
+        'Its amount and its fee',
+        'What the sender will do next',
+      ],
+      correct: 2,
+      explain:
+        'A chain records which coins moved, to which addresses, the amount, the fee (Lesson 8) and the block’s time stamp. It does not record who is behind an address, the reason for a payment, or what the sender does next. An explorer only shows what the chain holds.',
+      taughtIn: { kind: 'lesson', id: 'lesson-public-ledger' },
+    },
+    {
+      question:
+        'A post says 5,000 coins just arrived at an address labelled as an exchange’s. Which reading fits what the chain shows?',
+      options: [
+        'Only that they arrived; why is unknown',
+        'Their owner will sell them within the day',
+        'The price will fall in the days after',
+        'Buyers are queuing up to take them',
+      ],
+      correct: 0,
+      explain:
+        'The chain shows coins reaching a labelled address, nothing more. They may be sold, lent, traded or just moved, and trades inside an exchange never touch the chain (Lesson 12). A sale, a fall and a buyer are all guesses added to the fact.',
+      taughtIn: { kind: 'lesson', id: 'lesson-public-ledger' },
+    },
+    {
+      question:
+        'SunCoin is made up. 350 of its 5,000 coins sit at addresses labelled as an exchange’s. What share of all its coins is that?',
+      options: ['0.7%', '70%', '14.3%', '7%'],
+      correct: 3,
+      explain:
+        '350 ÷ 5,000 = 0.07, and 0.07 × 100 = 7%. 0.7% slips the decimal point, 70% slips it the other way, and 14.3% turns the division round (5,000 ÷ 350). The share alone does not say where the price goes.',
+      taughtIn: { kind: 'lesson', id: 'lesson-public-ledger' },
+    },
+    {
+      question:
+        'SunCoin is made up. Its market cap is 600 and its realized cap is 500. What is its MVRV?',
+      options: ['0.83', '1.2', '100', '0.17'],
+      correct: 1,
+      explain:
+        'MVRV is market cap divided by realized cap: 600 ÷ 500 = 1.2, so on average its coins are worth more than their stickers. 0.83 turns the division round, 100 is the gap between the two, and 0.17 is that gap over the market cap (100 ÷ 600), which is the NUPL.',
+      taughtIn: { kind: 'lesson', id: 'lesson-holder-costs' },
+    },
+    {
+      question: 'What does realized cap add up?',
+      options: [
+        'Each coin at the price when it last moved',
+        'Every coin at today’s price',
+        'Each coin at the price it was first created at',
+        'Only the coins held on exchanges',
+      ],
+      correct: 0,
+      explain:
+        'Realized cap prices each coin at its sticker, the price on the day it last moved, and adds them up. Every coin at today’s price is market cap (Lesson 73). Neither the creation price nor exchange-held coins is what it counts.',
+      taughtIn: { kind: 'lesson', id: 'lesson-holder-costs' },
+    },
+    {
+      question:
+        'SunCoin is made up. Its market cap is 800 and its realized cap is 1,000. What does its NUPL say?',
+      options: [
+        'Above zero: more paper profit than paper loss',
+        'Zero: profit and loss cancel out',
+        'Below zero: more paper loss than profit',
+        'Below zero: every single holder is at a loss',
+      ],
+      correct: 2,
+      explain:
+        'NUPL is (market cap − realized cap) ÷ market cap: (800 − 1,000) ÷ 800 = −0.25. Below zero means more paper loss than paper profit on balance. It is an average for the whole market, so some holders can still be ahead, and it says nothing about what comes next.',
+      taughtIn: { kind: 'lesson', id: 'lesson-holder-costs' },
+    },
+    {
+      question: 'Why does one data firm count coins unmoved for about 155 days as their own group?',
+      options: [
+        'A financial law sets that number of days',
+        'The blockchain locks the coins that long',
+        'Exchanges must report coins at that age',
+        'Past spending showed they rarely move',
+      ],
+      correct: 3,
+      explain:
+        'The firm saw in past spending that coins rarely move after resting that long, so it set a line there. It is the firm’s convention, not a law and not a rule of the chain, and its own measure works on groups of addresses, so the group is a simplification.',
+      taughtIn: { kind: 'lesson', id: 'lesson-holder-costs' },
+    },
+    {
+      question:
+        'SunCoin is made up. Two coins moved today. One last moved at 10.00 and was spent at 11.00; the other last moved at 30.00 and was spent at 27.00. What is the day’s SOPR?',
+      options: ['1.10', '0.95', '0.90', '1.05'],
+      correct: 1,
+      explain:
+        'SOPR divides what the coins were worth when spent by what they were worth when they last moved: (11.00 + 27.00) ÷ (10.00 + 30.00) = 38.00 ÷ 40.00 = 0.95. 1.10 is the first coin alone, 0.90 the second alone, and 1.05 turns the division round. Under 1: spent, on average, for less than their last price.',
+      taughtIn: { kind: 'lesson', id: 'lesson-coin-profit' },
+    },
+    {
+      question: 'What is the best use of a chain reading such as SOPR or MVRV?',
+      options: [
+        'A signal to raise your position size',
+        'A forecast to trade on at once',
+        'One clue, dated, beside your plan',
+        'Proof that the chart is wrong',
+      ],
+      correct: 2,
+      explain:
+        'A reading is one clue: write what it counts, what it cannot show, its date and its source, then set it beside your plan (Lesson 28) and the chart. The made-up counts in these lessons showed small tilts, one of which flipped, so it is not a forecast, not a size signal (Lesson 17) and not proof of anything.',
+      taughtIn: { kind: 'lesson', id: 'lesson-coin-profit' },
+    },
+    {
+      question:
+        'SunCoin is made up. An app holds 500 coins, priced at 20.00. The price falls to 12.00 and nobody leaves. What happens to the app’s value locked, in dollars?',
+      options: [
+        'Falls from 10,000 to 6,000',
+        'Stays at 10,000',
+        'Rises from 10,000 to 16,000',
+        'Falls from 10,000 to 500',
+      ],
+      correct: 0,
+      explain:
+        'Value locked counts dollars: 500 × 20.00 = 10,000 before and 500 × 12.00 = 6,000 after, down 40% with the same coins inside. So a falling value locked does not say whether people left or only the price fell. 500 is the coin count, not the value.',
+      taughtIn: { kind: 'lesson', id: 'lesson-coin-profit' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -2756,6 +3029,8 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh18,
   checkpointCh19,
   checkpointCh20,
+  checkpointCh21,
+  checkpointCh22,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

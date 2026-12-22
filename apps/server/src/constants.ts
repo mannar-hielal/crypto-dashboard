@@ -116,6 +116,13 @@ export const LEARN_ITEM_IDS = [
   'lesson-divergence-places',
   'lesson-confluence',
   'lesson-read-setup',
+  'lesson-behind-the-price',
+  'lesson-supply-rules',
+  'lesson-token-unlocks',
+  'lesson-real-use',
+  'lesson-public-ledger',
+  'lesson-holder-costs',
+  'lesson-coin-profit',
   // A chapter's checkpoint on the learning path: passed, it opens the next chapter
   'checkpoint-ch1',
   'checkpoint-ch2',
@@ -137,6 +144,8 @@ export const LEARN_ITEM_IDS = [
   'checkpoint-ch18',
   'checkpoint-ch19',
   'checkpoint-ch20',
+  'checkpoint-ch21',
+  'checkpoint-ch22',
 ] as const;
 
 /** The guided tours (the offers have no steps) */
@@ -228,6 +237,13 @@ export const LEARN_LESSON_IDS = [
   'lesson-divergence-places',
   'lesson-confluence',
   'lesson-read-setup',
+  'lesson-behind-the-price',
+  'lesson-supply-rules',
+  'lesson-token-unlocks',
+  'lesson-real-use',
+  'lesson-public-ledger',
+  'lesson-holder-costs',
+  'lesson-coin-profit',
 ] as const;
 
 /**
@@ -321,6 +337,13 @@ export const LESSON_FIRST_STEP: Record<(typeof LEARN_LESSON_IDS)[number], number
   'lesson-divergence-places': 61,
   'lesson-confluence': 61,
   'lesson-read-setup': 61,
+  'lesson-behind-the-price': 61,
+  'lesson-supply-rules': 61,
+  'lesson-token-unlocks': 61,
+  'lesson-real-use': 61,
+  'lesson-public-ledger': 61,
+  'lesson-holder-costs': 61,
+  'lesson-coin-profit': 61,
 };
 
 /** The learning path's chapter checkpoints: progress only, never events */
@@ -345,6 +368,8 @@ export const LEARN_CHECKPOINT_IDS = [
   'checkpoint-ch18',
   'checkpoint-ch19',
   'checkpoint-ch20',
+  'checkpoint-ch21',
+  'checkpoint-ch22',
 ] as const;
 
 /**
@@ -373,6 +398,8 @@ export const CHECKPOINT_VERSION: Record<(typeof LEARN_CHECKPOINT_IDS)[number], n
   'checkpoint-ch18': 1,
   'checkpoint-ch19': 1,
   'checkpoint-ch20': 1,
+  'checkpoint-ch21': 1,
+  'checkpoint-ch22': 1,
 };
 
 /** Events are only accepted for these: a lesson reports its screens like a tour reports its steps */

@@ -237,6 +237,35 @@ export const CONCEPT_IDS = [
   'hidden-divergence',
   // Chapter 20, Lesson 70 (2026-12-22)
   'confluence',
+  // Chapter 21, Lesson 72 (2026-12-22)
+  'fundamental-analysis',
+  'primary-source',
+  // Chapter 21, Lesson 73 (2026-12-22)
+  'circulating-supply',
+  'max-supply',
+  'issuance',
+  'burn',
+  'market-cap',
+  'fully-diluted-value',
+  // Chapter 21, Lesson 74 (2026-12-22)
+  'vesting',
+  'cliff',
+  'token-unlock',
+  // Chapter 21, Lesson 75 (2026-12-22)
+  'usage-count',
+  'fact-sheet',
+  // Chapter 22, Lesson 76 (2026-12-22)
+  'on-chain-data',
+  'block-explorer',
+  'exchange-flow',
+  // Chapter 22, Lesson 77 (2026-12-22)
+  'realized-cap',
+  'mvrv',
+  'nupl',
+  'long-term-holder',
+  // Chapter 22, Lesson 78 (2026-12-22)
+  'sopr',
+  'tvl',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -1456,6 +1485,172 @@ export const CONCEPTS: readonly Concept[] = [
     peek: 'Two or more clues of different kinds pointing the same way: a place, a candle, a reading of a line. Two clues worked out from the same closes overlap, so they count as less than two. It is a filter, not a forecast.',
     think:
       'three witnesses who each saw something different and tell one story. Where it stops matching: they watched one price, so they can all be wrong together.',
+    access: FREE,
+  },
+  // Chapter 21, Lesson 72 (2026-12-22)
+  {
+    id: 'fundamental-analysis',
+    term: 'Fundamental analysis',
+    peek: 'Judging a coin by facts about the coin itself: what it does, how many exist, who uses it. A chart studies the price’s past; this studies the thing behind it. It is a set of clues, not a prediction.',
+    think:
+      'reading a house’s survey, not its sale prices. The survey says what the house is. Where it stops matching: a house’s survey does not change when the market moves, while a coin’s facts can.',
+    access: FREE,
+  },
+  {
+    id: 'primary-source',
+    term: 'Primary source',
+    peek: 'The place a fact starts: a project’s own docs, its code, or the chain itself. A post or article repeating it is second-hand. Write the date you read it, because pages go out of date.',
+    think:
+      'a recipe from the cook’s own kitchen, not a friend retelling it. Where it stops matching: a cook can be wrong too, so a primary source is where to start, not proof.',
+    access: FREE,
+  },
+  // Chapter 21, Lesson 73 (2026-12-22)
+  {
+    id: 'circulating-supply',
+    term: 'Circulating supply',
+    peek: 'The coins out in the world now. Each data site decides what counts as out, so read its definition.',
+    think: 'the tickets sold for a hall, not the seats the plans allow.',
+    access: FREE,
+  },
+  {
+    id: 'max-supply',
+    term: 'Max supply',
+    peek: 'The most coins that can ever exist under a coin’s rules. Not every coin has one.',
+    think: 'the seat count on the hall’s plans.',
+    access: FREE,
+  },
+  {
+    id: 'issuance',
+    term: 'Issuance',
+    peek: 'New coins made by a coin’s rules, mostly to pay the people who keep the ledger.',
+    think: 'wages paid in new coins at a published rate.',
+    access: FREE,
+  },
+  {
+    id: 'burn',
+    term: 'Burn',
+    peek: 'Coins destroyed by a coin’s rules, so they leave the supply for good.',
+    think: 'a bank tearing up banknotes it has taken back.',
+    access: FREE,
+  },
+  {
+    id: 'market-cap',
+    term: 'Market cap',
+    peek: 'The price times the coins out now: a coin’s size, not its price.',
+    think: 'the price of one apple times all the apples in the orchard.',
+    access: FREE,
+  },
+  {
+    id: 'fully-diluted-value',
+    term: 'Fully diluted value',
+    peek: 'The price times the most coins that can exist, as if all were out already.',
+    think: 'the orchard’s value if every tree had already borne fruit.',
+    access: FREE,
+  },
+  // Chapter 21, Lesson 74 (2026-12-22)
+  {
+    id: 'vesting',
+    term: 'Vesting',
+    peek: 'Coins locked at the start that open in pieces over time instead of all at once. The schedule is in the project’s docs.',
+    think: 'an allowance paid in instalments.',
+    access: FREE,
+  },
+  {
+    id: 'cliff',
+    term: 'Cliff',
+    peek: 'The wait before a vesting schedule’s first piece opens. Nothing moves until it ends.',
+    think: 'the quiet months before the first instalment.',
+    access: FREE,
+  },
+  {
+    id: 'token-unlock',
+    term: 'Token unlock',
+    peek: 'A day when locked coins become free to move. Holders may keep, send or sell them; the schedule cannot say which.',
+    think: 'a door that opens, not a sale.',
+    access: FREE,
+  },
+  // Chapter 21, Lesson 75 (2026-12-22)
+  {
+    id: 'usage-count',
+    term: 'Usage count',
+    peek: 'A number that counts how much a chain is used, such as transactions, fees paid or active addresses.',
+    think:
+      'a till tally at a shop: it tells you something was rung up, not who the customers were.',
+    access: FREE,
+  },
+  {
+    id: 'fact-sheet',
+    term: 'Fact sheet',
+    peek: 'One page about one coin: what it does, how many exist, when locked coins open and how it is used, each line with a date and a source.',
+    think:
+      'a car’s service record: it lists what is known, and does not say whether to buy the car.',
+    access: FREE,
+  },
+  // Chapter 22, Lesson 76 (2026-12-22)
+  {
+    id: 'on-chain-data',
+    term: 'On-chain data',
+    peek: 'Everything a blockchain records: which coins moved, to which addresses, how much, the fee, and the time stamp of the block that holds it.',
+    think: 'a roll of public receipts: every sale is written down, with no names and no reasons.',
+    access: FREE,
+  },
+  {
+    id: 'block-explorer',
+    term: 'Block explorer',
+    peek: 'A free website that lets anyone search a blockchain: its blocks, payments and addresses.',
+    think: 'a records office with a public search window.',
+    access: FREE,
+  },
+  {
+    id: 'exchange-flow',
+    term: 'Exchange flow',
+    peek: 'Coins arriving at (inflow) and leaving (outflow) addresses researchers label as an exchange’s. Net flow is inflow minus outflow.',
+    think: 'a counter at a shop door: it tallies who walks in and out, not why.',
+    access: FREE,
+  },
+  // Chapter 22, Lesson 77 (2026-12-22)
+  {
+    id: 'realized-cap',
+    term: 'Realized cap',
+    peek: 'Every coin counted at the price on the day it last moved, added up: an estimate of what holders paid in all. Defined coin by coin, most often quoted for Bitcoin.',
+    think: 'a bookshop’s stock counted at what the shop paid, not at today’s shelf prices.',
+    access: FREE,
+  },
+  {
+    id: 'mvrv',
+    term: 'MVRV',
+    peek: 'Market cap divided by realized cap. Above 1, coins are worth more than their stickers on average; under 1, less. A past pattern, not a rule.',
+    think: 'a shop’s shelf prices divided by what it paid for the stock.',
+    access: FREE,
+  },
+  {
+    id: 'nupl',
+    term: 'NUPL',
+    peek: 'Market cap minus realized cap, divided by market cap: MVRV on another scale, 0 where MVRV is 1. Above 0 the market holds more paper profit than loss.',
+    think: 'the same shop’s ledger, read as a share of its shelf value instead of a ratio.',
+    access: FREE,
+  },
+  {
+    id: 'long-term-holder',
+    term: 'Long-term holder',
+    peek: 'Coins that have not moved for about 155 days, one data firm’s convention, not a law.',
+    think: 'books that have sat on the shelf so long they rarely sell.',
+    access: FREE,
+  },
+  // Chapter 22, Lesson 78 (2026-12-22)
+  {
+    id: 'sopr',
+    term: 'SOPR',
+    peek: 'Spent Output Profit Ratio: what the coins that moved were worth when spent, divided by what they were worth when they last moved. Above 1 they were spent, on average, for more than their last price; below 1, for less. Most often quoted for Bitcoin.',
+    think: 'a shop’s till at closing: what the sales took in, against what the goods cost.',
+    access: FREE,
+  },
+  {
+    id: 'tvl',
+    term: 'Total value locked',
+    peek: 'TVL: the dollar value of the assets users have deposited in an app’s smart contracts, added up. A price fall lowers it, even if nobody leaves.',
+    think:
+      'the goods on a self-service shop’s shelves, priced in dollars: when prices drop the shelves are worth less, though nobody took anything.',
     access: FREE,
   },
 ];

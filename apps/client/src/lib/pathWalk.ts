@@ -283,6 +283,31 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 21,
+    title: 'What sits behind the price',
+    tone: 'amber',
+    stops: [
+      { kind: 'lesson', title: 'What sits behind a price' },
+      { kind: 'lesson', title: 'How many coins exist' },
+      { kind: 'lesson', title: 'Locked coins and the day they open' },
+      { kind: 'lesson', title: 'Is anyone using it?' },
+      { kind: 'checkpoint', title: 'Checkpoint: what sits behind the price' },
+    ],
+    soon: [],
+  },
+  {
+    number: 22,
+    title: 'What the chain shows',
+    tone: 'purple',
+    stops: [
+      { kind: 'lesson', title: 'What anyone can look up' },
+      { kind: 'lesson', title: 'What holders paid' },
+      { kind: 'lesson', title: 'Coins, profit and value locked' },
+      { kind: 'checkpoint', title: 'Checkpoint: what the chain shows' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────
