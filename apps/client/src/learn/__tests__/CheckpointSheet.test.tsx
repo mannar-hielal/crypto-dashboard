@@ -1331,12 +1331,12 @@ describe('chapter 18’s checkpoint (owner 2026-12-22)', () => {
     for (const k of q) expect(LESSONS.some((l) => l.id === k.taughtIn.id)).toBe(true);
   });
 
-  it('should pass at eight right, with no further chapter to open (2026-12-22)', () => {
+  it('should pass at eight right, and open chapter 19 (2026-12-22)', () => {
     usePathStore.getState().startCheckpoint('checkpoint-ch18');
     renderSheet();
     answerEighteen(2);
     expect(screen.getByText('8 of 10 right')).toBeTruthy();
-    expect(screen.queryByText(/the next chapter is open\./)).toBeNull();
+    expect(screen.getByText(/the next chapter is open\./)).toBeTruthy();
     expect(usePathStore.getState().checkpoints).toEqual({ 'checkpoint-ch18': true });
   });
 
@@ -1344,6 +1344,89 @@ describe('chapter 18’s checkpoint (owner 2026-12-22)', () => {
     usePathStore.getState().startCheckpoint('checkpoint-ch18');
     renderSheet();
     answerEighteen(3);
+    expect(screen.getByText('Not yet')).toBeTruthy();
+    expect(usePathStore.getState().checkpoints).toEqual({});
+  });
+});
+
+describe('chapter 19’s checkpoint (owner 2026-12-22)', () => {
+  const nineteen = getCheckpoint('checkpoint-ch19');
+
+  beforeEach(() => {
+    usePathStore.getState().reset();
+    useTourStore.getState().reset();
+    useLessonStore.getState().reset();
+  });
+  afterEach(() => cleanup());
+
+  const answerNineteen = (wrong: number) => {
+    nineteen.questions.forEach((q, i) => {
+      const pick = i < wrong ? (q.correct + 1) % q.options.length : q.correct;
+      fireEvent.click(document.querySelector(guideSelector('lesson.option', String(pick)))!);
+      fireEvent.click(document.querySelector(guideSelector('checkpoint.next'))!);
+    });
+  };
+
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 65 to 67', () => {
+    expect(nineteen.title).toBe('Checkpoint: choosing your exit');
+    expect([nineteen.questions.length, nineteen.pass, nineteen.version]).toEqual([10, 8, 1]);
+    const taught = (id: string) => nineteen.questions.filter((q) => q.taughtIn.id === id).length;
+    expect(taught('lesson-stop-room')).toBe(3);
+    expect(taught('lesson-exit-plan')).toBe(3);
+    expect(taught('lesson-trailing-stop')).toBe(4);
+  });
+
+  it('should give each question four different options, a why of at most 80 words, and no position over three', () => {
+    for (const q of nineteen.questions) {
+      expect(q.options, q.question).toHaveLength(4);
+      expect(new Set(q.options).size, q.question).toBe(4);
+      expect(q.explain.trim().split(/\s+/).length, q.question).toBeLessThanOrEqual(80);
+      expect(q.context, q.question).toBeUndefined();
+    }
+    for (const at of [0, 1, 2, 3])
+      expect(nineteen.questions.filter((q) => q.correct === at).length).toBeLessThanOrEqual(3);
+    expect(nineteen.questions.map((q) => q.correct)).toEqual([2, 0, 3, 1, 2, 0, 3, 1, 2, 0]);
+    const asked = LESSONS.flatMap((l) => [
+      l.moment,
+      ...l.checks,
+      ...l.cards.flatMap((c) => (c.quiz ? [c.quiz] : [])),
+    ]).map((q) => q.question);
+    for (const q of nineteen.questions) expect(asked).not.toContain(q.question);
+  });
+
+  it('should keep its sums and counts true to the built lessons (2026-12-22)', () => {
+    const q = nineteen.questions;
+    const right = (i: number) => q[i].options[q[i].correct];
+    expect(60 - 4).toBe(56);
+    expect(right(1)).toBe('56.00');
+    expect([45 - 39, 30 / (45 - 39), 30 / 3, 6 / 30]).toEqual([6, 5, 10, 0.2]);
+    expect(right(2)).toBe('5');
+    // The lessons say the same counts
+    const text = (id: string) =>
+      JSON.stringify(LESSONS.find((l) => l.id === id)).replace(/\\u2019|\u2019/g, '’');
+    expect(text('lesson-stop-room')).toMatch(/74%, 61%, 44%, 26%|two ranges under 26 times in 100/);
+    expect(text('lesson-exit-plan')).toMatch(/\+1\.7%.*33\.5%/);
+    expect(text('lesson-trailing-stop')).toMatch(/54% to 97%.*\+0\.4% and \+1\.1%/);
+    expect(text('lesson-trailing-stop')).toMatch(/Lesson 26’s break-even/);
+    expect(text('lesson-trailing-stop')).toMatch(
+      /place new exits with TP\/SL \(take profit and stop loss\) in your Assets list/
+    );
+    for (const k of q) expect(LESSONS.some((l) => l.id === k.taughtIn.id)).toBe(true);
+  });
+
+  it('should pass at eight right, with no further chapter to open (2026-12-22)', () => {
+    usePathStore.getState().startCheckpoint('checkpoint-ch19');
+    renderSheet();
+    answerNineteen(2);
+    expect(screen.getByText('8 of 10 right')).toBeTruthy();
+    expect(screen.queryByText(/the next chapter is open\./)).toBeNull();
+    expect(usePathStore.getState().checkpoints).toEqual({ 'checkpoint-ch19': true });
+  });
+
+  it('should not pass at eight', () => {
+    usePathStore.getState().startCheckpoint('checkpoint-ch19');
+    renderSheet();
+    answerNineteen(3);
     expect(screen.getByText('Not yet')).toBeTruthy();
     expect(usePathStore.getState().checkpoints).toEqual({});
   });

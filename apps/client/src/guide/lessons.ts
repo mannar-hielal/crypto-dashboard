@@ -85,6 +85,9 @@ export const LESSON_IDS = [
   'lesson-early-or-proof',
   'lesson-style-to-order',
   'lesson-entry-traps',
+  'lesson-stop-room',
+  'lesson-exit-plan',
+  'lesson-trailing-stop',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -539,7 +542,24 @@ export type LessonArtId =
   | 'countBarsJumps'
   | 'clockFlips'
   | 'topDownMap'
-  | 'countBarsMap';
+  | 'countBarsMap'
+  /** Lesson 65 (2026-12-22, chapter 19): what the lesson covers, a level with room and a stop under it, our count of stop room */
+  | 'peekStopRoom'
+  | 'stopRoom'
+  | 'countBarsRoom'
+  /** Lesson 66 (2026-12-22, chapter 19): what the lesson covers, the four ways out, a stop and a target, our count of four exits */
+  | 'peekExitPlan'
+  | 'exitFour'
+  | 'exitPairPlain'
+  | 'countBarsExits'
+  /** Lesson 67 (2026-12-22, chapter 19): what the lesson covers, a ratchet of climbing steps, our counts of five ways to exit (all 125, without five runs, a stop at the entry price), a stop at the entry price, how you move a stop here */
+  | 'peekTrailStop'
+  | 'ratchetStop'
+  | 'countBarsTrail'
+  | 'countBarsRuns'
+  | 'countBarsEntry'
+  | 'entryStop'
+  | 'moveStop';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -1197,6 +1217,34 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'A daily chart on top with a dashed zone and a last swing low marked, and under it a small hourly window with an arrow marked entry here: the bigger clock shows where the levels are, the smaller one places the entry.',
   countBarsMap:
     'Two bars of how many hourly breaks flipped back: 39.7% when the hourly close was already above the daily 20-day high, and 48.3% when it was more than 3% under it, with the captions flip-back test, our recipe, hourly breaks, three coins and a tilt.',
+  peekStopRoom:
+    'The lesson’s four topics as a numbered path: stop room, a level plus room, hit by wicks, and our count.',
+  stopRoom:
+    'A solid line marked level, a dashed amber line marked stop under it, and a bracket marked room between them: two made-up candles dip their wicks under the level and stop short of the stop, with the caption an ordinary wick reaches the level and stops short of the stop.',
+  countBarsRoom:
+    'Four bars of how often a stop was touched within 10 days of 125 breaks: at the level 74%, 93 breaks; 0.5 range under 61%, 76; 1 range under 44%, 55; 2 ranges under 26%, 32, with the captions daily lows, fills at the stop price, our recipe, overlapping days, and any day, 1.7% under: 86%.',
+  peekExitPlan:
+    'The lesson’s four topics as a numbered path: an exit trigger, a stop or a target, a sign or a clock, and our count.',
+  exitFour:
+    'A circle marked buy with four arrows to four rows: a target and a stop, where the exchange sells, and a sign (a close) and a clock (day 10), where you sell by hand.',
+  exitPairPlain:
+    'A take-profit sell above the price and a stop-loss sell below it joined by or, both on the same coins under one lock: when one fires, the other is cancelled.',
+  countBarsExits:
+    'Four bars of the average result of a trade in our count of 125 breaks: stop and target +0.65%, worst trade −4.0%; with the sign +0.34%, worst −4.0%; stop only +1.29%, worst −4.0%; clock only +1.72%, worst −33.5%, with the captions before fees, daily lows and highs, stops fill at their price, our recipe, overlapping days and three coins.',
+  peekTrailStop:
+    'The lesson’s four topics as a numbered path: raise the stop, under swing lows, a stop at your entry price, and our count.',
+  ratchetStop:
+    'Steps that only climb, with an amber dot marked stop on the newest step: an arrow marked up only, a crossed-out arrow marked never down, and the caption one click at a time.',
+  countBarsTrail:
+    'Five bars of the average result of a buy held up to 30 days in our count of 125 buys: stop only +3.4 with 23% winners, swing low +2.2 with 28%, 10-day low +2.7 with 27%, to entry +3.3 with 19%, with target +0.7 with 39%, with the captions 125 buys, three coins, 30 days, daily lows, before fees and a win ended above the buy.',
+  countBarsRuns:
+    'Five pairs of bars of the average result of a buy, all 125 and then without the five biggest runs: stop only 3.4 and 0.7, swing low 2.2 and 0.4, 10-day low 2.7 and 0.5, to entry 3.3 and 1.1, with target 0.7 and 0.4, with the captions any day, 5,525 buys: +1.1, +0.8, +1.0, +1.1, −0.1, before fees and daily lows.',
+  countBarsEntry:
+    'Two bars of the average result of 53 buys that closed 4% up first: a plain stop +13.6 and a stop moved to the entry price +13.2, with the middle buy +3.7 against 0.0 and the captions daily lows, before fees, our recipe and overlapping days.',
+  entryStop:
+    'A white buy line at 100.00 with a thin amber band of fees above it, a dashed amber stop line at the same 100.00, and an arrow down to a result of −1.00 after both fees on 5 coins, with the caption price result 0.00, made-up SunCoin.',
+  moveStop:
+    'Two panels: on Spot, 1 cancel the waiting sells, 2 place new exits in Assets; on USDT Perpetual, 1 drag the stop line, 2 confirm the change; with the caption by hand, no trailing order here.',
   cancelRule:
     'Two ways to take a waiting order down: five day boxes with the line cancel after 5 days, and a price line with cancel if price trades up to 118.25, 10% over a limit buy at 107.50, with the caption our examples, not a rule.',
   squeezeExits:
@@ -18864,6 +18912,919 @@ const lessonEntryTraps: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 65 — Room behind the stop (chapter 19, 2026-12-22) ────────────────
+// Fact-checked text: notes 245 (draft v2), outline notes 236. Real candles are Bybit spot daily (UTC), closed days,
+// recomputed at the build on 2026-12-22: SOL old high 159.96 (30 Jun 2025), 10 Jul close 164.33 (the first close over it),
+// 11 Jul low 159.55 (0.41, 0.26% under the high), 14 ranges to 10 Jul sum 107.79 (average 7.70), stop one range under
+// 152.26, lowest low 11 to 20 Jul 157.24 (15 Jul), 21 Jul close 195.70 (+19.1%); old high 195.28 (28 Jul), 13 Aug close
+// 201.52, average range 10.44, stops 195.28, 184.84 and 174.39; 14 Aug low 186.54, 15 Aug low 183.32, lowest low 14 to
+// 23 Aug 175.70, 23 Aug close 204.15. The count (BTC, SOL, LINK from 2021 to 20 Dec 2026, recomputed): 172 breaks, 125
+// entries at the first close over the old high, stop at the old high minus 0, 0.5, 1 and 2 average ranges, read for 10 days
+// on daily lows (a gap fills at the open, otherwise at the stop price, a best case): touched 93, 76, 55 and 32 of 125; shaken
+// out (touched, day-10 close above the buy) 36 of 93; mean result +2.16%, +1.82%, +2.01% and +1.53% (standard errors
+// 0.82, 0.89, 0.94 and 1.03); any-day control, a stop 1.7% under any close, touched in 86.0% of 10-day windows. The
+// scenes are two single-pane charts, so a card never shows the other pane's later candles. Not in the app: ATR (Lesson 60).
+
+/** Solana, 24 June to 24 July 2025: Zoe's buy over the old high, 159.96 */
+const SOL_ROOM_JULY: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2025-07-24',
+  bars: 31,
+  markers: [
+    { date: '2025-07-11', text: 'Low 159.55', position: 'below' },
+    { date: '2025-07-15', text: '157.24', position: 'above' },
+    { date: '2025-07-21', text: '195.70', position: 'above' },
+  ],
+  levels: [
+    { price: 159.96, label: 'Old high' },
+    { price: 152.26, label: 'One range under' },
+  ],
+  label:
+    'Solana spot daily candles from 24 June to 24 July 2025 with a dashed line at the old high, 159.96, and one at 152.26, one average range under it: the 11 July low was 159.55, the lowest low to 20 July 157.24, and 21 July closed at 195.70.',
+  fallback: 'stopRoom',
+};
+
+/** The same chart frozen on 11 July: the buy at 164.33 and Zoe's stop at 159.80 */
+const SOL_ROOM_HOOK: ChartScene = {
+  ...SOL_ROOM_JULY,
+  markers: [
+    { date: '2025-07-10', text: 'Buy 164.33', position: 'above' },
+    { date: '2025-07-11', text: 'Low 159.55', position: 'below' },
+  ],
+  levels: [
+    { price: 159.96, label: 'Old high, 30 June' },
+    { price: 159.8, label: 'Zoe’s stop' },
+  ],
+  freezeAt: '2025-07-11',
+  label:
+    'Solana daily candles from 24 June to 11 July 2025: a close of 164.33 on 10 July over the old high of 159.96, then a low of 159.55 on 11 July under Zoe’s stop at 159.80.',
+};
+
+/** Solana, 28 July to 27 August 2025: three stops under the 201.52 close of 13 August */
+const SOL_ROOM_AUG: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2025-08-27',
+  bars: 31,
+  markers: [{ date: '2025-08-13', text: 'Buy 201.52', position: 'above' }],
+  levels: [
+    { price: 195.28, label: 'Stop at the high' },
+    { price: 184.84, label: 'One range under' },
+    { price: 174.39, label: 'Two ranges under' },
+  ],
+  freezeAt: '2025-08-13',
+  label:
+    'Solana daily candles from 28 July to 13 August 2025 with three dashed stop lines under the 201.52 close: 195.28, 184.84 and 174.39.',
+  fallback: 'stopRoom',
+};
+
+/** August played on: the lows of 14 and 15 August, and the 23 August close */
+const SOL_ROOM_AUG_PLAYED: ChartScene = {
+  ...SOL_ROOM_AUG,
+  markers: [
+    { date: '2025-08-13', text: 'Buy 201.52', position: 'above' },
+    { date: '2025-08-14', text: 'Low 186.54', position: 'below' },
+    { date: '2025-08-15', text: 'Low 183.32', position: 'below' },
+    { date: '2025-08-23', text: 'Close 204.15', position: 'above' },
+  ],
+  freezeAt: '2025-08-13',
+  label:
+    'Solana daily candles from 28 July to 27 August 2025 with the three stop lines: the 14 August low of 186.54 touched the first, the 15 August low of 183.32 the second, and the lowest low to 23 August, 175.70, stayed over the third.',
+};
+
+const lessonStopRoom: Lesson = {
+  id: 'lesson-stop-room',
+  number: 65,
+  title: 'Room behind the stop',
+  stage: 'Choosing your exit',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Stopped by a wick',
+      chart: SOL_ROOM_HOOK,
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Zoe, from Lesson 16, bought Solana at the 164.33 close of 10 July 2025, a close over the old high of 159.96. Following Lessons 32 and 39, she put her stop a little under that level, at 159.80. The next day’s low was 159.55. Her stop was reached and sold her coins near 159.80, about 4.53 below her buy, a loss of 2.8%. A little room was not enough. How much room is enough?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekStopRoom',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'Why a stop exactly at the level gets reached so often',
+        'How to add room past the level, sized by the coin’s usual swing',
+        'What a wider stop costs in coins',
+        'What our count of 125 breaks found',
+      ],
+    },
+    {
+      title: 'Room past the level',
+      art: 'stopRoom',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 32, a stop sits just beyond the level. That room is the [[stop buffer|stop-buffer]], sized by the coin’s average range, what a usual day swings (Lesson 24). A stop exactly on the level is easy for an ordinary day to reach.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as hanging a picture well away from where a door opens. A usual swing never reaches it. It stops matching here: a door swings the same each time, a price does not.',
+      },
+    },
+    {
+      title: 'Which stop fits?',
+      quiz: {
+        question:
+          'SunCoin is made up. The old high is 52.00. You buy at 53.00, the first close over it. The average range is 3.00. Which stop sits one average range under the old high?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        options: [
+          '52.00, exactly on the level',
+          '49.00, one average range under the high',
+          '51.50, a little under the level',
+          '40.00, far below everything',
+        ],
+        correct: 1,
+        explain:
+          'One average range under 52.00 is 49.00 (52.00 − 3.00). A stop at 52.00 or at 51.50 sits inside a usual day of 3.00 from your buy, so an ordinary day can reach it (Lesson 24). 40.00 is far past that room: a stop hit would cost 13.00 a coin, and Lesson 17’s rule would leave you few coins.',
+      },
+    },
+    {
+      title: 'The same wick, with room',
+      chart: SOL_ROOM_JULY,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Back to Zoe’s chart. The 11 July low, 159.55, was only 0.41 under the old high, 0.26%. A stop one average range under, at 152.26, was never reached: the lowest low up to 20 July was 157.24. By 21 July Solana closed at 195.70, 19.1% over her buy. Nobody could know that on the day: hindsight, Lesson 15.',
+    },
+    {
+      title: 'Math: room and coins',
+      chart: SOL_ROOM_JULY,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Real Solana prices, July 2025, and a made-up loss: Zoe accepts losing 20.00 USDT (Lesson 17). She buys at 164.33. The 14 daily ranges ending 10 July add up to 107.79. How many coins fit a stop with room, and a stop on the old high, 159.96? Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Average range', sum: '107.79 ÷ 14 ≈ 7.70' },
+          { label: 'Stop, one range under', sum: '159.96 − 7.70 = 152.26' },
+          { label: 'Distance, with room', sum: '164.33 − 152.26 = 12.07' },
+          { label: 'Coins, with room', sum: '20.00 ÷ 12.07 ≈ 1.66' },
+          { label: 'Distance, at the high', sum: '164.33 − 159.96 = 4.37' },
+          { label: 'Coins, at the high', sum: '20.00 ÷ 4.37 ≈ 4.58' },
+        ],
+        answer:
+          'The same 20.00 buys **1.66 coins** with the room and **4.58 coins** on the high: about a third as many. The stop on the high was reached the next day. The one with room was not reached by 20 July. Before fees and any fill below the stop.',
+      },
+    },
+    {
+      title: 'A second Solana break',
+      chart: SOL_ROOM_AUG,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Another Solana break, frozen on 13 August 2025. It closed at 201.52, over the old high of 195.28. Three stops are drawn from that buy: on the high, 195.28; one average range under, 184.84; two under, 174.39. The average range then was about 10.44. We cannot see the next days yet. Which stop is still standing on 23 August?',
+    },
+    {
+      title: 'Which stop is still standing?',
+      quiz: {
+        question:
+          'Zoe bought at 201.52 on 13 August. Which stop was never reached from 14 to 23 August?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        chart: SOL_ROOM_AUG_PLAYED,
+        options: [
+          'The one on the high, 195.28',
+          'The one a range under, 184.84',
+          'The one two ranges under, 174.39',
+          'All three were reached',
+        ],
+        correct: 2,
+        explain:
+          'The lowest low from 14 to 23 August was 175.70, above 174.39. The stop on the high was reached on 14 August (low 186.54, a 3.1% loss), the one a range under on 15 August (low 183.32, 8.3%). Here the widest stop held, but it sat 27.13 under the buy, so 20.00 buys 0.74 coins, against 3.21 on the high (Lesson 17). We can only sort them now: hindsight (Lesson 15). No room is safe, and more room means fewer coins for the same loss.',
+      },
+    },
+    {
+      title: 'We counted: stop room',
+      art: 'countBarsRoom',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'We found 125 breaks on Bitcoin, Solana and LINK, each bought at the first close over the old high. The stop sat on that high, or half, one or two average ranges under it. Touched within 10 days: 74%, 61%, 44%, 26%. The buy sat a median 1.7% over the high; a usual day is 4.4% of the price. Average result: +2.2%, +1.8%, +2.0%, +1.5%, all close. Our recipe, not a rule.',
+    },
+    {
+      title: 'What can you say?',
+      quiz: {
+        question: 'What does our count say about the room behind a stop?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'Room changes how often you are stopped and how many coins you hold, not clearly the average',
+          'A wider stop always earns more',
+          'A stop on the level is the safest',
+          'A stop past one average range is never touched',
+        ],
+        correct: 0,
+        explain:
+          'A stop on the level was reached 74 times in 100, two ranges under 26 times in 100. Yet the four averages sit within about one point of each other, and each carries an error of about one point (our days overlap, so the true error is larger). Of the 93 stops on the level, 36 (39%) ended day 10 with the price above the buy: you were shaken out of a trade that went on to look fine. “Always” and “never” are not in any of the numbers.',
+      },
+    },
+    {
+      title: 'Where the room comes from',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'The room is a number of average ranges. By hand, as in Lesson 24: add the last 14 daily ranges and divide by 14. The app does not add them for you. Lesson 60’s ATR measures much the same, but it is not in this app. Tap or hover a candle to read its high and low. A wild stretch needs more room than a calm one. Lesson 61’s return entry had a too-tight stop; here you size the room.',
+    },
+    {
+      title: 'Pick three: what room can do',
+      quiz: {
+        format: 'pick',
+        question: 'A buffer sits between the level and your stop. What can it do? Pick three.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        tiles: [
+          { label: 'Let an ordinary wick pass', icon: 'calm', right: true },
+          { label: 'Cost a smaller size for the same loss', icon: 'coins', right: true },
+          { label: 'Follow the coin’s usual swing', icon: 'repeat', right: true },
+          { label: 'Make sure a stop is never hit', icon: 'safe', right: false },
+          { label: 'Say which way the price goes next', icon: 'eye', right: false },
+          { label: 'Remove the need to size from the stop', icon: 'gear', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Room lets an ordinary wick pass, costs a smaller size for the same loss you accept (Lesson 17), and is sized from the coin’s usual swing (Lesson 24). It cannot make a stop safe: in our count a stop two ranges under was still reached 26 times in 100, and room tells you nothing about the next move. The size still comes from the distance to the stop.',
+      },
+    },
+    {
+      title: 'Order: set the stop',
+      quiz: {
+        format: 'order',
+        question: 'Put the steps in order, from the level to the buy form.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'stand' },
+        steps: [
+          'Find the level your idea depends on',
+          'Set the stop one average range under it, as in Lesson 24',
+          'Work out the distance from your buy price to the stop',
+          'Divide the loss you accept by that distance',
+          'Send the buy with that stop in its Exits',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The level comes first, because the idea fails there (Lesson 28). The room comes from the coin’s average range (Lesson 24): the last 14 daily ranges added and divided by 14. The stop is the level minus that room, and the distance to it sets the size, the loss you accept divided by it (Lesson 17). The stop goes in the Exits of the buy form last, with the size you worked out (Lesson 21). On Spot the stop then locks those coins.',
+      },
+    },
+  ],
+  // Your call, after the last card: a friend says to tighten the stop
+  moment: {
+    context:
+      'SunCoin is made up. You buy at 82.00, a close over the old high of 80.00. The average range is 4.00. You accept losing 18.00, and you want room for an ordinary day and at least 2 coins. A friend says: “Put the stop on 80.00 to keep the loss tiny.”',
+    question: 'What do you do?',
+    presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Stop at 80.00 and buy 9 coins',
+      'No stop, the loss is small anyway',
+      'Stop at 76.00 and buy 3 coins',
+      'Stop at 60.00 and buy less than 1 coin',
+    ],
+    correct: 2,
+    explain:
+      'A stop at 80.00 is only 2.00 under your buy, half an average range, so an ordinary day can reach it: in our count a stop on the level was reached in 74 trades of 100. One range under the high is 76.00, 6.00 under your buy: 18.00 ÷ 6.00 = 3 coins, with room. No stop leaves the loss open (Lesson 21). 60.00 is 22.00 away, so 18.00 ÷ 22.00 buys less than 1 coin, under your 2 (Lesson 24). One range is this lesson’s example, not a proven best.',
+  },
+  checks: [],
+  notePrompt:
+    'Pick a coin you follow and open its 1d chart. Write its last 14 daily ranges added and divided by 14, then one stop under a recent high with that room. No coin yet? Use SunCoin from the stop card.',
+  canDo: [
+    { text: 'say why a stop exactly on the level is reached so often' },
+    { text: 'add a buffer past a level, sized by the coin’s average range' },
+    { text: 'work out how the buffer changes the coins you buy' },
+    { text: 'say what our count of 125 breaks found, and what it did not' },
+    { text: 'put the stop in the Exits of a spot buy' },
+  ],
+  recap: {
+    title: 'Room behind the stop',
+    points: [
+      {
+        text: 'A stop exactly on the level was reached within 10 days in 74 of 100 breaks in our count.',
+      },
+      { text: 'A buffer is the room past the level, sized by the coin’s usual swing.' },
+      { text: 'More room means fewer coins for the same loss you accept (Lesson 17).' },
+      { text: 'In our count no room was clearly best, so the plan and the size decide.' },
+    ],
+    highlight: {
+      text: 'You can now say why a stop on the level fails so often and add room past it. You can work out what the room does to the coins you buy. Next up: Lesson 66, “Four ways out”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 66 — Four ways out (chapter 19, 2026-12-22) ───────────────────────
+// Fact-checked text: note 246 (draft v2), outline notes 236. Real candles are Bybit spot daily (UTC), closed days,
+// recomputed at the build on 2026-12-22: BTC old high 95,781.74 (25 Apr 2025, the highest high of the 20 days before),
+// 1 May close 96,477.30 (the first close over it), 3 May close 95,855.90 (still over), 4 May close 94,273.20 (the first close
+// under), stop 96,477.30 × 0.96 = 92,618.21, target × 1.08 = 104,195.48, lowest low 2 to 7 May 93,389.70, 8 May high 104,222.00;
+// SOL 6 Jan 2026 high 143.46 (a 12 Jan wick to 144.38 closed at 139.21), 13 Jan close 145.52, 15 Jan close 142.42 (the sign),
+// stop 139.70 (touched 18 Jan, low 137.77), 23 Jan close 127.43 (day 10). The count (BTC, SOL, LINK to 20 Dec 2026,
+// recomputed): 172 breaks, 125 entries at the first close over the old high within 3 days, held up to 10 days, stop 4% under
+// and target 8% over read on daily lows and highs (stop first on a day with both, a stop fills at its price, a best case):
+// stop + target +0.65% (SE 0.50), with the sign +0.34% (0.46), stop only +1.29% (0.81), clock only +1.72% (1.09); worst
+// −4.0, −4.0, −4.0, −33.5; the sign fired on 32 and 15 closed higher on day 10 than its close. Not in the app: RSI.
+
+/** Bitcoin, 15 April to 15 May 2025: the stop, the target and the 8 May high that touched it */
+const BTC_EXIT_FULL: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-05-15',
+  bars: 31,
+  markers: [
+    { date: '2025-05-01', text: 'Buy', position: 'above' },
+    { date: '2025-05-04', text: 'Sold', position: 'below' },
+    { date: '2025-05-08', text: 'Target', position: 'above' },
+  ],
+  levels: [
+    { price: 95781.74, label: 'Old high' },
+    { price: 92618.21, label: 'Stop 92,618.21' },
+    { price: 104195.48, label: 'Target 104,195.48' },
+  ],
+  label:
+    'The same chart to 15 May: the 4 May close, then the 8 May high of 104,222.00 touching the target of 104,195.48.',
+  fallback: 'exitFour',
+};
+
+/** The same chart frozen on 4 May: the buy over the old high and the close back under it */
+const BTC_EXIT_HOOK: ChartScene = {
+  ...BTC_EXIT_FULL,
+  markers: [
+    { date: '2025-05-01', text: 'Close 96,477.30', position: 'above' },
+    { date: '2025-05-04', text: 'Close 94,273.20', position: 'below' },
+  ],
+  levels: [{ price: 95781.74, label: 'Old high 95,781.74' }],
+  freezeAt: '2025-05-04',
+  label:
+    'Bitcoin spot daily candles from 15 April to 4 May 2025: a close of 96,477.30 on 1 May over the old high of 95,781.74, then a close of 94,273.20 on 4 May, back under it.',
+};
+
+/** Solana, 29 December 2025 to 28 January 2026: three exits from the 145.52 close of 13 January */
+const SOL_EXIT_2026: ChartScene = {
+  symbol: 'SOLUSDT',
+  category: 'spot',
+  end: '2026-01-28',
+  bars: 31,
+  markers: [
+    { date: '2026-01-13', text: 'Buy', position: 'above' },
+    { date: '2026-01-15', text: 'Sign', position: 'below' },
+    { date: '2026-01-23', text: 'Day 10', position: 'below' },
+  ],
+  levels: [
+    { price: 143.46, label: 'High of 6 Jan 143.46' },
+    { price: 139.7, label: '4% stop 139.70' },
+  ],
+  label:
+    'Solana spot daily candles from 29 December 2025 to 28 January 2026: a close of 145.52 on 13 January over the 6 January high of 143.46, a close of 142.42 on 15 January, the 139.70 stop touched on 18 January and a close of 127.43 on 23 January. A wick on 12 January reached 144.38 but closed at 139.21.',
+  fallback: 'exitFour',
+};
+
+const lessonExitPlan: Lesson = {
+  id: 'lesson-exit-plan',
+  number: 66,
+  title: 'Four ways out',
+  stage: 'Choosing your exit',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Two exits, one break',
+      chart: BTC_EXIT_HOOK,
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'On 1 May 2025 Bitcoin closed at 96,477.30, over its old high of 95,781.74. Lena and Zoe both bought at that close. Lena’s plan: sell on a close back under the old high. Zoe’s plan: a plain 4% stop at 92,618.21, to keep the numbers short, and a target at 104,195.48. On 4 May the close was 94,273.20, back under the old high. Lena sold. Zoe waited. Who made the better exit?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekExitPlan',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What an exit trigger is, and why you write it first',
+        'The four ways out, and who does the selling',
+        'How a sign and a clock differ from a stop and a target',
+        'What our count found when comparing four ways out',
+      ],
+    },
+    {
+      title: 'An exit is one event',
+      art: 'exitFour',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 61, an entry trigger is the one event you wait for before you buy. Its twin, the [[exit trigger|exit-trigger]], is the one event that sets off your sale, set before the trade (Lesson 28). It is a price, a close or a day, never a feeling.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a fire exit marked before the party starts: you choose the door while calm. Where it stops matching: a fire exit never moves, a price level can.',
+      },
+    },
+    {
+      title: 'Which is an exit trigger?',
+      quiz: {
+        question:
+          'SunCoin is made up. Zoe bought after a close over its old high of 36.00. Which of these is an exit trigger?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'She feels nervous about it',
+          'A friend says he sold',
+          'A close back under 36.00',
+          'It was higher yesterday',
+        ],
+        correct: 2,
+        explain:
+          'A trigger is an event you can check on a chart, written before. A close back under 36.00 is. Nerves and a friend’s sale change from hour to hour, and “higher yesterday” names no price to act on. If you cannot point at it on the chart or the calendar, it is not a trigger.',
+      },
+    },
+    {
+      title: 'A stop and a target',
+      art: 'exitPairPlain',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lessons 21 and 22, a stop and a target are two exits you place before. The exchange then sells for you when the price reaches one. On Spot they are a pair: when one sells your coins, the other is cancelled. A target can come from a level (Lesson 40) or a ratio of your risk (Lesson 22). Write the stop first: it says where the idea fails, and a ratio target is measured from it.',
+    },
+    {
+      title: 'A sign, by hand',
+      chart: BTC_EXIT_HOOK,
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'A sign is a chart event you watch for, then sell by hand. From Lesson 39, a close back under the old level marked a false breakout. No order waits for a close: a stop starts when the price touches it (Lesson 21). So on each close back under the old high, cancel any waiting stop and target, which hold your coins (Lesson 22), then sell by hand. Like any sign (Lesson 34), it is a clue, not a promise.',
+    },
+    {
+      title: 'A clock',
+      art: 'exitFour',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Write a day before you buy: if nothing has sold your coins by day 10, you sell on day 10, win or lose. That is a [[time stop|time-stop]], a clock. Money stuck in a stalled idea cannot go to a new one. You sell by hand, at market (Lesson 13), after cancelling any waiting exits. A clock sets when you leave, not what you can lose on the way. A stop limits that, not to a promised price (Lesson 21).',
+    },
+    {
+      title: 'Match: way and seller',
+      quiz: {
+        format: 'match',
+        question: 'SunCoin is made up; its old high is 36.00. Match each way out to who sells.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        pairs: [
+          { term: 'A stop', meaning: 'The exchange sells when the price falls to it' },
+          { term: 'A target', meaning: 'The exchange sells when the price rises to it' },
+          {
+            term: 'A sign: a close back under 36.00',
+            meaning: 'You sell by hand after that close',
+          },
+          { term: 'A clock: day 10', meaning: 'You sell by hand on day 10' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A stop and a target are orders: you place them before, and the exchange watches the price for you. A sign and a clock are not orders in this app. You look at the close or the calendar and sell yourself. If a stop and target are waiting, cancel both first: they lock the coins (Lesson 22). A stop set at 36.00 would not do the sign’s job, because it starts when the price touches 36.00 during the day, not at the close.',
+      },
+    },
+    {
+      title: 'Math: three exits, one trade',
+      chart: SOL_EXIT_2026,
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Real Solana prices, 13 to 23 January 2026. Bought at the 145.52 close, over the 6 January high of 143.46. Three exits, each on its own: the sign (the first close back under 143.46), a stop 4% under the entry (139.70) and a clock (day 10). Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Sell on the sign', sum: '142.42 − 145.52 = −3.10' },
+          { label: 'Sell at the stop', sum: '139.70 − 145.52 = −5.82' },
+          { label: 'Sell on the clock', sum: '127.43 − 145.52 = −18.09' },
+          { label: 'Sign, as a share', sum: '−3.10 ÷ 145.52 = −0.021' },
+          { label: 'Stop, as a share', sum: '−5.82 ÷ 145.52 = −0.040' },
+          { label: 'Clock, as a share', sum: '−18.09 ÷ 145.52 = −0.124' },
+        ],
+        answer:
+          'The sign sold at about **−2.1%** (15 January), the 4% stop at **−4.0%** (touched 18 January) and the clock at **−12.4%** (23 January). Before fees. A real stop can fill lower than its price (Lesson 21).',
+      },
+    },
+    {
+      title: 'The other side',
+      chart: BTC_EXIT_FULL,
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'Back on Bitcoin. Lena sold on the 4 May close, 94,273.20: −2.28% from 96,477.30. The price then climbed, and on 8 May its high of 104,222.00 touched Zoe’s target of 104,195.48: +8.0%. Same break, other verdict. On Solana the sign saved a loss; on Bitcoin it cost a gain. Nobody could know that on the day: hindsight (Lesson 15). Neither exit was wrong: each was a rule chosen before.',
+    },
+    {
+      title: 'We counted: four ways out',
+      art: 'countBarsExits',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'We recounted the breaks: 172, a little more than Lesson 62’s 167. In 125, a close came over the old high within 3 days (Lesson 62: 124); we held up to 10 days, before fees. Stop 4% under, target 8% over: +0.6% a trade. Plus the sign: +0.3%. Stop only: +1.3%. Clock only: +1.7%, but one trade lost 33.5%. Such gaps could be luck. The sign fired on 32; 15 closed higher by day 10. Our recipe, not a rule.',
+    },
+    {
+      title: 'What can you say?',
+      quiz: {
+        question: 'In our count of four ways out on the same breaks, what is fair to say?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        options: [
+          'No way was clearly ahead; they differed in the worst case and how often a trade ended up',
+          'A target always beats a stop',
+          'The sign always saves you from a loss',
+          'The clock is the safest way out',
+        ],
+        correct: 0,
+        explain:
+          'The averages ran from +0.3% to +1.7% a trade, a spread small enough for luck. What did differ was the worst trade (−4.0% with a stop, −33.5% with only a clock) and the share of trades that ended up (33% to 52%). So no way “always” wins, and the clock had the best average and the worst single loss.',
+      },
+    },
+    {
+      title: 'Other signs people use',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'People watch other signs too. A bearish candle pattern (Lesson 35) or a momentum line turning down (Lessons 55 and 56) is a clue like the sign, not a promise. The Indicators menu here has Momentum and MACD; RSI is not in the app. Selling a part is Lesson 54. Fear and greed should not pick your exit (Lesson 18), and a stop never replaces a plan (Lesson 28).',
+    },
+    {
+      title: 'Pick three: the exit note',
+      quiz: {
+        format: 'pick',
+        question: 'Before you buy, you write an exit note. Which three lines belong in it?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+        tiles: [
+          { label: 'The stop price, and why it is there', icon: 'pin', right: true },
+          { label: 'The target, sign or clock you will use', icon: 'eye', right: true },
+          { label: 'Who sells: an order, or you', icon: 'coins', right: true },
+          { label: 'How you will feel when it falls', icon: 'lightning', right: false },
+          { label: 'What a friend thinks', icon: 'vote', right: false },
+          { label: 'Tomorrow’s news', icon: 'mail', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'An exit note names the exits and who acts on each, so no one has to decide in the middle of a move (Lesson 28). Feelings, a friend’s view and tomorrow’s news change by the hour and name no price, close or day.',
+      },
+    },
+    {
+      title: 'Order: write the exit note',
+      quiz: {
+        format: 'order',
+        question:
+          'Put these steps of an exit note in the order you do them, the stop first, because it sets where the idea fails and the size.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        steps: [
+          'Write the stop: the price that proves you wrong',
+          'Choose how a win ends: a target from your risk, a sign or a clock',
+          'Say who sells each exit, and when you look',
+          'Place the buy with its stop and target; the sign and clock stay on paper',
+          'Then wait, and act only when a written trigger shows',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The stop comes first because it says where the idea fails (Lessons 28 and 32), and a target by a ratio is measured from it (Lesson 22). Once the exits are chosen you can say who sells each, and only then place the orders that wait. Acting comes last, and only on a written trigger, not a mood. The coins you can buy follow from the stop too (Lesson 17).',
+      },
+    },
+  ],
+  // Your call, after the last card: the sign has fired and a friend says to wait
+  moment: {
+    context:
+      'SunCoin is made up. Zoe bought at 25.20 after a close over the old high of 24.00. Her note says: sell on a close back under 24.00. Her stop sits far below, at 21.50. Today closed at 23.60. A friend says: “Give it one more day.”',
+    question: 'What does Zoe do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Wait a day, as her friend says',
+      'Sell now, as her note says',
+      'Move the stop lower, to give it room',
+      'Buy more, to bring her average price down',
+    ],
+    correct: 1,
+    explain:
+      'The note was written when she was calm, and the sign has shown. Her stop at 21.50 will not act: 23.60 is above it, and no order waits for a close. The sale is hers, and the waiting stop holds her coins, so she cancels it first (Lesson 22), then sells. Waiting, a lower stop (a bigger loss for the same size, Lesson 17) and buying more each change the plan in the middle of the move (Lessons 18 and 28). The sign can be wrong, as Bitcoin showed. That is the cost of the rule, not a reason to drop it.',
+  },
+  checks: [],
+  notePrompt:
+    'Write the exit trigger of your last trade before you look at how it ended, or of SunCoin’s trade on the Your call screen.',
+  canDo: [
+    { text: 'say what an exit trigger is and why you write it before you buy' },
+    { text: 'name four ways out and who sells for each' },
+    { text: 'read a sign by hand, and say why it is a clue, not a promise' },
+    { text: 'put an exit note in order, from the stop to the written trigger' },
+    { text: 'say what our count of four ways out found' },
+  ],
+  recap: {
+    title: 'Write the way out first',
+    points: [
+      { text: 'An exit trigger is the one event you wait for before selling, written first.' },
+      { text: 'You can leave with a stop, a target, a sign or a clock.' },
+      { text: 'The exchange sells for the first two; you sell for the last two.' },
+      { text: 'In our count no way was clearly ahead: they differed in the worst case.' },
+    ],
+    highlight: {
+      text: 'You can now name four ways out and say who does the selling for each. Next up: Lesson 67, “Moving the stop up”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 67 — Moving the stop up (chapter 19, 2026-12-22) ──────────────────
+// Fact-checked text: notes 247 (draft v2), 240, outline notes 236. Real candles are Bybit spot daily (UTC), closed days
+// to 20 Dec 2026, recomputed at the build on 2026-12-22: BTC buy 3 Jul 2025 close 109,589.10, stop 4% under 105,205.54,
+// 14 Jul high 123,260.20 (+12.5%), swing lows 107,434.30 (8 Jul, known 10 Jul), 115,735.50 (15 Jul, 17 Jul) and 116,100.10
+// (22 Jul, 24 Jul), out on 25 Jul (low 114,711.90, open 118,348.40, no gap), +5.94%, 5.81% under the high; the plain stop
+// held to 2 Aug (close 112,568.50, +2.72%). LINK buy 9 Jul 2025 close 14.249, stop 13.679, swing low 17.156 (24 Jul, known
+// 26 Jul), out 30 Jul (low 16.759, open 17.837): +20.40%; the plain stop held, 8 Aug close 19.895 = +39.62%. The count (BTC
+// 53, SOL 33, LINK 39: 125 buys at the first close over the old high within 3 days, each with 30 days after), a 4% stop to
+// start, read on daily lows (a gap fills at the open, otherwise at the stop price, a best case; stop first on a day both
+// are touched): stop only +3.45% (SE 1.54), 23% winners; swing low +2.21% (1.25), 28%; 10-day low +2.68% (1.37), 27%; to
+// the entry price after a close 4% up +3.31% (1.42), 19%; stop and 8% target +0.70% (0.52), 39%; the middle trade −4.00 in
+// every way. Without the top five runs (LINK 7 Nov 2024 +96.8%, SOL 8 Jan 2023 +65.0%, SOL 30 Sep 2023 +63.6%, LINK 21 Oct
+// 2023 +62.4%, BTC 7 Feb 2024 +53.6%): +0.75, +0.37, +0.46, +1.14, +0.40. Any day, 5,525 buys: +1.08, +0.82, +0.99, +1.07,
+// −0.06. Of 53 buys that closed 4% up first: plain stop +13.56% (median +3.72), moved to the entry price +13.25% (median
+// 0.00); 29 stopped at the entry price, 11 of them closed above the buy at day 30 and a plain stop was hit on 23 of the 29.
+// The draft's "three coins that mostly rose" is false (Solana and LINK ended under their first close) and is not used.
+// Lesson 26 owns break-even (the draft said 25). Not in the app: a trailing stop order, RSI, Bollinger Bands, ATR.
+
+/** Bitcoin, 28 June to 2 August 2025: Zoe's buy, her stop raised under three swing lows, and the sale on 25 July */
+const BTC_TRAIL_2025: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2025-08-02',
+  bars: 36,
+  markers: [
+    { date: '2025-07-03', text: 'Buy', position: 'below' },
+    { date: '2025-07-10', text: 'Raise 1', position: 'above' },
+    { date: '2025-07-17', text: 'Raise 2', position: 'below' },
+    { date: '2025-07-24', text: 'Raise 3', position: 'below' },
+    { date: '2025-07-25', text: 'Sold', position: 'above' },
+  ],
+  levels: [
+    { price: 105205.54, label: 'First stop' },
+    { price: 107434.3, label: 'Stop, 10 Jul' },
+    { price: 116100.1, label: 'Stop, 24 Jul' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 28 June to 2 August 2025: a buy at the 109,589.10 close of 3 July, a first stop at 105,205.54, the stop raised to 107,434.30 on 10 July, 115,735.50 on 17 July and 116,100.10 on 24 July, and the sale on 25 July, when the low of 114,711.90 fell through it.',
+  fallback: 'ratchetStop',
+};
+
+/** The same chart frozen on 14 July: the buy, the 123,260.20 high and the first stop that has not moved */
+const BTC_TRAIL_HOOK: ChartScene = {
+  ...BTC_TRAIL_2025,
+  markers: [
+    { date: '2025-07-03', text: 'Buy 109,589.10', position: 'below' },
+    { date: '2025-07-14', text: 'High 123,260.20', position: 'above' },
+  ],
+  levels: [{ price: 105205.54, label: 'Stop 105,205.54' }],
+  freezeAt: '2025-07-14',
+  label:
+    'Bitcoin spot daily candles from 28 June to 14 July 2025: a buy at the 109,589.10 close of 3 July, a stop 4% under it at 105,205.54, and the 14 July high of 123,260.20, 12.5% over the buy.',
+};
+
+/** Bitcoin beside LINK: the same two lines, a plain stop and the raised one */
+const BTC_TRAIL_BESIDE: ChartScene = {
+  ...BTC_TRAIL_2025,
+  markers: [
+    { date: '2025-07-03', text: 'Buy', position: 'below' },
+    { date: '2025-07-25', text: 'Sold', position: 'above' },
+  ],
+  levels: [
+    { price: 105205.54, label: 'Plain stop' },
+    { price: 116100.1, label: 'Raised stop' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 28 June to 2 August 2025 with the plain stop at 105,205.54 and the raised stop at 116,100.10: a buy on 3 July and the sale on 25 July.',
+};
+
+/** LINK, 9 July to 8 August 2025: the raised stop sold on 30 July, the plain stop held */
+const LINK_TRAIL_2025: ChartScene = {
+  symbol: 'LINKUSDT',
+  category: 'spot',
+  end: '2025-08-08',
+  bars: 31,
+  markers: [
+    { date: '2025-07-09', text: 'Buy', position: 'below' },
+    { date: '2025-07-26', text: 'Raised', position: 'above' },
+    { date: '2025-07-30', text: 'Sold', position: 'below' },
+  ],
+  levels: [
+    { price: 13.679, label: 'Plain stop' },
+    { price: 17.156, label: 'Raised stop' },
+  ],
+  label:
+    'LINK spot daily candles from 9 July to 8 August 2025: a buy at the 14.249 close of 9 July, a plain stop at 13.679 that was never reached, the stop raised to 17.156 on 26 July and sold on 30 July, and a close of 19.895 on 8 August.',
+  fallback: 'ratchetStop',
+  beside: BTC_TRAIL_BESIDE,
+};
+
+const lessonTrailingStop: Lesson = {
+  id: 'lesson-trailing-stop',
+  number: 67,
+  title: 'Moving the stop up',
+  stage: 'Choosing your exit',
+  minutes: 12,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Up 12.5%, now what?',
+      chart: BTC_TRAIL_HOOK,
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Zoe bought Bitcoin at the 3 July 2025 close, 109,589.10, with a stop 4% under it, at 105,205.54. By 14 July the day’s high was 123,260.20, 12.5% over her buy. Say her stop still sat where she first put it. A fall back to it would turn that gain into a 4% loss. Sell now, hold, or move the stop?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekTrailStop',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What a trailing stop is, and why it only moves up',
+        'How to raise it, step by step, under each new swing low',
+        'What a stop at your entry price costs you',
+        'What our count found on five ways to exit',
+      ],
+    },
+    {
+      title: 'A ratchet for the stop',
+      art: 'ratchetStop',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      text: 'From Lesson 31: a swing low is a day whose low is under the two days before and the two after, known two days later. A [[trailing stop|trailing-stop]] is raised to each new swing low, less a buffer, and never lowered.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a ratchet, a gear that clicks one way: so each click keeps what it won. Where it stops matching: you turn it by hand, and a fast fall can jump past it (Lesson 21).',
+      },
+    },
+    {
+      title: 'Which way does it move?',
+      quiz: {
+        question:
+          'SunCoin is made up. You bought at 100.00 with a stop at 96.00. The price climbs, and a new swing low forms at 104.00. What does a trailing stop do now?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        options: [
+          'Lower the stop to 90.00, for room',
+          'Leave the stop at 96.00',
+          'Raise the stop to 104.00, less a buffer',
+          'Remove the stop',
+        ],
+        correct: 2,
+        explain:
+          'A trailing stop only moves up, and a new swing low above your stop is the cue to raise it. Lowering it would raise the loss you accepted (Lesson 17). Leaving it is a plain stop, not a trailing one, and removing it drops the plan (Lesson 28). A real stop sits under the low by a buffer, not on it (Lesson 65).',
+      },
+    },
+    {
+      title: 'Bitcoin, step by step',
+      chart: BTC_TRAIL_2025,
+      presenter: { who: 'tock', mood: 'calm', pose: 'stand' },
+      text: 'Zoe’s first stop was 105,205.54. Swing lows then appeared: 107,434.30 on 8 July (known 10 July), 115,735.50 on 15 July (known 17 July) and 116,100.10 on 22 July (known 24 July). To keep the sums plain she put each stop exactly on the low; Lesson 65 leaves a little room. On 25 July the low, 114,711.90, fell through 116,100.10 and she sold there, at best, with no worse fill. A plain 4% stop held to 2 August, closing at 112,568.50.',
+    },
+    {
+      title: 'Math: gain and give-back',
+      chart: BTC_TRAIL_2025,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Real Bitcoin prices, July 2025. Zoe bought at 109,589.10 and sold at 116,100.10 on her raised stop. The day’s high had reached 123,260.20. How much did she keep, and how far under the high did she sell? Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Gain at the exit', sum: '116,100.10 − 109,589.10 = 6,511.00' },
+          { label: 'As a share', sum: '6,511.00 ÷ 109,589.10 ≈ 0.059' },
+          { label: 'Given back from the top', sum: '123,260.20 − 116,100.10 = 7,160.10' },
+          { label: 'As a share of the high', sum: '7,160.10 ÷ 123,260.20 ≈ 0.058' },
+        ],
+        answer:
+          'The raised stop kept about **5.9%** and sold **5.8%** under the day’s high. That is before fees (spot 0.1% each way) and any fill below the stop (Lesson 21). The plain 4% stop ended at +2.7% on 2 August.',
+      },
+    },
+    {
+      title: 'The other ending',
+      chart: LINK_TRAIL_2025,
+      presenter: { who: 'tick', mood: 'calm', pose: 'stand' },
+      text: 'LINK closed at 14.249 on 9 July 2025. The same rule, stop exactly on the low, raised Zoe’s stop to 17.156, the 24 July swing low, known on 26 July. Price fell through it on 30 July and she sold there, at best: +20.4%. A plain 4% stop at 13.679 was never reached, and LINK closed at 19.895 on 8 August: +39.6%. A trail can leave early in a rise that keeps going. Which paid more is hindsight (Lesson 15).',
+    },
+    {
+      title: 'What can you say?',
+      quiz: {
+        question: 'Bitcoin and LINK gave opposite endings. What can you say?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'A trailing stop can keep a gain, as on Bitcoin, and sell early, as on LINK',
+          'It always earns more than a plain stop',
+          'It always sells at the top',
+          'You do not need a first stop',
+        ],
+        correct: 0,
+        explain:
+          'On Bitcoin the raised stop sold at +5.9% and the plain stop stood at +2.7% on 2 August. On LINK it sold at +20.4% while the plain stop closed at +39.6%. Both happened with one rule. A trailing stop does not sell at the top, and the first stop still sets your size (Lesson 17).',
+      },
+    },
+    {
+      title: 'We counted: five ways',
+      art: 'countBarsTrail',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'The same 125 buys as Lesson 65 (first close over an old high), held up to 30 days, 4% stop to start, daily lows, before fees. A winner ended above the buy. Stop only: +3.4%, winners 23%. Raised to each swing low: +2.2%, 28%. At the 10-day low: +2.7%, 27%. Moved to the buy price after a close 4% up: +3.3%, 19%. Stop and 8% target: +0.7%, 39%. No way was clearly ahead. Our recipe, overlapping days: not a rule.',
+    },
+    {
+      title: 'Five runs',
+      art: 'countBarsRuns',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Five of the 125 climbed 54% to 97% in 30 days with the plain stop. Take those same five out of every way, and the averages fall to +0.7% (stop only), +0.4% (swing low), +0.5% (10-day low), +1.1% (entry) and +0.4% (target). A few big runs carry the average, and nobody knows on the day which trade is one. That is hindsight (Lesson 15). The typical trade, the middle one of 125, lost 4% in every way.',
+    },
+    {
+      title: 'What carried it?',
+      quiz: {
+        question: 'In our count of five ways to exit, what carried the average?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        options: [
+          'Many small wins',
+          'The trailing rule',
+          'The size of the first stop',
+          'A few big runs',
+        ],
+        correct: 3,
+        explain:
+          'Only 19% to 39% of trades ended above the buy. Five runs, up 54% to 97% with the plain stop, lifted every average, and without them every way sits between +0.4% and +1.1%. The ways differed by less than those five runs add. So the count gives no reason to pick one way, and no way to pick the five runs in advance.',
+      },
+    },
+    {
+      title: 'A stop at your entry price',
+      art: 'countBarsEntry',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Some move the stop to the entry price. It is not free. Both fees can still come out: the price that pays them, about 0.2% over the buy, is Lesson 26’s break-even. A fast fall can fill below the stop (Lesson 21). Our count: 53 of 125 closed 4% up before any stop. 29 were stopped at the entry: 11 closed above the buy at day 30, 18 did not. A plain stop was hit on 23 of the 29.',
+    },
+    {
+      title: 'Math: the cost of the entry stop',
+      art: 'entryStop',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Made-up SunCoin. Zoe buys 5 coins at 100.00, so 500.00 goes in. Later her stop sits at exactly 100.00 and price falls to it. What does she lose, with spot fees of 0.1% each way? Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Fee on the buy', sum: '500.00 × 0.001 = 0.50' },
+          { label: 'Sale at the entry price', sum: '5 × 100.00 = 500.00' },
+          { label: 'Price result', sum: '500.00 − 500.00 = 0.00' },
+          { label: 'Fee on the sell', sum: '500.00 × 0.001 = 0.50' },
+          { label: 'Both fees', sum: '0.50 + 0.50 = 1.00' },
+          { label: 'Result after fees', sum: '0.00 − 1.00 = −1.00' },
+        ],
+        answer:
+          'A stop at the entry price loses about **1.00** here, before any fill below it. (In the app the buy fee comes out of your coins, so real figures differ a little.) The price that pays both fees is about 0.2% over the buy: Lesson 26.',
+      },
+    },
+    {
+      title: 'How you move it here',
+      art: 'moveStop',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lessons 21 and 22. On Spot, for coins you hold: cancel both waiting sells in the Orders tab, then place new exits with TP/SL (take profit and stop loss) in your Assets list, one right after the other. On USDT Perpetual, drag the stop line or edit it in the position panel, then confirm. This app has no trailing order; real exchanges may offer one that follows the price at a set distance.',
+    },
+    {
+      title: 'Order: a trailing routine',
+      quiz: {
+        format: 'order',
+        question: 'Put a trailing routine in order.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        steps: [
+          'Write the first stop, and size the coins from it',
+          'Wait for a new swing low above the stop',
+          'Raise the stop to that low, less your buffer',
+          'Repeat with each newer low, and never lower it',
+          'When the stop sells you, write what happened in the journal',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The first stop and the size come first (Lessons 17 and 65). A swing low is known two days late (Lesson 31), so you wait for it before you raise the stop. Each raise only goes up. The journal comes last: it is how you learn which of your trails left early or late, without guessing afterwards (Lesson 15).',
+      },
+    },
+    {
+      title: 'Pick three: what raising a stop can do',
+      quiz: {
+        format: 'pick',
+        question: 'Which three things can raising a stop do?',
+        presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+        tiles: [
+          { label: 'Protect part of a gain', icon: 'safe', right: true },
+          { label: 'Say where the top is', icon: 'eye', right: false },
+          { label: 'Let you hold while price stays above it', icon: 'calm', right: true },
+          { label: 'Make a gain certain', icon: 'certificate', right: false },
+          { label: 'Sell you early in a rise that keeps going', icon: 'lightning', right: true },
+          { label: 'Remove the fees', icon: 'coins', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Raising a stop can protect part of a gain, and you hold while price stays above it. It can also sell you early, as on LINK. It cannot say where the top is (the Bitcoin stop sold 5.8% under the high), make a gain certain (a fast fall can fill below the stop, Lesson 21) or remove the fees.',
+      },
+    },
+  ],
+  // Your call, after the last card: a friend says to lower the stop for room
+  moment: {
+    context:
+      'SunCoin is made up. You bought at 100.00 with a stop at 96.00 and a loss of 4.00 a coin that you accepted. Your plan: raise the stop only under a new swing low. Price has dipped to 99.00. No new swing low has formed. A friend says: “Drop the stop to 90.00, so a dip cannot hurt.”',
+    question: 'What do you do?',
+    presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Drop the stop to 90.00',
+      'Keep the stop at 96.00 and the plan',
+      'Remove the stop',
+      'Move the stop up to 98.50, just under the price',
+    ],
+    correct: 1,
+    explain:
+      'Lowering the stop to 90.00 turns the 4.00 a coin you accepted into 10.00 a coin at the same size, 2.5 times as much (Lesson 17). Your plan raises the stop only under a new swing low, and none has formed. Removing the stop drops the plan (Lesson 28). A stop at 98.50 hugs the price, so an ordinary day’s dip would sell you (Lesson 65).',
+  },
+  checks: [],
+  notePrompt:
+    'Pick a coin that has risen, or the Bitcoin chart on the step-by-step card. Write where each swing low sat, and where a raised stop would have sold you.',
+  canDo: [
+    { text: 'say what a trailing stop is and why it only moves up' },
+    { text: 'raise a stop under a new swing low by hand, on Spot or on USDT Perpetual' },
+    { text: 'say what a stop at your entry price costs' },
+    { text: 'say what our count found on five ways to exit, and why a few runs carried it' },
+  ],
+  recap: {
+    title: 'Moving the stop up',
+    points: [
+      {
+        text: 'A trailing stop is raised under each new swing low and never lowered. In this app you move it by hand.',
+      },
+      {
+        text: 'It can protect part of a gain, and it can sell you early in a rise that keeps going.',
+      },
+      { text: 'A stop at your entry price is not free: both fees can still come out.' },
+      { text: 'In our count no way was clearly ahead, and a few big runs carried the average.' },
+    ],
+    highlight: {
+      text: 'You can now raise a stop under each new swing low and never lower it, and say what a stop at your entry price costs. Next up: the checkpoint, “Checkpoint: choosing your exit”.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -18929,6 +19890,9 @@ export const LESSONS: readonly Lesson[] = [
   lessonEarlyOrProof,
   lessonStyleToOrder,
   lessonEntryTraps,
+  lessonStopRoom,
+  lessonExitPlan,
+  lessonTrailingStop,
 ];
 
 export function getLesson(id: LessonId): Lesson {

@@ -225,6 +225,13 @@ export const CONCEPT_IDS = [
   // Chapter 18, Lesson 64 (2026-12-22)
   'chasing',
   'top-down',
+  // Chapter 19, Lesson 65 (2026-12-22)
+  'stop-buffer',
+  // Chapter 19, Lesson 66 (2026-12-22)
+  'exit-trigger',
+  'time-stop',
+  // Chapter 19, Lesson 67 (2026-12-22)
+  'trailing-stop',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -1389,6 +1396,37 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Top-down',
     peek: 'Reading the bigger clock first for levels and swings, then the smaller one to place the entry.',
     think: 'a map before a street view.',
+    access: FREE,
+  },
+  // Chapter 19, Lesson 65 (2026-12-22)
+  {
+    id: 'stop-buffer',
+    term: 'Stop buffer',
+    peek: 'The room you leave between the level your idea depends on and your stop, sized by the coin’s usual swing, so an ordinary wick does not trigger it.',
+    think: 'a picture hung a hand’s width past a door’s swing: a usual swing never touches it.',
+    access: FREE,
+  },
+  // Chapter 19, Lesson 66 (2026-12-22)
+  {
+    id: 'exit-trigger',
+    term: 'Exit trigger',
+    peek: 'The one event your plan waits for before selling, written before you buy: a price reached, a close or a day. Never a feeling.',
+    think: 'a fire exit marked before the party starts.',
+    access: FREE,
+  },
+  {
+    id: 'time-stop',
+    term: 'Time stop',
+    peek: 'A day you write before you buy: if nothing has sold your coins by then, you sell that day, win or lose. It sets when you leave, not how much you can lose on the way.',
+    think: 'a parking meter that runs out at a time you chose.',
+    access: FREE,
+  },
+  // Chapter 19, Lesson 67 (2026-12-22)
+  {
+    id: 'trailing-stop',
+    term: 'Trailing stop',
+    peek: 'A stop you raise as the price climbs, under each new swing low, and never lower. Here you move it by hand.',
+    think: 'a ratchet that only turns one way.',
     access: FREE,
   },
 ];

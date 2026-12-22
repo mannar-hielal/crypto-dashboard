@@ -29,6 +29,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch16',
   'checkpoint-ch17',
   'checkpoint-ch18',
+  'checkpoint-ch19',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -2461,6 +2462,146 @@ const checkpointCh18: Checkpoint = {
   ],
 };
 
+// Chapter 19's checkpoint (owner 2026-12-22, note 252 of the topic notes, fact checked against the
+// built Lessons 65 to 67): ten multiple-choice questions; pass at eight, as the others. Each question
+// stands alone, with made-up numbers (none repeats a lesson's sums).
+const checkpointCh19: Checkpoint = {
+  id: 'checkpoint-ch19',
+  title: 'Checkpoint: choosing your exit',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question: 'Why does Zoe leave a buffer between a level and her stop?',
+      options: [
+        'So the stop can never be reached',
+        'So the stop fires sooner than the level',
+        'So a usual dip past the level does not sell her',
+        'So she can buy many more coins for the same loss',
+      ],
+      correct: 2,
+      explain:
+        'A buffer is room past the level, so an ordinary wick through it does not sell her (Lesson 65). It cannot make a stop safe: in our count a stop two ranges under was still reached 26 times in 100. Room puts the stop farther away, so the same loss buys fewer coins, not more (Lesson 17).',
+      taughtIn: { kind: 'lesson', id: 'lesson-stop-room' },
+    },
+    {
+      question:
+        'SunCoin is made up. An old high sits at 60.00 and the average range is 4.00. Zoe wants one average range of room under the high. Where does her stop go?',
+      options: ['56.00', '60.00', '58.00', '52.00'],
+      correct: 0,
+      explain:
+        'One average range under 60.00 is 60.00 − 4.00 = 56.00. 60.00 is the level itself, with no room; 58.00 is only half a range; 52.00 is two ranges, more room than she asked for, and a smaller size (Lessons 24 and 65).',
+      taughtIn: { kind: 'lesson', id: 'lesson-stop-room' },
+    },
+    {
+      question:
+        'SunCoin is made up. Zoe accepts losing 30.00. She buys at 45.00 with a stop at 39.00. How many coins can she buy?',
+      options: ['0.2', '6', '10', '5'],
+      correct: 3,
+      explain:
+        'Size is the loss accepted divided by the distance to the stop (Lesson 17): 45.00 − 39.00 = 6.00, then 30.00 ÷ 6.00 = 5 coins. 6 is the distance itself, 10 is the size for a stop only 3.00 away, and 0.2 turns the division round.',
+      taughtIn: { kind: 'lesson', id: 'lesson-stop-room' },
+    },
+    {
+      question:
+        'SunCoin is made up. Zoe writes her exit trigger before she buys. Which line is one?',
+      options: [
+        'Sell when the news starts to sound bad',
+        'Sell on day 10 if nothing sold sooner',
+        'Sell when I want my money back',
+        'Sell when it feels too high for me',
+      ],
+      correct: 1,
+      explain:
+        'A trigger is one event you can check on a chart or a calendar, written before: a price, a close or a day (Lesson 66). Day 10 is a clock. News, a wish and a feeling change by the hour and name no price, close or day.',
+      taughtIn: { kind: 'lesson', id: 'lesson-exit-plan' },
+    },
+    {
+      question:
+        'SunCoin is made up. Zoe’s plan: sell by hand on day 10 if nothing has sold her coins. On day 10 her stop and target are still waiting. What does she do?',
+      options: [
+        'Nothing: the exchange sells for her',
+        'Sell by hand, leaving both orders waiting',
+        'Cancel both waiting orders, then sell by hand',
+        'Move the stop up and wait for a new day',
+      ],
+      correct: 2,
+      explain:
+        'A clock is not an order in this app, so she sells herself (Lesson 66). A waiting stop and target lock her coins (Lesson 22), so she cancels both first. The exchange never sells on a date, and moving the stop up changes the plan she wrote.',
+      taughtIn: { kind: 'lesson', id: 'lesson-exit-plan' },
+    },
+    {
+      question:
+        'In our count of four ways out on the same breaks, one way had the best average and also the worst single trade. What does that show?',
+      options: [
+        'A good average can hide one very bad trade',
+        'That way out is the safest one to pick',
+        'A stop always costs more than it saves',
+        'The best average is a promise of the next one',
+      ],
+      correct: 0,
+      explain:
+        'The clock-only way had the best average (about +1.7% a trade) and the worst trade (−33.5%), while a stop kept every trade near −4.0% at worst (Lesson 66). The averages sat close enough to be luck, so an average alone does not make a way safe, or a promise.',
+      taughtIn: { kind: 'lesson', id: 'lesson-exit-plan' },
+    },
+    {
+      question: 'Which line describes a trailing stop in this app?',
+      options: [
+        'Lowered when the price dips, for more room',
+        'Moved for you by the exchange as price climbs',
+        'Raised or lowered whenever a friend suggests it',
+        'Raised by hand under new swing lows, never lowered',
+      ],
+      correct: 3,
+      explain:
+        'A trailing stop is raised under each new swing low and never lowered, and here you do it by hand: this app has no trailing order (Lesson 67). Lowering it would grow the loss you accepted (Lesson 17).',
+      taughtIn: { kind: 'lesson', id: 'lesson-trailing-stop' },
+    },
+    {
+      question:
+        'SunCoin is made up. Zoe holds coins on Spot with a stop and a target waiting. How does she raise the stop here?',
+      options: [
+        'Drag the stop line on the chart and confirm',
+        'Cancel both waiting sells, then place new exits from Assets',
+        'Switch on a trailing option in the Stop tab',
+        'Edit the stop price in place, leaving the target',
+      ],
+      correct: 1,
+      explain:
+        'On Spot, for coins you hold, she cancels both waiting sells in the Orders tab, then places new exits with TP/SL in her Assets list (Lessons 21 and 67). The Stop tab is Perpetual only, and the app has no trailing order.',
+      taughtIn: { kind: 'lesson', id: 'lesson-trailing-stop' },
+    },
+    {
+      question: 'SunCoin is made up. Zoe moves her stop to exactly her entry price. Which is true?',
+      options: [
+        'She can no longer lose any money on this trade',
+        'The exchange pays the fees if the stop sells her',
+        'She can still lose about both fees on it',
+        'The gain she has so far is now made certain',
+      ],
+      correct: 2,
+      explain:
+        'A stop at the entry price is not free: both fees can still come out, about 0.2% on Spot (Lesson 26), and a fast fall can fill below the stop (Lesson 21). The fees are hers, and no gain is certain.',
+      taughtIn: { kind: 'lesson', id: 'lesson-trailing-stop' },
+    },
+    {
+      question:
+        'In our count of 125 buys, take the five biggest climbers out of every way to exit. What happens to the averages?',
+      options: [
+        'All fall, and no way stands clearly out',
+        'Only the trailing way falls',
+        'All rise, and the trailing way leads',
+        'None move: the five runs did not matter',
+      ],
+      correct: 0,
+      explain:
+        'Five runs of 54% to 97% lifted every average; without them every way sits between +0.4% and +1.1% (Lesson 67). A few big runs carried the count, and nobody can pick them in advance.',
+      taughtIn: { kind: 'lesson', id: 'lesson-trailing-stop' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -2480,6 +2621,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh16,
   checkpointCh17,
   checkpointCh18,
+  checkpointCh19,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

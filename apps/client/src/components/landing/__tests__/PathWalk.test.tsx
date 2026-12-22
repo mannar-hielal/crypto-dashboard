@@ -54,8 +54,9 @@ describe('PathWalk, drawn finished (no observer: a still browser, or reduced mot
     expect(text).toContain('Chapter 16 · 4 of 4 done');
     expect(text).toContain('Chapter 17 · 4 of 4 done');
     expect(text).toContain('Chapter 18 · 5 of 5 done');
-    // Every chapter is written in full (chapter 18 on 2026-12-22), so all eighteen carry the check
-    expect(container.querySelectorAll('[class*="cardCheck"] circle')).toHaveLength(18);
+    expect(text).toContain('Chapter 19 · 4 of 4 done');
+    // Every chapter is written in full (chapter 19 on 2026-12-22), so all nineteen carry the check
+    expect(container.querySelectorAll('[class*="cardCheck"] circle')).toHaveLength(19);
   });
 
   it('should draw both guides, Pulin and Berwyn', async () => {

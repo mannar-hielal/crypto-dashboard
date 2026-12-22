@@ -258,6 +258,18 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 19,
+    title: 'Choosing your exit',
+    tone: 'purple',
+    stops: [
+      { kind: 'lesson', title: 'Room behind the stop' },
+      { kind: 'lesson', title: 'Four ways out' },
+      { kind: 'lesson', title: 'Moving the stop up' },
+      { kind: 'checkpoint', title: 'Checkpoint: choosing your exit' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────

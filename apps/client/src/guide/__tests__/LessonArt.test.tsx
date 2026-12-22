@@ -378,6 +378,20 @@ const ARTS: LessonArtId[] = [
   'clockFlips',
   'topDownMap',
   'countBarsMap',
+  'peekStopRoom',
+  'stopRoom',
+  'countBarsRoom',
+  'peekExitPlan',
+  'exitFour',
+  'exitPairPlain',
+  'countBarsExits',
+  'peekTrailStop',
+  'ratchetStop',
+  'countBarsTrail',
+  'countBarsRuns',
+  'countBarsEntry',
+  'entryStop',
+  'moveStop',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -738,6 +752,20 @@ const TELLING: LessonArtId[] = [
   'clockFlips',
   'topDownMap',
   'countBarsMap',
+  'peekStopRoom',
+  'stopRoom',
+  'countBarsRoom',
+  'peekExitPlan',
+  'exitFour',
+  'exitPairPlain',
+  'countBarsExits',
+  'peekTrailStop',
+  'ratchetStop',
+  'countBarsTrail',
+  'countBarsRuns',
+  'countBarsEntry',
+  'entryStop',
+  'moveStop',
 ];
 
 describe('the guides', () => {
@@ -976,6 +1004,9 @@ describe('LessonArt', () => {
       'peekEarlyProof',
       'peekStyleOrder',
       'peekEntryTraps',
+      'peekStopRoom',
+      'peekExitPlan',
+      'peekTrailStop',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -1604,6 +1635,60 @@ describe('LessonArt', () => {
     expect(
       render(<LessonArt id="countBarsMap" />).container.querySelectorAll('rect[class*="body"]')
     ).toHaveLength(2);
+    // Lesson 65: what the lesson covers, a level with room and a stop under it, our count of stop room
+    expect(words('stopRoom')).toMatch(
+      /level.*stop.*room.*an ordinary wick reaches the level.*and stops short of the stop/
+    );
+    expect(words('countBarsRoom')).toMatch(
+      /touched within 10 days, of 125.*74%.*at the.*level.*93.*61%.*0\.5 range.*76.*44%.*1 range.*55.*26%.*2 ranges.*32.*daily lows; fills at the stop price.*our recipe; overlapping days.*any day, 1\.7% under: 86%/
+    );
+    // Four bars, and two candles that dip under the level and stop short of the stop
+    expect(
+      render(<LessonArt id="countBarsRoom" />).container.querySelectorAll('rect[class*="body"]')
+    ).toHaveLength(4);
+    expect(
+      render(<LessonArt id="stopRoom" />).container.querySelectorAll(
+        'g[class*="up"], g[class*="down"]'
+      )
+    ).toHaveLength(2);
+    // Lesson 66: what the lesson covers, one buy and four ways out, a stop and a target, our count of four exits
+    expect(words('exitFour')).toMatch(
+      /Buy.*Target: price rises.*the exchange sells.*Stop: price falls.*the exchange sells.*Sign: a close under.*you sell by hand.*Clock: day 10.*you sell by hand/
+    );
+    expect(words('exitPairPlain')).toMatch(
+      /Take-profit.*sell above.*Stop-loss.*sell below.*or.*your coins.*locked, one lock.*one fires, the other is cancelled/
+    );
+    expect(words('countBarsExits')).toMatch(
+      /average a trade, %.*\+0\.65.*stop and.*target.*worst.*−4\.0.*\+0\.34.*with the.*sign.*\+1\.29.*stop.*only.*\+1\.72.*clock.*only.*worst.*−33\.5.*before fees; daily lows and highs.*stops fill at their price.*our recipe; overlapping days/
+    );
+    // Four bars, and four rows of ways out
+    expect(
+      render(<LessonArt id="countBarsExits" />).container.querySelectorAll('rect[class*="body"]')
+    ).toHaveLength(4);
+    expect(
+      render(<LessonArt id="exitFour" />).container.querySelectorAll('rect[class*="panel"]')
+    ).toHaveLength(4);
+    // Lesson 67: a ratchet, our counts of five ways to exit, a stop at the entry price, how you move a stop here
+    expect(words('ratchetStop')).toMatch(/stop.*up only.*never down.*one click at a time/);
+    expect(words('countBarsTrail')).toMatch(
+      /average a buy, %.*\+3\.4.*23%.*\+2\.2.*28%.*\+2\.7.*27%.*\+3\.3.*19%.*\+0\.7.*39%.*125 buys, three coins, 30 days.*ended above the buy/
+    );
+    expect(words('countBarsRuns')).toMatch(
+      /3\.4.*0\.7.*2\.2.*0\.4.*2\.7.*0\.5.*3\.3.*1\.1.*5,525 buys/
+    );
+    expect(words('countBarsEntry')).toMatch(
+      /53 buys 4% up first.*\+13\.6.*\+13\.2.*\+3\.7 against 0\.0/
+    );
+    expect(words('entryStop')).toMatch(/fees.*buy 100\.00.*stop 100\.00.*−1\.00.*after both fees/);
+    expect(words('moveStop')).toMatch(
+      /On Spot.*On USDT Perpetual.*by hand: no trailing order here/
+    );
+    expect(
+      render(<LessonArt id="countBarsTrail" />).container.querySelectorAll('rect[class*="body"]')
+    ).toHaveLength(5);
+    expect(
+      render(<LessonArt id="countBarsRuns" />).container.querySelectorAll('rect[class*="body"]')
+    ).toHaveLength(10);
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it
