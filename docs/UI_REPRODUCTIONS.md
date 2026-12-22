@@ -2908,11 +2908,145 @@ indicator, so the draft's "read two lines on one day" card is left out; RSI is n
 **UI reproduction** — a new account with chapters 1 to 15's checkpoints passed and Lessons 55 to 57 done, on
 `http://localhost:5173`. Since 2026-12-22.
 
-1. Open the map → Expect the crown **Checkpoint: how fast is price moving?** after Lesson 57 in chapter 16, open to test out; no "coming soon" title anywhere on the path.
+1. Open the map → Expect the crown **Checkpoint: how fast is price moving?** after Lesson 57 in chapter 16, open to test out; no "coming soon" title in chapter 16 (chapter 17's last stop was locked until its checkpoint, 2026-12-22).
 2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try, and no chart.
 3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons 55 to 57). [checkpoint.retry] starts again.
-4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "More chapters are on the way." (chapter 16 is the last); [checkpoint.done] → the map with the
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "the next chapter is open." (chapter 17, since Lesson 58, 2026-12-22; "More chapters are on the way." before); [checkpoint.done] → the map with the
    crown ticked. Reload → still ticked (version 1 saved).
-5. Signed out, the landing page's path walk → Expect chapter 16 with its checkpoint as a built stop, no locked stop, and the card ticked ("Chapter 16 · 4 of 4 done"); all sixteen
-   cards ticked; the FAQ says "Fifty-seven lessons in sixteen chapters".
+5. Signed out, the landing page's path walk → Expect chapter 16 with its checkpoint as a built stop, no locked stop, and the card ticked ("Chapter 16 · 4 of 4 done"); the first sixteen
+   cards ticked (chapter 17's is not: its checkpoint is locked); the FAQ says "Sixty lessons in seventeen chapters" ("Fifty-nine" before Lesson 60, "Fifty-eight" before Lesson 59, "Fifty-seven lessons in sixteen chapters" before Lesson 58).
+6. Phone (390 px): no sideways scroll.
+
+### Learning path — Chapter 17, Lesson 58 "Two lines round the average" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 16's checkpoints passed, on `http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade and no Try it (**practice tour pending**: no tour adds an
+indicator, so the draft's "add the SMA" card is left out; the two outer lines are not in the app and have no practice). Since 2026-12-22.
+
+1. Open the map → Expect chapter 17 "How wide are the swings?" (green band) with Lesson 58 "Two lines round the average" built and, until Lesson 59 (2026-12-22), three locked "coming soon" titles after it ("After the calm", "How far a day usually
+   travels", "Checkpoint: how wide are the swings?"). [learn.card.start] Lesson 58 → Expect screen 1 of 19, **Same coin, two months**: two Bitcoin charts side by side, each with three lines round the candles (the
+   outer two purple and thin, the middle blue), the left one under the caption "Bitcoin, to 15 Aug 2026" with the lines close together and an arrow "4.2%", the right one "Bitcoin, to 15 Dec 2026" with the
+   lines far apart and an arrow "49.2%"; the text says "Zoe draws two lines", "4.2% of the middle line", "49.2%", "(We picked both months afterwards: hindsight, Lesson 15.)" and never "bands".
+2. **What you will learn** (four stops: Average / and a gap · Wide or / narrow · Not a / fence · Touch is / no signal; the four lines "How a standard deviation measures a usual gap from the average" to "Why a close
+   beyond a line is not a sell or a buy") → **A usual gap from the average** (four close tags round a dashed average line at 100, each with a bar, "SunCoin, made up", "average 100: every close is 4 away"; _Standard
+   deviation_ tappable; "In Lesson 24 you averaged daily ranges", "never smaller than the plain average of the gaps, and never a limit").
+3. **Which coin has the larger usual gap?** (four options; pick "Coin B" → "Right." and the Why "Every A close sits 1 from the average, every B close 10"; any other → "Not quite." and **Try again**).
+4. **Math: one usual gap** (the same picture; six steps: 400 ÷ 4 = 100; 104 − 100 = 4; 4 × 4 = 16; 16 + 16 + 16 + 16 = 64; 64 ÷ 4 = 16; 4 × 4 = 16, so 4 under "Square root of 16"; ends "The usual gap is **4**" and "Two
+   usual gaps are 8, how far each outer line sits from the average").
+5. **Three lines round the average** (the quiet Bitcoin chart, 5 July to 15 August 2026, with the arrow "4.2%" and the price tags 65231, 63888 and 62545 at the right edge, to the whole coin (the axis prints no thousands comma); _Bollinger Bands_ tappable;
+   "They are not in the app; its SMA at Length 20 is the middle line"; Pulin in glasses: "Think of it as a dog on a long lead ... Where it stops matching: this lead changes length with the swings"). In the app, on the
+   Spot 1d chart with normal candles, the Indicators menu's SMA (Length 20, Source Close) reads about 63,888 on the 15 August candle; the two outer lines cannot be added.
+6. **Where is the upper line?** (SunCoin: average 80, usual gap 3; options 83, 74, 86, 89; pick 86 → "Right." and the Why "80 + 2 × 3 = 86"; any other → "Not quite." and **Try again**) → **Math: the lines on 15 August**
+   (the quiet chart again; six steps: 1,277,764.50 ÷ 20 ≈ 63,888; 2 × 671.63 ≈ 1,343; 63,888 + 1,343 = 65,231; 63,888 − 1,343 = 62,545; 65,231 − 62,545 = 2,686; 2,686 ÷ 63,888 ≈ 0.042; ends "The lines were **4.2%** apart,
+   the narrowest of the last 125 days (Lesson 59 puts a name on that)").
+7. **Wide or narrow** (the pair of step 1 again; _Bandwidth_ tappable; "4.2% on 15 August, 49.2% on 15 December", "volatility, from Lesson 1", "Lesson 24's average range", "Lesson 50") → **What do narrow lines say?**
+   (options "Price has swung less lately", "A fall is coming", "A rise is coming", "Price cannot move now"; pick the first → "Right." and the Why "smaller swings lately"; any other → "Not quite." and **Try again**).
+8. **Not a fence** (100 squares, 87 amber and 13 grey, "87 inside", "13 outside", "of 100 closes", "3 coins, daily closes, Bybit spot"; "5,017 of 5,741 days: 87.4% (Bitcoin 88.0, Solana 86.7, LINK 87.4)", "about 95%",
+   "About one close in eight sat outside") → **A touch is not a bounce** (two pairs of bars: back to the middle in 10 days 44.7 over the top line and 33.9 under the bottom one, the next close also beyond 62.1 and 53.7,
+   "amber: over the top line", "white: under the bottom line", "132 and 121 events, Bybit spot"; "132 above the top line, 121 below", "47.7%, against 48.5% on any day", "A slow pull, under half").
+9. **Riding the band** (Bitcoin from 12 July to 30 August 2026 with the three lines opening up on the right; arrows "1st" (19 August) and "5th" (23 August); _Band walk_ tappable; "12.1%",
+   "69,338.40 to 77,733.20", "In Lesson 55 the RSI also read over 70 for 11 days", "(hindsight, Lesson 15)") → **Pick three: what a close beyond a line can show** (six tiles; the right three are "Price is far from its
+   recent average", "Today's move is big next to recent swings" and "A strong push may be under way"; a wrong pick, such as "It is a sell signal", → "Not quite." and **Try again**).
+10. **Match: line to meaning** (four pairs: The middle line, The upper line, Lines close together, Lines far apart to "The average of the last 20 closes", "Two usual gaps above the average", "Swings were small lately",
+    "Swings were wide lately"; a wrong board → "Not quite." and **Try again**; all four right → "Right." and the Why "The middle line is the SMA of Lesson 49") → **The lines open with the move** (the walk chart again;
+    "Lesson 50: every line runs late", "4.66%", "8.68%", "39.85%", "165 (40%) also had RSI over 70", "They overlap (Lesson 51)").
+11. **Your call: "it touched the top line, so it must come back"** (three options; pick "Treat it as one clue, keep her plan and stop, and size from the stop" → "Right." and the Why "44.7%", "62.1%", "Lessons 17 and 28",
+    "“Always” is as certain as “never”") → the summary ("Two lines round the average", four lines; "Next up: Lesson 59, “After the calm”.") and the one-line note sheet. No "Try it" screen.
+12. Phone (390 px): no sideways scroll; the hook's two charts are each half the picture's width with the lines readable and their captions ("Bitcoin, to 15 Aug 2026") on one or two lines inside the card, and no price tags
+    on the half charts; the full-width chart keeps its three price tags clear of the arrow; the five new pictures sit inside the picture box with every caption inside its frame.
+13. Chart offline (or the history request failing) → each chart shows the drawn picture instead (three lines round made-up candles); no half-drawn chart, and the candles never appear without their lines. Leave and
+    re-enter a chart card quickly (React StrictMode in dev) → no second set of three lines left on the chart.
+14. Signed out, the landing page's path walk → Expect "Chapter 17 · 1 of 4 done" (one built stop, three locked, the card not ticked; sixteen cards ticked before it; "2 of 4" since Lesson 59); the FAQ says "Fifty-eight lessons in seventeen
+    chapters" ("Fifty-seven lessons in sixteen chapters" before; "Fifty-nine" since Lesson 59).
+
+### Learning path — Chapter 17, Lesson 59 "After the calm" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 16's checkpoints passed and Lesson 58 done, on `http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade and no Try it (no practice is possible:
+the three lines are not in the app). Since 2026-12-22.
+
+1. Open the map → Expect chapter 17 "How wide are the swings?" (green band) with Lessons 58 and 59 built and, until Lesson 60 (2026-12-22), two locked "coming soon" titles after them ("How far a day usually travels", "Checkpoint: how wide are
+   the swings?"). [learn.card.start] Lesson 59 "After the calm" → Expect screen 1 of 16, **More than six weeks of nothing**: Bitcoin from 5 July to 18 August 2026, no lines, stopped on 18 August with an arrow "Close
+   64,726.00"; the text says "It is 18 August 2026", "(Lesson 31)", "45 daily closes, all between 62,290.30 and 66,556.30, a spread of 6.8%", "(hindsight, Lesson 15)".
+2. **What you will learn** (four stops: Calm, / then? · Which / way? · Close, / not poke · Plan / first; the four lines "What a band squeeze is, and how long the calm lasted" to "Why a close beyond a band counts and
+   a poke does not") → **The narrowest bands in 125 days** (the same chart with the three lines, the outer two purple and thin, the middle blue, still stopped on 18 August; arrows "12.6%" on 5 July and "4.21%" on 15
+   August; _Bandwidth_ and _Band squeeze_ tappable; "(from Lesson 58)", "The 125 is our line, not a law", "The app has no Bollinger Bands; this chart draws them"; Berwyn in glasses: "Think of it as a long quiet in a
+   classroom. Someone may speak, but the quiet cannot say who. Where it stops matching: a class ends at a bell, and a market keeps no timetable").
+3. **Math: how wide was the first wide day?** (Bitcoin to 30 August 2026, no lines, stopped on 19 August after the jump, arrow "Range 5,895.30"; _Average range_ tappable; the chart's description lists the 14 ranges of 5 to 18 August;
+   four steps: 70,059.30 − 64,164.00 = 5,895.30; 1,152.70 + 831.90 + … + 1,027.60 = 14,534.10; 14,534.10 ÷ 14 = 1,038.15; 5,895.30 ÷ 1,038.15 = 5.68; ends "about **5.7 times** the usual swing of the 14 days
+   before it") → **What does a squeeze tell you?** (four options; pick "Swings have been small for a long time, and which way price goes next is not known" → "Right." and the Why "the day before the bands still read
+   their narrowest"; any other → "Not quite." and **Try again**).
+4. **We counted: calm, then wider** (three bars: after a squeeze 74.5, any very calm stretch 80.4, any day 48.5; "47 squeezes, 3 coins", "a squeeze spots a calm, not a special one"; "47 band squeezes", "35 (74.5%)",
+   "341 of 424 (80.4%)", "not 47 separate tests") → **Which way? Two squeezes, two exits** (two Bitcoin charts side by side with the lines, captions "Bitcoin, to 30 Aug 2026" and "Bitcoin, to 6 Mar 2025"; left
+   one arrow (19 August) and right one arrow (24 February), both without text because each chart is half the card; "Of 47 squeezes, 45 had a close beyond a band within 20 days: 26 times above first, 19 below").
+5. **Up or down?** (three options; pick "Either: in our count it was close to a coin toss" → "Right." and the Why "26 went above first and 19 below", "23 of 47 (48.9%)"; any other → "Not quite." and **Try again**) →
+   **The bands open with the move** (Bitcoin from 12 July to 30 August 2026 with the lines narrow, then opening; arrows "4.66%" (18 August), "8.68%" and "39.85%"; "they do not open before the move, only
+   with it", "(Lesson 50)", "(Lesson 37)", "Lesson 39's breakout").
+6. **A close, not a poke** (three bars: back inside next close 36, further the same way 66.7, any first close beyond a band 50.2; "(Lesson 32)", "30 of 45 (66.7%)", "127 of 253 (50.2%)", "16 of 45 (36%) had closed back inside",
+   "overlap") → **Real move or false alarm?** (Bitcoin 8 to 29 May 2023 with the lines, stopped on 29 May; arrows "Narrowest 5.25%", "Close 28,064.09", "Close 27,737.11"; the plan in the context line; pick
+   "It was not a break: the next close came back inside" → "Right.", the chart plays on to 10 June, and the Why "6.1% by 7 June", "26,343.37", "hindsight ... Lesson 15", "30 of our 45"; any other → "Not quite." and
+   **Try again**).
+7. **Put the reading in order** (drag four steps into order: mark the nearest floor and ceiling; write your plan; wait for a close beyond a band, not a poke; act only if the close fits your plan; a wrong board →
+   "Not quite." and **Try again**) → **Pick three: what a squeeze can tell you** (six tiles; the right three are "Swings have been small for a long time", "A calm like this usually gave way to wider swings" and
+   "Which way it goes next is not known"; "The way out is up" → "Not quite.").
+8. **Your call: "the bands are squeezed, go all in"** (three options; pick the first, "Not on a squeeze alone ..." → "Right." and the Why "35 of 47", "26 times and below 19", "Lesson 17"; any other → "Not quite.") → the
+   summary ("After the calm", four lines; "Next up: Lesson 60, “How far a day usually travels”.") and the close with five "You can now" lines and the note sheet. No "Try it" screen.
+9. Phone (390 px): no sideways scroll; the pair's two charts are each half the picture's width with their captions on one or two lines and no price tags on them; the 2025 chart's five arrows stay readable; the four
+   new pictures sit inside the picture box with every caption inside its frame.
+10. Chart offline (or the history request failing) → each chart shows the drawn picture instead (the pair shows "same calm, two ways out"); no half-drawn chart. Leave and re-enter a chart card quickly (React
+    StrictMode in dev) → no second set of three lines left on the chart.
+11. Signed out, the landing page's path walk → Expect "Chapter 17 · 2 of 4 done" (two built stops, two locked; "3 of 4" since Lesson 60); the FAQ says "Fifty-nine lessons in seventeen chapters" ("Sixty" since Lesson 60) and ends its list with "what a band squeeze
+    does and does not tell you".
+
+### Learning path — Chapter 17, Lesson 60 "How far a day usually travels" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 16's checkpoints passed and Lesson 59 done, on `http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade and no Try it (no practice is possible:
+ATR is not in the app). Since 2026-12-22.
+
+1. Open the map → Expect chapter 17 "How wide are the swings?" (green band) with Lessons 58 to 60 built and, until its checkpoint (2026-12-22), one locked "coming soon" title after them ("Checkpoint: how wide are the swings?"). [learn.card.start]
+   Lesson 60 "How far a day usually travels" → Expect screen 1 of 19, **One stop, three coins**: a drawing of three bars (Bitcoin 54, Solana 75, LINK 75; "a stop 3% under the close", "reached within 5 days",
+   "the same 3%, three very different coins"); the text says "a stop 3% under the close on three coins", "54% of days", "Solana and LINK, about 75%".
+2. **What you will learn** (four stops: True / range · 14-day / ATR · Stop at / k × ATR · Swings / carry on; the four lines "How one day’s true range is found" to "Why the size of swings carries on, but not the
+   direction") → **Three distances, one day** (a drawing of one made-up candle after a jump with three dashed lines and three arrows: 4.00, 6.00 lit in amber, −2.00; "the biggest counts: 6.00"; _True range_
+   tappable; "(Lesson 19)", "(Lesson 30)", "0 differences in 5,798 days").
+3. **Which distance is biggest?** (three options; pick "7.00, today’s high minus yesterday’s close" → "Right." and the Why "47.00 − 43.00", "−3.00 ... below zero, so it cannot win"; any other → "Not quite." and **Try
+   again**) → **Fourteen days, smoothed** (14 short bars and one tall amber bar with a line that steps up a little; _ATR_ tappable; "(Lesson 24)", "yesterday’s ATR × 13, plus today’s true range, divided by 14";
+   Pulin in glasses: "Think of it as a river’s usual width. ... Where it stops matching: floods come on any day").
+4. **Math: one day moves the line** (Bitcoin from 1 November to 3 December 2026 with an ATR pane under the candles; arrows "ATR 2,766" on 2 December and "ATR 3,197" on 3 December; "Real Bitcoin, picked
+   afterwards (Lesson 15)"; three steps: 2,765.59 × 13 = 35,952.67; 35,952.67 + 8,800.40 = 44,753.07; 44,753.07 ÷ 14 = 3,196.65; ends "from 2,765.59 to **3,196.65**, about 16%", "3,811.08") → **In coins and in
+   percent** (the same chart to 6 December, frozen at 2 December, arrow "ATR 2,766 = 4.7%"; "4.69% of that day’s close (58,934.20)", "5.81% on Solana and 6.21% on LINK", "2.00%, 2.81% and 3.49% on 15 August",
+   "ATR is not in the app", "hover a candle to read its high and low").
+5. **What does a high ATR say?** (four options; pick "The days have been travelling far lately, and it says nothing about direction" → "Right." and the Why "adds up distances, never directions"; any other → "Not
+   quite." and **Try again**) → **A stop in ATRs** (three bars 44.4, 15.7 and 6.0; "reached within 5 days, 5,603 days"; "44.4% of days", "2 ×: 15.7%", "3 ×: 6.0%", "within two points", "54% from 75%",
+   "(Lesson 24)").
+6. **Math: stop, distance, size** (the SunCoin drawing: an entry line at 100.00, two brackets "ATR 4.36", an amber dashed line "stop 91.28"; five steps: 2 × 4.36 = 8.72; 100.00 − 8.72 = 91.28; 20.00 ÷ 8.72 ≈ 2.29;
+   2.29 × 100.00 = 229.00; 2.29 × 8.72 ≈ 20; ends "Buy about **2.29 coins**, for about 229.00", "(Lesson 21)") → **Which stop costs what?** (four options; pick "The 3 × stop is hit less often and buys a third as
+   many coins" → "Right." and the Why "20.00 ÷ 4.36 ≈ 4.59 coins", "20.00 ÷ 13.08 ≈ 1.53 coins", "Lesson 17"; any other → "Not quite." and **Try again**).
+7. **A day that beat the stop** (Bitcoin to 6 December 2026 with the ATR pane and a dashed line "2 × ATR stop" at 53,403; arrows "Close 58,934", an arrow without text on 3 December and "Low 41,858"; "about 53,403", "50,848.00: reached",
+   "about 50,637", "No distance is safe on every day", "No cause is given for the fall") → **A target the same distance up** (four bars: target 43.4 and stop 44.4 at 1 ×, target 16.6 and stop 15.7 at 2 ×; "a
+   distance, not an edge"; "16.6% of days, the stop on 15.7%", "about equally likely in our count", "(Lesson 22)").
+8. **Put the steps in order** (drag five steps into order: write the trade’s idea down as a plan; read the ATR; pick a multiple and find the stop price; compare the target’s distance with the stop’s, and stop
+   there if it is too small; divide the loss you accept by the stop distance; a wrong board → "Not quite." and **Try again**) → **The size of swings carries on** (the same chart with the arrow "ATR 3,940" on 6
+   December; "5.89%, then a daily range of 5.04%", "2.50%, then 2.87%", "All days: a range of 3.94%", "8.69% ... 5.37%", "8.71% and 5.42%", "(Lesson 59)", "(Lesson 24)").
+9. **Pick three: what ATR can do** (six tiles; the right three are "Show how far a day usually travels", "Help set a stop past the usual noise" and "Compare coins by share of price"; "Say which way price will go"
+   → "Not quite.") → **Your call: the ATR climbed** (three options; pick the second, "Move the stop to 88.00 and cut the size to about 1.67 coins, or wait for swings to settle" → "Right." and the Why "2.5 coins ×
+   12.00 = 30.00", "20.00 ÷ 12.00 ≈ 1.67 coins", "Waiting is also a plan"; any other → "Not quite.") → the summary ("How far a day usually travels", four lines; "Next up: the checkpoint, “Checkpoint: how wide
+   are the swings?”.") and the close with five "You can now" lines and the note sheet. No "Try it" screen.
+10. Phone (390 px): no sideways scroll; the four charts keep their ATR pane readable (the pane's price tags in whole coins) and the two arrows on the first chart do not collide; the eight new pictures sit inside the
+    picture box with every caption inside its frame.
+11. Chart offline (or the history request failing) → each chart shows the drawn picture instead (Bitcoin's real days with the ATR line). Only the pane's request failing → the candles and their arrows stay, without
+    the pane. Leave and re-enter a chart card quickly (React StrictMode in dev) → no second ATR pane left on the chart.
+12. Signed out, the landing page's path walk → Expect "Chapter 17 · 3 of 4 done" ("4 of 4" since its checkpoint, 2026-12-22); the FAQ says "Sixty lessons in seventeen chapters" and ends its list with "what a stop set in ATRs
+    does and does not give you".
+
+### Learning path — Chapter 17's checkpoint "Checkpoint: how wide are the swings?" (no Part B rows yet)
+
+**UI reproduction** — a new account with chapters 1 to 16's checkpoints passed and Lessons 58 to 60 done, on
+`http://localhost:5173`. Since 2026-12-22.
+
+1. Open the map → Expect the crown **Checkpoint: how wide are the swings?** after Lesson 60 in chapter 17, open to test out; no "coming soon" title in chapter 17.
+2. Open the crown → Expect 10 questions, "1 / 10", four options each, each explained once answered, no second try, and no chart.
+3. Answer three wrong, seven right → "Not yet", "7 of 10 right", a **Review Lesson N →** button for each lesson missed (Lessons 58 to 60). [checkpoint.retry] starts again.
+4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "More chapters are on the way." (no next chapter yet); [checkpoint.done] → the map with the crown ticked. Reload → still
+   ticked (version 1 saved).
+5. Signed out, the landing page's path walk → Expect chapter 17 with its checkpoint as a built stop, no locked stop, and the card ticked ("Chapter 17 · 4 of 4 done"); all seventeen cards ticked; the FAQ
+   still says "Sixty lessons in seventeen chapters".
 6. Phone (390 px): no sideways scroll.

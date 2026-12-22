@@ -626,6 +626,47 @@ describe('LessonChart', () => {
     expect(h.seriesOptions).not.toHaveBeenCalled();
   });
 
+  it('should draw ATR as one line in a pane under the candles in whole coins, and keep the candles when only that pane cannot load (Lesson 60, 2026-12-22)', async () => {
+    h.getCandles.mockImplementation((_s: string, _i: string, limit: number) =>
+      Promise.resolve({
+        candles: Array.from({ length: limit }, (_, i) => ({
+          timestamp: Date.UTC(2024, 0, 23) - (limit - 1 - i) * DAY,
+          open: 100,
+          high: 5000 + i,
+          low: 4000,
+          close: 4500,
+        })),
+      })
+    );
+    const withAtr: ChartScene = { ...scene, freezeAt: undefined, panes: [{ kind: 'atr' }] };
+    const view = render(<LessonChart scene={withAtr} revealed fallback={<p>picture</p>} />);
+    await waitFor(() => expect(h.seriesOptions).toHaveBeenCalledTimes(2));
+    expect(h.seriesPane.mock.calls.map((c) => c[0])).toEqual([undefined, 1]);
+    expect(h.seriesOptions.mock.calls[1][0]).toMatchObject({
+      title: 'ATR (14)',
+      priceFormat: { precision: 0, minMove: 1 },
+    });
+    // No dashed line: ATR is never below zero
+    expect(h.createPriceLine).not.toHaveBeenCalled();
+    // A changed scene takes the pane off (no stale series), and an unmount leaves none behind
+    view.rerender(
+      <LessonChart scene={{ ...withAtr, panes: undefined }} revealed fallback={<p>picture</p>} />
+    );
+    await waitFor(() => expect(h.removeSeries).toHaveBeenCalledTimes(1));
+    view.unmount();
+    expect(h.remove).toHaveBeenCalled();
+    // Only the pane's request fails: the candles stay, the pane is left out, the picture is not used
+    cleanup();
+    vi.clearAllMocks();
+    clearLessonChartCache();
+    h.getCandles.mockImplementation((_s: string, _i: string, limit: number) =>
+      limit === 40 ? Promise.resolve({ candles: candles() }) : Promise.reject(new Error('down'))
+    );
+    render(<LessonChart scene={withAtr} revealed fallback={<p>picture</p>} />);
+    await waitFor(() => expect(h.seriesOptions).toHaveBeenCalledTimes(1));
+    expect(screen.queryByText('picture')).toBeNull();
+  });
+
   it('should keep the card’s drawn picture when a scene’s lines cannot be loaded (2026-12-22)', async () => {
     h.getCandles.mockImplementation((_s: string, _i: string, limit: number) =>
       limit === 40 ? Promise.resolve({ candles: candles() }) : Promise.reject(new Error('down'))
@@ -637,6 +678,95 @@ describe('LessonChart', () => {
     render(<LessonChart scene={withLine} revealed fallback={<p>picture</p>} />);
     expect(await screen.findByText('picture')).toBeTruthy();
     expect(h.seriesOptions).not.toHaveBeenCalled();
+  });
+
+  it('should draw Bollinger Bands as three lines from one request, each to the nearest coin, and take them off on a change (Lesson 58, 2026-12-22)', async () => {
+    // Closes alternate 90 and 110, so any 20 in a row average 100 with a population standard deviation of 10
+    const swing = (limit: number) => {
+      const end = Date.UTC(2024, 0, 23);
+      return Array.from({ length: limit }, (_, i) => ({
+        timestamp: end - (limit - 1 - i) * DAY,
+        open: 100,
+        high: 115,
+        low: 85,
+        close: i % 2 ? 110 : 90,
+      }));
+    };
+    h.getCandles.mockImplementation((_s: string, _i: string, limit: number) =>
+      Promise.resolve({ candles: swing(limit) })
+    );
+    const withBands = (mult: 2): ChartScene => ({
+      ...scene,
+      freezeAt: undefined,
+      bands: { length: 20, mult },
+    });
+    const view = render(<LessonChart scene={withBands(2)} revealed fallback={<p>picture</p>} />);
+    // The candle series and three lines
+    await waitFor(() => expect(h.seriesOptions).toHaveBeenCalledTimes(4));
+    // One request for the bars and the 19 candles before them, never two
+    expect(h.getCandles).toHaveBeenCalledTimes(1);
+    expect(h.getCandles).toHaveBeenCalledWith('BTCUSDT', '1d', 59, 'linear', Date.UTC(2024, 0, 23));
+    // Upper and lower in the purple token, thin; the middle in the SMA's blue, thicker; prices to the coin
+    expect(h.seriesOptions.mock.calls.slice(1).map((c) => c[0])).toMatchObject([
+      { color: '#9c27b0', lineWidth: 1, lastValueVisible: true, priceFormat: { precision: 2 } },
+      { color: '#3b82f6', lineWidth: 2, lastValueVisible: true },
+      { color: '#9c27b0', lineWidth: 1, lastValueVisible: true },
+    ]);
+    const lineData = () =>
+      h.setData.mock.calls
+        .map((c) => c[0] as { time: number; value?: number }[])
+        .filter((d) => d.length === 40 && d[0].value !== undefined && d[0].value !== 100);
+    await waitFor(() => expect(lineData().length).toBeGreaterThanOrEqual(2));
+    // 100 plus and minus two gaps of 10: 120 and 80, from the first candle shown
+    expect(lineData().some((d) => d.every((p) => p.value === 120))).toBe(true);
+    expect(lineData().some((d) => d.every((p) => p.value === 80))).toBe(true);
+    expect(
+      h.setData.mock.calls.some((c) => (c[0] as { value?: number }[]).every((p) => p.value === 100))
+    ).toBe(true);
+    // A new scene takes the three lines off (no stale series under StrictMode's second mount), then draws three again (the candle series stays)
+    view.rerender(
+      <LessonChart scene={{ ...withBands(2), end: '2024-01-22' }} revealed fallback={null} />
+    );
+    await waitFor(() => expect(h.removeSeries).toHaveBeenCalledTimes(3));
+    await waitFor(() => expect(h.seriesOptions.mock.calls.length).toBeGreaterThanOrEqual(7));
+    view.unmount();
+    expect(h.remove).toHaveBeenCalled();
+  });
+
+  it('should keep the drawn picture, and draw nothing, when a scene’s bands cannot be loaded (Lesson 58)', async () => {
+    h.getCandles.mockRejectedValue(new Error('down'));
+    render(
+      <LessonChart
+        scene={{ ...scene, bands: { length: 20, mult: 2 } }}
+        revealed
+        fallback={<p>picture</p>}
+      />
+    );
+    expect(await screen.findByText('picture')).toBeTruthy();
+    expect(h.seriesOptions).not.toHaveBeenCalled();
+    // One request failed, so one was made: the bands are not a second one that could fail alone
+    expect(h.getCandles).toHaveBeenCalledTimes(1);
+  });
+
+  it('should show half a chart’s bands without price tags, and tell two charts of one coin apart by their last day (Lesson 58)', async () => {
+    const quiet: ChartScene = {
+      ...scene,
+      freezeAt: undefined,
+      bands: { length: 20, mult: 2 },
+      beside: { ...scene, freezeAt: undefined, end: '2024-01-10', bands: { length: 20, mult: 2 } },
+    };
+    render(<LessonChart scene={quiet} revealed fallback={<p>picture</p>} />);
+    await waitFor(() => expect(h.createChart).toHaveBeenCalledTimes(2));
+    expect(screen.getByText('Bitcoin, to 23 Jan 2024')).toBeTruthy();
+    expect(screen.getByText('Bitcoin, to 10 Jan 2024')).toBeTruthy();
+    expect(screen.getByRole('img', { name: 'Bitcoin, to 23 Jan 2024 daily candles' })).toBeTruthy();
+    // Two charts, each with its candles and three lines; none of the six lines carries a price tag
+    await waitFor(() => expect(h.seriesOptions).toHaveBeenCalledTimes(8));
+    const lines = h.seriesOptions.mock.calls
+      .map((c) => c[0] as { lastValueVisible?: boolean; color?: string })
+      .filter((o) => o.color === '#9c27b0' || o.color === '#3b82f6');
+    expect(lines).toHaveLength(6);
+    for (const o of lines) expect(o.lastValueVisible).toBe(false);
   });
 
   it('should add no line series on a scene without a trend line', async () => {

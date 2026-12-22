@@ -32,10 +32,11 @@ import {
   frozenCount,
   markersUpTo,
   type LessonBar,
+  type SceneBands,
   type SceneLine,
   type ScenePane,
 } from './lessonChartData';
-import { loadScene, loadSceneLines, loadScenePanes } from './lessonChartLoader';
+import { loadScene, loadSceneBands, loadSceneLines, loadScenePanes } from './lessonChartLoader';
 import type { ChartScene } from './lessons';
 import styles from './LessonChart.module.css';
 
@@ -119,6 +120,21 @@ const COIN_NAMES: Record<ChartScene['symbol'], string> = {
   LINKUSDT: 'Chainlink',
 };
 
+/** A day as a reader says it ("15 Aug 2026") */
+function dayLabel(date: string): string {
+  const d = new Date(`${date}T00:00:00Z`);
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
+/**
+ * The name under a pair's chart: the coin, and for two charts of one coin (Lesson 58's quiet and wild
+ * month) the day each ends on, so the two are told apart
+ */
+function pairCaption(scene: ChartScene, a: ChartScene, b: ChartScene): string {
+  const name = COIN_NAMES[scene.symbol];
+  return a.symbol === b.symbol ? `${name}, to ${dayLabel(scene.end)}` : name;
+}
+
 /**
  * A scene with a `beside` shows two charts side by side, each with its coin's name (Lesson 18, owner's
  * visual Q&A answered by the UX role 2026-12-19). If either history can't load, the card keeps its
@@ -147,9 +163,15 @@ export function LessonChart(props: LessonChartProps) {
   return (
     <div className={styles.pair} role="group" aria-label={scene.label}>
       {[left, beside].map((s) => (
-        <figure key={s.symbol} className={styles.pairItem}>
-          <SingleChart scene={s} revealed={props.revealed} fallback={null} half />
-          <figcaption className={styles.pairName}>{COIN_NAMES[s.symbol]}</figcaption>
+        <figure key={`${s.symbol}:${s.end}`} className={styles.pairItem}>
+          <SingleChart
+            scene={s}
+            revealed={props.revealed}
+            fallback={null}
+            half
+            halfName={pairCaption(s, left, beside)}
+          />
+          <figcaption className={styles.pairName}>{pairCaption(s, left, beside)}</figcaption>
         </figure>
       ))}
     </div>
@@ -162,8 +184,9 @@ function SingleChart({
   fallback,
   tall,
   half,
+  halfName,
   onReady,
-}: LessonChartProps & { half?: boolean }) {
+}: LessonChartProps & { half?: boolean; halfName?: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const seriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null);
@@ -171,6 +194,7 @@ function SingleChart({
   const [bars, setBars] = useState<LessonBar[] | null>(null);
   const [lineData, setLineData] = useState<SceneLine[]>([]);
   const [paneData, setPaneData] = useState<ScenePane[]>([]);
+  const [bandData, setBandData] = useState<SceneBands | null>(null);
   const [failed, setFailed] = useState(false);
   const [shown, setShown] = useState(0);
 
@@ -181,13 +205,23 @@ function SingleChart({
     Promise.all([
       loadScene(scene),
       scene.lines?.length ? loadSceneLines(scene) : [],
-      scene.panes?.length ? loadScenePanes(scene) : [],
+      // An ATR pane that cannot be loaded leaves the candles and their markers, which carry its figures (Lesson 60);
+      // any other pane still sends the card to its drawn picture
+      scene.panes?.length
+        ? loadScenePanes(scene).catch((err: unknown) => {
+            if (scene.panes?.every((p) => p.kind === 'atr')) return [];
+            throw err;
+          })
+        : [],
+      // The same request as the candles (Lesson 58): both load or both fail
+      scene.bands ? loadSceneBands(scene).then((r) => r.bands) : null,
     ])
-      .then(([loaded, lines, panes]) => {
+      .then(([loaded, lines, panes, bands]) => {
         if (cancelled) return;
         setBars(loaded);
         setLineData(lines);
         setPaneData(panes);
+        setBandData(bands);
         setShown(frozenCount(loaded, scene));
       })
       .catch(() => {
@@ -400,6 +434,35 @@ function SingleChart({
     };
   }, [ready, lineData]);
 
+  // ── Bollinger Bands over the candles (Lesson 58, 2026-12-22): the middle line and the two outer ones, each its own series ──
+  const bandsRef = useRef<ISeriesApi<'Line'>[]>([]);
+  useEffect(() => {
+    const chart = chartRef.current;
+    if (!ready || !chart || !bandData) return;
+    // Prices to the nearest coin, as the card's sum reads; half a chart has no room for three price tags
+    const make = (color: string, outer: boolean) =>
+      chart.addSeries(LineSeries, {
+        color,
+        lineWidth: outer ? 1 : 2,
+        priceLineVisible: false,
+        lastValueVisible: !half,
+        crosshairMarkerVisible: false,
+        priceFormat: { type: 'price', precision, minMove: 10 ** -precision },
+      });
+    // Upper, middle, lower: the middle in the SMA's own blue, the outer two in purple
+    const drawn = [
+      make(chartColors.ema200, true),
+      make(chartColors.ema20, false),
+      make(chartColors.ema200, true),
+    ];
+    bandsRef.current = drawn;
+    return () => {
+      bandsRef.current = [];
+      // The chart may already be gone (the creating effect's cleanup runs too)
+      if (chartRef.current === chart) for (const line of drawn) chart.removeSeries(line);
+    };
+  }, [ready, bandData, half, precision]);
+
   // ── Lines in panes under the candles (Lesson 55, 2026-12-22): Momentum, RSI or MACD, each in a pane of its own ──
   const panesRef = useRef<PaneSeries[]>([]);
   useEffect(() => {
@@ -437,7 +500,16 @@ function SingleChart({
           priceLineVisible: false,
           lastValueVisible: true,
           crosshairMarkerVisible: false,
-          // RSI always reads on its own 0 to 100 scale, Momentum and MACD round zero
+          // RSI always reads on its own 0 to 100 scale, Momentum and MACD round zero, ATR in the coin's own units
+          ...(pane.kind === 'atr'
+            ? {
+                priceFormat: {
+                  type: 'price' as const,
+                  precision: pane.precision ?? 2,
+                  minMove: 10 ** -(pane.precision ?? 2),
+                },
+              }
+            : {}),
           ...(pane.kind === 'rsi'
             ? {
                 autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 100 } }),
@@ -467,7 +539,9 @@ function SingleChart({
             )
           : undefined;
       // Dashed lines: 30, 50 and 70 for RSI, zero for Momentum and MACD
-      for (const price of pane.kind === 'rsi' ? RSI_LINES : [0]) dashed(line, price);
+      // (ATR has none: it is never below zero)
+      for (const price of pane.kind === 'rsi' ? RSI_LINES : pane.kind === 'atr' ? [] : [0])
+        dashed(line, price);
       return { line, signal, bars };
     });
     // The candles keep the larger share, the panes share the rest
@@ -507,6 +581,20 @@ function SingleChart({
           .map((p) => ({ time: p.time as UTCTimestamp, value: p.value }))
       )
     );
+    if (bandData) {
+      const [upper, middle, lower] = bandsRef.current;
+      for (const [line, points] of [
+        [upper, bandData.upper],
+        [middle, bandData.middle],
+        [lower, bandData.lower],
+      ] as const) {
+        line?.setData(
+          points
+            .filter((p) => p.time <= lastTime)
+            .map((p) => ({ time: p.time as UTCTimestamp, value: p.value }))
+        );
+      }
+    }
     paneData.forEach((pane, i) => {
       const upTo = <T extends { time: number }>(points: T[] | undefined) =>
         (points ?? []).filter((p) => p.time <= lastTime);
@@ -549,7 +637,7 @@ function SingleChart({
       to: bars.length - 1 + rightRoom,
     });
     if (chartRef.current) onReady?.({ chart: chartRef.current, series, bars });
-  }, [bars, count, scene, onReady, half, lineData, paneData]);
+  }, [bars, count, scene, onReady, half, lineData, paneData, bandData]);
 
   if (failed) return <>{fallback}</>;
   return (
@@ -560,12 +648,12 @@ function SingleChart({
           ? `${styles.chart} ${styles.tall}`
           : half
             ? `${styles.chart} ${styles.half}`
-            : scene.panes?.length
+            : paneData.length > 0
               ? `${styles.chart} ${styles.paned}`
               : styles.chart
       }
       role="img"
-      aria-label={half ? `${COIN_NAMES[scene.symbol]} daily candles` : scene.label}
+      aria-label={half ? `${halfName ?? COIN_NAMES[scene.symbol]} daily candles` : scene.label}
       {...guide('lesson.chart')}
     />
   );

@@ -330,6 +330,22 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'checkpoint', id: 'checkpoint-ch16', access: FREE },
     ],
   },
+  {
+    // Chapter 17 (outline notes 214, 2026-12-22): our own title, green (the tones cycle green, amber, purple).
+    // Built lesson by lesson, one PR each; its checkpoint closes it (2026-12-22)
+    id: 'ch17',
+    number: 17,
+    title: 'How wide are the swings?',
+    tone: 'green',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-bollinger-bands', access: FREE },
+      { kind: 'lesson', id: 'lesson-squeeze', access: FREE },
+      { kind: 'lesson', id: 'lesson-atr', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch17', access: FREE },
+    ],
+  },
 ];
 
 /**

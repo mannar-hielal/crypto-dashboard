@@ -12109,6 +12109,700 @@ function CountBarsAgree() {
   );
 }
 
+// ─── Lesson 58 (chapter 17, 2026-12-22): two lines round the average ───
+// The closes, the candles and the lines are made up (SunCoin; no real figures in them); the two bar pictures are
+// drawn from our counts of Bitcoin, Solana and LINK (Bybit spot daily candles, closed days to 20 Dec 2026). Amber
+// and white; green and red only for an up or a down candle.
+
+const PeekBands = peek([
+  { Icon: ChartLine, line1: 'Average', line2: 'and a gap' },
+  { Icon: Ruler, line1: 'Wide or', line2: 'narrow' },
+  { Icon: Prohibit, line1: 'Not a', line2: 'fence' },
+  { Icon: Target, line1: 'Touch is', line2: 'no signal' },
+]);
+
+/** Four made-up closes, 96, 104, 96 and 104, round their average of 100: each with a bar showing how far it sits */
+function DistanceBars() {
+  const y = (v: number) => 76 - (v - 100) * 5;
+  const closes = [96, 104, 96, 104];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        SunCoin, made up
+      </Say>
+      <line
+        x1="100"
+        x2="308"
+        y1={y(100)}
+        y2={y(100)}
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+        strokeWidth="1.5"
+      />
+      {closes.map((v, i) => {
+        const cx = 128 + i * 48;
+        const up = v > 100;
+        return (
+          <g key={i}>
+            <rect
+              x={cx - 7}
+              y={up ? y(v) : y(100)}
+              width="14"
+              height={Math.abs(y(v) - y(100))}
+              rx="2"
+              className={`${styles.body} ${styles.white}`}
+            />
+            <Say x={cx} y={up ? y(v) - 5 : y(v) + 13} tone="white">
+              {String(v)}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={124} tone="amber">
+        average 100: every close is 4 away
+      </Say>
+    </>
+  );
+}
+
+/** Three lines round made-up candles: close together on the left, far apart on the right (the lessons' charts' fallback) */
+function BandLines() {
+  const xs = [112, 135, 158, 181, 204, 227, 250, 273, 296];
+  const upper = [52, 52, 51, 49, 44, 38, 32, 28, 26];
+  const lower = [82, 82, 83, 85, 90, 98, 104, 108, 110];
+  const middle = upper.map((u, i) => (u + lower[i]) / 2);
+  const closes = [67, 66, 69, 65, 63, 56, 49, 45, 43];
+  const line = (ys: number[]) => ys.map((v, i) => `${i ? 'L' : 'M'}${xs[i]} ${v}`).join(' ');
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        three lines round the price
+      </Say>
+      <path d={line(upper)} className={`${styles.stroke} ${styles.amber}`} strokeWidth="1.5" />
+      <path d={line(lower)} className={`${styles.stroke} ${styles.amber}`} strokeWidth="1.5" />
+      <path d={line(middle)} className={`${styles.stroke} ${styles.white}`} strokeWidth="2" />
+      {xs.map((x, i) => {
+        const up = i > 0 && closes[i] < closes[i - 1];
+        return (
+          <g key={x} className={up ? styles.up : styles.down}>
+            <line x1={x} x2={x} y1={closes[i] - 7} y2={closes[i] + 7} className={styles.wick} />
+            <rect
+              x={x - 5}
+              y={closes[i] - 4}
+              width="10"
+              height="8"
+              rx="1"
+              className={styles.body}
+            />
+          </g>
+        );
+      })}
+      <Say x={204} y={128} tone="white">
+        top, middle and bottom line
+      </Say>
+      <Say x={204} y={146} tone="amber">
+        close: calm, far apart: wild
+      </Say>
+    </>
+  );
+}
+
+/** Our count: 87 of every 100 closes sat between the two outer lines, drawn as 100 squares */
+function BandsInside() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {Array.from({ length: 100 }, (_, i) => (
+        <rect
+          key={i}
+          x={108 + (i % 10) * 12}
+          y={20 + Math.floor(i / 10) * 12}
+          width="10"
+          height="10"
+          rx="2"
+          className={`${styles.body} ${i < 87 ? styles.amber : styles.muted}`}
+        />
+      ))}
+      <Say x={236} y={64} tone="amber" anchor="start">
+        87 inside
+      </Say>
+      <Say x={236} y={78} tone="muted" anchor="start">
+        13 outside
+      </Say>
+      <Say x={236} y={98} tone="white" anchor="start">
+        of 100 closes
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        3 coins, daily closes, Bybit spot
+      </Say>
+    </>
+  );
+}
+
+/** Our count after a first close beyond a line: back at the middle within 10 days, and the next close also beyond, above against below */
+function CountBarsBands() {
+  const base = 88;
+  const k = 0.6;
+  const groups: [number, string, string, number, number][] = [
+    [160, 'back to middle', 'in 10 days', 44.7, 33.9],
+    [262, 'next close', 'also beyond', 62.1, 53.7],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        after a first close beyond a line
+      </Say>
+      {groups.map(([cx, line1, line2, above, below]) => (
+        <g key={line1}>
+          {[
+            [cx - 32, above, styles.amber],
+            [cx + 2, below, styles.white],
+          ].map(([x, v, tone]) => (
+            <g key={String(x)}>
+              <rect
+                x={Number(x)}
+                y={base - Number(v) * k}
+                width="30"
+                height={Number(v) * k}
+                rx="2"
+                className={`${styles.body} ${tone}`}
+              />
+              <Say x={Number(x) + 15} y={base - Number(v) * k - 4} tone="white">
+                {Number(v).toFixed(1)}
+              </Say>
+            </g>
+          ))}
+          <Say x={cx} y={base + 13} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 25} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={126} tone="amber">
+        amber: over the top line
+      </Say>
+      <Say x={204} y={138} tone="white">
+        white: under the bottom line
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        132 and 121 events, Bybit spot
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 59 (chapter 17, 2026-12-22): after the calm ───
+// The candles and the lines are made up (no real figures in them); the two bar pictures are drawn from our counts of
+// Bitcoin, Solana and LINK (Bybit spot daily candles, closed days to 20 Dec 2026). Amber and white; green and red only
+// for an up or a down candle.
+
+const PeekSqueeze = peek([
+  { Icon: Moon, line1: 'Calm,', line2: 'then?' },
+  { Icon: Compass, line1: 'Which', line2: 'way?' },
+  { Icon: Target, line1: 'Close,', line2: 'not poke' },
+  { Icon: Notebook, line1: 'Plan', line2: 'first' },
+]);
+
+/** Our count after a squeeze: wider swings in the next 10 days, against any very calm stretch and any day */
+function CountBarsSqueeze() {
+  const base = 88;
+  const k = 0.6;
+  const groups: [number, string, string, number, string][] = [
+    [140, 'after a', 'squeeze', 74.5, styles.amber],
+    [204, 'any very', 'calm stretch', 80.4, styles.white],
+    [268, 'any', 'day', 48.5, styles.muted],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        wider swings in the next 10 days
+      </Say>
+      {groups.map(([cx, line1, line2, v, tone]) => (
+        <g key={line1}>
+          <rect
+            x={cx - 18}
+            y={base - v * k}
+            width="36"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${tone}`}
+          />
+          <Say x={cx} y={base - v * k - 4} tone="white">
+            {v.toFixed(1)}
+          </Say>
+          <Say x={cx} y={base + 13} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 25} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={126} tone="amber">
+        47 squeezes, 3 coins
+      </Say>
+      <Say x={204} y={138} tone="muted">
+        a squeeze spots a calm, not a special one
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        Bybit spot, daily
+      </Say>
+    </>
+  );
+}
+
+/** Our count after the first close beyond a band that followed a squeeze, against any first close beyond a band */
+function CountBarsPoke() {
+  const base = 88;
+  const k = 0.6;
+  const groups: [number, string, string, number, string][] = [
+    [128, 'back inside', 'next close', 36, styles.amber],
+    [204, 'further on', 'in 10 days', 66.7, styles.amber],
+    [280, 'any first', 'beyond band', 50.2, styles.muted],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        first close beyond a band
+      </Say>
+      {groups.map(([cx, line1, line2, v, tone]) => (
+        <g key={line1}>
+          <rect
+            x={cx - 18}
+            y={base - v * k}
+            width="36"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${tone}`}
+          />
+          <Say x={cx} y={base - v * k - 4} tone="white">
+            {String(v)}
+          </Say>
+          <Say x={cx} y={base + 13} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 25} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={126} tone="amber">
+        amber: after a squeeze (45)
+      </Say>
+      <Say x={204} y={138} tone="muted">
+        grey: any first close beyond a band (253)
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        a small lean, not a rule
+      </Say>
+    </>
+  );
+}
+
+/** Made-up candles and three lines: calm and close together, then two ways out of the same calm */
+function SqueezeExits() {
+  const calmX = [112, 130, 148, 166, 184];
+  const calmClose = [68, 66, 69, 67, 68];
+  const outX = [208, 232, 256, 280];
+  const up = [58, 48, 38, 30];
+  const down = [78, 88, 98, 106];
+  // The lines run through the calm days, then open both ways
+  const xs = [...calmX, ...outX];
+  const upper = [56, 55, 56, 55, 55, 46, 36, 28, 22];
+  const lower = [80, 81, 80, 81, 80, 90, 100, 108, 114];
+  const middle = upper.map((u, i) => (u + lower[i]) / 2);
+  const line = (ys: number[]) => ys.map((v, i) => `${i ? 'L' : 'M'}${xs[i]} ${v}`).join(' ');
+  const candle = (x: number, c: number, isUp: boolean, key: string) => (
+    <g key={key} className={isUp ? styles.up : styles.down}>
+      <line x1={x} x2={x} y1={c - 6} y2={c + 6} className={styles.wick} />
+      <rect x={x - 5} y={c - 3.5} width="10" height="7" rx="1" className={styles.body} />
+    </g>
+  );
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        three lines round the price
+      </Say>
+      <path d={line(upper)} className={`${styles.stroke} ${styles.amber}`} strokeWidth="1.5" />
+      <path d={line(lower)} className={`${styles.stroke} ${styles.amber}`} strokeWidth="1.5" />
+      <path d={line(middle)} className={`${styles.stroke} ${styles.white}`} strokeWidth="2" />
+      {calmX.map((x, i) => candle(x, calmClose[i], i % 2 === 0, `c${x}`))}
+      {outX.map((x, i) => candle(x, up[i], true, `u${x}`))}
+      {outX.map((x, i) => candle(x, down[i], false, `d${x}`))}
+      <Say x={204} y={132} tone="white">
+        top, middle and bottom line
+      </Say>
+      <Say x={204} y={146} tone="amber">
+        same calm, two ways out
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 60 (chapter 17, 2026-12-22): how far a day usually travels ───
+// The candles and the SunCoin sums are made up; the bar pictures are drawn from our counts of Bitcoin, Solana and LINK
+// (Bybit spot daily candles, closed days to 20 Dec 2026), and `atrBars` from Bitcoin's real days of 1 to 6 December
+// 2026. Amber and white; green and red only for an up or a down candle.
+
+const PeekAtr = peek([
+  { Icon: Ruler, line1: 'True', line2: 'range' },
+  { Icon: ChartLine, line1: '14-day', line2: 'ATR' },
+  { Icon: Target, line1: 'Stop at', line2: 'k × ATR' },
+  { Icon: ArrowsClockwise, line1: 'Swings', line2: 'carry on' },
+]);
+
+/** Three bars of one count, each with its value over it and two lines under it (a flat 3% stop, or a stop in ATRs) */
+function CountThree({
+  title,
+  groups,
+  notes,
+  decimals = 0,
+}: {
+  title: string;
+  decimals?: number;
+  groups: [number, string, string, number, string][];
+  notes: [string, 'amber' | 'white' | 'muted'][];
+}) {
+  const base = 84;
+  const k = 0.6;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        {title}
+      </Say>
+      {groups.map(([cx, line1, line2, v, tone]) => (
+        <g key={`${line1}${line2}`}>
+          <rect
+            x={cx - 18}
+            y={base - v * k}
+            width="36"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${tone}`}
+          />
+          <Say x={cx} y={base - v * k - 4} tone="white">
+            {v.toFixed(decimals)}
+          </Say>
+          <Say x={cx} y={base + 13} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 25} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      {notes.map(([text, tone], i) => (
+        <Say key={text} x={204} y={126 + i * 12} tone={tone}>
+          {text}
+        </Say>
+      ))}
+    </>
+  );
+}
+
+/** Our count of a flat 3% stop: reached within 5 days on 54% of Bitcoin's days, 75% of Solana's and 75% of LINK's */
+function FixedStops() {
+  return (
+    <CountThree
+      title="a stop 3% under the close"
+      groups={[
+        [140, 'Bitcoin', '', 54, styles.amber],
+        [204, 'Solana', '', 75, styles.amber],
+        [268, 'LINK', '', 75, styles.amber],
+      ]}
+      notes={[
+        ['reached within 5 days', 'amber'],
+        ['the same 3%, three very different coins', 'muted'],
+        ['Bybit spot, daily', 'muted'],
+      ]}
+    />
+  );
+}
+
+/** Our count of a stop in ATRs: reached within 5 days on 44.4%, 15.7% and 6.0% of days, three coins pooled */
+function AtrStops() {
+  return (
+    <CountThree
+      title="a stop 1, 2 or 3 × ATR under the close"
+      decimals={1}
+      groups={[
+        [140, 'stop at', '1 × ATR', 44.4, styles.amber],
+        [204, 'stop at', '2 × ATR', 15.7, styles.amber],
+        [268, 'stop at', '3 × ATR', 6.0, styles.amber],
+      ]}
+      notes={[
+        ['reached within 5 days, 5,603 days', 'amber'],
+        ['Bitcoin, Solana and LINK ended close', 'muted'],
+        ['Bybit spot, daily', 'muted'],
+      ]}
+    />
+  );
+}
+
+/** Our count of a target and a stop the same distance away: touched about equally often at 1 × and 2 × ATR */
+function CountBarsTarget() {
+  const base = 88;
+  const k = 1;
+  const pairs: [number, string, string, number, string][] = [
+    [128, 'target', '1 ×', 43.4, styles.white],
+    [164, 'stop', '1 ×', 44.4, styles.amber],
+    [244, 'target', '2 ×', 16.6, styles.white],
+    [280, 'stop', '2 ×', 15.7, styles.amber],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        touched within 5 days
+      </Say>
+      {pairs.map(([cx, line1, line2, v, tone]) => (
+        <g key={`${line1}${line2}`}>
+          <rect
+            x={cx - 14}
+            y={base - v * k}
+            width="28"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${tone}`}
+          />
+          <Say x={cx} y={base - v * k - 4} tone="white">
+            {String(v)}
+          </Say>
+          <Say x={cx} y={base + 13} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 25} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={126} tone="amber">
+        a distance, not an edge
+      </Say>
+      <Say x={204} y={138} tone="muted">
+        k × ATR above against k × ATR below
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        3 coins, 5,603 days
+      </Say>
+    </>
+  );
+}
+
+/** One made-up candle after a jump: three distances measured from yesterday's close and today's low and high, the longest lit */
+function TrueRange() {
+  const y = (p: number) => 112 - (p - 50) * 8;
+  const arrows: [number, number, number, string, string, string, boolean][] = [
+    [184, y(52), y(56), '4.00', 'high', '− low', false],
+    [238, y(50), y(56), '6.00', 'high −', 'close', true],
+    [292, y(52), y(50), '−2.00', 'close', '− low', false],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        SunCoin, made up: three distances
+      </Say>
+      {[56, 52, 50].map((p) => (
+        <line
+          key={p}
+          x1="100"
+          x2="310"
+          y1={y(p)}
+          y2={y(p)}
+          className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+          strokeWidth="1"
+        />
+      ))}
+      <g className={styles.up}>
+        <line x1="112" x2="112" y1={y(50.2)} y2={y(48.3)} className={styles.wick} />
+        <rect
+          x="106"
+          y={y(50)}
+          width="12"
+          height={y(48.6) - y(50)}
+          rx="1"
+          className={styles.body}
+        />
+      </g>
+      <g className={styles.up}>
+        <line x1="150" x2="150" y1={y(56)} y2={y(52)} className={styles.wick} />
+        <rect x="143" y={y(55)} width="14" height={y(54) - y(55)} rx="1" className={styles.body} />
+      </g>
+      {arrows.map(([x, from, to, value, line1, line2, lit]) => (
+        <g key={value}>
+          <line
+            x1={x}
+            x2={x}
+            y1={from}
+            y2={to}
+            className={`${styles.stroke} ${lit ? styles.amber : styles.muted}`}
+            strokeWidth={lit ? 3 : 1.5}
+          />
+          <Say x={x} y={56} tone={lit ? 'amber' : 'muted'}>
+            {value}
+          </Say>
+          <Say x={x} y={123} tone={lit ? 'white' : 'muted'}>
+            {line1}
+          </Say>
+          <Say x={x} y={134} tone={lit ? 'white' : 'muted'}>
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={149} tone="amber">
+        the biggest counts: 6.00
+      </Say>
+    </>
+  );
+}
+
+/** Fourteen made-up true ranges and one tall new one: the ATR line moves up by a sliver */
+function AtrSmooth() {
+  const base = 112;
+  const old = [20, 26, 18, 24, 30, 22, 26, 20, 24, 28, 22, 26, 24, 20];
+  const mean = old.reduce((a, b) => a + b, 0) / 14;
+  const next = (mean * 13 + 70) / 14;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        14 true ranges and one wild day, made up
+      </Say>
+      {old.map((h, i) => (
+        <rect
+          key={i}
+          x={106 + i * 11}
+          y={base - h}
+          width="7"
+          height={h}
+          rx="1"
+          className={`${styles.body} ${styles.white}`}
+        />
+      ))}
+      <rect
+        x={274}
+        y={base - 70}
+        width="9"
+        height={70}
+        rx="1"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <path
+        d={`M104 ${base - mean} L262 ${base - mean} L290 ${base - next}`}
+        className={`${styles.stroke} ${styles.white}`}
+        strokeWidth="2"
+      />
+      <Say x={204} y={130} tone="white">
+        one wild day lifts the line a little
+      </Say>
+      <Say x={204} y={144} tone="muted">
+        by a 14th of how far it beat the line
+      </Say>
+    </>
+  );
+}
+
+/** A stop two ATRs under an entry: the entry line, two brackets of one ATR each, and the stop line (SunCoin, made up) */
+function AtrStopSum() {
+  const y = (p: number) => 44 + (100 - p) * 5.5;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        SunCoin, made up
+      </Say>
+      <line
+        x1="112"
+        x2="300"
+        y1={y(100)}
+        y2={y(100)}
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <line
+        x1="112"
+        x2="300"
+        y1={y(91.28)}
+        y2={y(91.28)}
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <path
+        d={`M130 ${y(100)} L130 ${y(91.28)} M124 ${y(100)} L136 ${y(100)} M124 ${y(95.64)} L136 ${y(95.64)} M124 ${y(91.28)} L136 ${y(91.28)}`}
+        className={`${styles.stroke} ${styles.muted}`}
+        strokeWidth="1.5"
+      />
+      <Say x={146} y={y(97.8) + 4} tone="muted" anchor="start">
+        ATR 4.36
+      </Say>
+      <Say x={146} y={y(93.5) + 4} tone="muted" anchor="start">
+        ATR 4.36
+      </Say>
+      <Say x={236} y={y(100) - 5} tone="white">
+        entry 100.00
+      </Say>
+      <Say x={236} y={y(91.28) + 14} tone="amber">
+        stop 91.28
+      </Say>
+      <Say x={204} y={128} tone="amber">
+        stop 2 × ATR below the entry
+      </Say>
+      <Say x={204} y={142} tone="muted">
+        before fees and any fill below the stop
+      </Say>
+    </>
+  );
+}
+
+/** Bitcoin's real days of 1 to 6 December 2026: candles, a bar of true range under each, and the ATR line (the charts' fallback) */
+function AtrBars() {
+  const days = [
+    { o: 59_613.1, h: 61_509.1, l: 59_264.2, c: 59_694.3, tr: 2_244.9, atr: 2_827.53 },
+    { o: 59_694.3, h: 60_745.8, l: 58_785.4, c: 58_934.2, tr: 1_960.4, atr: 2_765.59 },
+    { o: 58_934.2, h: 59_648.4, l: 50_848.0, c: 52_851.1, tr: 8_800.4, atr: 3_196.65 },
+    { o: 52_851.1, h: 53_656.7, l: 41_858.0, c: 45_490.8, tr: 11_798.7, atr: 3_811.08 },
+    { o: 45_490.8, h: 45_931.2, l: 40_850.0, c: 43_081.3, tr: 5_081.2, atr: 3_901.81 },
+    { o: 43_081.3, h: 47_366.4, l: 42_935.4, c: 46_434.1, tr: 4_431.0, atr: 3_939.6 },
+  ];
+  const sy = scaleTo(40_850, 61_509.1, 26, 66);
+  const base = 140;
+  const bar = (v: number) => (v * 38) / 11_800;
+  const x = (i: number) => 120 + i * 38;
+  const line = days.map((d, i) => `${i ? 'L' : 'M'}${x(i)} ${base - bar(d.atr)}`).join(' ');
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={20} tone="muted">
+        Bitcoin, 1 to 6 December 2026
+      </Say>
+      {days.map((d, i) => (
+        <g key={i}>
+          <Ohlc c={{ open: d.o, close: d.c, high: d.h, low: d.l }} cx={x(i)} w={12} sy={sy} />
+          <rect
+            x={x(i) - 8}
+            y={base - bar(d.tr)}
+            width="16"
+            height={bar(d.tr)}
+            rx="1"
+            className={`${styles.body} ${styles.white}`}
+          />
+        </g>
+      ))}
+      <path d={line} className={`${styles.stroke} ${styles.amber}`} strokeWidth="2" />
+      <Say x={204} y={152} tone="muted">
+        bars: true range · line: ATR
+      </Say>
+    </>
+  );
+}
+
 const RsiMarks = () => <RsiGauge marks />;
 
 const ART: Record<LessonArtId, () => JSX.Element> = {
@@ -12451,6 +13145,23 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   twoThermometers: TwoThermometers,
   clashPanes: ClashPanes,
   countBarsAgree: CountBarsAgree,
+  peekBands: PeekBands,
+  distanceBars: DistanceBars,
+  bandLines: BandLines,
+  bandsInside: BandsInside,
+  countBarsBands: CountBarsBands,
+  peekSqueeze: PeekSqueeze,
+  countBarsSqueeze: CountBarsSqueeze,
+  countBarsPoke: CountBarsPoke,
+  squeezeExits: SqueezeExits,
+  peekAtr: PeekAtr,
+  fixedStops: FixedStops,
+  trueRange: TrueRange,
+  atrSmooth: AtrSmooth,
+  atrStops: AtrStops,
+  atrStopSum: AtrStopSum,
+  countBarsTarget: CountBarsTarget,
+  atrBars: AtrBars,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

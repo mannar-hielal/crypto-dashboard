@@ -6,6 +6,9 @@
 
 import { marketApi } from '@crypto-dashboard/sdk';
 import {
+  sceneBandBars,
+  sceneBandCandles,
+  sceneBands,
   sceneEndMs,
   sceneLineCandles,
   sceneLines,
@@ -14,6 +17,7 @@ import {
   type ScenePane,
   toBars,
   type LessonBar,
+  type SceneBands,
   type SceneLine,
 } from './lessonChartData';
 import type { ChartScene } from './lessons';
@@ -24,6 +28,9 @@ const CACHE_MAX = 16;
 const cache = new Map<string, Promise<LessonBar[]>>();
 
 export function loadScene(scene: ChartScene): Promise<LessonBar[]> {
+  // A scene with bands asks once, for its bars and the window before them (Lesson 58): the candles and the
+  // three lines then fail or load together, so the card never loses its chart because only a line failed
+  if (scene.bands) return loadSceneBands(scene).then((r) => r.bars);
   // A scene reads the USDT perpetual unless it asks for spot (its text quotes spot prices)
   const category = scene.category ?? 'linear';
   const key = `${category}:${scene.symbol}:${scene.end}:${scene.bars}`;
@@ -38,6 +45,32 @@ export function loadScene(scene: ChartScene): Promise<LessonBar[]> {
       throw err;
     });
   cache.set(key, promise);
+  return promise;
+}
+
+const bandCache = new Map<string, Promise<{ bars: LessonBar[]; bands: SceneBands }>>();
+
+/**
+ * A scene's candles and its three Bollinger lines (Lesson 58, 2026-12-22) from one request: the bars and
+ * the window before them, cached the same way. A failed load is forgotten.
+ */
+export function loadSceneBands(
+  scene: ChartScene
+): Promise<{ bars: LessonBar[]; bands: SceneBands }> {
+  const category = scene.category ?? 'linear';
+  const wanted = sceneBandCandles(scene);
+  const key = `${category}:${scene.symbol}:${scene.end}:${scene.bars}:${wanted}`;
+  const hit = bandCache.get(key);
+  if (hit) return hit;
+  if (bandCache.size >= CACHE_MAX) bandCache.clear();
+  const promise = marketApi
+    .getCandles(scene.symbol, '1d', wanted, category, sceneEndMs(scene))
+    .then((r) => ({ bars: sceneBandBars(scene, r.candles), bands: sceneBands(scene, r.candles) }))
+    .catch((err: unknown) => {
+      bandCache.delete(key);
+      throw err;
+    });
+  bandCache.set(key, promise);
   return promise;
 }
 
@@ -92,6 +125,7 @@ export function loadScenePanes(scene: ChartScene): Promise<ScenePane[]> {
 /** Test seam: forget what was loaded */
 export function clearLessonChartCache(): void {
   cache.clear();
+  bandCache.clear();
   lineCache.clear();
   paneCache.clear();
 }
