@@ -107,6 +107,10 @@ export const LESSON_IDS = [
   'lesson-backtest',
   'lesson-hold-up',
   'lesson-forward-test',
+  'lesson-after-a-loss',
+  'lesson-too-sure-too-busy',
+  'lesson-stories-we-tell',
+  'lesson-steady-hands',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -711,7 +715,24 @@ export type LessonArtId =
   // Chapter 24, Lesson 86 (2026-12-22)
   | 'peekForward'
   | 'oneInEight'
-  | 'batchBars';
+  | 'batchBars'
+  // Chapter 25, Lesson 87 (2026-12-22)
+  | 'peekAfterLoss'
+  | 'lossTwoRooms'
+  | 'lossScale'
+  | 'doubleBars'
+  // Chapter 25, Lesson 88 (2026-12-22)
+  | 'peekTooSure'
+  | 'streakBars'
+  | 'fomoDoor'
+  // Chapter 25, Lesson 89 (2026-12-22)
+  | 'peekStories'
+  | 'leaderboard'
+  | 'sunkTag'
+  // Chapter 25, Lesson 90 (2026-12-22)
+  | 'peekSteady'
+  | 'redCandle'
+  | 'ifThenCard';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -1622,6 +1643,30 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'The lesson’s four topics as a numbered path: rules frozen, read a batch, check first, keep the numbers.',
   oneInEight:
     'Eight bars of made-up trade results in R: one green bar up, a win of plus 2 R, then seven red bars down, stops of minus 1 R each, minus 5 R in all.',
+  peekAfterLoss:
+    'The lesson’s four topics as a numbered path: loss pain, win it back, chase a loss, first step.',
+  lossTwoRooms:
+    'Two panels. Plan: a note says stop hit, plan kept, with a made-up loss of 12.00. Urge: a hand over a Buy button.',
+  lossScale:
+    'A balance scale with a coin of plus 100 in the left pan and a coin of minus 100 in the right pan, which sits lower: same size, different weight.',
+  doubleBars:
+    'Four bars of made-up losses on a 10,000 account when the risk is doubled after each loss: 100, 200, 400 and 800. They add to 1,500 lost, 15% of 10,000, where four flat 1% bets would lose 400, 4%. Fees left out.',
+  peekTooSure:
+    'The lesson’s four topics as a numbered path: a win streak, a busy week, the hurry to join, a steady size.',
+  streakBars:
+    'Twenty narrow bars of made-up trade results in order: nine wins going up in green and eleven losses going down in red, with one run of three wins in a row, trades 5 to 7, ringed.',
+  fomoDoor: null,
+  peekStories:
+    'The lesson’s four topics as a numbered path: agree only, winners only, price paid, own records.',
+  leaderboard:
+    'A grid of 1,000 small dots with 16 of them lit in amber: in a made-up coin-flip game, about 16 of 1,000 traders are green six months in a row by luck alone. The other 984 are not on the list.',
+  sunkTag:
+    'A coin sinking below a wavy line with a price tag on it that reads paid 10.00, and beside it now 7.00 and down 30%, all made up.',
+  peekSteady: 'The lesson’s four topics as a numbered path: notice, pause, if-then, rest.',
+  redCandle:
+    'A phone screen with one tall red candle and, below it, a Close button with a pointer hovering over it. Made up.',
+  ifThenCard:
+    'A card with two halves joined by an arrow: If, with a tick, down 2% today; Then, stop for the day. A seat-belt strap with a buckle runs along its bottom edge, with the caption written before, like a belt. Made up.',
   batchBars:
     'Twenty-five narrow bars of made-up trade results in R, in order: nine wins up, six of plus 2.0 R and three of plus 1.5 R, and 16 losses of minus 1.0 R down, with a running total line that falls to minus 3.0 R after trades 6 and 20 and ends at plus 0.5 R. Rounded, fees in.',
   cancelRule:
@@ -25183,6 +25228,876 @@ const lessonForwardTest: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 87 (chapter 25, 2026-12-22): after a loss ─────────────────────────
+// Fact-checked text: note 313 (draft v2), outline note 283, reconciled in note 349 (C1, C2, C3, C8, C17, C21, C22: card 3 says
+// "From Lesson 81" and "practice trading"; the first-minute order quiz is cut (Lesson 90 owns the routine); the poker "tilt" clause is
+// cut, so no tilt word in the lesson; "chasing a loss" is the one name; the doubling sum stops at the account left, Lesson 15 owns the
+// climb back; one help sentence in the canonical wording). Every figure is made up; the studies' figures are cited, never computed
+// (Camerer and Hogarth 1999, Tversky and Kahneman 1992, Gal and Rucker 2018, Yechiam 2019, Thaler and Johnson 1990, Coval and Shumway
+// 2005: each stated as one study or one group, not a law). Sums re-run 2026-12-22: 100 × 0.5 = 50; 80 × 0.5 = 40; 50 − 40 = 10;
+// 80 × 2 = 160; 160 × 0.5 = 80; 50 − 80 = −30; 100 + 200 = 300, + 400 = 700, + 800 = 1,500; 10,000 − 1,500 = 8,500; 1,500 ÷ 10,000
+// = 15%; four flat 1% bets 400 = 4%; 800 ÷ 10,000 = 8%. The app: the Journal tab only (Lesson 28); no mood field, no cooldown or
+// lock-out, no streak counter. Practice tour pending (`journal-a-feeling` does not exist): no button.
+
+const lessonAfterLoss: Lesson = {
+  id: 'lesson-after-a-loss',
+  number: 87,
+  title: 'After a loss',
+  stage: 'Your feelings and your trades',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'A stop that did its job',
+      art: 'lossTwoRooms',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Zoe’s stop is hit. The SunCoin trade closes 12.00 down, made-up numbers. She followed her plan: the entry, the stop and the size were written first. Nothing went wrong. Still her stomach drops, and her hand drifts toward the buy button. Why does a loss that was part of the plan still sting?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekAfterLoss',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'Why a loss can feel bigger than a gain',
+        'Why people bet bigger to get even',
+        'What chasing a loss looks like in your records',
+        'A first step after a stop (Lesson 90 adds the full routine)',
+      ],
+    },
+    {
+      title: 'Feelings come with trading',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Feelings are part of trading, not a flaw. Practice trading is a gentle test: no real money is lost. From Lesson 81, practice results do not carry over one to one: fills, fees and feelings differ in a real account. Read on as things to watch for, not a verdict on you.',
+    },
+    {
+      title: 'A loss can weigh more',
+      art: 'lossScale',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: '[[Loss aversion|loss-aversion]] means a loss tends to feel bigger than a gain of the same size. In one lab study it weighed about twice as much (Tversky and Kahneman, 1992: a median of 2.25, 25 students). Later papers dispute how big the effect is and how widely it holds (Gal and Rucker, 2018; Yechiam, 2019). Take it as a tendency many people show, not a law.',
+    },
+    {
+      title: 'How sure is it?',
+      quiz: {
+        question: 'What does loss aversion claim, and how sure are we?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'Traders always sell their winners too early and hold their losers far too long',
+          'Every loss is bad and every gain is good, for every person, every single time',
+          'In many studies a loss weighs more than an equal gain; the size is argued',
+          'A gain weighs double a loss, and that question has been settled for good',
+        ],
+        correct: 2,
+        explain:
+          'Loss aversion is a tendency seen in many studies: a loss tends to weigh more than a gain of the same size. How much more, and for whom, is still argued. It does not say you always sell winners, and the “double” was a median in small groups, not a fixed number.',
+      },
+    },
+    {
+      title: 'Math: a bet that feels bad',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'A made-up coin-flip bet: win 100 or lose 80, each half the time. Say a loss weighs double. That is a round number for the sum, not a measurement. Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Win, plain', sum: '100 × 0.5 = 50' },
+          { label: 'Loss, plain', sum: '80 × 0.5 = 40' },
+          { label: 'Net, plain', sum: '50 − 40 = 10' },
+          { label: 'Loss, doubled', sum: '80 × 2 = 160' },
+          { label: 'Loss, as felt', sum: '160 × 0.5 = 80' },
+          { label: 'Net, as felt', sum: '50 − 80 = −30' },
+        ],
+        answer:
+          'On average the bet pays **+10**. If a loss weighs double, it feels like **−30**. A bet with a positive average can feel like a bad one. This is a model of a feeling, not a measure of you. An example, not advice.',
+      },
+    },
+    {
+      title: 'Getting back to even',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'After a loss, some people take more risk to get back to even. In lab choices this showed only when a bet could erase the loss (Thaler and Johnson, 1990). Among Chicago Treasury-futures floor traders, those down in the morning took more risk in the afternoon (Coval and Shumway, 2005). One group, one market: not everyone, not every time. Call it the break-even wish. It is the wish, before any trade is placed.',
+    },
+    {
+      title: 'Revenge trading',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: '[[Revenge trading|revenge-trading]] is a trade placed to win a loss back, not because the plan says so. From Lesson 25, it is the urge behind Lena’s wish to double her size. A traders’ word for a habit, not a diagnosis.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as digging out of a hole by digging faster: the shovel is your size. Where it stops matching: a trade can also win. The trouble is that the hole gets deeper when it does not.',
+      },
+    },
+    {
+      title: 'Pick three: signs of a chase',
+      quiz: {
+        format: 'pick',
+        question: 'Which three are signs you may be chasing a loss? Pick three.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'stand' },
+        tiles: [
+          { label: 'A size bigger than the plan', icon: 'pie', right: true },
+          { label: 'Writing one line', icon: 'note', right: false },
+          { label: 'Skipping the stop', icon: 'lightning', right: true },
+          { label: 'Waiting for your setup', icon: 'calendar', right: false },
+          { label: 'A trade with no plan written', icon: 'eye', right: true },
+          { label: 'Keeping the planned size', icon: 'calm', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Chasing a loss shows as a bigger size than the plan, a skipped stop, or a trade with no plan written. Writing a line, waiting for your setup and keeping the planned size are what the plan asks for.',
+      },
+    },
+    {
+      title: 'Math: doubling after each loss',
+      art: 'doubleBars',
+      presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+      text: 'Zoe has 10,000 and risks 1%, which is 100 (Lesson 17). After each loss she doubles the risk, and every stop is hit. Made up, fees left out, an example, not advice. Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Losses 1 and 2', sum: '100 + 200 = 300' },
+          { label: 'Plus loss 3', sum: '300 + 400 = 700' },
+          { label: 'Plus loss 4', sum: '700 + 800 = 1,500' },
+          { label: 'Account left', sum: '10,000 − 1,500 = 8,500' },
+        ],
+        answer:
+          'Four losses took **1,500**, which is **15%** of 10,000, not the 4% that four flat 1% bets would cost. The fourth risk was 8% of the start, far over the 1% to 2% of Lesson 17. A fall needs a bigger rise to climb back (Lesson 82).',
+      },
+    },
+    {
+      title: 'The chase loop',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'A loss or a miss can push a rushed entry. That trade loses, and pushes the next one. Call it the chase loop: chasing a loss, again and again. Signs: a bigger size, a skipped stop, hurry. Let the stop close the trade; do not reopen it by hand. A plan written when calm can help you break the loop.',
+    },
+    {
+      title: 'Match: name the habit',
+      quiz: {
+        format: 'match',
+        question: 'Match each name to what it means.',
+        presenter: { who: 'tick', mood: 'smile', pose: 'stand' },
+        pairs: [
+          {
+            term: 'Revenge trading',
+            meaning: 'A trade placed to win a loss back, not because the plan says so',
+          },
+          { term: 'Loss aversion', meaning: 'A loss that weighs more than an equal gain' },
+          {
+            term: 'The break-even wish',
+            meaning: 'Wanting to get back to even, before any trade is placed',
+          },
+          {
+            term: 'The chase loop',
+            meaning: 'Rushed entries in a chain: each loss pushes the next entry',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Each name points at one thing you can see: a trade the plan did not ask for, an uneven weight, a wish, a rush that repeats. Naming it does not fix it, but it lets you notice it, which is the first step of Lesson 18’s pause.',
+      },
+    },
+  ],
+  // Your call, after the last card
+  moment: {
+    context:
+      'Zoe’s planned SunCoin trade just hit its stop: 12.00 lost, made up. Now she sees another coin that looks obvious to her. She has no plan written for it, and she wants the loss back.',
+    question: 'What does she do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Take it now at double her usual size, so that one win repairs the loss',
+      'Run the checklist first: with nothing written it says no, so she waits',
+      'Take it at her usual size, just this once, because the coin looks so sure',
+      'Close the app for good, because a loss shows that she cannot trade',
+    ],
+    correct: 1,
+    explain:
+      'The plan decides, not a guess about the coin. With nothing written, Lesson 28’s checklist answers no (one “no” means wait), whatever happened an hour ago. Doubling and “just this once” let the loss pick the trade, and quitting throws the plan away. The next setup can come again. An example, not advice.',
+  },
+  checks: [],
+  notePrompt:
+    'Look at your last closed trade in the Journal tab. Type one line: what you did next, and one word for how it felt. No trade yet? Write the line for the next one.',
+  canDo: [
+    { text: 'say why a loss can weigh more than a gain of the same size, and how sure we are' },
+    { text: 'name the break-even wish, revenge trading and the chase loop when you see them' },
+    { text: 'work out what doubling the risk after each loss costs' },
+    { text: 'spot the signs of chasing a loss in your own records' },
+  ],
+  recap: {
+    title: 'After a loss',
+    points: [
+      { text: 'A loss tends to weigh more than an equal gain, and studies disagree on how much.' },
+      {
+        text: 'Wanting to win a loss back can push trades the plan did not ask for: revenge trading.',
+      },
+      {
+        text: 'Chasing a loss shows in your records: a bigger size, a skipped stop, hurry. Four doubled losses cost 15%, not 4%.',
+      },
+      {
+        text: 'After a stop: write one line, step away, read your plan (Lesson 90 has the routine).',
+      },
+    ],
+    highlight: {
+      text: 'You can now name loss aversion and revenge trading, and spot a chase in your own records. If trading or money is weighing on you, talk to someone you trust or a local money-advice service. Next up: Lesson 88, “Too sure, too busy”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 88 (chapter 25, 2026-12-22): too sure, too busy ───────────────────
+// Fact-checked text: note 314 (draft v2), outline note 283, reconciled in note 349 (C1, C2, C4, C22): the first-minute order quiz is
+// cut (Lesson 90 owns the routine: card 12 says "Lesson 90 gives a one-minute routine"), so the lesson has four questions; the
+// "paper results do not carry over" line and the "an example, not advice" lines are cut; "chasing a loss" is Lesson 87's, the price
+// chase is Lesson 64's count. Every figure is made up (SunCoin, Lena): no Bybit data. The studies are cited, never computed, each as
+// one study, one group or a dispute (Moore and Healy 2008, Thaler and Johnson 1990, Miller and Sanjurjo 2018, Tversky and Kahneman
+// 1973, Barber and Odean 2000; "fear of missing out" is a word borrowed from a social-media paper, not a trading study).
+// Sums re-run 2026-12-22: 0.5 × 0.5 × 0.5 = 0.125; a run of 3 wins somewhere in 20 fair trades 0.7870 (about 79 of 100 lists); a run
+// of 5 or more losses somewhere in 100 fair trades 0.8101 (Lesson 82's 81); 4 × 2 = 8 fills a day, × 5 = 40 a week; 40 × 0.1% = 4.0%
+// added up, 1 − 0.999^40 = 3.92% exactly (shown 3.9%); one round trip, 2 fills, 0.2%; SunCoin 10.00 × 1.11 = 11.10; 9.20 − 8.80 = 0.40;
+// 11.10 − 8.80 = 2.30 = 5.75 × 0.40. The app: no alert, cooldown or mood field; no practice card (`find-the-fee` is a stop on the
+// map, not a practice-card tour): practice tour pending.
+
+const lessonTooSure: Lesson = {
+  id: 'lesson-too-sure-too-busy',
+  number: 88,
+  title: 'Too sure, too busy',
+  stage: 'Your feelings and your trades',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Three in a row',
+      art: 'streakBars',
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'Lena, a made-up trader, wins three trades in a row. In her notes she writes: “I have found it.” She plans a bigger size for the next one. What did three trades really prove?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekTooSure',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'Why a short winning streak proves little',
+        'Why more trades can mean more fees',
+        'What the fear of missing out does',
+        'A rule that keeps your size steady',
+      ],
+    },
+    {
+      title: 'A win feels like skill',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A win feels like skill. Often it is partly luck, and from the inside the two look alike. [[Overconfidence|overconfidence]] means trusting yourself more than your record supports, for example rating your own results too high (Moore and Healy, 2008).',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a forecaster who was right three days running and stops looking at the sky. Where it stops matching: a forecaster learns the next day if she was right, while a trader may wait weeks to know.',
+      },
+    },
+    {
+      title: 'What did three wins prove?',
+      quiz: {
+        question: 'Lena has won three trades in a row. Which sentence is honest?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        options: [
+          'She has found the pattern, so she can trust it.',
+          'Three trades cannot tell skill from luck.',
+          'Her next step is to double the size.',
+          'The market owes her a fourth win.',
+        ],
+        correct: 1,
+        explain:
+          'Three results are a very small sample. Skill and luck both produce them, so they cannot be told apart yet (Lesson 28: a few trades prove little). Doubling the size or expecting a fourth win treats a short run as a reason. The size comes from the plan and the loss you accept, not from a streak (Lesson 17).',
+      },
+    },
+    {
+      title: 'Money that feels free',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'A gain can change how much risk you accept next. After a win, some people treat the winnings as house money, money they cannot lose, and take bigger risks with it. This was seen in questions put to students, mostly about pretend money, and not in everyone (Thaler and Johnson, 1990). In an account, a gain is your money like any other, so a loss of it costs the same. Your plan’s size does not change.',
+    },
+    {
+      title: 'A run is not a pattern',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A run looks like a pattern, yet chance makes runs. From Lesson 82: with a fair 50% win rate, a [[losing streak|losing-streak]] of five or more turns up in 81 of 100 lists of 100 trades. Wins run the same way. Whether a lasting hot streak is real is argued (Miller and Sanjurjo, 2018). Either way our rule is the same: size from the plan.',
+    },
+    {
+      title: 'Math: three wins by luck',
+      art: 'streakBars',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Say each of Lena’s trades is a fair coin flip: a win half the time. That is a model, not real traders. How often do three trades picked in advance all win? Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Chance of one win', sum: '1 ÷ 2 = 0.5' },
+          { label: 'Two wins in a row', sum: '0.5 × 0.5 = 0.25' },
+          { label: 'Three wins in a row', sum: '0.25 × 0.5 = 0.125' },
+          { label: 'As a percent', sum: '0.125 × 100 = 12.5%' },
+        ],
+        answer:
+          'Three trades picked in advance all win **12.5%** of the time. Ask instead whether a run of three shows up anywhere in 20 trades: about **79** of 100 lists. “Somewhere” gives luck many chances, so luck alone makes streaks.',
+      },
+    },
+    {
+      title: 'Pick three: honest about a win streak',
+      quiz: {
+        format: 'pick',
+        question:
+          'Lena has won three trades in a row. Which three statements are honest? Pick three.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        tiles: [
+          { label: 'Three trades are too few to tell.', icon: 'calendar', right: true },
+          { label: 'It proves I have skill.', icon: 'eye', right: false },
+          { label: 'Chance makes runs on its own.', icon: 'repeat', right: true },
+          { label: 'I should raise my size now.', icon: 'lightning', right: false },
+          { label: 'My size still comes from my plan.', icon: 'pie', right: true },
+          { label: 'The next trade has to lose.', icon: 'calm', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A short run is too few results to read, chance makes runs without any skill, and the plan’s size (Lesson 17) does not move with a streak. “It proves skill” and “raise the size” lean on the run, and “the next trade has to lose” treats a coin as if it remembered: each fair flip starts fresh.',
+      },
+    },
+    {
+      title: 'Too many trades',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: '[[Overtrading|overtrading]] means more trades than your plan has reasons for. The market never sleeps (Lesson 1), so there is always something to do, and boredom is a feeling, not a setup. In one study of US households at a discount broker (1991 to 1996), those who traded most earned least after costs (Barber and Odean, 2000). Old, American, one broker: a warning, not a law.',
+    },
+    {
+      title: 'Math: a busy week’s fees',
+      art: 'fares',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'From Lesson 26, every ticket has a fare. Lena makes 4 round trips a day, 5 days a week, with all her money each time. A round trip is a buy and a sell, and each fill costs our spot fee of 0.1%. Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Fills a day', sum: '4 × 2 = 8' },
+          { label: 'Fills a week', sum: '8 × 5 = 40' },
+          { label: 'Fees added up, in %', sum: '40 × 0.1 = 4.0%' },
+          { label: 'One round trip a week', sum: '2 × 0.1 = 0.2%' },
+        ],
+        answer:
+          'About **4%** of the money goes to fees in one week (3.9% exactly, since each fee comes off a slightly smaller amount), before spread and slippage (Lessons 12 and 14). One round trip a week costs about **0.2%**.',
+      },
+    },
+    {
+      title: 'A busy week, no bad trade',
+      quiz: {
+        question:
+          'Each of Lena’s trades this week ended about even before fees. Why can her account still be lower?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        options: [
+          'The fee on every buy and sell adds up.',
+          'Fees come off the winning trades only, not the losers.',
+          'Fees stop being charged after the first few trades.',
+          'The first trade of the week pays all the fees.',
+        ],
+        correct: 0,
+        explain:
+          'Each fill pays its fee, a share of the amount, win or lose (Lesson 26’s fares). Forty small fees make a visible dent, as the last sum showed. Fees are not limited to winners and do not stop after a few trades: every trade pays its own.',
+      },
+    },
+    {
+      title: 'The rush to join',
+      art: 'fomoDoor',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'The rush to join a move under way is [[FOMO|fomo]], fear of missing out (borrowed from social life). Lesson 18 named the feeling: [[fear and greed|fear-and-greed]]. Made-up SunCoin jumps 11% today. The urge says buy now; the plan says wait. A later rise would not make the urge right (Lesson 15’s hindsight). Lesson 90 gives a short routine.',
+    },
+  ],
+  // Your call, after the last card
+  moment: {
+    context:
+      'SunCoin closed yesterday at 10.00 and is up 11% today, at 11.10. Lena’s plan, written yesterday: limit buy at 9.20, stop at 8.80. A group chat says the coin is leaving without her.',
+    question: 'What does she do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Buy at once at the market, so she does not miss it.',
+      'Move her limit up to 11.10 and keep the stop at 8.80.',
+      'Leave the plan as written and let the order wait.',
+      'Drop the stop so a dip cannot shake her out.',
+    ],
+    correct: 2,
+    explain:
+      'The plan is hers, written calm; the group chat is a feeling. Buying at 11.10 with the same stop would risk 2.30 a coin, not the 0.40 she planned: 5.75 times as much (Lesson 17: the loss you accept sets the size). The order may never fill, and that is allowed. A later rise would not make the rush right.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of the last time you wanted to jump into a move. Which line of your plan would you read first? No plan yet? Write the line for the next one.',
+  canDo: [
+    { text: 'say why three wins in a row prove little' },
+    { text: 'work out what a busy week costs in fees' },
+    { text: 'read your plan before a rush to join a move' },
+  ],
+  recap: {
+    title: 'Too sure, too busy',
+    points: [
+      { text: 'A short win streak is too few trades to tell skill from luck.' },
+      { text: 'Chance makes runs, so your size still comes from your plan.' },
+      { text: 'More trades mean more fees, even with no bad trade.' },
+      { text: 'A rush to join a move is a feeling: read your plan first.' },
+    ],
+    highlight: {
+      text: 'You can now spot a win streak, a busy week and a rush for what they are, and keep your size and entry in your plan. Next up: Lesson 89, “Stories we tell ourselves”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 89 (chapter 25, 2026-12-22): stories we tell ourselves ────────────
+// Fact-checked text: note 315 (draft v2), outline note 283, reconciled in note 349 (C1, C4, C8): the closing "paper results" line is
+// cut and the sunk-cost sum stops at "down by 30%" (Lesson 15 owns the climb back); the card 11 "buy or sell" is a match, because the
+// buy-or-sell format needs a real chart to reveal and this lesson has none (SunCoin and Zoe are made up). Every figure is made up. The
+// studies are cited, never computed, each as one study or a long review, never as a law (Nickerson 1998, Brown, Goetzmann, Ibbotson
+// and Ross 1992, Arkes and Blumer 1985, Shefrin and Statman 1985, Odean 1998). Sums re-run 2026-12-22: 3 + 5 + 2 = 10, 3 ÷ 10 = 30%,
+// 5 ÷ 10 = 50%; 0.5 × 0.5 = 0.25, × 0.5 = 0.125, 0.125 × 0.125 = 0.015625, × 1,000 = 15.625 (about 16), 0.015625² = 0.000244,
+// × 1,000 = 0.24, the chance that at least one of 1,000 does it 1 − (1 − 0.000244)^1000 = 21.7% (about 1 game in 5); 1,000 − 16 = 984;
+// 100 × 10.00 = 1,000, 100 × 7.00 = 700, 1,000 − 700 = 300, 300 ÷ 1,000 = 30%. The app: Order History (Qty, Fill Price, Status,
+// Commission, Placing Time and Closing Time; it shows the active market only), Closed P&L for USDT Perpetual only, the Journal's
+// Time column. No hold-time column, no counter. Practice tour pending (`read-hold-times` does not exist): no practice card.
+
+const lessonStoriesWeTell: Lesson = {
+  id: 'lesson-stories-we-tell',
+  number: 89,
+  title: 'Stories we tell ourselves',
+  stage: 'Your feelings and your trades',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Three days that agree',
+      art: 'zoe',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: 'Zoe has a theory: after a big green day, the coin dips the next day. In her notebook she has copied out three days that agree. Her notebook and her days are made up for this lesson. Did she look for any day that does not agree? And what would her notebook tell her if she did not?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekStories',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'Why we collect proof for what we already think',
+        'Why lists of winners mislead',
+        'Why the price you paid is not a reason',
+        'How to check your own records',
+      ],
+    },
+    {
+      title: 'Looking for proof',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'We tend to notice what agrees with us and ignore what does not. That is [[confirmation bias|confirmation-bias]] (Nickerson, 1998, a long review). It is not [[selective memory|selective-memory]], from Lesson 79, which is about which trades we recall. This is about what we go looking for. A common fix, not a proven cure: before you look, write what would prove you wrong, as the stop does in Lesson 28.',
+    },
+    {
+      title: 'Math: counting one group',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Zoe looked at ten days. Three agree with her theory, five go against it, two are neither. She wrote down only the three. Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Days in all', sum: '3 + 5 + 2 = 10' },
+          { label: 'Agree, as a share', sum: '3 ÷ 10 = 30%' },
+          { label: 'Disagree, as a share', sum: '5 ÷ 10 = 50%' },
+        ],
+        answer:
+          'Her notebook holds the **30%** group and leaves out the **50%** one. Ten days is also few (Lesson 82 counts how few), so the lesson is the missing column, not the numbers.',
+      },
+    },
+    {
+      title: 'Match: what is each note?',
+      quiz: {
+        format: 'match',
+        question:
+          'Zoe’s theory is “after a big green day, the next day dips”. Match each note to what it is.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        pairs: [
+          { term: 'Day 3: big green day, next day down', meaning: 'Supports' },
+          { term: 'Day 7: big green day, next day up', meaning: 'Goes against' },
+          { term: 'Day 9: big green day, next day closed flat', meaning: 'Neither: a flat day' },
+          {
+            term: 'A chat post: “it always dips after green days” (no dates)',
+            meaning: 'Cannot check: no dates',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A note with a date you can look up counts. A dip after a green day supports the theory, a rise goes against it, and a flat day is neither. A post with no days to look at cannot be counted either way, so it is not a record. Confirmation bias skips the notes that go against the theory.',
+      },
+    },
+    {
+      title: 'The ones you do not see',
+      art: 'leaderboard',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Lists of top traders and “best funds” show who is still here. Whoever quit is missing. That gap is [[survivorship bias|survivorship-bias]]. In a classic mutual-fund study, leaving out funds that had closed could make past winners look as if they would keep winning (Brown and others, 1992).',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a wall of photos of lottery winners: the losing tickets are not on it. Where it stops matching: tickets are pure chance, while trading mixes skill and luck.',
+      },
+    },
+    {
+      title: 'Math: luck makes a list',
+      art: 'leaderboard',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A made-up game: 1,000 traders, each month up or down like a coin flip. How many are green six months in a row by luck alone? And twelve? Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Two months in a row', sum: '0.5 × 0.5 = 0.25' },
+          { label: 'Three months in a row', sum: '0.25 × 0.5 = 0.125' },
+          { label: 'Six months (3 + 3)', sum: '0.125 × 0.125 = 0.015625' },
+          { label: 'Six months, of 1,000', sum: '1,000 × 0.015625 = 15.625' },
+          { label: 'Twelve months (6 + 6)', sum: '0.015625 × 0.015625 ≈ 0.000244' },
+          { label: 'Twelve months, of 1,000', sum: '1,000 × 0.000244 ≈ 0.24' },
+        ],
+        answer:
+          'About **16** of 1,000 are green six months running by luck alone. The 0.24 is an average: in about 1 game in 5 (22%) at least one trader is green twelve months running. A list of such names shows little about skill. This is a model: real months are not coin flips, and real skill may exist.',
+      },
+    },
+    {
+      title: 'A page of winners',
+      quiz: {
+        question:
+          'A page lists 16 traders who were green six months in a row. 1,000 people started. What is the honest reading?',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        options: [
+          'They must be skilled, because only 16 of them managed it every month',
+          'About 16 would do it by luck alone, and we never see the rest',
+          'Copy them at once, because a streak like that is sure to continue',
+          'Luck cannot make a streak like that, however many people start',
+        ],
+        correct: 1,
+        explain:
+          'In our coin-flip game about 16 of 1,000 are green six months in a row with no skill at all, so the page does not tell skill from luck. We also never see the 984 who are not on it. Some of the 16 may be skilled, but the list cannot show it. Copying a streak assumes it will continue.',
+      },
+    },
+    {
+      title: 'What you already paid',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Money you have already paid is gone, whatever you do next. Counting it when you decide is [[sunk cost|sunk-cost]] thinking: “I have put in so much, I must stay.” In many studies, past spending steered later choices (Arkes and Blumer, 1985). A better question: “If I did not own this, would I buy it now, at this price, by my plan?” The answer comes from the plan, not from the price you paid.',
+    },
+    {
+      title: 'Math: down since she bought',
+      art: 'sunkTag',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'SunCoin is made up. Zoe bought 100 at 10.00. It is now 7.00. Fees are left out. Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'What she paid', sum: '100 × 10.00 = 1,000' },
+          { label: 'Worth now', sum: '100 × 7.00 = 700' },
+          { label: 'Down by', sum: '1,000 − 700 = 300' },
+          { label: 'Down, as a share', sum: '300 ÷ 1,000 = 30%' },
+        ],
+        answer:
+          'Zoe is down **300**, or **30%**. The 10.00 she paid is gone either way, and it does not make a rise any likelier. A fall needs a bigger rise to climb back (Lesson 82).',
+      },
+    },
+    {
+      title: 'Match: the plan or the price paid',
+      quiz: {
+        format: 'match',
+        question:
+          'Zoe holds 100 SunCoin, bought at 10.00. Her plan said “Sell if it falls to 8.00: my idea has failed there.” She never entered a stop order. Now it is 7.00. Match each item to what it is.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        pairs: [
+          {
+            term: 'The price paid, 10.00',
+            meaning: 'Spent already: it does not decide what comes next',
+          },
+          {
+            term: 'Her plan’s exit, 8.00',
+            meaning: 'The price where she wrote that her idea had failed',
+          },
+          { term: 'Today’s price, 7.00', meaning: 'Under the exit, so her plan says to sell' },
+          {
+            term: '“Wait until it is back to 10.00”',
+            meaning: 'The price paid talking, not the plan',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The plan put the failure price at 8.00, and 7.00 is under it, so the plan says sell. The 10.00 is spent either way: “until it is even” is about the price paid, not about what the coin may do next. A stop order (Lesson 21) would have sold for her; a line in a note does not. An example about following a plan.',
+      },
+    },
+    {
+      title: 'Winners early, losers late',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'Some people sell a winner quickly and hold a loser, as if waiting to get back to even. That is the [[disposition effect|disposition-effect]] (Shefrin and Statman, 1985). Odean (1998) studied about 10,000 accounts at one big US discount broker, 1987 to 1993: winners were sold at a higher rate than losers. One sample, old and American: not a law, and not a verdict on you.',
+    },
+    {
+      title: 'Check your own records',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'No closed trades yet? Skip this card. Otherwise open Order History (it shows the market on your chart). Note each filled buy and its sell: Fill Price, Qty and Commission give the result; the two Closing Times give the hold. Compare how long you held winners and losers. Short winners and long losers are a hint, not proof: a few trades prove little (Lesson 28). The Journal also keeps a time on each line.',
+    },
+    {
+      title: 'Pick three: habits that fight these stories',
+      quiz: {
+        format: 'pick',
+        question: 'Which three habits fight these stories? Pick three.',
+        presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+        tiles: [
+          { label: 'Write what would prove me wrong before I look', icon: 'note', right: true },
+          { label: 'Quote only the posts that agree', icon: 'vote', right: false },
+          { label: 'Count the days that disagree too', icon: 'pie', right: true },
+          { label: 'Hold a loser until it is back to even', icon: 'coins', right: false },
+          { label: 'Ask “would I buy it now, by my plan?”', icon: 'calm', right: true },
+          { label: 'Copy the names at the top of a list', icon: 'people', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Writing the disproof first, counting both groups and asking “would I buy now” each make the plan or the whole record decide. The other three let the story steer: only the agreeing proof, the price paid, or a list of survivors. These are common habits, not proven cures.',
+      },
+    },
+  ],
+  // Your call, after the last card
+  moment: {
+    context:
+      'A friend’s post says the coin will fall. It agrees with what Zoe already thinks, and she is about to sell. She has seen no day that goes against her idea.',
+    question: 'What does Zoe do first?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Sell now, because two people agree and that feels like proof enough',
+      'Ask three more friends who already think the same, to be extra sure',
+      'Write what would prove her wrong and look for a day that does',
+      'Do the opposite of the post, because a post is always wrong here',
+    ],
+    correct: 2,
+    explain:
+      'A post that agrees feels like proof, but it is one more voice on the same side. Writing what would prove her wrong, and looking for a day that does, tests the idea (then she checks her plan) instead of feeding it. Doing the opposite of the post still lets the post decide. An example about method, not a call on the coin.',
+  },
+  checks: [],
+  notePrompt:
+    'Think of one idea you hold about a coin. In the Journal tab, type one line: what would prove my idea wrong? No idea yet? Write the line for the next one.',
+  canDo: [
+    { text: 'write what would prove your idea wrong before you look' },
+    { text: 'count the days that disagree as well as the ones that agree' },
+    { text: 'ask “would I buy it now, by my plan?” instead of what you paid' },
+  ],
+  recap: {
+    title: 'Stories we tell ourselves',
+    points: [
+      {
+        text: 'We look for proof of what we already think: write what would prove you wrong, and count both groups.',
+      },
+      {
+        text: 'Lists of winners hide everyone else: with enough players, luck alone makes streaks.',
+      },
+      { text: 'The price you paid is gone: ask “would I buy it now, by my plan?”' },
+      {
+        text: 'Some people sell winners early and hold losers: check your own records, and remember a few trades prove little.',
+      },
+    ],
+    highlight: {
+      text: 'You can now check your own ideas against the days that disagree, and ask what the plan says instead of what you paid. Next up: Lesson 90, “Staying steady”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 90 (chapter 25, 2026-12-22): staying steady ───────────────────────
+// Fact-checked text: note 316 (draft v2), outline note 283, reconciled in note 349 (C1, C3, C22, C28, C35, O6): the "paper is not the
+// real thing" card is cut and its first sentence is a clause on the help card ("The calm you feel on practice trades may not hold
+// when money is real (Lesson 81)"); the DSM-5 sentence is cut ("chasing a loss" is Lesson 87's); the card owns the full help card
+// (the one-sentence copies elsewhere use the canonical wording); "paper" becomes "practice". Callbacks checked against the built
+// text: notice then pause is Lesson 18 (the smoke alarm is not repeated), the 2% a day line is Lesson 25, the plan, the checklist,
+// the Journal tab and "a loss that followed the plan is a trade done right" are Lesson 28, the one-word feeling is Lesson 80, the
+// practice-results clause is Lesson 81, chasing a loss is Lesson 87, overconfidence is Lesson 88, fees on every trade are Lesson 26
+// (the draft's "Lesson 8" is the network fee), slippage is Lesson 14, stop orders are Lesson 21, the price that proves you wrong
+// is Lesson 28 and 32. Studies cited, never computed, each as one study or a mixed review (Starcke and Brand 2012; Lo and Repin 2002,
+// ten traders; Gollwitzer and Sheeran 2006, 94 tests, d = 0.65, mostly not trading; Thaler and Shefrin 1981; Breines and Chen 2012).
+// Sums re-run 2026-12-22: 10,000 × 0.01 = 100; 10,000 × 0.02 = 200; 200 ÷ 100 = 2; 10,000 − 200 = 9,800. The app: the Journal tab
+// (a line up to 500 characters, 200 kept; yours editable, the app's not), stop orders; no cooldown, daily-loss lock, streak counter,
+// mood field or alert. Practice tour pending (`journal-a-feeling` does not exist): no practice card, no button.
+
+const lessonSteadyHands: Lesson = {
+  id: 'lesson-steady-hands',
+  number: 90,
+  title: 'Staying steady',
+  stage: 'Your feelings and your trades',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'A red candle',
+      art: 'redCandle',
+      presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
+      text: 'Lena has a practice trade open. A tall red candle fills her screen. Her hands feel shaky, and her thumb hovers over the Close button. Nothing in her plan says to close yet. What is the first thing she should do? Hold the question. This lesson gives a short answer, then helps you write it down before the next red candle comes.',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekSteady',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      preview: [
+        'What strong feelings do to quick decisions',
+        'A pause you can use in ten minutes',
+        'Rules you set when you are calm',
+        'Why one result is not your worth',
+      ],
+    },
+    {
+      title: 'Feelings and quick choices',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Strong feelings can change how we decide. Some people rush, some freeze. Research on stress and decisions is mixed (Starcke and Brand, 2012, a review): some effects help, some harm. A name for a feeling is not a diagnosis. What helps is a rule made calm and used in the moment. In one small study, ten professional traders wore sensors, and their skin and heart signals changed around market events (Lo and Repin, 2002).',
+    },
+    {
+      title: 'The ten-minute pause',
+      art: 'journalTab',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 18: notice the feeling, then pause. Name it in one word (Lesson 80). Before any order your plan did not ask for, wait ten minutes. Ten is our suggestion, not a studied number. Close the chart, stand up, drink some water. Then open your plan and checklist (Lesson 28). If they say to act, you can still act, with a clear head. If the chance is gone, you missed one trade, not your plan.',
+    },
+    {
+      title: 'Order: the pause',
+      quiz: {
+        format: 'order',
+        question: 'A red candle hits and your hand goes to the button. Drag the steps into order.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        steps: [
+          'Notice the feeling',
+          'Name it in one word',
+          'Step away for ten minutes',
+          'Read your plan and checklist',
+          'Act only as the plan says',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Notice first, because you cannot pause a feeling you have not seen (Lesson 18). One word takes seconds and fits at the screen (Lesson 80), so it comes before you leave. Stepping away then gives the first rush time to pass. Only then read the plan Lesson 28 asked you to write, because a plan made calm is usually a better guide than a rushed choice. The action comes last, and the plan decides it.',
+      },
+    },
+    {
+      title: 'The if-then rule',
+      art: 'ifThenCard',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'An [[if-then rule|if-then-rule]] is one line written before: if this visible thing happens, I do this one thing. In a review of 94 tests, such plans helped people reach their goals (Gollwitzer and Sheeran, 2006), mostly outside trading. A usable line has a trigger you can see and one action.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as buckling the seat belt before the drive. Where it stops matching: a belt works with no thought, a rule only works if you keep it.',
+      },
+    },
+    {
+      title: 'Math: a day’s line',
+      art: 'ifThenCard',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Lesson 25 gave 2% a day as an example. On a made-up account of 10,000 with 100 risked per trade, how many stop-loss exits fit under that limit? Let’s do the math.',
+      math: {
+        who: 'tock',
+        steps: [
+          { label: 'Risk per trade', sum: '10,000 × 0.01 = 100' },
+          { label: 'Day limit', sum: '10,000 × 0.02 = 200' },
+          { label: 'Stops that fit', sum: '200 ÷ 100 = 2' },
+          { label: 'Account at the line', sum: '10,000 − 200 = 9,800' },
+        ],
+        answer:
+          'The limit is **200**, which is **two stop-loss exits**. Two planned stops in a row end the day. Fees (Lesson 26) can make a stop lose a little more than 100, and on a real exchange so can slippage (Lesson 14). Review before tomorrow. An example, not advice.',
+      },
+    },
+    {
+      title: 'Which rule can you follow?',
+      quiz: {
+        question: 'Which one is a usable if-then rule?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        options: [
+          'If I feel bad, I will calm down',
+          'If the market looks scary, I will be careful',
+          'If I lose 2% today, I stop for the day',
+          'If a trade goes wrong, I will do better next time',
+        ],
+        correct: 2,
+        explain:
+          'A usable rule has a trigger you can see and one action you can do. Two percent is a number your account shows, and stopping is one act. “Feel bad” and “looks scary” are not things you can see on a screen, and “calm down”, “be careful” and “do better” are not single acts you can check.',
+      },
+    },
+    {
+      title: 'Tie your hands while calm',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'Tying your hands when calm, so a hot moment cannot untie them, is called precommitment (Thaler and Shefrin, 1981). In this app your rules live in your plan, stop, size and Journal line. The app will not lock you out (Lesson 25): the line is yours to keep. A stop order (Lesson 21) is a rule it does keep for you: it starts when the price you set is reached, though it can fill at a worse price (Lesson 14).',
+    },
+    {
+      title: 'A result is not your worth',
+      art: 'journalTab',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A loss that followed your plan was a trade done right (Lesson 28). A win that broke the plan was not. One result says little about you, and a bad day is not a verdict. In small experiments, being kind to yourself after a slip made people more motivated to improve (Breines and Chen, 2012): a hint, not a proof. Type one line in the Journal tab, then go on.',
+    },
+    {
+      title: 'Match: a moment, a small rule',
+      quiz: {
+        format: 'match',
+        question: 'Match each moment to the small rule that fits it best.',
+        presenter: { who: 'tick', mood: 'smile', pose: 'stand' },
+        pairs: [
+          {
+            term: 'A red candle, and you want to click now',
+            meaning: 'Wait ten minutes before the click',
+          },
+          { term: 'A run of wins, and you feel very sure', meaning: 'Read the checklist' },
+          { term: 'A loss that still stings', meaning: 'Write one line about the hurt' },
+          { term: 'A quiet chart, and you are bored', meaning: 'Close the chart' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Each rule is one small act, set before, that a feeling cannot argue with. Waiting gives the rush to click time to pass. The checklist (Lesson 28) tests a sure feeling against five questions. One written line (Lesson 80) puts a hurt into words instead of into the next order. Closing the chart takes away the thing that tempts a bored click.',
+      },
+    },
+    {
+      title: 'If it weighs on you',
+      presenter: { who: 'tick', mood: 'calm', pose: 'stand' },
+      text: 'Trading and money can weigh on anyone. The calm you feel on practice trades may not hold when money is real (Lesson 81). If trading or money is weighing on you, talk to someone you trust or a local money-advice service. If worry is taking over your days or sleep, a doctor or a local helpline can help. Going back to get even after a loss is chasing a loss (Lesson 87): a habit to notice, not a diagnosis.',
+    },
+    {
+      title: 'Pick three: a calm week',
+      quiz: {
+        format: 'pick',
+        question: 'Which three habits keep a week calm? Pick three.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        tiles: [
+          { label: 'Write one Journal line after each trade', icon: 'note', right: true },
+          { label: 'Write your if-then line before you trade', icon: 'calendar', right: true },
+          { label: 'Read your plan before the click', icon: 'eye', right: true },
+          { label: 'Skip the plan when you feel sure', icon: 'lightning', right: false },
+          { label: 'Trade bigger to catch up', icon: 'pie', right: false },
+          { label: 'Raise my size after a win', icon: 'coins', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A line after each trade (Lesson 28), a rule written before and the plan read before the click keep the plan in charge when feelings run high. Skipping the plan when you feel sure is how overconfidence gets in (Lesson 88). Trading bigger to catch up is the chase of Lesson 87, and the risk per trade you set (Lesson 17) does not change because you are behind (Lesson 25). Raising your size after a win lets the streak pick the size.',
+      },
+    },
+  ],
+  // Your call, after the last card
+  moment: {
+    context:
+      'Lena’s plan says she stops for the day at 2% down, the example of Lesson 25. By lunch she is down 2%, and a setup that fits her plan appears on screen. It looks good to her.',
+    question: 'What does she do?',
+    presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+    options: [
+      'Take it, since it fits her plan',
+      'Stop for the day, as her own rule says',
+      'Take it at half size to win some back',
+      'Take it with a stop far away, so it is unlikely to fire',
+    ],
+    correct: 1,
+    explain:
+      'She wrote the rule when she was calm, for exactly this moment. Another setup can come tomorrow. Half size to win some back is still a trade made to repair a loss (Lesson 87), and a far stop no longer limits the loss. An example, not advice.',
+  },
+  checks: [],
+  notePrompt:
+    'In the Journal tab, type one if-then line of your own: a number or a price you can see, and one thing you will do. No trade yet? Write the line for the next one.',
+  canDo: [
+    { text: 'say what to do in the first ten minutes of a strong feeling' },
+    { text: 'write an if-then rule with a visible trigger and one action' },
+    { text: 'tell a trade done right from a lucky one' },
+  ],
+  recap: {
+    title: 'Staying steady',
+    points: [
+      { text: 'Strong feelings change quick decisions, so decide the rule while calm.' },
+      { text: 'Notice, pause ten minutes, then read your plan.' },
+      { text: 'An if-then rule has a visible trigger and one action.' },
+      {
+        text: 'A result is not your worth. If trading or money weighs on you, talk to someone you trust or a local money-advice service.',
+      },
+    ],
+    highlight: {
+      text: 'You can now write an if-then rule, use the ten-minute pause after a red candle, and judge a trade by the plan. Next up: the chapter checkpoint, “Checkpoint: your feelings and your trades”.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -25270,6 +26185,10 @@ export const LESSONS: readonly Lesson[] = [
   lessonBacktest,
   lessonHoldUp,
   lessonForwardTest,
+  lessonAfterLoss,
+  lessonTooSure,
+  lessonStoriesWeTell,
+  lessonSteadyHands,
 ];
 
 export function getLesson(id: LessonId): Lesson {

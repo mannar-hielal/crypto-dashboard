@@ -294,6 +294,20 @@ export const CONCEPT_IDS = [
   'risk-of-ruin',
   // Chapter 24, Lesson 86 (2026-12-22)
   'forward-test',
+  // Chapter 25, Lesson 87 (2026-12-22)
+  'loss-aversion',
+  'revenge-trading',
+  // Chapter 25, Lesson 88 (2026-12-22)
+  'overconfidence',
+  'overtrading',
+  'fomo',
+  // Chapter 25, Lesson 89 (2026-12-22)
+  'confirmation-bias',
+  'survivorship-bias',
+  'sunk-cost',
+  'disposition-effect',
+  // Chapter 25, Lesson 90 (2026-12-22)
+  'if-then-rule',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -1831,6 +1845,85 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Forward test',
     peek: 'Following your written rules on candles as they form, one trade at a time, and logging every trade, with the sheet frozen for a batch. It comes after a backtest and a kept-aside test.',
     think: 'a dress rehearsal on the real stage.',
+    access: FREE,
+  },
+  // Chapter 25, Lesson 87 (2026-12-22)
+  {
+    id: 'loss-aversion',
+    term: 'Loss aversion',
+    peek: 'A loss tends to feel bigger than a gain of the same size. Studies disagree on how much, and for whom.',
+    think:
+      'a seesaw where the loss end sits a little heavier. Where it stops matching: the weight changes with the person and the day.',
+    access: FREE,
+  },
+  {
+    id: 'revenge-trading',
+    term: 'Revenge trading',
+    peek: 'A trade placed to win a loss back, not because the plan says so.',
+    think:
+      'raising the stakes at a card table to win back a loss. The cards do not owe you the win.',
+    access: FREE,
+  },
+  // Chapter 25, Lesson 88 (2026-12-22)
+  {
+    id: 'overconfidence',
+    term: 'Overconfidence',
+    peek: 'Trusting yourself more than your record supports. One kind is rating your own results higher than they were.',
+    think: 'a driver with no accident yet who stops checking the mirrors.',
+    access: FREE,
+  },
+  {
+    id: 'overtrading',
+    term: 'Overtrading',
+    peek: 'More trades than your plan has reasons for. Each one pays a fee.',
+    think: 'buying a bus ticket for every short walk: the tickets add up.',
+    access: FREE,
+  },
+  {
+    id: 'fomo',
+    term: 'FOMO',
+    peek: 'Fear of missing out: the rush to join a move already under way. It is a feeling, not a reason.',
+    think: 'a queue that looks like proof: people line up because others are lined up.',
+    access: FREE,
+  },
+  // Chapter 25, Lesson 89 (2026-12-22)
+  {
+    id: 'confirmation-bias',
+    term: 'Confirmation bias',
+    peek: 'Noticing what agrees with what you already think and waving off what does not.',
+    think:
+      'a notebook that only has the agreeing days in it. Where it stops matching: a notebook is on paper, the habit is in the head.',
+    access: FREE,
+  },
+  {
+    id: 'survivorship-bias',
+    term: 'Survivorship bias',
+    peek: 'Judging from the winners you can see and forgetting the many who dropped out of the list.',
+    think:
+      'a wall of photos of lottery winners. Where it stops matching: tickets are pure chance, trading is not.',
+    access: FREE,
+  },
+  {
+    id: 'sunk-cost',
+    term: 'Sunk cost',
+    peek: 'Money already spent that you cannot get back. It is a poor reason for the next choice.',
+    think:
+      'a ticket for a film you no longer want to see: the price is gone whether you stay or leave.',
+    access: FREE,
+  },
+  {
+    id: 'disposition-effect',
+    term: 'Disposition effect',
+    peek: 'The pull to sell winners early and hold losers too long. Found in some samples, not a law.',
+    think: 'keeping the umbrella that leaks and selling the one that works.',
+    access: FREE,
+  },
+  // Chapter 25, Lesson 90 (2026-12-22)
+  {
+    id: 'if-then-rule',
+    term: 'If-then rule',
+    peek: 'One line written before: if this visible thing happens, I do this one thing. It needs a trigger you can see and a single action.',
+    think: 'buckling the seat belt before the drive.',
     access: FREE,
   },
 ];

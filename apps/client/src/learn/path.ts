@@ -469,6 +469,24 @@ export const CHAPTERS: readonly Chapter[] = [
     ],
     soon: [],
   },
+  {
+    // Chapter 25 (outline notes 283, 2026-12-22): our own title, purple (the tones cycle green, amber, purple). Built lesson by
+    // lesson, one PR each; the stops still to write show as locked "coming soon" titles
+    id: 'ch25',
+    number: 25,
+    title: 'Your feelings and your trades',
+    tone: 'purple',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-after-a-loss', access: FREE },
+      { kind: 'lesson', id: 'lesson-too-sure-too-busy', access: FREE },
+      { kind: 'lesson', id: 'lesson-stories-we-tell', access: FREE },
+      { kind: 'lesson', id: 'lesson-steady-hands', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch25', access: FREE },
+    ],
+    soon: [],
+  },
 ];
 
 /**

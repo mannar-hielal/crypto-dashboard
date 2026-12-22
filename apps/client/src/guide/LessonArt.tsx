@@ -18781,6 +18781,439 @@ function BatchBars() {
   );
 }
 
+// ─── Lesson 87 (chapter 25, 2026-12-22): after a loss ───
+// Drawn. Every figure is made up: a loss of 12.00; a coin of +100 against a coin of -100; the risks 100, 200, 400 and 800 on a
+// 10,000 account (1,500 in all, 15%; four flat 1% bets, 400, 4%). Green and red mark profit and loss only (+100, -100, the 12.00 and
+// the four losses); the urge's Buy button is amber, not green. No id is used, so no useId.
+
+const PeekAfterLoss = peek([
+  { Icon: TrendDown, line1: 'Loss', line2: 'pain' },
+  { Icon: ArrowUUpLeft, line1: 'Win it', line2: 'back' },
+  { Icon: PersonSimpleRun, line1: 'Chase', line2: 'a loss' },
+  { Icon: Note, line1: 'First', line2: 'step' },
+]);
+
+/** The same stop, two rooms: the plan (a note, the loss) and the urge (a hand over a Buy button) */
+function LossTwoRooms() {
+  return (
+    <>
+      <rect x="96" y="6" width="104" height="150" rx="10" className={styles.panel} />
+      <rect x="212" y="6" width="104" height="150" rx="10" className={styles.panel} />
+      <Say x={148} y={24} tone="muted">
+        Plan
+      </Say>
+      <Say x={264} y={24} tone="muted">
+        Urge
+      </Say>
+      <Note weight={DUO} x={132} y={36} size={32} className={styles.white} />
+      <Say x={148} y={86}>
+        stop hit,
+      </Say>
+      <Say x={148} y={100}>
+        plan kept
+      </Say>
+      <Say x={148} y={122} tone="down">
+        −12.00
+      </Say>
+      <CursorClick weight={DUO} x={248} y={36} size={32} className={styles.white} />
+      <rect
+        x="236"
+        y="78"
+        width="56"
+        height="28"
+        rx="6"
+        className={`${styles.stroke} ${styles.amber}`}
+      />
+      <Say x={264} y={96} tone="amber">
+        Buy
+      </Say>
+      <Say x={206} y={150} tone="muted">
+        made up
+      </Say>
+    </>
+  );
+}
+
+/** A balance: the coin of +100 on the left, the coin of -100 on the right, the heavier pan lower */
+function LossScale() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <line x1="206" x2="206" y1="38" y2="124" className={`${styles.stroke} ${styles.muted}`} />
+      <line x1="184" x2="228" y1="124" y2="124" className={`${styles.stroke} ${styles.muted}`} />
+      <line x1="146" x2="266" y1="28" y2="48" className={`${styles.stroke} ${styles.white}`} />
+      <circle cx="206" cy="38" r="4" className={`${styles.body} ${styles.white}`} />
+      <path
+        d="M 146 28 L 128 66 M 146 28 L 164 66"
+        className={`${styles.stroke} ${styles.muted}`}
+      />
+      <path
+        d="M 266 48 L 248 90 M 266 48 L 284 90"
+        className={`${styles.stroke} ${styles.muted}`}
+      />
+      <path d="M 124 66 L 168 66" className={`${styles.stroke} ${styles.white}`} />
+      <path d="M 244 90 L 288 90" className={`${styles.stroke} ${styles.white}`} />
+      <circle cx="146" cy="55" r="10" className={`${styles.body} ${styles.amber}`} />
+      <circle cx="266" cy="79" r="10" className={`${styles.body} ${styles.amber}`} />
+      <Say x={146} y={84} tone="up">
+        +100
+      </Say>
+      <Say x={266} y={108} tone="down">
+        −100
+      </Say>
+      <Say x={206} y={146} tone="muted">
+        same size, different weight
+      </Say>
+    </>
+  );
+}
+
+/** The risk doubled after each loss on a made-up 10,000 account: 100, 200, 400, 800 */
+function DoubleBars() {
+  const base = 40; // losses hang below the line (wins would sit above it)
+  const unit = 0.07;
+  const risks = [100, 200, 400, 800];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        risk doubled after each loss
+      </Say>
+      <line x1="104" x2="308" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      {risks.map((r, i) => {
+        const cx = 134 + i * 52;
+        return (
+          <g key={r}>
+            <rect
+              x={cx - 14}
+              y={base}
+              width="28"
+              height={r * unit}
+              rx="1"
+              className={`${styles.body} ${styles.down}`}
+            />
+            <Say x={cx} y={base + r * unit + 11} tone="down">
+              {String(r)}
+            </Say>
+            <Say x={cx} y={base - 6} tone="muted">
+              {`loss ${i + 1}`}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={206} y={127}>
+        lost 1,500: 15% of 10,000
+      </Say>
+      <Say x={206} y={139}>
+        four flat 1% bets: 400, 4%
+      </Say>
+      <Say x={206} y={151} tone="muted">
+        made up, fees left out
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 88 (chapter 25, 2026-12-22): too sure, too busy ───
+// Drawn. Every figure is made up: a list of 20 trades (nine wins up in green, eleven losses down in red, one run of three wins ringed:
+// trades 5 to 7). Green and red mark up and down only. The door has no text (decorative): a queue of people at a door, the first
+// of them wondering. Ids: none, so no useId.
+
+const PeekTooSure = peek([
+  { Icon: TrendUp, line1: 'Win', line2: 'streak' },
+  { Icon: Receipt, line1: 'Busy', line2: 'week' },
+  { Icon: PersonSimpleRun, line1: 'Hurry', line2: 'to join' },
+  { Icon: ShieldCheck, line1: 'Steady', line2: 'size' },
+]);
+
+/** One made-up list of 20 trades: 1 is a win. Trades 5, 6 and 7 are the only run of three wins */
+const STREAK_LIST = [0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0];
+
+function StreakBars() {
+  const base = 78;
+  const x = (i: number) => 112 + i * 10;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        20 trades, in order
+      </Say>
+      <line x1="104" x2="308" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      {STREAK_LIST.map((w, i) => (
+        <rect
+          key={i}
+          x={x(i) - 3}
+          y={w ? base - 22 : base}
+          width="6"
+          height="22"
+          rx="1"
+          className={`${styles.body} ${w ? styles.up : styles.down}`}
+        />
+      ))}
+      <rect
+        x={x(4) - 6}
+        y={base - 28}
+        width="32"
+        height="32"
+        rx="4"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={x(5)} y={base - 34} tone="amber">
+        three wins in a row
+      </Say>
+      <Say x={206} y={122}>
+        9 wins up, 11 losses down
+      </Say>
+      <Say x={206} y={146} tone="muted">
+        made up
+      </Say>
+    </>
+  );
+}
+
+/** A queue at a door: the first person wonders, the rest are already in line */
+function FomoDoor() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <rect
+        x="262"
+        y="40"
+        width="38"
+        height="84"
+        rx="4"
+        className={`${styles.stroke} ${styles.amber}`}
+      />
+      <circle cx="292" cy="84" r="2.5" className={`${styles.body} ${styles.amber}`} />
+      {[170, 200, 230].map((cx) => (
+        <User key={cx} weight={DUO} x={cx - 14} y={78} size={28} className={styles.white} />
+      ))}
+      <User weight={DUO} x={110} y={78} size={28} className={styles.amber} />
+      <Question weight={DUO} x={113} y={46} size={22} className={styles.amber} />
+      <PathArrow
+        points={[
+          [236, 100],
+          [256, 100],
+        ]}
+        className={styles.muted}
+      />
+    </>
+  );
+}
+
+// ─── Lesson 89 (chapter 25, 2026-12-22): stories we tell ourselves ───
+// Drawn. Every figure is made up: 1,000 traders in a coin-flip game, 16 of them green six months in a row (15.625 rounded; 984 are
+// not on the list); SunCoin bought at 10.00 and now 7.00, down 30%. The lit dots are amber, not green: they mark who is on the list,
+// not a profit. Red only for the loss. No id is used, so no useId.
+
+const PeekStories = peek([
+  { Icon: Notebook, line1: 'Agree', line2: 'only' },
+  { Icon: UsersThree, line1: 'Winners', line2: 'only' },
+  { Icon: Receipt, line1: 'Price', line2: 'paid' },
+  { Icon: MagnifyingGlass, line1: 'Own', line2: 'records' },
+]);
+
+/** 1,000 dots in 50 columns and 20 rows; 16 lit, spread by a step coprime to 1,000 (so none repeats) */
+const LEADER_LIT = new Set(Array.from({ length: 16 }, (_, i) => (i * 61 + 7) % 1000));
+
+/** A page of winners: 16 lit dots among 1,000, what luck alone gives in a coin-flip game */
+function Leaderboard() {
+  const dots = Array.from({ length: 1000 }, (_, i) => i);
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        1,000 traders
+      </Say>
+      {dots.map((i) => {
+        const lit = LEADER_LIT.has(i);
+        return (
+          <circle
+            key={i}
+            cx={110 + (i % 50) * 3.9}
+            cy={28 + Math.floor(i / 50) * 4.4}
+            r={lit ? 1.9 : 1.2}
+            className={`${styles.body} ${lit ? styles.amber : styles.muted}`}
+          />
+        );
+      })}
+      <Say x={206} y={125} tone="amber">
+        16 green six months running
+      </Say>
+      <Say x={206} y={138}>
+        984 are not on the list
+      </Say>
+      <Say x={206} y={151} tone="muted">
+        made up: luck alone
+      </Say>
+    </>
+  );
+}
+
+/** A price tag on a coin sinking under a wavy line: what she paid, what it is now */
+function SunkTag() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <rect
+        x="114"
+        y="28"
+        width="72"
+        height="26"
+        rx="4"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <Say x={150} y={45}>
+        paid 10.00
+      </Say>
+      <line x1="150" x2="150" y1="54" y2="94" className={`${styles.stroke} ${styles.muted}`} />
+      <circle cx="150" cy="108" r="16" className={`${styles.body} ${styles.amber}`} />
+      <path
+        d="M 104 100 q 12 -8 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0"
+        className={`${styles.stroke} ${styles.muted}`}
+      />
+      <Say x={248} y={50}>
+        now 7.00
+      </Say>
+      <Say x={248} y={66} tone="down">
+        down 30%
+      </Say>
+      <Say x={206} y={148} tone="muted">
+        made up, fees left out
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 90 (chapter 25, 2026-12-22): staying steady ───
+// Drawn. Every figure is made up: one tall red candle (a fall) over a Close button; an if-then card, "down 2% today" then "stop for
+// the day" (the 2% a day example of Lesson 25), with a seat-belt strap along its bottom edge. Red marks only the falling candle; the
+// tick, the arrow and the buckle are amber and white. No id is used, so no useId.
+
+const PeekSteady = peek([
+  { Icon: Eye, line1: 'Notice', line2: 'the urge' },
+  { Icon: Clock, line1: 'Pause', line2: 'ten min' },
+  { Icon: ListChecks, line1: 'If-then', line2: 'rule' },
+  { Icon: Moon, line1: 'Rest', line2: 'a result' },
+]);
+
+/** A phone with one tall red candle, and a pointer hovering over its Close button */
+function RedCandle() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <rect
+        x="166"
+        y="14"
+        width="80"
+        height="138"
+        rx="12"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <line x1="206" x2="206" y1="30" y2="106" className={`${styles.stroke} ${styles.down}`} />
+      <rect
+        x="196"
+        y="40"
+        width="20"
+        height="52"
+        rx="1"
+        className={`${styles.body} ${styles.down}`}
+      />
+      <rect
+        x="178"
+        y="116"
+        width="56"
+        height="22"
+        rx="6"
+        className={`${styles.stroke} ${styles.amber}`}
+      />
+      <Say x={206} y={131} tone="amber">
+        Close
+      </Say>
+      <CursorClick weight={DUO} x={222} y={96} size={24} className={styles.white} />
+      <Say x={131} y={66} tone="down">
+        one tall
+      </Say>
+      <Say x={131} y={79} tone="down">
+        red candle
+      </Say>
+      <Say x={282} y={84} tone="muted">
+        made up
+      </Say>
+    </>
+  );
+}
+
+/** One card: If (a visible trigger, with a tick) then Then (one action); a seat-belt strap under it */
+function IfThenCard() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <rect
+        x="116"
+        y="22"
+        width="78"
+        height="64"
+        rx="6"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <Say x={148} y={40} tone="amber">
+        If
+      </Say>
+      <path d="M 160 33 l 4 4 l 8 -9" className={`${styles.stroke} ${styles.amber}`} />
+      <Say x={155} y={62}>
+        down 2%
+      </Say>
+      <Say x={155} y={75}>
+        today
+      </Say>
+      <PathArrow
+        points={[
+          [198, 54],
+          [214, 54],
+        ]}
+        className={styles.muted}
+      />
+      <rect
+        x="218"
+        y="22"
+        width="78"
+        height="64"
+        rx="6"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <Say x={257} y={40} tone="amber">
+        Then
+      </Say>
+      <Say x={257} y={62}>
+        stop for
+      </Say>
+      <Say x={257} y={75}>
+        the day
+      </Say>
+      <rect
+        x="108"
+        y="108"
+        width="196"
+        height="8"
+        rx="3"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <rect
+        x="196"
+        y="102"
+        width="20"
+        height="20"
+        rx="3"
+        className={`${styles.stroke} ${styles.amber}`}
+      />
+      <Say x={206} y={146} tone="muted">
+        written before, like a belt
+      </Say>
+    </>
+  );
+}
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -19282,6 +19715,19 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   peekForward: PeekForward,
   oneInEight: OneInEight,
   batchBars: BatchBars,
+  peekAfterLoss: PeekAfterLoss,
+  lossTwoRooms: LossTwoRooms,
+  lossScale: LossScale,
+  doubleBars: DoubleBars,
+  peekTooSure: PeekTooSure,
+  streakBars: StreakBars,
+  fomoDoor: FomoDoor,
+  peekStories: PeekStories,
+  leaderboard: Leaderboard,
+  sunkTag: SunkTag,
+  peekSteady: PeekSteady,
+  redCandle: RedCandle,
+  ifThenCard: IfThenCard,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

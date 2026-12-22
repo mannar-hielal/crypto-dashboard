@@ -506,6 +506,19 @@ const ARTS: LessonArtId[] = [
   'peekForward',
   'oneInEight',
   'batchBars',
+  'peekAfterLoss',
+  'lossTwoRooms',
+  'lossScale',
+  'doubleBars',
+  'peekTooSure',
+  'streakBars',
+  'fomoDoor',
+  'peekStories',
+  'leaderboard',
+  'sunkTag',
+  'peekSteady',
+  'redCandle',
+  'ifThenCard',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -994,6 +1007,18 @@ const TELLING: LessonArtId[] = [
   'peekForward',
   'oneInEight',
   'batchBars',
+  'peekAfterLoss',
+  'lossTwoRooms',
+  'lossScale',
+  'doubleBars',
+  'peekTooSure',
+  'streakBars',
+  'peekStories',
+  'leaderboard',
+  'sunkTag',
+  'peekSteady',
+  'redCandle',
+  'ifThenCard',
 ];
 
 describe('the guides', () => {
@@ -2350,6 +2375,89 @@ describe('LessonArt', () => {
     expect(batch.filter((c) => /up/.test(c))).toHaveLength(9);
     expect(batch.filter((c) => /down/.test(c))).toHaveLength(16);
     expect(6 * 2 + 3 * 1.5 - 16).toBe(0.5);
+    // Lesson 87 (2026-12-22): the plan and the urge, a scale, the risk doubled; green and red only for gain and loss
+    expect(words('lossTwoRooms')).toMatch(
+      /Plan.*Urge.*stop hit,.*plan kept.*−12\.00.*Buy.*made up/
+    );
+    expect(cls('lossTwoRooms', 'text[class*="down"]')).toHaveLength(1);
+    expect(cls('lossTwoRooms', '[class*="up"]')).toHaveLength(0);
+    expect(words('lossScale')).toMatch(/\+100.*−100.*same size, different weight/);
+    // The −100 coin hangs lower than the +100 coin, and gain is green, loss is red
+    const scale = render(<LessonArt id="lossScale" />).container;
+    const coins = Array.from(scale.querySelectorAll('circle[class*="amber"]')).map((c) =>
+      Number(c.getAttribute('cy'))
+    );
+    expect(coins).toHaveLength(2);
+    expect(coins[1]).toBeGreaterThan(coins[0]);
+    expect(cls('lossScale', 'text[class*="up"]')).toHaveLength(1);
+    expect(cls('lossScale', 'text[class*="down"]')).toHaveLength(1);
+    expect(words('doubleBars')).toMatch(
+      /risk doubled after each loss.*100.*loss 1.*200.*loss 2.*400.*loss 3.*800.*loss 4.*lost 1,500: 15% of 10,000.*four flat 1% bets: 400, 4%.*made up, fees left out/
+    );
+    const doubled = render(<LessonArt id="doubleBars" />).container;
+    const heights = Array.from(doubled.querySelectorAll('rect[class*="body"]')).map((r) =>
+      Number(r.getAttribute('height'))
+    );
+    // Each bar twice the one before, all losses (red); the four add to 1,500, 15% of 10,000
+    expect(heights.map((h) => Math.round(h / 0.07))).toEqual([100, 200, 400, 800]);
+    expect(cls('doubleBars', 'rect[class*="body"]').every((c) => /down/.test(c))).toBe(true);
+    expect(100 + 200 + 400 + 800).toBe(1500);
+    expect(1500 / 10000).toBe(0.15);
+    expect(4 * 100).toBe(400);
+    expect(words('peekAfterLoss')).toMatch(/Loss.*pain.*Win it.*back.*Chase.*a loss.*First.*step/);
+    // Lesson 88 (2026-12-22): twenty trades, wins up in green and losses down in red, one run of three ringed; a door with no words
+    expect(words('peekTooSure')).toMatch(/Win.*streak.*Busy.*week.*Hurry.*to join.*Steady.*size/);
+    expect(words('streakBars')).toMatch(
+      /20 trades, in order.*three wins in a row.*9 wins up, 11 losses down.*made up/
+    );
+    const streak = render(<LessonArt id="streakBars" />).container;
+    const streakRects = Array.from(streak.querySelectorAll('rect[class*="body"]'));
+    expect(streakRects).toHaveLength(20);
+    expect(streakRects.filter((b) => /up/.test(b.getAttribute('class') ?? ''))).toHaveLength(9);
+    expect(streakRects.filter((b) => /down/.test(b.getAttribute('class') ?? ''))).toHaveLength(11);
+    // Wins sit above the baseline, losses below it; the only run of three wins is trades 5 to 7
+    const streakYs = streakRects.map((b) => Number(b.getAttribute('y')));
+    const streakKinds = streakRects.map((b) => (/up/.test(b.getAttribute('class') ?? '') ? 1 : 0));
+    streakYs.forEach((y, i) => expect(y).toBe(streakKinds[i] ? 56 : 78));
+    expect(streakKinds.join('').match(/1{3,}/g)).toEqual(['111']);
+    expect(streakKinds.join('').indexOf('111')).toBe(4);
+    expect(words('fomoDoor')).toBe('');
+    // Lesson 89 (2026-12-22): 1,000 dots with 16 lit in amber; a tag on a sinking coin, down 30% in red only
+    expect(words('peekStories')).toMatch(/Agree.*only.*Winners.*only.*Price.*paid.*Own.*records/);
+    expect(words('leaderboard')).toMatch(
+      /1,000 traders.*16 green six months running.*984 are not on the list.*made up: luck alone/
+    );
+    const board = render(<LessonArt id="leaderboard" />).container;
+    const dots = Array.from(board.querySelectorAll('circle'));
+    expect(dots).toHaveLength(1000);
+    expect(dots.filter((d) => /amber/.test(d.getAttribute('class') ?? ''))).toHaveLength(16);
+    expect(dots.filter((d) => /muted/.test(d.getAttribute('class') ?? ''))).toHaveLength(984);
+    expect(1000 - 16).toBe(984);
+    // Every dot sits inside the panel (x 96 to 316, y 6 to 156), clear of the captions below
+    for (const d of dots) {
+      expect(Number(d.getAttribute('cx'))).toBeGreaterThan(100);
+      expect(Number(d.getAttribute('cx'))).toBeLessThan(312);
+      expect(Number(d.getAttribute('cy'))).toBeLessThan(114);
+    }
+    expect(cls('leaderboard', '[class*="up"]')).toHaveLength(0);
+    expect(cls('leaderboard', '[class*="down"]')).toHaveLength(0);
+    expect(words('sunkTag')).toMatch(/paid 10\.00.*now 7\.00.*down 30%.*made up, fees left out/);
+    expect(cls('sunkTag', 'text[class*="down"]')).toHaveLength(1);
+    expect(cls('sunkTag', '[class*="up"]')).toHaveLength(0);
+    expect((100 * 10 - 100 * 7) / (100 * 10)).toBe(0.3);
+    // Lesson 90 (2026-12-22): a red candle over a Close button, an if-then card with a belt; red only for the falling candle
+    expect(words('peekSteady')).toMatch(
+      /Notice.*the urge.*Pause.*ten min.*If-then.*rule.*Rest.*a result/
+    );
+    expect(words('redCandle')).toMatch(/Close.*one tall.*red candle.*made up/);
+    expect(cls('redCandle', '[class*="down"]')).toHaveLength(4);
+    expect(cls('redCandle', '[class*="up"]')).toHaveLength(0);
+    expect(words('ifThenCard')).toMatch(
+      /If.*down 2%.*today.*Then.*stop for.*the day.*written before, like a belt/
+    );
+    expect(cls('ifThenCard', '[class*="up"]')).toHaveLength(0);
+    expect(cls('ifThenCard', '[class*="down"]')).toHaveLength(0);
+    expect(10000 * 0.02).toBe(200);
     // 5% a trade: 0.95^14 is under one half and 0.95^13 is over it
     expect([0.95 ** 13 > 0.5, 0.95 ** 14 < 0.5, (0.95 ** 14).toFixed(3)]).toEqual([
       true,
