@@ -285,7 +285,11 @@ describe('lessons', () => {
           lesson.id === 'lesson-entry-traps' ||
           lesson.id === 'lesson-stop-room' ||
           lesson.id === 'lesson-exit-plan' ||
-          lesson.id === 'lesson-trailing-stop'
+          lesson.id === 'lesson-trailing-stop' ||
+          lesson.id === 'lesson-divergence' ||
+          lesson.id === 'lesson-divergence-places' ||
+          lesson.id === 'lesson-confluence' ||
+          lesson.id === 'lesson-read-setup'
         ) {
           expect([lesson.tour, lesson.tryWidget, lesson.tryIntro]).toEqual([
             undefined,
@@ -439,6 +443,10 @@ describe('lessons', () => {
       ['lesson-stop-room', 65, 'Room behind the stop'],
       ['lesson-exit-plan', 66, 'Four ways out'],
       ['lesson-trailing-stop', 67, 'Moving the stop up'],
+      ['lesson-divergence', 68, 'When price and the line disagree'],
+      ['lesson-divergence-places', 69, 'Where a disagreement happens'],
+      ['lesson-confluence', 70, 'Stacking clues'],
+      ['lesson-read-setup', 71, 'Reading a whole chart'],
     ]);
   });
 
@@ -634,6 +642,10 @@ describe('lessons', () => {
       'Math: three exits, one trade',
       'Math: gain and give-back',
       'Math: the cost of the entry stop',
+      'Math: how far apart',
+      'Math: how big was the pause?',
+      'Math: do the two clues overlap',
+      'Math: the stop, the reward, the ratio',
     ]);
   });
 
@@ -5530,6 +5542,437 @@ describe('lessons', () => {
     expect(l.canDo).toHaveLength(4);
     expect(l.stepBase).toBe(60);
     expect(LESSON_FIRST_STEPS['lesson-trailing-stop']).toBe(61);
+  });
+
+  it('should keep Lesson 68’s sums, scenes, counts and callbacks true to the data and to the built lessons (2026-12-22)', () => {
+    const l = getLesson('lesson-divergence');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const built = (id: Parameters<typeof getLesson>[0]) => JSON.stringify(getLesson(id));
+    expect(card('Math: how far apart').math!.steps.map((x) => x.sum)).toEqual([
+      '8.914 − 8.758 = 0.156',
+      '0.156 ÷ 8.758 ≈ 0.0178',
+      '0.0178 × 100 ≈ 1.8%',
+      '63.9 − 52.6 = 11.3',
+    ]);
+    // The real figures, recomputed from Bybit's spot daily candles on 2026-12-22 (own Wilder RSI, own swing rule)
+    const r = (x: number, d = 1) => +x.toFixed(d);
+    expect(r(8.914 - 8.758, 3)).toBe(0.156);
+    expect(r(0.156 / 8.758, 4)).toBe(0.0178);
+    expect(r((8.914 / 8.758 - 1) * 100)).toBe(1.8);
+    expect(r(63.9 - 52.6)).toBe(11.3);
+    expect(r((51.99 / 64.87 - 1) * -100)).toBe(19.9);
+    expect(r((10.191 / 11.392 - 1) * -100)).toBe(10.5);
+    expect(r((81_739.3 / 78_231.3 - 1) * 100)).toBe(4.5);
+    expect(r((64_878.7 / 75_848.3 - 1) * -100)).toBe(14.5);
+    expect(r((82_280.1 / 81_463.2 - 1) * 100)).toBe(1.0);
+    expect(r((75_645 / 79_829.2 - 1) * -100)).toBe(5.2);
+    // Our count: 5,468 coin-days, 2,652 higher, 2,813 lower and 3 unchanged; four kinds on the RSI
+    expect([r((2652 / 5468) * 100), r((2813 / 5468) * 100)]).toEqual([48.5, 51.4]);
+    expect(2652 + 2813 + 3).toBe(5468);
+    expect([14 / 43, 35 / 70, 29 / 52, 31 / 62].map((x) => r(x * 100))).toEqual([
+      32.6, 50.0, 55.8, 50.0,
+    ]);
+    expect(card('We counted').text).toMatch(
+      /No kind clearly beat an ordinary day.*higher 48\.5%.*higher 14 times in 43.*worse than usual.*higher 35 in 70.*lower 29 in 52.*lower 51\.4%.*lower 31 in 62.*a tilt, not a test/
+    );
+    expect(card('We counted').art).toBe('countBarsDivergence');
+    // Scenes: LINK frozen for the hook on 29 July, 36 bars to 10 August; the two Octobers; the MACD and RSI panes
+    expect(card('The line says tired').chart).toMatchObject({
+      symbol: 'LINKUSDT',
+      end: '2026-08-10',
+      bars: 36,
+      freezeAt: '2026-07-29',
+      panes: [{ kind: 'rsi' }],
+    });
+    expect(card('Fix the pair before you look').chart!.trendLine).toEqual({
+      from: { date: '2026-07-21', price: 8.758 },
+      to: { date: '2026-07-27', price: 8.914 },
+    });
+    const mirror = card('The mirror, with two endings').chart!;
+    expect([mirror.end, mirror.bars, mirror.freezeAt, mirror.markers.map((m) => m.date)]).toEqual([
+      '2026-07-20',
+      37,
+      undefined,
+      ['2026-06-25', '2026-07-01'],
+    ]);
+    expect([mirror.beside!.symbol, mirror.beside!.end, mirror.beside!.bars]).toEqual([
+      'SOLUSDT',
+      '2026-12-10',
+      33,
+    ]);
+    expect(mirror.beside!.markers.map((m) => [m.date, m.text])).toEqual([
+      ['2026-11-15', ''],
+      ['2026-11-21', ''],
+      ['2026-12-04', '51.99'],
+    ]);
+    const which = card('Which kind is this chart?').quiz!.chart!;
+    expect([which.end, which.bars, which.freezeAt]).toEqual(['2026-11-12', 36, '2026-11-01']);
+    expect(which.markers.map((m) => m.date)).toEqual(['2026-10-24', '2026-10-30']);
+    expect(card('Hidden: the dip hit the line harder').chart!.markers.map((m) => m.date)).toEqual([
+      '2026-04-20',
+      '2026-04-29',
+    ]);
+    expect(card('Hidden, the other way').chart!.markers.map((m) => m.date)).toEqual([
+      '2026-10-29',
+      '2026-11-04',
+    ]);
+    expect(card('The same idea on the MACD line').chart!.panes).toEqual([{ kind: 'macd' }]);
+    expect(card('The same idea on the MACD line').chart!.markers.map((m) => m.date)).toEqual([
+      '2026-08-28',
+      '2026-09-03',
+    ]);
+    expect(card('The pair changes the answer').chart!.markers.map((m) => [m.date, m.text])).toEqual(
+      [
+        ['2026-08-27', '82.0'],
+        ['2026-08-28', '70.8'],
+        ['2026-09-03', ''],
+        ['2026-09-03', '73.0'],
+      ]
+    );
+    // Right answers: card 4 second, card 8 first, card 16 fourth, the Your call third; the right option is never the longest
+    const q4 = card('Which coin disagrees?').quiz!;
+    const q8 = card('Which kind is this chart?').quiz!;
+    const q16 = card('What does the count say?').quiz!;
+    expect([q4.correct, q8.correct, q16.correct, l.moment.correct]).toEqual([1, 0, 3, 2]);
+    expect(q16.options[q16.correct].length).toBeLessThan(
+      Math.max(...q16.options.map((o) => o.length))
+    );
+    expect(card('Match: the pair to its name').quiz!.pairs).toHaveLength(4);
+    expect(
+      card('Pick three: what a divergence says').quiz!.tiles!.filter((t) => t.right)
+    ).toHaveLength(3);
+    expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    // One term a card: divergence on card 3, hidden divergence on card 9
+    expect(cardTermIds(card('Price and a line can disagree'))).toEqual(['divergence']);
+    expect(cardTermIds(card('Hidden: the dip hit the line harder'))).toEqual(['hidden-divergence']);
+    // Callbacks name the lessons that own them
+    expect(built('lesson-momentum-rsi')).toMatch(/A later lesson gives this pattern a name/);
+    expect(built('lesson-momentum-rsi')).toMatch(/82\.0.*73\.0/);
+    expect(built('lesson-momentum-rsi')).toMatch(/under 30 for 27 days/);
+    expect(built('lesson-macd')).toMatch(/convergence divergence/);
+    expect(built('lesson-swings-trends')).toMatch(/two later candles/);
+    expect(built('lesson-read-chart')).toMatch(/confirmation/);
+    expect(built('lesson-trade-plan')).toBeTruthy();
+    expect(JSON.stringify(l)).not.toMatch(/guaranteed|chapter \d/i);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 69, “Where a disagreement happens”/);
+    expect(l.canDo).toHaveLength(5);
+    expect(l.stepBase).toBe(60);
+    expect(LESSON_FIRST_STEPS['lesson-divergence']).toBe(61);
+  });
+
+  it('should keep Lesson 69’s sums, scenes, counts and callbacks true to the data and to the built lessons (2026-12-22)', () => {
+    const l = getLesson('lesson-divergence-places');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const built = (id: Parameters<typeof getLesson>[0]) => JSON.stringify(getLesson(id));
+    const r = (x: number, d = 1) => +x.toFixed(d);
+    expect(card('Math: how big was the pause?').math!.steps.map((x) => x.sum)).toEqual([
+      '79,500.00 − 74,936.60 = 4,563.40',
+      '4,563.40 ÷ 79,500.00 ≈ 0.0574',
+      '0.0574 × 100 ≈ 5.7%',
+    ]);
+    // The real figures, recomputed from Bybit's spot daily candles on 2026-12-22 (own Wilder RSI, the app's MACD)
+    expect(r(79_500 - 74_936.6, 2)).toBe(4563.4);
+    expect(r(4563.4 / 79_500, 4)).toBe(0.0574);
+    expect(r((79_500 - 74_936.6) / 795)).toBe(5.7);
+    expect(r((1 - 75_782 / 79_500) * 100)).toBe(4.7);
+    expect(r((79_861 / 79_500 - 1) * 100, 2)).toBe(0.45);
+    expect(r((80_668.3 / 75_782 - 1) * 100)).toBe(6.4);
+    expect(r((13.679 / 12.057 - 1) * 100)).toBe(13.5);
+    // The trend line of 16 and 29 April, run on to 18 May: 126.51 a day, 77,340.25 on 18 May
+    const slope = (74_936.6 - 73_292) / 13;
+    expect(r(slope, 2)).toBe(126.51);
+    expect(r(73_292 + slope * 32, 2)).toBe(77_340.25);
+    expect(r((1 - 73_711.3 / (73_292 + slope * 4)) * 100)).toBe(0.1);
+    // Our count: the share lower, and the any-day baseline (2,813 of 5,468, 3 unchanged)
+    expect([12 / 28, 17 / 24, 30 / 54].map((x) => r(x * 100))).toEqual([42.9, 70.8, 55.6]);
+    expect(r((2813 / 5468) * 100)).toBe(51.4);
+    expect(card('We counted: near an old high').text).toMatch(
+      /No sign a place helped.*52 in all.*within 3%.*12 of 28.*\(42\.9%\).*17 of 24.*by luck.*30 of 54.*12 of 22.*12 of 20.*51\.4%/
+    );
+    expect(card('We counted: near an old high').art).toBe('countBarsPlace');
+    // Scenes: the hook stops on 29 April, the question on 1 May; the climb's line runs to 18 May
+    expect(card('Three touches, a falling line').chart).toMatchObject({
+      symbol: 'BTCUSDT',
+      end: '2026-05-10',
+      bars: 31,
+      freezeAt: '2026-04-29',
+      panes: [{ kind: 'rsi' }],
+      levels: [
+        { price: 79_500, label: 'Zone top' },
+        { price: 78_347.9, label: 'Zone bottom' },
+      ],
+    });
+    expect(
+      card('Three touches, a falling line').chart!.markers.map((m) => [m.date, m.text])
+    ).toEqual([
+      ['2026-04-17', '78,347.90'],
+      ['2026-04-22', '79,472.20'],
+      ['2026-04-27', '79,500.00'],
+    ]);
+    expect(
+      card('What happened at the ceiling').chart!.markers.map((m) => [m.date, m.text])
+    ).toEqual([
+      ['2026-04-29', '74,936.60'],
+      ['2026-05-04', '79,861.00'],
+      ['2026-05-09', ''],
+    ]);
+    const link = card('In a shape: a head that the line doubted').chart!;
+    expect([link.symbol, link.end, link.bars, link.planLine, link.panes]).toEqual([
+      'LINKUSDT',
+      '2026-09-28',
+      36,
+      { price: 10.91, label: 'Neckline' },
+      [{ kind: 'macd' }],
+    ]);
+    expect(link.markers.map((m) => [m.date, m.text])).toEqual([
+      ['2026-08-28', '12.057'],
+      ['2026-09-07', '13.679'],
+      ['2026-09-15', '10.886'],
+      ['2026-09-16', '11.059'],
+    ]);
+    const line = card('A climb’s own line').chart!;
+    expect([line.end, line.bars, line.trendLine]).toEqual([
+      '2026-05-20',
+      41,
+      {
+        from: { date: '2026-04-16', price: 73_292 },
+        to: { date: '2026-05-18', price: 77_340.25 },
+      },
+    ]);
+    expect(line.markers.map((m) => m.date)).toEqual(['2026-04-20', '2026-05-06', '2026-05-18']);
+    const wrong = card('Where is the wrong price?').quiz!.chart!;
+    expect([wrong.freezeAt, wrong.trendLine!.to]).toEqual([
+      '2026-05-01',
+      { date: '2026-04-29', price: 74_936.6 },
+    ]);
+    // Right answers: card 4 third, card 10 fourth, card 12 second, the Your call first; never the longest option
+    const q4 = card('What cancels the reading?').quiz!;
+    const q10 = card('Where is the wrong price?').quiz!;
+    const q12 = card('What does the count say?').quiz!;
+    expect([q4.correct, q10.correct, q12.correct, l.moment.correct]).toEqual([2, 3, 1, 0]);
+    for (const q of [q4, q10, q12, l.moment]) {
+      expect(q.options[q.correct].length).toBeLessThan(Math.max(...q.options.map((o) => o.length)));
+    }
+    expect(card('Match: the place to the price that matters').quiz!.pairs).toHaveLength(4);
+    expect(card('Pick three: what a place adds').quiz!.tiles!.filter((t) => t.right)).toHaveLength(
+      3
+    );
+    expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    // Two terms on one card, each linked once, and no analogy
+    expect(cardTermIds(card('A place adds a price to watch'))).toEqual([
+      'divergence',
+      'price-zone',
+    ]);
+    expect(l.cards.some((c) => c.analogy)).toBe(false);
+    // Callbacks name the lessons that own them, and the built lessons say so
+    expect(built('lesson-divergence')).toMatch(/hidden divergence/);
+    expect(built('lesson-divergence')).toMatch(/20 April.*73,711\.30.*29 April.*74,936\.60/);
+    expect(built('lesson-trade-plan')).toBeTruthy();
+    expect(built('lesson-read-chart')).toMatch(/wick is not a close/);
+    expect(built('lesson-turn-shapes')).toMatch(/until a day closes under the neckline/);
+    expect(built('lesson-pattern-fails')).toMatch(/a close above the right shoulder’s high/);
+    expect(built('lesson-breakouts')).toMatch(/a close beyond the zone/);
+    expect(JSON.stringify(l)).not.toMatch(/guaranteed|chapter \d/i);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 70, “Stacking clues”/);
+    expect(l.canDo).toHaveLength(4);
+    expect(l.stepBase).toBe(60);
+    expect(LESSON_FIRST_STEPS['lesson-divergence-places']).toBe(61);
+  });
+
+  it('should keep Lesson 70’s sums, scenes, counts and callbacks true to the data and to the built lessons (2026-12-22)', () => {
+    const l = getLesson('lesson-confluence');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const built = (id: Parameters<typeof getLesson>[0]) => JSON.stringify(getLesson(id));
+    const r = (x: number, d = 1) => +x.toFixed(d);
+    expect(card('Math: do the two clues overlap').math!.steps.map((x) => x.sum)).toEqual([
+      '1,105 ÷ 5,468 ≈ 20.2%',
+      '368 ÷ 1,195 ≈ 30.8%',
+    ]);
+    // The real figures, recomputed from Bybit's spot daily candles on 2026-12-22 (own Wilder RSI, the app's MACD)
+    expect([r((1105 / 5468) * 100), r((368 / 1195) * 100), r(30.8 - 20.2)]).toEqual([
+      20.2, 30.8, 10.6,
+    ]);
+    expect([r((64_166.9 / 58_631 - 1) * 100), r((61_985.2 / 75_359.8 - 1) * -100)]).toEqual([
+      9.4, 17.7,
+    ]);
+    expect([r((82_280.1 / 81_463.2 - 1) * 100), r((75_645 / 79_829.2 - 1) * -100)]).toEqual([
+      1.0, 5.2,
+    ]);
+    // Our count: five bullish clues on 5,468 coin-days; the baselines are the chapter's (48.5% higher, 51.4% lower)
+    expect([1418 / 2901, 766 / 1537, 385 / 846, 83 / 184].map((x) => r(x * 100))).toEqual([
+      48.9, 49.8, 45.5, 45.1,
+    ]);
+    expect([r((2652 / 5468) * 100), r((2813 / 5468) * 100), r((150 / 317) * 100)]).toEqual([
+      48.5, 51.4, 47.3,
+    ]);
+    expect([r((184 / 5468) * 100), r((218 / 442) * 100), r((12 / 24) * 100)]).toEqual([
+      3.4, 49.3, 50.0,
+    ]);
+    expect(card('We counted: more clues').text).toMatch(
+      /5,468 days.*1,418 of 2,901.*\(48\.9%\).*49\.8%.*45\.5%.*83 of 184 \(45\.1%\).*3\.4% of days.*48\.5% higher.*bearish mirror.*150 of 317 \(47\.3%\).*51\.4%.*no better odds\. Before fees/
+    );
+    expect(card('We counted: more clues').art).toBe('countBarsStack');
+    // Scenes: two windows side by side for the hook, the clash with both panes
+    const hook = card('Three clues, two endings').chart!;
+    expect([hook.symbol, hook.end, hook.bars, hook.markers.map((m) => [m.date, m.text])]).toEqual([
+      'BTCUSDT',
+      '2026-07-12',
+      28,
+      [
+        ['2026-06-30', 'Day 1'],
+        ['2026-07-10', '+9.4%'],
+      ],
+    ]);
+    expect([hook.beside!.end, hook.beside!.bars]).toEqual(['2026-11-19', 26]);
+    expect(hook.beside!.markers.map((m) => [m.date, m.text])).toEqual([
+      ['2026-11-09', 'Day 2'],
+      ['2026-11-19', '-17.7%'],
+    ]);
+    const clash = card('Clues that clash').chart!;
+    expect([clash.end, clash.bars, clash.panes]).toEqual([
+      '2026-09-15',
+      28,
+      [{ kind: 'rsi' }, { kind: 'macd' }],
+    ]);
+    expect(clash.markers.map((m) => m.date)).toEqual(['2026-08-28', '2026-09-03', '2026-09-15']);
+    // Right answers: card 8 second, card 10 third, the Your call first; never the longest option
+    const q8 = card('Which two are the same kind?').quiz!;
+    const q10 = card('What does the count say?').quiz!;
+    expect([q8.correct, q10.correct, l.moment.correct]).toEqual([1, 2, 0]);
+    for (const q of [q8, q10, l.moment]) {
+      expect(q.options[q.correct].length).toBeLessThan(Math.max(...q.options.map((o) => o.length)));
+    }
+    expect(card('Match: the clue to its kind').quiz!.pairs).toHaveLength(4);
+    expect(card('Order: build the list').quiz!.steps).toHaveLength(5);
+    expect(
+      card('Pick three: what stacking is for').quiz!.tiles!.filter((t) => t.right)
+    ).toHaveLength(3);
+    expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    // One term on one card, one analogy, and the clue list leaves out any [[divergence]] link
+    expect(cardTermIds(card('Clues from different places'))).toEqual(['confluence']);
+    expect(l.cards.filter((c) => c.analogy)).toHaveLength(1);
+    expect(l.cards.filter((c) => cardTermIds(c).includes('divergence'))).toHaveLength(0);
+    // Callbacks name the lessons that own them, and the built lessons say so
+    expect(built('lesson-trade-plan')).toBeTruthy();
+    expect(built('lesson-hammer-star')).toMatch(/twice/);
+    expect(built('lesson-trading-speeds')).toMatch(/break-even.*about 0\.2%/);
+    expect(built('lesson-speed-together')).toMatch(/matched on 69% of days|They matched on 69%/);
+    expect(built('lesson-price-volume')).toMatch(/one opinion said three times/);
+    expect(built('lesson-divergence')).toMatch(/MACD/);
+    expect(JSON.stringify(l)).not.toMatch(/guaranteed|chapter \d/i);
+    expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 71, “Reading a whole chart”/);
+    expect(l.canDo).toHaveLength(4);
+    expect(l.stepBase).toBe(60);
+    expect(LESSON_FIRST_STEPS['lesson-confluence']).toBe(61);
+  });
+
+  it('should keep Lesson 71’s sums, scenes, plans and callbacks true to the data and to the built lessons (2026-12-22)', () => {
+    const l = getLesson('lesson-read-setup');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const built = (id: Parameters<typeof getLesson>[0]) => JSON.stringify(getLesson(id));
+    const r = (x: number, d = 2) => +x.toFixed(d);
+    expect(card('Math: the stop, the reward, the ratio').math!.steps.map((x) => x.sum)).toEqual([
+      '57,802.20 − 2,271.35 = 55,530.85',
+      '61,557.60 − 55,530.85 = 6,026.75',
+      '65,624.70 − 61,557.60 = 4,067.10',
+      '4,067.10 ÷ 6,026.75 ≈ 0.67',
+      '6,026.75 + 4,067.10 = 10,093.85',
+      '6,026.75 ÷ 10,093.85 ≈ 0.60',
+    ]);
+    // The real figures, recomputed from Bybit's spot daily candles on 2026-12-22 (own Wilder RSI, the app's MACD)
+    expect([r(57_802.2 - 2_271.35), r(61_557.6 - 55_530.85), r(65_624.7 - 61_557.6)]).toEqual([
+      55_530.85, 6_026.75, 4_067.1,
+    ]);
+    expect([r(4_067.1 / 6_026.75), r(6_026.75 + 4_067.1), r(6_026.75 / 10_093.85)]).toEqual([
+      0.67, 10_093.85, 0.6,
+    ]);
+    expect([r(31_798.9 / 14), r((61_557.6 / 61_343.6 - 1) * 100)]).toEqual([2_271.35, 0.35]);
+    // The stop moved up to 57,800: risk 3,757.60, ratio 1.08, 2.20 under the 1 July low
+    expect([r(61_557.6 - 57_800), r(4_067.1 / 3_757.6), r(57_802.2 - 57_800)]).toEqual([
+      3_757.6, 1.08, 2.2,
+    ]);
+    // 9 November: the hammer's lower line against twice its body; the fall to 19 November
+    expect([r(74_855.9 - 73_742.4 - 0), r(2 * (75_359.8 - 74_855.9))]).toEqual([1_113.5, 1_007.8]);
+    expect(r((61_985.2 / 75_359.8 - 1) * 100, 1)).toBe(-17.7);
+    // Solana: the stop distance and the fall, SunCoin's plans and the size
+    expect([
+      r(72.03 - 64.87),
+      r(((72.03 - 64.87) / 72.03) * 100, 1),
+      r((51.99 / 72.03 - 1) * 100, 1),
+    ]).toEqual([7.16, 9.9, -27.8]);
+    expect([r(2 / 5, 1), r(5 / 2, 1), r((5 / 7) * 100, 0), r((2 / 7) * 100, 0)]).toEqual([
+      0.4, 2.5, 71, 29,
+    ]);
+    expect([24 / (60 - 56), 18 * (60 - 56), 3 * 24]).toEqual([6, 72, 72]);
+    // Scenes: dates the text names carry the markers; the plan's four lines
+    const plan = card('Plan the entry, the stop and the target').chart!;
+    expect([plan.planLine, plan.levels]).toEqual([
+      { price: 61_343.6, label: 'Trigger' },
+      [
+        { price: 57_802.2, label: 'Floor' },
+        { price: 55_530.85, label: 'Stop' },
+        { price: 65_624.7, label: 'Target' },
+      ],
+    ]);
+    expect([plan.end, plan.bars, card('Math: the stop, the reward, the ratio').chart!.end]).toEqual(
+      ['2026-07-01', 18, '2026-07-02']
+    );
+    expect(card('What happened').chart!.markers.map((m) => [m.date, m.text])).toEqual([
+      ['2026-07-02', '61,557.60'],
+      ['2026-07-03', 'RSI pair known'],
+      ['2026-07-20', '65,806.70'],
+    ]);
+    expect(card('The stack with no trade').chart!.markers.map((m) => m.date)).toEqual([
+      '2026-11-09',
+      '2026-11-11',
+      '2026-11-19',
+    ]);
+    expect(card('A friend’s setup').chart!.markers.map((m) => [m.date, m.text])).toEqual([
+      ['2026-11-21', '64.87'],
+      ['2026-11-23', '72.03'],
+      ['2026-12-03', '62.33'],
+      ['2026-12-04', '51.99'],
+    ]);
+    expect(card('A stack of three, really two').chart!.panes).toEqual([{ kind: 'macd' }]);
+    expect(card('Pick three: the clues on 1 July').quiz!.chart!.panes).toEqual([
+      { kind: 'rsi' },
+      { kind: 'macd' },
+    ]);
+    // Right answers: card 8 third, card 13 second, the Your call fourth; never the longest option
+    const q8 = card('What does 0.67 say?').quiz!;
+    const q13 = card('Which plan does the rule skip?').quiz!;
+    expect([q8.correct, q13.correct, l.moment.correct]).toEqual([2, 1, 3]);
+    for (const q of [q8, q13, l.moment]) {
+      expect(q.options[q.correct].length).toBeLessThan(Math.max(...q.options.map((o) => o.length)));
+    }
+    expect(
+      card('Pick three: the clues on 1 July').quiz!.tiles!.filter((t) => t.right)
+    ).toHaveLength(3);
+    expect(card('Order: put the plan in order').quiz!.steps).toHaveLength(5);
+    expect(l.cards.some((c) => c.practice) || l.tour).toBeFalsy();
+    expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
+    expect(l.cards.filter((c) => cardTermIds(c).length > 0)).toHaveLength(0);
+    // Callbacks name the lessons that own them, and the built lessons say so
+    expect(built('lesson-confluence')).toMatch(/no clean stack|No clean stack/i);
+    expect(built('lesson-confluence')).toMatch(/one kind/);
+    expect(built('lesson-read-chart')).toMatch(/Pick the clock \(Lesson 26\)/);
+    expect(built('lesson-stop-orders')).toMatch(/A stop buy needs the Perpetual Stop tab/);
+    expect(built('lesson-stop-room')).toMatch(/one average range under/);
+    expect(built('lesson-breakouts')).toMatch(/closed under 1% beyond the level/);
+    expect(built('lesson-atr')).toMatch(/touched on 16\.6% of days, the stop on 15\.7%/);
+    expect(built('lesson-divergence')).toMatch(
+      /latest swing high \(Lesson 31\) and the one before it/
+    );
+    expect(JSON.stringify(l)).not.toMatch(/guaranteed|chapter \d/i);
+    expect(l.recap?.highlight?.text).toMatch(
+      /Next up: the checkpoint, “Checkpoint: when clues agree”/
+    );
+    expect(l.canDo).toHaveLength(5);
+    expect(l.stepBase).toBe(60);
+    expect(LESSON_FIRST_STEPS['lesson-read-setup']).toBe(61);
   });
 
   it('should keep every funnel step id within the server’s pattern, past each earlier version', () => {

@@ -112,6 +112,10 @@ export const LEARN_ITEM_IDS = [
   'lesson-stop-room',
   'lesson-exit-plan',
   'lesson-trailing-stop',
+  'lesson-divergence',
+  'lesson-divergence-places',
+  'lesson-confluence',
+  'lesson-read-setup',
   // A chapter's checkpoint on the learning path: passed, it opens the next chapter
   'checkpoint-ch1',
   'checkpoint-ch2',
@@ -132,6 +136,7 @@ export const LEARN_ITEM_IDS = [
   'checkpoint-ch17',
   'checkpoint-ch18',
   'checkpoint-ch19',
+  'checkpoint-ch20',
 ] as const;
 
 /** The guided tours (the offers have no steps) */
@@ -219,6 +224,10 @@ export const LEARN_LESSON_IDS = [
   'lesson-stop-room',
   'lesson-exit-plan',
   'lesson-trailing-stop',
+  'lesson-divergence',
+  'lesson-divergence-places',
+  'lesson-confluence',
+  'lesson-read-setup',
 ] as const;
 
 /**
@@ -308,6 +317,10 @@ export const LESSON_FIRST_STEP: Record<(typeof LEARN_LESSON_IDS)[number], number
   'lesson-stop-room': 61,
   'lesson-exit-plan': 61,
   'lesson-trailing-stop': 61,
+  'lesson-divergence': 61,
+  'lesson-divergence-places': 61,
+  'lesson-confluence': 61,
+  'lesson-read-setup': 61,
 };
 
 /** The learning path's chapter checkpoints: progress only, never events */
@@ -331,6 +344,7 @@ export const LEARN_CHECKPOINT_IDS = [
   'checkpoint-ch17',
   'checkpoint-ch18',
   'checkpoint-ch19',
+  'checkpoint-ch20',
 ] as const;
 
 /**
@@ -358,6 +372,7 @@ export const CHECKPOINT_VERSION: Record<(typeof LEARN_CHECKPOINT_IDS)[number], n
   'checkpoint-ch17': 1,
   'checkpoint-ch18': 1,
   'checkpoint-ch19': 1,
+  'checkpoint-ch20': 1,
 };
 
 /** Events are only accepted for these: a lesson reports its screens like a tour reports its steps */

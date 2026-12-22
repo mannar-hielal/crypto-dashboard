@@ -78,7 +78,7 @@ describe('layoutWalk', () => {
   it('should lean the cards 10 degrees on a wide screen, the second the other way, and keep them upright on a phone', () => {
     const angles = layoutWalk(1100).cards.map((c) => c.angle);
     expect(angles).toEqual([
-      -10, 10, -10, 10, -10, 10, -10, 10, -10, 10, -10, 10, -10, 10, -10, 10, -10, 10, -10,
+      -10, 10, -10, 10, -10, 10, -10, 10, -10, 10, -10, 10, -10, 10, -10, 10, -10, 10, -10, 10,
     ]);
     for (const c of layoutWalk(1100).cards) {
       // Tilted, a card takes more room than it is: the layout leaves it
@@ -113,9 +113,9 @@ describe('layoutWalk', () => {
   });
 
   it('should walk the open stops only, and leave the coming-soon ones locked', () => {
-    // Every chapter is written in full (chapter 19 on 2026-12-22), so a stop still to write is added to the last here
+    // Every chapter is written in full (chapter 20 on 2026-12-22), so a stop still to write is added to the last here
     const chapters = PATH_WALK_CHAPTERS.map((c, i) =>
-      i === 18 ? { ...c, soon: [{ kind: 'practice' as const, title: 'Later' }] } : c
+      i === 19 ? { ...c, soon: [{ kind: 'practice' as const, title: 'Later' }] } : c
     );
     const l = layoutWalk(1100, chapters);
     const open = chapters.reduce((n, c) => n + c.stops.length, 0);
@@ -127,22 +127,27 @@ describe('layoutWalk', () => {
   });
 
   it('should flash only a finished chapter as passed (2026-11-30)', () => {
-    // Every chapter is written in full (chapter 19 on 2026-12-22)
+    // Every chapter is written in full (chapter 20 on 2026-12-22)
     expect(Object.values(chapterEnds())).toEqual([
-      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
     ]);
     // One with a stop still to write does not: reaching its last open stop ticks nothing
     const partly = PATH_WALK_CHAPTERS.map((c, i) =>
-      i === 18 ? { ...c, soon: [{ kind: 'practice' as const, title: 'Later' }] } : c
+      i === 19 ? { ...c, soon: [{ kind: 'practice' as const, title: 'Later' }] } : c
     );
     expect(Object.values(chapterEnds(partly))).toEqual([
-      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
+      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
     ]);
   });
 
   it('should carry the dots and the caption on the way the last row runs', () => {
+    // Twenty rows: the twentieth runs back, so they sit left of its last stop
+    const twenty = layoutWalk(1100);
+    const twentieth = twenty.nodes[twenty.nodes.length - 1];
+    for (const d of twenty.dots) expect(d.x).toBeLessThan(twentieth.x - STOP_R);
+    expect(twenty.caption.x).toBeLessThan(twentieth.x);
     // Nineteen rows: the nineteenth runs left to right, so they sit right of its last stop
-    const nineteen = layoutWalk(1100);
+    const nineteen = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 19));
     const nineteenth = nineteen.nodes[nineteen.nodes.length - 1];
     for (const d of nineteen.dots) expect(d.x).toBeGreaterThan(nineteenth.x + STOP_R);
     expect(nineteen.caption.x).toBeGreaterThan(nineteenth.x);
@@ -382,6 +387,7 @@ describe('PathRun', () => {
       81: 16,
       86: 17,
       90: 18,
+      95: 19,
     });
   });
 });

@@ -392,6 +392,19 @@ const ARTS: LessonArtId[] = [
   'countBarsEntry',
   'entryStop',
   'moveStop',
+  'peekDivergence',
+  'divergenceOne',
+  'divergenceKinds',
+  'countBarsDivergence',
+  'peekDivergencePlaces',
+  'placeNotOdds',
+  'countBarsPlace',
+  'peekConfluence',
+  'clueSources',
+  'clueCount',
+  'countBarsStack',
+  'peekReadSetup',
+  'readOrder',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -766,6 +779,19 @@ const TELLING: LessonArtId[] = [
   'countBarsEntry',
   'entryStop',
   'moveStop',
+  'peekDivergence',
+  'divergenceOne',
+  'divergenceKinds',
+  'countBarsDivergence',
+  'peekDivergencePlaces',
+  'placeNotOdds',
+  'countBarsPlace',
+  'peekConfluence',
+  'clueSources',
+  'clueCount',
+  'countBarsStack',
+  'peekReadSetup',
+  'readOrder',
 ];
 
 describe('the guides', () => {
@@ -1007,6 +1033,10 @@ describe('LessonArt', () => {
       'peekStopRoom',
       'peekExitPlan',
       'peekTrailStop',
+      'peekDivergence',
+      'peekDivergencePlaces',
+      'peekConfluence',
+      'peekReadSetup',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
@@ -1689,6 +1719,57 @@ describe('LessonArt', () => {
     expect(
       render(<LessonArt id="countBarsRuns" />).container.querySelectorAll('rect[class*="body"]')
     ).toHaveLength(10);
+    // Lesson 68: what the lesson covers, one pair drawn big, the four kinds, our count of the RSI kinds
+    expect(words('divergenceOne')).toMatch(/price.*the line.*higher high, lower line/);
+    expect(words('divergenceKinds')).toMatch(/price on top, the line under it/);
+    expect(words('countBarsDivergence')).toMatch(
+      /% higher \(left\), % lower \(right\).*regular.*bullish.*32\.6.*14 of 43.*hidden.*bullish.*50\.0.*35 of 70.*regular.*bearish.*55\.8.*29 of 52.*hidden.*bearish.*50\.0.*31 of 62.*any day 48\.5.*any day 51\.4.*RSI, three coins, ten days later.*overlapping days/
+    );
+    expect(
+      render(<LessonArt id="countBarsDivergence" />).container.querySelectorAll(
+        'rect[class*="body"]'
+      )
+    ).toHaveLength(4);
+    // Four pairs, two white and two amber dots each
+    expect(
+      render(<LessonArt id="divergenceKinds" />).container.querySelectorAll('circle[r="3.5"]')
+    ).toHaveLength(16);
+    expect(
+      render(<LessonArt id="divergenceOne" />).container.querySelectorAll('circle[r="3.5"]')
+    ).toHaveLength(4);
+    // Lesson 69: what the lesson covers, a zone with its wrong price and equal odds, our count near an old high
+    expect(words('placeNotOdds')).toMatch(
+      /wrong price.*zone.*line.*odds: same.*at a zone.*anywhere.*SunCoin, made up/
+    );
+    expect(words('countBarsPlace')).toMatch(
+      /closed lower.*near,.*divergence.*42\.9.*12 of 28.*further,.*70\.8.*17 of 24.*near, plain.*higher highs.*55\.6.*30 of 54.*any day 51\.4.*RSI, three coins, ten days later.*before fees; small sets.*no sign a place helped/
+    );
+    expect(
+      render(<LessonArt id="countBarsPlace" />).container.querySelectorAll('rect[class*="body"]')
+    ).toHaveLength(3);
+    expect(
+      render(<LessonArt id="placeNotOdds" />).container.querySelectorAll('rect[class*="body"]')
+    ).toHaveLength(2);
+    // Lesson 70: what the lesson covers, five kinds of clue, the five we count, our count of stacked clues
+    expect(words('clueSources')).toMatch(
+      /a place.*a shape.*a candle.*a line’s reading.*a bigger clock.*plan.*five kinds of clue/
+    );
+    expect(words('clueCount')).toMatch(
+      /a place.*floor.*a candle.*hammer.*a line’s reading.*RSI, histogram,.*divergence.*a shape.*a bigger clock.*not counted.*three of our five counted clues.*come from one line/
+    );
+    expect(words('countBarsStack')).toMatch(
+      /closed higher.*no clues.*48\.9.*1,418 of.*2,901.*1 clue.*49\.8.*766 of.*1,537.*2 clues.*45\.5.*385 of.*846.*3 or more.*45\.1.*83 of.*184.*any day 48\.5.*three coins, ten days later.*before fees; our recipe.*more clues, fewer days/
+    );
+    expect(
+      render(<LessonArt id="countBarsStack" />).container.querySelectorAll('rect[class*="body"]')
+    ).toHaveLength(4);
+    // Lesson 71: what the lesson covers, the eight steps of the reading order
+    expect(words('readOrder')).toMatch(
+      /1\. bigger clock.*2\. the place.*3\. a shape.*4\. line’s two points.*5\. a candle.*6\. trigger, order.*7\. stop and room.*8\. target and size.*one fixed.*order/
+    );
+    expect(
+      render(<LessonArt id="readOrder" />).container.querySelectorAll('rect[class*="panel"]')
+    ).toHaveLength(9);
     const badges = render(<LessonArt id="tickerBadges" />).container.textContent ?? '';
     expect(badges).toMatch(/BTC.*ETH.*SOL.*BNB.*XRP.*ADA.*AVAX.*DOGE.*LINK.*a token/);
     // The chain: each block's prev is the fingerprint of the block before it

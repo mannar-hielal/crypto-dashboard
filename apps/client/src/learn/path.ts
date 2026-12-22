@@ -380,6 +380,24 @@ export const CHAPTERS: readonly Chapter[] = [
     ],
     soon: [],
   },
+  {
+    // Chapter 20 (outline notes 237, 2026-12-22): our own title, green (the tones cycle green, amber, purple).
+    // Built lesson by lesson, one PR each; Lessons 68 to 71 and the checkpoint close it
+    id: 'ch20',
+    number: 20,
+    title: 'When clues agree',
+    tone: 'green',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-divergence', access: FREE },
+      { kind: 'lesson', id: 'lesson-divergence-places', access: FREE },
+      { kind: 'lesson', id: 'lesson-confluence', access: FREE },
+      { kind: 'lesson', id: 'lesson-read-setup', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch20', access: FREE },
+    ],
+    soon: [],
+  },
 ];
 
 /**
