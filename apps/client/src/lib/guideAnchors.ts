@@ -42,6 +42,7 @@ export const GUIDE_ANCHORS = [
   // Profile, leaderboard and the daily review
   'profile.page',
   'profile.back',
+  'profile.avatar-edit',
   'profile.avatar-option',
   'profile.goal',
   'profile.review',

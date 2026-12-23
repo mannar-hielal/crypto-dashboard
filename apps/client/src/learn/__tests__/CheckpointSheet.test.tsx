@@ -55,7 +55,7 @@ describe('CheckpointSheet', () => {
     renderSheet();
     answerAll((i) => checkpoint.questions[i].correct);
     expect(screen.getByText('New badge')).toBeTruthy();
-    expect(screen.getByRole('img', { name: /Chapter 1 badge.*\(earned\)/ })).toBeTruthy();
+    expect(screen.getByRole('img', { name: /^Chapter 1 badge/ })).toBeTruthy();
     act(() => useRewardStore.getState().paid('checkpoint-ch1', 30));
     expect(screen.getByText('+30 XP')).toBeTruthy();
     act(() => usePathStore.getState().startCheckpoint('checkpoint-ch1'));

@@ -130,6 +130,7 @@ export function ProfilePage() {
   const [saveError, setSaveError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [reviewing, setReviewing] = useState(false);
+  const [picking, setPicking] = useState(false);
   const [reads, setReads] = useState(0);
   const reload = useCallback(() => setReads((n) => n + 1), []);
 
@@ -153,22 +154,28 @@ export function ProfilePage() {
     };
   }, [accessToken, reads, updateUser]);
 
+  /** Whether it was saved */
   const save = async (body: UpdateProfileRequest) => {
-    if (!accessToken || busy) return;
+    if (!accessToken || busy) return false;
     setBusy(true);
     setSaveError(null);
     try {
       const next = await profileApi.update(body, accessToken);
       setProfile(next);
       updateUser({ avatarId: next.avatarId });
+      return true;
     } catch (err) {
       setSaveError(err instanceof Error ? err.message : 'Could not save that.');
+      return false;
     } finally {
       setBusy(false);
     }
   };
 
   const passed = new Set<string>(profile?.passedCheckpoints ?? []);
+  const earned = Array.from({ length: CHAPTER_COUNT }, (_, i) => i + 1).filter((n) =>
+    passed.has(`checkpoint-ch${n}`)
+  );
 
   return (
     <>
@@ -208,17 +215,35 @@ export function ProfilePage() {
                     {username}
                   </h2>
                   <p className={styles.muted}>Others see only your initials.</p>
+                  <button
+                    type="button"
+                    className={styles.secondary}
+                    aria-expanded={picking}
+                    aria-controls="profile-avatars"
+                    onClick={() => setPicking((open) => !open)}
+                    {...guide('profile.avatar-edit')}
+                  >
+                    {picking ? 'Close' : 'Change avatar'}
+                  </button>
                 </div>
               </div>
-              <AvatarPicker
-                profile={profile}
-                name={username}
-                busy={busy}
-                onPick={(avatarId) => void save({ avatarId })}
-              />
-              <p className={styles.muted}>
-                Locked pictures open when you pass that chapter’s checkpoint.
-              </p>
+              {picking && (
+                <div id="profile-avatars" className={styles.picker}>
+                  <AvatarPicker
+                    profile={profile}
+                    name={username}
+                    busy={busy}
+                    onPick={(avatarId) =>
+                      void save({ avatarId }).then((saved) => {
+                        if (saved) setPicking(false);
+                      })
+                    }
+                  />
+                  <p className={styles.muted}>
+                    Locked pictures open when you pass that chapter’s checkpoint.
+                  </p>
+                </div>
+              )}
             </section>
 
             <div className={styles.pair}>
@@ -305,17 +330,20 @@ export function ProfilePage() {
                 Badges
               </h2>
               <p className={styles.muted}>
-                Pass a chapter’s checkpoint to earn its badge. {passed.size} of {CHAPTER_COUNT}{' '}
+                Pass a chapter’s checkpoint to earn its badge. {earned.length} of {CHAPTER_COUNT}{' '}
                 earned.
               </p>
-              <ul className={styles.badges}>
-                {Array.from({ length: CHAPTER_COUNT }, (_, i) => i + 1).map((n) => (
-                  <li key={n} {...guide('profile.badge', String(n))}>
-                    <ChapterBadge chapter={n} earned={passed.has(`checkpoint-ch${n}`)} size={64} />
-                    <span className={styles.muted}>Chapter {n}</span>
-                  </li>
-                ))}
-              </ul>
+              {/* Only what was earned: the rest stay a surprise */}
+              {earned.length > 0 && (
+                <ul className={styles.badges}>
+                  {earned.map((n) => (
+                    <li key={n} {...guide('profile.badge', String(n))}>
+                      <ChapterBadge chapter={n} size={64} />
+                      <span className={styles.muted}>Chapter {n}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
 
             <section className={styles.card} aria-labelledby="profile-settings">

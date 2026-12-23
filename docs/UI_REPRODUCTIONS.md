@@ -3859,9 +3859,9 @@ it wants (`read-candle-clocks`: pick 1h, then 1d, hover the newest candle) is **
 2. Pass the Chapter 1 checkpoint → Expect the result with the Chapter 1 badge, "New badge" and "+30 XP". Take it
    again → neither shows.
 3. Spend over a minute in Lesson 1 and finish it → Expect the streak screen with "+15 XP".
-4. Profile → Expect 45 XP, 1 lesson, 1 checkpoint, the Chapter 1 badge in colour and 26 locked ones, the daily goal
+4. Profile → Expect 45 XP, 1 lesson, 1 checkpoint, the Chapter 1 badge and no other, the daily goal
    ring, and the artwork credit at the foot. Pictures 17 to 24 are locked and name Chapters 3, 6 … 24.
-5. [profile.avatar-option `av-05`] → Expect the picture marked, and on the dashboard's top bar too.
+5. [profile.avatar-edit] **Change avatar** → the pictures appear. [profile.avatar-option `av-05`] → Expect the list closes, the new picture at the top of the card and on the dashboard's top bar too.
 6. [profile.goal `15`] → "of 15 min". [profile.reminder-switch] → an hour picker at 18:00; off again hides it.
 7. [profile.review] → Expect multiple-choice questions from the finished lesson (up to five); after the last,
    "+10 XP". Run it again the same day → "You already got today’s review XP."

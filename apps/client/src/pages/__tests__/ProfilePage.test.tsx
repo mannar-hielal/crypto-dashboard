@@ -57,6 +57,7 @@ const renderPage = () =>
 
 const el = (selector: string) => document.querySelector<HTMLButtonElement>(selector)!;
 const option = (id: string) => el(`${guideSelector('profile.avatar-option', id)}`);
+const editAvatar = () => fireEvent.click(el(guideSelector('profile.avatar-edit')));
 
 beforeEach(() => {
   get.mockReset();
@@ -82,8 +83,9 @@ describe('ProfilePage', () => {
     expect(screen.getByText('Sprout')).toBeTruthy();
     expect(screen.getByText('45 XP this week')).toBeTruthy();
     expect(screen.getByText(/more lessons than 62%/)).toBeTruthy();
-    expect(screen.getByRole('img', { name: /Chapter 3 badge.*\(earned\)/ })).toBeTruthy();
-    expect(screen.getByRole('img', { name: /Chapter 27 badge.*\(locked\)/ })).toBeTruthy();
+    expect(screen.getByRole('img', { name: /^Chapter 3 badge/ })).toBeTruthy();
+    // A badge not earned isn't on the page at all
+    expect(screen.queryByRole('img', { name: /^Chapter 27 badge/ })).toBeNull();
     expect(screen.getByText(/Badge symbols by Lorc and Delapouite/)).toBeTruthy();
     // The top bar follows the avatar chosen elsewhere
     expect(useAuthStore.getState().user?.avatarId).toBe('av-02');
@@ -92,6 +94,9 @@ describe('ProfilePage', () => {
   it('should lock an avatar until its checkpoint is passed, naming the chapter', async () => {
     renderPage();
     await screen.findByText('4-day streak');
+    // The pictures are listed only on request
+    expect(option('av-17')).toBeNull();
+    editAvatar();
     expect(option('av-17').disabled).toBe(false);
     expect(option('av-18').disabled).toBe(true);
     expect(option('av-18').getAttribute('aria-label')).toContain('Chapter 6');
@@ -102,8 +107,11 @@ describe('ProfilePage', () => {
     update.mockResolvedValue({ ...profile, avatarId: 'av-05' });
     renderPage();
     await screen.findByText('4-day streak');
+    editAvatar();
     fireEvent.click(option('av-05'));
     await waitFor(() => expect(useAuthStore.getState().user?.avatarId).toBe('av-05'));
+    // A saved pick closes the list
+    await waitFor(() => expect(option('av-05')).toBeNull());
     expect(update).toHaveBeenCalledWith({ avatarId: 'av-05' }, 't');
   });
 
