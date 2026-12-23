@@ -171,9 +171,20 @@ function leaveStreakFinishing(clear: (v: null) => void) {
   finishLesson();
 }
 
-/** The lesson's finish, after the journal line (if one is typed) is saved: the one sequence */
+/**
+ * The lesson's finish, after the journal line (if one is typed) is saved: the one sequence. Then the
+ * learning path opens again, so the next stop is in front of the learner (owner 2026-12-23); the end
+ * of a look back returns to its lesson instead
+ */
 function finishLesson() {
-  afterNote(() => useLessonStore.getState().finish(), { finishing: true });
+  afterNote(
+    () => {
+      const lookingBack = useLessonStore.getState().returnTo !== null;
+      useLessonStore.getState().finish();
+      if (!lookingBack) useTourStore.getState().openPanel();
+    },
+    { finishing: true }
+  );
 }
 
 // ─── Screens ─────────────────────────────────────────────────────────────────

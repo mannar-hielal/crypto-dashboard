@@ -2143,6 +2143,14 @@ right answers at positions 2 0 3 1 2 0 1 3 0 2 (0 x3, 1 x2, 2 x3, 3 x2). Text fr
 - Still open, needing a new chart, a new lesson id or a seventh question: L29 card 13, L31 card 8, L40 failed retest,
   L45 draw quiz, L51/L78/L82/L85 splits.
 
+### 2026-12-23 — Fixes from the persona run (note 364)
+
+- Switches: the knob sits left when off and right when on. Profile: the privacy line names initials, picture and XP.
+- A retaken checkpoint or lesson no longer shows the XP an earlier run was paid.
+- Finishing a lesson reopens the learning path (not after "Next lesson" or a look back).
+- A guide in glasses waves beside the path icon, Pulin and Berwyn taking turns (`PathGuide`).
+- "Where it stops matching" is now "One difference" in the analogies. No screens moved.
+
 ## 🎓 Guided learning path — progress tracker
 
 The one place to see what is done, pending and not yet built. **Update it in the same change** whenever a lesson,

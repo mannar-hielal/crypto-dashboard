@@ -781,6 +781,17 @@ describe('LessonSheet', () => {
     expect(useLessonStore.getState()).toMatchObject({ inTour: false, screen: 20 });
   });
 
+  it('should open the learning path again after Finish for now, but not after Next lesson', () => {
+    at(lessonScreens(getLesson('lesson-01')).length - 1, 'lesson-01');
+    renderSheet();
+    fireEvent.click(document.querySelector('[data-guide="lesson.next-lesson"]')!);
+    expect(useTourStore.getState().panelOpen).toBe(false);
+    at(lessonScreens(getLesson('lesson-01')).length - 1, 'lesson-01');
+    fireEvent.click(finishBtn());
+    expect(useLessonStore.getState().activeId).toBeNull();
+    expect(useTourStore.getState().panelOpen).toBe(true);
+  });
+
   it('should finish Lesson 1 and open Lesson 2 from its close, on any screen', () => {
     desktop = false;
     at(21, 'lesson-01');
