@@ -360,6 +360,18 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 27,
+    title: 'Your plan, start to finish',
+    tone: 'amber',
+    stops: [
+      { kind: 'lesson', title: 'One page, eight lines' },
+      { kind: 'lesson', title: 'Rules for a bad day' },
+      { kind: 'lesson', title: 'Your first run of trades' },
+      { kind: 'checkpoint', title: 'Final challenge: your plan' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────

@@ -318,6 +318,10 @@ export const CONCEPT_IDS = [
   // Chapter 26, Lesson 94 (2026-12-22)
   'two-step-login',
   'micro-test',
+  // Chapter 27, Lesson 95 (2026-12-23)
+  'plan-page',
+  // Chapter 27, Lesson 97 (2026-12-23)
+  'follow-score',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -1980,6 +1984,23 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Micro-test',
     peek: 'A very small order made only to watch how a place behaves: the fee line, the fill, and how a stop waits and cancels. This course does not ask for one.',
     think: 'a test drive on a tiny budget.',
+    access: FREE,
+  },
+  // Chapter 27, Lesson 95 (2026-12-23)
+  {
+    id: 'plan-page',
+    term: 'Plan page',
+    peek: 'One page of rules for all your trades, written once on a calm day and read before each trade: your rule sheet plus your clock and coins, your limits and your record.',
+    think:
+      'a recipe card taped inside a cupboard: you choose on a calm evening and read it with flour on your hands.',
+    access: FREE,
+  },
+  // Chapter 27, Lesson 97 (2026-12-23)
+  {
+    id: 'follow-score',
+    term: 'Follow score',
+    peek: 'After each close, tick five yes-or-no boxes: entry, stop, size, target, exit, each as written. The score is the boxes ticked over all boxes in a batch. A profit does not tick a box.',
+    think: 'a driving lesson: the instructor marks the rules you kept, not who arrived first.',
     access: FREE,
   },
 ];

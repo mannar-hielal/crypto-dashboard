@@ -20078,6 +20078,457 @@ function NeverGoLive() {
   );
 }
 
+// ─── Lesson 95 (chapter 27, 2026-12-23): one page, eight lines ───
+// Drawn, all made up, amber and white only (nothing here is a gain or a loss, so no green or red). `scatteredNotes` eight loose notes,
+// one holding only a question mark; `planPage` a card of eight numbered lines with two-word labels; `zoePage` the same card with Zoe's
+// words (card 4, short forms of its text); `readInOut` lines 3 to 5 as three boxes; `clueList` two or three clues written, not a
+// dozen. No number is a price or a sum, and no id is used, so no useId.
+
+const PeekPlanPage = peek([
+  { Icon: Note, line1: 'One page', line2: 'for all' },
+  { Icon: ListChecks, line1: 'Eight', line2: 'lines' },
+  { Icon: Gauge, line1: 'Size and', line2: 'limits' },
+  { Icon: Notebook, line1: 'Keep', line2: 'a copy' },
+]);
+
+/** Eight loose paper notes in a pile; the one for a limit holds only a question mark */
+function ScatteredNotes() {
+  const notes = [
+    'Stop idea',
+    'Size sum',
+    'Which coins',
+    'Entry rule',
+    'Exit rule',
+    '?',
+    'Journal tip',
+    'Lost one',
+  ];
+  const tilt = [-3, 2, -2, 3, -2, 2, -3, 2];
+  const col = [0, 1, 2, 0, 1, 2, 0, 1];
+  const row = [0, 0, 0, 1, 1, 1, 2, 2];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      {notes.map((text, i) => {
+        const x = 108 + col[i] * 70;
+        const y = 16 + row[i] * 38;
+        return (
+          <g key={i} transform={`rotate(${tilt[i]} ${x + 31} ${y + 15})`}>
+            <rect
+              x={x}
+              y={y}
+              width="62"
+              height="30"
+              rx="3"
+              className={`${styles.stroke} ${text === '?' ? styles.amber : styles.white}`}
+            />
+            <Say x={x + 31} y={y + 19} tone={text === '?' ? 'amber' : 'white'}>
+              {text}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={206} y={146} tone="muted">
+        made up
+      </Say>
+    </>
+  );
+}
+
+const PAGE_LABELS = ['clock', 'coins', 'read', 'in', 'out', 'size', 'skip', 'record'];
+
+/** A card with eight numbered ruled lines, each with a two-word label */
+function PlanPage() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        one page, eight lines
+      </Say>
+      {PAGE_LABELS.map((label, i) => {
+        const y = 40 + i * 14;
+        return (
+          <g key={label}>
+            <Say x={108} y={y} anchor="start" tone="amber">
+              {String(i + 1)}
+            </Say>
+            <Say x={124} y={y} anchor="start">
+              {label}
+            </Say>
+            <line
+              x1="172"
+              x2="304"
+              y1={y + 2}
+              y2={y + 2}
+              className={`${styles.stroke} ${styles.muted}`}
+            />
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+/** Zoe's page: the eight lines in short forms, made up */
+function ZoePage() {
+  const lines = [
+    'daily candles, 20 min a night',
+    'two coins, no thin hours',
+    'daily chart first',
+    'buy after a close above the zone',
+    'stop under zone, sell at 2 to 1',
+    'risk 1%, ceiling 5%, day stop 2%',
+    'no clean stack, no trade',
+    'one journal line a close',
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="amber">
+        Zoe’s page
+      </Say>
+      {lines.map((text, i) => (
+        <g key={text}>
+          <Say x={106} y={40 + i * 13} anchor="start" tone="amber">
+            {String(i + 1)}
+          </Say>
+          <Say x={120} y={40 + i * 13} anchor="start">
+            {text}
+          </Say>
+        </g>
+      ))}
+      <Say x={206} y={150} tone="muted">
+        made up, not advice
+      </Say>
+    </>
+  );
+}
+
+/** Lines 3 to 5 as three boxes: how I read, my way in, my ways out */
+function ReadInOut() {
+  const boxes = [
+    { n: '3', name: 'read', note: 'one fixed order' },
+    { n: '4', name: 'in', note: 'a trigger and an order' },
+    { n: '5', name: 'out', note: 'a stop and a way out' },
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={24} tone="muted">
+        lines 3 to 5 of your page
+      </Say>
+      {boxes.map((b, i) => {
+        const y = 36 + i * 36;
+        return (
+          <g key={b.n}>
+            <rect
+              x="112"
+              y={y}
+              width="188"
+              height="28"
+              rx="5"
+              className={`${styles.stroke} ${styles.white}`}
+            />
+            <Say x={126} y={y + 18} anchor="start" tone="amber">
+              {b.n}
+            </Say>
+            <Say x={142} y={y + 18} anchor="start">
+              {b.name}
+            </Say>
+            <Say x={290} y={y + 18} anchor="end" tone="muted">
+              {b.note}
+            </Say>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+/** A short clue list: two or three written, and a long list crossed out of the plan */
+function ClueList() {
+  const clues = ['a place on the chart', 'a candle', 'a reading'];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={24} tone="muted">
+        clue list
+      </Say>
+      {clues.map((text, i) => {
+        const y = 52 + i * 26;
+        return (
+          <g key={text}>
+            <rect
+              x="118"
+              y={y - 12}
+              width="16"
+              height="16"
+              rx="3"
+              className={`${styles.stroke} ${styles.amber}`}
+            />
+            <Say x={146} y={y} anchor="start">
+              {text}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={206} y={134} tone="amber">
+        two or three, written
+      </Say>
+      <Say x={206} y={150} tone="muted">
+        each extra rule is one more to follow
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 96 (chapter 27, 2026-12-23): rules for a bad day ───
+// Drawn, made up, amber and white only (nothing here is a gain or a loss, so no green or red): `fourHardDays` is four tiles, one icon
+// and a two-line caption each. No number is a price, and no id is used, so no useId.
+
+const PeekBadDay = peek([
+  { Icon: Warning, line1: 'Hard', line2: 'days' },
+  { Icon: Note, line1: 'Read the', line2: 'page' },
+  { Icon: Question, line1: 'Silent', line2: 'lines' },
+  { Icon: CalendarBlank, line1: 'Change', line2: 'at review' },
+]);
+
+/** Four tiles: a stop fires, the price jumps past a trigger, losses reach the day limit, a winner passes its target */
+function FourHardDays() {
+  const tiles = [
+    { Icon: HandPalm, line1: 'Stop', line2: 'fires' },
+    { Icon: Lightning, line1: 'Jump', line2: 'past' },
+    { Icon: Gauge, line1: 'Day', line2: 'limit' },
+    { Icon: Target, line1: 'Target', line2: 'passed' },
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      {tiles.map(({ Icon, line1, line2 }, i) => {
+        const x = 108 + (i % 2) * 100;
+        const y = 16 + Math.floor(i / 2) * 68;
+        return (
+          <g key={line1}>
+            <rect
+              x={x}
+              y={y}
+              width="92"
+              height="60"
+              rx="6"
+              className={`${styles.stroke} ${styles.white}`}
+            />
+            <Icon weight={DUO} x={x + 8} y={y + 12} size={32} className={styles.amber} />
+            <Say x={x + 66} y={y + 27} anchor="middle">
+              {line1}
+            </Say>
+            <Say x={x + 66} y={y + 40} anchor="middle" tone="muted">
+              {line2}
+            </Say>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+// ─── Lesson 97 (chapter 27, 2026-12-23): your first batch of trades ───
+// Drawn, all made up except `fourRuns` (our counts of one rule on Bybit spot daily candles, three coins). Wins and targets hit first
+// stand above a line in green, stops and losses below it in red (up is gain, down is loss); nothing else is green or red. No id is
+// used, so no useId. `runStrip` 25 trades with five stops in a row outlined; `runSheet` 25 rows of five empty boxes; `fourRuns` four
+// batches of 25; `lossRun` three strips with a stretch of five losses and the exact chance of one in 25 trades.
+
+const PeekFirstRun = peek([
+  { Icon: ListChecks, line1: 'A batch', line2: 'of 25' },
+  { Icon: Target, line1: 'Score the', line2: 'following' },
+  { Icon: Gauge, line1: 'What 25', line2: 'can show' },
+  { Icon: Note, line1: 'Paper is', line2: 'not real' },
+]);
+
+/** One strip of trades on a line: a win a short bar above it, a stop one below; the first stretch of five stops outlined */
+function TradeStrip({
+  trades,
+  x,
+  base,
+  pitch,
+  half,
+}: {
+  trades: string;
+  x: number;
+  base: number;
+  pitch: number;
+  half: number;
+}) {
+  const start = trades.indexOf('LLLLL');
+  return (
+    <>
+      <line
+        x1={x - 2}
+        x2={x + trades.length * pitch}
+        y1={base}
+        y2={base}
+        className={`${styles.stroke} ${styles.muted}`}
+      />
+      {[...trades].map((t, i) => (
+        <rect
+          key={i}
+          x={x + i * pitch}
+          y={t === 'W' ? base - half - 1 : base + 1}
+          width={pitch - 1.6}
+          height={half}
+          className={`${styles.body} ${t === 'W' ? styles.up : styles.down}`}
+        />
+      ))}
+      {start >= 0 && (
+        <rect
+          x={x + start * pitch - 1.5}
+          y={base - 0.5}
+          width={5 * pitch - 1.6 + 3}
+          height={half + 3}
+          rx="2"
+          className={`${styles.stroke} ${styles.amber}`}
+          strokeWidth="1.2"
+        />
+      )}
+    </>
+  );
+}
+
+/** Zoe's 25 made-up trades: 13 wins above the line, 12 stops below, trades 14 to 18 five stops in a row */
+function RunStrip() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={24} tone="muted">
+        25 trades, made up
+      </Say>
+      <TradeStrip trades="WLWWLWLWWLWLWLLLLLWLWWLWW" x={108} base={74} pitch={8} half={26} />
+      <Say x={206} y={116} tone="amber">
+        trades 14 to 18: five stops in a row
+      </Say>
+      <Say x={206} y={134} tone="muted">
+        13 wins above the line, 12 stops below
+      </Say>
+    </>
+  );
+}
+
+/** 25 rows of five empty boxes under the five plan-check headings: one batch of 25 trades */
+function RunSheet() {
+  const heads = ['Entry', 'Stop', 'Size', 'Target', 'Exit'];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      {heads.map((h, c) => (
+        <Say key={h} x={140 + c * 34} y={22} tone="muted">
+          {h}
+        </Say>
+      ))}
+      {Array.from({ length: 25 }, (_, r) =>
+        heads.map((h, c) => (
+          <rect
+            key={`${r}-${h}`}
+            x={126 + c * 34}
+            y={28 + r * 4.3}
+            width="28"
+            height="3"
+            rx="0.8"
+            className={`${styles.stroke} ${styles.white}`}
+            strokeWidth="0.8"
+          />
+        ))
+      )}
+      <Say x={206} y={148} tone="amber">
+        one batch: 25 trades, 5 boxes each
+      </Say>
+    </>
+  );
+}
+
+/** Four batches of 25, one rule: targets first above the line, stops first below it, neither and the dates under */
+function FourRuns() {
+  const runs = [
+    { t: 9, s: 14, n: 2, when: '2021–23' },
+    { t: 11, s: 11, n: 3, when: '2023–24' },
+    { t: 13, s: 7, n: 5, when: '2024' },
+    { t: 9, s: 7, n: 9, when: '2024–26' },
+  ];
+  const base = 60;
+  const unit = 2.9;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <line x1="104" x2="308" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      {runs.map((r, i) => {
+        const cx = 134 + i * 50;
+        return (
+          <g key={r.when}>
+            <rect
+              x={cx - 15}
+              y={base - r.t * unit}
+              width="30"
+              height={r.t * unit}
+              className={`${styles.body} ${styles.up}`}
+            />
+            <rect
+              x={cx - 15}
+              y={base}
+              width="30"
+              height={r.s * unit}
+              className={`${styles.body} ${styles.down}`}
+            />
+            <Say x={cx} y={base - r.t * unit - 4} tone="up">
+              {String(r.t)}
+            </Say>
+            <Say x={cx} y={base + r.s * unit + 12} tone="down">
+              {String(r.s)}
+            </Say>
+            <Say x={cx} y={127} tone="muted">
+              {`neither ${r.n}`}
+            </Say>
+            <Say x={cx} y={139} tone="muted">
+              {r.when}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={206} y={152} tone="amber">
+        three coins, one rule, our recipe
+      </Say>
+    </>
+  );
+}
+
+/** Three strips of 25 made-up trades with a stretch of five losses, and the exact chance of one: 12.8%, 31.2%, 56.9% */
+function LossRun() {
+  const strips = [
+    { trades: 'WWLWWWLLLLLWWLWWLWWWLWWLW', label: 'about 60% wins', share: '12.8%' },
+    { trades: 'WLWWLWLLLLLWLWLWWLWLWWLWW', label: 'about 50%', share: '31.2%' },
+    { trades: 'LWLLWLLLLLWLWLLWWLWLLWLWW', label: 'about 40%', share: '56.9%' },
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        five losses in a row, 25 trades
+      </Say>
+      {strips.map((s, i) => (
+        <g key={s.label}>
+          <TradeStrip trades={s.trades} x={106} base={50 + i * 36} pitch={5.6} half={11} />
+          <Say x={252} y={47 + i * 36} anchor="start" tone="muted">
+            {s.label}
+          </Say>
+          <Say x={252} y={60 + i * 36} anchor="start" tone="amber">
+            {s.share}
+          </Say>
+        </g>
+      ))}
+      <Say x={206} y={152} tone="muted">
+        exact sums: a model
+      </Say>
+    </>
+  );
+}
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -20620,6 +21071,22 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   wayIn: WayIn,
   recordsSheet: RecordsSheet,
   neverGoLive: NeverGoLive,
+  // Lesson 95 (2026-12-23)
+  peekPlanPage: PeekPlanPage,
+  scatteredNotes: ScatteredNotes,
+  planPage: PlanPage,
+  zoePage: ZoePage,
+  readInOut: ReadInOut,
+  clueList: ClueList,
+  // Lesson 96 (2026-12-23)
+  peekBadDay: PeekBadDay,
+  fourHardDays: FourHardDays,
+  // Lesson 97 (2026-12-23)
+  peekFirstRun: PeekFirstRun,
+  runStrip: RunStrip,
+  runSheet: RunSheet,
+  fourRuns: FourRuns,
+  lossRun: LossRun,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

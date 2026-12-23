@@ -505,6 +505,23 @@ export const CHAPTERS: readonly Chapter[] = [
     ],
     soon: [],
   },
+  {
+    // Chapter 27 (outline notes 285, 2026-12-23): our own title, amber (the tones cycle green, amber, purple). The last chapter: Lessons 95 to 97
+    // and the final challenge, written in full on 2026-12-23
+    id: 'ch27',
+    number: 27,
+    title: 'Your plan, start to finish',
+    tone: 'amber',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-plan-page', access: FREE },
+      { kind: 'lesson', id: 'lesson-bad-day', access: FREE },
+      { kind: 'lesson', id: 'lesson-first-run', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch27', access: FREE },
+    ],
+    soon: [],
+  },
 ];
 
 /**

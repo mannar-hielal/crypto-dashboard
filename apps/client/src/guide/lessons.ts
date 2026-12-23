@@ -115,6 +115,9 @@ export const LESSON_IDS = [
   'lesson-ready-check',
   'lesson-money-rules',
   'lesson-platform-check',
+  'lesson-plan-page',
+  'lesson-bad-day',
+  'lesson-first-run',
 ] as const;
 export type LessonId = (typeof LESSON_IDS)[number];
 
@@ -765,7 +768,23 @@ export type LessonArtId =
   | 'testFeeBars'
   | 'wayIn'
   | 'recordsSheet'
-  | 'neverGoLive';
+  | 'neverGoLive'
+  // Chapter 27, Lesson 95 (2026-12-23)
+  | 'peekPlanPage'
+  | 'scatteredNotes'
+  | 'planPage'
+  | 'zoePage'
+  | 'readInOut'
+  | 'clueList'
+  // Chapter 27, Lesson 96 (2026-12-23)
+  | 'peekBadDay'
+  | 'fourHardDays'
+  // Chapter 27, Lesson 97 (2026-12-23)
+  | 'peekFirstRun'
+  | 'runStrip'
+  | 'runSheet'
+  | 'fourRuns'
+  | 'lossRun';
 
 /**
  * What a picture shows, for screen readers. `null`: decorative (the card's text carries it all).
@@ -1791,6 +1810,33 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'The lesson’s four topics as a numbered path: cash to coin, check first, the way back, no hurry.',
   peekPairs:
     'The lesson’s four topics as a numbered path: two names, give and get, coin to coin, the price.',
+  peekPlanPage:
+    'The lesson’s four topics as a numbered path: one page for all, eight lines, size and limits, keep a copy.',
+  scatteredNotes:
+    'Eight loose paper notes in a pile, labelled stop idea, size sum, which coins, entry rule, exit rule, journal tip and lost one, and a note for a limit that holds only a question mark. Made up.',
+  planPage:
+    'A card with eight numbered ruled lines, each with a one-word label: 1 clock, 2 coins, 3 read, 4 in, 5 out, 6 size, 7 skip, 8 record.',
+  zoePage:
+    'Zoe’s page, made up and not advice, eight numbered lines in short forms: daily candles, two coins, daily chart first, buy after a close above the zone, stop under the zone and sell at 2 to 1, risk 1% with a ceiling of 5% and a day stop of 2%, no clean stack and no trade, one journal line a close.',
+  readInOut:
+    'Three boxes, lines 3 to 5 of the page: line 3, read, one fixed order; line 4, in, a trigger and an order; line 5, out, a stop and a way out. Lines 4 and 5 come from the rule sheet.',
+  clueList:
+    'A clue list with three ticked-box lines, a place on the chart, a candle and a reading, and the captions two or three, written, and each extra rule is one more to follow.',
+  peekBadDay:
+    'The lesson’s four topics as a numbered path: hard days, read the page, silent lines, change at a review.',
+  fourHardDays:
+    'Four tiles: a stop fires, the price jumps past a trigger, losses reach the day limit, a winner passes its target.',
+  // Chapter 27, Lesson 97 (2026-12-23)
+  peekFirstRun:
+    'The lesson’s four topics as a numbered path: a batch of 25, score the following, what 25 can show, paper is not real.',
+  runStrip:
+    'Twenty-five boxes in a row, made up: thirteen wins above a line and twelve stops below it, with trades 14 to 18 outlined as five stops in a row.',
+  runSheet:
+    'A sheet of 25 rows of five empty boxes under the headings Entry, Stop, Size, Target and Exit: one batch of 25 trades, 5 boxes each.',
+  fourRuns:
+    'Four batches of 25 trades from one rule, with the targets hit first above a line and the stops hit first below it: batch 1, 9 and 14; batch 2, 11 and 11; batch 3, 13 and 7; batch 4, 9 and 7. Neither: 2, 3, 5 and 9. Dates under each batch.',
+  lossRun:
+    'Three strips of 25 made-up trades, wins above a line and losses below it, each with five losses in a row outlined, and the share of batches that hold such a stretch: 60% wins, 12.8%; 50%, 31.2%; 40%, 56.9%. Exact sums, trades assumed independent.',
 };
 
 export type Speaker = 'tick' | 'tock';
@@ -27183,6 +27229,746 @@ const lessonPlatformCheck: Lesson = {
   access: FREE,
 };
 
+// ─── Lesson 95 (chapter 27, 2026-12-23): one page, eight lines ────────────────
+// Fact-checked text: note 321 (draft v2), outline note 285, reconciled in note 349 (C1, C4, C6, C7, C23, section 7): card 13 says
+// "newest 200 lines (Lesson 79)" and "Export My Data (Lesson 80) copies it" (one clause, C6 and C7); the repeated "paper is not the
+// real thing" line is gone from the Try it card (C1, C4; Lessons 81 and 91 own it) and nothing asks for real money. Callbacks checked
+// against the BUILT text, not the draft: Lesson 16 (a few coins you understand), Lesson 17 (size = loss accepted ÷ stop distance),
+// Lesson 19 (thin hours: a wider spread), Lesson 23 (a ceiling of 5% = $100 on $2,000), Lesson 25 (2% a day, 4% a week, "Our app will
+// not stop you: the brake is your rule"), Lesson 26 (time-frame, the clock a trader works by), Lesson 27 (hours, nerves, money, tools
+// point to a speed), Lesson 28 (the plan, the checklist "One no means wait", the Journal), Lesson 40 (one plan for each sum), Lesson 51
+// ("One kind of line is one opinion"), Lesson 61 (four ways to get in), Lesson 63 (an order for each way), Lesson 65 (room behind the
+// stop), Lesson 66 (four ways out), Lesson 70 (clues of different kinds, "a stack is a clue, not a promise", "No clean stack, no
+// trade"), Lesson 71 (one fixed order, the bigger clock first), Lesson 79 (newest 200 journal lines), Lesson 80 (the five-answer plan
+// check, Export My Data), Lesson 82 (a line each close, a read each week), Lesson 83 (the five-line sheet: trigger, stop, exit, size,
+// skip; a note takes 500 characters; "Lesson 95 grows this sheet into a page"), Lesson 93 ("only a written review moves a size step").
+// The draft's "Lesson 64: bigger clock first" was wrong (Lesson 64 is "Traps before you buy"): line 3 cites Lesson 71, whose fixed
+// order starts with the bigger clock. The draft's "Lesson 57" claim is dropped (Lesson 51 owns it in its own words). Sums re-run
+// 2026-12-23: 3,000.00 × 0.01 = 30.00; 12.00 − 11.00 = 1.00; 30.00 ÷ 1.00 = 30; 30 × 12.00 = 360.00; 360.00 ÷ 3,000.00 = 0.12;
+// 3,000.00 × 0.05 = 150.00; 50 + 40 + 30 = 120, 150 − 120 = 30, 120 + 60 = 180 = 6% of 3,000.00. The app (`apps/client/src`): the
+// Journal note holds 1 to 500 characters (`routes/paper/index.ts`), the journal keeps 200 lines (`MAX_JOURNAL`), the Indicators menu has
+// EMA, SMA, Average, Median and Typical Price, VWAP, Momentum, ROC and MACD (no RSI, Bollinger Bands or ATR), Settings has Export My
+// Data, and there is no backtest, no daily loss limit and no alert for a page. Practice tour pending: `write-plan-page` (none exists):
+// the Try it card is plain text, no button. Peek by Berwyn, because Lesson 94's is Pulin's (the guides alternate).
+
+const lessonPlanPage: Lesson = {
+  id: 'lesson-plan-page',
+  number: 95,
+  title: 'One page, eight lines',
+  stage: 'Your plan, start to finish',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Eight notes, no page',
+      art: 'scatteredNotes',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Zoe, made up, keeps her trading rules in eight places. A stop idea sits in one note. A size sum sits in another. A limit she once said out loud sits in no note at all. It is a busy evening and a coin is moving. She cannot find the rule she wrote last month. Which note holds today’s answer?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekPlanPage',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      preview: [
+        'What goes on one page of rules for all your trades',
+        'Which earlier lesson fills each of the eight lines',
+        'How size, ceilings and limits sit on one page',
+        'Where to keep the page so it is not lost',
+      ],
+    },
+    {
+      title: 'One page for every trade',
+      art: 'planPage',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A [[trade plan|trade-plan]] (Lesson 28) is for one trade. A [[plan page|plan-page]] is for all of them: your Lesson 83 rule sheet, plus how you read the chart, your clock and coins, your limits and your record. Zoe needs one page, written once and read before each trade.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a recipe card taped inside a cupboard. Where it stops matching: a recipe gives the same dish; a page gives the same actions, not the same result.',
+      },
+    },
+    {
+      title: 'Zoe’s page',
+      art: 'zoePage',
+      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
+      text: 'Zoe’s page, made up, not advice. 1 Daily candles, 20 minutes each evening. 2 Two coins, no thin hours. 3 Daily chart first. 4 Buy after a daily close above the zone, market order. 5 Stop under the zone; sell at 2 to 1, or on a close back inside. 6 Risk 1% a trade, 5% in all, stop for the day at 2%. 7 No clean stack, no trade. 8 One journal line a close; read on Sunday.',
+    },
+    {
+      title: 'Pick three: what a page holds',
+      quiz: {
+        format: 'pick',
+        question: 'What goes on a page of rules for all your trades? Pick three.',
+        presenter: { who: 'tock', mood: 'curious', pose: 'point' },
+        tiles: [
+          {
+            label: 'What makes me leave a trade, at a loss and at a gain',
+            icon: 'road',
+            right: true,
+          },
+          { label: 'A loss limit for the day', icon: 'safe', right: true },
+          { label: 'When I do not trade', icon: 'calm', right: true },
+          { label: 'A guess for next week’s price', icon: 'eye', right: false },
+          { label: 'What a friend told me to buy', icon: 'people', right: false },
+          { label: 'What I expect the news to do', icon: 'mail', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'A page holds what you do, never what you guess. How you leave a trade, a limit for the day and a rule for standing aside are all actions you can follow on a busy evening. A guess about next week’s price cannot be followed or checked, what a friend told you to buy is their pick and not your rule, and what you expect the news to do is a guess too, said another way.',
+      },
+    },
+    {
+      title: 'Lines 1 and 2: your clock and your coins',
+      art: 'fourQuestions',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Line 1 is your speed and your clock: write the hours you can give and the candle you read (Lessons 26 and 27). Line 2 is your coins and the hours to skip: a few coins you can follow, and no thin hours, which cost more (Lessons 16 and 19). Two coins fit a page better than ten.',
+    },
+    {
+      title: 'Lines 3 to 5: read, in and out',
+      art: 'readInOut',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Line 3, how you read: one fixed order, the bigger clock first (Lesson 71). Zoe’s is “Daily chart first”. Lines 4 and 5 come from your Lesson 83 sheet. Line 4, your way in: pick one of four (Lessons 61 and 63). Line 5, your ways out: a stop with room, and one way out, such as Zoe’s “sell at 2 to 1” (Lessons 65 and 66).',
+    },
+    {
+      title: 'Keep the clue list short',
+      art: 'clueList',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Lesson 51: one kind of line is one opinion. Lesson 70: clues of different kinds beat one voice said twice, yet a stack is a clue, not a promise. Write two or three. Studies on having too many choices give mixed results, but each extra rule is one more to follow on a bad day.',
+    },
+    {
+      title: 'Which entry line can I follow?',
+      quiz: {
+        question:
+          'Zoe, on a busy evening, reads four entry lines for SunCoin. Which one can she follow without guessing?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'Buy when it looks strong, as soon as you feel ready',
+          'Buy after a daily close above 52.00, stop 49.80',
+          'Buy a dip near support, once it feels deep enough',
+          'Buy when the crowd is excited and the news is good',
+        ],
+        correct: 1,
+        explain:
+          'A line you can follow names a price or a candle (Lessons 61 and 83): a daily close above 52.00 is something two people see the same way. “Looks strong”, “deep enough” and “excited” each need a feeling or a guess. The second line also carries its stop, 49.80, so the size can be worked out before the click (Lesson 17). Prices here are made up.',
+      },
+    },
+    {
+      title: 'Lines 6 and 7: size, limits and standing aside',
+      art: 'sizeFromRisk',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Line 6: size from the loss you accept (Lesson 17), a ceiling for all open trades (Lesson 23), a day and a week limit (Lesson 25). Line 7: one “no” means wait (Lesson 28); no clean stack, meaning no agreeing clues of different kinds, no trade (Lesson 70). The numbers are yours: 1%, 5%, 2% and a week limit such as 4% are examples, not advice. The app will not stop you; the brake is your rule.',
+    },
+    {
+      title: 'Math: fill the size line',
+      art: 'sizeFromRisk',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Zoe fills line 6 for SunCoin on a made-up account of 3,000.00: risk 1%, buy at 12.00, stop at 11.00. Fees left out. Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Risk in money', sum: '3,000.00 × 0.01 = 30.00' },
+          { label: 'Stop distance', sum: '12.00 − 11.00 = 1.00' },
+          { label: 'Size', sum: '30.00 ÷ 1.00 = 30' },
+          { label: 'Cost of the trade', sum: '30 × 12.00 = 360.00' },
+          { label: 'Cost as a share', sum: '360.00 ÷ 3,000.00 = 0.12' },
+          { label: 'Room in all, at 5%', sum: '3,000.00 × 0.05 = 150.00' },
+        ],
+        answer:
+          '**Line 6 gives 30 coins.** They cost 12% of the account, yet a hit stop loses about 1%, the 30.00 accepted. A 5% ceiling is 150.00, room for five such risks at once, before fees.',
+      },
+    },
+    {
+      title: 'The fourth trade',
+      quiz: {
+        question:
+          'Zoe’s page says a ceiling of 5% of 3,000.00 for all open trades. Three trades are open and risk 50.00, 40.00 and 30.00. A fourth setup would risk 60.00. What does her page tell her?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'Open it: each trade is small, so the total does not matter',
+          'Raise the ceiling to 180.00 for today',
+          'Size it to risk 30.00 or less, or skip it',
+          'Open it and hope the older trades win',
+        ],
+        correct: 2,
+        explain:
+          'The ceiling counts every open trade together (Lesson 23). 50.00 + 40.00 + 30.00 is 120.00 of the 150.00 ceiling, so 30.00 is left. A trade risking 60.00 would take the total to 180.00, which is 6%. Raising the ceiling for today changes the page to suit the day. Sizing the trade to the 30.00 left, with loss accepted ÷ stop distance (Lesson 17), or skipping it, keeps the page.',
+      },
+    },
+    {
+      title: 'Line 8: record and review',
+      art: 'journalTab',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Line 8 is how you record and review. Lesson 80: what a good line holds, and the five-answer plan check. Lesson 82: a line each close, a read each week. Write your page as a note in the Journal tab. The journal keeps only the newest 200 lines (Lesson 79), so copy the page to a notebook, or save it with Export My Data (Lesson 80) and keep the file private.',
+    },
+    {
+      title: 'Match: a line and its question',
+      quiz: {
+        format: 'match',
+        question: 'Each line of the page answers one question. Match them.',
+        presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+        pairs: [
+          {
+            term: 'Speed and clock',
+            meaning: 'How many hours can I give, and which candles do I read?',
+          },
+          { term: 'Ways out', meaning: 'When do I sell: a stop, a target, a sign or a clock?' },
+          {
+            term: 'Size and limits',
+            meaning: 'How much may I lose in one trade, in all, and in a day?',
+          },
+          { term: 'When I do not trade', meaning: 'Which answers mean wait?' },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The page works because each line answers one plain question. Speed and clock answers the hours and the candle. Ways out answers when you sell, whether a stop, a target, a sign or a clock. Size and limits answers how much may be lost, in a trade, in all and over a day. The skip line answers when the answer is “wait”.',
+      },
+    },
+    {
+      title: 'Write your page',
+      art: 'journalTab',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      text: 'Open the Journal tab (Lesson 28). Press the pencil, type your eight lines as one note, and press Enter. A note holds 500 characters (Lesson 83); if the page does not fit, write two notes. Use your own numbers, or Zoe’s. Use only clues this app can draw: its Indicators menu has no RSI, Bollinger Bands or ATR. No order is placed. A line you cannot fill means a lesson is still open: leave it as a question mark.',
+    },
+  ],
+  // Your call, after the match: the forty rules
+  momentAfter: 13,
+  moment: {
+    context:
+      'A friend of Zoe, made up, says a good page has a rule for every case: forty lines, so that nothing can surprise her.',
+    question: 'What does Zoe do with her page?',
+    presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+    options: [
+      'Write all forty lines tonight, so that nothing can ever surprise her',
+      'Keep eight lines; add a rule only at a review, after a real miss',
+      'Throw the page away and decide by feel on the day',
+      'Copy her friend’s page word for word, forty lines and all',
+    ],
+    correct: 1,
+    explain:
+      'A page is only useful if you can read it on a busy evening, and each extra rule is one more thing to follow. A real miss in your own journal shows which rule is missing (the review rhythm of Lesson 82), and size moves only at a written review (Lesson 93). Deciding by feel drops the page you wrote calmly. A friend’s page was written for their hours, nerves and money. This is an example, not advice.',
+  },
+  checks: [],
+  notePrompt: 'Which of the eight lines could I not fill yet, and which lesson would fill it?',
+  canDo: [
+    { text: 'say what a plan page holds and how it differs from a trade plan' },
+    { text: 'name the eight lines and the lesson behind each' },
+    { text: 'write a line a stranger could follow' },
+    { text: 'size a trade from your page and check it against your ceiling' },
+    { text: 'keep a copy of your page outside the journal' },
+  ],
+  recap: {
+    title: 'One page, eight lines',
+    points: [
+      { text: 'A plan page holds the rules for all your trades; a trade plan holds one.' },
+      { text: 'It has eight lines, each from a lesson you have done.' },
+      { text: 'Write prices, counts and candles, never guesses or feelings.' },
+      { text: 'Keep a copy of the page outside the journal.' },
+    ],
+    highlight: {
+      text: 'You can now put your rules on one page and read it before a trade. Next up: Lesson 96, “Rules for a bad day”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 96 (chapter 27, 2026-12-23): rules for a bad day ──────────────────
+// Fact-checked text: note 322 (draft v2), outline note 285, reconciled in note 349 (C4, C13, C16, C29, section 7): the "When the page
+// may change" card is cut (C16: Lessons 82, 86 and 93 own it; its one new point, one dated line at a time, sits in the order quiz's last
+// step and the Your call's Why), the match's last pair says "Sell as line 5 says: at 2 to 1" with no Lesson 54 (C29), the Try it card
+// says a note holds 500 characters "(Lesson 83)", and no legal or paper-is-not-real line is added (C4: Lessons 81, 91 and 94 own them).
+// Callbacks checked against the BUILT text, not the draft: Lesson 13 and 64 (chasing: paying more than the price you chose), Lesson 15
+// (hindsight), Lesson 17 (size = loss accepted ÷ stop distance), Lesson 18 ("Notice, then pause"), Lesson 21 (a stop order wakes at its
+// price and sells at market, often a little below), Lesson 23 (a ceiling for all open trades), Lesson 25 (the day limit: the brake is
+// your rule), Lesson 28 (a line after each close, the Journal tab), Lesson 30 (the 21 November 2026 long-wick day), Lesson 34 (wait for a
+// close above its high), Lesson 82 (change one thing, then count again), Lesson 83 (a note takes 500 characters), Lesson 86 (the sheet
+// stays frozen for a batch), Lesson 87 (feelings after a loss), Lesson 90 (the if-then form, "a result is not your worth"), Lesson 93
+// (a size moves only at a written review), Lesson 95 (Zoe's page, line by line). Real prices: Bybit v5 kline, BTCUSDT spot, daily, UTC,
+// re-fetched 2026-12-23: 21 Nov O 58,951.60 H 61,000.00 L 55,120.00 C 60,214.70; 22 Nov C 61,273.70 (the first close over 61,000.00); no
+// day from 22 Nov to 2 Dec has a low under 57,293.40, so the 55,000.00 stop holds until 3 Dec; 2 Dec C 58,934.20; 3 Dec O 58,934.20
+// H 59,648.40 L 50,848.00 C 52,851.10. The scene ends on 3 December: 4 December fell further (low 41,858.00) and would read as "the stop
+// saved her" (hindsight). Sums re-run: 10,000.00 × 0.01 = 100.00; 61,273.70 − 55,000.00 = 6,273.70; 100.00 ÷ 6,273.70 = 0.015940
+// (shown 0.01594); 0.01594 × 61,273.70 = 976.70; 976.70 ÷ 10,000.00 = 0.0977 (0.098); 55,000.00 − 50,848.00 = 4,152.00, 4,152 ÷ 55,000
+// = 7.5%; a sale at the day's low: 10,425.70 × 0.01594 = 166.19, 1.66 times the 100.00; fees at 0.1% each way 0.98 + 0.81 = 1.79 (1.85 would be a sale at the stop price).
+// The app: no daily loss limit and no tour that writes or checks a page (practice tour pending, `plan-silent-day`: the Try it card is
+// plain text, no button). Peek by Pulin (Lesson 95's is Berwyn's).
+
+const BTC_STOP_DAY_2026: ChartScene = {
+  symbol: 'BTCUSDT',
+  category: 'spot',
+  end: '2026-12-02',
+  bars: 20,
+  markers: [{ date: '2026-11-22', text: 'Bought 61,273.70', position: 'above' }],
+  planLine: { price: 55_000, label: 'Stop 55,000.00' },
+  label:
+    'Bitcoin spot daily candles from 13 November to 2 December 2026: a made-up buy at the 22 November close of 61,273.70, a stop line at 55,000.00, and a last close of 58,934.20 above it.',
+  fallback: 'stopTrigger',
+};
+
+const BTC_STOP_FIRED_2026: ChartScene = {
+  ...BTC_STOP_DAY_2026,
+  end: '2026-12-03',
+  markers: [
+    { date: '2026-11-22', text: 'Bought 61,273.70', position: 'above' },
+    { date: '2026-12-03', text: 'Low 50,848.00', position: 'below' },
+  ],
+  label:
+    'Bitcoin spot daily candles from 14 November to 3 December 2026: a made-up buy at 61,273.70 on 22 November, a stop line at 55,000.00, and a low of 50,848.00 on 3 December, under the line.',
+};
+
+const lessonBadDay: Lesson = {
+  id: 'lesson-bad-day',
+  number: 96,
+  title: 'Rules for a bad day',
+  stage: 'Your plan, start to finish',
+  minutes: 10,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'The stop day',
+      chart: BTC_STOP_DAY_2026,
+      presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
+      text: 'Zoe, made up, bought Bitcoin at about the close of 22 November 2026, 61,273.70. It was the first close above the high of the long-wick day of 21 November (Lesson 30), the sign Lesson 34 waits for. She wrote her stop at 55,000.00, just under that day’s low of 55,120.00. It is the evening of 2 December, and the chart ends here: the last close is 58,934.20. What does Zoe do if her stop fires tomorrow? Hold that question.',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekBadDay',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      preview: [
+        'What a stop that fires looks like on a real chart',
+        'How to test your page against four hard days',
+        'What to do when the page has no line',
+        'Why a page changes only at a review',
+      ],
+    },
+    {
+      title: 'What the stop did on 3 December',
+      chart: BTC_STOP_FIRED_2026,
+      presenter: { who: 'tock', mood: 'worried', pose: 'stand' },
+      text: 'On 3 December Bitcoin opened at 58,934.20, fell as low as 50,848.00 and closed at 52,851.10. Her [[stop order|stop-order]] (from Lesson 21) fired on the way down. The low is 4,152.00 under her stop of 55,000.00. A daily candle shows the lowest price, not where the stop sold: the fill can be worse than the stop. Nobody could know this on 2 December: hindsight (Lesson 15).',
+    },
+    {
+      title: 'Math: size from a far stop',
+      chart: BTC_STOP_FIRED_2026,
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Zoe’s account is made up: 10,000.00. The prices are real, and she buys at the close. She risks 1%. Fees left out. Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Risk accepted', sum: '10,000.00 × 0.01 = 100.00' },
+          { label: 'Stop distance', sum: '61,273.70 − 55,000.00 = 6,273.70' },
+          { label: 'Size', sum: '100.00 ÷ 6,273.70 ≈ 0.01594 BTC' },
+          { label: 'Position value', sum: '0.01594 × 61,273.70 ≈ 976.70' },
+          { label: 'As a share', sum: '976.70 ÷ 10,000.00 ≈ 0.098' },
+        ],
+        answer:
+          '**A stop about 10% away needs a small position,** 9.8% of the account, so a stop that fires costs about the 100.00 she accepted, before fees and any worse fill.',
+      },
+    },
+    {
+      title: 'What did the size do?',
+      quiz: {
+        question:
+          'On 3 December the low was 4,152.00 under Zoe’s stop, and her position was 9.8% of her account. What does that tell her?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'The stop sold at exactly 55,000.00, so the loss was exactly 100.00',
+          'Sizing from the stop made the stop order unnecessary for her',
+          'A worse fill can push the loss past 100.00',
+          'The size turned the loss into a small gain for her',
+        ],
+        correct: 2,
+        explain:
+          'Her size came from the stop distance (Lesson 17): a far stop, a small position. When the stop fired, the loss was near the 100.00 she accepted, not a tenth of the account. A fill can be a little worse. As a rough worst case, a sale at the day’s low would have cost about 166.19 before fees, near 1.7 times that, and fees at 0.1% each way would add about 1.79. A size does not move the price, replace the stop or make a gain.',
+      },
+    },
+    {
+      title: 'Read the page before the click',
+      art: 'planPage',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'After a stop fires, read your page before you touch an order. Lesson 87 is about the feelings that follow a loss, and Lesson 18 about the pause. This lesson is about the page. Walking your page through a hard day on a calm evening, before the day comes, is a pressure test. Read the page before the click, not after.',
+    },
+    {
+      title: 'Four hard days',
+      art: 'fourHardDays',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Test your page on four hard days: a stop fires, the price jumps past your trigger, your losses reach the day limit, a winner passes your target. For each, ask one question: what does my page say? Where it says nothing, write a short line, in the form of Lesson 90: something you can see, and one action. The lines here are examples, not advice.',
+    },
+    {
+      title: 'Match: a hard day and its line',
+      quiz: {
+        format: 'match',
+        question: 'Match each hard day to a line a page could hold. Examples, not advice.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        pairs: [
+          {
+            term: 'A stop fires, then another trade idea shows',
+            meaning: 'Read the page, then write one Journal line before any new order (Lesson 28)',
+          },
+          {
+            term: 'The price jumps 8% past my trigger',
+            meaning: 'Skip it and wait for the next trigger (Lesson 64)',
+          },
+          {
+            term: 'My losses reach the day limit',
+            meaning: 'Stop for the day and read the page (Lessons 25, 90)',
+          },
+          {
+            term: 'A winner passes my target',
+            meaning: 'Sell as line 5 says: at 2 to 1',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Each line has something you can see (a fired stop, a price, a loss figure, a target) and one thing to do. Buying far above your trigger is chasing (Lesson 64), so skipping a jump is not chasing it. The day limit is yours to choose: the app will not stop you (Lesson 25). Examples, not advice.',
+      },
+    },
+    {
+      title: 'Zoe’s page, tested',
+      art: 'zoePage',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Here is Zoe’s page from Lesson 95, made up. Try one hard day: she bought, and the price closes back inside the zone. Line 5 says sell, so the page answers it. Do this for each hard day, one at a time. A day that finds no line means the page is silent there. That is not a failure. It is what the test is for.',
+    },
+    {
+      title: 'Pick three: where is the page silent?',
+      quiz: {
+        format: 'pick',
+        question:
+          'Test Zoe’s page on six hard days (line 5: sell at 2 to 1; line 6: stop for the day at 2%; line 7: no clean stack, no trade). On which three days does no line say what to do? Pick three.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        tiles: [
+          {
+            label: 'A week of small losses, none above 2% in a day',
+            icon: 'calendar',
+            right: true,
+          },
+          { label: 'She is away for six days with a trade open', icon: 'eye', right: true },
+          {
+            label: 'She wants to move her stop lower to give the trade room',
+            icon: 'road',
+            right: true,
+          },
+          { label: 'Her losses reach 2% at noon', icon: 'safe', right: false },
+          { label: 'No clean stack today', icon: 'calm', right: false },
+          { label: 'The price reaches her 2 to 1 target', icon: 'pin', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Lines 5, 6 and 7 answer the last three days, so there is nothing to add. The first three find no line: no limit for a week (the 5% in all is the total open at once, Lesson 23), no rule for being away, no word on moving a stop (line 5 says where it goes, not whether it may move). Each silence is a short line to write at a calm review, with something you can see and one action (Lesson 90).',
+      },
+    },
+    {
+      title: 'Lines about me, and a lapse',
+      art: 'journalTab',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'A page can hold lines about you, not only the chart. Examples: no new trade in my first hour awake, or no trade on a day I slept badly. Yours can differ. Add a lapse line too: if I break a rule, I write it in the Journal and keep the page (Lesson 90: one result is not your worth). The page is easier to use when it expects a slip.',
+    },
+    {
+      title: 'Order: the pressure test',
+      quiz: {
+        format: 'order',
+        question: 'Put the pressure test in order.',
+        presenter: { who: 'tock', mood: 'calm', pose: 'stand' },
+        steps: [
+          'Pick one hard day',
+          'Read what the page says about it',
+          'If it is silent, note a short line for the review',
+          'Check the line has something you can see and one action',
+          'Date the line and save it on the page at your review',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Read the page first, so you do not write a line it already has. A line needs something you can see and one action, or it cannot be followed on a bad day (Lesson 90). The date lets you see later what changed (Lesson 82), and you add one line at a time, at a review, not in the middle of a batch (Lesson 86).',
+      },
+    },
+    {
+      title: 'Write two silent lines',
+      art: 'journalTab',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      text: 'Open the Journal tab and click the pencil (with an empty journal, the Add a note link). Type two lines your page lacks, and today’s date. Press Enter. A note holds up to 500 characters (Lesson 83). If you have no page yet, write two lines for Zoe’s page instead. Nothing in the app checks a page yet, so this is a note to yourself.',
+    },
+  ],
+  // Your call, after the order: the silent day
+  momentAfter: 11,
+  moment: {
+    context:
+      'Zoe’s page has no line about adding to a winner. This afternoon a trade is up, and she feels like adding more coins.',
+    question: 'What does she do?',
+    presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+    options: [
+      'Write a new rule right now, and add to the winner by that new rule this afternoon',
+      'Take no new order; write the day in the Journal; add the line at her review',
+      'Rewrite the whole page tonight, so that every case she can think of is covered',
+      'Ignore the gap and decide by feel, the way she did before she had a page',
+    ],
+    correct: 1,
+    explain:
+      'A line written in the middle of the day is written under pressure, and a page changed in a run no longer tests the same rules (Lesson 86). Waiting costs her only an add the page never planned. Rewriting everything throws away what the page already answers. Deciding by feel is what the page was made to replace. A page changes at a review, one dated line at a time (Lessons 86 and 93). An example, not advice.',
+  },
+  checks: [],
+  notePrompt: 'Which of the four hard days did my page not answer yet?',
+  canDo: [
+    {
+      text: 'say what a fired stop looks like on a real chart, and why the loss stayed near, not exactly at, the one accepted',
+    },
+    { text: 'test your page on four hard days' },
+    { text: 'write a short line for a day your page does not cover' },
+  ],
+  recap: {
+    title: 'Rules for a bad day',
+    points: [
+      {
+        text: 'A fired stop is the plan working; the loss lands near, not at, the one accepted.',
+      },
+      { text: 'Test your page on four hard days, and write a line where it is silent.' },
+      { text: 'A line has something you can see and one action.' },
+      { text: 'The page changes only at a review, one line at a time, with the date.' },
+    ],
+    highlight: {
+      text: 'You can now test a page against a hard day and fill a silent line. Next up: Lesson 97, “Your first run of trades”.',
+    },
+  },
+  access: FREE,
+};
+
+// ─── Lesson 97 (chapter 27, 2026-12-23): your first batch of trades ───────────
+// Fact-checked text: note 323 (draft v2), outline note 285, reconciled in note 349 (C1, C4, C6, C7, C15, C20, C30, section 7): card 4
+// counts "in the Journal’s close lines, in Closed P&L (USDT Perpetual) or in Balance History" and says "Export My Data (Lesson 80)"
+// and "the newest 100 closed trades and 200 journal lines (Lesson 79)"; card 9 says Lesson 61’s 124 breaks are a different count from
+// Lesson 84’s 195 trades; card 15 keeps the dated line and loses the fee and slippage sentence (Lesson 81 owns "one to one", Lesson 91
+// the chapter on it); the body says "batch" as Lesson 86 does (C20) and keeps "run" for a streak, the title and the id stay. Callbacks
+// checked against the BUILT text, not the draft: Lesson 17 (size from the loss accepted), Lesson 25 (2% a day, 4% a week, "the brake is
+// your rule"), Lesson 28 (the weekly read; the journal), Lesson 61 (167 pushes, 124 that closed above) and Lesson 62 (50 of the 124 hit the waiting
+// buyer’s stop), Lesson 79 (200 journal lines, 100 closed trades), Lesson 80 (the five plan-check questions, Export My Data), Lesson 81
+// (the Win Rate box, expectancy), Lesson 82 ("Change one thing, then count again", 81.0% for five in a row in 100 trades at 50%,
+// drawdown), Lesson 86 (a forward test, "stays frozen for a batch", "A batch is a first look, not proof", "Your doing: a rule you
+// broke"), Lesson 91 (what practice leaves out), Lesson 92 ("not yet is a fine answer"), Lesson 93 ("only a written review does"),
+// Lesson 95 (the page, the journal copy). The draft’s "execution gap" is Lesson 86’s own "your doing: a rule you broke". Counts
+// re-run 2026-12-23 on Bybit v5 spot daily candles (BTCUSDT, SOLUSDT, LINKUSDT, closed days to 20 Dec 2026): 124 confirmed breaks,
+// 47 target first, 50 stop first, 27 neither; the first 100 in date order 42/39/19; four batches of 25: 9/14/2, 11/11/3, 13/7/5, 9/7/9
+// (4 Oct 2021 to 15 Feb 2023, 18 Feb 2023 to 2 Jan 2024, 8 Jan to 7 Nov 2024, 20 Nov 2024 to 3 Jan 2026); the exact chance of five or
+// more losses in a row somewhere in 25 trades, independent: 12.8% at 60% wins, 31.2% at 50%, 56.9% at 40%; 10,000.00 × 0.99^5 =
+// 9,509.90 (down 4.9%); 25 × 5 = 125, 125 − 113 = 12, 113 ÷ 125 = 0.904; 104 ÷ 125 = 0.832, 125 − 104 = 21. The app: the account
+// panel has Order History (spot), Closed P&L (USDT Perpetual) and a Win Rate box, Settings has Export My Data, the journal keeps 200
+// lines and the app 100 closed trades; there is no backtest, no strategy tester, no alert and no follow score in the app: the
+// batch is kept on paper. Practice tour pending: `start-batch` (none exists in `tours.ts`): the close offers nothing as a button.
+// Peek by Berwyn, not the draft’s Pulin: Lesson 96’s is Pulin’s (Lesson 95’s Berwyn’s), so the guides alternate.
+
+const lessonFirstRun: Lesson = {
+  id: 'lesson-first-run',
+  number: 97,
+  title: 'Your first run of trades',
+  stage: 'Your plan, start to finish',
+  minutes: 11,
+  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  cards: [
+    {
+      title: 'Five stops in a row',
+      art: 'runStrip',
+      presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
+      text: 'Zoe is running a batch of 25 trades on her page. The trades are made up. Trades 14 to 18 are five stops in a row. Tonight she wants to rewrite the entry rule. Nothing else on the page has changed since trade 1. Is her page broken, or is this what a batch looks like?',
+    },
+    {
+      title: 'What you will learn',
+      art: 'peekFirstRun',
+      presenter: { who: 'tock', mood: 'smile', pose: 'point' },
+      preview: [
+        'How a fixed batch tests whether you follow your page',
+        'How to score a trade on following, not on profit',
+        'What twenty-five trades can and cannot show',
+        'What paper trades leave out',
+      ],
+    },
+    {
+      title: 'A batch of the whole page',
+      art: 'runSheet',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'From Lesson 86: a [[forward test|forward-test]] follows your written rules, trade by trade, with the sheet frozen for a batch. Here the batch tests your whole page (Lesson 95), not only the entry rule. Choose the number before you start (Lesson 86 used 25), freeze the page and log every close. It asks one thing: can you follow the page? A batch is a first look, not proof.',
+    },
+    {
+      title: 'How you count',
+      art: 'journalTab',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'Write the number of trades and today’s date on your page first. Count the close lines in your Journal. The app keeps the newest 100 closed trades and 200 journal lines (Lesson 79), so copy your notes out as you go. Export My Data (Lesson 80) saves a file. Optional: tell one person your number.',
+    },
+    {
+      title: 'What is the batch testing?',
+      quiz: {
+        question:
+          'Zoe starts a batch of 25 trades on her whole page. What is the batch mainly testing?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
+        options: [
+          'Whether she beats the market over these 25 trades',
+          'Whether she ends the batch with a profit in hand',
+          'Whether she follows her page on each trade',
+          'Whether the page is now proven to work for her',
+        ],
+        correct: 2,
+        explain:
+          'A batch on one frozen page shows how closely you follow it: a gap from your own doing is not the rule’s fault (Lesson 86). A profit over 25 trades can come from luck either way, so it says nothing about beating the market, and 25 trades are a first look, not proof (Lessons 82 and 86).',
+      },
+    },
+    {
+      title: 'Score the following',
+      art: 'twoReceipts',
+      presenter: { who: 'tick', mood: 'calm', pose: 'point' },
+      text: 'After each close, tick the five boxes of Lesson 80’s plan check: entry, stop, size, target, exit. Exit is how you leave; target is the price you wrote; selling by hand early breaks exit, not target. The [[follow score|follow-score]] is boxes ticked over all boxes in the batch. A profit never ticks a box.',
+      analogy: {
+        who: 'tick',
+        text: 'Think of it as a driving lesson: the instructor marks rules kept, not who arrived first. Where it stops matching: a rule-following trade can still lose.',
+      },
+    },
+    {
+      title: 'Math: a batch’s score',
+      art: 'runSheet',
+      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+      text: 'Zoe’s batch of 25 closes, made up. Each close has five boxes, and she ticked 113 of them in all. What is her follow score? Let’s do the math.',
+      math: {
+        who: 'tick',
+        steps: [
+          { label: 'Boxes in the batch', sum: '25 × 5 = 125' },
+          { label: 'Boxes missed', sum: '125 − 113 = 12' },
+          { label: 'Share ticked', sum: '113 ÷ 125 = 0.904' },
+          { label: 'As a percent', sum: '0.904 × 100 = 90.4%' },
+        ],
+        answer:
+          '**12 boxes missed, a follow score of about 90%.** Where the 12 sit, in her journal lines, is the next thing to read.',
+      },
+    },
+    {
+      title: 'Match: a close and its score',
+      quiz: {
+        format: 'match',
+        question:
+          'Each close is scored on five boxes: entry, stop, size, target, exit. Match each close to its score.',
+        presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+        pairs: [
+          { term: 'Stop hit at the written price, every box as written', meaning: '5 of 5' },
+          { term: 'Won, but she bought above her written price', meaning: '4 of 5' },
+          {
+            term: 'Won at the target, but she doubled the size and moved the stop lower',
+            meaning: '3 of 5',
+          },
+          {
+            term: 'Won, but she bought above her price, moved the stop and sold by hand before the target',
+            meaning: '2 of 5',
+          },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The score counts what she did, not what the price did. The first close lost and still scores 5 of 5. Each break from the page unticks a box: the entry in the second close; the size and the stop in the third; the entry, the stop and the exit in the fourth. A profit ticks nothing. The target she wrote was never changed in the fourth close, so that box stays ticked: Lesson 80 asks only whether the target was kept as written, and selling by hand breaks the exit box.',
+      },
+    },
+    {
+      title: 'The same rule, four batches of 25',
+      art: 'fourRuns',
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'The same rule on the same three coins, cut into four batches of 25. Batch 1 hit its target 9 times and its stop 14 times; batch 4, 9 and 7. The rule never changed: buy at the first close above the last 20 days’ high within 3 days, stop 4% under, target 8% over, 10 days. Our recipe, before fees, not a rule to copy. The first 100 of Lesson 61’s 124 breaks (Lesson 84 counted 195 trades).',
+    },
+    {
+      title: 'What 25 can and cannot show',
+      art: 'lossRun',
+      presenter: { who: 'tick', mood: 'frank', pose: 'point' },
+      text: 'Lesson 82: long losing streaks are normal over 100 trades. In 25 trades where one trade does not change the next, five or more losses in a row somewhere happen about 31.2% of the time at a 50% win rate: 1 batch in 3. At 60% wins it is 12.8%, at 40% 56.9%. So five stops do not say the page is broken, and a good batch does not say it works: both need more trades. A simple model.',
+    },
+    {
+      title: 'After five stops',
+      quiz: {
+        question:
+          'Zoe’s trades 14 to 18 were five stops in a row, and trade 19 is next. What is the sound move?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'Keep following the page, note the change and obey its day and week limits',
+          'Rewrite the entry rule tonight, because five stops in a row show that it is broken',
+          'Halve her size on a hunch, so the next stop costs her much less',
+          'Start over with a new coin, since this one has stopped her five times',
+        ],
+        correct: 0,
+        explain:
+          'Five or more stops in a row turn up in about 31 of 100 batches of 25 at a 50% win rate (the card before), and a page changed at trade 19 means the 25 trades did not test one page (Lesson 86). The page also has its limits (Lesson 25): if each stop cost 1% of what is left, five stops leave a made-up 10,000.00 at 9,509.90, down 4.9%. A 4% week limit, if she wrote one and the five fell in one week, would already say stop for the week. That is the page doing its job. A size change waits for a review (Lesson 93).',
+      },
+    },
+    {
+      title: 'The ideas notebook',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'Keep a separate list, the ideas notebook, and write any change you want in it. Read it at the end of the batch, not before. A page changed at trade 15 means the 25 trades did not follow one page (Lesson 86: frozen rules), so they cannot cleanly test either one. The idea is not lost, only waiting. Lesson 82: change one thing, then count again.',
+    },
+    {
+      title: 'Order: the batch',
+      quiz: {
+        format: 'order',
+        question: 'Zoe plans a batch. Drag the steps into the order she does them.',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
+        steps: [
+          'Write the page, the number of trades and the date',
+          'Trade by the page to the number, ticking the five boxes after each close',
+          'At the number, read the whole batch in one go',
+          'Only now read the ideas notebook',
+          'Change one thing at the review, then start a new batch',
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'The page and the number come first, so nothing is chosen after you see the results. The boxes are ticked after each close, while you remember (Lesson 80). Changes wait in the notebook all through the batch, because a page changed mid-batch is two tests (Lesson 86). You read all 25 at once, then the notebook, and only then change one thing (Lesson 82) and test again.',
+      },
+    },
+    {
+      title: 'Reading the batch',
+      art: 'journalPattern',
+      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
+      text: 'At the number, read the batch once, as in Lesson 28’s weekly read. Read three things: the follow score; the summary’s Win Rate; and the box you miss most, found in your journal lines (Lesson 80). Expectancy and drawdown (Lessons 81 and 82) come later, once you have done their sums: the app does not show them. A good batch is a first look, not a promise.',
+    },
+    {
+      title: 'Paper is not the real thing',
+      presenter: { who: 'tick', mood: 'calm', pose: 'stand' },
+      text: 'A 90% follow score says you followed a page on paper, not what an account would earn: paper results do not carry over one to one (Lesson 81). Lesson 91 listed what practice leaves out. A real account is a separate step with its own rules; not yet is a fine answer (Lesson 92). Check your own country’s rules. Written 23 December 2026.',
+    },
+  ],
+  // Your call, after the last card: the missed boxes
+  moment: {
+    context:
+      'Zoe’s batch of 25 ended with a follow score of 83%: 21 of her 125 boxes are missed, and 13 of those 21 are the size box (she placed those orders without first working out the size from the loss she accepts, Lesson 17). Her entry, stop, target and exit boxes are almost all ticked. It is review day.',
+    question: 'What does she do?',
+    presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+    options: [
+      'Rewrite the entry rule at once, because a score of 83% shows that the page did not work',
+      'Add one dated line, “size is worked out before the order”, then start a new batch',
+      'Skip the size box on the small trades, so that her follow score looks a little better',
+      'Drop the page altogether, because 25 trades prove nothing about it, either way, for her',
+    ],
+    correct: 1,
+    explain:
+      'The score points at where she left the page, not at the page. 13 of the 21 misses are one box, so one change aimed at it (Lesson 82: change one thing, then count again), with the date on it and the size worked out from the loss accepted (Lesson 17), then a new batch. The line adds a step to the page at the review; it does not rewrite what the page tested. Rewriting the entry rule changes something the boxes did not blame. Skipping a box hides the miss. And 25 trades are a first look: dropping the page after one batch throws away what the batch showed.',
+  },
+  checks: [],
+  notePrompt:
+    'Write your number of trades and today’s date at the top of your page, or on Zoe’s page if you have none.',
+  canDo: [
+    { text: 'say what a batch tests and why the page stays frozen' },
+    { text: 'score a close on five boxes and work out a follow score' },
+    { text: 'say what five stops in a row can and cannot mean in 25 trades' },
+    { text: 'keep a change in the ideas notebook until the batch ends' },
+  ],
+  recap: {
+    title: 'Your first run of trades',
+    points: [
+      { text: 'A batch tests your whole page: score the following, not the profit.' },
+      {
+        text: 'Five stops in a row can be luck in 25 trades; a good batch proves little.',
+      },
+      { text: 'Changes go in the ideas notebook until the batch ends, then one at a time.' },
+      { text: 'Paper results do not carry over one to one.' },
+    ],
+    highlight: {
+      text: 'You can now run your page for a fixed batch of trades and read the result. Next up: the final challenge, “Final challenge: your plan”.',
+    },
+  },
+  access: FREE,
+};
+
 export const LESSONS: readonly Lesson[] = [
   lesson01,
   lessonOwnership,
@@ -27278,6 +28064,9 @@ export const LESSONS: readonly Lesson[] = [
   lessonReadyCheck,
   lessonMoneyRules,
   lessonPlatformCheck,
+  lessonPlanPage,
+  lessonBadDay,
+  lessonFirstRun,
 ];
 
 export function getLesson(id: LessonId): Lesson {

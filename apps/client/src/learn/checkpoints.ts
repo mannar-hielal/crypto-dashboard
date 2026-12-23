@@ -37,6 +37,7 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch24',
   'checkpoint-ch25',
   'checkpoint-ch26',
+  'checkpoint-ch27',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -3522,6 +3523,148 @@ const checkpointCh26: Checkpoint = {
   ],
 };
 
+// Chapter 27's checkpoint, the path's last (owner 2026-12-23, note 328 of the topic notes, reconciled in note 349 and fact checked against the
+// built Lessons 95 to 97): ten multiple-choice questions; pass at eight, as the others. Every figure is made up (Zoe, SunCoin), so no live
+// number and no date is asked and nothing goes stale. No question says the app has a backtest, an alert, a follow score or a page checker, and none
+// urges a real step. The body says "batch" for 25 trades, as Lessons 86 and 97 do (note 349, C20).
+const checkpointCh27: Checkpoint = {
+  id: 'checkpoint-ch27',
+  title: 'Final challenge: your plan',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'Zoe wants one note she reads before every trade she takes, not only the next one. What is it?',
+      options: [
+        'A trade plan: entry, stop and target of one trade',
+        'A journal line written after a close',
+        'A plan page: her rules for all her trades',
+        'A weekly read of her last few trades',
+      ],
+      correct: 2,
+      explain:
+        'A trade plan (Lesson 28) is for one trade. A plan page is for all of them: your Lesson 83 rule sheet plus your clock, coins, limits and record, written once and read before each trade (Lesson 95). A journal line is written after a close, and a weekly read looks back.',
+      taughtIn: { kind: 'lesson', id: 'lesson-plan-page' },
+    },
+    {
+      question:
+        'Which of these lines on a page can Zoe check afterwards without asking how she felt?',
+      options: [
+        'Stop for the day at a 2% loss',
+        'Stay calm when the price drops',
+        'Be patient with every entry',
+        'Avoid coins that feel risky',
+      ],
+      correct: 0,
+      explain:
+        'A page holds what you do, written as prices, counts and candles, never feelings or guesses. A loss figure is something two people read the same way, and the line has one action. “Calm”, “patient” and “feel risky” cannot be checked. The 2% is an example, yours to choose.',
+      taughtIn: { kind: 'lesson', id: 'lesson-plan-page' },
+    },
+    {
+      question:
+        'SunCoin is made up. Zoe’s page risks 1% of a 5,000.00 account. She buys at 40.00 with a stop at 38.00. Before fees, how many coins does the page give?',
+      options: ['50 coins', '125 coins', '1.25 coins', '25 coins'],
+      correct: 3,
+      explain:
+        'Risk in money: 5,000.00 × 0.01 = 50.00. Stop distance: 40.00 − 38.00 = 2.00. Size: 50.00 ÷ 2.00 = 25 coins (Lesson 17). 50 is the money at risk, 125 is the account over the price, and 1.25 is the risk over the price, each skipping the stop distance.',
+      taughtIn: { kind: 'lesson', id: 'lesson-plan-page' },
+    },
+    {
+      question:
+        'Zoe wrote her page as one note in the Journal tab. Why does she also copy it into a notebook?',
+      options: [
+        'A saved note can never be edited again',
+        'Only the newest 200 journal lines are kept',
+        'The journal deletes every note after a week',
+        'A note holds no more than about ten words',
+      ],
+      correct: 1,
+      explain:
+        'The journal keeps the newest 200 lines (Lesson 79), so an old note can scroll away, and a notebook copy keeps the page. A note you wrote can be edited, nothing deletes it after a week, and a note holds up to 500 characters (Lesson 83), enough for eight short lines.',
+      taughtIn: { kind: 'lesson', id: 'lesson-plan-page' },
+    },
+    {
+      question:
+        'Zoe’s stop fires on a hard day, and she loses about the 1% her page accepted. What does that say about her page?',
+      options: [
+        'The page failed, because the trade ended in a loss',
+        'The stop was a mistake and the page should drop it',
+        'The page worked: a loss near the one accepted',
+        'Her entry rule must be rewritten before tomorrow',
+      ],
+      correct: 2,
+      explain:
+        'A stop that fires is the plan doing what it says. Her size came from the stop (Lesson 17), so the loss lands near the one accepted, a worse fill aside (Lesson 96). Nobody could know the day in advance: hindsight (Lesson 15). A page changes at a review, not the evening after a loss.',
+      taughtIn: { kind: 'lesson', id: 'lesson-bad-day' },
+    },
+    {
+      question: 'What is a pressure test of a page?',
+      options: [
+        'Walking it through hard days and filling silent lines',
+        'Forecasting which days will be hard, then trading them',
+        'Adding a rule for every day that could ever come',
+        'Taking a bigger trade than usual to test her nerves',
+      ],
+      correct: 0,
+      explain:
+        'You walk the page through hard days on a calm evening, ask what it says, and write a short line where it says nothing: something you can see and one action (Lesson 90). It forecasts nothing, cannot cover every day, and takes no larger trade.',
+      taughtIn: { kind: 'lesson', id: 'lesson-bad-day' },
+    },
+    {
+      question: 'When does Zoe add a line to her page, and how?',
+      options: [
+        'Midway through a hard day, as soon as the gap shows',
+        'At a calm review, one dated line at a time',
+        'Midway through a run, to fix the page quickly',
+        'Rewriting all eight lines together after each loss',
+      ],
+      correct: 1,
+      explain:
+        'A line written mid-day is written under pressure, and a page changed mid-batch means the trades did not test one page (Lesson 86). One line at a time, with the date, shows what changed (Lesson 82: change one thing, then count again). Rewriting all eight throws away what the page already answers.',
+      taughtIn: { kind: 'lesson', id: 'lesson-bad-day' },
+    },
+    {
+      question:
+        'One of Zoe’s closes won. Her entry, stop, target and exit were as written, but she doubled the written size. Out of the five boxes, what does she tick?',
+      options: ['5 of 5, because it won', '1 of 5, because only size broke', '3 of 5', '4 of 5'],
+      correct: 3,
+      explain:
+        'The plan check has five yes-or-no boxes: entry, stop, size, target, exit, each as written (Lesson 80). Only the size broke, so four are ticked. A profit ticks nothing, and one break unticks one box, not four.',
+      taughtIn: { kind: 'lesson', id: 'lesson-first-run' },
+    },
+    {
+      question:
+        'Assume independent trades and a 50% win rate. How often does a stretch of five or more stops in a row turn up somewhere in a batch of 25 trades?',
+      options: [
+        'In about 31 of 100 such batches',
+        'In fewer than 1 of 100 such batches',
+        'Only in batches of a broken page',
+        'In nearly every such batch',
+      ],
+      correct: 0,
+      explain:
+        'Exact sums give 31.2% at 50% (12.8% at 60%, 56.9% at 40%). So five stops do not say a page is broken, and a good batch does not say it works: both need more trades (Lesson 82). It is a model with independent trades, a first look and not proof.',
+      taughtIn: { kind: 'lesson', id: 'lesson-first-run' },
+    },
+    {
+      question:
+        'A batch on a paper account ends with a 90% follow score and a profit. Which statement is fair?',
+      options: [
+        'The page has proven an edge, so she can raise her size',
+        'Real fills and fees will match her paper ones exactly',
+        'She followed it; a first look, and real fills differ',
+        'The profit is what made the follow score so high',
+      ],
+      correct: 2,
+      explain:
+        'The score counts following, not profit, so it says she kept to the page. 25 trades are a first look (Lessons 82 and 86). Paper results do not carry over one to one (Lesson 81): fills, fees, slippage and nerves differ (Lesson 91). A size change waits for a review (Lesson 93).',
+      taughtIn: { kind: 'lesson', id: 'lesson-first-run' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -3549,6 +3692,7 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh24,
   checkpointCh25,
   checkpointCh26,
+  checkpointCh27,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

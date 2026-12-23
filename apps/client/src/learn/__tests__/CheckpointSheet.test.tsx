@@ -2109,17 +2109,135 @@ describe('chapter 26’s checkpoint (owner 2026-12-22)', () => {
     for (const k of q) expect(LESSONS.some((l) => l.id === k.taughtIn.id)).toBe(true);
   });
 
-  it('should pass at eight right, with no further chapter to open yet (2026-12-22)', () => {
+  it('should pass at eight right, and open chapter 27 (2026-12-23)', () => {
     usePathStore.getState().startCheckpoint('checkpoint-ch26');
     renderSheet();
     answerAll(2);
     expect(screen.getByText('8 of 10 right')).toBeTruthy();
-    expect(screen.queryByText(/the next chapter is open\./)).toBeNull();
+    expect(screen.getByText(/the next chapter is open\./)).toBeTruthy();
     expect(usePathStore.getState().checkpoints).toEqual({ 'checkpoint-ch26': true });
   });
 
   it('should not pass at eight', () => {
     usePathStore.getState().startCheckpoint('checkpoint-ch26');
+    renderSheet();
+    answerAll(3);
+    expect(screen.getByText('Not yet')).toBeTruthy();
+    expect(usePathStore.getState().checkpoints).toEqual({});
+  });
+});
+
+describe('chapter 27’s checkpoint, the final challenge (owner 2026-12-23)', () => {
+  const twentySeven = getCheckpoint('checkpoint-ch27');
+
+  beforeEach(() => {
+    usePathStore.getState().reset();
+    useTourStore.getState().reset();
+    useLessonStore.getState().reset();
+  });
+  afterEach(() => cleanup());
+
+  const answerAll = (wrong: number) => {
+    twentySeven.questions.forEach((q, i) => {
+      const pick = i < wrong ? (q.correct + 1) % q.options.length : q.correct;
+      fireEvent.click(document.querySelector(guideSelector('lesson.option', String(pick)))!);
+      fireEvent.click(document.querySelector(guideSelector('checkpoint.next'))!);
+    });
+  };
+
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 95 to 97', () => {
+    expect(twentySeven.title).toBe('Final challenge: your plan');
+    expect([twentySeven.questions.length, twentySeven.pass, twentySeven.version]).toEqual([
+      10, 8, 1,
+    ]);
+    const taught = (id: string) => twentySeven.questions.filter((q) => q.taughtIn.id === id).length;
+    expect([
+      taught('lesson-plan-page'),
+      taught('lesson-bad-day'),
+      taught('lesson-first-run'),
+    ]).toEqual([4, 3, 3]);
+  });
+
+  it('should give each question four different options, a why of at most 80 words, and the right answer in all four places', () => {
+    for (const q of twentySeven.questions) {
+      expect(q.options, q.question).toHaveLength(4);
+      expect(new Set(q.options).size, q.question).toBe(4);
+      expect(q.explain.trim().split(/\s+/).length, q.question).toBeLessThanOrEqual(80);
+      expect(q.context, q.question).toBeUndefined();
+      // The right option is never the single longest of its four (the one-figure answers tie)
+      const longest = Math.max(...q.options.map((o) => o.length));
+      const atTop = q.options.filter((o) => o.length === longest);
+      expect(atTop.length > 1 || atTop[0] !== q.options[q.correct], q.question).toBe(true);
+    }
+    for (const at of [0, 1, 2, 3])
+      expect(twentySeven.questions.filter((q) => q.correct === at).length).toBeLessThanOrEqual(3);
+    expect(twentySeven.questions.map((q) => q.correct)).toEqual([2, 0, 3, 1, 2, 0, 1, 3, 0, 2]);
+    const asked = LESSONS.flatMap((l) => [
+      l.moment,
+      ...l.checks,
+      ...l.cards.flatMap((c) => (c.quiz ? [c.quiz] : [])),
+    ]).map((q) => q.question);
+    for (const q of twentySeven.questions) expect(asked).not.toContain(q.question);
+  });
+
+  it('should keep its sums and its definitions true to the built lessons (2026-12-23)', () => {
+    const q = twentySeven.questions;
+    const right = (i: number) => q[i].options[q[i].correct];
+    // 5,000.00 × 0.01 = 50.00; 40.00 − 38.00 = 2.00; 50.00 ÷ 2.00 = 25; and the chance of five stops in a row in 25 trades
+    const stopsInARow = (win: number) => {
+      // P(no run of 5 or more losses in 25 trades), by a state walk over the current run of losses
+      let state = [1, 0, 0, 0, 0];
+      for (let t = 0; t < 25; t++) {
+        const next = [0, 0, 0, 0, 0];
+        for (let r = 0; r < 5; r++) {
+          next[0] += state[r] * win;
+          if (r + 1 < 5) next[r + 1] += state[r] * (1 - win);
+        }
+        state = next;
+      }
+      return 1 - state.reduce((a, b) => a + b, 0);
+    };
+    expect((5000 * 0.01) / (40 - 38)).toBe(25);
+    expect(5 - 1).toBe(4); // five boxes, one broken
+    expect([0.6, 0.5, 0.4].map((w) => Math.round(stopsInARow(w) * 1000) / 10)).toEqual([
+      12.8, 31.2, 56.9,
+    ]);
+    expect(right(2)).toBe('25 coins');
+    expect(right(7)).toBe('4 of 5');
+    expect(right(8)).toBe('In about 31 of 100 such batches');
+    const text = (id: string) =>
+      JSON.stringify(LESSONS.find((l) => l.id === id)).replace(/\\u2019|\u2019/g, '’');
+    expect(text('lesson-plan-page')).toMatch(/Risk 1% a trade, 5% in all, stop for the day at 2%/);
+    expect(text('lesson-plan-page')).toMatch(
+      /The journal keeps only the newest 200 lines \(Lesson 79\)/
+    );
+    expect(text('lesson-plan-page')).toMatch(/A note holds 500 characters \(Lesson 83\)/);
+    expect(text('lesson-bad-day')).toMatch(
+      /Walking your page through a hard day on a calm evening/
+    );
+    expect(text('lesson-bad-day')).toMatch(/one line at a time, at a review/);
+    expect(text('lesson-first-run')).toMatch(/five boxes of Lesson 80’s plan check/);
+    expect(text('lesson-first-run')).toMatch(/A profit never ticks a box/);
+    expect(text('lesson-first-run')).toMatch(/31\.2% of the time at a 50% win rate/);
+    expect(text('lesson-first-run')).toMatch(
+      /paper results do not carry over one to one \(Lesson 81\)/
+    );
+    // The built cast only, and no push toward a real step
+    expect(JSON.stringify(q)).not.toMatch(/Ivo|Kai|Tomas|Eva|Leo|guaranteed|broker/);
+    for (const k of q) expect(LESSONS.some((l) => l.id === k.taughtIn.id)).toBe(true);
+  });
+
+  it('should pass at eight right, with no further chapter to open yet (2026-12-23)', () => {
+    usePathStore.getState().startCheckpoint('checkpoint-ch27');
+    renderSheet();
+    answerAll(2);
+    expect(screen.getByText('8 of 10 right')).toBeTruthy();
+    expect(screen.queryByText(/the next chapter is open\./)).toBeNull();
+    expect(usePathStore.getState().checkpoints).toEqual({ 'checkpoint-ch27': true });
+  });
+
+  it('should not pass at eight', () => {
+    usePathStore.getState().startCheckpoint('checkpoint-ch27');
     renderSheet();
     answerAll(3);
     expect(screen.getByText('Not yet')).toBeTruthy();
