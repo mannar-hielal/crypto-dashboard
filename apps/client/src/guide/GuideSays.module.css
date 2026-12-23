@@ -44,7 +44,7 @@
 .math {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
 }
 
 /* One step a row: its number, what it does, then the sum on the right; on a narrow phone the sum
@@ -52,10 +52,11 @@
 .steps {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 3px;
   margin: 0;
   padding: 0;
   list-style: none;
+  line-height: 1.35;
 }
 
 .step {
@@ -88,8 +89,8 @@
   margin: 0;
   border-left: 3px solid var(--color-brand-purple); /* color.purple */
   border-radius: var(--radius-card); /* radius.card */
-  padding: 10px 14px;
+  padding: 8px 12px;
   background: var(--color-bg-surface); /* bg.surface */
   font-weight: 600;
-  line-height: 1.5; /* lineHeight.normal */
+  line-height: 1.375; /* lineHeight.snug */
 }

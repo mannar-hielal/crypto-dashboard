@@ -69,6 +69,16 @@
   font-weight: 700;
 }
 
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.identity .secondary {
+  margin-top: 8px;
+}
+
 .avatars {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));

@@ -87,7 +87,7 @@ describe('PathWalk, drawn finished (no observer: a still browser, or reduced mot
       for (const s of c.stops) expect(screen.getAllByText(s.title).length).toBeGreaterThan(0);
     }
     expect(screen.queryAllByText(/\(coming soon\)/)).toHaveLength(SOON);
-  });
+  }, 20_000); // a text search for every stop of 27 chapters: past 5 s on a busy CI runner
 
   it('should offer no controls when there was nothing to play', async () => {
     await renderWalk();

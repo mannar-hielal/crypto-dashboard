@@ -551,6 +551,60 @@ describe('GuideOverlay', () => {
       expect(useTourStore.getState().interrupt).toBeNull();
     });
 
+    it('should start a card’s practice limit buy again, not the map stop', async () => {
+      const amount = addControl('trade.amount', { tag: 'input', value: '100' });
+      const submit = addControl('trade.submit');
+      startAt('practice-limit', 4);
+      render(<GuideOverlay />);
+      await frame();
+      fireEvent.click(submit);
+      usePaperStore.setState({
+        orders: [
+          { id: 'f1', category: 'spot', symbol: 'BTCUSDT', status: 'filled' } as HistoricalOrder,
+        ],
+      });
+      amount.value = '';
+      await waitFor(() => expect(screen.getByText(/It bought right away/)).toBeTruthy());
+      fireEvent.click(screen.getByRole('button', { name: 'Start again' }));
+      expect(useTourStore.getState().activeId).toBe('practice-limit');
+    });
+
+    it('should keep a stop’s Next off until the price is under the market', async () => {
+      const price = addControl('trade.sl.price', { tag: 'input', value: '64,000' });
+      startAt('practice-stop-set', 1);
+      render(<GuideOverlay />);
+      await frame();
+      const next = () => screen.getByRole('button', { name: /Next/ }) as HTMLButtonElement;
+      expect(next().disabled).toBe(true);
+      expect(screen.getByText(/A stop on a buy goes under the price/)).toBeTruthy();
+      price.value = '61,200';
+      await frame();
+      expect(next().disabled).toBe(false);
+    });
+
+    it('should move on from the note step only when a note of the learner’s own is saved', async () => {
+      usePaperStore.setState({ journal: [{ id: 'j0', time: 1, text: 'old', isUserNote: true }] });
+      const input = addControl('journal.note-input', { tag: 'input' });
+      startAt('practice-journal', 2);
+      render(<GuideOverlay />);
+      await frame();
+      fireEvent.click(input);
+      // A line the app writes on a fill is not the learner's
+      act(() =>
+        usePaperStore.setState((st) => ({
+          journal: [{ id: 'j1', time: 2, text: 'filled' }, ...st.journal],
+        }))
+      );
+      await frame();
+      expect(useTourStore.getState().stepIndex).toBe(2);
+      act(() =>
+        usePaperStore.setState((st) => ({
+          journal: [{ id: 'j2', time: 3, text: 'mine', isUserNote: true }, ...st.journal],
+        }))
+      );
+      await waitFor(() => expect(useTourStore.getState().stepIndex).toBe(3));
+    });
+
     it('should not count a finish when the order is simply not found (no filled row)', async () => {
       const amount = addControl('trade.amount', { tag: 'input', value: '100' });
       const submit = addControl('trade.submit');

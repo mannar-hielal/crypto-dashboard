@@ -22,9 +22,13 @@
   max-height: calc(100vh - 32px);
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
+  /* What is scrolled into view lands above the pinned footer */
+  scroll-padding-bottom: 120px;
   border: 1px solid rgba(105, 91, 236, 0.4); /* color.purpleDark at 40 % */
   border-radius: 16px;
-  padding: 16px 20px 18px;
+  --sheet-side: 20px;
+  --sheet-foot: 18px;
+  padding: 16px var(--sheet-side) var(--sheet-foot);
   background: var(--color-bg-panel); /* bg.panel */
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); /* shadow.modal */
   color: var(--color-brand-white);
@@ -44,7 +48,8 @@
   /* Full screen: clear of the notch and the home bar (installed iOS app) */
   .sheet {
     padding-top: max(12px, env(safe-area-inset-top));
-    padding-bottom: max(16px, env(safe-area-inset-bottom));
+    --sheet-side: 16px;
+    --sheet-foot: max(16px, env(safe-area-inset-bottom));
   }
 
   .sheet {
@@ -53,8 +58,6 @@
     max-height: none;
     border: 0;
     border-radius: 0;
-    padding-right: 16px;
-    padding-left: 16px;
   }
 }
 
@@ -372,7 +375,30 @@
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  margin-top: 18px;
+  /* Pinned to the bottom of the sheet: Continue never sits below the fold (owner 2026-12-23) */
+  position: sticky;
+  z-index: 4; /* above a draw card's chart overlay */
+  bottom: calc(-1 * var(--sheet-foot));
+  margin: 6px calc(-1 * var(--sheet-side)) calc(-1 * var(--sheet-foot));
+  padding: 12px var(--sheet-side) var(--sheet-foot);
+  background: var(--color-bg-panel); /* bg.panel */
+}
+
+/* What runs under the pinned footer fades out, so there is visibly more to scroll to */
+.footStack::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 20px;
+  background: linear-gradient(transparent, var(--color-bg-panel));
+  pointer-events: none;
+}
+
+/* A board has its own Check: the waiting Continue would only push it off the screen */
+.nextButton[data-board='true']:disabled {
+  display: none;
 }
 
 .nextButton {

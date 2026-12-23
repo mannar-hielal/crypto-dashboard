@@ -18,6 +18,8 @@ import {
   stepKey,
   stepSkipped,
   firstShownFrom,
+  isNameYourPriceTour,
+  type TourId,
 } from '@/guide/tours';
 
 describe('tours', () => {
@@ -289,7 +291,9 @@ describe('tours', () => {
   });
 
   it('should open the order form from the phone’s bar on a phone, and from the side button on a larger screen (owner 2026-11-16)', () => {
-    for (const tour of [getTour('buy-first-coin'), getTour('find-the-fee'), ...PRACTICE_TOURS]) {
+    const trades = (['practice-buy', 'practice-long', 'practice-short'] as const).map(getTour);
+    const exits = (['practice-stop', 'practice-exits', 'practice-limit'] as const).map(getTour);
+    for (const tour of [getTour('buy-first-coin'), getTour('find-the-fee'), ...trades, ...exits]) {
       expect(tourSteps(tour, false)[0].anchor, tour.id).toMatch(/^trade\.mobile\./);
       expect(tourSteps(tour, true)[0].anchor, tour.id).toMatch(/^trade\.side\./);
       expect(tour.phoneReady, tour.id).toBe(true);
@@ -298,28 +302,96 @@ describe('tours', () => {
     expect(getTour('primer').phoneReady).toBeUndefined();
   });
 
-  it('should keep practice trades out of the saved, reported tours, and chain each to its review only', () => {
+  it('should keep practice out of the saved, reported tours, each chain ending back in the lesson', () => {
     expect(PRACTICE_TOURS.map((t) => t.id)).toEqual([...PRACTICE_TOUR_IDS]);
     expect(PRACTICE_REVIEWS.map((t) => t.id)).toEqual([...PRACTICE_REVIEW_IDS]);
     // Owner 2026-11-17: after the trade, a look at what just happened, then the lesson
-    expect(PRACTICE_TOURS.map((t) => t.next)).toEqual([
-      'review-buy',
-      'review-long',
-      'review-short',
+    const chain = (id: TourId): TourId[] => {
+      const next = getTour(id).next;
+      return next ? [id, ...chain(next)] : [id];
+    };
+    expect(PRACTICE_TOURS.map((t) => chain(t.id))).toEqual([
+      ['practice-buy', 'review-buy'],
+      ['practice-long', 'review-long'],
+      ['practice-short', 'review-short'],
+      ['practice-stop', 'practice-stop-set', 'review-stop'],
+      ['practice-exits', 'practice-exits-set', 'review-exits'],
+      ['practice-limit', 'review-limit'],
+      ['practice-indicator'],
+      ['practice-journal'],
+      ['practice-fib'],
     ]);
     for (const t of [...PRACTICE_TOURS, ...PRACTICE_REVIEWS]) expect(isTourId(t.id)).toBe(false);
-    for (const t of PRACTICE_REVIEWS) {
-      expect(t.next, t.id).toBeUndefined();
-      expect(t.phoneReady, t.id).toBe(true);
-      // On the practice trade's own page, and back to the lesson from its last step
-      const from = PRACTICE_TOURS.find((p) => p.next === t.id)!;
-      expect(t.startUrl, t.id).toBe(from.startUrl);
-      expect(t.steps.at(-1)!.nextLabel, t.id).toBe('Back to the lesson');
+    for (const t of PRACTICE_TOURS) {
+      for (const id of chain(t.id)) {
+        // On the same page all the way, on phones too
+        expect(getTour(id).startUrl, id).toBe(t.startUrl);
+        expect(getTour(id).phoneReady, id).toBe(true);
+      }
+      const last = getTour(chain(t.id).at(-1)!).steps.at(-1)!;
+      expect(last.nextLabel, t.id).toBe('Back to the lesson');
     }
     // On Ethereum: one position per symbol, so a short on Bitcoin would only close the practice long
     expect(getTour('practice-long').startUrl).toBe('/dashboard/usdt/BTCUSDT');
     expect(getTour('practice-short').startUrl).toBe('/dashboard/usdt/ETHUSDT');
     expect(tourSteps(getTour('practice-short'), false)[0].anchor).toBe('trade.mobile.sell');
+  });
+
+  it('should put a stop, and both exits, on a $100 buy and look at them waiting', () => {
+    const where = (id: TourId) =>
+      tourSteps(getTour(id), true).map((s) => [s.kind, s.anchor, s.valid ?? s.key]);
+    expect(where('practice-stop-set')).toEqual([
+      ['click', 'trade.sl.enable', undefined],
+      ['type', 'trade.sl.price', 'stop-below'],
+      ['click', 'trade.submit', undefined],
+    ]);
+    expect(where('practice-exits-set')).toEqual([
+      ['click', 'trade.tp.enable', undefined],
+      ['type', 'trade.tp.price', 'target-above'],
+      ['click', 'trade.sl.enable', undefined],
+      ['type', 'trade.sl.price', 'stop-below'],
+      ['click', 'trade.submit', undefined],
+    ]);
+    for (const id of ['review-stop', 'review-exits'] as const) {
+      expect(where(id)).toEqual([
+        ['click', 'account.tab', 'orders'],
+        ['observe', 'orders.row', undefined],
+        ['click', 'account.tab', 'assets'],
+        ['observe', 'assets.row.locked', 'BTC'],
+      ]);
+    }
+  });
+
+  it('should place a limit buy that waits, then cancel that order only', () => {
+    const place = tourSteps(getTour('practice-limit'), true);
+    expect(place.find((s) => s.anchor === 'trade.price')?.valid).toBe('limit-buy-below');
+    expect(place.at(-1)!.placesOrder).toBe(true);
+    const cancel = getTour('review-limit').steps.find((s) => s.anchor === 'orders.row.cancel')!;
+    expect([cancel.key, cancel.doneWhenOrderGone]).toEqual([ORDER_KEY, true]);
+    expect(isNameYourPriceTour('practice-limit')).toBe(true);
+    expect(isNameYourPriceTour('review-limit')).toBe(true);
+  });
+
+  it('should add the line, save a note and draw the two clicks without placing an order', () => {
+    for (const id of ['practice-indicator', 'practice-journal', 'practice-fib'] as const) {
+      for (const s of getTour(id).steps) expect(s.anchor, s.id).not.toMatch(/^trade\./);
+    }
+    const steps = (id: TourId, wide: boolean) =>
+      tourSteps(getTour(id), wide).map((s) => [s.anchor, s.key]);
+    expect(steps('practice-indicator', true).slice(2, 4)).toEqual([
+      ['indicator.menu', undefined],
+      ['indicator.option', 'sma'],
+    ]);
+    expect(getTour('practice-journal').steps.some((s) => s.doneWhenNoteSaved)).toBe(true);
+    // A phone shows the drawing tools first
+    expect(steps('practice-fib', false)[0]).toEqual(['toolbar.toggle', undefined]);
+    expect(steps('practice-fib', true)[0]).toEqual(['toolbar.menu', 'fib-gann']);
+    expect(steps('practice-fib', true).map(([a]) => a)).toEqual([
+      'toolbar.menu',
+      'toolbar.subtool',
+      'pane.chart',
+      'pane.chart',
+    ]);
   });
 
   it('should go back past a phone step already done, and nowhere when only it is behind', () => {
@@ -368,8 +440,8 @@ describe('tours', () => {
       expect(last, id).toMatch(/with the ✕ \(Close\) at the end of the row\.$/);
     }
     // The trade's last step says a look comes next, not that the lesson carries on
-    for (const t of PRACTICE_TOURS)
-      expect(t.steps.at(-1)!.text, t.id).toMatch(/Next, a quick look/);
+    for (const id of ['practice-buy', 'practice-long', 'practice-short'] as const)
+      expect(getTour(id).steps.at(-1)!.text, id).toMatch(/Next, a quick look/);
   });
 
   describe('Name your price (UX spec 2026-12-19)', () => {

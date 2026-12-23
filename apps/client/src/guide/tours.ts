@@ -32,14 +32,36 @@ export const TOUR_IDS = [
  * Practice trades started from a lesson card (owner 2026-11-16): a guided arrow on the real chart,
  * then back to the lesson. Not saved or reported on their own: the lesson's screens are.
  */
-export const PRACTICE_TOUR_IDS = ['practice-buy', 'practice-long', 'practice-short'] as const;
+export const PRACTICE_TOUR_IDS = [
+  'practice-buy',
+  'practice-long',
+  'practice-short',
+  // Owner-listed card offers (2026-12-23): exits on a buy, a limit buy and its cancel, and three
+  // jobs that place no order (an indicator, a journal note, the Fib tool's two clicks)
+  'practice-stop',
+  'practice-exits',
+  'practice-limit',
+  'practice-indicator',
+  'practice-journal',
+  'practice-fib',
+] as const;
 export type PracticeTourId = (typeof PRACTICE_TOUR_IDS)[number];
 /**
  * What just happened (owner 2026-11-17): each practice trade chains to a short look at the account
  * panel (the coin bought, the open long or short) before the lesson carries on. Chained, never started
  * on their own, so each chapter keeps to five steps; not saved or reported either.
  */
-export const PRACTICE_REVIEW_IDS = ['review-buy', 'review-long', 'review-short'] as const;
+export const PRACTICE_REVIEW_IDS = [
+  'review-buy',
+  'review-long',
+  'review-short',
+  // A buy with exits needs more than five steps: the form, then the exits, then the look
+  'practice-stop-set',
+  'review-stop',
+  'practice-exits-set',
+  'review-exits',
+  'review-limit',
+] as const;
 export type PracticeReviewId = (typeof PRACTICE_REVIEW_IDS)[number];
 /**
  * The same look after a practical lesson of the map (owner 2026-11-17: one job per practical lesson,
@@ -81,7 +103,7 @@ export type TourStepKind = 'observe' | 'click' | 'type' | 'quiz' | 'hover' | 'dr
 export const ORDER_KEY = '@order';
 
 /** A `type` step's guard on what was typed (guide/priceGuard.ts): Next stays off until it holds */
-export type StepValid = 'limit-buy-below' | 'usdt-100';
+export type StepValid = 'limit-buy-below' | 'usdt-100' | 'stop-below' | 'target-above';
 
 /** A step's other way to the same goal: a footer link that re-aims the ring, and says what to do */
 export interface StepAlt {
@@ -173,6 +195,8 @@ export interface TourStep {
   doneWhenOrderMoved?: true;
   /** Done when the tour's order is no longer waiting (cancelled): replaces the click as the signal */
   doneWhenOrderGone?: true;
+  /** Done when a journal note of the learner's own is saved (Enter or the tick), not on a click */
+  doneWhenNoteSaved?: true;
   /** `drag`: the words for a touch screen, when they differ (chosen by `(pointer: coarse)`) */
   touchText?: string;
   /** Always offered: another route to the same goal, for a keyboard or a screen reader */
@@ -794,8 +818,10 @@ const nameYourPriceCancel: Tour = {
 /** The practice swap's chapters: while one runs, its panel is docked on the dashboard */
 const SWAP_TOUR_IDS: readonly TourId[] = ['try-a-swap', 'review-swap', 'review-swap-clean'];
 
-/** The chapters of "Name your price": the guide watches the tour's order while one runs */
+/** The chapters of "Name your price" (and its practice twin from a lesson card): the guide watches the tour's order while one runs */
 const NAME_YOUR_PRICE_IDS: readonly TourId[] = [
+  'practice-limit',
+  'review-limit',
   'name-your-price',
   'name-your-price-see',
   'name-your-price-move',
@@ -823,15 +849,10 @@ interface TradeWords {
   placedNote?: string;
 }
 
-/**
- * A $100 market trade: open the form (the phone's bar, or the side button), Market, USDT, 100, place
- * it. Five steps on each screen size
- */
-function tradeSteps(id: TourId, words: TradeWords): TourStep[] {
-  const { side, sideText, placed, placedNote } = words;
+/** Open the order form: the phone's bar, or the side button beside the chart */
+function openFormSteps(side: 'buy' | 'sell', sideText: string): Array<Omit<TourStep, 'id'>> {
   const phoneButton = side === 'buy' ? 'Buy / Long' : 'Sell / Short';
-  const formHint = side === 'buy' ? FORM_HINT : FORM_HINT_SELL;
-  return numbered(id, [
+  return [
     {
       kind: 'click',
       anchor: side === 'buy' ? 'trade.mobile.buy' : 'trade.mobile.sell',
@@ -846,37 +867,65 @@ function tradeSteps(id: TourId, words: TradeWords): TourStep[] {
           anchor: side === 'buy' ? 'trade.side.buy' : 'trade.side.sell',
           explain: sideText,
         },
-        { missingHint: formHint }
+        { missingHint: side === 'buy' ? FORM_HINT : FORM_HINT_SELL }
       ),
       screen: 'desktop',
     },
-    fromDraft(chooseType('market'), {
-      text: 'Choose Market: trade right now at the best available price.',
-      missingHint: formHint,
-    }),
-    fromDraft(
-      {
-        action: 'click',
-        anchor: 'trade.amount-unit',
-        key: 'usdt',
-        explain: 'Choose USDT, so you can type dollars instead of coins.',
-      },
-      { missingHint: formHint }
-    ),
-    fromDraft(
-      {
-        action: 'type',
-        anchor: 'trade.amount',
-        value: '100',
-        explain: 'Type 100: a $100 practice trade. Nothing here is real money.',
-      },
-      { suggest: '100', missingHint: formHint }
-    ),
-    fromDraft(submit({ explain: placed }), {
-      doneWhenEmpty: 'trade.amount',
-      missingHint: formHint,
-      ...(placedNote ? { liveNote: placedNote } : {}),
-    }),
+  ];
+}
+
+function marketStep(formHint: string) {
+  return fromDraft(chooseType('market'), {
+    text: 'Choose Market: trade right now at the best available price.',
+    missingHint: formHint,
+  });
+}
+
+function usdtStep(formHint: string) {
+  return fromDraft(
+    {
+      action: 'click',
+      anchor: 'trade.amount-unit',
+      key: 'usdt',
+      explain: 'Choose USDT, so you can type dollars instead of coins.',
+    },
+    { missingHint: formHint }
+  );
+}
+
+function hundredStep(formHint: string, over: Partial<TourStep> = {}) {
+  return fromDraft(
+    {
+      action: 'type',
+      anchor: 'trade.amount',
+      value: '100',
+      explain: 'Type 100: a $100 practice trade. Nothing here is real money.',
+    },
+    { suggest: '100', missingHint: formHint, ...over }
+  );
+}
+
+function placeStep(placed: string, formHint: string, over: Partial<TourStep> = {}) {
+  return fromDraft(submit({ explain: placed }), {
+    doneWhenEmpty: 'trade.amount',
+    missingHint: formHint,
+    ...over,
+  });
+}
+
+/**
+ * A $100 market trade: open the form (the phone's bar, or the side button), Market, USDT, 100, place
+ * it. Five steps on each screen size
+ */
+function tradeSteps(id: TourId, words: TradeWords): TourStep[] {
+  const { side, sideText, placed, placedNote } = words;
+  const formHint = side === 'buy' ? FORM_HINT : FORM_HINT_SELL;
+  return numbered(id, [
+    ...openFormSteps(side, sideText),
+    marketStep(formHint),
+    usdtStep(formHint),
+    hundredStep(formHint),
+    placeStep(placed, formHint, placedNote ? { liveNote: placedNote } : {}),
   ]);
 }
 
@@ -1178,6 +1227,306 @@ const reviewFee: Tour = {
   ]),
 };
 
+// ─── Practice from a card: exits, a limit order, a chart line, a note (2026-12-23) ──
+
+const SPOT_BTC = '/dashboard/spot/BTC/USDT';
+
+/** A chapter chained from a card's practice tour (or the tour itself): phone-ready, not saved */
+function chapter(
+  id: PracticeTourId | PracticeReviewId,
+  title: string,
+  steps: Array<Omit<TourStep, 'id'>>,
+  next?: PracticeReviewId
+): Tour {
+  return {
+    id,
+    title,
+    blurb: 'A guided practice, then back to your lesson.',
+    minutes: 1,
+    startUrl: SPOT_BTC,
+    ...(next ? { next } : {}),
+    phoneReady: true,
+    steps: numbered(id, steps),
+  };
+}
+
+/** The buy's first chapter: the form, Market, USDT, 100. The exits come in the next one */
+function exitFormSteps(): Array<Omit<TourStep, 'id'>> {
+  return [
+    ...openFormSteps('buy', 'Buy means you pay to own some coin. We add the exits to it.'),
+    marketStep(FORM_HINT),
+    usdtStep(FORM_HINT),
+    hundredStep(FORM_HINT, { valid: 'usdt-100' }),
+  ];
+}
+
+const EXITS_HINT = `${FORM_HINT} Then tap Exits, under the amount.`;
+
+const enableStop: Omit<TourStep, 'id'> = {
+  kind: 'click',
+  anchor: 'trade.sl.enable',
+  text: 'Under Exits, switch on Enable stop loss. A stop-loss sells for you if the price falls to the number you choose.',
+  missingHint: EXITS_HINT,
+};
+
+const stopPrice: Omit<TourStep, 'id'> = {
+  kind: 'type',
+  anchor: 'trade.sl.price',
+  text: 'Type a stop price under today’s price. About 3% lower is enough for practice.',
+  valid: 'stop-below',
+  missingHint: EXITS_HINT,
+};
+
+const practiceStop = chapter(
+  'practice-stop',
+  'Practice: buy with a stop',
+  exitFormSteps(),
+  'practice-stop-set'
+);
+
+const practiceStopSet = chapter(
+  'practice-stop-set',
+  'Practice: buy with a stop',
+  [
+    enableStop,
+    stopPrice,
+    placeStep('Place the order. You own $100 of Bitcoin, and the stop waits under it.', EXITS_HINT),
+  ],
+  'review-stop'
+);
+
+const practiceExits = chapter(
+  'practice-exits',
+  'Practice: both exits',
+  exitFormSteps(),
+  'practice-exits-set'
+);
+
+const practiceExitsSet = chapter(
+  'practice-exits-set',
+  'Practice: both exits',
+  [
+    {
+      kind: 'click',
+      anchor: 'trade.tp.enable',
+      text: 'Under Exits, switch on Enable take profit. A take-profit sells for you if the price rises to your number.',
+      missingHint: EXITS_HINT,
+    },
+    {
+      kind: 'type',
+      anchor: 'trade.tp.price',
+      text: 'Type a take-profit price over today’s price. About 3% higher is enough for practice.',
+      valid: 'target-above',
+      missingHint: EXITS_HINT,
+    },
+    enableStop,
+    stopPrice,
+    placeStep('Place the order. You own $100 of Bitcoin, with an exit on each side.', EXITS_HINT),
+  ],
+  'review-exits'
+);
+
+/** After a buy with exits: the waiting sells in Orders, the coins they hold in Assets */
+function exitLook(id: 'review-stop' | 'review-exits', orders: string): Array<Omit<TourStep, 'id'>> {
+  return [
+    fromDraft(openTab('orders', { explain: 'Open Orders: it lists orders still waiting.' }), {
+      missingHint: `${PANEL_HINT} Then its Orders tab.`,
+    }),
+    {
+      kind: 'observe',
+      anchor: 'orders.row',
+      text: orders,
+      missingHint: 'Open the Orders tab.',
+    },
+    fromDraft(openTab('assets', { explain: 'Now open Assets.' }), { missingHint: PANEL_HINT }),
+    {
+      kind: 'observe',
+      anchor: 'assets.row.locked',
+      key: 'BTC',
+      text: `Your Bitcoin shows as Locked: it is held for ${
+        id === 'review-stop' ? 'the waiting stop' : 'the waiting exits'
+      }. To take the exit off, cancel it in Orders.`,
+      missingHint: `${PANEL_HINT} Then its Assets tab.`,
+      nextLabel: BACK_TO_LESSON,
+    },
+  ];
+}
+
+const reviewStop = chapter(
+  'review-stop',
+  'What just happened',
+  exitLook(
+    'review-stop',
+    'This is your stop: a sell that waits. It sells only if Bitcoin falls to your price, and can fill a little lower.'
+  )
+);
+
+const reviewExits = chapter(
+  'review-exits',
+  'What just happened',
+  exitLook(
+    'review-exits',
+    'Your exits wait here as sell orders: take-profit above the price, stop-loss below. When one fills, the other is cancelled.'
+  )
+);
+
+/** A limit buy that waits, seen and cancelled: the order chapter 3's map stop places and moves */
+const practiceLimit = chapter(
+  'practice-limit',
+  'Practice: a limit buy',
+  [
+    ...openFormSteps('buy', 'You will buy Bitcoin, but at a price you choose.'),
+    fromDraft(chooseType('limit'), {
+      text: 'Choose Limit. A limit order waits until the price reaches the number you name.',
+      missingHint: FORM_HINT,
+    }),
+    {
+      kind: 'type',
+      anchor: 'trade.price',
+      text: 'Type a price a little under today’s price, about 3% lower.',
+      valid: 'limit-buy-below',
+      missingHint: FORM_HINT,
+    },
+    {
+      kind: 'type',
+      anchor: 'trade.amount',
+      text: 'Pick USDT, then type 100: $100 of practice money, held until your price comes.',
+      suggest: '100',
+      valid: 'usdt-100',
+      missingHint: FORM_HINT,
+    },
+    placeStep('Place the order. It does not buy yet: it waits for your price.', FORM_HINT, {
+      placesOrder: true,
+    }),
+  ],
+  'review-limit'
+);
+
+const reviewLimit = chapter('review-limit', 'Cancel it', [
+  fromDraft(openTab('orders', { explain: 'Open Orders: it lists orders still waiting.' }), {
+    missingHint: `${PANEL_HINT} Then its Orders tab.`,
+  }),
+  {
+    kind: 'observe',
+    anchor: 'orders.row',
+    key: ORDER_KEY,
+    text: 'This is your waiting order. It buys only if the price comes down to your number.',
+    missingHint: 'Open the Orders tab to find your order.',
+  },
+  {
+    kind: 'click',
+    anchor: 'orders.row.cancel',
+    key: ORDER_KEY,
+    text: 'Press the cross on your order’s row to cancel it. You can cancel any time before it fills.',
+    doneWhenOrderGone: true,
+    missingHint: 'Open the Orders tab.',
+  },
+  {
+    kind: 'observe',
+    text: 'Cancelled. Nothing was bought, and the money held for it is free again.',
+    nextLabel: BACK_TO_LESSON,
+  },
+]);
+
+/** Lesson 49: the 20-day simple line, added from the Indicators menu on a 1d chart */
+const practiceIndicator = chapter('practice-indicator', 'Practice: add a line', [
+  {
+    kind: 'click',
+    anchor: 'symbolbar.interval-picker',
+    text: 'Open the time menu. A 20-day line needs daily candles.',
+    skipIf: 'interval-1d',
+  },
+  {
+    kind: 'click',
+    anchor: 'symbolbar.interval',
+    key: '1d',
+    text: 'Pick 1d: each candle is now one day.',
+    skipIf: 'interval-1d',
+    missingHint: 'Open the time menu first.',
+  },
+  {
+    kind: 'click',
+    anchor: 'indicator.menu',
+    text: 'Press Indicators. On a narrow screen, swipe the top bar sideways to find it.',
+  },
+  {
+    kind: 'click',
+    anchor: 'indicator.option',
+    key: 'sma',
+    text: 'Pick SMA, the simple moving average. It starts at Length 20.',
+    missingHint: 'Press Indicators first.',
+  },
+  {
+    kind: 'observe',
+    anchor: 'pane.chart',
+    text: 'The new line is the average of the last 20 daily closes. Its newest point moves with the price until the day closes. Its name is at the top left of the chart, where you can remove it.',
+    nextLabel: BACK_TO_LESSON,
+  },
+]);
+
+/** Lessons 28 and 80: one line of the learner's own in the Journal tab */
+const practiceJournal = chapter('practice-journal', 'Practice: write a note', [
+  fromDraft(openTab('journal', { explain: 'Open the Journal tab.' }), {
+    missingHint: `${PANEL_HINT} Use the up arrow on its header, then its Journal tab.`,
+  }),
+  {
+    kind: 'click',
+    anchor: 'journal.add-note',
+    text: 'Press Add a note, or the pencil in the header.',
+    missingHint: 'Open the Journal tab.',
+  },
+  {
+    kind: 'click',
+    anchor: 'journal.note-input',
+    text: 'Type one line: what you would do, why, and where your stop is. A made-up trade is fine. Then press Enter.',
+    doneWhenNoteSaved: true,
+    missingHint: 'Press Add a note, or the pencil in the header.',
+  },
+  {
+    kind: 'observe',
+    anchor: 'journal.entry',
+    text: 'Your line is saved, newest first. You can edit your own lines later.',
+    missingHint: 'Open the Journal tab.',
+    nextLabel: BACK_TO_LESSON,
+  },
+]);
+
+/** Lesson 52: the Fib Retracement tool, two clicks on the chart */
+const practiceFib = chapter('practice-fib', 'Practice: two clicks', [
+  {
+    kind: 'click',
+    anchor: 'toolbar.toggle',
+    text: 'Tap the menu button to show the drawing tools.',
+    screen: 'phone',
+  },
+  {
+    kind: 'click',
+    anchor: 'toolbar.menu',
+    key: 'fib-gann',
+    text: 'Open the small arrow beside the Fib & Gann button.',
+    missingHint: 'Show the drawing tools with the menu button.',
+  },
+  {
+    kind: 'click',
+    anchor: 'toolbar.subtool',
+    key: 'fib-retracement',
+    text: 'Pick Fib Retracement.',
+    missingHint: 'Open the arrow beside the Fib & Gann button.',
+  },
+  {
+    // A Next button, not a signal: a placed drawing isn't selected, so nothing appears to watch for
+    kind: 'observe',
+    anchor: 'pane.chart',
+    text: 'Find a climb. Click or tap its low, then its high. Then press Next.',
+  },
+  {
+    kind: 'observe',
+    anchor: 'pane.chart',
+    text: 'Each line shows its percent and price. The high sits on the 0 line. To remove it, use the bin button in the drawing tools.',
+    nextLabel: BACK_TO_LESSON,
+  },
+]);
+
 export const TOURS: readonly Tour[] = [
   primer,
   buyFirstCoin,
@@ -1186,8 +1535,27 @@ export const TOURS: readonly Tour[] = [
   trySwap,
   nameYourPrice,
 ];
-export const PRACTICE_TOURS: readonly Tour[] = [practiceBuy, practiceLong, practiceShort];
-export const PRACTICE_REVIEWS: readonly Tour[] = [reviewBuy, reviewLong, reviewShort];
+export const PRACTICE_TOURS: readonly Tour[] = [
+  practiceBuy,
+  practiceLong,
+  practiceShort,
+  practiceStop,
+  practiceExits,
+  practiceLimit,
+  practiceIndicator,
+  practiceJournal,
+  practiceFib,
+];
+export const PRACTICE_REVIEWS: readonly Tour[] = [
+  reviewBuy,
+  reviewLong,
+  reviewShort,
+  practiceStopSet,
+  reviewStop,
+  practiceExitsSet,
+  reviewExits,
+  reviewLimit,
+];
 export const PATH_REVIEWS: readonly Tour[] = [
   reviewFirstCoin,
   reviewSell,

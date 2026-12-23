@@ -3,6 +3,8 @@
 > **Owner:** Mannar Hielal · **Written:** 2026-09-30 · **Status:** 🔎 research done, being refined with the owner.
 > **Revised 2026-09-30:** the owner lives in Switzerland → real-money venue is global KuCoin (USDT pairs), not
 > Bybit EU; §7, §9, §10 and §11 rewritten.
+> **Revised 2026-12-23:** the horizon is now **weeks to months**, not hours to days. §1, §2, §3, §8, §10 and §11
+> changed; the choices this opens are listed in [§11](#11-open-questions-for-the-owner).
 > Nothing here is built or scheduled. Implementation starts only when the owner says go, after the open questions in
 > [§11](#11-open-questions-for-the-owner) are answered and Gate 0 in [§10](#10-real-money-feasibility--go--no-go) is
 > cleared (only tax is still open).
@@ -12,7 +14,7 @@
 
 ## 1. What it is
 
-A private bot that watches the app's spot coins and trades swing uptrends on its own:
+A private bot that watches the app's spot coins and follows uptrends that last weeks to months, on its own:
 
 1. **Collects information** from four kinds of source:
    - trusted news and research;
@@ -31,7 +33,7 @@ it moves to the owner's real KuCoin account (a capped sub-account), with the own
 | Topic    | Decision                                                                                                                                                                                              |
 | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Autonomy | Fully automatic on paper. With real money, the owner approves trades (one click per trade, at least at first).                                                                                        |
-| Horizon  | Swing: hours to days. Scalping is ruled out (news is useless at that speed; it competes with high-frequency firms).                                                                                   |
+| Horizon  | **Weeks to months** (changed 2026-12-23; was swing, hours to days). Scalping is ruled out.                                                                                                            |
 | Market   | Spot only. On spot a downtrend means "sell what the bot holds and stay in cash"; shorting comes later, with futures.                                                                                  |
 | Reuse    | Research only for now; whether to use libraries or build our own is decided after this document is refined.                                                                                           |
 | Data     | Free sources for the pilot, to measure accuracy. Heavier paid feeds are an option once the feature is fully built.                                                                                    |
@@ -45,28 +47,30 @@ it moves to the owner's real KuCoin account (a capped sub-account), with the own
 
 ## 3. Success bar — when can it touch real money?
 
-After a pilot of about 3 months, **all three** must hold:
+A bot that holds for weeks to months trades too rarely to be judged in a 3-month pilot (at a rough guess, a few
+dozen trades a year at most across the 9 coins). So the proof comes in two parts. **Proposed, owner to confirm
+(§11).**
 
-1. **Beats buy-and-hold, risk-adjusted:** the bot's return ÷ its worst dip from a peak (max drawdown) is better than
-   the same number for simply holding BTC over the same period. In plain words: it earned more for every 1% of pain.
-2. **Ends in profit after fees.** A bot that "lost less than the market" is promising but doesn't go live.
+**Part 1 — history replay.** The frozen rules run over several years of daily candles, including the 2022 bear market,
+with fees and slippage. Tune on one part of the history and judge on a part the rules never saw. **All three** must
+hold:
+
+1. **Beats holding, risk-adjusted:** return ÷ worst dip from a peak (max drawdown) is better than for holding BTC over
+   the same period.
+2. **Ends in profit after fees.**
 3. **Never hits the drawdown wall** ([§8.3](#83-risk-walls-approved-2026-09-30)).
 
-Win rate (share of winning trades) is **reported, never judged**: it's the easiest number to inflate (many tiny wins,
-one large loss), which is why bot vendors advertise it.
+It is also compared with two simple rules: buying a fixed amount on a schedule, and an EMA crossover on the same
+coins. If it beats neither, the extra "smarts" aren't worth running.
 
-Worked example, 10,000 USDT paper account over 3 months:
+**Part 2 — paper run, about 3 months.** It proves that the bot works, not that it makes money: data arrives, orders
+and stops behave as designed, no wall is breached, every decision is journalled.
 
-| Pilot              | Holding BTC                  | Bot  | Bot's worst dip  | Win rate | Verdict                                         |
-| ------------------ | ---------------------------- | ---- | ---------------- | -------- | ----------------------------------------------- |
-| A — rising market  | +25%, dipped −20% on the way | +10% | −4%              | 55%      | ✅ 10 ÷ 4 = 2.5 beats 25 ÷ 20 = 1.25, in profit |
-| B — falling market | −30%                         | −5%  | −8%              | 45%      | ⏳ promising (saved capital) — extend the pilot |
-| C — "lucky streak" | +10%                         | +15% | −15% (one trade) | 90%      | ❌ 15 ÷ 15 = 1.0, one trade nearly wiped it out |
-| D — flat market    | 0%                           | +3%  | −2%              | 60%      | ✅ earned while the market went nowhere         |
+**What the replay can't prove:** the 9 coins are today's survivors, so history looks better than it was. Prediction
+markets, news and the AI filter can't be replayed honestly ([§8.1](#81-evidence-first-what-the-research-says-about-ai-trading)),
+so the replay judges the trend rules alone.
 
-**Enough evidence:** a swing bot makes maybe 20–60 trades in 3 months, which is thin. The pilot is extended rather
-than judged early; target ≥ ~100 trades. The bot is also compared against a simple baseline rule (an EMA crossover
-on the same coins), so we know whether the extra "smarts" add anything over a plain trend rule.
+Win rate is **reported, never judged**: it's the easiest number to inflate (many tiny wins, one large loss).
 
 ## 4. Market sweep — who already does this?
 
@@ -319,9 +323,10 @@ buy-and-hold and a plain EMA-crossover baseline.
 ```
  Sources ─► Collectors ─► Signals ─────────────► Decision ─► Risk gate ─► Paper engine ─► Journal
  (§6)       (per source,   • Trend engine          (entry /    (walls,       (TradingService,  (one line
-            publish time   (4h / 1d candles:       exit /      kill switch,   existing)          + link)
-            kept)          EMA regime, breakout,   hold)       code only)                        + Decision log
-                           ATR, volume)                                                          (full inputs)
+            publish time   (1d / 1w candles,       exit /      kill switch,   existing)          + link)
+            kept)          run once a day: EMA     hold)       code only)                        + Decision log
+                           regime, breakout, ATR,                                                (full inputs)
+                           volume)
                            • Context score
                            (AI classifies news /
                            events into JSON; Fear &
@@ -360,14 +365,23 @@ in code before every order, and the bot can't change them.
 | Cooldown           | 4 h per coin after an exit                                            | No revenge trading / whipsaw loops                               |
 | Stale data         | No entries when a key feed is older than its expected interval        | Don't trade blind                                                |
 
+**At a weeks-to-months horizon** (2026-12-23; the values above are unchanged until the owner decides):
+
+- **The drawdown wall and the exposure wall pull against each other.** With 60% invested, a fall of about 17% in the
+  held coins reaches −10% (about 13% reaches the −8% halt of §11.2). That is an ordinary move over weeks in crypto.
+  Either invest less (about 30% allows a fall of about 33%) or accept a deeper drawdown.
+- **Positions get smaller.** Stops are wider on daily candles; at 1% risk a 20% stop means a position of 5% of equity
+  (5 USDT at Stage A, above KuCoin's 0.1 USDT minimum in §10.1).
+- The daily-loss limit, the cooldown and the fee filter will rarely bind. They stay as cheap safety nets.
+
 ### 8.4 Phases
 
 | Phase  | What                                                                                                                                                                                                                                                       | Exit criterion                                                        |
 | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | **P0** | This document                                                                                                                                                                                                                                              | Owner refined it, answered §11, cleared Gate 0 §10.1 (tax still open) |
-| **P1** | Collectors, trend engine, context score, decision log; **shadow mode** — signals logged, no orders — for 2–4 weeks                                                                                                                                         | Signals look sane to the owner; data pipeline stable                  |
+| **P1** | History replay of the trend rules (§3 Part 1), then collectors, context score, decision log; **shadow mode** — signals logged, no orders — for 4 weeks                                                                                                     | The replay passes §3; the data pipeline is stable                     |
 | **P2** | Automatic paper trading with the walls, the admin kill switch and the journal lines                                                                                                                                                                        | Runs a week without a wall or pipeline incident                       |
-| **P3** | The pilot: ~3 months (extendable, target ≥ ~100 trades) + an evaluation report against buy-and-hold and the EMA baseline                                                                                                                                   | The combined success bar in §3                                        |
+| **P3** | The paper run: ~3 months (§3 Part 2) + an evaluation report                                                                                                                                                                                                | No wall or pipeline incident; behaviour matches the replay            |
 | **P4** | KuCoin real money: tax answer in (§10.3); a venue adapter that reconciles with KuCoin (exchange = source of truth); USDT quote; exchange-side stops; owner approval per trade; a separate Fly app holding the key; staged capital (§11.2); the rules in §9 | Owner's go                                                            |
 
 ### 8.5 Codebase anchors
@@ -377,7 +391,8 @@ in code before every order, and the bot can't change them.
   and indicators that already exist.
 - `apps/server/src/trading/TradingService.ts`, `MatchingEngine.ts` — order placement and matching; `EngineLease` — the
   single-writer lease pattern; the bot needs its own lease row (the engine's id `matching-engine` is hardcoded).
-- `apps/server/prisma/schema.prisma` — one `Account` per `User`; `JournalEntry`; **no admin role exists yet** — the only admin check is `config.adminEmail` (`routes/newsletter/index.ts`); the bot uses `ADMIN_USER_IDS` instead (§9).
+- `apps/server/prisma/schema.prisma` — one `Account` per `User`; `JournalEntry`; **no admin role exists** — the admin check is `lib/requireAdmin.ts` (one address, `config.adminEmail`, verified account); the bot uses `ADMIN_USER_IDS` instead (§9).
+- `routes/market/index.ts` — candle history takes an `end` time for daily and longer candles (1,000 per request, 20 requests a minute). `IndicatorCalculator.ts` has EMA, MACD and VWAP; **ATR is missing**.
 
 ## 9. Security
 
@@ -398,12 +413,12 @@ For the paper phase most of this is design discipline; for real money (P4) all o
   approves live trades; news alone never triggers a trade.
 - **Fake news / data poisoning:** on 9 Jan 2024 the SEC's hacked X account posted a fake ETF approval; BTC jumped to
   ~$48k and fell below $46k within 30 minutes ([The Block](https://theblock.co/news/ecosystems/2024-01-09-secs-x-account-compromised-to-post-fake-spot-bitcoin-etf-approval-271373)).
-  Mitigation: ≥ 2 independent sources, a 15–60 min confirmation delay (cheap on a swing horizon), price confirmation,
+  Mitigation: ≥ 2 independent sources, a 15–60 min confirmation delay (cheap on a long horizon), price confirmation,
   ignore single-source "breaking" regulatory headlines, weight sources (exchange API > major RSS > social).
 - **Kill switch:** a global "bot enabled" flag checked before every order; one-click "cancel all + disable" for the
   admin; automatic halt on the drawdown wall, repeated API errors or stale data; deleting the key on KuCoin as the
   last resort.
-- **Alerts:** email, through the existing `EmailService`, when a wall trips, the bot halts, or a live order waits
+- **Alerts:** email, through the existing `EmailService` (which already sends order-fill and bug-report mail), when a wall trips, the bot halts, or a live order waits
   for approval (owner, 2026-09-30).
 - **Audit log:** append-only: input snapshot → model output → gate verdict → order request / response → approver.
   Kept for the tax ledger too.
@@ -483,9 +498,10 @@ section answers _can it legally and technically trade real money_; the P3 pilot 
   [Zug guidance](https://www.zug.ch/dam/jcr:41a38088-f743-4802-ac01-4d90c742f47f/Merkblatt-Kryptow%C3%A4hrungen%20def.%2022.07.2022.pdf)).
   - **Consequence if classed as professional:** the bot's gains become taxable income and owe AHV social
     contributions; losses become deductible.
-  - **The safe harbour a swing bot fails:** positions held **≥ 6 months**, and yearly trading volume **≤ 5×** the
+  - **The safe harbour this bot would still mostly fail:** positions held **≥ 6 months**, and yearly trading volume **≤ 5×** the
     portfolio at the start of the year. Other indicators — systematic, planned trading (a bot by definition),
-    borrowed money, derivatives beyond hedging — count too.
+    borrowed money, derivatives beyond hedging — count too. Holding weeks to months keeps volume low, but most
+    positions would still be held under 6 months.
   - Failing the safe harbour doesn't automatically make it professional: the canton weighs every case.
   - **Action before P4:** ask the **Kantonales Steueramt Zürich** or a Swiss tax adviser — ideally for an advance
     ruling — describing the bot, its holding period and the planned capital.
@@ -521,7 +537,8 @@ What stands between today's paper engine and a real KuCoin connection:
 6. **Private-API tooling** — no KuCoin client yet (`kucoin-api` is a candidate, §10.2); the only signed-client code
    (`tools/bybitParity.ts`) is Bybit testnet- and perpetual-only.
 7. **Secrets** — the KuCoin key, secret and passphrase live only in the bot's separate Fly app.
-8. **Admin and loop** — admin is only `config.adminEmail` today (→ `ADMIN_USER_IDS`, §9); the engine lease id is
+8. **Admin and loop** — admin is one address, `config.adminEmail`, checked against a verified account in
+   `lib/requireAdmin.ts` (→ `ADMIN_USER_IDS`, §9); the engine lease id is
    hardcoded, so the bot needs its own.
 
 None of these is a blocker; they size P4. The USDT gap from the first draft is gone. Item 4 matters earlier: it
@@ -548,6 +565,11 @@ Still open:
 1. **Tax:** the canton Zurich question in §10.3, before Stage B.
 2. **The shortened stages in §11.2** (A1 / A2, and A2 running during the P3 pilot) — proposed, owner to confirm.
 3. **The halt at −8%** (§11.2) — proposed, owner to confirm.
+4. **What kind of investor** (2026-12-23): a slow trend follower (assumed here), or one that buys on a schedule and
+   sells when the trend breaks.
+5. **The drawdown wall or 60% exposure** (§8.3): which gives way?
+6. **The two-part success bar** (§3): history replay, then a paper run that only proves the plumbing.
+7. **Replace the swing plan** (assumed here), or keep it as a later second mode?
 
 ### 11.1 Reminder: the Anthropic API key (owner, 2026-09-30)
 
@@ -588,11 +610,11 @@ When raised: the evidence, the expected monthly cost, and the prompt caching / b
   - a call from a non-whitelisted IP refused by KuCoin;
   - one ledger row per fill.
 - **A2 — live mirror, 100 USDT.** The bot mirrors its paper decisions with real orders (owner approving each), **in
-  parallel with the P3 paper pilot** instead of after it. It ends after **10 closed trades including at least one
-  stop-out** (~2–4 weeks at 2–5 trades a week) with real fills within an agreed tolerance of the paper fills.
-  This departs from "real money only after the pilot passes" — it risks at most ~10 USDT and only tests execution;
-  the go for Stage B still needs P3 to pass.
-- **B — 1,000 USDT**, from the day all three hold: P3 passed the success bar, A2 passed, the tax answer is in. It
+  parallel with the P3 paper run**. It ends after **4 weeks**, provided at least one entry, one exit and one
+  exchange-side stop have filled (small deliberate trades if the strategy makes none) within an agreed tolerance of
+  the paper fills. This departs from "real money only after the proof passes": it needs the §3 replay passed first,
+  and only tests execution; the go for Stage B still needs P3 to pass.
+- **B — 1,000 USDT**, from the day all three hold: the §3 replay and P3 passed, A2 passed, the tax answer is in. It
   has no end date: it is the bot's normal live running.
 - **The halt at −8%, not −10%:** a crash can gap past a stop, so a halt set at −8% keeps the real loss within the
   owner's 10%. At 1,000 USDT: the bot stops at −80 and the worst realistic loss stays under −100.

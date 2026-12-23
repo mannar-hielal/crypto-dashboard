@@ -24,9 +24,11 @@ String? @db.VarChar(10)`.
   (an event of 0) and paid by a later replay of that lesson once the time covers it.
 - **Time:** `POST /api/learn/time { seconds: 1..60 }`; the server credits no more than the wall-clock time
   since the last report (first report of a day: the seconds sent). UTC day.
-- **League week:** Monday 00:00 UTC. Groups of 30. The first request of a new week enrols every eligible
-  user (email verified, no pending deletion, not `ladderHidden`) in one transaction guarded by
-  `LeagueWeek`'s primary key; someone who becomes eligible later joins on their next request. Ranks 1–10 move
+- **League week:** Monday 00:00 UTC. Groups of 30. A job on every
+  machine checks each minute and at boot; when a week has no `LeagueWeek` row it enrols every eligible user
+  (email verified, no pending deletion, not `ladderHidden`) in one transaction guarded by that row's primary
+  key, then sets right any XP paid meanwhile. No request does this work: until it is done, nobody joins;
+  someone who becomes eligible later joins on their next request. Ranks 1–10 move
   up if they earned XP; rank 21 and below move down, only in groups of 10 or more. Leagues 0..4. A week with
   no membership keeps the last league. Ties: whoever reached the XP first, then a stable order.
 - **Ladder privacy:** a row is `{ rank, initials, avatarId, xp, me }`. Never username, user id or email.
@@ -57,8 +59,8 @@ outcome: 'up'|'stay'|'down' } | null }`
 ## Screens
 
 - Top bar: the avatar replaces the letter (letter when none). Menu: **Profile**, **Leaderboard**.
-- `/profile`: avatar and picker (locked ones name their chapter), username, streak and freezes, daily-goal ring
-  and choice, league, XP, lessons, checkpoints, minutes, percentile, the 27 badges, ladder and reminder
+- `/profile`: avatar and a **Change avatar** button that opens the picker (locked ones name their chapter), username, streak and freezes, daily-goal ring
+  and choice, league, XP, lessons, checkpoints, minutes, percentile, the badges earned, ladder and reminder
   switches, the artwork credit.
 - `/leaderboard`: league name and shield, time left, rows with promotion and demotion zones, crown and medals
   for the top three, own row highlighted, last week's result once.
@@ -69,7 +71,7 @@ outcome: 'up'|'stay'|'down' } | null }`
 
 Heraldic shield `M100 6 C126 22 154 28 186 26 C190 34 190 42 188 52 V104 C188 160 148 196 100 218 C52 196 12 160
 12 104 V52 C10 42 10 34 14 26 C46 28 74 22 100 6 Z`, bronze/silver/gold rim, bright face with a faint pattern,
-centre ridge (left lit, right shaded), three rivets, drop shadow and a soft glow; locked ones dim and plain.
+centre ridge (left lit, right shaded), three rivets, drop shadow and a soft glow; only earned badges are shown.
 Symbols: game-icons.net, CC BY 3.0 (credit in the app). Avatars: DiceBear Pixel Art, CC0.
 
 ## Steps

@@ -13,12 +13,10 @@ describe('ChapterBadge', () => {
     expect(new Set(SYMBOLS).size).toBe(SYMBOLS.length);
   });
 
-  it('names the chapter and whether it is earned', () => {
-    render(<ChapterBadge chapter={1} earned />);
-    render(<ChapterBadge chapter={2} earned={false} />);
+  it('names the chapter', () => {
+    render(<ChapterBadge chapter={1} />);
 
-    expect(screen.getByRole('img', { name: /^Chapter 1 badge: .+ \(earned\)$/ })).toBeTruthy();
-    expect(screen.getByRole('img', { name: /^Chapter 2 badge: .+ \(locked\)$/ })).toBeTruthy();
+    expect(screen.getByRole('img', { name: /^Chapter 1 badge: .+/ })).toBeTruthy();
   });
 
   it.each([
@@ -28,23 +26,16 @@ describe('ChapterBadge', () => {
     [19, 'gold'],
     [27, 'gold'],
   ])('gives chapter %i a %s rim', (chapter, tier) => {
-    render(<ChapterBadge chapter={chapter} earned />);
+    render(<ChapterBadge chapter={chapter} />);
 
     expect(screen.getByRole('img').getAttribute('data-tier')).toBe(tier);
-  });
-
-  it('draws a locked badge plain, with no pattern', () => {
-    const { container } = render(<ChapterBadge chapter={20} earned={false} />);
-
-    expect(screen.getByRole('img').getAttribute('data-tier')).toBe('locked');
-    expect(container.querySelector('pattern')).toBeNull();
   });
 
   it('keeps ids unique between badges, with every reference resolving', () => {
     const { container } = render(
       <>
-        <ChapterBadge chapter={1} earned />
-        <ChapterBadge chapter={1} earned />
+        <ChapterBadge chapter={1} />
+        <ChapterBadge chapter={1} />
       </>
     );
     const ids = [...container.querySelectorAll('[id]')].map((el) => el.id);
@@ -55,7 +46,7 @@ describe('ChapterBadge', () => {
   });
 
   it('renders nothing for a chapter that does not exist', () => {
-    const { container } = render(<ChapterBadge chapter={28} earned />);
+    const { container } = render(<ChapterBadge chapter={28} />);
 
     expect(container.firstChild).toBeNull();
   });
