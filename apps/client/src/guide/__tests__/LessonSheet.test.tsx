@@ -311,7 +311,7 @@ describe('LessonSheet', () => {
   });
 
   it('should step aside for the tour, then come back on the questions when it ends', () => {
-    at(19); // try it (the moment and the cards come before it)
+    at(22); // try it (the moment and the cards come before it)
     renderSheet();
     fireEvent.click(screen.getByText('Show me'));
 
@@ -322,24 +322,24 @@ describe('LessonSheet', () => {
     act(() => useTourStore.getState().close()); // skipped, closed or finished: the same
     expect(useLessonStore.getState().inTour).toBe(false);
     // The quizzes sit between the cards (2026-11-16): straight on to the summary
-    expect(useLessonStore.getState().screen).toBe(20);
+    expect(useLessonStore.getState().screen).toBe(23);
     expect(sheet()!.textContent).toContain('What moves a price');
   });
 
   it('should offer no tour on a phone, only a way on', () => {
     // The primer's hover steps need a pointer: no phone path (2026-11-16)
     desktop = false;
-    at(19);
+    at(22);
     renderSheet();
     expect(screen.queryByText('Show me')).toBeNull();
     expect(sheet()!.textContent).toContain('larger screen');
     fireEvent.click(screen.getByText('Continue'));
-    expect(useLessonStore.getState().screen).toBe(20);
+    expect(useLessonStore.getState().screen).toBe(23);
   });
 
   it('should save the note to the journal on the last screen, and say so', async () => {
     addJournalNote.mockResolvedValue(null);
-    at(21);
+    at(24);
     renderSheet();
     const save = screen.getByText('Save to journal') as HTMLButtonElement;
     expect(save.disabled).toBe(true);
@@ -353,12 +353,12 @@ describe('LessonSheet', () => {
     );
     expect(addJournalNote).toHaveBeenCalledWith('How fees work');
     // The lesson stays on its last screen: the way on is the learner's choice
-    expect(useLessonStore.getState().screen).toBe(21);
+    expect(useLessonStore.getState().screen).toBe(24);
   });
 
   it('should say so when the note cannot be saved, and still let the learner go on', async () => {
     addJournalNote.mockResolvedValue('Network error');
-    at(21);
+    at(24);
     renderSheet();
     fireEvent.change(document.querySelector('[data-guide="lesson.note"]')!, {
       target: { value: 'x' },
@@ -374,7 +374,7 @@ describe('LessonSheet', () => {
 
   it('should save a journal line typed but not saved when the learner goes on', async () => {
     addJournalNote.mockResolvedValue(null);
-    at(21);
+    at(24);
     renderSheet();
     fireEvent.change(document.querySelector('[data-guide="lesson.note"]')!, {
       target: { value: ' Fees come off the top ' },
@@ -386,7 +386,7 @@ describe('LessonSheet', () => {
 
   it('should not save a journal line twice', async () => {
     addJournalNote.mockResolvedValue(null);
-    at(21);
+    at(24);
     renderSheet();
     fireEvent.change(document.querySelector('[data-guide="lesson.note"]')!, {
       target: { value: 'Once' },
@@ -401,7 +401,7 @@ describe('LessonSheet', () => {
   });
 
   it('should end on the ribbon, the journal and an optional rating, and finish', () => {
-    at(21);
+    at(24);
     renderSheet();
     expect(document.querySelector('[data-guide="lesson.finish-line"]')).not.toBeNull();
     expect(document.querySelector('[data-guide="lesson.note"]')).not.toBeNull();
@@ -466,7 +466,7 @@ describe('LessonSheet', () => {
   });
 
   it('should show a peek with its definition and no Read more, and keep the lesson open (owner 2026-11-18)', () => {
-    at(12); // Thin or deep: [[liquidity]] (Lesson 2)
+    at(15); // Thin or deep: [[liquidity]] (Lesson 2)
     renderSheet();
     fireEvent.click(
       document.querySelector('[data-guide="lesson.term"][data-guide-key="liquidity"]')!
@@ -499,7 +499,7 @@ describe('LessonSheet', () => {
   });
 
   it('should sum Lesson 3 up in four plain lines, with no Read more', () => {
-    at(20); // the summary
+    at(23); // the summary
     renderSheet();
     expect(document.querySelector('#lesson-heading')!.textContent).toBe('What moves a price');
     expect(sheet()!.textContent).not.toContain('You can now');
@@ -713,13 +713,13 @@ describe('LessonSheet', () => {
   });
 
   it('should not move on from an unanswered question', () => {
-    at(16, 'lesson-ownership'); // NFTs, briefly
+    at(5, 'lesson-ownership'); // One record, many copies
     renderSheet();
     expect(nextBtn()!.textContent).toBe('Continue →');
     fireEvent.keyDown(sheet()!, { key: 'ArrowRight' });
-    expect(useLessonStore.getState().screen).toBe(17); // the moment
+    expect(useLessonStore.getState().screen).toBe(6); // the moment
     fireEvent.keyDown(sheet()!, { key: 'Enter' });
-    expect(useLessonStore.getState().screen).toBe(17);
+    expect(useLessonStore.getState().screen).toBe(6);
   });
 
   // ── Lesson 1 (rewritten 2026-11-16): practice trades, a "Try it" on the chart, then Lesson 2 ──
@@ -755,7 +755,7 @@ describe('LessonSheet', () => {
 
   it('should offer Lesson 1’s “Try it” on a phone too, wait through the buy and its look, never the Sell lesson', () => {
     desktop = false;
-    at(18, 'lesson-01');
+    at(19, 'lesson-01');
     renderSheet();
     expect(sheet()!.textContent).not.toContain('needs a larger screen');
     fireEvent.click(document.querySelector('[data-guide="lesson.try"]')!);
@@ -769,7 +769,7 @@ describe('LessonSheet', () => {
     );
     act(() => useTourStore.getState().next());
     expect(useTourStore.getState().activeId).toBe('review-first-coin');
-    expect(useLessonStore.getState()).toMatchObject({ inTour: true, screen: 18 });
+    expect(useLessonStore.getState()).toMatchObject({ inTour: true, screen: 19 });
     // Its last step: the chain ends, the lesson carries on
     act(() =>
       useTourStore.setState({
@@ -778,12 +778,12 @@ describe('LessonSheet', () => {
     );
     act(() => useTourStore.getState().next());
     expect(useTourStore.getState().activeId).toBeNull();
-    expect(useLessonStore.getState()).toMatchObject({ inTour: false, screen: 19 });
+    expect(useLessonStore.getState()).toMatchObject({ inTour: false, screen: 20 });
   });
 
   it('should finish Lesson 1 and open Lesson 2 from its close, on any screen', () => {
     desktop = false;
-    at(20, 'lesson-01');
+    at(21, 'lesson-01');
     renderSheet();
     const nextLesson = document.querySelector('[data-guide="lesson.next-lesson"]')!;
     expect(nextLesson.textContent).toBe('Lesson 2: Money nobody controls');
@@ -796,7 +796,7 @@ describe('LessonSheet', () => {
   });
 
   it('should sum Lesson 1 up in five plain lines and a highlight, with no Read more', () => {
-    at(19, 'lesson-01');
+    at(20, 'lesson-01');
     renderSheet();
     expect(document.querySelector('#lesson-heading')!.textContent).toBe('What you learned');
     expect(document.querySelectorAll('[data-guide="lesson.recap"]')).toHaveLength(5);
@@ -811,7 +811,7 @@ describe('LessonSheet', () => {
   });
 
   it('should tease the next lesson on the close, but not on a look back', () => {
-    at(20, 'lesson-01');
+    at(21, 'lesson-01');
     renderSheet();
     expect(document.querySelector('[data-guide="lesson.teaser"]')!.textContent).toBe(
       getLesson('lesson-01').teaser
@@ -841,10 +841,10 @@ describe('LessonSheet', () => {
   });
 
   it('should end Lesson 1 on the ribbon, the journal, the rating and the way to Lesson 2', () => {
-    at(19, 'lesson-01');
+    at(20, 'lesson-01');
     renderSheet();
     fireEvent.click(nextBtn()!);
-    expect(useLessonStore.getState().screen).toBe(20);
+    expect(useLessonStore.getState().screen).toBe(21);
     expect(document.querySelector('[data-guide="lesson.finish-line"]')).not.toBeNull();
     expect(document.querySelector('[data-guide="lesson.note"]')).not.toBeNull();
     expect(document.querySelectorAll('[data-guide="lesson.rating"]')).toHaveLength(5);
@@ -879,7 +879,7 @@ describe('LessonSheet', () => {
     const from = document.querySelector('[data-guide="lesson.peek.from"]')!;
     expect(from.textContent).toBe('From Lesson 1: Smaller coins swing harder →');
     fireEvent.click(from);
-    expect(useLessonStore.getState()).toMatchObject({ activeId: 'lesson-01', screen: 16 });
+    expect(useLessonStore.getState()).toMatchObject({ activeId: 'lesson-01', screen: 17 });
     const back = document.querySelector('[data-guide="lesson.return"]')!;
     expect(back.textContent).toBe('← Back to Lesson 3');
     fireEvent.click(back);
@@ -951,7 +951,7 @@ describe('LessonSheet', () => {
   it('should hold every way out while a journal save is on its way, then do the first one asked', async () => {
     let land: (v: null) => void = () => undefined;
     addJournalNote.mockImplementation(() => new Promise<null>((resolve) => (land = resolve)));
-    at(21);
+    at(24);
     renderSheet();
     fireEvent.change(document.querySelector('[data-guide="lesson.note"]')!, {
       target: { value: 'Slow line' },
@@ -976,7 +976,7 @@ describe('LessonSheet', () => {
   });
 
   it('should keep Tab inside the sheet, and leave Esc to the map when it’s open over it', () => {
-    at(21);
+    at(24);
     renderSheet();
     const sheetEl = document.querySelector<HTMLElement>('[data-guide="lesson.sheet"]')!;
     const focusable = [

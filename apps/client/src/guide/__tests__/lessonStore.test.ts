@@ -71,14 +71,14 @@ describe('lessonStore', () => {
 
   it('should hide for the tour and carry on with the next screen when the tour ends', () => {
     s().start('lesson-01');
-    useLessonStore.setState({ screen: 18 }); // try it
+    useLessonStore.setState({ screen: 19 }); // try it
     s().enterTour('buy-first-coin');
     expect(s().inTour).toBe(true);
     s().leaveTour();
     expect(s().inTour).toBe(false);
-    expect(s().screen).toBe(19);
+    expect(s().screen).toBe(20);
     s().leaveTour(); // not in a tour: nothing moves
-    expect(s().screen).toBe(19);
+    expect(s().screen).toBe(20);
   });
 
   it('should move on from a card only when its own practice trade ends (owner 2026-11-16)', () => {
@@ -95,10 +95,10 @@ describe('lessonStore', () => {
 
   it('should stay on the screen when the app closed the tour (a rotation), not the learner', () => {
     s().start('lesson-01');
-    useLessonStore.setState({ screen: 18 }); // try it
+    useLessonStore.setState({ screen: 19 }); // try it
     s().enterTour('buy-first-coin');
     s().leaveTour(false);
-    expect(s()).toMatchObject({ screen: 18, inTour: false, tourFrom: null });
+    expect(s()).toMatchObject({ screen: 19, inTour: false, tourFrom: null });
   });
 
   it('should not show a finish the server refused as done again when the lesson is left', () => {

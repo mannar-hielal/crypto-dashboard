@@ -10004,3 +10004,19 @@ PR).
 - No card, quiz or step was added, removed or moved, so no progress is reset.
 - **Left open:** findings that need cards moved or added, new pictures or app support. Listed in the
   git-ignored notes (361).
+
+### 2026-12-23 — Cards and quizzes moved in 54 lessons (progress reset)
+
+The owner approved the review findings that needed screens moved, added or split, knowing it resets
+progress on each changed lesson.
+
+- Quizzes now come earlier and between cards, overfull cards are split, and a few repeated cards and
+  quizzes are cut or swapped. No new art, widget or tour.
+- **Reset:** `stepBase` +40 on the 54 lessons, the SDK's `LESSON_FIRST_STEPS`, the server's
+  `LESSON_FIRST_STEP`, and migration `20261223120000_reset_moved_lessons`. Checkpoint passes stay.
+- **Rollback:** after this release never roll back the web app or the API alone, only both: the new
+  API refuses the previous app's lesson saves, and the old API refuses the new app's (`git.md`,
+  Emergencies).
+- The same day, the open points that needed no new material: eight more quizzes (those lessons now
+  ask up to 7), two cards cut (L42, L54), and picture labels.
+- **Left open:** fixes that need a new lesson, new drawings or chart scenes, or tour support.
