@@ -305,7 +305,6 @@ export const CONCEPT_IDS = [
   'confirmation-bias',
   'survivorship-bias',
   'sunk-cost',
-  'disposition-effect',
   // Chapter 25, Lesson 90 (2026-12-22)
   'if-then-rule',
   // Chapter 26, Lesson 91 (2026-12-22)
@@ -1923,13 +1922,6 @@ export const CONCEPTS: readonly Concept[] = [
     peek: 'Money already spent that you cannot get back. It is a poor reason for the next choice.',
     think:
       'a ticket for a film you no longer want to see: the price is gone whether you stay or leave.',
-    access: FREE,
-  },
-  {
-    id: 'disposition-effect',
-    term: 'Disposition effect',
-    peek: 'The pull to sell winners early and hold losers too long. Found in some samples, not a law.',
-    think: 'keeping the umbrella that leaks and selling the one that works.',
     access: FREE,
   },
   // Chapter 25, Lesson 90 (2026-12-22)
