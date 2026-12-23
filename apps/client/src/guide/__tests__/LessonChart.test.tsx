@@ -141,6 +141,41 @@ describe('LessonChart', () => {
     expect(h.range).toHaveBeenLastCalledWith({ from: -4, to: 51 });
   });
 
+  it('should widen the right-hand room only on a long scene whose last marker is within 11% of the end (2026-12-23)', async () => {
+    const end = Date.UTC(2024, 0, 23);
+    h.getCandles.mockResolvedValue({
+      candles: Array.from({ length: 120 }, (_, i) => ({
+        timestamp: end - (119 - i) * DAY,
+        open: 100,
+        high: 110,
+        low: 90,
+        close: 105,
+      })),
+    });
+    const long: ChartScene = {
+      ...scene,
+      bars: 120,
+      freezeAt: undefined,
+      markers: [{ date: '2024-01-13', text: 'Ten days out', position: 'above' }],
+    };
+    render(<LessonChart scene={long} revealed fallback={null} />);
+    await waitFor(() => expect(h.range).toHaveBeenCalled());
+    // 120 bars, marker 10 days from the end: ceil(120 × 0.11) = 14 slots on the right
+    expect(h.range).toHaveBeenLastCalledWith({ from: -4, to: 119 + 14 });
+    cleanup();
+    h.range.mockReset();
+    render(
+      <LessonChart
+        scene={{ ...long, markers: [{ date: '2023-12-01', text: 'Far', position: 'above' }] }}
+        revealed
+        fallback={null}
+      />
+    );
+    await waitFor(() => expect(h.range).toHaveBeenCalled());
+    // A marker far from the end keeps the plain twelve
+    expect(h.range).toHaveBeenLastCalledWith({ from: -4, to: 119 + 12 });
+  });
+
   it('should draw two charts side by side, each with its coin’s name, when a scene has one beside it (Lesson 18)', async () => {
     const pair: ChartScene = {
       ...scene,

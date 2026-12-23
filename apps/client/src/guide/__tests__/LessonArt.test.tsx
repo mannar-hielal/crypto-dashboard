@@ -506,6 +506,44 @@ const ARTS: LessonArtId[] = [
   'peekForward',
   'oneInEight',
   'batchBars',
+  'peekAfterLoss',
+  'lossTwoRooms',
+  'lossScale',
+  'doubleBars',
+  'peekTooSure',
+  'streakBars',
+  'fomoDoor',
+  'peekStories',
+  'leaderboard',
+  'sunkTag',
+  'peekSteady',
+  'redCandle',
+  'ifThenCard',
+  'peekPracticeLive',
+  'twoRooms',
+  'btcFallBars',
+  'peekReadyCheck',
+  'monthBars',
+  'sampleDots',
+  'winLossBlocks',
+  'twoStretchBars',
+  'halfFallBars',
+  'peekMoneyRules',
+  'twoSizes',
+  'riskEnvelope',
+  'flatCostBars',
+  'reviewCalendar',
+  'sizeSteps',
+  'moneyOut',
+  'peekPlatformCheck',
+  'loginLocked',
+  'placeChecklist',
+  'lockCodes',
+  'microTest',
+  'testFeeBars',
+  'wayIn',
+  'recordsSheet',
+  'neverGoLive',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -994,6 +1032,43 @@ const TELLING: LessonArtId[] = [
   'peekForward',
   'oneInEight',
   'batchBars',
+  'peekAfterLoss',
+  'lossTwoRooms',
+  'lossScale',
+  'doubleBars',
+  'peekTooSure',
+  'streakBars',
+  'peekStories',
+  'leaderboard',
+  'sunkTag',
+  'peekSteady',
+  'redCandle',
+  'ifThenCard',
+  'peekPracticeLive',
+  'twoRooms',
+  'btcFallBars',
+  'peekReadyCheck',
+  'monthBars',
+  'sampleDots',
+  'winLossBlocks',
+  'twoStretchBars',
+  'halfFallBars',
+  'peekMoneyRules',
+  'twoSizes',
+  'riskEnvelope',
+  'flatCostBars',
+  'reviewCalendar',
+  'sizeSteps',
+  'moneyOut',
+  'peekPlatformCheck',
+  'loginLocked',
+  'placeChecklist',
+  'lockCodes',
+  'microTest',
+  'testFeeBars',
+  'wayIn',
+  'recordsSheet',
+  'neverGoLive',
 ];
 
 describe('the guides', () => {
@@ -2350,6 +2425,247 @@ describe('LessonArt', () => {
     expect(batch.filter((c) => /up/.test(c))).toHaveLength(9);
     expect(batch.filter((c) => /down/.test(c))).toHaveLength(16);
     expect(6 * 2 + 3 * 1.5 - 16).toBe(0.5);
+    // Lesson 87 (2026-12-22): the plan and the urge, a scale, the risk doubled; green and red only for gain and loss
+    expect(words('lossTwoRooms')).toMatch(
+      /Plan.*Urge.*stop hit,.*plan kept.*−12\.00.*Buy.*made up/
+    );
+    expect(cls('lossTwoRooms', 'text[class*="down"]')).toHaveLength(1);
+    expect(cls('lossTwoRooms', '[class*="up"]')).toHaveLength(0);
+    expect(words('lossScale')).toMatch(/\+100.*−100.*same size, different weight/);
+    // The −100 coin hangs lower than the +100 coin, and gain is green, loss is red
+    const scale = render(<LessonArt id="lossScale" />).container;
+    const coins = Array.from(scale.querySelectorAll('circle[class*="amber"]')).map((c) =>
+      Number(c.getAttribute('cy'))
+    );
+    expect(coins).toHaveLength(2);
+    expect(coins[1]).toBeGreaterThan(coins[0]);
+    expect(cls('lossScale', 'text[class*="up"]')).toHaveLength(1);
+    expect(cls('lossScale', 'text[class*="down"]')).toHaveLength(1);
+    expect(words('doubleBars')).toMatch(
+      /risk doubled after each loss.*100.*loss 1.*200.*loss 2.*400.*loss 3.*800.*loss 4.*lost 1,500: 15% of 10,000.*four flat 1% bets: 400, 4%.*made up, fees left out/
+    );
+    const doubled = render(<LessonArt id="doubleBars" />).container;
+    const heights = Array.from(doubled.querySelectorAll('rect[class*="body"]')).map((r) =>
+      Number(r.getAttribute('height'))
+    );
+    // Each bar twice the one before, all losses (red); the four add to 1,500, 15% of 10,000
+    expect(heights.map((h) => Math.round(h / 0.07))).toEqual([100, 200, 400, 800]);
+    expect(cls('doubleBars', 'rect[class*="body"]').every((c) => /down/.test(c))).toBe(true);
+    expect(100 + 200 + 400 + 800).toBe(1500);
+    expect(1500 / 10000).toBe(0.15);
+    expect(4 * 100).toBe(400);
+    expect(words('peekAfterLoss')).toMatch(/Loss.*pain.*Win it.*back.*Chase.*a loss.*First.*step/);
+    // Lesson 88 (2026-12-22): twenty trades, wins up in green and losses down in red, one run of three ringed; a door with no words
+    expect(words('peekTooSure')).toMatch(/Win.*streak.*Busy.*week.*Hurry.*to join.*Steady.*size/);
+    expect(words('streakBars')).toMatch(
+      /20 trades, in order.*three wins in a row.*9 wins up, 11 losses down.*made up/
+    );
+    const streak = render(<LessonArt id="streakBars" />).container;
+    const streakRects = Array.from(streak.querySelectorAll('rect[class*="body"]'));
+    expect(streakRects).toHaveLength(20);
+    expect(streakRects.filter((b) => /up/.test(b.getAttribute('class') ?? ''))).toHaveLength(9);
+    expect(streakRects.filter((b) => /down/.test(b.getAttribute('class') ?? ''))).toHaveLength(11);
+    // Wins sit above the baseline, losses below it; the only run of three wins is trades 5 to 7
+    const streakYs = streakRects.map((b) => Number(b.getAttribute('y')));
+    const streakKinds = streakRects.map((b) => (/up/.test(b.getAttribute('class') ?? '') ? 1 : 0));
+    streakYs.forEach((y, i) => expect(y).toBe(streakKinds[i] ? 56 : 78));
+    expect(streakKinds.join('').match(/1{3,}/g)).toEqual(['111']);
+    expect(streakKinds.join('').indexOf('111')).toBe(4);
+    expect(words('fomoDoor')).toBe('');
+    // Lesson 89 (2026-12-22): 1,000 dots with 16 lit in amber; a tag on a sinking coin, down 30% in red only
+    expect(words('peekStories')).toMatch(/Agree.*only.*Winners.*only.*Price.*paid.*Own.*records/);
+    expect(words('leaderboard')).toMatch(
+      /1,000 traders.*16 green six months running.*984 are not on the list.*made up: luck alone/
+    );
+    const board = render(<LessonArt id="leaderboard" />).container;
+    const dots = Array.from(board.querySelectorAll('circle'));
+    expect(dots).toHaveLength(1000);
+    expect(dots.filter((d) => /amber/.test(d.getAttribute('class') ?? ''))).toHaveLength(16);
+    expect(dots.filter((d) => /muted/.test(d.getAttribute('class') ?? ''))).toHaveLength(984);
+    expect(1000 - 16).toBe(984);
+    // Every dot sits inside the panel (x 96 to 316, y 6 to 156), clear of the captions below
+    for (const d of dots) {
+      expect(Number(d.getAttribute('cx'))).toBeGreaterThan(100);
+      expect(Number(d.getAttribute('cx'))).toBeLessThan(312);
+      expect(Number(d.getAttribute('cy'))).toBeLessThan(114);
+    }
+    expect(cls('leaderboard', '[class*="up"]')).toHaveLength(0);
+    expect(cls('leaderboard', '[class*="down"]')).toHaveLength(0);
+    expect(words('sunkTag')).toMatch(/paid 10\.00.*now 7\.00.*down 30%.*made up, fees left out/);
+    expect(cls('sunkTag', 'text[class*="down"]')).toHaveLength(1);
+    expect(cls('sunkTag', '[class*="up"]')).toHaveLength(0);
+    expect((100 * 10 - 100 * 7) / (100 * 10)).toBe(0.3);
+    // Lesson 90 (2026-12-22): a red candle over a Close button, an if-then card with a belt; red only for the falling candle
+    expect(words('peekSteady')).toMatch(
+      /Notice.*the urge.*Pause.*ten min.*If-then.*rule.*Rest.*a result/
+    );
+    expect(words('redCandle')).toMatch(/Close.*one tall.*red candle.*made up/);
+    expect(cls('redCandle', '[class*="down"]')).toHaveLength(4);
+    expect(cls('redCandle', '[class*="up"]')).toHaveLength(0);
+    expect(words('ifThenCard')).toMatch(
+      /If.*down 2%.*today.*Then.*stop for.*the day.*written before, like a belt/
+    );
+    expect(cls('ifThenCard', '[class*="up"]')).toHaveLength(0);
+    expect(cls('ifThenCard', '[class*="down"]')).toHaveLength(0);
+    expect(10000 * 0.02).toBe(200);
+    // Lesson 91 (2026-12-22): two rooms with the same coin; the real closes of 2 to 5 December 2026 as four bars, three of them red
+    expect(words('peekPracticeLive')).toMatch(
+      /Paper.*money.*What it.*leaves out.*Heavier.*loss.*What it.*tells you/
+    );
+    expect(words('twoRooms')).toMatch(/Practice.*Real.*same rules.*same rules.*same coin, made up/);
+    expect(cls('twoRooms', '[class*="up"]')).toHaveLength(0);
+    expect(cls('twoRooms', '[class*="down"]')).toHaveLength(0);
+    expect(words('btcFallBars')).toMatch(
+      /58,934\.20.*2 Dec.*52,851\.10.*3 Dec.*45,490\.80.*4 Dec.*43,081\.30.*5 Dec.*down 26\.9%/
+    );
+    expect(cls('btcFallBars', 'rect[class*="down"]')).toHaveLength(3);
+    expect(cls('btcFallBars', '[class*="up"]')).toHaveLength(0);
+    expect(Math.round(((58934.2 - 43081.3) / 58934.2) * 1000) / 10).toBe(26.9);
+    expect([
+      +(58934.2 - 43081.3).toFixed(2),
+      +(500 * 0.269).toFixed(2),
+      +((4.2 / 100) * 10000).toFixed(2),
+    ]).toEqual([15852.9, 134.5, 420]);
+    // Lesson 92 (2026-12-22): two accounts of six months, one total; a short list and a longer one; one account's 24 trades;
+    // Bitcoin's two stretches and its half fall (the fallbacks of the two chart scenes)
+    expect(words('peekReadyCheck')).toMatch(
+      /What the.*weeks held.*Enough.*trades.*Rate, size.*worst run.*Write it.*down/
+    );
+    expect(words('monthBars')).toMatch(
+      /Lena · total \+6\.0 · worst −0\.5.*\+2\.0.*\+1\.5.*−0\.5.*\+1\.0.*\+1\.8.*\+0\.2.*Zoe · total \+6\.0 · worst −6\.0.*\+8\.0.*−5\.0.*\+7\.0.*−6\.0.*\+4\.0.*−2\.0/
+    );
+    // Gains above the line (green), losses below it (red), each loss also named in words
+    expect(cls('monthBars', 'rect[class*="body"]').filter((c) => /up/.test(c))).toHaveLength(8);
+    expect(cls('monthBars', 'rect[class*="body"]').filter((c) => /down/.test(c))).toHaveLength(4);
+    expect((words('monthBars').match(/loss/g) ?? []).length).toBe(4);
+    expect([2.0, 1.5, -0.5, 1.0, 1.8, 0.2].reduce((a, b) => +(a + b).toFixed(1), 0)).toBe(6.0);
+    expect([8.0, -5.0, 7.0, -6.0, 4.0, -2.0].reduce((a, b) => +(a + b).toFixed(1), 0)).toBe(6.0);
+    expect(words('sampleDots')).toBe('a short lista longer listsame pattern, made up');
+    expect(cls('sampleDots', 'circle')).toHaveLength(100);
+    // The same share lit on the short list (20 dots) and the longer one (80)
+    const litDots = cls('sampleDots', 'circle').map((c) => /white/.test(c));
+    expect(litDots.slice(0, 20).filter(Boolean).length / 20).toBe(
+      litDots.slice(20).filter(Boolean).length / 80
+    );
+    expect(cls('sampleDots', '[class*="up"]')).toHaveLength(0);
+    expect(cls('sampleDots', '[class*="down"]')).toHaveLength(0);
+    expect(words('winLossBlocks')).toMatch(
+      /wins 288\.00.*9 × 32\.00.*15 × 10\.00.*losses 150\.00.*net 138\.00 over 24 trades.*made up, after fees/
+    );
+    expect(cls('winLossBlocks', 'rect[class*="up"]')).toHaveLength(1);
+    expect(cls('winLossBlocks', 'rect[class*="down"]')).toHaveLength(1);
+    expect([9 * 32, 15 * 10, 9 * 32 - 15 * 10, (9 * 32 - 15 * 10) / 24]).toEqual([
+      288, 150, 138, 5.75,
+    ]);
+    expect(words('twoStretchBars')).toMatch(
+      /2\.25% a day.*6\.56% a day.*5 Jul to 18 Aug.*20 Nov to 20 Dec.*moved \+1\.7%.*moved −21\.2%/
+    );
+    expect(cls('twoStretchBars', 'text[class*="up"]')).toHaveLength(1);
+    expect(cls('twoStretchBars', 'text[class*="down"]')).toHaveLength(1);
+    expect(words('halfFallBars')).toMatch(
+      /86,616\.30.*43,081\.30.*21 Sep, close.*5 Dec, close.*down 50\.3%.*20 Dec: still 46\.4% under the peak/
+    );
+    // The bars are in proportion, and the lower one (the fall) is the only red block
+    const fall = Array.from(
+      render(<LessonArt id="halfFallBars" />).container.querySelectorAll('rect[class*="body"]')
+    ).map((r) => Number(r.getAttribute('height')));
+    expect(fall[1] / fall[0]).toBeCloseTo(43081.3 / 86616.3, 6);
+    expect(cls('halfFallBars', 'rect[class*="down"]')).toHaveLength(1);
+    expect(cls('halfFallBars', 'rect[class*="up"]')).toHaveLength(0);
+    expect([
+      +(86616.3 - 43081.3).toFixed(2),
+      +((86616.3 - 43081.3) / 86616.3).toFixed(4),
+      Math.round(((86616.3 - 43081.3) / 86616.3) * 1000) / 10,
+      +(43081.3 * 2).toFixed(2),
+      Math.round((1 - 46444.3 / 86616.3) * 1000) / 10,
+    ]).toEqual([43535, 0.5026, 50.3, 86162.6, 46.4]);
+    // Lesson 93 (2026-12-22): two bars in proportion for 1% of two accounts and for one flat fee; an envelope; a month with one
+    // circled day; a ladder of three steps; a jar with a coin sliding out. No green or red: nothing here is a gain or a loss
+    expect(words('peekMoneyRules')).toMatch(
+      /Risk.*capital.*Small.*account.*Review and.*growth.*Rule and.*reason/
+    );
+    expect(words('twoSizes')).toMatch(
+      /practice, 10,000\.00.*100\.00.*small account, 750\.00.*7\.50.*both are 1%, made up.*a bar 13 times shorter/
+    );
+    const sizes = Array.from(
+      render(<LessonArt id="twoSizes" />).container.querySelectorAll('rect[class*="body"]')
+    ).map((r) => Number(r.getAttribute('width')));
+    expect(sizes[0] / sizes[1]).toBeCloseTo(100 / 7.5, 6);
+    expect(words('flatCostBars')).toMatch(
+      /a small amount, 100\.00.*1%.*a large amount, 2,000\.00.*0\.05%.*the same flat 1\.00, made up.*20 times the share/
+    );
+    const flatBars = Array.from(
+      render(<LessonArt id="flatCostBars" />).container.querySelectorAll('rect[class*="body"]')
+    ).map((r) => Number(r.getAttribute('width')));
+    expect(flatBars[0] / flatBars[1]).toBeCloseTo(20, 6);
+    expect(words('riskEnvelope')).toMatch(
+      /a hobby envelope.*empty: the hobby pauses.*the rent is still paid, made up/
+    );
+    expect(words('reviewCalendar')).toMatch(
+      /a month, made up.*review date: change a rule only here.*not on a bad day/
+    );
+    expect(cls('reviewCalendar', 'circle[class*="amber"]')).toHaveLength(1);
+    expect(words('sizeSteps')).toMatch(
+      /size 1.*start.*size 2.*a review.*size 3.*a review.*one rung at a time, made up/
+    );
+    expect(words('moneyOut')).toMatch(
+      /gain 120\.00.*30\.00 out.*90\.00 stays.*decide before the gain exists.*a made-up share, not advice/
+    );
+    for (const id of [
+      'twoSizes',
+      'flatCostBars',
+      'riskEnvelope',
+      'reviewCalendar',
+      'sizeSteps',
+      'moneyOut',
+    ] as const) {
+      expect(cls(id, '[class*="up"]'), id).toHaveLength(0);
+      expect(cls(id, '[class*="down"]'), id).toHaveLength(0);
+    }
+    // Lesson 94 (2026-12-22): a phone and a crossed-out message beside a locked door; three checks; a password and a code
+    // opening a lock; a coin, a fee slip and a stop line; the sums of 10.00 at 0.1% each way, in words; four second ways in;
+    // a sheet with five column heads; two signposts. No green or red: nothing here is a gain or a loss
+    expect(words('peekPlatformCheck')).toMatch(
+      /Check the.*place.*Lock the.*account.*A tiny.*test.*Keep.*records/
+    );
+    expect(words('loginLocked')).toBe('');
+    expect(cls('loginLocked', 'line')).toHaveLength(1);
+    expect(words('placeChecklist')).toMatch(
+      /three checks, no deposit.*licensed where you live\?.*fees easy to find\?.*how it handled trouble.*read first, pay nothing/
+    );
+    expect(cls('placeChecklist', 'rect[class*="amber"]')).toHaveLength(3);
+    expect(words('lockCodes')).toMatch(
+      /\+.*password.*a code.*locked.*recovery codes.*kept on paper, offline/
+    );
+    expect(words('microTest')).toMatch(
+      /tiny order.*fee line.*stop line.*it waits and can be cancelled.*made up/
+    );
+    expect(words('testFeeBars')).toMatch(
+      /buy 10\.00 USDT.*fee 0\.01.*sell 10\.00 USDT.*fee 0\.01.*both fees.*0\.02.*0\.02 of 10\.00.*0\.2%.*0\.1% each way, made up.*a real place’s rates are its own/
+    );
+    expect([10 * 0.001, 10 * 0.001 + 10 * 0.001, +((0.02 / 10) * 100).toFixed(1)]).toEqual([
+      0.01, 0.02, 0.2,
+    ]);
+    expect(words('wayIn')).toMatch(
+      /a second way in.*another.*device.*codes on.*paper.*support.*route.*phone.*hotspot/
+    );
+    expect(words('recordsSheet')).toMatch(
+      /Date.*Coin.*Amount.*Price.*Fee.*one row for each real trade/
+    );
+    expect(words('neverGoLive')).toMatch(/not yet.*never.*both are fine answers/);
+    for (const id of [
+      'loginLocked',
+      'placeChecklist',
+      'lockCodes',
+      'microTest',
+      'testFeeBars',
+      'wayIn',
+      'recordsSheet',
+      'neverGoLive',
+    ] as const) {
+      expect(cls(id, '[class*="up"]'), id).toHaveLength(0);
+      expect(cls(id, '[class*="down"]'), id).toHaveLength(0);
+    }
     // 5% a trade: 0.95^14 is under one half and 0.95^13 is over it
     expect([0.95 ** 13 > 0.5, 0.95 ** 14 < 0.5, (0.95 ** 14).toFixed(3)]).toEqual([
       true,

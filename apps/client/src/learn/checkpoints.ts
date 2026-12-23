@@ -35,6 +35,8 @@ export const CHECKPOINT_IDS = [
   'checkpoint-ch22',
   'checkpoint-ch23',
   'checkpoint-ch24',
+  'checkpoint-ch25',
+  'checkpoint-ch26',
 ] as const;
 export type CheckpointId = (typeof CHECKPOINT_IDS)[number];
 
@@ -3270,6 +3272,256 @@ const checkpointCh24: Checkpoint = {
   ],
 };
 
+// Chapter 25's checkpoint (owner 2026-12-22, note 326 of the topic notes, reconciled in note 349 and fact checked against the
+// built Lessons 87 to 90): ten multiple-choice questions; pass at eight, as the others. Every figure is made up (SunCoin, Zoe, Lena),
+// so no live number and no date is asked and nothing goes stale. No question says the app has an alert, a cooldown or a mood field.
+const checkpointCh25: Checkpoint = {
+  id: 'checkpoint-ch25',
+  title: 'Checkpoint: your feelings and your trades',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'Twenty minutes after her stop is hit, Zoe opens a trade her plan never listed, at a bigger size, to get the money back. What is that habit called?',
+      options: ['Loss aversion', 'Revenge trading', 'FOMO', 'Survivorship bias'],
+      correct: 1,
+      explain:
+        'A trade placed to win a loss back, not because the plan says so, is revenge trading (Lesson 87): a habit that shows in your records, not a diagnosis. Loss aversion is a loss weighing more than an equal gain, FOMO is the rush to join a move under way, and survivorship bias is a list missing the ones that quit.',
+      taughtIn: { kind: 'lesson', id: 'lesson-after-a-loss' },
+    },
+    {
+      question:
+        'Zoe’s account is 4,000 (made up). She risks 1%, which is 40, and doubles the risk after each loss. Every stop is hit. How much is gone after three losses?',
+      options: ['160', '120', '320', '280'],
+      correct: 3,
+      explain:
+        '40 + 80 + 160 = 280, which is 7% of 4,000. Three flat 1% losses cost 120 (3%). 160 is the third loss alone and 320 is the fourth bet, not yet lost. Doubling after losses lets the losses choose the size (Lessons 17 and 87). Fees left out. An example, not advice.',
+      taughtIn: { kind: 'lesson', id: 'lesson-after-a-loss' },
+    },
+    {
+      question:
+        'A made-up bet: win 60 or lose 50, each half the time. In a round-number model where a loss weighs double, what is the net as felt?',
+      options: ['−20', '+5', '+30', '−50'],
+      correct: 0,
+      explain:
+        'Win, as felt: 60 × 0.5 = 30. Loss, as felt: 50 × 2 × 0.5 = 50. Net: 30 − 50 = −20, while the plain average is +5 (30 − 25). So a bet with a positive average can feel like a bad one. The “double” is a model, not a measure: studies disagree on the size (Lesson 87).',
+      taughtIn: { kind: 'lesson', id: 'lesson-after-a-loss' },
+    },
+    {
+      question:
+        'Say each of Lena’s trades is a fair coin flip, a win half the time. For a set of four trades chosen in advance, how often are all four wins?',
+      options: ['12.5%', '25%', '6.25%', '50%'],
+      correct: 2,
+      explain:
+        '0.5 × 0.5 × 0.5 × 0.5 = 0.0625, which is 6.25%. 12.5% is three wins, 25% two, 50% one. Chance alone makes runs, so a short run proves little and the size still comes from the plan (Lessons 17 and 88). A model, not real traders.',
+      taughtIn: { kind: 'lesson', id: 'lesson-too-sure-too-busy' },
+    },
+    {
+      question:
+        'SunCoin (made up) jumps 15% today. Lena’s plan has no entry at this price, yet she feels a rush to buy before it climbs more. What is that rush called?',
+      options: ['FOMO', 'Sunk cost', 'House money', 'Overconfidence'],
+      correct: 0,
+      explain:
+        'FOMO, fear of missing out, is the rush to join a move already under way (Lesson 88). Sunk cost counts what you already paid, house money is extra risk after a gain, and overconfidence is trusting yourself more than your record supports. A later rise would not make the rush right (hindsight, Lesson 15).',
+      taughtIn: { kind: 'lesson', id: 'lesson-too-sure-too-busy' },
+    },
+    {
+      question:
+        'Zoe checks 20 days (made up): 6 agree with her theory, 11 go against it, 3 are neither. She copies out only the 6. What share of all 20 days went against it?',
+      options: ['30%', '45%', '85%', '55%'],
+      correct: 3,
+      explain:
+        '11 ÷ 20 = 0.55, which is 55%. The 6 she wrote are 30%; 45% is the days that do not go against her (9 of 20); 85% adds agree and disagree. She counted one group, which is confirmation bias (Lesson 89). Twenty days is still few (Lesson 82).',
+      taughtIn: { kind: 'lesson', id: 'lesson-stories-we-tell' },
+    },
+    {
+      question:
+        'A page ranks trading groups by their ten-year record, but groups that closed are left off it. What is the risk in reading it?',
+      options: [
+        'Nothing, since closed groups do not matter',
+        'The closed groups would have beaten them',
+        'Survivors look better than the field',
+        'Every group on it must be the most skilled',
+      ],
+      correct: 2,
+      explain:
+        'Leaving out the ones that quit makes the ones still here look better than the whole field: survivorship bias (Lesson 89, after a classic mutual-fund study). The missing groups matter because they are where the losers went, and a list of survivors cannot show who was skilled and who was lucky.',
+      taughtIn: { kind: 'lesson', id: 'lesson-stories-we-tell' },
+    },
+    {
+      question:
+        'Lena paid 20.00 a coin for SunCoin (made up) and it is now 14.00. A friend says to wait until it is back at 20.00. Which question puts her plan in charge?',
+      options: [
+        'How far is it from my 20.00 price?',
+        'Would I buy it now, by my plan?',
+        'What price did my friend pay for it?',
+        'How much have I already lost on it?',
+      ],
+      correct: 1,
+      explain:
+        'The 20.00 is spent either way. Asking “would I buy it now, by my plan?” lets the plan decide, not the price paid: that is the way out of sunk cost thinking (Lesson 89), a common fix, not a proven cure. The other three keep looking back at the price paid, the loss so far or someone else.',
+      taughtIn: { kind: 'lesson', id: 'lesson-stories-we-tell' },
+    },
+    {
+      question:
+        'Lena’s account is 5,000 (made up). She risks 0.5% a trade and uses a day limit of 2% (Lesson 25’s example, not advice). How many stop-loss exits fit under the limit?',
+      options: ['2', '8', '25', '4'],
+      correct: 3,
+      explain:
+        'Risk per trade: 5,000 × 0.005 = 25. Day limit: 5,000 × 0.02 = 100. Stops that fit: 100 ÷ 25 = 4. Two would be a 1% risk, 8 a 4% line (the week of Lesson 25) and 25 is the risk itself. The app will not lock her out: the line is hers to keep (Lessons 25 and 90).',
+      taughtIn: { kind: 'lesson', id: 'lesson-steady-hands' },
+    },
+    {
+      question:
+        'Lena stayed calm through a month of practice trades. Which statement fits what the course says about a real account?',
+      options: [
+        'Only the fees differ',
+        'Nothing differs, so results carry over one to one',
+        'Fills, fees, slippage and feelings can differ',
+        'Only the price on the chart differs',
+      ],
+      correct: 2,
+      explain:
+        'Practice results do not carry over one to one (Lessons 81 and 90): fills, fees and slippage can differ, and so can your feelings when money is at stake, so the calm may not hold. The course never urges a real step.',
+      taughtIn: { kind: 'lesson', id: 'lesson-steady-hands' },
+    },
+  ],
+};
+
+// Chapter 26's checkpoint (owner 2026-12-22, note 327 of the topic notes, reconciled in note 349 and fact checked against the
+// built Lessons 91 to 94): ten multiple-choice questions; pass at eight, as the others. Every figure is made up (Zoe, Sam), so no live
+// number and no date is asked and nothing goes stale. No question says the app has a backtest, an alert or a withdrawal, and none urges a
+// real step: the micro-test question asks what one shows (note 349, C31).
+const checkpointCh26: Checkpoint = {
+  id: 'checkpoint-ch26',
+  title: 'Checkpoint: before real money',
+  pass: 8,
+  version: 1,
+  access: FREE,
+  questions: [
+    {
+      question:
+        'In our practice market a limit buy for 10 coins waits at 100.00, and the last price reaches 100.00. What happens?',
+      options: [
+        '4 fill now and the other 6 keep waiting',
+        'It keeps waiting behind other buyers’ orders',
+        'All 10 fill at once, with no queue ahead',
+        'It fills only if the price reaches 100.00 twice',
+      ],
+      correct: 2,
+      explain:
+        'Our practice market fills a waiting order all at once (Lesson 13) when the last price reaches it, with no line of orders ahead of yours (Lesson 91). A real exchange may fill in pieces or have orders ahead, so a paper fill can look kinder than a real one.',
+      taughtIn: { kind: 'lesson', id: 'lesson-practice-vs-real' },
+    },
+    {
+      question:
+        'You hold 250.00 USDT of a coin that falls 20% in two days (made up). How much is lost, before fees?',
+      options: ['50.00', '20.00', '200.00', '5.00'],
+      correct: 0,
+      explain:
+        '250.00 × 0.20 = 50.00. 200.00 is what is left (250.00 × 0.80), 20.00 reads the percent as dollars, and 5.00 slips a decimal. The sum is the same on paper and for real (Lesson 91), though the weight may not be.',
+      taughtIn: { kind: 'lesson', id: 'lesson-practice-vs-real' },
+    },
+    {
+      question:
+        'Zoe’s paper log is full of plan-kept lines. Which of these does it still not show?',
+      options: [
+        'Whether her size matched her written loss rule',
+        'Whether she followed her own plan each week',
+        'Whether our order forms held any surprises',
+        'How it feels to watch real money fall',
+      ],
+      correct: 3,
+      explain:
+        'A paper month can show plan, size and forms, because those are things you do. It cannot show how a real fall feels, how a deep order book fills you or which fee tier you would pay (Lesson 91). Paper results do not carry over one to one (Lesson 81).',
+      taughtIn: { kind: 'lesson', id: 'lesson-practice-vs-real' },
+    },
+    {
+      question:
+        'Two practice logs each cover twelve weeks (made up). In one, every week was quiet and every trade paid. The other includes a fast fall. Which log says more about how a plan holds in a fast market?',
+      options: [
+        'Both logs, since both lasted twelve weeks',
+        'The one whose weeks held a fast fall',
+        'The quiet one, since every trade paid',
+        'Neither, since a log cannot show a market',
+      ],
+      correct: 1,
+      explain:
+        'Time is not the test: what the weeks held is (Lesson 92). A log from a quiet stretch never met a fast one, so it says nothing yet about it. A log with a fast fall shows whether the plan was kept when it hurt.',
+      taughtIn: { kind: 'lesson', id: 'lesson-ready-check' },
+    },
+    {
+      question:
+        'In 10 closed trades (made up), 4 won 30.00 each and 6 lost 10.00 each. What is one trade worth on average?',
+      options: ['60.00', '12.00', '6.00', '−6.00'],
+      correct: 2,
+      explain:
+        '4 × 30.00 = 120.00 and 6 × 10.00 = 60.00, so 120.00 − 60.00 = 60.00, and 60.00 ÷ 10 = 6.00 (Lesson 81’s sum, as in Lesson 92). 60.00 is the total, not one trade; 12.00 forgets the losses; −6.00 swaps wins and losses. Ten trades are a small lean, not a promise.',
+      taughtIn: { kind: 'lesson', id: 'lesson-ready-check' },
+    },
+    {
+      question: 'A made-up account falls from 5,000.00 to 4,000.00. What is the drawdown?',
+      options: ['20%', '25%', '10%', '80%'],
+      correct: 0,
+      explain:
+        'A drawdown is the fall from the highest value so far to the next low (Lesson 82), taken over that high: 1,000.00 ÷ 5,000.00 = 0.20. 25% is the climb back (1,000.00 ÷ 4,000.00), 10% halves the fall and 80% is what is left.',
+      taughtIn: { kind: 'lesson', id: 'lesson-ready-check' },
+    },
+    {
+      question:
+        'Sam has 2,000 on hand (made up): 1,200 is for rent and bills, 500 is a loan he took hoping to double it, and 300 he could lose without missing a bill or sleep. What could be his risk capital?',
+      options: [
+        'All 2,000, because it is all he has',
+        'The 1,200, because it is the biggest part',
+        'The 500 loan, because he hopes to double it',
+        'The 300 that touches no bill or sleep',
+      ],
+      correct: 3,
+      explain:
+        'Risk capital is money whose loss would not touch your rent, food, bills or debts, or keep you awake (Lesson 93). Rent money and a loan have a job to do, and size or hope does not make money spare. No amount is right for everyone: the test is what a loss would touch.',
+      taughtIn: { kind: 'lesson', id: 'lesson-money-rules' },
+    },
+    {
+      question:
+        'Account 800.00, a 1% risk rule, a stop 5% below the entry (made up). How big is the position?',
+      options: ['8.00', '160.00', '40.00', '800.00'],
+      correct: 1,
+      explain:
+        'The loss you accept is 800.00 × 0.01 = 8.00. Size is the loss you accept divided by the stop distance: 8.00 ÷ 0.05 = 160.00 (Lessons 17 and 93). 8.00 is the loss itself, 40.00 is 800.00 × 0.05 and 800.00 is the whole account. An example, not advice.',
+      taughtIn: { kind: 'lesson', id: 'lesson-money-rules' },
+    },
+    {
+      question: 'What does a micro-test show?',
+      options: [
+        'The fee, the fill and a stop on a tiny order',
+        'That a tiny order earns a first small profit',
+        'That a strategy works in every kind of market',
+        'Which coin to buy before other people do',
+      ],
+      correct: 0,
+      explain:
+        'A micro-test is a very small order made only to watch a place: its fee line, the fill and a stop that waits and can be cancelled (Lesson 94). This course does not ask you to place one. It proves no strategy and earns nothing worth counting.',
+      taughtIn: { kind: 'lesson', id: 'lesson-platform-check' },
+    },
+    {
+      question:
+        'A text says a withdrawal of 900.00 was made from your account and asks you to confirm through its link (made up). What do you do?',
+      options: [
+        'Click the link, to cancel the withdrawal fast',
+        'Reply with your login code, so support can check',
+        'Open the place yourself and look there',
+        'Forward it to a friend and ask them to click',
+      ],
+      correct: 2,
+      explain:
+        'A link in a message can lead to a copied page, and hurry stops you from checking (Lesson 94, Lesson 10). Open the place yourself, from a bookmark, and look there. A login code is the second proof of two-step login, so it is not for sharing.',
+      taughtIn: { kind: 'lesson', id: 'lesson-platform-check' },
+    },
+  ],
+};
+
 export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh1,
   checkpointCh2,
@@ -3295,6 +3547,8 @@ export const CHECKPOINTS: readonly Checkpoint[] = [
   checkpointCh22,
   checkpointCh23,
   checkpointCh24,
+  checkpointCh25,
+  checkpointCh26,
 ];
 
 export function getCheckpoint(id: CheckpointId): Checkpoint {

@@ -334,6 +334,32 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     ],
     soon: [],
   },
+  {
+    number: 25,
+    title: 'Your feelings and your trades',
+    tone: 'purple',
+    stops: [
+      { kind: 'lesson', title: 'After a loss' },
+      { kind: 'lesson', title: 'Too sure, too busy' },
+      { kind: 'lesson', title: 'Stories we tell ourselves' },
+      { kind: 'lesson', title: 'Staying steady' },
+      { kind: 'checkpoint', title: 'Checkpoint: your feelings and your trades' },
+    ],
+    soon: [],
+  },
+  {
+    number: 26,
+    title: 'Before real money',
+    tone: 'green',
+    stops: [
+      { kind: 'lesson', title: 'Practice money, real money' },
+      { kind: 'lesson', title: 'A fair check of your practice log' },
+      { kind: 'lesson', title: 'Money rules, written first' },
+      { kind: 'lesson', title: 'Check the place before the trade' },
+      { kind: 'checkpoint', title: 'Checkpoint: before real money' },
+    ],
+    soon: [],
+  },
 ];
 
 // ─── Geometry ────────────────────────────────────────────────────────────────

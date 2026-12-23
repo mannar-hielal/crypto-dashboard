@@ -294,6 +294,30 @@ export const CONCEPT_IDS = [
   'risk-of-ruin',
   // Chapter 24, Lesson 86 (2026-12-22)
   'forward-test',
+  // Chapter 25, Lesson 87 (2026-12-22)
+  'loss-aversion',
+  'revenge-trading',
+  // Chapter 25, Lesson 88 (2026-12-22)
+  'overconfidence',
+  'overtrading',
+  'fomo',
+  // Chapter 25, Lesson 89 (2026-12-22)
+  'confirmation-bias',
+  'survivorship-bias',
+  'sunk-cost',
+  'disposition-effect',
+  // Chapter 25, Lesson 90 (2026-12-22)
+  'if-then-rule',
+  // Chapter 26, Lesson 91 (2026-12-22)
+  'paper-trading',
+  // Chapter 26, Lesson 92 (2026-12-22)
+  'readiness-check',
+  // Chapter 26, Lesson 93 (2026-12-22)
+  'risk-capital',
+  'size-step',
+  // Chapter 26, Lesson 94 (2026-12-22)
+  'two-step-login',
+  'micro-test',
 ] as const;
 
 export type ConceptId = (typeof CONCEPT_IDS)[number];
@@ -1831,6 +1855,131 @@ export const CONCEPTS: readonly Concept[] = [
     term: 'Forward test',
     peek: 'Following your written rules on candles as they form, one trade at a time, and logging every trade, with the sheet frozen for a batch. It comes after a backtest and a kept-aside test.',
     think: 'a dress rehearsal on the real stage.',
+    access: FREE,
+  },
+  // Chapter 25, Lesson 87 (2026-12-22)
+  {
+    id: 'loss-aversion',
+    term: 'Loss aversion',
+    peek: 'A loss tends to feel bigger than a gain of the same size. Studies disagree on how much, and for whom.',
+    think:
+      'a seesaw where the loss end sits a little heavier. Where it stops matching: the weight changes with the person and the day.',
+    access: FREE,
+  },
+  {
+    id: 'revenge-trading',
+    term: 'Revenge trading',
+    peek: 'A trade placed to win a loss back, not because the plan says so.',
+    think:
+      'raising the stakes at a card table to win back a loss. The cards do not owe you the win.',
+    access: FREE,
+  },
+  // Chapter 25, Lesson 88 (2026-12-22)
+  {
+    id: 'overconfidence',
+    term: 'Overconfidence',
+    peek: 'Trusting yourself more than your record supports. One kind is rating your own results higher than they were.',
+    think: 'a driver with no accident yet who stops checking the mirrors.',
+    access: FREE,
+  },
+  {
+    id: 'overtrading',
+    term: 'Overtrading',
+    peek: 'More trades than your plan has reasons for. Each one pays a fee.',
+    think: 'buying a bus ticket for every short walk: the tickets add up.',
+    access: FREE,
+  },
+  {
+    id: 'fomo',
+    term: 'FOMO',
+    peek: 'Fear of missing out: the rush to join a move already under way. It is a feeling, not a reason.',
+    think: 'a queue that looks like proof: people line up because others are lined up.',
+    access: FREE,
+  },
+  // Chapter 25, Lesson 89 (2026-12-22)
+  {
+    id: 'confirmation-bias',
+    term: 'Confirmation bias',
+    peek: 'Noticing what agrees with what you already think and waving off what does not.',
+    think:
+      'a notebook that only has the agreeing days in it. Where it stops matching: a notebook is on paper, the habit is in the head.',
+    access: FREE,
+  },
+  {
+    id: 'survivorship-bias',
+    term: 'Survivorship bias',
+    peek: 'Judging from the winners you can see and forgetting the many who dropped out of the list.',
+    think:
+      'a wall of photos of lottery winners. Where it stops matching: tickets are pure chance, trading is not.',
+    access: FREE,
+  },
+  {
+    id: 'sunk-cost',
+    term: 'Sunk cost',
+    peek: 'Money already spent that you cannot get back. It is a poor reason for the next choice.',
+    think:
+      'a ticket for a film you no longer want to see: the price is gone whether you stay or leave.',
+    access: FREE,
+  },
+  {
+    id: 'disposition-effect',
+    term: 'Disposition effect',
+    peek: 'The pull to sell winners early and hold losers too long. Found in some samples, not a law.',
+    think: 'keeping the umbrella that leaks and selling the one that works.',
+    access: FREE,
+  },
+  // Chapter 25, Lesson 90 (2026-12-22)
+  {
+    id: 'if-then-rule',
+    term: 'If-then rule',
+    peek: 'One line written before: if this visible thing happens, I do this one thing. It needs a trigger you can see and a single action.',
+    think: 'buckling the seat belt before the drive.',
+    access: FREE,
+  },
+  // Chapter 26, Lesson 91 (2026-12-22)
+  {
+    id: 'paper-trading',
+    term: 'Paper trading',
+    peek: 'Practising with simulated money at real market prices. In this app you start with 10,000 USDT and the prices follow Bybit’s live feed, but nothing real moves.',
+    think: 'practising a speech in an empty room: the words are the same, the room is not.',
+    access: FREE,
+  },
+  // Chapter 26, Lesson 92 (2026-12-22)
+  {
+    id: 'readiness-check',
+    term: 'Readiness check',
+    peek: 'A short written list of tests you set for yourself, such as enough trades, a plan kept and a bad stretch survived, with a date to review it. It helps you decide. No one can confirm it for you, and not yet is a fine answer.',
+    think: 'a pilot’s list before take-off, written on a calm day.',
+    access: FREE,
+  },
+  // Chapter 26, Lesson 93 (2026-12-22)
+  {
+    id: 'risk-capital',
+    term: 'Risk capital',
+    peek: 'Money whose loss would not touch your rent, food, bills or debts, or keep you awake. No amount is right for everyone.',
+    think: 'a hobby envelope: when it is empty the hobby pauses and the rent is still paid.',
+    access: FREE,
+  },
+  {
+    id: 'size-step',
+    term: 'Size step',
+    peek: 'A written step for when your size may grow, changed only at a review, never after a win or to win a loss back.',
+    think: 'a ladder with set rungs, not a jump.',
+    access: FREE,
+  },
+  // Chapter 26, Lesson 94 (2026-12-22)
+  {
+    id: 'two-step-login',
+    term: 'Two-step login',
+    peek: 'A second proof after your password, such as a code from an app or a device. A stolen password alone then does not open the account.',
+    think: 'a second lock on the same door.',
+    access: FREE,
+  },
+  {
+    id: 'micro-test',
+    term: 'Micro-test',
+    peek: 'A very small order made only to watch how a place behaves: the fee line, the fill, and how a stop waits and cancels. This course does not ask for one.',
+    think: 'a test drive on a tiny budget.',
     access: FREE,
   },
 ];
