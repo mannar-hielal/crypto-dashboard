@@ -50,6 +50,12 @@ describe('safeReturnPath() — 🔐 no open redirect after sign-in', () => {
     expect(safeReturnPath('/dashboard/usdt/BTCUSDT')).toBe('/dashboard/usdt/BTCUSDT');
   });
 
+  it('accepts the profile and leaderboard pages (the reminder e-mail’s link)', () => {
+    expect(safeReturnPath('/profile')).toBe('/profile');
+    expect(safeReturnPath('/leaderboard')).toBe('/leaderboard');
+    expect(safeReturnPath('/profile/x')).toBeNull();
+  });
+
   it('accepts the Crypto path entry, and only that exact path', () => {
     expect(safeReturnPath('/path')).toBe('/path');
     expect(safeReturnPath('/path/x')).toBeNull();

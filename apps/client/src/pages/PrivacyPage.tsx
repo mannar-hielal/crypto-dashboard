@@ -13,7 +13,7 @@ export function PrivacyPage() {
         description="Privacy policy for cryptopapertrade.com. Learn how we collect, use, and protect your data (nDSG and GDPR compliant)."
         path="/privacy"
       />
-      <LegalLayout title="Privacy Policy" lastUpdated="November 28, 2026" version="1.8">
+      <LegalLayout title="Privacy Policy" lastUpdated="December 23, 2026" version="1.9">
         <section>
           <h2>1. Data Controller</h2>
           <p>
@@ -98,6 +98,40 @@ export function PrivacyPage() {
                 </td>
               </tr>
               <tr>
+                <td>Profile settings</td>
+                <td>
+                  Your picture, your daily goal, whether you appear on the leaderboard and, if you
+                  turn it on, the daily reminder e-mail
+                </td>
+                <td>
+                  On your account: the number of the picture you chose (you cannot upload a photo),
+                  the goal in minutes, the leaderboard switch and, while the reminder is on, the
+                  hour you chose, your device&apos;s time zone (for example Europe/Zurich) and the
+                  date of the last reminder. Deleted with your account.
+                </td>
+              </tr>
+              <tr>
+                <td>Learning time</td>
+                <td>
+                  Showing your minutes and daily goal, keeping your streak, and paying XP only for
+                  lessons that took real time
+                </td>
+                <td>
+                  For each day: the number of seconds a lesson or checkpoint was open and in use,
+                  and the time of the last report. No screen content or typing. Deleted with your
+                  account.
+                </td>
+              </tr>
+              <tr>
+                <td>XP and leagues</td>
+                <td>Rewarding learning and running the weekly leaderboard</td>
+                <td>
+                  Each XP award (what it was for, how much and when) and, for each week, your
+                  league, group and XP. Deleted with your account. XP is never based on trading or
+                  profit.
+                </td>
+              </tr>
+              <tr>
                 <td>Activity days</td>
                 <td>
                   Counting, in aggregate, how often people come back, so we can improve the service
@@ -168,6 +202,15 @@ export function PrivacyPage() {
               </tr>
             </tbody>
           </table>
+
+          <h3>What other learners see</h3>
+          <p>
+            Every account with a verified e-mail address is on the weekly leaderboard unless you
+            turn it off. The other learners in your group (up to 30) see your{' '}
+            <strong>initials</strong> (the first two characters of your username), your picture,
+            your XP for the week and your place. They never see your username or e-mail address. You
+            can leave at any time with the switch in your profile.
+          </p>
         </section>
 
         <section>
@@ -180,7 +223,10 @@ export function PrivacyPage() {
             <li>Social media profiles or third-party login data</li>
             <li>Device fingerprints or persistent tracking identifiers</li>
             <li>Advertising or marketing cookies</li>
-            <li>Location data beyond what your IP address may suggest</li>
+            <li>
+              Location data beyond what your IP address may suggest, or a time zone while the daily
+              reminder is on
+            </li>
           </ul>
         </section>
 
@@ -201,6 +247,16 @@ export function PrivacyPage() {
               prevention, platform stability, and counting in aggregate how often people return and
               where they stop in the guided tours (activity days and learning events). You may
               object to this (Section 11).
+            </li>
+            <li>
+              <strong>Legitimate interest (Art. 6(1)(f) GDPR)</strong>: learning time, XP, streaks,
+              badges and the weekly leaderboard, to help you keep learning. You may leave the
+              leaderboard in your profile and object to this (Section 11).
+            </li>
+            <li>
+              <strong>Consent (Art. 6(1)(a) GDPR)</strong>: the optional daily reminder e-mail. It
+              is off until you turn it on in your profile, and you can turn it off there at any
+              time.
             </li>
             <li>
               <strong>Legitimate interest (Art. 6(1)(f) GDPR)</strong>: reading and answering a bug
@@ -236,14 +292,15 @@ export function PrivacyPage() {
             <li>
               To send transactional emails: password reset and newsletter confirmation/verification
               (no marketing emails) and, only if you opt in, one e-mail when a pending order of
-              yours fills while you are away.
+              yours fills while you are away, or a daily learning reminder (at most one a day).
             </li>
             <li>To detect and prevent abuse, fraud, or unauthorised access.</li>
             <li>
               To show you your own habit badges and learning streak, counted from your own orders,
-              journal notes and tour progress (nothing extra is stored for them). So that your days
+              journal notes, learning progress, learning time and daily reviews. So that your days
               are your own, your device&apos;s time zone (for example Europe/Zurich) is sent with
-              that request; it is used for that count only, and neither stored nor logged.
+              those requests; it is used for the count, never logged, and stored only while the
+              daily reminder is on.
             </li>
             <li>
               To count, in aggregate, how many people come back to the service, so we can see
@@ -335,6 +392,10 @@ export function PrivacyPage() {
                 <li>
                   <code>cd-paper-col-prefs</code> — your column visibility preferences in the
                   trading tables.
+                </li>
+                <li>
+                  <code>cd-league-recap:…</code> — which week&apos;s leaderboard result you have
+                  already seen.
                 </li>
                 <li>
                   <code>cd-cookie-notice-dismissed</code> — a simple flag to remember that you have
@@ -450,8 +511,8 @@ export function PrivacyPage() {
               <tr>
                 <td>Resend</td>
                 <td>
-                  Transactional email (password reset, newsletter confirmation) and the bug reports
-                  you send us
+                  Transactional email (password reset, newsletter confirmation), the e-mails you opt
+                  into (order filled, daily reminder) and the bug reports you send us
                 </td>
                 <td>US</td>
                 <td>

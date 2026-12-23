@@ -3,7 +3,8 @@
  * screen on phones. One screen at a time — illustrated cards, the mid-lesson question, "try it on
  * the real screen" (the sheet steps aside while the lesson's tour runs), the questions, one
  * journal line, and the close with the lesson's rule and an optional rating. Questions praise the
- * honest answer and explain every answer; there are no prizes and no confetti.
+ * honest answer and explain every answer. The server pays XP for a first finish, shown with the streak
+ * (docs/PROFILE_AND_LEAGUES.md).
  *
  * A card's terms (dotted underline, owner's visual Q&A 2026-10-23) open a peek inside the sheet, a
  * one-sentence definition with no article behind it (2026-11-18); history cards show a real mini
@@ -831,6 +832,7 @@ export function LessonSheet() {
         body = (
           <StreakView
             accessToken={accessToken}
+            itemId={lesson.id}
             onContinue={() => {
               setStreakThen(null);
               go();

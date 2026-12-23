@@ -16,7 +16,7 @@ import {
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { z } from 'zod';
 import { useAuthStore } from '@/store/authStore';
-import { authApi, notificationsApi } from '@crypto-dashboard/sdk';
+import { authApi, notificationsApi, profileApi } from '@crypto-dashboard/sdk';
 import { bg, color, fontSize, gradient, radius } from '@/lib/tokens';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -293,7 +293,14 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
     }
   }
 
-  const handleExportData = () => {
+  const handleExportData = async () => {
+    // Profile, XP, league and learning time live on the server: read them for the file. A failure
+    // never stops the rest of the export; the file says the part is missing
+    const profileAndLeagues = accessToken
+      ? await profileApi
+          .exportData(accessToken)
+          .catch(() => 'Could not be loaded. Please export again.')
+      : null;
     // 🔐 Read fresh state inside the handler — the component does not subscribe
     //    to paperStore, so a TP/SL auto-close or pending-order fill while the
     //    modal is open would otherwise export a stale snapshot.
@@ -306,6 +313,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
         emailVerifiedAt: user.emailVerifiedAt,
         termsAcceptedAt: user.termsAcceptedAt,
         termsAcceptedIp: user.termsAcceptedIp,
+        avatarId: user.avatarId ?? null,
         exportDate: new Date().toISOString(),
       },
       paperTrading: {
@@ -321,6 +329,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
         balanceLog: paperState.balanceLog,
         journal: paperState.journal,
       },
+      profileAndLeagues,
     };
 
     const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
@@ -746,7 +755,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={handleExportData}
+                      onClick={() => void handleExportData()}
                       {...guide('settings.export')}
                       className="border-white/10 text-white/60 hover:text-white hover:border-white/20 whitespace-nowrap"
                     >

@@ -17,6 +17,8 @@ interface PathStoreState {
   checkpointId: CheckpointId | null;
   question: number;
   answers: number[];
+  /** The checkpoint this run passed for the first time: its badge is new */
+  justEarned: CheckpointId | null;
   setProgress: (progress: { skippedTours: PathTourId[]; checkpoints: CheckpointId[] }) => void;
   /** A phone can't run a tour: skip it for now, so it doesn't block the path */
   skipTour: (id: PathTourId) => void;
@@ -30,7 +32,7 @@ interface PathStoreState {
 
 type PathData = Pick<
   PathStoreState,
-  'skippedTours' | 'checkpoints' | 'loaded' | 'checkpointId' | 'question' | 'answers'
+  'skippedTours' | 'checkpoints' | 'loaded' | 'checkpointId' | 'question' | 'answers' | 'justEarned'
 >;
 
 const initial = (): PathData => ({
@@ -40,6 +42,7 @@ const initial = (): PathData => ({
   checkpointId: null,
   question: 0,
   answers: [],
+  justEarned: null,
 });
 
 export const usePathStore = create<PathStoreState>()((set, get) => ({
@@ -54,7 +57,7 @@ export const usePathStore = create<PathStoreState>()((set, get) => ({
 
   skipTour: (id) => set((s) => ({ skippedTours: { ...s.skippedTours, [id]: true } })),
 
-  startCheckpoint: (id) => set({ checkpointId: id, question: 0, answers: [] }),
+  startCheckpoint: (id) => set({ checkpointId: id, question: 0, answers: [], justEarned: null }),
 
   answer: (option) => {
     const { checkpointId, question, answers } = get();
@@ -74,11 +77,16 @@ export const usePathStore = create<PathStoreState>()((set, get) => ({
     const passed = result && checkpointScore(checkpoint, answers) >= checkpoint.pass;
     set((s) => ({
       question: question + 1,
-      ...(passed ? { checkpoints: { ...s.checkpoints, [checkpointId]: true } } : {}),
+      ...(passed
+        ? {
+            checkpoints: { ...s.checkpoints, [checkpointId]: true },
+            justEarned: s.checkpoints[checkpointId] ? null : checkpointId,
+          }
+        : {}),
     }));
   },
 
-  closeCheckpoint: () => set({ checkpointId: null, question: 0, answers: [] }),
+  closeCheckpoint: () => set({ checkpointId: null, question: 0, answers: [], justEarned: null }),
 
   reset: () => set(initial()),
 }));

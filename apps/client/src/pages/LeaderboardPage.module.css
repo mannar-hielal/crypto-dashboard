@@ -1,0 +1,143 @@
+/* The weekly leaderboard. Colours from tokens.ts via the @theme mirror in index.css */
+
+.card,
+.recap {
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  background: var(--color-bg-panel);
+}
+
+.card p,
+.recap p {
+  margin: 0;
+}
+
+.recap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-color: var(--color-brand-amber);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.league {
+  margin: 0;
+  font-size: 18px; /* fontSize.base */
+  font-weight: 700;
+}
+
+.muted,
+.card .muted {
+  color: var(--color-brand-muted);
+  font-size: 13px; /* fontSize.xs11 */
+}
+
+.link {
+  color: var(--color-brand-purple-light);
+  font-size: 14px; /* fontSize.xs */
+  font-weight: 700;
+}
+
+.button {
+  flex-shrink: 0;
+  border: 1px solid var(--color-border-hover);
+  border-radius: var(--radius-btn);
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--color-brand-white);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zone {
+  margin-top: 8px;
+  color: var(--color-brand-muted);
+  font-size: 11px; /* fontSize.xs10 */
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--color-border-card);
+  border-left: 3px solid transparent;
+  border-radius: var(--radius-card);
+  padding: 8px 12px;
+  background: var(--color-bg-panel);
+}
+
+.row[data-zone='up'] {
+  border-left-color: var(--color-brand-green);
+}
+
+.row[data-zone='down'] {
+  border-left-color: var(--color-brand-red);
+}
+
+.me {
+  border-top-color: var(--color-brand-purple);
+  border-right-color: var(--color-brand-purple);
+  border-bottom-color: var(--color-brand-purple);
+  background: var(--color-bg-surface);
+}
+
+.rank {
+  display: inline-flex;
+  width: 24px;
+  justify-content: center;
+  color: var(--color-brand-muted);
+  font-weight: 700;
+}
+
+/* Metal colours: the chapter badges' rims (badge.rim in tokens.ts) */
+.rank.gold {
+  color: #ffd96b;
+}
+
+.rank.silver {
+  color: #eef1f8;
+}
+
+.rank.bronze {
+  color: #e8a06a;
+}
+
+.who {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.you {
+  border-radius: 9999px;
+  padding: 1px 8px;
+  background: var(--color-brand-purple-dark);
+  font-size: 11px;
+}
+
+.xp {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}

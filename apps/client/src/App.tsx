@@ -77,6 +77,12 @@ const FillEmailUnsubscribePage = lazy(() =>
     default: m.FillEmailUnsubscribePage,
   }))
 );
+const ProfilePage = lazy(() =>
+  import('@/pages/ProfilePage').then((m) => ({ default: m.ProfilePage }))
+);
+const LeaderboardPage = lazy(() =>
+  import('@/pages/LeaderboardPage').then((m) => ({ default: m.LeaderboardPage }))
+);
 const AdminNewsletterPage = lazy(() =>
   import('@/pages/AdminNewsletterPage').then((m) => ({ default: m.AdminNewsletterPage }))
 );
@@ -156,6 +162,8 @@ export default function App() {
               <Route path="/dashboard/usdt/:symbol" element={<DashboardPage />} />
               <Route path="/dashboard/*" element={<DashboardRedirect />} />
               <Route path="/path" element={<OpenPathPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/leaderboard" element={<LeaderboardPage />} />
               <Route path="/admin/newsletter" element={<AdminNewsletterPage />} />
               <Route path="/admin/metrics" element={<AdminMetricsPage />} />
             </Route>

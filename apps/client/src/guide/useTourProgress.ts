@@ -19,6 +19,8 @@ import { dropDone, keepOnly, pendingDone, queueDone, type PendingDone } from '@/
 import { getCheckpoint, isCheckpointId, type CheckpointId } from '@/learn/checkpoints';
 import { usePathStore } from '@/learn/pathStore';
 import { useAuthStore } from '@/store/authStore';
+import { flushLearningTime, useLearningClock } from '@/learn/learningClock';
+import { useRewardStore } from '@/learn/rewardStore';
 import { isStartDone, useLessonStore } from './lessonStore';
 import {
   getLesson,
@@ -96,8 +98,15 @@ function saveDone(
   const key = `${account ?? ''}:${itemId}`;
   if (inFlight.has(key)) return;
   inFlight.add(key);
-  learnApi
-    .setProgress(itemId, 'completed', accessToken, step)
+  const send = () => learnApi.setProgress(itemId, 'completed', accessToken, step);
+  // The learning time goes first: the server pays XP only for time it already holds (a failed
+  // report never stops the save)
+  const reported = flushLearningTime(accessToken);
+  (reported ? reported.then(send) : send())
+    .then((res) => {
+      if (accountOf(useAuthStore.getState().accessToken) !== account) return;
+      useRewardStore.getState().paid(itemId, res?.xpAwarded);
+    })
     .catch((err: unknown) => {
       // Refused for good (REFUSED_FOR_GOOD): no retry changes it, so it's dropped. Taken back off
       // the screen only if that account is still the one signed in and the server has no finish
@@ -204,6 +213,8 @@ function sendReached(id: LessonId, screen: number, accessToken: string): void {
 
 export function useTourProgress(): void {
   const accessToken = useAuthStore((s) => s.accessToken);
+  // Time spent in lessons and checkpoints (docs/PROFILE_AND_LEAGUES.md)
+  useLearningClock(accessToken);
 
   // No account (an expired session included, which keeps the queue): the furthest screens belong to
   // the one that made them. An explicit sign-out also resets everything (learn/signedOut.ts)

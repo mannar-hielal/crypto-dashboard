@@ -3848,3 +3848,27 @@ it wants (`read-candle-clocks`: pick 1h, then 1d, hover the newest candle) is **
 4. Answer two wrong, eight right → "Checkpoint passed · 8 of 10 right", with "You know this chapter. Everything in it stays open to revisit. More chapters are on the way." (the last chapter, so no "next chapter is open" line); [checkpoint.done] → the map with the crown ticked. Reload → still ticked (version 1 saved).
 5. Signed out, the landing page's path walk → Expect chapter 27 with its checkpoint as a built stop, no locked stop, and the card ticked ("Chapter 27 · 4 of 4 done"); twenty-seven cards carry the tick check. The FAQ says "Ninety-seven lessons in twenty-seven chapters, by title:" and ends the list "Your plan, start to finish."
 6. Phone (390 px): no sideways scroll.
+
+## Profile, leagues and daily return (no Part B rows yet)
+
+**UI reproduction** — a verified account that has finished no lesson, `http://localhost:5173/dashboard`. Since
+2026-12-23. See `PROFILE_AND_LEAGUES.md` for the rules.
+
+1. [nav.user-menu] open the top bar menu (desktop and 390 px) → Expect the letter as the picture, and **Profile**
+   [nav.profile] and **Leaderboard** [nav.leaderboard] above Settings.
+2. Pass the Chapter 1 checkpoint → Expect the result with the Chapter 1 badge, "New badge" and "+30 XP". Take it
+   again → neither shows.
+3. Spend over a minute in Lesson 1 and finish it → Expect the streak screen with "+15 XP".
+4. Profile → Expect 45 XP, 1 lesson, 1 checkpoint, the Chapter 1 badge in colour and 26 locked ones, the daily goal
+   ring, and the artwork credit at the foot. Pictures 17 to 24 are locked and name Chapters 3, 6 … 24.
+5. [profile.avatar-option `av-05`] → Expect the picture marked, and on the dashboard's top bar too.
+6. [profile.goal `15`] → "of 15 min". [profile.reminder-switch] → an hour picker at 18:00; off again hides it.
+7. [profile.review] → Expect multiple-choice questions from the finished lesson (up to five); after the last,
+   "+10 XP". Run it again the same day → "You already got today’s review XP."
+8. Leaderboard → Expect the league's shield and name, the time left, your row marked "You" with a crown if first,
+   and initials only (no username anywhere).
+9. [profile.ladder-switch] off → the leaderboard says you're not on it; on → your row is back.
+10. Settings → Export My Data → the file holds `profileAndLeagues` (settings, learning time, XP, league weeks).
+
+**Manual check (M).** The daily reminder e-mail (delivery and its link to the profile); last week's result, shown
+once on the first visit after a Monday. Per release touching `Reminders.ts` or `Leagues.ts`.

@@ -4,7 +4,17 @@ import { guide } from '@/lib/guideAnchors';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router';
 import { ReportBugButton } from '@/components/report/ReportBugButton';
-import { LogOut, ChevronDown, Settings, ShieldCheck, BarChart3, Route } from 'lucide-react';
+import {
+  LogOut,
+  ChevronDown,
+  Settings,
+  ShieldCheck,
+  BarChart3,
+  Route,
+  User,
+  Trophy,
+} from 'lucide-react';
+import { Avatar } from '@/components/profile/Avatar';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuthStore } from '@/store/authStore';
 import { useAuthStatus, useIsVisitor, useSignInToTrade } from '@/hooks/useSignIn';
@@ -96,6 +106,11 @@ function VisitorPathDrawer() {
     </MapLoadBoundary>
   );
 }
+
+const MENU_PAGES = [
+  { path: '/profile', label: 'Profile', icon: User, anchor: 'nav.profile' },
+  { path: '/leaderboard', label: 'Leaderboard', icon: Trophy, anchor: 'nav.leaderboard' },
+] as const;
 
 /**
  * TopBar — App-level header (row 1)
@@ -206,15 +221,7 @@ export function TopBar({ marketing = false }: TopBarProps) {
               style={{ background: menuOpen ? bg.surface : 'transparent' }}
               {...guide('nav.user-menu')}
             >
-              <div
-                className="flex h-6 w-6 items-center justify-center rounded-full font-black text-white"
-                style={{
-                  fontSize: fontSize.xs10,
-                  background: gradient.brand,
-                }}
-              >
-                {user?.username?.charAt(0).toUpperCase() ?? '?'}
-              </div>
+              <Avatar avatarId={user.avatarId} name={user.username} />
               {/* Phones: the avatar only (the name is in the menu and the button's text) */}
               <span
                 style={{ fontSize: fontSize.xs11 }}
@@ -243,6 +250,25 @@ export function TopBar({ marketing = false }: TopBarProps) {
                     className="absolute right-0 top-full z-50 mt-1.5 w-40 overflow-hidden rounded-lg border border-white/8 shadow-2xl"
                     style={{ background: bg.panel }}
                   >
+                    {MENU_PAGES.map(({ path, label, icon: Icon, anchor }) => (
+                      <motion.button
+                        key={path}
+                        onClick={() => {
+                          setMenuOpen(false);
+                          navigate(path);
+                        }}
+                        {...guide(anchor)}
+                        whileHover={{ background: bg.surface }}
+                        className="flex w-full items-center gap-2 px-3 py-2.5 text-xs transition-colors hover:text-white"
+                        style={{
+                          color: color.muted,
+                          borderBottom: `1px solid color-mix(in srgb, ${color.white} 5%, transparent)`,
+                        }}
+                      >
+                        <Icon className="h-3.5 w-3.5" />
+                        {label}
+                      </motion.button>
+                    ))}
                     <motion.button
                       onClick={() => {
                         setMenuOpen(false);
