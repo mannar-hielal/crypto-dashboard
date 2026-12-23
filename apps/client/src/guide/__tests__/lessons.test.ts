@@ -581,14 +581,14 @@ describe('lessons', () => {
     );
     // Fact check 2026-11-17: liquidation comes before the margin runs out, and the margin is lost
     expect(caught.lines?.[0].text).toContain(
-      'the exchange closes a losing short before your margin runs out (liquidation), and that margin is lost'
+      'the exchange closes a losing short before your margin runs out. That is liquidation, and the margin is lost.'
     );
     // Going short: the borrowing analogy, by one guide, in place of the guides' exchange
     const short2 = card('Going short');
     expect(short2.analogy?.text).toMatch(/borrow.*give it back.*keep \$20/);
     // Fact check 2026-11-17: where the analogy stops matching names the margin and the funding fee
     expect(short2.analogy?.text).toMatch(
-      /Our perpetual borrows nothing: you put up USDT as margin, the contract settles the difference in USDT, and while it’s open you pay or receive a small funding fee\.$/
+      /Here nothing is borrowed\. You put up some money, called margin, and gain or lose the difference\. While it is open, you pay or receive a small funding fee\.$/
     );
     expect(cardWords(short2)).toBeLessThanOrEqual(80);
     expect(short2.practice?.tour).toBe('practice-short');
@@ -4602,7 +4602,7 @@ describe('lessons', () => {
       '87.4',
     ]);
     expect(card('Not a fence').text).toMatch(
-      /5,741 days on Bitcoin, Solana and LINK\. About 87 closes in 100 sat between.*about 95 there.*not a fence.*not a rule/
+      /5,741 days on Bitcoin, Solana and LINK\. About 87 closes in 100 sat between.*Many closes sit outside.*not a fence.*not a rule/
     );
     expect(Math.round((5017 / 5741) * 100)).toBe(87);
     expect(
@@ -4779,7 +4779,7 @@ describe('lessons', () => {
       /26 went above first and 19 below.*23 of 47 \(48\.9%\).*\(48\.5%\)/
     );
     expect(card('A close, not a poke').text).toMatch(
-      /about 2 in 3 had gone further.*About 1 in 3 had closed back inside.*about half went further.*squeezed together.*A small lean, not a rule/
+      /about 2 in 3 had gone further.*about 1 in 3 were back inside.*about half went further.*squeezed together.*a small lean, not a rule/
     );
     expect([(30 / 45) * 3, (16 / 45) * 3].map((n) => Math.round(n))).toEqual([2, 1]);
     expect(Math.round((127 / 253) * 2)).toBe(1);
@@ -5389,7 +5389,7 @@ describe('lessons', () => {
       card('Pick three: keeping your plan in charge').quiz!.tiles!.filter((t) => t.right)
     ).toHaveLength(3);
     expect(card('Match: clock to job').quiz!.pairs).toHaveLength(4);
-    expect(card('Order: a top-down read').quiz!.steps).toHaveLength(5);
+    expect(card('Order: a top-down read').quiz!.steps).toHaveLength(4);
     expect(l.moment.correct).toBe(1);
     expect(l.momentAfter).toBe(14);
     expect(l.cards[l.momentAfter!].title).toBe('Order: a top-down read');
@@ -5461,7 +5461,7 @@ describe('lessons', () => {
     expect(Math.round((36 / 93) * 100)).toBe(39);
     expect(Math.round((4807 / 5588) * 100)).toBe(86);
     expect(card('We counted: stop room').text).toMatch(
-      /125 breaks on three coins.*hit 74 times in 100 within 10 days.*Two average ranges under it: 26 in 100\. Average results were all close, from \+1\.5% to \+2\.2%\. Our own test, not a rule\./
+      /125 breaks on three coins.*hit 74 times in 100 within 10 days.*Two average ranges under it: 26 in 100\. Whichever stop, the average trade gained \+1\.5% to \+2\.2%\. Our own test, not a rule\./
     );
     // The sums on SunCoin
     expect([52 - 3, 53 - 49, 53 - 52, 53 - 51.5, 53 - 40]).toEqual([49, 4, 1, 1.5, 13]);
@@ -6587,7 +6587,7 @@ describe('lessons', () => {
       '2026-12-21T17:18:38.000Z'
     );
     expect(card('Look it up yourself').text).toMatch(
-      /Real block 981,092 carries the time stamp 21 December 2026, 17:18 UTC \(not the one drawn\)/
+      /search the payment’s ID, the long code your wallet shows for it\./
     );
     expect(Math.round((0.3 + 0.199 + 0.001) * 1e4) / 1e4).toBe(0.5);
     // Right answers: card 4 third, card 9 first, card 13 fourth, card 16 third, the Your call second; never the longest option
@@ -8329,7 +8329,7 @@ describe('lessons', () => {
       /In one lab study.*median of 2\.25, 25 students.*Later papers dispute.*Gal and Rucker, 2018; Yechiam, 2019.*a tendency many people show, not a law/
     );
     expect(card('Getting back to even').text).toMatch(
-      /only when a bet could erase the loss \(Thaler and Johnson, 1990\).*Treasury-futures floor traders.*\(Coval and Shumway, 2005\).*One group, one market/
+      /only when a bet could win back the loss \(Thaler and Johnson, 1990\).*Chicago professional traders.*\(Coval and Shumway, 2005\).*One group, one market/
     );
     // Terms: one each on their card; one analogy that says where it stops; no worried mood; no practice button (pending)
     expect(cardTermIds(card('A loss can weigh more'))).toEqual(['loss-aversion']);
@@ -9917,7 +9917,7 @@ describe('lessons', () => {
     for (const b of batches) expect(b[0] + b[1] + b[2]).toBe(25);
     expect([0, 1, 2].map((i) => batches.reduce((a, b) => a + b[i], 0))).toEqual([42, 39, 19]);
     expect(card('The same rule, four batches of 25').text).toMatch(
-      /four batches of 25\. Batch 1 hit its target 9 times and its stop 14 times\. Batch 4 hit them 9 and 7 times\. The rule never changed\. Our own test, before fees, not a rule to copy\./
+      /four batches of 25\. Batch 1 hit its target 9 times and its stop 14 times\. Batch 4 hit them 9 and 7 times\. Some trades hit neither\. The rule never changed; only the dates did\. Our own test, before fees, not a rule to copy\./
     );
     expect(built('lesson-entry-styles')).toMatch(/167 pushes above a 20-day high on three coins/);
     expect(built('lesson-early-or-proof')).toMatch(

@@ -2460,7 +2460,7 @@ const lesson01: Lesson = {
       text: 'Going **short**, on our USDT Perpetual market, is the mirror move: you win when the price falls.',
       analogy: {
         who: 'tock',
-        text: 'Think of it as borrowing. A friend lends you a $60 game, and you sell it. Next month it’s $40: buy one, give it back, keep $20. If it hits $90, you lose $30. Our perpetual borrows nothing: you put up USDT as margin, the contract settles the difference in USDT, and while it’s open you pay or receive a small funding fee.',
+        text: 'Think of it as borrowing. A friend lends you a $60 game, and you sell it. Next month it’s $40: buy one, give it back, keep $20. If it hits $90, you lose $30. Here nothing is borrowed. You put up some money, called margin, and gain or lose the difference. While it is open, you pay or receive a small funding fee.',
       },
       practice: { tour: 'practice-short', label: 'Try a short on the real chart' },
     },
@@ -2492,7 +2492,7 @@ const lesson01: Lesson = {
       lines: [
         {
           speaker: 'tock',
-          text: 'Now the catch: a price can only fall to zero, but it can rise without a ceiling. On a perpetual, the exchange closes a losing short before your margin runs out (liquidation), and that margin is lost. Shorts need a stop, always.',
+          text: 'Now the catch: a price can only fall to zero, but it can rise without a ceiling. On a perpetual, the exchange closes a losing short before your margin runs out. That is liquidation, and the margin is lost. Always decide a price where you will get out.',
         },
       ],
     },
@@ -2517,7 +2517,7 @@ const lesson01: Lesson = {
         { speaker: 'tick', text: 'So I should never sleep?' },
         {
           speaker: 'tock',
-          text: 'Please sleep. Set your plan, your stop and your target first. Fast moves can fill a stop a little worse than its price ([[slippage]]), but it still works while you sleep.',
+          text: 'Please sleep. First decide where you will get out, with a gain or a loss. Then place a “stop” order for the loss: it acts while you sleep, though a fast move can give a worse price ([[slippage]]).',
         },
       ],
     },
@@ -5089,7 +5089,8 @@ const lessonOrderBook: Lesson = {
       title: 'Which offer goes first?',
       quiz: {
         format: 'order',
-        question: 'Bob buys 12 LINK with a market order. Put the asks in the order he meets them.',
+        question:
+          'Bob buys 12 LINK with a market order: buy now, at the sellers’ asks. Put the asks in the order he meets them.',
         steps: ['15.00 for 4 LINK', '15.02 for 6 LINK', '15.05 for 10 LINK'],
         options: [],
         correct: 0,
@@ -5160,12 +5161,12 @@ const lessonOrderBook: Lesson = {
     presenter: { who: 'tock', mood: 'thinking' },
     options: [
       'Press market buy: the price on screen is what you pay',
-      'Look at the depth first, then use a smaller order or a limit price',
+      'Look at the depth first, then buy a smaller amount',
       'Wait until the spread closes, then buy it all',
     ],
     correct: 1,
     explain:
-      'A market order would walk far up a thin book and pay much more than the screen price. Checking the depth first, and splitting the order or naming your own price, keeps the cost in your hands. A tight spread does not add depth. A limit price comes in the next lesson.',
+      'A market order would walk far up a thin book and pay much more than the screen price. Checking the depth first, and buying less, keeps the cost in your hands. A tight spread does not add depth.',
   },
   checks: [],
   notePrompt:
@@ -5438,7 +5439,7 @@ const lessonSlippage: Lesson = {
       title: 'Two causes: time and size',
       art: 'twoCauses',
       presenter: { who: 'tick', mood: 'smile', pose: 'point' },
-      text: 'Two things can make the gap. Time: the price moves between the moment you look and the moment your order runs. Another trader’s swap can arrive first. Size: your order is bigger than the best price can fill, so it uses the next prices too. On a pool, your own swap’s size is price impact (Lesson 9). The quote already counts it, so there only others’ swaps can surprise you.',
+      text: 'Two things can make the gap. Time: the price moves between the moment you look and the moment your order runs. Another trader’s swap can arrive first. Size: your order is bigger than the best price can fill, so it uses the next prices too. On a pool, your own swap’s size is price impact (Lesson 9). The amount the app shows before you swap already counts it. So there, only others’ swaps can surprise you.',
     },
     {
       title: 'Which cause?',
@@ -5710,7 +5711,7 @@ const lessonHypeTrap: Lesson = {
     {
       title: 'It has happened for real',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'This is not only a story. On 30 March 2026, US prosecutors announced charges against ten people at four crypto market-making firms. They are accused of inflating token prices with fake trading, then selling at the inflated prices. Two have already pleaded guilty. An indictment is an accusation: anyone not yet convicted is presumed innocent until proven guilty in court. It is the pattern you just saw.',
+      text: 'This is not only a story. On 30 March 2026, US prosecutors accused ten people at four crypto trading firms. They are said to have pushed token prices up with fake trades, then sold. Two have pleaded guilty. Anyone not found guilty counts as innocent. It is the pattern you just saw.',
     },
     {
       title: 'Which trick is this?',
@@ -6889,7 +6890,7 @@ const lessonChainReaction: Lesson = {
       title: 'When the exchange closes you',
       art: 'marginBar',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'When the exchange’s fair price, the mark price, reaches your liquidation price, it closes the position for you. That is [[liquidation|liquidation]]. In isolated margin you lose only that position’s margin. Our practice account starts in cross margin, where your whole balance backs it.',
+      text: 'The exchange sets your liquidation price. If its fair price, the mark price, reaches that line, it closes your position. That is [[liquidation|liquidation]]. In isolated margin you lose only that position’s margin. Our practice account starts in cross margin, where your whole balance backs it.',
       analogy: {
         who: 'tock',
         text: 'Think of it as a rental deposit. When damage nearly uses it up, the landlord keeps it and ends the rental. Where it stops matching: a landlord decides; an exchange follows a price rule.',
@@ -7151,7 +7152,7 @@ const lessonStopOrders: Lesson = {
       title: 'Where to find it here',
       art: 'stopWhere',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'On Spot, a buy has an Exits section: switch on Enable stop loss and type a price. For coins you already hold, the TP/SL button (Take profit / Stop loss) in your Assets list opens a Stop loss, price field. While the stop waits, those coins are locked, and a sell of them is refused (“Not enough BTC available…”, with the coin you hold). The Stop tab is on USDT Perpetual only.',
+      text: 'On Spot, a buy has an Exits section: switch on Enable stop loss and type a price. For coins you already hold, use the TP/SL button (Take profit / Stop loss) in your Assets list, then fill in “Stop loss, price”. The Stop tab is on USDT Perpetual only.',
     },
     {
       title: 'Math: where a 5% stop sits',
@@ -7212,7 +7213,7 @@ const lessonStopOrders: Lesson = {
     {
       title: 'What our practice market does',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'When the last price reaches your stop, our practice market sells at the live bid, so the fill is usually a little below the stop. The spread from Lesson 12 is part of that gap. If the price jumps, the bid jumps too, so it can land well below.',
+      text: 'When the last price reaches your stop, our practice market sells at the live bid, so the fill is usually a little below the stop. The Lesson 12 spread is part of that. A sudden drop can fill far lower. On Spot, while a stop waits, those coins are locked: selling them shows “Not enough BTC available…” (or your coin’s name).',
     },
     {
       title: 'Why can the fill be lower?',
@@ -7364,7 +7365,7 @@ const lessonOrderPlan: Lesson = {
       title: 'Reward against risk',
       art: 'rewardRisk',
       presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
-      text: 'A plan with both exits can still be a poor trade. Compare the gap from entry to target with the gap from entry to stop: the gain you hope for against the loss you accept. That is [[reward against risk|risk-reward]]. Twice as far is “2 to 1”; closer is “1 to 2”. Sites write it both ways; here the reward comes first. A 1 to 2 plan must win more often than it loses to break even.',
+      text: 'A plan with both exits can still be poor. Compare the gap from entry to target with the gap from entry to stop: hoped gain against accepted loss. That is [[reward against risk|risk-reward]]. Twice as far is “2 to 1”; half as far is “1 to 2”. Some sites write risk first; we write reward first. A 1 to 2 plan must win more often than it loses to break even: two wins of 2.00, one loss of 4.00.',
     },
     {
       title: 'Math: 2 to 1',
@@ -7396,7 +7397,7 @@ const lessonOrderPlan: Lesson = {
         ],
         correct: 1,
         explain:
-          'The target is 2.00 away and the stop is 4.00 away, so the plan is 1 to 2: 2.00 ÷ 4.00 = 0.5. A plan like that has to win more often than it loses to break even: two times in three, before fees. A close target is not a safe one, and every plan needs its stop. A farther target (Zoe’s 2 to 1) needs fewer wins to pay, but it still loses money if the price rarely gets there.',
+          'The target is 2.00 away and the stop is 4.00 away, so the plan is 1 to 2: 2.00 ÷ 4.00 = 0.5. Two wins of 2.00 and one loss of 4.00 end at zero. So it must win two times in three just to break even, before fees. A close target is not a safe one, and every plan needs its stop. A farther target (Zoe’s 2 to 1) needs fewer wins to pay, but it still loses money if the price rarely gets there.',
       },
     },
     {
@@ -10356,7 +10357,7 @@ const lessonHammerStar: Lesson = {
       title: 'Which one is the hammer?',
       quiz: {
         question:
-          'SunCoin (made up) has fallen for five days. Three candles show open, high, low and close. Which one has the hammer shape?',
+          'SunCoin (made up) has fallen for five days. The body runs from open to close. The lower wick runs from the low up to the body. Which candle is a hammer?',
         presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
         art: 'threeCandles',
         options: [
@@ -13531,7 +13532,7 @@ const lessonTurnShapes: Lesson = {
       title: 'Two tops and a dip',
       chart: SOL_DTOP_NECKLINE_2024,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Both peaks are swing highs (Lesson 31) at about the same height: ours is within 3%. Together they make a [[double top|double-top]]. Between them price dipped to 162.39 on 20 March. A line across that low is the [[neckline|neckline]]. The Horizontal Line tool, in the left toolbar, draws it. Three peaks at one height make a triple top, same idea. Our rule: until a day closes under the neckline, this is only two peaks.',
+      text: 'Both peaks are swing highs (Lesson 31) at about the same height (ours: within 3%). Together they make a [[double top|double-top]]. Price dipped between them to 162.39 on 20 March; a line there is the [[neckline|neckline]] (Horizontal Line tool). Until a day closes under it, this is only two peaks. Three peaks at one height make a triple top. We count tops only after a clear climb, bottoms after a fall.',
     },
     {
       title: 'The close that matters',
@@ -13667,7 +13668,7 @@ const lessonTurnShapes: Lesson = {
       title: 'A real one, and a catch',
       chart: SOL_HS_2026,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Solana, 2026. Two shoulders sit beside a higher head, over a neckline at 81.40. SOL first closed under it on 1 June, by a sliver. The target, 64.41, was reached on 5 June. A catch: SOL had not climbed first. So by our rule this was not a turning point (Lesson 31). A hit does not prove a rule.',
+      text: 'Solana, 2026. Two shoulders sit beside a higher head, over a neckline at 81.40. SOL first closed under it on 1 June, by a sliver. The target, 64.41, was reached on 5 June. A catch: SOL had not climbed first. So by our rule it did not count as a top. A hit does not prove a rule.',
     },
     {
       title: 'We counted: necklines',
@@ -17515,7 +17516,7 @@ const lessonBollingerBands: Lesson = {
       title: 'Three lines round the average',
       chart: BTC_QUIET_2026,
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: '[[Bollinger Bands|bollinger-bands]] are three lines. The middle one is the 20-day average of closes (from Lesson 49). The upper line sits two usual gaps above it, the lower one two below. They are not in the app; its SMA at Length 20 is the middle line.',
+      text: '[[Bollinger Bands|bollinger-bands]] are three lines. The middle one is the 20-day average of closes. The other two, the bands, sit two usual gaps above and below. They are not in the app; its SMA at Length 20 is the middle line.',
       analogy: {
         who: 'tick',
         text: 'Think of it as a dog on a long lead. The walker is the average, the lead is how far it usually roams. Where it stops matching: this lead changes length with the swings.',
@@ -17578,7 +17579,7 @@ const lessonBollingerBands: Lesson = {
       title: 'Not a fence',
       art: 'bandsInside',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'We checked 5,741 days on Bitcoin, Solana and LINK. About 87 closes in 100 sat between the lines. A bell curve would put about 95 there. Prices trend and jump more than it allows. The lines are a usual range, not a fence. Our own test, not a rule.',
+      text: 'We checked 5,741 days on Bitcoin, Solana and LINK. About 87 closes in 100 sat between the lines. Many closes sit outside, because prices trend and jump. The lines are a usual range, not a fence. Our own test, not a rule.',
     },
     {
       title: 'A touch is not a bounce',
@@ -17663,7 +17664,7 @@ const lessonBollingerBands: Lesson = {
       {
         text: 'The three lines are the 20-day average with two usual gaps above and below; wide lines mean wide swings lately.',
       },
-      { text: 'About 87 closes in 100 sat inside, not 95, and a touch is no signal.' },
+      { text: 'About 87 closes in 100 sat inside, and a touch is no signal.' },
       { text: 'A strong move can ride a line, and the lines open with the move.' },
     ],
     highlight: {
@@ -17905,7 +17906,7 @@ const lessonSqueeze: Lesson = {
       title: 'A close, not a poke',
       art: 'countBarsPoke',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'Bands come from closes, so count a close beyond one, not a wick (Lesson 32). Take each squeeze’s first such close. Ten days on, about 2 in 3 had gone further that way. About 1 in 3 had closed back inside. For any first close beyond a band, about half went further. Coins often squeezed together. A small lean, not a rule.',
+      text: 'Count a close beyond a band, not a wick (Lesson 32). Take each squeeze’s first such close. Ten days on, about 2 in 3 had gone further; about 1 in 3 were back inside. For any first close beyond a band, about half went further. Coins often squeezed together: a small lean, not a rule. Mark floor and ceiling, write your plan, wait for a close, act only if it fits.',
     },
     {
       title: 'Real move or false alarm?',
@@ -17933,15 +17934,15 @@ const lessonSqueeze: Lesson = {
           'The bandwidth has just hit a 125-day low. Put what comes next in order, from first to last.',
         presenter: { who: 'tock', mood: 'curious', pose: 'stand' },
         steps: [
-          'Mark the nearest floor and ceiling (Lesson 37)',
-          'Write your plan, with the stop at the floor or ceiling you marked: what counts as a break, your size (Lessons 28 and 17)',
-          'Wait for a close beyond a band, not a poke (Lessons 32 and 39)',
-          'Act only if the close fits your plan',
+          'Mark the floor and ceiling (Lesson 37)',
+          'Write your plan: the break, the stop, the size',
+          'Wait for a close beyond a band',
+          'Act only if it fits the plan',
         ],
         options: [],
         correct: 0,
         explain:
-          'Floors and ceilings first, because they are where a stop could go. The plan comes next, while nothing is moving: what counts as a break (a close, Lesson 32), your stop, and the size that stop gives (Lesson 17). Then you wait for the close, and only act if it fits the plan. A squeeze has no direction in it, so the plan has to carry it.',
+          'Floors and ceilings first, because your stop goes just beyond one of them. The plan comes next, while nothing is moving: what counts as a break (a close, Lesson 32), your stop, and the size that stop gives (Lesson 17). Then you wait for the close, and only act if it fits the plan. A squeeze has no direction in it, so the plan has to carry it.',
       },
     },
     {
@@ -19354,10 +19355,10 @@ const lessonEntryTraps: Lesson = {
       title: 'Think of it as a map',
       art: 'topDownMap',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'Read the bigger clock first, then the smaller one. The daily chart shows where the levels and swings are (Lessons 31 and 37). The hourly chart then helps you place the entry. That order is [[top-down|top-down]] reading.',
+      text: 'Read the bigger clock first: the daily chart shows the levels and swings (Lessons 31 and 37). Then zoom in to the hourly chart to place the entry. That is [[top-down|top-down]] reading. Before buying, write your trigger and stop, work out your size, and wait.',
       analogy: {
         who: 'tick',
-        text: 'Think of it as a map before a street view. The map shows where the roads run; the street view shows the next turn. Where it stops matching: a map cannot tell you if the road is closed today.',
+        text: 'Think of it as a map before a street view. Where it stops matching: a map cannot tell you if the road is closed today.',
       },
     },
     {
@@ -19408,10 +19409,9 @@ const lessonEntryTraps: Lesson = {
         question: 'Put a top-down read in order, from the first step to the click.',
         presenter: { who: 'tock', mood: 'curious', pose: 'stand' },
         steps: [
-          'Open the daily chart and mark the zone and the last swing low',
-          'Find the nearest level above and the nearest below',
-          'Zoom in only to place the entry',
-          'Write the trigger and the stop, then size the coins from it',
+          'Mark the daily zone and the levels around it',
+          'Zoom in to find the entry',
+          'Write the trigger and stop, then size',
           'Act only when the trigger shows',
         ],
         options: [],
@@ -19650,7 +19650,7 @@ const lessonStopRoom: Lesson = {
       title: 'We counted: stop room',
       art: 'countBarsRoom',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'We checked 125 breaks on three coins, bought over an old high. A stop on that high was hit 74 times in 100 within 10 days. Two average ranges under it: 26 in 100. Average results were all close, from +1.5% to +2.2%. Our own test, not a rule.',
+      text: 'We checked 125 breaks on three coins, bought over an old high. A stop on that high was hit 74 times in 100 within 10 days. Two average ranges under it: 26 in 100. Whichever stop, the average trade gained +1.5% to +2.2%. Our own test, not a rule.',
     },
     {
       title: 'What can you say?',
@@ -22690,7 +22690,7 @@ const lessonPublicLedger: Lesson = {
       title: 'Look it up yourself',
       art: 'explorerPage',
       presenter: { who: 'tick', mood: 'smile', pose: 'point' },
-      text: 'From Lesson 75: you can look things up for free. A [[block explorer|block-explorer]] is a website that lets anyone search the chain: each block, each payment, each address. For Bitcoin, mempool.space is one. For Ethereum, Etherscan is one. Type the site’s address yourself, never follow a link in a post; search a payment id. Real block 981,092 carries the time stamp 21 December 2026, 17:18 UTC (not the one drawn). This app has no explorer, and you never need one.',
+      text: 'From Lesson 75: you can look things up for free. A [[block explorer|block-explorer]] is a website that lets anyone search the chain: each block, each payment, each address. For Bitcoin, mempool.space is one. For Ethereum, Etherscan is one. Type the site’s address yourself, never follow a link in a post; search the payment’s ID, the long code your wallet shows for it. This app has no explorer, and you never need one.',
     },
     {
       title: 'What it cannot say',
@@ -25440,7 +25440,7 @@ const lessonAfterLoss: Lesson = {
     {
       title: 'Getting back to even',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'After a loss, some people take more risk to get back to even. In lab choices this showed only when a bet could erase the loss (Thaler and Johnson, 1990). Among Chicago Treasury-futures floor traders, those down in the morning took more risk in the afternoon (Coval and Shumway, 2005). One group, one market: not everyone, not every time. Call it the break-even wish. It is the wish, before any trade is placed.',
+      text: 'After a loss, some people take more risk to get back to even. In lab choices this showed only when a bet could win back the loss (Thaler and Johnson, 1990). In one study of Chicago professional traders, those down in the morning took more risk in the afternoon (Coval and Shumway, 2005). One group, one market: not everyone, not every time. Call it the break-even wish. The wish comes first; the trade comes after.',
     },
     {
       title: 'Revenge trading',
@@ -27866,7 +27866,7 @@ const lessonFirstRun: Lesson = {
       title: 'The same rule, four batches of 25',
       art: 'fourRuns',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'We cut one rule’s trades on three coins into four batches of 25. Batch 1 hit its target 9 times and its stop 14 times. Batch 4 hit them 9 and 7 times. The rule never changed. Our own test, before fees, not a rule to copy.',
+      text: 'We cut one rule’s trades on three coins into four batches of 25. Batch 1 hit its target 9 times and its stop 14 times. Batch 4 hit them 9 and 7 times. Some trades hit neither. The rule never changed; only the dates did. Our own test, before fees, not a rule to copy.',
     },
     {
       title: 'What 25 can and cannot show',

@@ -9973,3 +9973,11 @@ walls of figures. Owner: simplify all number-heavy cards, no pilot.
 - Every old and new pair was checked by a second reader; figures that a Why or a later lesson cites were
   kept or put back. Lesson tests now assert the new wording.
 - **Left as they are:** the pictures and some Whys and checkpoint explanations still give exact counts.
+
+### 2026-12-23 — Words and results explained before they are used
+
+The second repeated problem from the learning review: 21 findings in 18 lessons; 20 fixed (Lesson 95’s page card is full). Fixed with wording
+only (no card added, removed or moved, so no progress reset): plain words at first use (market order,
+liquidation price, break even, bands), steps shown before an order quiz asks for them, and unused
+detail removed. Lesson 59's order quiz no longer puts the stop on the floor or ceiling, and Lesson
+64's order quiz has four steps.
