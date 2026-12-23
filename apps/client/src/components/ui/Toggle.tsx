@@ -32,8 +32,8 @@ export function Toggle({ checked, onChange, label, anchor }: ToggleProps) {
       <span
         className="absolute top-0.5 h-3 w-3 rounded-full bg-white transition-transform"
         style={{
-          right: '2px',
-          transform: checked ? 'translateX(-12px)' : 'translateX(0px)',
+          left: '2px',
+          transform: checked ? 'translateX(12px)' : 'translateX(0px)',
         }}
       />
     </button>
