@@ -166,18 +166,25 @@ const ROLLOVER_TIMEOUT_MS = 10 * 60_000;
 
 /** One rollover at a time in this process (the database guards the other machines) */
 const rolling = new Map<number, Promise<void>>();
+/** Weeks this process has seen caught up. Empty after a restart, so a cut-off catch-up runs again */
+const caughtUp = new Set<number>();
 
 export async function rollOverWeek(prisma: Prisma, weekStart: Date): Promise<void> {
   const key = weekStart.getTime();
   const running = rolling.get(key);
   if (running) return running;
   const run = (async () => {
-    if (await prisma.leagueWeek.findUnique({ where: { weekStart } })) return;
-    await prisma.$transaction((tx) => enrolEveryone(tx, weekStart), {
-      maxWait: 10_000,
-      timeout: ROLLOVER_TIMEOUT_MS,
-    });
+    const started = await prisma.leagueWeek.findUnique({ where: { weekStart } });
+    if (started && caughtUp.has(key)) return;
+    if (!started) {
+      await prisma.$transaction((tx) => enrolEveryone(tx, weekStart), {
+        maxWait: 10_000,
+        timeout: ROLLOVER_TIMEOUT_MS,
+      });
+    }
+    // Idempotent: repeated until it has run through once, whoever started the week
     await catchUp(prisma, weekStart);
+    caughtUp.add(key);
   })().finally(() => rolling.delete(key));
   rolling.set(key, run);
   return run;

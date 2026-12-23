@@ -154,6 +154,20 @@ describe('profile and leagues (Postgres)', () => {
     expect(row?.xp).toBe(10);
   });
 
+  it('runs the XP catch-up again when the process that started the week never finished it', async () => {
+    const userId = await verified();
+    const at = new Date('2027-02-01T10:00:00Z');
+    const weekStart = weekStartOf(at);
+    // As a restart would leave it: the week started, the ladder row without the XP paid meanwhile
+    await db.leagueWeek.create({ data: { weekStart } });
+    await db.leagueMember.create({ data: { userId, weekStart, league: 0, groupNo: 0 } });
+    await db.xpEvent.create({
+      data: { userId, key: 'review:2027-02-01', amount: 10, createdAt: at },
+    });
+    await rollOverWeek(prisma, weekStart);
+    expect((await db.leagueMember.findFirst({ where: { userId } }))?.xp).toBe(10);
+  });
+
   it('keeps the clock cap across midnight UTC', async () => {
     const userId = await verified();
     await recordTime(prisma, userId, 60, new Date('2026-12-23T23:59:59Z'));
