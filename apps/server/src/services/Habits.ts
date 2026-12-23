@@ -114,7 +114,7 @@ function lruSet<V>(cache: Map<string, V>, key: string, value: V, cap: number): v
 }
 
 /** A zone's name as the known list has it, or null: UTC for anything else */
-function knownZone(zone: string): string | null {
+export function knownZone(zone: string): string | null {
   if (KNOWN_ZONES.has(zone)) return zone;
   const seen = lruGet(ZONE_SPELLINGS, zone);
   if (seen !== undefined) return seen;
@@ -189,6 +189,40 @@ export function streakEndingAt(days: ReadonlySet<number>, today: number): number
   return n;
 }
 
+/** Freezes a streak can hold, and the active days in a row that earn one */
+export const MAX_FREEZES = 2;
+export const DAYS_PER_FREEZE = 7;
+
+/**
+ * The streak and the freezes held, worked out from the learning days (nothing is stored): every 7
+ * active days in a row earn a freeze (at most 2); a missed day uses one and keeps the streak.
+ * Today counts as missed only once it is over. The streak counts active days only
+ */
+export function streakWithFreezes(
+  days: ReadonlySet<number>,
+  today: number
+): { streakDays: number; streakFreezes: number } {
+  let streakDays = 0;
+  let streakFreezes = 0;
+  let inARow = 0;
+  let first = today;
+  for (const d of days) first = Math.min(first, d);
+  for (let day = first; day <= today; day += 1) {
+    if (days.has(day)) {
+      streakDays += 1;
+      inARow += 1;
+      if (inARow % DAYS_PER_FREEZE === 0) {
+        streakFreezes = Math.min(MAX_FREEZES, streakFreezes + 1);
+      }
+    } else if (day < today) {
+      inARow = 0;
+      if (streakDays > 0 && streakFreezes > 0) streakFreezes -= 1;
+      else streakDays = 0;
+    }
+  }
+  return { streakDays, streakFreezes };
+}
+
 /** This week's learning days, Monday first (the learner's days, as the streak counts them) */
 export function weekDays(days: ReadonlySet<number>, today: number): boolean[] {
   // Day 0 (1 Jan 1970) was a Thursday, so (d + 3) % 7 is 0 on a Monday (day 4, 5 Jan 1970) and
@@ -223,9 +257,80 @@ export function computeHabits(input: HabitInput, now: Date, zone = 'UTC'): Habit
   return {
     badges,
     learningDays: learningDays.size,
-    streakDays: streakEndingAt(learningDays, today),
+    streakDays: streakWithFreezes(learningDays, today).streakDays,
     thisWeek: weekDays(learningDays, today),
   };
+}
+
+/**
+ * The moments besides journal notes that make a day a learning day. The rule (2026-11-17): any
+ * learning event but a rating (a new rating deletes the earlier one of that lesson, and its day with
+ * it): starts, finishes and closes (a few a run, each stored every time, so a run carried on past
+ * midnight still marks its second day when it ends) and steps (each stored once ever, the days a new
+ * screen was reached). Also time learned and a daily review (2026-12-23). One read each: with
+ * today's cap (MAX_LEARN_EVENTS_PER_USER, 500) it takes all the events (review round 37)
+ */
+async function studyTimes(prisma: Prisma, userId: string): Promise<Date[]> {
+  const [events, time, reviews] = await Promise.all([
+    prisma.learningEvent.findMany({
+      where: { userId, name: { not: 'lesson_rated' } },
+      orderBy: { at: 'desc' }, // the most recent days, should the cap ever pass the read's bound
+      take: MAX_ROWS,
+      select: { at: true },
+    }),
+    prisma.learningTime.findMany({
+      where: { userId, seconds: { gt: 0 } },
+      orderBy: { day: 'desc' },
+      take: MAX_ROWS,
+      select: { lastAt: true },
+    }),
+    prisma.xpEvent.findMany({
+      where: { userId, key: { startsWith: 'review:' } },
+      orderBy: { createdAt: 'desc' },
+      take: MAX_ROWS,
+      select: { createdAt: true },
+    }),
+  ]);
+  return [
+    ...events.map((e) => e.at),
+    ...time.map((t) => t.lastAt),
+    ...reviews.map((r) => r.createdAt),
+  ];
+}
+
+const noteTimesOf = async (prisma: Prisma, userId: string): Promise<Date[]> => {
+  const notes = await prisma.journalEntry.findMany({
+    where: { userId, isUserNote: true },
+    orderBy: { createdAt: 'desc' }, // the most recent days, should the cap ever pass the bound
+    take: MAX_ROWS,
+    select: { createdAt: true },
+  });
+  return notes.map((n) => n.createdAt);
+};
+
+/** Every learning day of the account, as the learner's own days */
+async function learningDaysOf(prisma: Prisma, userId: string, zone: string): Promise<Set<number>> {
+  const [notes, study] = await Promise.all([
+    noteTimesOf(prisma, userId),
+    studyTimes(prisma, userId),
+  ]);
+  return new Set([...notes, ...study].map(dayCounter(zone)));
+}
+
+export async function loadStreak(prisma: Prisma, userId: string, now: Date, zone = 'UTC') {
+  const days = await learningDaysOf(prisma, userId, zone);
+  return streakWithFreezes(days, dayCounter(zone)(now));
+}
+
+/** Whether anything was learned on the learner's current day */
+export async function learnedSince(
+  prisma: Prisma,
+  userId: string,
+  now: Date,
+  zone: string | null
+): Promise<boolean> {
+  const days = await learningDaysOf(prisma, userId, zone ?? 'UTC');
+  return days.has(dayCounter(zone ?? 'UTC')(now));
 }
 
 export async function loadHabits(
@@ -238,42 +343,27 @@ export async function loadHabits(
     prisma.learningProgress.count({
       where: { userId, status: 'completed', itemId: { in: [...ids] } },
     });
-  const [stopLossOrders, notes, events, toursCompleted, badgeToursCompleted] = await Promise.all([
-    prisma.order.count({
-      where: {
-        userId,
-        createType: null,
-        orderType: { in: [...USER_ORDER_TYPES] },
-        stopLoss: { not: null },
-      },
-    }),
-    prisma.journalEntry.findMany({
-      where: { userId, isUserNote: true },
-      orderBy: { createdAt: 'desc' }, // the most recent days, should the cap ever pass the bound
-      take: MAX_ROWS,
-      select: { createdAt: true },
-    }),
-    // The rule (2026-11-17): a learning day is one with any learning event on it but a rating (a new
-    // rating deletes the earlier one of that lesson, and its day with it): starts, finishes and
-    // closes (a few a run, each stored every time, so a run carried on past midnight still marks
-    // its second day when it ends) and steps (each stored once ever, the days a new screen was
-    // reached). One read: with today's cap (MAX_LEARN_EVENTS_PER_USER, 500) it takes them all (review
-    // round 37: the two reads it replaced read the same rows)
-    prisma.learningEvent.findMany({
-      where: { userId, name: { not: 'lesson_rated' } },
-      orderBy: { at: 'desc' }, // the most recent days, should the cap ever pass the read's bound
-      take: MAX_ROWS,
-      select: { at: true },
-    }),
-    finishedAmong(LEARN_TOUR_IDS),
-    finishedAmong(ALL_TOURS_BADGE_IDS),
-  ]);
+  const [stopLossOrders, noteTimes, tourTimes, toursCompleted, badgeToursCompleted] =
+    await Promise.all([
+      prisma.order.count({
+        where: {
+          userId,
+          createType: null,
+          orderType: { in: [...USER_ORDER_TYPES] },
+          stopLoss: { not: null },
+        },
+      }),
+      noteTimesOf(prisma, userId),
+      studyTimes(prisma, userId),
+      finishedAmong(LEARN_TOUR_IDS),
+      finishedAmong(ALL_TOURS_BADGE_IDS),
+    ]);
 
   return computeHabits(
     {
       stopLossOrders,
-      noteTimes: notes.map((n) => n.createdAt),
-      tourTimes: events.map((e) => e.at),
+      noteTimes,
+      tourTimes,
       toursCompleted,
       badgeToursCompleted,
     },

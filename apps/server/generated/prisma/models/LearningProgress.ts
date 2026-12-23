@@ -409,14 +409,6 @@ export type LearningProgressUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.LearningProgressScalarWhereInput | Prisma.LearningProgressScalarWhereInput[]
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type LearningProgressCreateWithoutUserInput = {
   itemId: string
   status: string

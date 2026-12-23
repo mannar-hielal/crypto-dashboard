@@ -4,6 +4,8 @@ export interface User {
   id: string;
   email: string;
   username: string;
+  /** The chosen avatar; null or absent shows the letter */
+  avatarId?: string | null;
   emailVerifiedAt?: string | null;
   deletionRequestedAt?: string | null;
   termsAcceptedAt?: string | null;
@@ -1046,4 +1048,142 @@ export interface SetLeverageRequest {
 
 export interface JournalNoteRequest {
   text: string;
+}
+
+// ─── Profile, leagues and daily-return features ──────────────────────────────
+// The server holds its own copies of these lists (checked by `profileRules.test.ts`)
+
+export const AVATAR_IDS = [
+  'av-01',
+  'av-02',
+  'av-03',
+  'av-04',
+  'av-05',
+  'av-06',
+  'av-07',
+  'av-08',
+  'av-09',
+  'av-10',
+  'av-11',
+  'av-12',
+  'av-13',
+  'av-14',
+  'av-15',
+  'av-16',
+  'av-17',
+  'av-18',
+  'av-19',
+  'av-20',
+  'av-21',
+  'av-22',
+  'av-23',
+  'av-24',
+] as const;
+export type AvatarId = (typeof AVATAR_IDS)[number];
+
+/** The avatars that open with a checkpoint; every other one is open from the start */
+export const AVATAR_UNLOCKS: Partial<Record<AvatarId, LearnItemId>> = {
+  'av-17': 'checkpoint-ch3',
+  'av-18': 'checkpoint-ch6',
+  'av-19': 'checkpoint-ch9',
+  'av-20': 'checkpoint-ch12',
+  'av-21': 'checkpoint-ch15',
+  'av-22': 'checkpoint-ch18',
+  'av-23': 'checkpoint-ch21',
+  'av-24': 'checkpoint-ch24',
+};
+
+export const DAILY_GOAL_MINUTES = [5, 10, 15] as const;
+export type DailyGoalMinutes = (typeof DAILY_GOAL_MINUTES)[number];
+
+/** XP the server pays, once per lesson, checkpoint and review day */
+export const XP_REWARDS = { lesson: 15, checkpoint: 30, review: 10 } as const;
+
+/** The five leagues, lowest first: `league` is the index */
+export const LEAGUE_NAMES = ['Seedling', 'Sprout', 'Sapling', 'Oak', 'Summit'] as const;
+export type League = 0 | 1 | 2 | 3 | 4;
+
+export interface ProfileResponse {
+  avatarId: AvatarId | null;
+  dailyGoalMinutes: DailyGoalMinutes;
+  ladderVisible: boolean;
+  /** 0..23 in the learner's time zone; null = no reminder */
+  reminderHour: number | null;
+  totalSeconds: number;
+  /** The UTC day's */
+  todaySeconds: number;
+  totalXp: number;
+  weekXp: number;
+  league: League;
+  lessonsCompleted: number;
+  /** Item ids, such as `checkpoint-ch3`: the badges earned and the avatars opened */
+  passedCheckpoints: LearnItemId[];
+  streakDays: number;
+  streakFreezes: number;
+  /** The share of learners with fewer finished lessons; null until 50 learners have one */
+  percentile: number | null;
+}
+
+export interface UpdateProfileRequest {
+  avatarId?: AvatarId | null;
+  dailyGoalMinutes?: DailyGoalMinutes;
+  ladderVisible?: boolean;
+  reminderHour?: number | null;
+}
+
+export interface LearningTimeResponse {
+  todaySeconds: number;
+  totalSeconds: number;
+}
+
+export interface ReviewResponse {
+  /** XP this call paid: 10, or 0 (already paid today, or no finished lesson yet) */
+  awarded: number;
+}
+
+export interface LeaderboardRow {
+  rank: number;
+  initials: string;
+  avatarId: AvatarId | null;
+  xp: number;
+  me: boolean;
+}
+
+export interface LeaderboardResponse {
+  league: League;
+  /** ISO 8601: next Monday 00:00 UTC */
+  endsAt: string;
+  /** false: the learner left the ladder (`rows` is empty) */
+  visible: boolean;
+  /** Empty too while the account isn't eligible (e-mail not verified, deletion pending) */
+  rows: LeaderboardRow[];
+  lastWeek: {
+    /** YYYY-MM-DD */
+    weekStart: string;
+    rank: number;
+    /** The league played in that week */
+    league: League;
+    outcome: 'up' | 'stay' | 'down';
+  } | null;
+}
+
+/** What the profile feature stores about the account (for Export My Data) */
+export interface ProfileExport {
+  settings: {
+    avatarId: string | null;
+    dailyGoalMinutes: number;
+    ladderVisible: boolean;
+    reminderHour: number | null;
+    timeZone: string | null;
+    lastReminderOn: string | null;
+  };
+  learningTime: { day: string; seconds: number; lastAt: string }[];
+  xp: { key: string; amount: number; createdAt: string }[];
+  leagueWeeks: {
+    weekStart: string;
+    league: number;
+    groupNo: number;
+    xp: number;
+    xpAt: string | null;
+  }[];
 }
