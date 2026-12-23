@@ -261,7 +261,7 @@ describe('LessonSheet', () => {
     renderSheet();
     expect(nextBtn()!.disabled).toBe(true);
 
-    fireEvent.click(option(1)); // "It went down": right in hindsight, not the praised answer
+    fireEvent.click(option(1)); // "The price would go down": a guess, not the praised answer
     expect(sheet()!.textContent).toContain('Not quite.');
     // Right or not, then why: the choice isn't repeated (owner 2026-11-13)
     expect(sheet()!.textContent).not.toContain('You picked');

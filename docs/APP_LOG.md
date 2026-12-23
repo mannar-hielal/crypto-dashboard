@@ -9958,3 +9958,49 @@ no right-answer position over three (0 x2, 1 x3, 2 x2, 3 x3). Text from note 191
 - **Percent:** the map's percent moves down by a point for everyone who had finished what was there (the checkpoint is a new counted stop).
 - **Rollback:** the web app alone may be rolled back. The API alone may not: an older API refuses the new checkpoint's pass (400), which the app keeps on the
   device and sends again once the API is back.
+
+### 2026-12-23 — Number-heavy lesson cards made simpler
+
+The first repeated problem from the learning review of all 97 lessons: cards that report our tests were
+walls of figures. Owner: simplify all number-heavy cards, no pilot.
+
+- **Layout for a test card:** at most two results, said as "about 4 in 10"; say it when chance did as
+  well; one line for the size of the test and "Our own test, not a rule."; no comparisons with other
+  lessons and no side details.
+- **Example and chart cards** keep only the figures the story, a sum, a quiz or a later lesson needs.
+- Text only, in `lessons.ts`: no card added, removed or moved, so no `stepBase` change and no progress
+  reset. Sum cards, quizzes, Whys and recaps are as before.
+- Every old and new pair was checked by a second reader; figures that a Why or a later lesson cites were
+  kept or put back. Lesson tests now assert the new wording.
+- **Left as they are:** the pictures and some Whys and checkpoint explanations still give exact counts.
+
+### 2026-12-23 — Words and results explained before they are used
+
+The second repeated problem from the learning review: 21 findings in 18 lessons; 20 fixed (Lesson 95’s page card is full). Fixed with wording
+only (no card added, removed or moved, so no progress reset): plain words at first use (market order,
+liquidation price, break even, bands), steps shown before an order quiz asks for them, and unused
+detail removed. Lesson 59's order quiz no longer puts the stop on the floor or ceiling, and Lesson
+64's order quiz has four steps.
+
+### 2026-12-23 — The learning review's show-stoppers fixed
+
+- **Lesson 3:** "Your call" now asks what could be known on the day, so a true answer about the
+  price is no longer marked wrong.
+- **Lesson 20:** says cross margin, the practice default, can lose the whole USDT balance.
+- **Lesson 44:** the flip price and the stop are two prices; the stop sits a little beyond.
+- **Lesson 62:** the two-piece sum now shows where 20 coins comes from. A changed sum, fact checked.
+- Lesson 59's was fixed with the previous entry. No card added or moved, so no progress reset.
+
+### 2026-12-23 — The rest of the learning review, fixed in place
+
+A text pass over all 97 lessons on the review's remaining findings (owner: finish the issues, then one
+PR).
+
+- Quizzes and "Your call": wrong options are now real beginner mistakes, about as long as the right
+  one. Order, count and the right answer's place are unchanged.
+- Shorter sentences, one word for one thing, and lost caveats or unclear wording fixed.
+- Every change was checked against the original by a second reader; 88 problems found there were
+  fixed. Lesson tests assert the new wording.
+- No card, quiz or step was added, removed or moved, so no progress is reset.
+- **Left open:** findings that need cards moved or added, new pictures or app support. Listed in the
+  git-ignored notes (361).
