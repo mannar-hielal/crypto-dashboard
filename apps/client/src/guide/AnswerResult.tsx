@@ -6,6 +6,7 @@
  * lesson goes on only once the answer is right.
  */
 
+import { useEffect, useRef } from 'react';
 import { guide } from '@/lib/guideAnchors';
 import { RichText } from '@/learn/RichText';
 import styles from './QuizBoard.module.css';
@@ -29,9 +30,14 @@ export function AnswerResult({
    */
   revealed?: boolean;
 }) {
+  const result = useRef<HTMLParagraphElement>(null);
+  // The answer can appear under the fold, behind the sheet's pinned footer: bring it into view
+  useEffect(() => {
+    result.current?.scrollIntoView?.({ block: 'nearest' });
+  }, []);
   return (
     <>
-      <p className={className} role="status">
+      <p ref={result} className={className} role="status">
         <strong>
           {revealed ? 'That’s three tries. Here’s the answer. ' : right ? 'Right. ' : 'Not quite. '}
         </strong>

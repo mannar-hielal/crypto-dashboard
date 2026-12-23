@@ -139,6 +139,9 @@ export type LessonArtId =
   | 'candleAnatomy'
   | 'swings'
   | 'checkCoin'
+  | 'twoStudies'
+  | 'spreadCoins'
+  | 'twoFees'
   // Pictures that tell most of their card (owner 2026-11-17), each with its `ART_LABELS` line
   /** Lesson 1, Up or down: a price that climbs, one that slides, one that drifts sideways */
   | 'threePaths'
@@ -811,6 +814,9 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
   candleAnatomy: null,
   swings: null,
   checkCoin: null,
+  twoStudies: 'Two ways to study a coin: its price chart, or the project behind it.',
+  spreadCoins: null,
+  twoFees: 'Two fees: a trading fee for an order, and a network fee for a send.',
   threePaths:
     'Three price paths: one climbs, where betting up wins; one slides, where betting down wins; one drifts sideways.',
   buySell: 'Buy: you pay money and get a coin. Sell: you hand over the coin and get money.',
@@ -3338,7 +3344,7 @@ const lesson04: Lesson = {
     },
     {
       title: 'Two ways to study',
-      art: 'checkCoin',
+      art: 'twoStudies',
       presenter: { who: 'tock', mood: 'curious', pose: 'point' },
       text: 'Traders mostly use technical analysis (many also read the news): studying charts and indicators. Investors lean on fundamental analysis: what a project is for, who builds it, and how the coin works behind the scenes.',
     },
@@ -3364,7 +3370,7 @@ const lesson04: Lesson = {
     },
     {
       title: 'How investors pick',
-      art: 'checkCoin',
+      art: 'spreadCoins',
       presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
       text: 'Investors often spread their money across several coins, for example Bitcoin and Ether (Ethereum’s coin), so one bad coin doesn’t sink everything. It helps, but it isn’t a shield: crypto coins often move together, so in a big crash many fall at once.',
     },
@@ -4368,7 +4374,7 @@ const lessonFees: Lesson = {
     },
     {
       title: 'Two different fees',
-      art: 'sendFee',
+      art: 'twoFees',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
       text: 'Here, practice orders pay a trading fee, shown as Commission in Order History. A real exchange charges it for matching your order; here it is simulated. A network fee is different: it is paid when crypto moves between wallets on a blockchain, and no practice trade has one.',
     },
@@ -17048,7 +17054,6 @@ const lessonMomentumRsi: Lesson = {
         question:
           'A coin’s RSI reads 78 for a sixth day, and its price is still rising. What is the fairest reading?',
         presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
-        art: 'rsiMarks',
         options: [
           'Sell now: a price that stays over 70 must soon fall',
           'Buy more: six days over 70 shows the rise will go on',

@@ -63,6 +63,13 @@
   stroke-width: 1;
 }
 
+/* A box inside a drawing that holds words: dark, so white and amber text read on it */
+.plate {
+  fill: var(--color-bg-navy); /* bg.navy */
+  stroke: rgba(202, 197, 212, 0.3); /* color.muted at 30 % */
+  stroke-width: 1;
+}
+
 .chipText {
   fill: currentColor;
   font-size: 12px;

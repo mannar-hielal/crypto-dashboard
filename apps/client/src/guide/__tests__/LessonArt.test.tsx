@@ -15,6 +15,9 @@ const ARTS: LessonArtId[] = [
   'candleAnatomy',
   'swings',
   'checkCoin',
+  'twoStudies',
+  'spreadCoins',
+  'twoFees',
   'threePaths',
   'buySell',
   'closeToKeep',
@@ -569,6 +572,8 @@ const ARTS: LessonArtId[] = [
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
 const TELLING: LessonArtId[] = [
+  'twoStudies',
+  'twoFees',
   'staircase',
   'deepThin',
   'threePaths',
@@ -2809,7 +2814,7 @@ describe('LessonArt', () => {
     );
     expect(chips).toHaveLength(12);
     expect(
-      render(<LessonArt id="loopFour" />).container.querySelectorAll('rect[class*="body"]')
+      render(<LessonArt id="loopFour" />).container.querySelectorAll('rect[class*="plate"]')
     ).toHaveLength(4);
     // 12 + 15 + 10 = 37; 10 + 20 + 8 = 38; 37 ÷ 38 = 0.97; 45 ÷ 50 = 0.90; (30 + 20) ÷ (30 + 2) = 1.56; the bars keep their scale
     expect([12 + 15 + 10, 10 + 20 + 8, Math.round((37 / 38) * 100) / 100]).toEqual([37, 38, 0.97]);

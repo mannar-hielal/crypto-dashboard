@@ -822,9 +822,11 @@ export function LessonSheet() {
       heading = 'Try it on the real screen';
       body = (
         <>
-          <p className={styles.text}>{lesson.tryIntro}</p>
-          {!desktop && !lessonTourPhone && (
-            <p className={styles.hint}>
+          {desktop || lessonTourPhone ? (
+            <p className={styles.text}>{lesson.tryIntro}</p>
+          ) : (
+            // No instructions for what this screen can't do
+            <p className={styles.text}>
               This part needs a larger screen (a laptop or tablet). You can skip it for now and come
               back to it from the learning path.
             </p>
@@ -940,6 +942,12 @@ export function LessonSheet() {
               className={`${styles.primary} ${styles.nextButton}`}
               disabled={isQuestion && !answeredRight}
               data-ready={ready}
+              data-board={
+                question?.format === 'order' ||
+                question?.format === 'match' ||
+                question?.format === 'pick' ||
+                question?.format === 'draw'
+              }
               aria-hidden={ready ? undefined : true}
               tabIndex={ready ? undefined : -1}
               onClick={() => {

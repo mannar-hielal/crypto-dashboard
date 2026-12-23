@@ -534,6 +534,71 @@ function Swings() {
 }
 
 /** "Check before you trust": a made-up coin under the magnifier, three checks beside it */
+/** The two ways to study a coin: its price chart, or the project behind it */
+function TwoStudies() {
+  return (
+    <>
+      <rect x="94" y="28" width="104" height="104" rx="8" className={styles.panel} />
+      <ChartLine weight={DUO} x={124} y={40} size={44} className={styles.amber} />
+      <Say x={146} y={104}>
+        the chart
+      </Say>
+      <Say x={146} y={120} tone="muted">
+        technical
+      </Say>
+      <rect x="208" y="28" width="104" height="104" rx="8" className={styles.panel} />
+      <MagnifyingGlass weight={DUO} x={238} y={40} size={44} className={styles.white} />
+      <Say x={260} y={104}>
+        the project
+      </Say>
+      <Say x={260} y={120} tone="muted">
+        fundamental
+      </Say>
+    </>
+  );
+}
+
+/** Money spread over several coins, which can still fall together */
+function SpreadCoins() {
+  return (
+    <>
+      {(['BTC', 'ETH', 'SOL'] as const).map((t, i) => (
+        <CoinLogo key={t} symbol={t} x={112 + i * 68} y={40} size={44} />
+      ))}
+      <Say x={202} y={114}>
+        spread across coins
+      </Say>
+      <Say x={202} y={134} tone="amber">
+        helps, but is no shield
+      </Say>
+    </>
+  );
+}
+
+/** The trading fee of an order, and the network fee of a send */
+function TwoFees() {
+  return (
+    <>
+      <rect x="94" y="28" width="104" height="104" rx="8" className={styles.panel} />
+      <Receipt weight={DUO} x={124} y={40} size={44} className={styles.white} />
+      <Say x={146} y={104}>
+        trading fee
+      </Say>
+      <Say x={146} y={120} tone="muted">
+        for an order
+      </Say>
+      <rect x="208" y="28" width="104" height="104" rx="8" className={styles.panel} />
+      <Coins weight={DUO} x={238} y={40} size={44} className={styles.amber} />
+      <Say x={260} y={104}>
+        network fee
+      </Say>
+      <Say x={260} y={120} tone="muted">
+        for a send
+      </Say>
+    </>
+  );
+}
+
 function CheckCoin() {
   const rows = ['Who runs it?', 'Can you sell it?', 'What is promised?'];
   return (
@@ -1894,9 +1959,9 @@ function WaitingLine() {
     <>
       {line.map(({ x, label }) => (
         <g key={x}>
-          <rect x={x} y={52} width="38" height="34" rx="5" className={styles.panel} />
+          <rect x={x} y={52} width="38" height="44" rx="5" className={styles.panel} />
           <Package weight={DUO} x={x + 7} y={54} size={24} className={styles.white} />
-          <text x={x + 19} y={82} textAnchor="middle" className={`${styles.small} ${styles.amber}`}>
+          <text x={x + 19} y={91} textAnchor="middle" className={`${styles.small} ${styles.amber}`}>
             {label}
           </text>
         </g>
@@ -1961,10 +2026,10 @@ function FeeSpike() {
       <text x="130" y="132" textAnchor="middle" className={`${styles.small} ${styles.white}`}>
         early April ≈ $4
       </text>
-      <text x="268" y="84" textAnchor="middle" className={`${styles.small} ${styles.white}`}>
+      <text x="274" y="104" textAnchor="middle" className={`${styles.small} ${styles.white}`}>
         21 Apr ≈ $35
       </text>
-      <text x="238" y="150" textAnchor="middle" className={`${styles.small} ${styles.muted}`}>
+      <text x="190" y="150" textAnchor="middle" className={`${styles.small} ${styles.muted}`}>
         drawn from reported averages, not to scale
       </text>
     </>
@@ -1999,15 +2064,18 @@ function ChainsCompare() {
 function SimpleComplex() {
   return (
     <>
-      <rect x="94" y="28" width="92" height="86" rx="8" className={styles.panel} />
+      <rect x="94" y="28" width="96" height="100" rx="8" className={styles.panel} />
       <Package weight={DUO} x={118} y={38} size={44} className={styles.white} />
       <text x="140" y="94" textAnchor="middle" className={`${styles.chipText} ${styles.white}`}>
         a plain send
       </text>
       <text x="140" y="108" textAnchor="middle" className={`${styles.small} ${styles.up}`}>
-        less work, lower fee
+        less work,
       </text>
-      <rect x="198" y="28" width="116" height="86" rx="8" className={styles.panel} />
+      <text x="140" y="121" textAnchor="middle" className={`${styles.small} ${styles.up}`}>
+        lower fee
+      </text>
+      <rect x="198" y="28" width="116" height="100" rx="8" className={styles.panel} />
       <Swap weight={DUO} x={206} y={40} size={32} className={styles.white} />
       <Gear weight={DUO} x={242} y={40} size={32} className={styles.white} />
       <Package weight={DUO} x={278} y={40} size={32} className={styles.white} />
@@ -2015,7 +2083,10 @@ function SimpleComplex() {
         a swap
       </text>
       <text x="256" y="108" textAnchor="middle" className={`${styles.small} ${styles.amber}`}>
-        more work, higher fee
+        more work,
+      </text>
+      <text x="256" y="121" textAnchor="middle" className={`${styles.small} ${styles.amber}`}>
+        higher fee
       </text>
     </>
   );
@@ -3909,7 +3980,7 @@ function HypeSurge() {
       <Say x={104} y={142} tone="white">
         1.00
       </Say>
-      <Say x={262} y={22} tone="white">
+      <Say x={292} y={50} tone="white">
         10.00
       </Say>
       <Say x={176} y={150} tone="amber">
@@ -4414,9 +4485,9 @@ function TwoCharts() {
 function FakeHeadline() {
   return (
     <>
-      <rect x="92" y="24" width="208" height="92" rx="10" className={styles.panel} />
+      <rect x="92" y="24" width="222" height="92" rx="10" className={styles.panel} />
       <User weight={DUO} x={102} y={32} size={26} className={styles.white} />
-      <Say x={186} y={46} tone="muted">
+      <Say x={132} y={49} tone="muted" anchor="start">
         a post from an “official” account
       </Say>
       <g className={styles.muted}>
@@ -16594,26 +16665,12 @@ function OwnRatio() {
       <Say x={206} y={20} tone="muted">
         Made up
       </Say>
-      <rect
-        x="156"
-        y="34"
-        width="100"
-        height="24"
-        rx="12"
-        className={`${styles.body} ${styles.muted}`}
-      />
+      <rect x="156" y="34" width="100" height="24" rx="12" className={styles.plate} />
       <Say x={206} y={50} tone="white">
         Sold 45.00
       </Say>
       <line x1="146" x2="266" y1="72" y2="72" className={`${styles.stroke} ${styles.muted}`} />
-      <rect
-        x="156"
-        y="86"
-        width="100"
-        height="24"
-        rx="12"
-        className={`${styles.body} ${styles.muted}`}
-      />
+      <rect x="156" y="86" width="100" height="24" rx="12" className={styles.plate} />
       <Say x={206} y={102} tone="white">
         Paid 50.00
       </Say>
@@ -16783,10 +16840,10 @@ function TvlBars() {
 // (21.00, 14.50, 18.00, 12.00, 25.50, 16.00, 19.50, 13.00, 20.50). Green and red mark only a win and a loss, with words beside them.
 
 const PeekWhyJournal = peek([
-  { Icon: Notebook, line1: 'A record', line2: 'beats memory' },
-  { Icon: Receipt, line1: 'What the app', line2: 'already holds' },
-  { Icon: ArrowsClockwise, line1: 'Read it back,', line2: 'change one' },
-  { Icon: ChartPieSlice, line1: 'Twelve is', line2: 'a small sample' },
+  { Icon: Notebook, line1: 'Record or', line2: 'memory' },
+  { Icon: Receipt, line1: 'What you', line2: 'have' },
+  { Icon: ArrowsClockwise, line1: 'Change', line2: 'one thing' },
+  { Icon: ChartPieSlice, line1: 'Small', line2: 'sample' },
 ]);
 
 /** Twelve results as chips: wins above a line (the tall one is +96.00), losses below it, drawn to one scale */
@@ -16838,28 +16895,14 @@ function MemoryScale() {
       <line x1="206" x2="206" y1="38" y2="116" className={`${styles.stroke} ${styles.muted}`} />
       <line x1="170" x2="242" y1="116" y2="116" className={`${styles.stroke} ${styles.muted}`} />
       <line x1="136" x2="276" y1="52" y2="64" className={`${styles.stroke} ${styles.amber}`} />
-      <rect
-        x="116"
-        y="56"
-        width="76"
-        height="30"
-        rx="8"
-        className={`${styles.body} ${styles.muted}`}
-      />
+      <rect x="116" y="56" width="76" height="30" rx="8" className={styles.plate} />
       <Say x={154} y={70} tone="white">
         feeling
       </Say>
       <Say x={154} y={82} tone="white">
         “I’m up”
       </Say>
-      <rect
-        x="226"
-        y="68"
-        width="76"
-        height="30"
-        rx="8"
-        className={`${styles.body} ${styles.muted}`}
-      />
+      <rect x="226" y="68" width="76" height="30" rx="8" className={styles.plate} />
       <Say x={264} y={82} tone="white">
         list
       </Say>
@@ -16918,14 +16961,7 @@ function JournalMap() {
       <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
       {rows.map(([name, holds], i) => (
         <g key={name}>
-          <rect
-            x="108"
-            y={16 + i * 46}
-            width="196"
-            height="38"
-            rx="8"
-            className={`${styles.body} ${styles.muted}`}
-          />
+          <rect x="108" y={16 + i * 46} width="196" height="38" rx="8" className={styles.plate} />
           <Say x={118} y={32 + i * 46} tone="amber" anchor="start">
             {name}
           </Say>
@@ -16951,14 +16987,7 @@ function LoopFour() {
       <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
       {nodes.map(([cx, cy, label]) => (
         <g key={label}>
-          <rect
-            x={cx - 46}
-            y={cy - 14}
-            width="92"
-            height="28"
-            rx="14"
-            className={`${styles.body} ${styles.muted}`}
-          />
+          <rect x={cx - 46} y={cy - 14} width="92" height="28" rx="14" className={styles.plate} />
           <Say x={cx} y={cy + 4} tone="white">
             {label}
           </Say>
@@ -17029,25 +17058,11 @@ function EntryCard() {
   return (
     <>
       <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
-      <rect
-        x="104"
-        y="12"
-        width="204"
-        height="24"
-        rx="6"
-        className={`${styles.body} ${styles.muted}`}
-      />
+      <rect x="104" y="12" width="204" height="24" rx="6" className={styles.plate} />
       <Say x={112} y={28} anchor="start">
         A · Bought SunCoin, lost 15.61.
       </Say>
-      <rect
-        x="104"
-        y="42"
-        width="204"
-        height="108"
-        rx="6"
-        className={`${styles.body} ${styles.muted}`}
-      />
+      <rect x="104" y="42" width="204" height="108" rx="6" className={styles.plate} />
       {rows.map((row, i) => (
         <Say key={row} x={112} y={56 + i * 13} anchor="start" tone={i === 0 ? 'amber' : 'white'}>
           {row}
@@ -17073,14 +17088,7 @@ function AppVsYou() {
       <line x1="206" x2="206" y1="36" y2="144" className={`${styles.stroke} ${styles.muted}`} />
       {app.map((t, i) => (
         <g key={t}>
-          <rect
-            x="106"
-            y={40 + i * 36}
-            width="96"
-            height="28"
-            rx="8"
-            className={`${styles.body} ${styles.muted}`}
-          />
+          <rect x="106" y={40 + i * 36} width="96" height="28" rx="8" className={styles.plate} />
           <Say x={154} y={58 + i * 36}>
             {t}
           </Say>
@@ -17088,14 +17096,7 @@ function AppVsYou() {
       ))}
       {you.map((t, i) => (
         <g key={t}>
-          <rect
-            x="212"
-            y={40 + i * 36}
-            width="96"
-            height="28"
-            rx="8"
-            className={`${styles.body} ${styles.muted}`}
-          />
+          <rect x="212" y={40 + i * 36} width="96" height="28" rx="8" className={styles.plate} />
           <Say x={260} y={58 + i * 36}>
             {t}
           </Say>
@@ -17122,14 +17123,7 @@ function PlanCheck() {
       </Say>
       {rows.map(([label, yes], i) => (
         <g key={label}>
-          <rect
-            x="112"
-            y={32 + i * 24}
-            width="188"
-            height="20"
-            rx="6"
-            className={`${styles.body} ${styles.muted}`}
-          />
+          <rect x="112" y={32 + i * 24} width="188" height="20" rx="6" className={styles.plate} />
           <Say x={122} y={46 + i * 24} anchor="start">
             {label}
           </Say>
@@ -17155,14 +17149,7 @@ function TagStrip() {
       <Say x={206} y={24} tone="muted">
         one line, made up
       </Say>
-      <rect
-        x="106"
-        y="40"
-        width="200"
-        height="28"
-        rx="6"
-        className={`${styles.body} ${styles.muted}`}
-      />
+      <rect x="106" y="40" width="200" height="28" rx="6" className={styles.plate} />
       <Say x={114} y={58} anchor="start">
         Bought over 8.15, calm
       </Say>
@@ -17190,14 +17177,7 @@ function HalfJournal() {
         const written = i % 2 === 0;
         return written ? (
           <g key={i}>
-            <rect
-              x="112"
-              y={14 + i * 20}
-              width="188"
-              height="16"
-              rx="5"
-              className={`${styles.body} ${styles.muted}`}
-            />
+            <rect x="112" y={14 + i * 20} width="188" height="16" rx="5" className={styles.plate} />
             <Say x={122} y={26 + i * 20} anchor="start">
               a win, written down
             </Say>
@@ -20681,9 +20661,9 @@ function FourRuns() {
 /** Three strips of 25 made-up trades with a stretch of five losses, and the exact chance of one: 12.8%, 31.2%, 56.9% */
 function LossRun() {
   const strips = [
-    { trades: 'WWLWWWLLLLLWWLWWLWWWLWWLW', label: 'about 60% wins', share: '12.8%' },
-    { trades: 'WLWWLWLLLLLWLWLWWLWLWWLWW', label: 'about 50%', share: '31.2%' },
-    { trades: 'LWLLWLLLLLWLWLLWWLWLLWLWW', label: 'about 40%', share: '56.9%' },
+    { trades: 'WWLWWWLLLLLWWLWWLWWWLWWLW', label: '60% wins', share: '12.8%' },
+    { trades: 'WLWWLWLLLLLWLWLWWLWLWWLWW', label: '50% wins', share: '31.2%' },
+    { trades: 'LWLLWLLLLLWLWLLWWLWLLWLWW', label: '40% wins', share: '56.9%' },
   ];
   return (
     <>
@@ -20722,6 +20702,9 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   candleAnatomy: CandleAnatomy,
   swings: Swings,
   checkCoin: CheckCoin,
+  twoStudies: TwoStudies,
+  spreadCoins: SpreadCoins,
+  twoFees: TwoFees,
   threePaths: ThreePaths,
   buySell: BuySellSwap,
   closeToKeep: CloseToKeep,
