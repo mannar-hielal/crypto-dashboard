@@ -1,13 +1,13 @@
 ---
 name: lesson-review
-description: "Use to audit a written guided lesson on cryptopapertrade.com, or to sweep all lessons in path order, for how well it teaches a beginner. Five checks: (1) concept breakdown, (2) sequence of delivery, (3) engagement, (4) language and terms, (5) a blind beginner simulation that captures the learner's feedback. Report only: it never edits lessons.ts. Fixes go through lesson-authoring after the owner picks them. Trigger words: review a lesson, audit lessons, sweep the lessons, lesson quality, is this lesson clear, concept breakdown, sequence check, prerequisites, engagement check, where do learners quit, jargon check, reading level, term explained, simulate a beginner, learner test, beginner walkthrough, where do learners get lost."
+description: "Use to audit a written guided lesson on cryptopapertrade.com, or to sweep all lessons in path order, for how well it teaches a beginner. Six checks: (1) concept breakdown, (2) sequence of delivery, (3) engagement, (4) language and terms, (5) a blind beginner simulation that captures the learner's feedback, (6) a senior UX and user-journey review of the screens as seen, with new ideas for engagement, attractiveness and visual teaching. Report only: it never edits lessons.ts. Fixes go through lesson-authoring after the owner picks them. Trigger words: review a lesson, audit lessons, sweep the lessons, lesson quality, is this lesson clear, concept breakdown, sequence check, prerequisites, engagement check, where do learners quit, jargon check, reading level, term explained, simulate a beginner, learner test, beginner walkthrough, where do learners get lost, UX review, user journey, make lessons attractive, visual storytelling, engagement ideas."
 ---
 
 # Lesson review — cryptopapertrade.com
 
 How to judge a lesson that is already written: does a true beginner understand it, in the right
 order, and stay with it. `lesson-authoring` says how to write a lesson; this skill reads one and
-reports. Owner 2026-12-19: the five checks below.
+reports. Owner 2026-12-19: checks 1 to 5 below; owner 2026-12-23: check 6.
 
 ## Ground rules
 
@@ -38,7 +38,7 @@ reports. Owner 2026-12-19: the five checks below.
 - Earlier lessons' recaps (what the learner already knows), the concepts (`learn/concepts.ts`) and
   the Blog's `posts.ts` for term consistency.
 
-## The five checks
+## The six checks
 
 ### 1. Concept breakdown
 
@@ -146,12 +146,36 @@ Run it **last, in a separate subagent** (Agent tool, `general-purpose`) that has
    step); if the owner can share it, put it beside the simulation, and suggest 3–5 real beginners
    reading a lesson aloud.
 
+### 6. UX and user journey
+
+Act as a **senior UX designer and user-journey expert**. Checks 1 to 5 read the text; this one judges
+what the learner **sees**, so it needs screenshots of every screen at phone size (never judge from
+`lessons.ts` alone), taken from the local app and laid out as one contact sheet per lesson. Run it in
+its own subagent when sweeping.
+
+- **Check:** does each screen have one clear focal point; can the point be got from the picture
+  before the text; is there a wall of text, a picture that only decorates, the same picture or layout
+  again and again; contrast, text size, tap targets, scrolling needed to reach the answer or button.
+- **Journey:** the way in (map to first card), the rhythm through the lesson, the peak, the ending
+  (summary, close, what pulls the learner to the next one), the way back to the path. Name the moment
+  a learner would leave.
+- **Improve:** a concrete change per problem, with the cheapest form first.
+- **Invent:** at least three out-of-the-box ideas for engagement, attractiveness and visual teaching,
+  each with what the learner sees, which lessons it serves, rough effort (small, medium, large),
+  whether it moves screens, and the risk. Prefer ideas that work across many lessons.
+- **Limits:** no dark patterns (fake urgency, shame, paid streak repair), nothing that rewards trading
+  more or promises profit, reduced motion respected, `design.md` tokens. An idea is a proposal: any
+  visual change still needs the visual Q&A before it is built.
+
+Output: a table per chapter, screen | what the learner sees | problem | fix | priority | effort, then
+the ideas ranked by value for effort, and what already works.
+
 ## Report
 
 One file in `guided-learning-topics/notes/` (git-ignored):
 
 1. **Verdict:** 3–5 lines per lesson: what works, the main problems.
-2. **Findings table:** # | check (1–5) | card | what the beginner experiences (short quote) | fix |
+2. **Findings table:** # | check (1–6) | card | what the beginner experiences (short quote) | fix |
    priority | moves screens (yes or no).
    - **P0:** the learner gets a wrong idea or gets stuck. **P1:** likely friction or drop-off.
      **P2:** polish.
