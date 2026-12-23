@@ -265,6 +265,263 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'checkpoint', id: 'checkpoint-ch12', access: FREE },
     ],
   },
+  {
+    // Chapter 13 (outline notes 168, 2026-12-21): our own title, purple (the tones cycle after chapter 12's amber).
+    // Built lesson by lesson; its checkpoint closes it (2026-12-21)
+    id: 'ch13',
+    number: 13,
+    title: 'Chart patterns',
+    tone: 'purple',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-turn-shapes', access: FREE },
+      { kind: 'lesson', id: 'lesson-pause-shapes', access: FREE },
+      { kind: 'lesson', id: 'lesson-triangles', access: FREE },
+      { kind: 'lesson', id: 'lesson-pattern-fails', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch13', access: FREE },
+    ],
+  },
+  {
+    // Chapter 14 (outline notes 169, 2026-12-22): our own title, green again (the tones cycle after chapter 13's
+    // purple). Built lesson by lesson, one PR each; its checkpoint closes it (2026-12-22)
+    id: 'ch14',
+    number: 14,
+    title: 'Indicators in plain words',
+    tone: 'green',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-indicators', access: FREE },
+      { kind: 'lesson', id: 'lesson-early-late', access: FREE },
+      { kind: 'lesson', id: 'lesson-price-volume', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch14', access: FREE },
+    ],
+  },
+  {
+    // Chapter 15 (outline notes 194, 2026-12-22): our own title, amber (the tones cycle green, amber, purple).
+    // Built lesson by lesson, one PR each; its checkpoint closes it (2026-12-22)
+    id: 'ch15',
+    number: 15,
+    title: 'Fibonacci levels',
+    tone: 'amber',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-fib-retracement', access: FREE },
+      { kind: 'lesson', id: 'lesson-fib-lineup', access: FREE },
+      { kind: 'lesson', id: 'lesson-fib-targets', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch15', access: FREE },
+    ],
+  },
+  {
+    // Chapter 16 (outline notes 195, 2026-12-22): our own title, purple (the tones cycle green, amber, purple).
+    // Built lesson by lesson, one PR each; its checkpoint closes it (2026-12-22)
+    id: 'ch16',
+    number: 16,
+    title: 'How fast is price moving?',
+    tone: 'purple',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-momentum-rsi', access: FREE },
+      { kind: 'lesson', id: 'lesson-macd', access: FREE },
+      { kind: 'lesson', id: 'lesson-speed-together', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch16', access: FREE },
+    ],
+  },
+  {
+    // Chapter 17 (outline notes 214, 2026-12-22): our own title, green (the tones cycle green, amber, purple).
+    // Built lesson by lesson, one PR each; its checkpoint closes it (2026-12-22)
+    id: 'ch17',
+    number: 17,
+    title: 'How wide are the swings?',
+    tone: 'green',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-bollinger-bands', access: FREE },
+      { kind: 'lesson', id: 'lesson-squeeze', access: FREE },
+      { kind: 'lesson', id: 'lesson-atr', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch17', access: FREE },
+    ],
+  },
+  {
+    // Chapter 18 (outline notes 215, 2026-12-22): our own title, amber (the tones cycle green, amber, purple).
+    id: 'ch18',
+    number: 18,
+    title: 'Choosing your entry',
+    tone: 'amber',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-entry-styles', access: FREE },
+      { kind: 'lesson', id: 'lesson-early-or-proof', access: FREE },
+      { kind: 'lesson', id: 'lesson-style-to-order', access: FREE },
+      { kind: 'lesson', id: 'lesson-entry-traps', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch18', access: FREE },
+    ],
+    soon: [],
+  },
+  {
+    // Chapter 19 (outline notes 236, 2026-12-22): our own title, purple (the tones cycle green, amber, purple). Built
+    // lesson by lesson, one PR each; Lessons 65 to 67 and the checkpoint close it
+    id: 'ch19',
+    number: 19,
+    title: 'Choosing your exit',
+    tone: 'purple',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-stop-room', access: FREE },
+      { kind: 'lesson', id: 'lesson-exit-plan', access: FREE },
+      { kind: 'lesson', id: 'lesson-trailing-stop', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch19', access: FREE },
+    ],
+    soon: [],
+  },
+  {
+    // Chapter 20 (outline notes 237, 2026-12-22): our own title, green (the tones cycle green, amber, purple).
+    // Built lesson by lesson, one PR each; Lessons 68 to 71 and the checkpoint close it
+    id: 'ch20',
+    number: 20,
+    title: 'When clues agree',
+    tone: 'green',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-divergence', access: FREE },
+      { kind: 'lesson', id: 'lesson-divergence-places', access: FREE },
+      { kind: 'lesson', id: 'lesson-confluence', access: FREE },
+      { kind: 'lesson', id: 'lesson-read-setup', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch20', access: FREE },
+    ],
+    soon: [],
+  },
+  {
+    // Chapter 21 (outline notes 256, 2026-12-22): our own title, amber (the tones cycle green, amber, purple). Built
+    // lesson by lesson, one PR each; Lessons 72 to 75 and the checkpoint close it
+    id: 'ch21',
+    number: 21,
+    title: 'What sits behind the price',
+    tone: 'amber',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-behind-the-price', access: FREE },
+      { kind: 'lesson', id: 'lesson-supply-rules', access: FREE },
+      { kind: 'lesson', id: 'lesson-token-unlocks', access: FREE },
+      { kind: 'lesson', id: 'lesson-real-use', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch21', access: FREE },
+    ],
+    soon: [],
+  },
+  {
+    // Chapter 22 (outline notes 257, 2026-12-22): our own title, purple (the tones cycle green, amber, purple). Built lesson
+    // by lesson, one PR each; Lessons 76 to 78 and the checkpoint close it
+    id: 'ch22',
+    number: 22,
+    title: 'What the chain shows',
+    tone: 'purple',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-public-ledger', access: FREE },
+      { kind: 'lesson', id: 'lesson-holder-costs', access: FREE },
+      { kind: 'lesson', id: 'lesson-coin-profit', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch22', access: FREE },
+    ],
+    soon: [],
+  },
+  {
+    // Chapter 23 (outline notes 281, 2026-12-22): our own title, green (the tones cycle green, amber, purple). Built lesson by
+    // lesson, one PR each; Lessons 79 to 82 and the checkpoint close it
+    id: 'ch23',
+    number: 23,
+    title: 'Learn from your own trades',
+    tone: 'green',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-why-journal', access: FREE },
+      { kind: 'lesson', id: 'lesson-what-to-write', access: FREE },
+      { kind: 'lesson', id: 'lesson-your-numbers', access: FREE },
+      { kind: 'lesson', id: 'lesson-pattern-or-luck', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch23', access: FREE },
+    ],
+    soon: [],
+  },
+  {
+    // Chapter 24 (outline notes 282, 2026-12-22): our own title, amber (the tones cycle green, amber, purple). Built lesson by
+    // lesson, one PR each; the stops still to write show as locked "coming soon" titles
+    id: 'ch24',
+    number: 24,
+    title: 'Your rules, tested',
+    tone: 'amber',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-rule-sheet', access: FREE },
+      { kind: 'lesson', id: 'lesson-backtest', access: FREE },
+      { kind: 'lesson', id: 'lesson-hold-up', access: FREE },
+      { kind: 'lesson', id: 'lesson-forward-test', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch24', access: FREE },
+    ],
+    soon: [],
+  },
+  {
+    // Chapter 25 (outline notes 283, 2026-12-22): our own title, purple (the tones cycle green, amber, purple). Built lesson by
+    // lesson, one PR each; the stops still to write show as locked "coming soon" titles
+    id: 'ch25',
+    number: 25,
+    title: 'Your feelings and your trades',
+    tone: 'purple',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-after-a-loss', access: FREE },
+      { kind: 'lesson', id: 'lesson-too-sure-too-busy', access: FREE },
+      { kind: 'lesson', id: 'lesson-stories-we-tell', access: FREE },
+      { kind: 'lesson', id: 'lesson-steady-hands', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch25', access: FREE },
+    ],
+    soon: [],
+  },
+  {
+    // Chapter 26 (outline notes 284, 2026-12-22): our own title, green (the tones cycle green, amber, purple). Written in
+    // full on 2026-12-22: Lessons 91 to 94 and the checkpoint
+    id: 'ch26',
+    number: 26,
+    title: 'Before real money',
+    tone: 'green',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-practice-vs-real', access: FREE },
+      { kind: 'lesson', id: 'lesson-ready-check', access: FREE },
+      { kind: 'lesson', id: 'lesson-money-rules', access: FREE },
+      { kind: 'lesson', id: 'lesson-platform-check', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch26', access: FREE },
+    ],
+    soon: [],
+  },
+  {
+    // Chapter 27 (outline notes 285, 2026-12-23): our own title, amber (the tones cycle green, amber, purple). The last chapter: Lessons 95 to 97
+    // and the final challenge, written in full on 2026-12-23
+    id: 'ch27',
+    number: 27,
+    title: 'Your plan, start to finish',
+    tone: 'amber',
+    access: FREE,
+    status: 'open',
+    nodes: [
+      { kind: 'lesson', id: 'lesson-plan-page', access: FREE },
+      { kind: 'lesson', id: 'lesson-bad-day', access: FREE },
+      { kind: 'lesson', id: 'lesson-first-run', access: FREE },
+      { kind: 'checkpoint', id: 'checkpoint-ch27', access: FREE },
+    ],
+    soon: [],
+  },
 ];
 
 /**

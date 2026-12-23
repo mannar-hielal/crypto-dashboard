@@ -201,10 +201,11 @@ describe('the chapter claims on the pages', () => {
     const { CHAPTERS } = await import('@/learn/path');
     const { FEATURES_FAQ } = await import('@/lib/landingContent');
     const hasCheckpoint = CHAPTERS.map(
-      (c) => c.status === 'open' && c.nodes.some((n) => n.kind === 'checkpoint')
+      (c) =>
+        c.status === 'open' && [...c.nodes, ...(c.soon ?? [])].some((n) => n.kind === 'checkpoint')
     );
-    // Every open chapter has its checkpoint built (chapter 12 on 2026-12-21)
-    expect(hasCheckpoint).toEqual(Array(12).fill(true));
+    // Every open chapter has its checkpoint, built or still to write (chapter 27 on 2026-12-23)
+    expect(hasCheckpoint).toEqual(Array(27).fill(true));
     const answers = [...BEGINNER_FAQ, ...FEATURES_FAQ].map((q) => q.answer);
     const mentions = answers.filter((a) => /checkpoint/i.test(a));
     expect(mentions.length).toBeGreaterThan(0);
@@ -267,6 +268,59 @@ describe('the lesson and chapter facts on the pages', () => {
       'Forty-two',
       'Forty-three',
       'Forty-four',
+      'Forty-five',
+      'Forty-six',
+      'Forty-seven',
+      'Forty-eight',
+      'Forty-nine',
+      'Fifty',
+      'Fifty-one',
+      'Fifty-two',
+      'Fifty-three',
+      'Fifty-four',
+      'Fifty-five',
+      'Fifty-six',
+      'Fifty-seven',
+      'Fifty-eight',
+      'Fifty-nine',
+      'Sixty',
+      'Sixty-one',
+      'Sixty-two',
+      'Sixty-three',
+      'Sixty-four',
+      'Sixty-five',
+      'Sixty-six',
+      'Sixty-seven',
+      'Sixty-eight',
+      'Sixty-nine',
+      'Seventy',
+      'Seventy-one',
+      'Seventy-two',
+      'Seventy-three',
+      'Seventy-four',
+      'Seventy-five',
+      'Seventy-six',
+      'Seventy-seven',
+      'Seventy-eight',
+      'Seventy-nine',
+      'Eighty',
+      'Eighty-one',
+      'Eighty-two',
+      'Eighty-three',
+      'Eighty-four',
+      'Eighty-five',
+      'Eighty-six',
+      'Eighty-seven',
+      'Eighty-eight',
+      'Eighty-nine',
+      'Ninety',
+      'Ninety-one',
+      'Ninety-two',
+      'Ninety-three',
+      'Ninety-four',
+      'Ninety-five',
+      'Ninety-six',
+      'Ninety-seven',
     ];
     expect(answer).toContain(
       `${words[LESSONS.length - 1]} lessons in ${words[built - 1].toLowerCase()} chapters`

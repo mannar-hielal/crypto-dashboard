@@ -8,7 +8,7 @@
  * for the presenting guide.
  */
 
-import { useLayoutEffect, useRef, useState, type JSX } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type JSX } from 'react';
 import {
   ArrowUUpLeft,
   ArrowsClockwise,
@@ -21,6 +21,7 @@ import {
   Bus,
   Camera,
   Certificate,
+  ChartLine,
   ChartLineUp,
   ChartPieSlice,
   Clock,
@@ -35,6 +36,7 @@ import {
   DeviceMobile,
   EnvelopeSimple,
   Eye,
+  Fire,
   GameController,
   Gear,
   HandPalm,
@@ -60,8 +62,10 @@ import {
   Notebook,
   Package,
   PencilSimple,
+  PersonSimpleRun,
   PlugsConnected,
   Prohibit,
+  Question,
   Receipt,
   RoadHorizon,
   Ruler,
@@ -69,9 +73,12 @@ import {
   Stack,
   Storefront,
   Swap,
+  Gauge,
   Target,
   Ticket,
   Tray,
+  TrendDown,
+  TrendUp,
   Usb,
   User,
   UsersThree,
@@ -2060,7 +2067,7 @@ function Say({
   x: number;
   y: number;
   tone?: 'white' | 'muted' | 'amber' | 'up' | 'down';
-  anchor?: 'start' | 'middle';
+  anchor?: 'start' | 'middle' | 'end';
   children: string;
 }) {
   return (
@@ -9188,6 +9195,11340 @@ function AddedThree() {
   );
 }
 
+// ─── Lesson 45 — Tops, bottoms and shoulders (chapter 13, 2026-12-21) ───
+// Made-up drawings (SunCoin, made up) and one count drawn from the card's own numbers. White, muted and amber only:
+// green and red stay for up and down candles and for profit and loss.
+
+const PeekTurnShapes = peek([
+  { Icon: ArrowsVertical, line1: 'Double', line2: 'tops' },
+  { Icon: User, line1: 'Head and', line2: 'shoulders' },
+  { Icon: Ruler, line1: 'The', line2: 'neckline' },
+  { Icon: Target, line1: 'Measured', line2: 'target' },
+]);
+
+/**
+ * A made-up double top (tops 60.00 and 59.00, a dip to 52.00, a dotted target at 44.00) or its mirror, a double
+ * bottom (lows 44.00 and 45.00, a rally to 52.00, a target at 60.00): a dashed neckline at 52.00 and the 8.00
+ * height measured twice, from the extreme to the neckline and again past it
+ */
+function MeasuredShape({ up }: { up: boolean }) {
+  const sy = scaleTo(42, 62, 22, 124);
+  const prices = up ? [50, 44, 52, 45, 54, 60] : [54, 60, 52, 59, 50, 44];
+  const xs = [108, 140, 176, 212, 240, 252];
+  const line: readonly Point[] = prices.map((p, i) => [xs[i], sy(p)]);
+  const d = line.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+  const [first, second] = up ? [44, 45] : [60, 59];
+  const target = up ? 60 : 44;
+  const near = (sy(first) + sy(52)) / 2;
+  const far = (sy(52) + sy(target)) / 2;
+  const arrow = (from: number, to: number) => (
+    <PathArrow
+      points={[
+        [276, from],
+        [276, to],
+      ]}
+      className={styles.muted}
+    />
+  );
+  // The labels of a top sit above it, of a bottom under it
+  const tag = (y: number) => (up ? y + 14 : y - 6);
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <line
+        x1="100"
+        x2="308"
+        y1={sy(52)}
+        y2={sy(52)}
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <line
+        x1="100"
+        x2="308"
+        y1={sy(target)}
+        y2={sy(target)}
+        className={`${styles.stroke} ${styles.muted}`}
+        strokeDasharray="2 4"
+      />
+      <path d={d} className={`${styles.stroke} ${styles.white}`} />
+      <Say x={140} y={tag(sy(first))} tone="white">
+        {`${up ? 'low' : 'top'} ${first}.00`}
+      </Say>
+      <Say x={212} y={tag(sy(second))} tone="white">
+        {`${up ? 'low' : 'top'} ${second}.00`}
+      </Say>
+      <Say x={142} y={up ? sy(52) - 6 : sy(52) + 14} tone="amber">
+        neckline 52.00
+      </Say>
+      <Say x={142} y={up ? sy(target) - 6 : sy(target) + 14} tone="muted">
+        {`target ${target}.00`}
+      </Say>
+      {arrow(near, sy(first) + (up ? -1 : 1))}
+      {arrow(near, sy(52) + (up ? 1 : -1))}
+      {arrow(far, sy(52) + (up ? -1 : 1))}
+      {arrow(far, sy(target) + (up ? 1 : -1))}
+      <Say x={298} y={near + 4} tone="white">
+        8.00
+      </Say>
+      <Say x={298} y={far + 4} tone="white">
+        8.00
+      </Say>
+      <Say x={204} y={148} tone="muted">
+        SunCoin, made up
+      </Say>
+    </>
+  );
+}
+
+const MeasuredMove = () => <MeasuredShape up={false} />;
+const MeasuredMoveUp = () => <MeasuredShape up />;
+
+/** A made-up head and shoulders: shoulders 40.00 and 40.50, a head at 46.00, a flat dashed neckline at 36.00 */
+function HeadShoulders() {
+  const sy = scaleTo(33, 48, 24, 126);
+  const line: readonly Point[] = [
+    [104, sy(37.5)],
+    [136, sy(40)],
+    [162, sy(36)],
+    [196, sy(46)],
+    [232, sy(36.5)],
+    [262, sy(40.5)],
+    [296, sy(34.5)],
+  ];
+  const d = line.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <line
+        x1="100"
+        x2="308"
+        y1={sy(36)}
+        y2={sy(36)}
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <path d={d} className={`${styles.stroke} ${styles.white}`} />
+      <Say x={134} y={sy(40) - 8} tone="white">
+        left shoulder
+      </Say>
+      <Say x={196} y={sy(46) - 8} tone="white">
+        head
+      </Say>
+      <Say x={264} y={sy(40.5) - 8} tone="white">
+        right shoulder
+      </Say>
+      <Say x={198} y={sy(36) + 15} tone="amber">
+        neckline
+      </Say>
+      <Say x={204} y={148} tone="muted">
+        SunCoin, made up
+      </Say>
+    </>
+  );
+}
+
+/** Our count of necklines: reached the target 47 of 85 against random days 56%; 20 days later 41 of 85 against any day 50% */
+function CountBarsNecklines() {
+  const base = 104;
+  const k = 1.05;
+  const bars: [number, number, string, string, boolean][] = [
+    [122, 55.3, '47 of 85', 'ours', true],
+    [168, 56, '56%', 'random', false],
+    [248, 48.2, '41 of 85', 'ours', true],
+    [294, 50, '50%', 'any day', false],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        85 closes beyond a neckline
+      </Say>
+      {bars.map(([cx, pct, value, name, ours]) => (
+        <g key={cx}>
+          <rect
+            x={cx - 17}
+            y={base - pct * k}
+            width="34"
+            height={pct * k}
+            rx="2"
+            className={`${styles.body} ${ours ? styles.amber : styles.muted}`}
+          />
+          <Say x={cx} y={base - pct * k - 5} tone="white">
+            {value}
+          </Say>
+          <Say x={cx} y={base + 13} tone="white">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={145} y={base + 28} tone="muted">
+        reached the target
+      </Say>
+      <Say x={271} y={base + 28} tone="muted">
+        20 days later
+      </Say>
+      <Say x={204} y={148} tone="amber">
+        our recipe: small, overlapping
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 46 — Boxes and wedges: a pause in the move (chapter 13, 2026-12-21) ───
+// Made-up drawings (SunCoin, made up) and two counts drawn from their cards' own numbers. White, muted and amber
+// only: green and red stay for up and down candles and for profit and loss.
+
+const PeekPauseShapes = peek([
+  { Icon: Package, line1: 'The', line2: 'box' },
+  { Icon: ChartLineUp, line1: 'Rising', line2: 'wedge' },
+  { Icon: TrendDown, line1: 'Falling', line2: 'wedge' },
+  { Icon: MagnifyingGlass, line1: 'Do pauses', line2: 'go on?' },
+]);
+
+/** A price line through the points, white, in the colour of its class */
+const pricePath = (points: readonly Point[]) =>
+  points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+
+/** Two amber lines (dashed) from their end points: [x1, y1, x2, y2] each */
+function PairLines({ a, b }: { a: readonly number[]; b: readonly number[] }) {
+  return (
+    <>
+      {[a, b].map(([x1, y1, x2, y2]) => (
+        <line
+          key={`${x1}-${y1}`}
+          x1={x1}
+          y1={y1}
+          x2={x2}
+          y2={y2}
+          className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+        />
+      ))}
+    </>
+  );
+}
+
+/** A made-up box and the two wedges side by side: the fallback for the three real scenes of the lesson */
+function PauseShapes() {
+  const box: readonly Point[] = [
+    [108, 84],
+    [120, 54],
+    [134, 86],
+    [148, 56],
+    [160, 72],
+  ];
+  const rising: readonly Point[] = [
+    [178, 96],
+    [190, 68],
+    [202, 74],
+    [214, 56],
+    [224, 52],
+    [232, 48],
+  ];
+  const falling: readonly Point[] = [
+    [248, 48],
+    [258, 68],
+    [266, 62],
+    [278, 78],
+    [286, 76],
+    [298, 86],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <PairLines a={[104, 50, 164, 50]} b={[104, 90, 164, 90]} />
+      <PairLines a={[176, 64, 232, 44]} b={[176, 100, 232, 52]} />
+      <PairLines a={[246, 40, 302, 82]} b={[246, 70, 302, 92]} />
+      <path d={pricePath(box)} className={`${styles.stroke} ${styles.white}`} />
+      <path d={pricePath(rising)} className={`${styles.stroke} ${styles.white}`} />
+      <path d={pricePath(falling)} className={`${styles.stroke} ${styles.white}`} />
+      <Say x={134} y={118} tone="white">
+        box
+      </Say>
+      <Say x={204} y={118} tone="white">
+        rising
+      </Say>
+      <Say x={204} y={131} tone="white">
+        wedge
+      </Say>
+      <Say x={274} y={118} tone="white">
+        falling
+      </Say>
+      <Say x={274} y={131} tone="white">
+        wedge
+      </Say>
+      <Say x={204} y={148} tone="muted">
+        SunCoin, made up
+      </Say>
+    </>
+  );
+}
+
+/** A channel (price held between two parallel lines) and a flag (a short tilted box after a steep climb), drawn */
+function ChannelFlag() {
+  const line = (x: number) => 118 - 0.587 * (x - 104);
+  const channel: readonly Point[] = (
+    [
+      [108, 0.7],
+      [128, 0.2],
+      [144, 0.8],
+      [164, 0.25],
+      [180, 0.75],
+      [194, 0.3],
+    ] as const
+  ).map(([x, f]) => [x, line(x) - f * 26] as const);
+  const flag: readonly Point[] = [
+    [218, 126],
+    [240, 46],
+    [252, 64],
+    [258, 56],
+    [270, 72],
+    [276, 64],
+    [284, 76],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <PairLines
+        a={[104, line(104), 196, line(196)]}
+        b={[104, line(104) - 26, 196, line(196) - 26]}
+      />
+      <path d={pricePath(channel)} className={`${styles.stroke} ${styles.white}`} />
+      <PairLines a={[240, 46, 286, 64.8]} b={[240, 66, 286, 84.8]} />
+      <path d={pricePath(flag)} className={`${styles.stroke} ${styles.white}`} />
+      <Say x={150} y={134} tone="white">
+        channel
+      </Say>
+      <Say x={262} y={134} tone="white">
+        flag
+      </Say>
+      <Say x={204} y={148} tone="muted">
+        drawn, not a real chart
+      </Say>
+    </>
+  );
+}
+
+/** Our count of pauses: broke the same way as the move before, 22 of 42 against 1,802 of 3,390 for any day */
+function CountBarsPause() {
+  const base = 108;
+  const k = 1.2;
+  const bars: [number, number, string, string, string, boolean][] = [
+    [150, 52.4, '22 of 42', 'a pause', '52%', true],
+    [262, 53.2, '1,802 of 3,390', 'any day', '53%', false],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        broke the same way as the move before
+      </Say>
+      {bars.map(([cx, pct, count, name, share, ours]) => (
+        <g key={cx}>
+          <rect
+            x={cx - 20}
+            y={base - pct * k}
+            width="40"
+            height={pct * k}
+            rx="2"
+            className={`${styles.body} ${ours ? styles.amber : styles.muted}`}
+          />
+          <Say x={cx} y={base - pct * k - 5} tone="white">
+            {count}
+          </Say>
+          <Say x={cx} y={base + 13} tone="white">
+            {name}
+          </Say>
+          <Say x={cx} y={base + 26} tone="white">
+            {share}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={150} tone="amber">
+        our recipe, overlapping days
+      </Say>
+    </>
+  );
+}
+
+/** Our count of wedges: four measures, each of ours (amber) beside the random-day figure (grey) */
+function CountBarsWedges() {
+  const rows: [string, number, number][] = [
+    ['Rising wedge broke down: 17 of 22', 77.3, 65],
+    ['Falling wedge broke up: 12 of 18', 66.7, 60],
+    ['Reached the target: 23 of 40', 57.5, 63],
+    ['20 days on, textbook way: 15 of 40', 37.5, 50],
+  ];
+  const left = 100;
+  const scale = 1.3;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {rows.map(([name, ours, random], i) => {
+        const y = 30 + i * 29;
+        return (
+          <g key={name}>
+            <Say x={left} y={y} tone="white" anchor="start">
+              {name}
+            </Say>
+            <rect
+              x={left}
+              y={y + 4}
+              width={ours * scale}
+              height="6"
+              rx="2"
+              className={`${styles.body} ${styles.amber}`}
+            />
+            <Say x={left + ours * scale + 5} y={y + 11} tone="white" anchor="start">
+              {`${Math.round(ours)}%`}
+            </Say>
+            <rect
+              x={left}
+              y={y + 12}
+              width={random * scale}
+              height="6"
+              rx="2"
+              className={`${styles.body} ${styles.muted}`}
+            />
+            <Say x={left + random * scale + 5} y={y + 19} tone="muted" anchor="start">
+              {`${random}%`}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={148} tone="muted">
+        ours amber, a random day grey
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 47 — Squeezed between two lines (chapter 13, 2026-12-21) ───
+// Made-up drawings (SunCoin, made up) and one count drawn from its card's own numbers. White, muted and amber
+// only: green and red stay for up and down candles and for profit and loss.
+
+const PeekTriangles = peek([
+  { Icon: ChartLineUp, line1: 'Three', line2: 'triangles' },
+  { Icon: Ruler, line1: 'Measure', line2: 'the target' },
+  { Icon: MagnifyingGlass, line1: 'Which way?', line2: 'our count' },
+  { Icon: ListChecks, line1: 'A usable', line2: 'triangle' },
+]);
+
+/** Two solid amber lines from their end points: [x1, y1, x2, y2] each */
+function SolidPair({ a, b }: { a: readonly number[]; b: readonly number[] }) {
+  return (
+    <>
+      {[a, b].map(([x1, y1, x2, y2]) => (
+        <line
+          key={`${x1}-${y1}`}
+          x1={x1}
+          y1={y1}
+          x2={x2}
+          y2={y2}
+          className={`${styles.stroke} ${styles.amber}`}
+        />
+      ))}
+    </>
+  );
+}
+
+/** Three made-up triangles side by side, each a zig-zag held between its two lines: the fallback of the real scenes */
+function TriangleTrio() {
+  const ascending: readonly Point[] = [
+    [104, 88],
+    [114, 50],
+    [124, 78],
+    [136, 50],
+    [146, 64],
+    [158, 50],
+  ];
+  const descending: readonly Point[] = [
+    [175, 54],
+    [184, 92],
+    [194, 66],
+    [205, 91],
+    [214, 76],
+    [226, 90],
+  ];
+  const symmetrical: readonly Point[] = [
+    [246, 47],
+    [258, 91],
+    [270, 56],
+    [282, 84],
+    [292, 64],
+    [300, 76],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <SolidPair a={[102, 48, 164, 48]} b={[102, 92, 164, 52]} />
+      <SolidPair a={[173, 52, 235, 90]} b={[173, 92, 235, 92]} />
+      <SolidPair a={[244, 46, 306, 70]} b={[244, 96, 306, 74]} />
+      <path d={pricePath(ascending)} className={`${styles.stroke} ${styles.white}`} />
+      <path d={pricePath(descending)} className={`${styles.stroke} ${styles.white}`} />
+      <path d={pricePath(symmetrical)} className={`${styles.stroke} ${styles.white}`} />
+      <Say x={133} y={118} tone="white">
+        Ascending
+      </Say>
+      <Say x={204} y={118} tone="white">
+        Descending
+      </Say>
+      <Say x={275} y={118} tone="white">
+        Symmetrical
+      </Say>
+      <Say x={204} y={146} tone="muted">
+        Made up: the lines decide the name
+      </Say>
+    </>
+  );
+}
+
+/** One drawn triangle: its flat side, its sloped side and the way out, each marked with the lesson that taught it */
+function TriangleLines() {
+  const zigzag: readonly Point[] = [
+    [112, 104],
+    [124, 60],
+    [138, 98],
+    [154, 61],
+    [170, 88],
+    [188, 62],
+    [204, 76],
+    [216, 61],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <SolidPair a={[108, 60, 230, 60]} b={[108, 108, 230, 66]} />
+      <path d={pricePath(zigzag)} className={`${styles.stroke} ${styles.white}`} />
+      <PathArrow
+        points={[
+          [234, 58],
+          [274, 42],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={170} y={28} tone="white">
+        floor or ceiling
+      </Say>
+      <Say x={170} y={41} tone="muted">
+        Lessons 37 and 38
+      </Say>
+      <Say x={150} y={128} tone="white">
+        trend line
+      </Say>
+      <Say x={150} y={141} tone="muted">
+        Lesson 32
+      </Say>
+      <Say x={268} y={90} tone="white">
+        a close beyond
+      </Say>
+      <Say x={268} y={103} tone="muted">
+        Lesson 39
+      </Say>
+    </>
+  );
+}
+
+/** Our count of triangles: three measures, each of ours (amber) beside the random-day figure (grey) */
+function CountBarsTriangles() {
+  const rows: [string, number, number][] = [
+    ['Ascending went up: 8 of 19', 42.1, 46],
+    ['Descending went down: 4 of 10', 40, 49],
+    ['Target reached: 23 of 36', 63.9, 56],
+  ];
+  const left = 100;
+  const scale = 1.3;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {rows.map(([name, ours, random], i) => {
+        const y = 32 + i * 32;
+        return (
+          <g key={name}>
+            <Say x={left} y={y} tone="white" anchor="start">
+              {name}
+            </Say>
+            <rect
+              x={left}
+              y={y + 4}
+              width={ours * scale}
+              height="6"
+              rx="2"
+              className={`${styles.body} ${styles.amber}`}
+            />
+            <Say x={left + ours * scale + 5} y={y + 11} tone="white" anchor="start">
+              {`${Math.round(ours)}%`}
+            </Say>
+            <rect
+              x={left}
+              y={y + 12}
+              width={random * scale}
+              height="6"
+              rx="2"
+              className={`${styles.body} ${styles.muted}`}
+            />
+            <Say x={left + random * scale + 5} y={y + 19} tone="muted" anchor="start">
+              {`${random}%`}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={134} tone="amber">
+        our rule, three coins:
+      </Say>
+      <Say x={204} y={147} tone="amber">
+        small, overlapping samples
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 48 (chapter 13, 2026-12-21): when a shape does not play out ───
+
+const PeekPatternFails = peek([
+  { Icon: ArrowUUpLeft, line1: 'Back', line2: 'inside' },
+  { Icon: ListChecks, line1: 'Rules', line2: 'first' },
+  { Icon: ArrowsLeftRight, line1: 'With or', line2: 'against' },
+  { Icon: Stack, line1: 'One chart,', line2: 'two shapes' },
+]);
+
+/** Our count of shape breaks: 26 of 43 thin ones came back inside within five days, 39 of 122 others, 65 of 165 in all */
+function CountBarsFailed() {
+  const base = 104;
+  const k = 0.9;
+  const bars: [number, number, string, string, string][] = [
+    [156, 60.5, '26 of 43', 'under 1% beyond', 'u'],
+    [252, 32, '39 of 122', '1% or more beyond', 'm'],
+  ];
+  const all = 39.4;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        back inside within five days
+      </Say>
+      {bars.map(([cx, pct, count, name, key]) => (
+        <g key={key}>
+          <rect
+            x={cx - 22}
+            y={base - pct * k}
+            width="44"
+            height={pct * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={base + 12} tone="white">
+            {count}
+          </Say>
+          <Say x={cx} y={base + 24} tone="white">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <line
+        x1="104"
+        x2="304"
+        y1={base - all * k}
+        y2={base - all * k}
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+        strokeWidth="1.5"
+      />
+      <Say x={252} y={base - all * k - 5} tone="white">
+        All: 65 of 165 (39%)
+      </Say>
+      <Say x={204} y={141} tone="muted">
+        plain 20-day: 723 of 1,304 back across
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        ours: small, overlapping days
+      </Say>
+    </>
+  );
+}
+
+/** Our count of shape breaks by the 90 days before: with them 31 of 87 came back inside, against them 33 of 75 */
+function CountBarsShapeLean() {
+  const base = 104;
+  const k = 1.3;
+  const bars: [number, number, string, string, string][] = [
+    [156, 35.6, '31 of 87', 'with the 90 days', 'w'],
+    [252, 44, '33 of 75', 'against them', 'a'],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        back inside within five days
+      </Say>
+      {bars.map(([cx, pct, count, name, key]) => (
+        <g key={key}>
+          <rect
+            x={cx - 22}
+            y={base - pct * k}
+            width="44"
+            height={pct * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={base + 12} tone="white">
+            {count}
+          </Say>
+          <Say x={cx} y={base + 24} tone="white">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={150} tone="amber">
+        a small gap: a question, not a rule
+      </Say>
+    </>
+  );
+}
+
+/** Three clouds, the middle one with a face and a question mark over it: easy to see once you look for it */
+function CloudFaces() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {[146, 204, 262].map((cx) => (
+        <Cloud key={cx} weight={DUO} x={cx - 26} y={52} size={52} className={styles.white} />
+      ))}
+      <circle cx="198" cy="76" r="2.5" className={styles.white} />
+      <circle cx="210" cy="76" r="2.5" className={styles.white} />
+      <path d="M197 85 Q204 91 211 85" className={`${styles.stroke} ${styles.white}`} />
+      <circle cx="204" cy="34" r="9" className={styles.badge} />
+      <text x="204" y="38" textAnchor="middle" className={styles.badgeText}>
+        ?
+      </text>
+      <Say x={146} y={124} tone="muted">
+        a cloud
+      </Say>
+      <Say x={204} y={124} tone="white">
+        a face?
+      </Say>
+      <Say x={262} y={124} tone="muted">
+        a cloud
+      </Say>
+      <Say x={204} y={146} tone="amber">
+        the cloud never promised one
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 49 (chapter 14, 2026-12-22): lines worked out from the chart ───
+// Made-up shapes only (the real line is on the chart cards). Candle colours are the candle's own; the line, the
+// tags and the captions are amber, white or grey, never green or red (they are not a profit or a loss).
+
+const PeekIndicators = peek([
+  { Icon: ChartLineUp, line1: 'Lines', line2: 'from math' },
+  { Icon: Stack, line1: 'Averages', line2: 'of closes' },
+  { Icon: Ruler, line1: 'Crosses', line2: 'counted' },
+  { Icon: Prohibit, line1: 'Not a', line2: 'forecast' },
+]);
+
+/** Candles feed a small sum box, which draws one line: same candles and settings, same line for everyone */
+function FromCandles() {
+  const sy = scaleTo(94, 106, 30, 104);
+  const run: CandleShape[] = [
+    { open: 99, close: 101, high: 101.6, low: 98.6 },
+    { open: 101, close: 99.6, high: 101.4, low: 99 },
+    { open: 99.6, close: 102.4, high: 102.8, low: 99.2 },
+    { open: 102.4, close: 101.2, high: 103, low: 100.8 },
+    { open: 101.2, close: 104, high: 104.4, low: 101 },
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {run.map((c, i) => (
+        <Ohlc key={i} c={c} cx={110 + i * 17} w={10} sy={sy} />
+      ))}
+      <PathArrow
+        points={[
+          [188, 67],
+          [206, 67],
+        ]}
+        className={styles.muted}
+      />
+      <rect x="208" y="48" width="36" height="38" rx="6" className={styles.panel} />
+      <text x="226" y="73" textAnchor="middle" className={`${styles.bigNumber} ${styles.amber}`}>
+        sum
+      </text>
+      <PathArrow
+        points={[
+          [246, 67],
+          [262, 67],
+        ]}
+        className={styles.muted}
+      />
+      <path
+        d="M264 82 Q276 62 288 70 T308 50"
+        className={`${styles.stroke} ${styles.amber}`}
+        strokeWidth="3"
+      />
+      <Say x={204} y={124} tone="muted">
+        candles in, one line out
+      </Say>
+      <Say x={204} y={146} tone="amber">
+        same candles, same settings, same line
+      </Say>
+    </>
+  );
+}
+
+/** A strip of 20 closes sliding one place: the oldest leaves at the left, the newest enters at the right */
+function WindowSlide() {
+  const left = 102;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={26} tone="muted">
+        the last 20 closes
+      </Say>
+      {Array.from({ length: 20 }, (_, i) => {
+        const x = left + i * 10;
+        const tone = i === 0 ? styles.muted : i === 19 ? styles.amber : styles.white;
+        return (
+          <rect
+            key={i}
+            x={x}
+            y="40"
+            width="8"
+            height="26"
+            rx="2"
+            className={`${styles.body} ${tone}`}
+            opacity={i === 0 ? 0.45 : 1}
+          />
+        );
+      })}
+      <Say x={left + 4} y={82} tone="muted" anchor="start">
+        oldest out
+      </Say>
+      <Say x={left + 184} y={82} tone="amber">
+        newest in
+      </Say>
+      <PathArrow
+        points={[
+          [122, 96],
+          [292, 96],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={204} y={118} tone="white">
+        add the 20, divide by 20
+      </Say>
+      <Say x={204} y={146} tone="amber">
+        one place a day: the line moves
+      </Say>
+    </>
+  );
+}
+
+/** Jagged daily temperatures with one smooth curve through them: the season, not tomorrow's weather */
+function SeasonLine() {
+  const xs = Array.from({ length: 15 }, (_, i) => 108 + i * 14);
+  const smooth = (x: number) => 92 - ((x - 108) / 196) * 34 + Math.sin((x - 108) / 38) * 5;
+  const jitter = [9, -12, 6, -7, 13, -9, 8, -14, 7, -6, 12, -10, 5, -11, 9];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={26} tone="muted">
+        daily temperature
+      </Say>
+      {xs.map((x, i) => (
+        <circle
+          key={x}
+          cx={x}
+          cy={smooth(x) + jitter[i]}
+          r="3"
+          className={`${styles.body} ${styles.muted}`}
+        />
+      ))}
+      <path
+        d={xs.map((x, i) => `${i ? 'L' : 'M'}${x} ${smooth(x)}`).join(' ')}
+        className={`${styles.stroke} ${styles.amber}`}
+      />
+      <Say x={286} y={smooth(300) - 22} tone="amber">
+        season
+      </Say>
+      <Say x={204} y={146} tone="amber">
+        the season, not tomorrow’s weather
+      </Say>
+    </>
+  );
+}
+
+/** The four jobs of an indicator, in a row; this lesson's lines are the first */
+function IndicatorKinds() {
+  const jobs = [
+    { Icon: TrendUp, name: 'Trend', ask: 'which way?' },
+    { Icon: Gauge, name: 'Momentum', ask: 'how fast?' },
+    { Icon: Coins, name: 'Volume', ask: 'how many?' },
+    { Icon: ArrowsLeftRight, name: 'Volatility', ask: 'how wide?' },
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {jobs.map(({ Icon, name, ask }, i) => {
+        const cx = 124 + i * 56;
+        return (
+          <g key={name}>
+            <circle
+              cx={cx}
+              cy="58"
+              r="22"
+              className={`${styles.stroke} ${i === 0 ? styles.amber : styles.muted}`}
+              strokeWidth="1.5"
+            />
+            <Icon
+              weight={DUO}
+              x={cx - 13}
+              y={45}
+              size={26}
+              className={i === 0 ? styles.amber : styles.white}
+            />
+            <Say x={cx} y={102} tone="white">
+              {name}
+            </Say>
+            <Say x={cx} y={i % 2 ? 128 : 116} tone="muted">
+              {ask}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={147} tone="amber">
+        this lesson’s lines: trend
+      </Say>
+    </>
+  );
+}
+
+/** Our count: how often the price was higher 10 days later, after a cross up, a cross down, and on any day */
+function CountBarsCross() {
+  const base = 112;
+  const k = 1.1;
+  const bars: [number, number, string, string, boolean][] = [
+    [146, 53.8, 'Cross up', '28 of 52', true],
+    [204, 57.7, 'Cross down', '30 of 52', true],
+    [268, 51.4, 'Any day', '1,010 of 1,966', false],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        price higher 10 days later
+      </Say>
+      <line
+        x1="104"
+        x2="304"
+        y1={base - 50 * k}
+        y2={base - 50 * k}
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+        strokeWidth="1"
+      />
+      <Say x={100} y={base - 50 * k + 11} tone="white" anchor="start">
+        50%
+      </Say>
+      {bars.map(([cx, pct, name, count, ours]) => (
+        <g key={name}>
+          <rect
+            x={cx - 20}
+            y={base - pct * k}
+            width="40"
+            height={pct * k}
+            rx="2"
+            className={`${styles.body} ${ours ? styles.amber : styles.muted}`}
+          />
+          <Say x={cx} y={base - pct * k - 5} tone="white">
+            {`${pct}%`}
+          </Say>
+          <Say x={cx} y={base + 12} tone="white">
+            {name}
+          </Say>
+          <Say x={cx} y={base + 24} tone="muted">
+            {count}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={150} tone="amber">
+        our count, overlapping days
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 50 (chapter 14, 2026-12-22): early, late or noisy ───
+// Made-up shapes and the lesson's own counted figures (Bitcoin spot daily candles, our count). Amber, white or
+// grey for lines and tags, never green or red (they are not a profit or a loss).
+
+const PeekEarlyLate = peek([
+  { Icon: Clock, line1: 'Always', line2: 'late' },
+  { Icon: ArrowsLeftRight, line1: 'Short', line2: 'or long' },
+  { Icon: Waves, line1: 'Noisy', line2: 'or slow' },
+  { Icon: Target, line1: 'Fit your', line2: 'plan' },
+]);
+
+/** One made-up price path, a smooth line trailing behind it, and a dashed line a little ahead that zigzags */
+function EarlyLate() {
+  const xs = Array.from({ length: 13 }, (_, i) => 108 + i * 16);
+  const price = [90, 84, 92, 78, 70, 76, 60, 52, 58, 44, 36, 42, 30];
+  const lag = price.map((_, i) => {
+    const from = Math.max(0, i - 3);
+    const part = price.slice(from, i + 1);
+    return part.reduce((a, b) => a + b, 0) / part.length;
+  });
+  const path = (ys: number[], dx = 0, wiggle = 0) =>
+    ys.map((y, i) => `${i ? 'L' : 'M'}${xs[i] + dx} ${y + (i % 2 ? wiggle : -wiggle)}`).join(' ');
+  // Where the price first reaches height 52 and where the smooth line does: the gap is the lateness
+  const reach = (ys: number[]) => {
+    const i = ys.findIndex((y) => y <= 52);
+    if (i < 1) return xs[xs.length - 1];
+    return xs[i - 1] + ((ys[i - 1] - 52) / (ys[i - 1] - ys[i])) * 16;
+  };
+  const xp = reach(price);
+  const xl = reach(lag);
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <path d={path(price)} className={`${styles.stroke} ${styles.white}`} />
+      <path d={path(lag)} className={`${styles.stroke} ${styles.amber}`} strokeWidth="3" />
+      <path
+        d={path(price, -8, 4)}
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+        strokeWidth="1.5"
+      />
+      <PathArrow
+        points={[
+          [xp, 52],
+          [xl - 2, 52],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={(xp + xl) / 2} y={44} tone="amber">
+        late
+      </Say>
+      <line x1="100" x2="114" y1="124" y2="124" className={`${styles.stroke} ${styles.white}`} />
+      <Say x={118} y={127} tone="white" anchor="start">
+        price
+      </Say>
+      <line x1="156" x2="170" y1="124" y2="124" className={`${styles.stroke} ${styles.amber}`} />
+      <Say x={174} y={127} tone="amber" anchor="start">
+        lagging line: late
+      </Say>
+      <line
+        x1="100"
+        x2="114"
+        y1="140"
+        y2="140"
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+      />
+      <Say x={118} y={143} tone="muted" anchor="start">
+        leading line: more false alarms
+      </Say>
+    </>
+  );
+}
+
+/** A little vane that swings at every gust beside a heavy windmill that turns late and steadily */
+function WindVanes() {
+  const blade = (angle: number) => (
+    <rect
+      key={angle}
+      x="246"
+      y="38"
+      width="8"
+      height="38"
+      rx="2"
+      transform={`rotate(${angle} 250 76)`}
+      className={`${styles.body} ${styles.white}`}
+    />
+  );
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <line x1="150" x2="150" y1="62" y2="116" className={`${styles.stroke} ${styles.muted}`} />
+      <polygon points="132,62 168,54 168,70" className={`${styles.body} ${styles.amber}`} />
+      <PathArrow
+        points={[
+          [128, 46],
+          [172, 46],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={150} y={132} tone="amber">
+        5
+      </Say>
+      <polygon
+        points="244,116 256,116 254,76 246,76"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      {[0, 90, 180, 270].map(blade)}
+      <circle cx="250" cy="76" r="5" className={`${styles.body} ${styles.amber}`} />
+      <Say x={250} y={132} tone="amber">
+        50
+      </Say>
+      <Say x={150} y={20} tone="muted">
+        swings at every gust
+      </Say>
+      <Say x={262} y={20} tone="muted">
+        turns late, steadily
+      </Say>
+      <Say x={204} y={150} tone="white">
+        a line’s length is its weight
+      </Say>
+    </>
+  );
+}
+
+/** How much each close counts: five bars of 0.2, twenty of 0.05, and an EMA sloping from 0.095 to 0.014 */
+function WeightBars() {
+  const k = 2 / 21;
+  const ema = Array.from({ length: 20 }, (_, i) => k * (1 - k) ** (19 - i));
+  const rows: { name: string; note: string; base: number; weights: number[]; gap: number }[] = [
+    { name: '5-day line', note: '0.2 each', base: 52, weights: Array(5).fill(0.2), gap: 24 },
+    { name: '20-day line', note: '0.05 each', base: 96, weights: Array(20).fill(0.05), gap: 6 },
+    { name: '20-day EMA', note: '0.095 to 0.014', base: 140, weights: ema, gap: 6 },
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={21} tone="muted">
+        how much each close counts
+      </Say>
+      {rows.map((r, row) => (
+        <g key={r.name}>
+          <Say x={100} y={r.base - 12} tone="white" anchor="start">
+            {r.name}
+          </Say>
+          <Say x={100} y={r.base} tone="amber" anchor="start">
+            {r.note}
+          </Say>
+          {r.weights.map((w, i) => (
+            <rect
+              key={i}
+              x={182 + i * r.gap}
+              y={r.base - w * 120}
+              width={r.gap * 0.75}
+              height={w * 120}
+              rx="1"
+              className={`${styles.body} ${row === 2 ? styles.amber : styles.white}`}
+            />
+          ))}
+        </g>
+      ))}
+      <Say x={250} y={151} tone="muted">
+        newest on the right
+      </Say>
+    </>
+  );
+}
+
+/** Days to the first close back above each line after a major low, and the share of the climb already gone */
+function LagBars() {
+  const rows = [
+    { name: '5-day line', days: 2, gone: 28, tone: styles.amber },
+    { name: '20-day line', days: 7, gone: 40, tone: styles.white },
+    { name: '50-day line', days: 11, gone: 45, tone: styles.muted },
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {rows.map((r, i) => {
+        const y = 22 + i * 38;
+        return (
+          <g key={r.name}>
+            <Say x={100} y={y + 10} tone="white" anchor="start">
+              {r.name}
+            </Say>
+            <rect
+              x="170"
+              y={y}
+              width={r.days * 11}
+              height="14"
+              rx="2"
+              className={`${styles.body} ${r.tone}`}
+            />
+            <Say x={100} y={y + 27} tone="muted" anchor="start">
+              {`${r.days} days, ${r.gone}% of the climb gone`}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={146} tone="amber">
+        Bitcoin, about 30 lows, hindsight
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 51 (chapter 14, 2026-12-22): price and the crowd, together ───
+// Real figures are Bybit spot daily candles (v5 kline, re-fetched 2026-12-22); the shapes are drawn from them, because
+// the chart draws no volume bars. Lines, tags and captions are amber, white or grey, never green or red (they are not
+// a profit or a loss).
+
+const PeekPriceVolume = peek([
+  { Icon: ChartLineUp, line1: 'Price', line2: 'lines' },
+  { Icon: Coins, line1: 'Crowd', line2: 'lines' },
+  { Icon: Stack, line1: 'Running', line2: 'total' },
+  { Icon: ArrowsLeftRight, line1: 'Agree', line2: 'or not' },
+]);
+
+/** Bitcoin's closes, 8 April to 10 May 2026, and the coins traded each day (rounded) */
+const CLIMB_CLOSES = [
+  71073, 71789, 72955, 73048, 70743, 74416, 74144, 74813, 75149, 77060, 75693, 73803, 75833, 76331,
+  78182, 78259, 77440, 77623, 78663, 77372, 76338, 75782, 76338, 78231, 78690, 78570, 79861, 80912,
+  81435, 80012, 80196, 80668, 82216,
+];
+const CLIMB_VOLUMES = [
+  13188, 12864, 12022, 5617, 7549, 15081, 15175, 11771, 17282, 15400, 6322, 9882, 13937, 13259,
+  12615, 11087, 9206, 2862, 5743, 10958, 9223, 10196, 6527, 8399, 3119, 4529, 11030, 7011, 7991,
+  8293, 7634, 3382, 6316,
+];
+
+/** A line through a series, scaled to a box: the lowest value at the bottom, the highest at the top */
+function seriesPath(
+  values: readonly number[],
+  x0: number,
+  x1: number,
+  top: number,
+  bottom: number
+) {
+  const lo = Math.min(...values);
+  const hi = Math.max(...values);
+  const y = scaleTo(lo, hi, top, bottom);
+  return values
+    .map((v, i) => `${i ? 'L' : 'M'}${x0 + (i / (values.length - 1)) * (x1 - x0)} ${y(v)}`)
+    .join(' ');
+}
+
+/** Up 16% on a thinner crowd: the closes as a line, a volume bar a day, and the two weeks' averages dashed */
+function ClimbVolume() {
+  const x0 = 102;
+  const step = 6.5;
+  const base = 124;
+  const sy = (v: number) => (v / 17282) * 32;
+  const mean = (from: number, to: number) =>
+    CLIMB_VOLUMES.slice(from, to + 1).reduce((a, b) => a + b, 0) / (to - from + 1);
+  const weeks: [number, number][] = [
+    [1, 7],
+    [26, 32],
+  ];
+  const inWeek = (i: number) => weeks.some(([a, b]) => i >= a && i <= b);
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        closes 70,743 to 82,216
+      </Say>
+      <path
+        d={seriesPath(CLIMB_CLOSES, x0 + 2, x0 + 32 * step + 2, 30, 66)}
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      {CLIMB_VOLUMES.map((v, i) => (
+        <rect
+          key={i}
+          x={x0 + i * step}
+          y={base - sy(v)}
+          width="4"
+          height={sy(v)}
+          rx="1"
+          className={`${styles.body} ${inWeek(i) ? styles.white : styles.muted}`}
+        />
+      ))}
+      {weeks.map(([a, b]) => (
+        <line
+          key={a}
+          x1={x0 + a * step - 2}
+          x2={x0 + b * step + 6}
+          y1={base - sy(mean(a, b))}
+          y2={base - sy(mean(a, b))}
+          className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+          strokeWidth="2"
+        />
+      ))}
+      <Say x={x0 + 4 * step + 6} y={84} tone="amber">
+        avg 11,440
+      </Say>
+      <Say x={x0 + 29 * step - 4} y={84} tone="amber">
+        avg 7,380
+      </Say>
+      <Say x={204} y={139} tone="muted">
+        drawn from real numbers;
+      </Say>
+      <Say x={204} y={151} tone="muted">
+        the app draws no volume bars
+      </Say>
+    </>
+  );
+}
+
+/** A shop: a price tag on the shelf, and a crate leaving it */
+function ShopDoor() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <rect
+        x="104"
+        y="40"
+        width="100"
+        height="62"
+        rx="4"
+        className={`${styles.stroke} ${styles.muted}`}
+      />
+      <line x1="104" x2="204" y1="72" y2="72" className={`${styles.stroke} ${styles.muted}`} />
+      <polygon
+        points="126,48 156,48 164,57 156,66 126,66"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <circle cx="132" cy="57" r="2" className={`${styles.body} ${styles.white}`} />
+      <rect
+        x="168"
+        y="80"
+        width="26"
+        height="20"
+        rx="2"
+        className={`${styles.body} ${styles.white}`}
+      />
+      <rect
+        x="224"
+        y="76"
+        width="30"
+        height="24"
+        rx="2"
+        className={`${styles.body} ${styles.white}`}
+      />
+      <PathArrow
+        points={[
+          [200, 90],
+          [220, 90],
+        ]}
+        className={styles.muted}
+      />
+      <PathArrow
+        points={[
+          [258, 90],
+          [292, 90],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={145} y={122} tone="amber">
+        price
+      </Say>
+      <Say x={145} y={136} tone="muted">
+        what one pays
+      </Say>
+      <Say x={262} y={122} tone="amber">
+        volume
+      </Say>
+      <Say x={262} y={136} tone="muted">
+        how much leaves
+      </Say>
+      <Say x={204} y={26} tone="white">
+        the shop shelf
+      </Say>
+    </>
+  );
+}
+
+/** A table of five real days: the close, up or down, the volume, and the running tally growing underneath */
+function ObvSteps() {
+  const rows: [string, string, boolean, string, string][] = [
+    ['4 May', '79,861', true, '+11,030', '11,030'],
+    ['5 May', '80,912', true, '+7,011', '18,041'],
+    ['6 May', '81,435', true, '+7,991', '26,032'],
+    ['7 May', '80,012', false, '−8,293', '17,739'],
+    ['8 May', '80,196', true, '+7,634', '25,373'],
+  ];
+  const colX = [122, 168, 208, 246, 292];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {['day', 'close', '', 'volume', 'total'].map((h, i) => (
+        <Say key={h || 'arrow'} x={colX[i]} y={26} tone="muted">
+          {h}
+        </Say>
+      ))}
+      {rows.map(([day, close, up, vol, total], i) => {
+        const y = 48 + i * 22;
+        return (
+          <g key={day}>
+            <Say x={colX[0]} y={y} tone="white">
+              {day}
+            </Say>
+            <Say x={colX[1]} y={y} tone="white">
+              {close}
+            </Say>
+            <PathArrow
+              points={
+                up
+                  ? [
+                      [colX[2], y + 2],
+                      [colX[2], y - 10],
+                    ]
+                  : [
+                      [colX[2], y - 10],
+                      [colX[2], y + 2],
+                    ]
+              }
+              className={styles.amber}
+            />
+            <Say x={colX[3]} y={y} tone="white">
+              {vol}
+            </Say>
+            <Say x={colX[4]} y={y} tone="amber">
+              {total}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={148} tone="muted">
+        up adds, down takes away
+      </Say>
+    </>
+  );
+}
+
+/** Each coin's close and its on-balance line from the scene's first day to its 20-day high close: the real figures */
+const OBV_PANELS = [
+  {
+    name: 'Bitcoin, 12 Aug',
+    gap: '55,500 BTC under',
+    closes: [
+      118348.4, 117607.9, 117909.0, 119434.3, 118079.8, 117938.9, 117821.4, 115746.0, 113296.4,
+      112568.5, 114202.0, 115056.3, 114123.0, 114990.3, 117456.7, 116662.3, 116469.6, 119293.7,
+      118698.6, 120146.4,
+    ],
+    tally: [
+      0, -18763, -15258, -10956, -17954, -26484, -37152, -47643, -59926, -65566, -62503, -56430,
+      -62735, -56363, -49521, -55065, -59192, -52986, -63797, -55516,
+    ],
+  },
+  {
+    name: 'LINK, 8 Aug',
+    gap: '2.6 million under',
+    closes: [
+      19.282, 19.495, 19.663, 18.175, 17.902, 18.284, 18.41, 19.231, 18.116, 17.837, 17.708, 16.925,
+      16.07, 15.63, 16.291, 17.114, 16.384, 16.671, 18.469, 19.895,
+    ],
+    tally: [
+      0, 1502858, 2883484, 1417370, 155775, 1140454, 1649369, 2326902, 1664617, 1005766, 65375,
+      -856163, -2323367, -2880468, -2369657, -1858862, -2548713, -2118103, -1152039, 249198,
+    ],
+  },
+] as const;
+
+/** Two coins at a 20-day high close with the tally under where it stood: the gap marked in coins */
+function ObvPanel() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {OBV_PANELS.map((p, k) => {
+        const x0 = 104 + k * 108;
+        const x1 = x0 + 92;
+        const peak = Math.max(...p.tally);
+        const lo = Math.min(...p.tally);
+        const yTally = scaleTo(lo, peak, 86, 118);
+        return (
+          <g key={p.name}>
+            <Say x={(x0 + x1) / 2} y={22} tone="white">
+              {p.name}
+            </Say>
+            <path
+              d={seriesPath(p.closes, x0, x1, 32, 62)}
+              className={`${styles.stroke} ${styles.white}`}
+            />
+            <Say x={x0 + 2} y={76} tone="muted" anchor="start">
+              close, then total
+            </Say>
+            <line
+              x1={x0}
+              x2={x1}
+              y1={yTally(peak)}
+              y2={yTally(peak)}
+              className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+              strokeWidth="1"
+            />
+            <path
+              d={seriesPath(p.tally, x0, x1, 86, 118)}
+              className={`${styles.stroke} ${styles.amber}`}
+            />
+            <Say x={(x0 + x1) / 2} y={138} tone="amber">
+              {p.gap}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={150} tone="muted">
+        dashed: the total’s early high
+      </Say>
+    </>
+  );
+}
+
+/** Five candles of different size, each with its volume bar; a dashed line is pulled toward the biggest crowd */
+function VwapPull() {
+  const prices = [100, 104, 112, 108, 106];
+  const volumes = [2, 3, 9, 4, 3];
+  const plain = prices.reduce((a, b) => a + b, 0) / prices.length;
+  const weighted =
+    prices.reduce((a, p, i) => a + p * volumes[i], 0) / volumes.reduce((a, b) => a + b, 0);
+  const sy = scaleTo(96, 116, 26, 94);
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {prices.map((p, i) => (
+        <g key={i}>
+          <Ohlc
+            c={{ open: p - 2, close: p + 2, high: p + 3.5, low: p - 3.5 }}
+            cx={124 + i * 44}
+            w={14}
+            sy={sy}
+          />
+          <rect
+            x={124 + i * 44 - 7}
+            y={124 - volumes[i] * 3.2}
+            width="14"
+            height={volumes[i] * 3.2}
+            rx="1"
+            className={`${styles.body} ${i === 2 ? styles.white : styles.muted}`}
+          />
+        </g>
+      ))}
+      <line
+        x1="100"
+        x2="308"
+        y1={sy(plain)}
+        y2={sy(plain)}
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+        strokeWidth="1"
+      />
+      <line
+        x1="100"
+        x2="308"
+        y1={sy(weighted)}
+        y2={sy(weighted)}
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+        strokeWidth="2"
+      />
+      <Say x={206} y={140} tone="amber">
+        VWAP: pulled to the big crowd
+      </Say>
+      <Say x={206} y={152} tone="muted">
+        grey dashed: a plain average
+      </Say>
+    </>
+  );
+}
+
+/** Three lines on one price path are one opinion; a price line and a crowd line are different kinds */
+function OneOpinion() {
+  const price = [60, 52, 58, 44, 50, 38, 44, 30, 36, 26];
+  const xs = price.map((_, i) => 104 + i * 10);
+  const smooth = (n: number, shift: number) =>
+    price
+      .map((_, i) => {
+        const part = price.slice(Math.max(0, i - n + 1), i + 1);
+        return `${i ? 'L' : 'M'}${xs[i]} ${part.reduce((a, b) => a + b, 0) / part.length + shift}`;
+      })
+      .join(' ');
+  const crowd = [8, 5, 11, 7, 12, 9, 14, 8, 6, 10];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <path
+        d={price.map((y, i) => `${i ? 'L' : 'M'}${xs[i]} ${y}`).join(' ')}
+        className={`${styles.stroke} ${styles.white}`}
+        strokeWidth="1.5"
+      />
+      {[
+        [3, 4],
+        [5, 8],
+        [8, 12],
+      ].map(([n, shift]) => (
+        <path key={n} d={smooth(n, shift)} className={`${styles.stroke} ${styles.amber}`} />
+      ))}
+      <Say x={148} y={86} tone="amber">
+        3 lines, 1 opinion
+      </Say>
+      <line
+        x1="208"
+        x2="208"
+        y1="20"
+        y2="108"
+        className={`${styles.stroke} ${styles.muted}`}
+        strokeWidth="1"
+      />
+      <path
+        d={price.map((y, i) => `${i ? 'L' : 'M'}${xs[i] + 112} ${y - 8}`).join(' ')}
+        className={`${styles.stroke} ${styles.white}`}
+        strokeWidth="1.5"
+      />
+      {crowd.map((v, i) => (
+        <rect
+          key={i}
+          x={xs[i] + 110}
+          y={86 - v * 2}
+          width="5"
+          height={v * 2}
+          rx="1"
+          className={`${styles.body} ${styles.muted}`}
+        />
+      ))}
+      <Say x={262} y={100} tone="white">
+        a price line,
+      </Say>
+      <Say x={262} y={112} tone="white">
+        a crowd line
+      </Say>
+      <Say x={204} y={128} tone="amber">
+        mix kinds: price, crowd
+      </Say>
+      <Say x={204} y={146} tone="muted">
+        and keep your plan
+      </Say>
+    </>
+  );
+}
+
+/** Our count: how often the close was higher 5 days later after a 20-day high, on a loud day against a quiet one */
+function CountBarsCrowd() {
+  const base = 90;
+  const k = 0.7;
+  const pairs: [number, string, number, number, number][] = [
+    [136, 'BTC', 57.4, 39.5, 49.4],
+    [204, 'SOL', 67.1, 59.4, 56.6],
+    [272, 'LINK', 50.0, 46.0, 47.0],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        higher 5 days later
+      </Say>
+      {pairs.map(([cx, name, loud, quiet, all]) => (
+        <g key={name}>
+          <rect
+            x={cx - 21}
+            y={base - loud * k}
+            width="19"
+            height={loud * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <rect
+            x={cx + 2}
+            y={base - quiet * k}
+            width="19"
+            height={quiet * k}
+            rx="2"
+            className={`${styles.body} ${styles.muted}`}
+          />
+          <line
+            x1={cx - 25}
+            x2={cx + 25}
+            y1={base - all * k}
+            y2={base - all * k}
+            className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+            strokeWidth="1"
+          />
+          <Say x={cx - 16} y={base + 11} tone="white">
+            {`${loud.toFixed(1)}`}
+          </Say>
+          <Say x={cx + 16} y={base + 11} tone="white">
+            {`${quiet.toFixed(1)}`}
+          </Say>
+          <Say x={cx} y={base + 23} tone="muted">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={126} tone="amber">
+        amber: loud day, grey: quiet day
+      </Say>
+      <Say x={204} y={138} tone="muted">
+        dashed: every 20-day high close
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        12 comparisons, 10 lean this way
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 52 (chapter 15, 2026-12-22): how deep was the dip? ───
+// The ladder and the Fibonacci row are made up or plain arithmetic; the two bars are drawn from our count (Bitcoin,
+// Solana and Chainlink, Bybit spot daily candles, closed days to 20 Dec 2026). Marks are amber, the count white or grey,
+// never green or red (they are not a profit or a loss).
+
+const PeekFibLevels = peek([
+  { Icon: Stack, line1: 'Fib', line2: 'numbers' },
+  { Icon: ChartPieSlice, line1: 'Share', line2: 'given back' },
+  { Icon: CursorClick, line1: 'Two', line2: 'clicks' },
+  { Icon: PencilSimple, line1: 'Just a', line2: 'mark' },
+]);
+
+/** A made-up climb and its dip, with five dashed lines under the high at set shares of the climb */
+function LadderDip() {
+  const high = 26;
+  const low = 122;
+  const marks: [string, number][] = [
+    ['23.6%', 0.236],
+    ['38.2%', 0.382],
+    ['50%', 0.5],
+    ['61.8%', 0.618],
+    ['78.6%', 0.786],
+  ];
+  const climb: readonly Point[] = [
+    [108, low],
+    [122, 108],
+    [134, 114],
+    [150, 78],
+    [160, 84],
+    [176, high],
+    [190, 48],
+    [198, 40],
+    [214, 76],
+  ];
+  const d = climb.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {marks.map(([name, share]) => {
+        const y = high + (low - high) * share;
+        return (
+          <g key={name}>
+            <line
+              x1="176"
+              x2="276"
+              y1={y}
+              y2={y}
+              className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+              strokeWidth="1.5"
+            />
+            <Say x={298} y={y + 4} tone="amber">
+              {name}
+            </Say>
+          </g>
+        );
+      })}
+      <path d={d} className={`${styles.stroke} ${styles.white}`} />
+      <Say x={176} y={19} tone="white">
+        high
+      </Say>
+      <Say x={108} y={136} tone="white">
+        low
+      </Say>
+      <Say x={232} y={83} tone="muted">
+        dip
+      </Say>
+      <Say x={204} y={149} tone="muted">
+        lines at shares of the climb
+      </Say>
+    </>
+  );
+}
+
+/** The row of Fibonacci numbers, each the sum of the two before, and the ratios it gives */
+function FibNumbers() {
+  const row = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89];
+  const x = (i: number) => 100 + i * 19;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={24} tone="muted">
+        each is the sum of the two before
+      </Say>
+      {row.map((n, i) => (
+        <g key={i}>
+          <rect
+            x={x(i)}
+            y="34"
+            width="17"
+            height="22"
+            rx="3"
+            className={`${styles.stroke} ${i >= 8 && i <= 9 ? styles.amber : styles.muted}`}
+            strokeWidth="1.5"
+          />
+          <Say x={x(i) + 8.5} y={49} tone={i >= 8 && i <= 9 ? 'amber' : 'white'}>
+            {String(n)}
+          </Say>
+        </g>
+      ))}
+      <PathArrow
+        points={[
+          [x(8) + 8.5, 60],
+          [x(8) + 8.5, 70],
+          [x(9) + 8.5, 70],
+          [x(9) + 8.5, 60],
+        ]}
+        className={styles.amber}
+      />
+      <Say x={204} y={92} tone="amber">
+        34 ÷ 55 ≈ 0.618
+      </Say>
+      <Say x={204} y={108} tone="white">
+        21 ÷ 55 ≈ 0.382
+      </Say>
+      <Say x={204} y={124} tone="white">
+        0.5 is just half
+      </Say>
+      <Say x={204} y={146} tone="muted">
+        arithmetic, not a law of markets
+      </Say>
+    </>
+  );
+}
+
+/** One bar of 411 climbs split in two: the 129 whose dip undid the climb and the 282 whose low held */
+function LegSplit() {
+  const left = 104;
+  const width = 200;
+  const undone = (129 / 411) * width;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={28} tone="white">
+        411 climbs of at least 10%
+      </Say>
+      <rect
+        x={left}
+        y="44"
+        width={undone}
+        height="30"
+        rx="3"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <rect
+        x={left + undone}
+        y="44"
+        width={width - undone}
+        height="30"
+        rx="3"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={left + undone / 2} y={63} tone="white">
+        129
+      </Say>
+      <Say x={left + undone + (width - undone) / 2} y={63} tone="white">
+        282
+      </Say>
+      <rect
+        x="106"
+        y="90"
+        width="9"
+        height="9"
+        rx="1"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <Say x={120} y={99} tone="white" anchor="start">
+        129 (31%): the low broke
+      </Say>
+      <rect
+        x="106"
+        y="108"
+        width="9"
+        height="9"
+        rx="1"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={120} y={117} tone="white" anchor="start">
+        282 (69%): the low held
+      </Say>
+      <Say x={204} y={146} tone="muted">
+        BTC, SOL, LINK, daily, since 2021
+      </Say>
+    </>
+  );
+}
+
+/** The 282 dips that held the low, counted by depth in tenths, with the five marks and a moved ladder */
+function DipDepths() {
+  const counts = [1, 2, 12, 32, 41, 35, 43, 54, 31, 31];
+  const base = 100;
+  const k = 1.1;
+  const left = 108;
+  const marks = [0.236, 0.382, 0.5, 0.618, 0.786];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={24} tone="white">
+        282 dips that held the low
+      </Say>
+      <g className={`${styles.stroke} ${styles.muted} ${styles.dashed}`} strokeWidth="1">
+        {marks.map((m) => (
+          <line
+            key={m}
+            x1={left + (m + 0.04) * 200}
+            x2={left + (m + 0.04) * 200}
+            y1="36"
+            y2={base}
+          />
+        ))}
+      </g>
+      {counts.map((n, i) => (
+        <g key={i}>
+          <rect
+            x={left + i * 20}
+            y={base - n * k}
+            width="18"
+            height={n * k}
+            rx="2"
+            className={`${styles.body} ${i === 7 ? styles.amber : styles.white}`}
+          />
+          <Say x={left + i * 20 + 9} y={base + 12} tone="white">
+            {String(n)}
+          </Say>
+        </g>
+      ))}
+      <g className={`${styles.stroke} ${styles.amber} ${styles.dashed}`} strokeWidth="1.5">
+        {marks.map((m) => (
+          <line key={m} x1={left + m * 200} x2={left + m * 200} y1="36" y2={base} />
+        ))}
+      </g>
+      <Say x={118} y={126} tone="muted">
+        none
+      </Say>
+      <Say x={298} y={126} tone="muted">
+        all
+      </Say>
+      <Say x={204} y={126} tone="muted">
+        how much was given back
+      </Say>
+      <line
+        x1="100"
+        x2="112"
+        y1="144"
+        y2="144"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+        strokeWidth="1.5"
+      />
+      <Say x={116} y={147} tone="amber" anchor="start">
+        five marks
+      </Say>
+      <line
+        x1="182"
+        x2="194"
+        y1="144"
+        y2="144"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+        strokeWidth="1"
+      />
+      <Say x={198} y={147} tone="muted" anchor="start">
+        moved 4 points
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 53 (chapter 15, 2026-12-22): when a level lines up ───
+// The band and lines are made up; the two bars are drawn from our count (Bitcoin, Solana and Chainlink, Bybit spot
+// daily candles, closed days to 20 Dec 2026). Amber and grey, never green or red (not a profit or a loss).
+
+const PeekLineUp = peek([
+  { Icon: MagnifyingGlass, line1: 'Lines up', line2: 'with old' },
+  { Icon: Ruler, line1: 'Which', line2: 'points?' },
+  { Icon: Stack, line1: 'One', line2: 'opinion' },
+  { Icon: ListChecks, line1: 'Look,', line2: 'plan, wait' },
+]);
+
+/** An old floor drawn as a band, a thin dashed line inside it and a second one well away from it */
+function LineUp() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <line
+        x1="104"
+        x2="304"
+        y1="34"
+        y2="34"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+        strokeWidth="1.5"
+      />
+      <Say x={204} y={26} tone="muted">
+        far from it
+      </Say>
+      <rect
+        x="104"
+        y="76"
+        width="200"
+        height="22"
+        rx="3"
+        className={`${styles.body} ${styles.amber}`}
+        opacity="0.28"
+      />
+      <line
+        x1="104"
+        x2="304"
+        y1="87"
+        y2="87"
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+        strokeWidth="1.5"
+      />
+      <Say x={204} y={116} tone="white">
+        lines up
+      </Say>
+      <Say x={204} y={134} tone="amber">
+        old floor, a band
+      </Say>
+      <Say x={204} y={149} tone="muted">
+        a line beside an old line
+      </Say>
+    </>
+  );
+}
+
+/** Our count: the share of reached levels where the dip low ended within 1% of them, lined up or not */
+function LineBars() {
+  const left = 104;
+  const k = 6;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={24} tone="muted">
+        dip low within 1% of the level
+      </Say>
+      <Say x={left} y={44} tone="white" anchor="start">
+        Lined up: 59 of 289
+      </Say>
+      <rect
+        x={left}
+        y="50"
+        width={20.4 * k}
+        height="18"
+        rx="3"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={left + 20.4 * k + 6} y={63} tone="amber" anchor="start">
+        20.4%
+      </Say>
+      <Say x={left} y={86} tone="white" anchor="start">
+        Not lined up: 53 of 360
+      </Say>
+      <rect
+        x={left}
+        y="92"
+        width={14.7 * k}
+        height="18"
+        rx="3"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <Say x={left + 14.7 * k + 6} y={105} tone="muted" anchor="start">
+        14.7%
+      </Say>
+      <Say x={204} y={132} tone="muted">
+        most dips ended elsewhere:
+      </Say>
+      <Say x={204} y={147} tone="muted">
+        80% and 85%
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 54 (chapter 15, 2026-12-22): aiming past the old high ───
+// The projection and the coins are made up; the bars are drawn from our count (Bitcoin, Solana and Chainlink, Bybit
+// spot daily candles, closed days to 20 Dec 2026). Amber and white, never green or red (not a profit or a loss).
+
+const PeekFibTargets = peek([
+  { Icon: Stack, line1: 'Copy the', line2: 'move' },
+  { Icon: CursorClick, line1: 'Three', line2: 'clicks' },
+  { Icon: Target, line1: 'How often', line2: 'reached' },
+  { Icon: Coins, line1: 'Sell in', line2: 'pieces' },
+]);
+
+/**
+ * A made-up climb, a dip, and the first move copied up from the dip low as three dashed lines. `flip` draws the
+ * mirror: a fall, a bounce, and the copies going down
+ */
+function ExtProject({ flip = false }: { flip?: boolean } = {}) {
+  const y = (v: number) => (flip ? 162 - v : v);
+  // A label sits above its point, or below it in the mirror
+  const dy = (n: number) => (flip ? -n : n);
+  const path: readonly Point[] = [
+    [116, 128],
+    [128, 114],
+    [136, 118],
+    [150, 88],
+    [160, 96],
+    [176, 108],
+  ];
+  const d = path.map(([x, v], i) => `${i ? 'L' : 'M'}${x} ${y(v)}`).join(' ');
+  const lines: [string, number][] = [
+    ['1.0', 68],
+    ['1.272', 57],
+    ['1.618', 43],
+  ];
+  const mid = (y(108) + y(68)) / 2;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {lines.map(([name, v]) => (
+        <g key={name}>
+          <line
+            x1="176"
+            x2="276"
+            y1={y(v)}
+            y2={y(v)}
+            className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+            strokeWidth="1.5"
+          />
+          <Say x={298} y={y(v) + 4} tone="amber">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <path d={d} className={`${styles.stroke} ${styles.white}`} />
+      <path
+        d={`M106 ${y(128)} L110 ${y(128)} L110 ${y(88)} L106 ${y(88)}`}
+        className={`${styles.stroke} ${styles.muted}`}
+        fill="none"
+        strokeWidth="1.5"
+      />
+      <path
+        d={`M190 ${y(108)} L194 ${y(108)} L194 ${y(68)} L190 ${y(68)}`}
+        className={`${styles.stroke} ${styles.amber}`}
+        fill="none"
+        strokeWidth="1.5"
+      />
+      <Say x={202} y={mid + 4} tone="amber" anchor="start">
+        copy
+      </Say>
+      <Say x={150} y={y(88) - dy(8)} tone="white">
+        {flip ? 'low' : 'high'}
+      </Say>
+      <Say x={122} y={y(128) + dy(13)} tone="white">
+        {flip ? 'high' : 'low'}
+      </Say>
+      <Say x={172} y={y(108) + dy(13)} tone="muted">
+        {flip ? 'bounce' : 'dip low'}
+      </Say>
+      <Say x={204} y={149} tone="muted">
+        {flip ? 'first move, copied down' : 'first move, copied up'}
+      </Say>
+    </>
+  );
+}
+
+const ExtMirror = () => <ExtProject flip />;
+
+/** Our count: how often a target came before a close under the dip low, and under a stop that fires on a touch */
+function TargetBars() {
+  const left = 136;
+  const k = 3;
+  const rows: [string, number, number][] = [
+    ['1.0', 48, 42],
+    ['1.272', 41, 36],
+    ['1.618', 32, 28],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={24} tone="muted">
+        target before a close under the dip low
+      </Say>
+      {rows.map(([name, close, touch], i) => {
+        const top = 34 + i * 24;
+        return (
+          <g key={name}>
+            <Say x={104} y={top + 12} tone="white" anchor="start">
+              {name}
+            </Say>
+            <rect
+              x={left}
+              y={top}
+              width={close * k}
+              height="16"
+              rx="3"
+              className={`${styles.body} ${styles.amber}`}
+            />
+            <line
+              x1={left + touch * k}
+              x2={left + touch * k}
+              y1={top - 3}
+              y2={top + 19}
+              className={`${styles.stroke} ${styles.white}`}
+              strokeWidth="2"
+            />
+            <Say x={left + close * k + 6} y={top + 12} tone="amber" anchor="start">
+              {`${close}%`}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={118} tone="muted">
+        white tick: a stop that sells on a touch
+      </Say>
+      <Say x={204} y={133} tone="muted">
+        of 282 dips, within 120 days
+      </Say>
+      <Say x={204} y={148} tone="muted">
+        how often reached, not a win rate
+      </Say>
+    </>
+  );
+}
+
+/** Six made-up coins in two rows, each row with its own target, and one stop line under both */
+function ScaleOut() {
+  const rows: [string, number, 'amber' | 'white'][] = [
+    ['sell at 70.00', 40, 'amber'],
+    ['sell at 75.44', 74, 'white'],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {rows.map(([label, cy, tone]) => (
+        <g key={label}>
+          {[0, 1, 2].map((i) => (
+            <circle
+              key={i}
+              cx={116 + i * 26}
+              cy={cy}
+              r="10"
+              className={`${styles.body} ${styles[tone]}`}
+              opacity="0.45"
+            />
+          ))}
+          <line
+            x1="196"
+            x2="206"
+            y1={cy}
+            y2={cy}
+            className={`${styles.stroke} ${styles[tone]}`}
+            strokeWidth="1.5"
+          />
+          <Say x={212} y={cy + 4} tone={tone} anchor="start">
+            {label}
+          </Say>
+        </g>
+      ))}
+      <line
+        x1="104"
+        x2="304"
+        y1="106"
+        y2="106"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+        strokeWidth="1.5"
+      />
+      <Say x={204} y={122} tone="muted">
+        one stop at 47.00 under both
+      </Say>
+      <Say x={204} y={148} tone="muted">
+        two pieces, two targets
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 55 (chapter 16, 2026-12-22): how hard is price pushing? ───
+// The candles, the dial and the road are made up; the 14 bars are Bitcoin's real daily changes (Bybit spot, 5 to 19
+// August 2026) and the three pairs of bars are drawn from our count (Bitcoin, Solana and Chainlink, Bybit spot daily
+// candles, closed days to 20 Dec 2026). Green and red only for an up or a down day; amber and white elsewhere.
+
+const PeekMomentumRsi = peek([
+  { Icon: Gauge, line1: 'Speed', line2: 'of price' },
+  { Icon: ChartPieSlice, line1: 'RSI', line2: '0 to 100' },
+  { Icon: Ruler, line1: '70 and', line2: '30' },
+  { Icon: TrendDown, line1: 'Weaker', line2: 'push' },
+]);
+
+/** Eleven made-up candles, a bracket from the oldest close to the newest, and the gap named */
+function PushGauge() {
+  const bars = fromCloses([20, 21, 19.6, 21.2, 22.6, 21.4, 23, 24.4, 23.8, 26, 27.4, 29]);
+  const hi = Math.max(...bars.map((b) => b.high));
+  const lo = Math.min(...bars.map((b) => b.low));
+  const top = 30;
+  const height = 84;
+  const sy = (v: number) => top + ((hi - v) / (hi - lo)) * height;
+  const first = bars[0].close;
+  const last = bars[bars.length - 1].close;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Candles bars={bars} x={104} y={top} width={150} height={height} />
+      <line
+        x1="104"
+        x2="268"
+        y1={sy(first)}
+        y2={sy(first)}
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+        strokeWidth="1"
+      />
+      <line
+        x1="248"
+        x2="268"
+        y1={sy(last)}
+        y2={sy(last)}
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+        strokeWidth="1"
+      />
+      <path
+        d={`M262 ${sy(first)} L270 ${sy(first)} L270 ${sy(last)} L262 ${sy(last)}`}
+        className={`${styles.stroke} ${styles.amber}`}
+        fill="none"
+        strokeWidth="2"
+      />
+      <Say x={276} y={(sy(first) + sy(last)) / 2 + 4} tone="amber" anchor="start">
+        gap
+      </Say>
+      <Say x={112} y={130} tone="muted">
+        10 ago
+      </Say>
+      <Say x={246} y={130} tone="muted">
+        now
+      </Say>
+      <Say x={204} y={149} tone="white">
+        now minus 10 ago
+      </Say>
+    </>
+  );
+}
+
+/** A point on a half-dial: 0 at the left end, 100 at the right end, 50 straight up */
+function dialPoint(cx: number, cy: number, r: number, v: number): Point {
+  const angle = Math.PI * (1 - v / 100);
+  return [cx + r * Math.cos(angle), cy - r * Math.sin(angle)];
+}
+
+/** An arc of the half-dial from one reading to another */
+function dialArc(cx: number, cy: number, r: number, from: number, to: number): string {
+  const [x1, y1] = dialPoint(cx, cy, r, from);
+  const [x2, y2] = dialPoint(cx, cy, r, to);
+  return `M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}`;
+}
+
+/** A dial with a needle and a road behind it that runs off the edge: how fast now, not where the road ends */
+function Speedometer() {
+  const cx = 168;
+  const cy = 98;
+  const r = 52;
+  const tip = dialPoint(cx, cy, r - 8, 72);
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <path
+        d={dialArc(cx, cy, r, 0, 100)}
+        className={`${styles.stroke} ${styles.muted}`}
+        fill="none"
+        strokeWidth="3"
+      />
+      {[0, 25, 50, 75, 100].map((v) => {
+        const [x1, y1] = dialPoint(cx, cy, r, v);
+        const [x2, y2] = dialPoint(cx, cy, r - 8, v);
+        return (
+          <line
+            key={v}
+            x1={x1}
+            y1={y1}
+            x2={x2}
+            y2={y2}
+            className={`${styles.stroke} ${styles.muted}`}
+            strokeWidth="1.5"
+          />
+        );
+      })}
+      <line
+        x1={cx}
+        y1={cy}
+        x2={tip[0]}
+        y2={tip[1]}
+        className={`${styles.stroke} ${styles.amber}`}
+        strokeWidth="3"
+      />
+      <circle cx={cx} cy={cy} r="5" className={`${styles.body} ${styles.amber}`} />
+      <Say x={cx - 26} y={cy - 18} tone="amber">
+        now
+      </Say>
+      <PathArrow
+        points={[
+          [206, 118],
+          [300, 118],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={256} y={110} tone="muted">
+        the road ahead
+      </Say>
+      <Say x={256} y={134} tone="muted">
+        is not on the dial
+      </Say>
+      <Say x={204} y={149} tone="white">
+        how fast now
+      </Say>
+    </>
+  );
+}
+
+/** A half-dial from 0 to 100 with the needle at 50; `marks` lights the 30 and 70 marks */
+function RsiGauge({ marks = false }: { marks?: boolean } = {}) {
+  const cx = 204;
+  const cy = 104;
+  const r = 62;
+  const tip = dialPoint(cx, cy, r - 10, 50);
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <path
+        d={dialArc(cx, cy, r, 0, 100)}
+        className={`${styles.stroke} ${styles.muted}`}
+        fill="none"
+        strokeWidth="4"
+      />
+      {marks && (
+        <>
+          {[
+            [0, 30],
+            [70, 100],
+          ].map(([a, b]) => (
+            <path
+              key={a}
+              d={dialArc(cx, cy, r, a, b)}
+              className={`${styles.stroke} ${styles.amber}`}
+              fill="none"
+              strokeWidth="4"
+            />
+          ))}
+          {[30, 70].map((v) => {
+            const [x, y] = dialPoint(cx, cy, r + 12, v);
+            return (
+              <Say key={v} x={x} y={y + 4} tone="amber">
+                {String(v)}
+              </Say>
+            );
+          })}
+        </>
+      )}
+      <line
+        x1={cx}
+        y1={cy}
+        x2={tip[0]}
+        y2={tip[1]}
+        className={`${styles.stroke} ${styles.white}`}
+        strokeWidth="3"
+      />
+      <circle cx={cx} cy={cy} r="5" className={`${styles.body} ${styles.white}`} />
+      <Say x={cx - r} y={cy + 14} tone="white">
+        all down
+      </Say>
+      <Say x={cx + r} y={cy + 14} tone="white">
+        all up
+      </Say>
+      <Say x={cx} y={cy - r - 22} tone="white">
+        even
+      </Say>
+      <Say x={cx} y={cy + 30} tone="muted">
+        0 = all down, 100 = all up
+      </Say>
+      <Say x={204} y={149} tone="muted">
+        {marks ? 'the 30 and 70 marks' : 'share of the movement that was up'}
+      </Say>
+    </>
+  );
+}
+
+/** Bitcoin's 14 real daily changes, 6 to 19 August 2026 (Bybit spot closes): up days above the line, down days below */
+const UP_DOWN_CHANGES: readonly [string, number][] = [
+  ['6', -334.6],
+  ['7', 595.6],
+  ['8', 40.1],
+  ['9', -55.1],
+  ['10', -929.1],
+  ['11', -376.7],
+  ['12', -112.3],
+  ['13', 2.6],
+  ['14', -446.3],
+  ['15', 45.9],
+  ['16', -184.6],
+  ['17', 1632.7],
+  ['18', 192.8],
+  ['19', 4612.4],
+];
+
+function UpDownBars() {
+  const base = 96;
+  const k = 0.0075;
+  const left = 108;
+  const gap = 14;
+  const money = (n: number) => Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2 });
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <line
+        x1="100"
+        x2="308"
+        y1={base}
+        y2={base}
+        className={`${styles.stroke} ${styles.muted}`}
+        strokeWidth="1"
+      />
+      {UP_DOWN_CHANGES.map(([day, change], i) => {
+        const x = left + i * gap;
+        const h = Math.max(Math.abs(change) * k, 1.5);
+        const up = change > 0;
+        const cx = x + 4.5;
+        return (
+          <g key={day}>
+            <rect
+              x={x}
+              y={up ? base - h : base}
+              width="9"
+              height={h}
+              rx="1"
+              className={`${styles.body} ${up ? styles.up : styles.down}`}
+            />
+            <text
+              x={0}
+              y={0}
+              transform={`translate(${cx + 3.5} ${up ? base - h - 3 : base + h + 3}) rotate(-90)`}
+              textAnchor={up ? 'start' : 'end'}
+              className={`${styles.tiny} ${styles.white}`}
+            >
+              {money(change)}
+            </text>
+            <text x={cx} y={150} textAnchor="middle" className={`${styles.tiny} ${styles.muted}`}>
+              {day}
+            </text>
+          </g>
+        );
+      })}
+      <Say x={200} y={22} tone="muted">
+        Bitcoin, 14 daily changes
+      </Say>
+    </>
+  );
+}
+
+/** Our count: the share of days with a higher close 10 days later, after an RSI over 70 against any day */
+function CountBarsRsi() {
+  const base = 90;
+  const k = 0.7;
+  const pairs: [number, string, number, number][] = [
+    [136, 'BTC', 67.9, 50.6],
+    [204, 'SOL', 57.9, 47.7],
+    [272, 'LINK', 56.8, 47.2],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        higher 10 days later
+      </Say>
+      {pairs.map(([cx, name, over, any]) => (
+        <g key={name}>
+          <rect
+            x={cx - 21}
+            y={base - over * k}
+            width="19"
+            height={over * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <rect
+            x={cx + 2}
+            y={base - any * k}
+            width="19"
+            height={any * k}
+            rx="2"
+            className={`${styles.body} ${styles.muted}`}
+          />
+          <Say x={cx - 16} y={base + 11} tone="white">
+            {over.toFixed(1)}
+          </Say>
+          <Say x={cx + 16} y={base + 11} tone="white">
+            {any.toFixed(1)}
+          </Say>
+          <Say x={cx} y={base + 23} tone="muted">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={126} tone="amber">
+        amber: after RSI over 70, grey: any day
+      </Say>
+      <Say x={204} y={138} tone="muted">
+        daily closes, Bybit spot
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        days overlap: a tendency, not a rule
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 56 (chapter 16, 2026-12-22): two averages and the gap between them ───
+// The two lines, the track and the runners are made up (no figures in them); the three bars are drawn from our count
+// of Bitcoin's daily signal crosses (Bybit spot, closed days to 20 Dec 2026). Amber and white; green and red only
+// for an up or a down day, so none here.
+
+const PeekMacd = peek([
+  { Icon: ChartLine, line1: 'Fast', line2: 'minus slow' },
+  { Icon: Waves, line1: 'Signal', line2: 'line' },
+  { Icon: ArrowsVertical, line1: 'Gap', line2: 'bars' },
+  { Icon: Swap, line1: 'Cross', line2: 'and zero' },
+]);
+
+/** A line through made-up points, x spread across the panel */
+function polyline(ys: number[], x0: number, x1: number): string {
+  return ys
+    .map((y, i) => `${i ? 'L' : 'M'}${x0 + ((x1 - x0) * i) / (ys.length - 1)} ${y}`)
+    .join(' ');
+}
+
+/** A fast line close to a made-up price and a slow one behind it, the gap between them named, and under it the gap as one line round a dashed zero */
+function MacdParts() {
+  const fast = [72, 66, 62, 54, 48, 42, 38, 34, 30];
+  const slow = [76, 74, 72, 68, 64, 60, 56, 52, 50];
+  const zero = 128;
+  const gap = fast.map((f, i) => zero - (slow[i] - f) * 1.3);
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <path
+        d={polyline(fast, 104, 288)}
+        className={`${styles.stroke} ${styles.amber}`}
+        fill="none"
+        strokeWidth="2.5"
+      />
+      <path
+        d={polyline(slow, 104, 288)}
+        className={`${styles.stroke} ${styles.white}`}
+        fill="none"
+        strokeWidth="2.5"
+      />
+      <path
+        d={`M296 30 L302 30 L302 50 L296 50`}
+        className={`${styles.stroke} ${styles.muted}`}
+        fill="none"
+        strokeWidth="1.5"
+      />
+      <Say x={112} y={30} tone="amber" anchor="start">
+        fast
+      </Say>
+      <Say x={112} y={92} tone="white" anchor="start">
+        slow
+      </Say>
+      <Say x={226} y={84} tone="muted">
+        fast minus slow
+      </Say>
+      <line
+        x1="104"
+        x2="300"
+        y1={zero}
+        y2={zero}
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+        strokeWidth="1"
+      />
+      <path
+        d={polyline(gap, 104, 288)}
+        className={`${styles.stroke} ${styles.amber}`}
+        fill="none"
+        strokeWidth="2.5"
+      />
+      <Say x={304} y={zero + 4} tone="muted">
+        0
+      </Say>
+      <Say x={204} y={149} tone="white">
+        the gap, drawn as one line
+      </Say>
+    </>
+  );
+}
+
+/** A sprinter ahead of a jogger on one oval track, a bracket between them tagged "the gap" */
+function TwoRunners() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <ellipse
+        cx="204"
+        cy="78"
+        rx="84"
+        ry="40"
+        className={`${styles.stroke} ${styles.muted}`}
+        fill="none"
+        strokeWidth="2"
+      />
+      <PersonSimpleRun weight={DUO} x={252} y={26} size={28} className={styles.amber} />
+      <PersonSimpleRun weight={DUO} x={150} y={26} size={28} className={styles.white} />
+      <path
+        d="M178 34 L178 28 L266 28 L266 34"
+        className={`${styles.stroke} ${styles.muted}`}
+        fill="none"
+        strokeWidth="1.5"
+      />
+      <Say x={222} y={22} tone="muted">
+        the gap
+      </Say>
+      <Say x={252} y={74} tone="amber">
+        sprinter
+      </Say>
+      <Say x={156} y={74} tone="white">
+        jogger
+      </Say>
+      <Say x={204} y={149} tone="white">
+        one track, one gap
+      </Say>
+    </>
+  );
+}
+
+/** Our count: the share of signal crosses with a higher close 10 days later, after a cross up, a cross down and on any day */
+function CountBarsMacd() {
+  const base = 100;
+  const k = 0.9;
+  const bars: [number, string, number, string][] = [
+    [140, 'Cross up', 52.2, styles.amber],
+    [204, 'Cross down', 55.1, styles.amber],
+    [268, 'Any day', 50.9, styles.muted],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        higher 10 days later
+      </Say>
+      {bars.map(([cx, name, value, tone]) => (
+        <g key={name}>
+          <rect
+            x={cx - 20}
+            y={base - value * k}
+            width="40"
+            height={value * k}
+            rx="3"
+            className={`${styles.body} ${tone}`}
+          />
+          <Say x={cx} y={base - value * k - 4} tone="white">
+            {value.toFixed(1)}
+          </Say>
+          <Say x={cx} y={base + 13} tone="white">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={128} tone="muted">
+        Bitcoin, daily closes, Bybit spot
+      </Say>
+      <Say x={204} y={146} tone="muted">
+        days overlap: a tendency, not a rule
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 57 (chapter 16, 2026-12-22): speed lines in a plan ───
+// The candles, the thermometers and the panes are made up (no figures but the two readings the caption names, which are
+// Bitcoin's on 22 August 2026); the nine bars are drawn from our count of Bitcoin, Solana and LINK (Bybit spot daily
+// candles, closed days to 20 Dec 2026). Amber and white; green and red only for an up or a down candle.
+
+const PeekSpeedPlan = peek([
+  { Icon: Swap, line1: 'Agree', line2: 'or clash' },
+  { Icon: Stack, line1: 'Same', line2: 'closes' },
+  { Icon: Waves, line1: 'Flat or', line2: 'trend' },
+  { Icon: Target, line1: 'Plan', line2: 'sets size' },
+]);
+
+/** Two thermometers on one wall with a window between them, reading 22 and 24 */
+function TwoThermometers() {
+  const reading = (cx: number, value: number) => {
+    const fill = 20 + (value - 20) * 6;
+    return (
+      <g key={cx}>
+        <rect
+          x={cx - 6}
+          y="22"
+          width="12"
+          height="84"
+          rx="6"
+          className={`${styles.stroke} ${styles.white}`}
+          fill="none"
+          strokeWidth="2"
+        />
+        <circle cx={cx} cy="114" r="11" className={`${styles.body} ${styles.amber}`} />
+        <rect
+          x={cx - 3}
+          y={106 - fill}
+          width="6"
+          height={fill + 4}
+          rx="3"
+          className={`${styles.body} ${styles.amber}`}
+        />
+        <Say x={cx} y={141} tone="white">
+          {String(value)}
+        </Say>
+      </g>
+    );
+  };
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <rect
+        x="176"
+        y="30"
+        width="56"
+        height="60"
+        rx="3"
+        className={`${styles.stroke} ${styles.muted}`}
+        fill="none"
+        strokeWidth="2"
+      />
+      <line
+        x1="204"
+        x2="204"
+        y1="30"
+        y2="90"
+        className={`${styles.stroke} ${styles.muted}`}
+        strokeWidth="1.5"
+      />
+      <line
+        x1="176"
+        x2="232"
+        y1="60"
+        y2="60"
+        className={`${styles.stroke} ${styles.muted}`}
+        strokeWidth="1.5"
+      />
+      {reading(130, 22)}
+      {reading(278, 24)}
+      <Say x={204} y={141} tone="muted">
+        one room
+      </Say>
+      <Say x={204} y={106} tone="amber">
+        same air
+      </Say>
+    </>
+  );
+}
+
+/** The fallback for the two-pane scenes: candles climbing, an RSI line high over its 70 line, MACD gap bars widening */
+function ClashPanes() {
+  const candles = fromCloses([20, 21, 22.4, 21.6, 23, 24.6, 24, 25.8, 27, 26.4, 28, 29, 30]);
+  const rsi = [58, 64, 61, 68, 74, 71, 77, 80, 78, 82, 86, 80];
+  const rsiTop = 70;
+  const rsiH = 26;
+  const ry = (v: number) => rsiTop + rsiH - ((v - 50) / 40) * rsiH;
+  const zero = 128;
+  const gaps = [3, 6, 9, 13, 16, 14, 18, 22, 24, 27, 28, 30];
+  const bx = (i: number) => 104 + (146 / 12) * i;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Candles bars={candles} x={104} y={14} width={146} height={44} />
+      <line
+        x1="104"
+        x2="250"
+        y1={ry(70)}
+        y2={ry(70)}
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+        strokeWidth="1"
+      />
+      <path
+        d={rsi.map((v, i) => `${i ? 'L' : 'M'}${bx(i) + 6} ${ry(v)}`).join(' ')}
+        className={`${styles.stroke} ${styles.amber}`}
+        fill="none"
+        strokeWidth="2"
+      />
+      <Say x={258} y={ry(80) + 4} tone="amber" anchor="start">
+        RSI 80.1
+      </Say>
+      <line
+        x1="104"
+        x2="250"
+        y1={zero}
+        y2={zero}
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+        strokeWidth="1"
+      />
+      {gaps.map((g, i) => (
+        <rect
+          key={i}
+          x={bx(i) + 1}
+          y={zero - g}
+          width="9"
+          height={g}
+          rx="1"
+          className={`${styles.body} ${styles.white}`}
+        />
+      ))}
+      <Say x={258} y={zero - 14} tone="white" anchor="start">
+        MACD gap
+      </Say>
+      <Say x={258} y={zero - 2} tone="white" anchor="start">
+        still wider
+      </Say>
+      <Say x={204} y={149} tone="white">
+        two lines, two readings
+      </Say>
+    </>
+  );
+}
+
+/** Our count: the share of days with a higher close 10 days later, after both lines leaned up, both leaned down, and on any day */
+function CountBarsAgree() {
+  const base = 90;
+  const k = 0.7;
+  const groups: [number, string, number, number, number][] = [
+    [134, 'BTC', 55, 48, 52],
+    [204, 'SOL', 50, 48, 48],
+    [274, 'LINK', 44, 48, 47],
+  ];
+  const tones = [styles.amber, styles.white, styles.muted];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        higher 10 days later
+      </Say>
+      {groups.map(([cx, name, ...values]) => (
+        <g key={name}>
+          {values.map((v, i) => (
+            <g key={i}>
+              <rect
+                x={cx - 29 + i * 20}
+                y={base - v * k}
+                width="18"
+                height={v * k}
+                rx="2"
+                className={`${styles.body} ${tones[i]}`}
+              />
+              <Say x={cx - 20 + i * 20} y={base + 11} tone="white">
+                {String(v)}
+              </Say>
+            </g>
+          ))}
+          <Say x={cx} y={base + 23} tone="muted">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={126} tone="amber">
+        amber: both up, white: both down
+      </Say>
+      <Say x={204} y={138} tone="muted">
+        grey: any day, daily closes, Bybit
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        days overlap: a tendency, not a rule
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 58 (chapter 17, 2026-12-22): two lines round the average ───
+// The closes, the candles and the lines are made up (SunCoin; no real figures in them); the two bar pictures are
+// drawn from our counts of Bitcoin, Solana and LINK (Bybit spot daily candles, closed days to 20 Dec 2026). Amber
+// and white; green and red only for an up or a down candle.
+
+const PeekBands = peek([
+  { Icon: ChartLine, line1: 'Average', line2: 'and a gap' },
+  { Icon: Ruler, line1: 'Wide or', line2: 'narrow' },
+  { Icon: Prohibit, line1: 'Not a', line2: 'fence' },
+  { Icon: Target, line1: 'Touch is', line2: 'no signal' },
+]);
+
+/** Four made-up closes, 96, 104, 96 and 104, round their average of 100: each with a bar showing how far it sits */
+function DistanceBars() {
+  const y = (v: number) => 76 - (v - 100) * 5;
+  const closes = [96, 104, 96, 104];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        SunCoin, made up
+      </Say>
+      <line
+        x1="100"
+        x2="308"
+        y1={y(100)}
+        y2={y(100)}
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+        strokeWidth="1.5"
+      />
+      {closes.map((v, i) => {
+        const cx = 128 + i * 48;
+        const up = v > 100;
+        return (
+          <g key={i}>
+            <rect
+              x={cx - 7}
+              y={up ? y(v) : y(100)}
+              width="14"
+              height={Math.abs(y(v) - y(100))}
+              rx="2"
+              className={`${styles.body} ${styles.white}`}
+            />
+            <Say x={cx} y={up ? y(v) - 5 : y(v) + 13} tone="white">
+              {String(v)}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={124} tone="amber">
+        average 100: every close is 4 away
+      </Say>
+    </>
+  );
+}
+
+/** Three lines round made-up candles: close together on the left, far apart on the right (the lessons' charts' fallback) */
+function BandLines() {
+  const xs = [112, 135, 158, 181, 204, 227, 250, 273, 296];
+  const upper = [52, 52, 51, 49, 44, 38, 32, 28, 26];
+  const lower = [82, 82, 83, 85, 90, 98, 104, 108, 110];
+  const middle = upper.map((u, i) => (u + lower[i]) / 2);
+  const closes = [67, 66, 69, 65, 63, 56, 49, 45, 43];
+  const line = (ys: number[]) => ys.map((v, i) => `${i ? 'L' : 'M'}${xs[i]} ${v}`).join(' ');
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        three lines round the price
+      </Say>
+      <path d={line(upper)} className={`${styles.stroke} ${styles.amber}`} strokeWidth="1.5" />
+      <path d={line(lower)} className={`${styles.stroke} ${styles.amber}`} strokeWidth="1.5" />
+      <path d={line(middle)} className={`${styles.stroke} ${styles.white}`} strokeWidth="2" />
+      {xs.map((x, i) => {
+        const up = i > 0 && closes[i] < closes[i - 1];
+        return (
+          <g key={x} className={up ? styles.up : styles.down}>
+            <line x1={x} x2={x} y1={closes[i] - 7} y2={closes[i] + 7} className={styles.wick} />
+            <rect
+              x={x - 5}
+              y={closes[i] - 4}
+              width="10"
+              height="8"
+              rx="1"
+              className={styles.body}
+            />
+          </g>
+        );
+      })}
+      <Say x={204} y={128} tone="white">
+        top, middle and bottom line
+      </Say>
+      <Say x={204} y={146} tone="amber">
+        close: calm, far apart: wild
+      </Say>
+    </>
+  );
+}
+
+/** Our count: 87 of every 100 closes sat between the two outer lines, drawn as 100 squares */
+function BandsInside() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {Array.from({ length: 100 }, (_, i) => (
+        <rect
+          key={i}
+          x={108 + (i % 10) * 12}
+          y={20 + Math.floor(i / 10) * 12}
+          width="10"
+          height="10"
+          rx="2"
+          className={`${styles.body} ${i < 87 ? styles.amber : styles.muted}`}
+        />
+      ))}
+      <Say x={236} y={64} tone="amber" anchor="start">
+        87 inside
+      </Say>
+      <Say x={236} y={78} tone="muted" anchor="start">
+        13 outside
+      </Say>
+      <Say x={236} y={98} tone="white" anchor="start">
+        of 100 closes
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        3 coins, daily closes, Bybit spot
+      </Say>
+    </>
+  );
+}
+
+/** Our count after a first close beyond a line: back at the middle within 10 days, and the next close also beyond, above against below */
+function CountBarsBands() {
+  const base = 88;
+  const k = 0.6;
+  const groups: [number, string, string, number, number][] = [
+    [160, 'back to middle', 'in 10 days', 44.7, 33.9],
+    [262, 'next close', 'also beyond', 62.1, 53.7],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        after a first close beyond a line
+      </Say>
+      {groups.map(([cx, line1, line2, above, below]) => (
+        <g key={line1}>
+          {[
+            [cx - 32, above, styles.amber],
+            [cx + 2, below, styles.white],
+          ].map(([x, v, tone]) => (
+            <g key={String(x)}>
+              <rect
+                x={Number(x)}
+                y={base - Number(v) * k}
+                width="30"
+                height={Number(v) * k}
+                rx="2"
+                className={`${styles.body} ${tone}`}
+              />
+              <Say x={Number(x) + 15} y={base - Number(v) * k - 4} tone="white">
+                {Number(v).toFixed(1)}
+              </Say>
+            </g>
+          ))}
+          <Say x={cx} y={base + 13} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 25} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={126} tone="amber">
+        amber: over the top line
+      </Say>
+      <Say x={204} y={138} tone="white">
+        white: under the bottom line
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        132 and 121 events, Bybit spot
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 59 (chapter 17, 2026-12-22): after the calm ───
+// The candles and the lines are made up (no real figures in them); the two bar pictures are drawn from our counts of
+// Bitcoin, Solana and LINK (Bybit spot daily candles, closed days to 20 Dec 2026). Amber and white; green and red only
+// for an up or a down candle.
+
+const PeekSqueeze = peek([
+  { Icon: Moon, line1: 'Calm,', line2: 'then?' },
+  { Icon: Compass, line1: 'Which', line2: 'way?' },
+  { Icon: Target, line1: 'Close,', line2: 'not poke' },
+  { Icon: Notebook, line1: 'Plan', line2: 'first' },
+]);
+
+/** Our count after a squeeze: wider swings in the next 10 days, against any very calm stretch and any day */
+function CountBarsSqueeze() {
+  const base = 88;
+  const k = 0.6;
+  const groups: [number, string, string, number, string][] = [
+    [140, 'after a', 'squeeze', 74.5, styles.amber],
+    [204, 'any very', 'calm stretch', 80.4, styles.white],
+    [268, 'any', 'day', 48.5, styles.muted],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        wider swings in the next 10 days
+      </Say>
+      {groups.map(([cx, line1, line2, v, tone]) => (
+        <g key={line1}>
+          <rect
+            x={cx - 18}
+            y={base - v * k}
+            width="36"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${tone}`}
+          />
+          <Say x={cx} y={base - v * k - 4} tone="white">
+            {v.toFixed(1)}
+          </Say>
+          <Say x={cx} y={base + 13} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 25} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={126} tone="amber">
+        47 squeezes, 3 coins
+      </Say>
+      <Say x={204} y={138} tone="muted">
+        a squeeze spots a calm, not a special one
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        Bybit spot, daily
+      </Say>
+    </>
+  );
+}
+
+/** Our count after the first close beyond a band that followed a squeeze, against any first close beyond a band */
+function CountBarsPoke() {
+  const base = 88;
+  const k = 0.6;
+  const groups: [number, string, string, number, string][] = [
+    [128, 'back inside', 'next close', 36, styles.amber],
+    [204, 'further on', 'in 10 days', 66.7, styles.amber],
+    [280, 'any first', 'beyond band', 50.2, styles.muted],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        first close beyond a band
+      </Say>
+      {groups.map(([cx, line1, line2, v, tone]) => (
+        <g key={line1}>
+          <rect
+            x={cx - 18}
+            y={base - v * k}
+            width="36"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${tone}`}
+          />
+          <Say x={cx} y={base - v * k - 4} tone="white">
+            {String(v)}
+          </Say>
+          <Say x={cx} y={base + 13} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 25} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={126} tone="amber">
+        amber: after a squeeze (45)
+      </Say>
+      <Say x={204} y={138} tone="muted">
+        grey: any first close beyond a band (253)
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        a small lean, not a rule
+      </Say>
+    </>
+  );
+}
+
+/** Made-up candles and three lines: calm and close together, then two ways out of the same calm */
+function SqueezeExits() {
+  const calmX = [112, 130, 148, 166, 184];
+  const calmClose = [68, 66, 69, 67, 68];
+  const outX = [208, 232, 256, 280];
+  const up = [58, 48, 38, 30];
+  const down = [78, 88, 98, 106];
+  // The lines run through the calm days, then open both ways
+  const xs = [...calmX, ...outX];
+  const upper = [56, 55, 56, 55, 55, 46, 36, 28, 22];
+  const lower = [80, 81, 80, 81, 80, 90, 100, 108, 114];
+  const middle = upper.map((u, i) => (u + lower[i]) / 2);
+  const line = (ys: number[]) => ys.map((v, i) => `${i ? 'L' : 'M'}${xs[i]} ${v}`).join(' ');
+  const candle = (x: number, c: number, isUp: boolean, key: string) => (
+    <g key={key} className={isUp ? styles.up : styles.down}>
+      <line x1={x} x2={x} y1={c - 6} y2={c + 6} className={styles.wick} />
+      <rect x={x - 5} y={c - 3.5} width="10" height="7" rx="1" className={styles.body} />
+    </g>
+  );
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        three lines round the price
+      </Say>
+      <path d={line(upper)} className={`${styles.stroke} ${styles.amber}`} strokeWidth="1.5" />
+      <path d={line(lower)} className={`${styles.stroke} ${styles.amber}`} strokeWidth="1.5" />
+      <path d={line(middle)} className={`${styles.stroke} ${styles.white}`} strokeWidth="2" />
+      {calmX.map((x, i) => candle(x, calmClose[i], i % 2 === 0, `c${x}`))}
+      {outX.map((x, i) => candle(x, up[i], true, `u${x}`))}
+      {outX.map((x, i) => candle(x, down[i], false, `d${x}`))}
+      <Say x={204} y={132} tone="white">
+        top, middle and bottom line
+      </Say>
+      <Say x={204} y={146} tone="amber">
+        same calm, two ways out
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 60 (chapter 17, 2026-12-22): how far a day usually travels ───
+// The candles and the SunCoin sums are made up; the bar pictures are drawn from our counts of Bitcoin, Solana and LINK
+// (Bybit spot daily candles, closed days to 20 Dec 2026), and `atrBars` from Bitcoin's real days of 1 to 6 December
+// 2026. Amber and white; green and red only for an up or a down candle.
+
+const PeekAtr = peek([
+  { Icon: Ruler, line1: 'True', line2: 'range' },
+  { Icon: ChartLine, line1: '14-day', line2: 'ATR' },
+  { Icon: Target, line1: 'Stop at', line2: 'k × ATR' },
+  { Icon: ArrowsClockwise, line1: 'Swings', line2: 'carry on' },
+]);
+
+/** Three bars of one count, each with its value over it and two lines under it (a flat 3% stop, or a stop in ATRs) */
+function CountThree({
+  title,
+  groups,
+  notes,
+  decimals = 0,
+}: {
+  title: string;
+  decimals?: number;
+  groups: [number, string, string, number, string][];
+  notes: [string, 'amber' | 'white' | 'muted'][];
+}) {
+  const base = 84;
+  const k = 0.6;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        {title}
+      </Say>
+      {groups.map(([cx, line1, line2, v, tone]) => (
+        <g key={`${line1}${line2}`}>
+          <rect
+            x={cx - 18}
+            y={base - v * k}
+            width="36"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${tone}`}
+          />
+          <Say x={cx} y={base - v * k - 4} tone="white">
+            {v.toFixed(decimals)}
+          </Say>
+          <Say x={cx} y={base + 13} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 25} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      {notes.map(([text, tone], i) => (
+        <Say key={text} x={204} y={126 + i * 12} tone={tone}>
+          {text}
+        </Say>
+      ))}
+    </>
+  );
+}
+
+/** Our count of a flat 3% stop: reached within 5 days on 54% of Bitcoin's days, 75% of Solana's and 75% of LINK's */
+function FixedStops() {
+  return (
+    <CountThree
+      title="a stop 3% under the close"
+      groups={[
+        [140, 'Bitcoin', '', 54, styles.amber],
+        [204, 'Solana', '', 75, styles.amber],
+        [268, 'LINK', '', 75, styles.amber],
+      ]}
+      notes={[
+        ['reached within 5 days', 'amber'],
+        ['the same 3%, three very different coins', 'muted'],
+        ['Bybit spot, daily', 'muted'],
+      ]}
+    />
+  );
+}
+
+/** Our count of a stop in ATRs: reached within 5 days on 44.4%, 15.7% and 6.0% of days, three coins pooled */
+function AtrStops() {
+  return (
+    <CountThree
+      title="a stop 1, 2 or 3 × ATR under the close"
+      decimals={1}
+      groups={[
+        [140, 'stop at', '1 × ATR', 44.4, styles.amber],
+        [204, 'stop at', '2 × ATR', 15.7, styles.amber],
+        [268, 'stop at', '3 × ATR', 6.0, styles.amber],
+      ]}
+      notes={[
+        ['reached within 5 days, 5,603 days', 'amber'],
+        ['Bitcoin, Solana and LINK ended close', 'muted'],
+        ['Bybit spot, daily', 'muted'],
+      ]}
+    />
+  );
+}
+
+/** Our count of a target and a stop the same distance away: touched about equally often at 1 × and 2 × ATR */
+function CountBarsTarget() {
+  const base = 88;
+  const k = 1;
+  const pairs: [number, string, string, number, string][] = [
+    [128, 'target', '1 ×', 43.4, styles.white],
+    [164, 'stop', '1 ×', 44.4, styles.amber],
+    [244, 'target', '2 ×', 16.6, styles.white],
+    [280, 'stop', '2 ×', 15.7, styles.amber],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        touched within 5 days
+      </Say>
+      {pairs.map(([cx, line1, line2, v, tone]) => (
+        <g key={`${line1}${line2}`}>
+          <rect
+            x={cx - 14}
+            y={base - v * k}
+            width="28"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${tone}`}
+          />
+          <Say x={cx} y={base - v * k - 4} tone="white">
+            {String(v)}
+          </Say>
+          <Say x={cx} y={base + 13} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 25} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={126} tone="amber">
+        a distance, not an edge
+      </Say>
+      <Say x={204} y={138} tone="muted">
+        k × ATR above against k × ATR below
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        3 coins, 5,603 days
+      </Say>
+    </>
+  );
+}
+
+/** One made-up candle after a jump: three distances measured from yesterday's close and today's low and high, the longest lit */
+function TrueRange() {
+  const y = (p: number) => 112 - (p - 50) * 8;
+  const arrows: [number, number, number, string, string, string, boolean][] = [
+    [184, y(52), y(56), '4.00', 'high', '− low', false],
+    [238, y(50), y(56), '6.00', 'high −', 'close', true],
+    [292, y(52), y(50), '−2.00', 'close', '− low', false],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        SunCoin, made up: three distances
+      </Say>
+      {[56, 52, 50].map((p) => (
+        <line
+          key={p}
+          x1="100"
+          x2="310"
+          y1={y(p)}
+          y2={y(p)}
+          className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+          strokeWidth="1"
+        />
+      ))}
+      <g className={styles.up}>
+        <line x1="112" x2="112" y1={y(50.2)} y2={y(48.3)} className={styles.wick} />
+        <rect
+          x="106"
+          y={y(50)}
+          width="12"
+          height={y(48.6) - y(50)}
+          rx="1"
+          className={styles.body}
+        />
+      </g>
+      <g className={styles.up}>
+        <line x1="150" x2="150" y1={y(56)} y2={y(52)} className={styles.wick} />
+        <rect x="143" y={y(55)} width="14" height={y(54) - y(55)} rx="1" className={styles.body} />
+      </g>
+      {arrows.map(([x, from, to, value, line1, line2, lit]) => (
+        <g key={value}>
+          <line
+            x1={x}
+            x2={x}
+            y1={from}
+            y2={to}
+            className={`${styles.stroke} ${lit ? styles.amber : styles.muted}`}
+            strokeWidth={lit ? 3 : 1.5}
+          />
+          <Say x={x} y={56} tone={lit ? 'amber' : 'muted'}>
+            {value}
+          </Say>
+          <Say x={x} y={123} tone={lit ? 'white' : 'muted'}>
+            {line1}
+          </Say>
+          <Say x={x} y={134} tone={lit ? 'white' : 'muted'}>
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={149} tone="amber">
+        the biggest counts: 6.00
+      </Say>
+    </>
+  );
+}
+
+/** Fourteen made-up true ranges and one tall new one: the ATR line moves up by a sliver */
+function AtrSmooth() {
+  const base = 112;
+  const old = [20, 26, 18, 24, 30, 22, 26, 20, 24, 28, 22, 26, 24, 20];
+  const mean = old.reduce((a, b) => a + b, 0) / 14;
+  const next = (mean * 13 + 70) / 14;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        14 true ranges and one wild day, made up
+      </Say>
+      {old.map((h, i) => (
+        <rect
+          key={i}
+          x={106 + i * 11}
+          y={base - h}
+          width="7"
+          height={h}
+          rx="1"
+          className={`${styles.body} ${styles.white}`}
+        />
+      ))}
+      <rect
+        x={274}
+        y={base - 70}
+        width="9"
+        height={70}
+        rx="1"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <path
+        d={`M104 ${base - mean} L262 ${base - mean} L290 ${base - next}`}
+        className={`${styles.stroke} ${styles.white}`}
+        strokeWidth="2"
+      />
+      <Say x={204} y={130} tone="white">
+        one wild day lifts the line a little
+      </Say>
+      <Say x={204} y={144} tone="muted">
+        by a 14th of how far it beat the line
+      </Say>
+    </>
+  );
+}
+
+/** A stop two ATRs under an entry: the entry line, two brackets of one ATR each, and the stop line (SunCoin, made up) */
+function AtrStopSum() {
+  const y = (p: number) => 44 + (100 - p) * 5.5;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        SunCoin, made up
+      </Say>
+      <line
+        x1="112"
+        x2="300"
+        y1={y(100)}
+        y2={y(100)}
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <line
+        x1="112"
+        x2="300"
+        y1={y(91.28)}
+        y2={y(91.28)}
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <path
+        d={`M130 ${y(100)} L130 ${y(91.28)} M124 ${y(100)} L136 ${y(100)} M124 ${y(95.64)} L136 ${y(95.64)} M124 ${y(91.28)} L136 ${y(91.28)}`}
+        className={`${styles.stroke} ${styles.muted}`}
+        strokeWidth="1.5"
+      />
+      <Say x={146} y={y(97.8) + 4} tone="muted" anchor="start">
+        ATR 4.36
+      </Say>
+      <Say x={146} y={y(93.5) + 4} tone="muted" anchor="start">
+        ATR 4.36
+      </Say>
+      <Say x={236} y={y(100) - 5} tone="white">
+        entry 100.00
+      </Say>
+      <Say x={236} y={y(91.28) + 14} tone="amber">
+        stop 91.28
+      </Say>
+      <Say x={204} y={128} tone="amber">
+        stop 2 × ATR below the entry
+      </Say>
+      <Say x={204} y={142} tone="muted">
+        before fees and any fill below the stop
+      </Say>
+    </>
+  );
+}
+
+/** Bitcoin's real days of 1 to 6 December 2026: candles, a bar of true range under each, and the ATR line (the charts' fallback) */
+function AtrBars() {
+  const days = [
+    { o: 59_613.1, h: 61_509.1, l: 59_264.2, c: 59_694.3, tr: 2_244.9, atr: 2_827.53 },
+    { o: 59_694.3, h: 60_745.8, l: 58_785.4, c: 58_934.2, tr: 1_960.4, atr: 2_765.59 },
+    { o: 58_934.2, h: 59_648.4, l: 50_848.0, c: 52_851.1, tr: 8_800.4, atr: 3_196.65 },
+    { o: 52_851.1, h: 53_656.7, l: 41_858.0, c: 45_490.8, tr: 11_798.7, atr: 3_811.08 },
+    { o: 45_490.8, h: 45_931.2, l: 40_850.0, c: 43_081.3, tr: 5_081.2, atr: 3_901.81 },
+    { o: 43_081.3, h: 47_366.4, l: 42_935.4, c: 46_434.1, tr: 4_431.0, atr: 3_939.6 },
+  ];
+  const sy = scaleTo(40_850, 61_509.1, 26, 66);
+  const base = 140;
+  const bar = (v: number) => (v * 38) / 11_800;
+  const x = (i: number) => 120 + i * 38;
+  const line = days.map((d, i) => `${i ? 'L' : 'M'}${x(i)} ${base - bar(d.atr)}`).join(' ');
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={20} tone="muted">
+        Bitcoin, 1 to 6 December 2026
+      </Say>
+      {days.map((d, i) => (
+        <g key={i}>
+          <Ohlc c={{ open: d.o, close: d.c, high: d.h, low: d.l }} cx={x(i)} w={12} sy={sy} />
+          <rect
+            x={x(i) - 8}
+            y={base - bar(d.tr)}
+            width="16"
+            height={bar(d.tr)}
+            rx="1"
+            className={`${styles.body} ${styles.white}`}
+          />
+        </g>
+      ))}
+      <path d={line} className={`${styles.stroke} ${styles.amber}`} strokeWidth="2" />
+      <Say x={204} y={152} tone="muted">
+        bars: true range · line: ATR
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 61 (chapter 18, 2026-12-22): four ways to get in ───
+// The candles are made up; the two bars are drawn from our count of Bitcoin, Solana and LINK (Bybit spot daily
+// candles, closed days to 20 Dec 2026). Amber and white; green and red only for an up or a down candle.
+
+const PeekEntryStyles = peek([
+  { Icon: Target, line1: 'Entry', line2: 'trigger' },
+  { Icon: TrendUp, line1: 'Break', line2: 'or return' },
+  { Icon: Compass, line1: 'Floor', line2: 'or turn' },
+  { Icon: ListChecks, line1: 'Our', line2: 'count' },
+]);
+
+/** A made-up zone top: one candle that closes above it (the trigger is met), one that only pokes a wick over it */
+function EntryTrigger() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <line
+        x1="104"
+        x2="304"
+        y1="62"
+        y2="62"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={204} y={57} tone="amber">
+        zone top
+      </Say>
+      <g className={styles.up}>
+        <line x1="150" x2="150" y1="36" y2="88" className={styles.wick} />
+        <rect x="143" y="42" width="14" height="40" rx="1" className={styles.body} />
+      </g>
+      <g className={styles.up}>
+        <line x1="258" x2="258" y1="40" y2="100" className={styles.wick} />
+        <rect x="251" y="72" width="14" height="22" rx="1" className={styles.body} />
+      </g>
+      <Say x={150} y={116} tone="white">
+        close above:
+      </Say>
+      <Say x={150} y={128} tone="amber">
+        trigger met
+      </Say>
+      <Say x={258} y={116} tone="white">
+        wick only:
+      </Say>
+      <Say x={258} y={128} tone="muted">
+        not yet
+      </Say>
+      <Say x={204} y={147} tone="muted">
+        one event, written before
+      </Say>
+    </>
+  );
+}
+
+/** Our count of buying a return to the old high, against buying at the close, mean 10-day return a confirmed break */
+function CountBarsReturn() {
+  const base = 88;
+  const k = 26;
+  const groups: [number, string, string, number, string][] = [
+    [160, 'buy the return,', 'no fill = 0', 1.1, styles.amber],
+    [248, 'buy at the', 'close', 1.8, styles.white],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        10-day return a confirmed break, in %
+      </Say>
+      {groups.map(([cx, line1, line2, v, tone]) => (
+        <g key={line1}>
+          <rect
+            x={cx - 22}
+            y={base - v * k}
+            width="44"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${tone}`}
+          />
+          <Say x={cx} y={base - v * k - 4} tone="white">
+            {`+${v.toFixed(1)}`}
+          </Say>
+          <Say x={cx} y={base + 13} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 25} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={126} tone="amber">
+        before fees; our recipe
+      </Say>
+      <Say x={204} y={138} tone="muted">
+        overlapping days
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        three coins, Bybit spot
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 62 (chapter 18, 2026-12-22): go early, or wait for proof ───
+// The candle and the coins are made up; the two bars are drawn from our count of Bitcoin, Solana and LINK (Bybit spot
+// daily candles, closed days to 20 Dec 2026). Amber and white; green only for the up candle.
+
+const PeekEarlyProof = peek([
+  { Icon: Clock, line1: 'Early', line2: 'entry' },
+  { Icon: Ruler, line1: 'Stop', line2: 'and size' },
+  { Icon: ListChecks, line1: 'Our', line2: 'count' },
+  { Icon: Stack, line1: 'Two', line2: 'pieces' },
+]);
+
+/** A candle still forming above a dashed level: an arrow before its close (early) and one after it (proof) */
+function EarlyOrProof() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <line
+        x1="104"
+        x2="304"
+        y1="64"
+        y2="64"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={106} y={58} tone="amber" anchor="start">
+        level
+      </Say>
+      <line
+        x1="204"
+        x2="204"
+        y1="30"
+        y2="52"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      <g className={styles.up}>
+        <line x1="204" x2="204" y1="52" y2="104" className={styles.wick} />
+        <rect x="196" y="56" width="16" height="36" rx="1" className={styles.body} />
+      </g>
+      <PathArrow
+        points={[
+          [148, 112],
+          [188, 94],
+        ]}
+        className={styles.amber}
+      />
+      <PathArrow
+        points={[
+          [260, 112],
+          [220, 94],
+        ]}
+        className={styles.white}
+      />
+      <Say x={104} y={126} tone="amber" anchor="start">
+        early:
+      </Say>
+      <Say x={104} y={138} tone="muted" anchor="start">
+        before the close
+      </Say>
+      <Say x={226} y={126} tone="white" anchor="start">
+        proof:
+      </Say>
+      <Say x={226} y={138} tone="muted" anchor="start">
+        after the close
+      </Say>
+      <Say x={204} y={22} tone="muted">
+        a candle is final at its close
+      </Say>
+    </>
+  );
+}
+
+/** Our count of buying at the level (a best case) against waiting for a close above, mean 10-day return a push */
+function CountBarsEarly() {
+  const base = 88;
+  const k = 30;
+  const groups: [number, string, string, number, string][] = [
+    [160, 'buy at the', 'level, best case', 1.5, styles.amber],
+    [248, 'wait for the', 'close above', 1.4, styles.white],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={22} tone="muted">
+        average 10-day return a push, in %
+      </Say>
+      {groups.map(([cx, line1, line2, v, tone]) => (
+        <g key={line1}>
+          <rect
+            x={cx - 22}
+            y={base - v * k}
+            width="44"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${tone}`}
+          />
+          <Say x={cx} y={base - v * k - 4} tone="white">
+            {`+${v.toFixed(1)}`}
+          </Say>
+          <Say x={cx} y={base + 13} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 25} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={126} tone="amber">
+        before fees; our recipe
+      </Say>
+      <Say x={204} y={138} tone="muted">
+        overlapping days, 167 pushes
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        three coins, Bybit spot
+      </Say>
+    </>
+  );
+}
+
+/** Two rows of three coins bought at two prices, one average cost line between them and one stop line under both */
+function SplitEntry() {
+  const rows: [number, string, string, string][] = [
+    [40, 'first piece,', 'early', styles.white],
+    [96, 'second piece,', 'after the close', styles.amber],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {rows.map(([y, line1, line2, tone]) => (
+        <g key={line1}>
+          {[126, 152, 178].map((cx) => (
+            <circle key={cx} cx={cx} cy={y} r="9" className={`${styles.body} ${tone}`} />
+          ))}
+          <Say x={206} y={y - 2} tone="white" anchor="start">
+            {line1}
+          </Say>
+          <Say x={206} y={y + 10} tone="muted" anchor="start">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <line x1="108" x2="300" y1="68" y2="68" className={`${styles.stroke} ${styles.white}`} />
+      <Say x={112} y={80} tone="white" anchor="start">
+        average cost
+      </Say>
+      <line
+        x1="108"
+        x2="300"
+        y1="124"
+        y2="124"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={204} y={140} tone="amber">
+        one stop price under both
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 63 (chapter 18, 2026-12-22): from a way to an order ───
+// The map and the day boxes are drawn; the strip is a magnified piece of Solana's 20 September 2026 candle (Bybit spot
+// daily, low 107.42), the gap enlarged. Amber and white; red only for the down candle.
+
+const PeekStyleOrder = peek([
+  { Icon: CursorClick, line1: 'Pick the', line2: 'order' },
+  { Icon: ArrowsVertical, line1: 'Inside', line2: 'the band' },
+  { Icon: Prohibit, line1: 'Cancel', line2: 'rule' },
+  { Icon: PencilSimple, line1: 'Write', line2: 'it down' },
+]);
+
+/** Four ways to get in, each joined to its order: two to a market buy, two to a limit buy, one faint line to a Perpetual stop buy */
+function OrderMap() {
+  const rows: [number, string, string, string, string, 'amber' | 'muted'][] = [
+    [40, 'break, turn', 'market buy', 'after the close', styles.white, 'amber'],
+    [82, 'return, floor', 'limit buy', 'waits below the price', styles.white, 'amber'],
+    [124, 'early break', 'stop buy', 'Perpetual only', styles.muted, 'muted'],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {rows.map(([y, way, order, note, arrow, tone]) => (
+        <g key={way}>
+          <Say x={104} y={y + 3} tone="white" anchor="start">
+            {way}
+          </Say>
+          <PathArrow
+            points={[
+              [170, y],
+              [196, y],
+            ]}
+            className={arrow}
+          />
+          <Say x={204} y={y - 3} tone={tone} anchor="start">
+            {order}
+          </Say>
+          <Say x={204} y={y + 10} tone="muted" anchor="start">
+            {note}
+          </Say>
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** A magnified price strip: a down candle's low sits over Zoe's line, so it does not fill; a line over the low does */
+function LimitMiss() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={21} tone="muted">
+        magnified strip, 107.30 to 107.60
+      </Say>
+      <line x1="104" x2="304" y1="67" y2="67" className={`${styles.stroke} ${styles.white}`} />
+      <Say x={106} y={62} tone="white" anchor="start">
+        107.50 fills
+      </Say>
+      <g className={styles.down}>
+        <line x1="204" x2="204" y1="28" y2="96" className={styles.wick} />
+        <rect x="196" y="28" width="16" height="34" rx="1" className={styles.body} />
+      </g>
+      <Say x={190} y={99} tone="muted" anchor="start">
+        low
+      </Say>
+      <line
+        x1="104"
+        x2="304"
+        y1="114"
+        y2="114"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={106} y={127} tone="amber" anchor="start">
+        107.37 no fill
+      </Say>
+      <line x1="238" x2="238" y1="96" y2="114" className={`${styles.stroke} ${styles.muted}`} />
+      <Say x={244} y={108} tone="white" anchor="start">
+        gap 0.05
+      </Say>
+      <Say x={204} y={147} tone="muted">
+        gap enlarged to show it
+      </Say>
+    </>
+  );
+}
+
+/** Two ways to take a waiting order down: five day boxes, and a price line ten percent over the limit */
+function CancelRule() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <g key={i}>
+          <rect
+            x={118 + i * 36}
+            y="20"
+            width="28"
+            height="22"
+            rx="3"
+            className={`${styles.stroke} ${styles.white}`}
+          />
+          <Say x={132 + i * 36} y={35} tone="white">
+            {String(i + 1)}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={58} tone="amber">
+        cancel after 5 days
+      </Say>
+      <line
+        x1="104"
+        x2="304"
+        y1="84"
+        y2="84"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={204} y={78} tone="amber">
+        cancel if price trades up to 118.25
+      </Say>
+      <Say x={204} y={104} tone="muted">
+        10% over the limit, unfilled
+      </Say>
+      <line x1="104" x2="304" y1="134" y2="134" className={`${styles.stroke} ${styles.white}`} />
+      <Say x={204} y={128} tone="white">
+        limit buy 107.50, waiting
+      </Say>
+      <Say x={204} y={148} tone="muted">
+        our examples, not a rule
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 64 (chapter 18, 2026-12-22): traps at the door ───
+// The bars are drawn from our counts of Bitcoin, Solana and LINK (Bybit spot daily, 4-hour and hourly candles, closed
+// periods to 20 Dec 2026); the map's candles are made up. Amber and white; green and red only for an up or a down candle.
+
+const PeekEntryTraps = peek([
+  { Icon: Lightning, line1: 'Chasing', line2: 'a jump' },
+  { Icon: Clock, line1: 'Small', line2: 'clocks' },
+  { Icon: Compass, line1: 'Bigger', line2: 'clock' },
+  { Icon: Eye, line1: 'Check', line2: 'the map' },
+]);
+
+/** Our count of a close 8% or more over the day before (and 5%, 10%), higher 10 days later, against any day */
+function CountBarsJumps() {
+  const base = 88;
+  const k = 1;
+  const groups: [number, string, string, number][] = [
+    [140, '5% jump', '47.4', 47.4],
+    [204, '8% jump', '44.0', 44.0],
+    [268, '10% jump', '44.9', 44.9],
+  ];
+  const any = 48.4;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={21} tone="muted">
+        higher 10 days later, in %
+      </Say>
+      {groups.map(([cx, line1, line2, v]) => (
+        <g key={line1}>
+          <rect
+            x={cx - 20}
+            y={base - v * k}
+            width="40"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={base + 13} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 25} tone="white">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <line
+        x1="104"
+        x2="304"
+        y1={base - any * k}
+        y2={base - any * k}
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+      />
+      <Say x={204} y={base - any * k - 5} tone="white">
+        any day: 48.4
+      </Say>
+      <Say x={204} y={140} tone="amber">
+        our recipe; overlapping days
+      </Say>
+      <Say x={204} y={151} tone="muted">
+        three coins, Bybit spot
+      </Say>
+    </>
+  );
+}
+
+/** Three clocks, one rule: a bar for the signals per 100 coin-days and the share that flipped back */
+function ClockFlips() {
+  const rows: [number, string, number, string][] = [
+    [40, 'hourly', 75.4, '47.8%'],
+    [68, '4-hour', 18.4, '44.9%'],
+    [96, 'daily', 2.9, '40.2%'],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={21} tone="muted">
+        signals per 100 days of one coin
+      </Say>
+      {rows.map(([y, name, v, flip]) => (
+        <g key={name}>
+          <Say x={104} y={y + 4} tone="white" anchor="start">
+            {name}
+          </Say>
+          <rect
+            x="148"
+            y={y - 6}
+            width={Math.max(v * 1.4, 3)}
+            height="12"
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={148 + Math.max(v * 1.4, 3) + 5} y={y + 4} tone="white" anchor="start">
+            {v.toFixed(1)}
+          </Say>
+          <Say x={148} y={y + 18} tone="muted" anchor="start">
+            {`flipped back ${flip}`}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={136} tone="amber">
+        three coins; one rule; our recipe
+      </Say>
+      <Say x={204} y={147} tone="muted">
+        daily sample is small
+      </Say>
+    </>
+  );
+}
+
+/** A made-up daily chart with a zone and a last swing low, and a small hourly window under it with the entry */
+function TopDownMap() {
+  const sy = (v: number) => 80 - (v - 50) * 5;
+  const daily: [number, number, number, number][] = [
+    [52, 55, 56, 51],
+    [55, 57, 58, 54],
+    [57, 54, 58, 53],
+    [54, 56, 57, 53],
+    [56, 59, 60, 55],
+    [59, 57, 60, 56],
+    [57, 59, 60, 56],
+    [59, 58, 60, 57],
+  ];
+  const sh = (v: number) => 135 - (v - 10) * 3;
+  const hourly: [number, number, number, number][] = [
+    [12, 14, 15, 11],
+    [14, 13, 16, 12],
+    [13, 17, 18, 12],
+    [17, 16, 19, 15],
+    [16, 20, 21, 15],
+    [20, 22, 23, 19],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={104} y={21} tone="muted" anchor="start">
+        daily: levels and swings
+      </Say>
+      <line
+        x1="104"
+        x2="304"
+        y1={sy(59.5)}
+        y2={sy(59.5)}
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={290} y={sy(59.5) - 4} tone="amber">
+        zone
+      </Say>
+      <line
+        x1="104"
+        x2="304"
+        y1={sy(51)}
+        y2={sy(51)}
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      <Say x={286} y={sy(51) - 4} tone="muted">
+        swing low
+      </Say>
+      {daily.map(([o, c, h, l], i) => (
+        <Ohlc key={i} c={{ open: o, close: c, high: h, low: l }} cx={118 + i * 22} w={10} sy={sy} />
+      ))}
+      <rect
+        x="120"
+        y="88"
+        width="104"
+        height="52"
+        rx="4"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      {hourly.map(([o, c, h, l], i) => (
+        <Ohlc key={i} c={{ open: o, close: c, high: h, low: l }} cx={136 + i * 16} w={7} sy={sh} />
+      ))}
+      <PathArrow
+        points={[
+          [248, 102],
+          [232, 102],
+        ]}
+        className={styles.amber}
+      />
+      <Say x={252} y={105} tone="amber" anchor="start">
+        entry here
+      </Say>
+      <Say x={172} y={151} tone="muted">
+        hourly: place the entry
+      </Say>
+    </>
+  );
+}
+
+/** Our count of hourly breaks that flipped back, already over the daily 20-day high against well under it */
+function CountBarsMap() {
+  const base = 88;
+  const k = 1;
+  const groups: [number, string, string, number, string][] = [
+    [160, 'already over', 'daily 20-day high', 39.7, styles.amber],
+    [248, 'more than 3%', 'under it', 48.3, styles.white],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={21} tone="muted">
+        hourly breaks that flipped back, in %
+      </Say>
+      {groups.map(([cx, line1, line2, v, tone]) => (
+        <g key={line1}>
+          <rect
+            x={cx - 22}
+            y={base - v * k}
+            width="44"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${tone}`}
+          />
+          <Say x={cx} y={base - v * k - 4} tone="white">
+            {v.toFixed(1)}
+          </Say>
+          <Say x={cx} y={base + 13} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 25} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={128} tone="amber">
+        flip-back test; our recipe
+      </Say>
+      <Say x={204} y={140} tone="muted">
+        hourly breaks, three coins
+      </Say>
+      <Say x={204} y={151} tone="muted">
+        a tilt, not a filter
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 65 (chapter 19, 2026-12-22): room behind the stop ───
+// The candles are made up; the four bars are drawn from our count of 125 breaks on Bitcoin, Solana and LINK (Bybit
+// spot daily candles, closed days to 20 Dec 2026). Amber and white; green and red only for an up or a down candle.
+
+const PeekStopRoom = peek([
+  { Icon: Ruler, line1: 'Stop', line2: 'room' },
+  { Icon: ArrowsVertical, line1: 'Level', line2: 'plus room' },
+  { Icon: Lightning, line1: 'Hit', line2: 'by wicks' },
+  { Icon: ListChecks, line1: 'Our', line2: 'count' },
+]);
+
+/** A made-up level, a bracket of room under it and the stop under that: a wick reaches the level, not the stop */
+function StopRoom() {
+  const sy = (v: number) => 48 + (100 - v) * 4;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <line x1="104" x2="304" y1={sy(100)} y2={sy(100)} className={styles.priceLine} />
+      <Say x={108} y={sy(100) - 5} tone="white" anchor="start">
+        level
+      </Say>
+      <line
+        x1="104"
+        x2="304"
+        y1={sy(88)}
+        y2={sy(88)}
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={108} y={sy(88) + 14} tone="amber" anchor="start">
+        stop
+      </Say>
+      <g className={styles.muted}>
+        <path
+          d={`M 282 ${sy(100)} L 288 ${sy(100)} L 288 ${sy(88)} L 282 ${sy(88)}`}
+          className={styles.stroke}
+        />
+      </g>
+      <Say x={262} y={sy(94) + 4} tone="muted">
+        room
+      </Say>
+      <Ohlc c={{ open: 103, close: 101, high: 104, low: 97 }} cx={160} w={12} sy={sy} />
+      <Ohlc c={{ open: 101, close: 99, high: 102, low: 95 }} cx={204} w={12} sy={sy} />
+      <Say x={204} y={128} tone="amber">
+        an ordinary wick reaches the level
+      </Say>
+      <Say x={204} y={142} tone="muted">
+        and stops short of the stop
+      </Say>
+    </>
+  );
+}
+
+/** Our count of a stop touched within 10 days, at the old high and 0.5, 1 and 2 average ranges under it */
+function CountBarsRoom() {
+  const base = 68;
+  const k = 0.45;
+  const groups: [number, string, string, number, number][] = [
+    [128, 'at the', 'level', 74, 93],
+    [182, '0.5 range', 'under', 61, 76],
+    [236, '1 range', 'under', 44, 55],
+    [290, '2 ranges', 'under', 26, 32],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={19} tone="muted">
+        touched within 10 days, of 125
+      </Say>
+      {groups.map(([cx, line1, line2, v, n]) => (
+        <g key={line1}>
+          <rect
+            x={cx - 20}
+            y={base - v * k}
+            width="40"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={base - v * k - 4} tone="white">
+            {`${v}%`}
+          </Say>
+          <Say x={cx} y={base + 12} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 24} tone="muted">
+            {line2}
+          </Say>
+          <Say x={cx} y={base + 37} tone="white">
+            {String(n)}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={122} tone="amber">
+        daily lows; fills at the stop price
+      </Say>
+      <Say x={204} y={134} tone="muted">
+        our recipe; overlapping days
+      </Say>
+      <Say x={204} y={146} tone="muted">
+        any day, 1.7% under: 86%
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 66 (chapter 19, 2026-12-22): four ways out ───
+// Drawn, no chart. The four bars are drawn from our count of 125 breaks on Bitcoin, Solana and LINK (Bybit spot daily
+// candles, closed days to 20 Dec 2026). Amber and white; green and red only for a loss (the worst trade).
+
+const PeekExitPlan = peek([
+  { Icon: Lightning, line1: 'Exit', line2: 'trigger' },
+  { Icon: Target, line1: 'Stop or', line2: 'target' },
+  { Icon: Clock, line1: 'A sign', line2: 'or clock' },
+  { Icon: ListChecks, line1: 'Our', line2: 'count' },
+]);
+
+/** One buy, four ways out: the exchange sells on the first two, you sell on the last two */
+function ExitFour() {
+  const rows: [number, string, string, 'muted' | 'amber'][] = [
+    [30, 'Target: price rises', 'the exchange sells', 'muted'],
+    [62, 'Stop: price falls', 'the exchange sells', 'muted'],
+    [94, 'Sign: a close under', 'you sell by hand', 'amber'],
+    [126, 'Clock: day 10', 'you sell by hand', 'amber'],
+  ];
+  return (
+    <>
+      <circle cx="122" cy="80" r="17" className={styles.panel} />
+      <Say x={122} y={84} tone="white">
+        Buy
+      </Say>
+      {rows.map(([cy, name, who, tone]) => (
+        <g key={name}>
+          <PathArrow
+            points={[
+              [140, 80 + (cy - 80) * 0.25],
+              [158, cy],
+            ]}
+            className={styles.muted}
+          />
+          <rect x="162" y={cy - 14} width="150" height="28" rx="6" className={styles.panel} />
+          <Say x={168} y={cy - 2} tone="white" anchor="start">
+            {name}
+          </Say>
+          <Say x={168} y={cy + 10} tone={tone} anchor="start">
+            {who}
+          </Say>
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** A take-profit and a stop-loss, one lock, one fires and the other is cancelled (no prices: the card has none) */
+function ExitPairPlain() {
+  return (
+    <>
+      <rect x="96" y="22" width="84" height="40" rx="6" className={styles.panel} />
+      <Say x={138} y={39} tone="white">
+        Take-profit
+      </Say>
+      <Say x={138} y={54} tone="muted">
+        sell above
+      </Say>
+      <rect x="224" y="22" width="88" height="40" rx="6" className={styles.panel} />
+      <Say x={268} y={39} tone="white">
+        Stop-loss
+      </Say>
+      <Say x={268} y={54} tone="muted">
+        sell below
+      </Say>
+      <Say x={202} y={46} tone="amber">
+        or
+      </Say>
+      <PathArrow
+        points={[
+          [138, 66],
+          [166, 88],
+        ]}
+        className={styles.muted}
+      />
+      <PathArrow
+        points={[
+          [268, 66],
+          [238, 88],
+        ]}
+        className={styles.muted}
+      />
+      <rect x="146" y="92" width="112" height="30" rx="6" className={styles.panel} />
+      <Say x={202} y={106} tone="white">
+        your coins
+      </Say>
+      <Say x={202} y={118} tone="muted">
+        locked, one lock
+      </Say>
+      <Say x={202} y={146} tone="amber">
+        one fires, the other is cancelled
+      </Say>
+    </>
+  );
+}
+
+/** Our count: the average result of a trade for four ways out, and the worst trade under each bar */
+function CountBarsExits() {
+  const base = 62;
+  const k = 18;
+  const groups: [number, string, string, number, string][] = [
+    [128, 'stop and', 'target', 0.65, '−4.0'],
+    [182, 'with the', 'sign', 0.34, '−4.0'],
+    [236, 'stop', 'only', 1.29, '−4.0'],
+    [290, 'clock', 'only', 1.72, '−33.5'],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={20} tone="muted">
+        average a trade, %
+      </Say>
+      {groups.map(([cx, line1, line2, v, worst]) => (
+        <g key={line1}>
+          <rect
+            x={cx - 20}
+            y={base - v * k}
+            width="40"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={base - v * k - 4} tone="white">
+            {`+${v.toFixed(2)}`}
+          </Say>
+          <Say x={cx} y={base + 12} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 24} tone="muted">
+            {line2}
+          </Say>
+          <Say x={cx} y={base + 37} tone="muted">
+            worst
+          </Say>
+          <Say x={cx} y={base + 49} tone="down">
+            {worst}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={124} tone="amber">
+        before fees; daily lows and highs
+      </Say>
+      <Say x={204} y={136} tone="muted">
+        stops fill at their price
+      </Say>
+      <Say x={204} y={148} tone="muted">
+        our recipe; overlapping days
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 67 (chapter 19, 2026-12-22): moving the stop up ───
+// Drawn, no chart. The bars are drawn from our count of 125 buys on Bitcoin, Solana and LINK (Bybit spot daily
+// candles, closed days to 20 Dec 2026, 30 days each, a 4% stop to start, daily lows, before fees). Amber and white;
+// green and red only for a loss (the result tag of the entry stop).
+
+const PeekTrailStop = peek([
+  { Icon: TrendUp, line1: 'Raise', line2: 'the stop' },
+  { Icon: ChartLine, line1: 'Under', line2: 'swing lows' },
+  { Icon: Receipt, line1: 'Entry', line2: 'price' },
+  { Icon: ListChecks, line1: 'Our', line2: 'count' },
+]);
+
+/** A ratchet as steps that only climb: the stop clicks up one tread at a time and never back down */
+function RatchetStop() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <path
+        d="M 108 132 L 148 132 L 148 108 L 188 108 L 188 84 L 228 84 L 228 60"
+        className={`${styles.stroke} ${styles.muted}`}
+        fill="none"
+      />
+      <circle cx="208" cy="84" r="5" className={`${styles.body} ${styles.amber}`} />
+      <Say x={208} y={74} tone="amber">
+        stop
+      </Say>
+      <PathArrow
+        points={[
+          [262, 112],
+          [262, 52],
+        ]}
+        className={styles.white}
+      />
+      <Say x={262} y={44} tone="white">
+        up only
+      </Say>
+      <PathArrow
+        points={[
+          [286, 64],
+          [286, 112],
+        ]}
+        className={styles.muted}
+      />
+      <line x1="278" x2="294" y1="82" y2="94" className={`${styles.stroke} ${styles.muted}`} />
+      <line x1="294" x2="278" y1="82" y2="94" className={`${styles.stroke} ${styles.muted}`} />
+      <Say x={284} y={126} tone="muted">
+        never down
+      </Say>
+      <Say x={204} y={146} tone="amber">
+        one click at a time
+      </Say>
+    </>
+  );
+}
+
+/** Our count of five ways to exit: the average result of a buy over 30 days, and the share that ended above the buy */
+function CountBarsTrail() {
+  const base = 72;
+  const k = 11;
+  const groups: [number, string, string, number, number][] = [
+    [118, 'stop', 'only', 3.4, 23],
+    [162, 'swing', 'low', 2.2, 28],
+    [206, '10-day', 'low', 2.7, 27],
+    [250, 'to', 'entry', 3.3, 19],
+    [294, 'with', 'target', 0.7, 39],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={20} tone="muted">
+        average a buy, %
+      </Say>
+      {groups.map(([cx, line1, line2, v, win]) => (
+        <g key={line1}>
+          <rect
+            x={cx - 16}
+            y={base - v * k}
+            width="32"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={base - v * k - 4} tone="white">
+            {`+${v.toFixed(1)}`}
+          </Say>
+          <Say x={cx} y={base + 11} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 22} tone="muted">
+            {line2}
+          </Say>
+          <Say x={cx} y={base + 34} tone="white">
+            {`${win}%`}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={124} tone="amber">
+        125 buys, three coins, 30 days
+      </Say>
+      <Say x={204} y={136} tone="muted">
+        daily lows; before fees
+      </Say>
+      <Say x={204} y={148} tone="muted">
+        % under a bar: ended above the buy
+      </Say>
+    </>
+  );
+}
+
+/** Our count again: the same five averages, and again with the five biggest runs taken out of every way */
+function CountBarsRuns() {
+  const base = 76;
+  const k = 12;
+  const groups: [number, string, string, number, number][] = [
+    [118, 'stop', 'only', 3.4, 0.7],
+    [162, 'swing', 'low', 2.2, 0.4],
+    [206, '10-day', 'low', 2.7, 0.5],
+    [250, 'to', 'entry', 3.3, 1.1],
+    [294, 'with', 'target', 0.7, 0.4],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={20} tone="muted">
+        average a buy, %: all 125, then without five
+      </Say>
+      {groups.map(([cx, line1, line2, all, less]) => (
+        <g key={line1}>
+          <rect
+            x={cx - 17}
+            y={base - all * k}
+            width="16"
+            height={all * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <rect
+            x={cx + 1}
+            y={base - less * k}
+            width="16"
+            height={less * k}
+            rx="2"
+            className={`${styles.body} ${styles.muted}`}
+          />
+          <Say x={cx - 9} y={base - all * k - 3} tone="white">
+            {all.toFixed(1)}
+          </Say>
+          <Say x={cx + 9} y={base - less * k - 3} tone="muted">
+            {less.toFixed(1)}
+          </Say>
+          <Say x={cx} y={base + 11} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 22} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={116} tone="amber">
+        the five biggest runs out of every way
+      </Say>
+      <Say x={204} y={128} tone="muted">
+        any day, 5,525 buys: +1.1, +0.8, +1.0, +1.1, −0.1
+      </Say>
+      <Say x={204} y={140} tone="muted">
+        before fees; daily lows
+      </Say>
+    </>
+  );
+}
+
+/** Our count of a stop moved to the entry price: the average and the middle trade, with and without the move */
+function CountBarsEntry() {
+  const base = 70;
+  const k = 2.2;
+  const groups: [number, string, string, number, number][] = [
+    [128, 'plain', 'stop', 13.6, 3.7],
+    [182, 'moved to', 'entry', 13.2, 0],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={20} tone="muted">
+        53 buys 4% up first
+      </Say>
+      {groups.map(([cx, line1, line2, mean]) => (
+        <g key={line1}>
+          <rect
+            x={cx - 20}
+            y={base - mean * k}
+            width="40"
+            height={mean * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={base - mean * k - 4} tone="white">
+            {`+${mean.toFixed(1)}`}
+          </Say>
+          <Say x={cx} y={base + 12} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 23} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <Say x={262} y={36} tone="muted">
+        the middle buy
+      </Say>
+      <Say x={262} y={50} tone="white">
+        +3.7 against 0.0
+      </Say>
+      <Say x={204} y={118} tone="amber">
+        average a buy, %, 30 days
+      </Say>
+      <Say x={204} y={130} tone="muted">
+        daily lows; before fees
+      </Say>
+      <Say x={204} y={142} tone="muted">
+        our recipe; overlapping days
+      </Say>
+    </>
+  );
+}
+
+/** A made-up buy and a stop at the same price: a thin band of fees over the line, and a result under it */
+function EntryStop() {
+  const y = 66;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <rect
+        x="112"
+        y={y - 14}
+        width="184"
+        height="14"
+        rx="2"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={204} y={y - 4} tone="white">
+        fees
+      </Say>
+      <line x1="112" x2="296" y1={y} y2={y} className={styles.priceLine} />
+      <line
+        x1="112"
+        x2="296"
+        y1={y}
+        y2={y}
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={116} y={y - 20} tone="white" anchor="start">
+        buy 100.00
+      </Say>
+      <Say x={238} y={y + 14} tone="amber" anchor="start">
+        stop 100.00
+      </Say>
+      <PathArrow
+        points={[
+          [204, y + 8],
+          [204, y + 34],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={204} y={y + 50} tone="down">
+        −1.00
+      </Say>
+      <Say x={204} y={y + 64} tone="muted">
+        after both fees (5 coins)
+      </Say>
+      <Say x={204} y={146} tone="muted">
+        price result 0.00; made-up SunCoin
+      </Say>
+    </>
+  );
+}
+
+/** How you move a stop here: on Spot cancel the waiting sells and place new exits; on a perpetual drag the line and confirm */
+function MoveStop() {
+  return (
+    <>
+      <rect x="96" y="14" width="102" height="116" rx="8" className={styles.panel} />
+      <rect x="210" y="14" width="102" height="116" rx="8" className={styles.panel} />
+      <Say x={147} y={30} tone="white">
+        On Spot
+      </Say>
+      <Say x={261} y={30} tone="white">
+        On USDT Perpetual
+      </Say>
+      {(
+        [
+          [147, 42, '1  cancel the', 'waiting sells'],
+          [147, 86, '2  place new', 'exits in Assets'],
+          [261, 42, '1  drag the', 'stop line'],
+          [261, 86, '2  confirm', 'the change'],
+        ] as const
+      ).map(([cx, top, line1, line2]) => (
+        <g key={`${cx}${top}`}>
+          <rect x={cx - 42} y={top} width="84" height="32" rx="6" className={styles.panel} />
+          <Say x={cx} y={top + 14} tone="white">
+            {line1}
+          </Say>
+          <Say x={cx} y={top + 26} tone="muted">
+            {line2}
+          </Say>
+        </g>
+      ))}
+      <PathArrow
+        points={[
+          [147, 76],
+          [147, 84],
+        ]}
+        className={styles.muted}
+      />
+      <PathArrow
+        points={[
+          [261, 76],
+          [261, 84],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={204} y={148} tone="amber">
+        by hand: no trailing order here
+      </Say>
+    </>
+  );
+}
+
+const RsiMarks = () => <RsiGauge marks />;
+
+// ─── Lesson 68 (chapter 20, 2026-12-22): when price and the line disagree ───
+// Drawn, no chart. The four small pictures are shapes, not data (price on top in white, the line under it in amber); the bars are
+// drawn from our count of the RSI on Bitcoin, Solana and LINK (Bybit spot daily candles, closed days to 20 Dec 2026,
+// the close ten days after the signal day against the signal day). Amber and white only.
+
+const PeekDivergence = peek([
+  { Icon: ChartLine, line1: 'Price', line2: 'vs line' },
+  { Icon: ListChecks, line1: 'Four', line2: 'kinds' },
+  { Icon: Ruler, line1: 'Pick the', line2: 'pair' },
+  { Icon: Warning, line1: 'Not a', line2: 'forecast' },
+]);
+
+/** The four kinds of pair, in the order of the match question: price points and line points, the two marked ones at index 1 and 3 */
+const DIVERGENCE_SHAPES: { price: [number, number][]; line: [number, number][] }[] = [
+  // regular bearish: a higher high in price, a lower high in the line
+  {
+    price: [
+      [6, 24],
+      [26, 8],
+      [46, 20],
+      [76, 4],
+      [98, 16],
+    ],
+    line: [
+      [6, 56],
+      [26, 40],
+      [46, 52],
+      [76, 46],
+      [98, 54],
+    ],
+  },
+  // regular bullish: a lower low in price, a higher low in the line
+  {
+    price: [
+      [6, 6],
+      [26, 24],
+      [46, 12],
+      [76, 28],
+      [98, 14],
+    ],
+    line: [
+      [6, 38],
+      [26, 56],
+      [46, 44],
+      [76, 50],
+      [98, 40],
+    ],
+  },
+  // hidden bullish: a higher low in price, a lower low in the line
+  {
+    price: [
+      [6, 6],
+      [26, 26],
+      [46, 12],
+      [76, 18],
+      [98, 8],
+    ],
+    line: [
+      [6, 38],
+      [26, 50],
+      [46, 40],
+      [76, 58],
+      [98, 44],
+    ],
+  },
+  // hidden bearish: a lower high in price, a higher high in the line
+  {
+    price: [
+      [6, 22],
+      [26, 6],
+      [46, 20],
+      [76, 12],
+      [98, 24],
+    ],
+    line: [
+      [6, 52],
+      [26, 46],
+      [46, 54],
+      [76, 38],
+      [98, 50],
+    ],
+  },
+];
+
+/** One pair of readings: the price over its line, the two points compared marked on both */
+function DivergencePair({
+  x,
+  y,
+  shape,
+}: {
+  x: number;
+  y: number;
+  shape: (typeof DIVERGENCE_SHAPES)[number];
+}) {
+  const path = (pts: [number, number][]) =>
+    pts.map(([px, py], i) => `${i ? 'L' : 'M'}${x + px} ${y + py}`).join(' ');
+  return (
+    <g>
+      <path d={path(shape.price)} className={`${styles.stroke} ${styles.white}`} />
+      <path d={path(shape.line)} className={`${styles.stroke} ${styles.amber}`} />
+      {[1, 3].map((i) => (
+        <g key={i}>
+          <circle
+            cx={x + shape.price[i][0]}
+            cy={y + shape.price[i][1]}
+            r="3.5"
+            className={`${styles.body} ${styles.white}`}
+          />
+          <circle
+            cx={x + shape.line[i][0]}
+            cy={y + shape.line[i][1]}
+            r="3.5"
+            className={`${styles.body} ${styles.amber}`}
+          />
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** The first kind alone, drawn big: price makes a higher high while the line under it makes a lower one */
+function DivergenceOne() {
+  const shape = {
+    price: DIVERGENCE_SHAPES[0].price.map(([px, py]) => [px * 1.7, py * 1.6] as [number, number]),
+    line: DIVERGENCE_SHAPES[0].line.map(
+      ([px, py]) => [px * 1.7, 18 + (py - 36) * 1.6 + 36] as [number, number]
+    ),
+  };
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <DivergencePair x={112} y={20} shape={shape} />
+      <Say x={292} y={34} tone="white">
+        price
+      </Say>
+      <Say x={292} y={120} tone="amber">
+        the line
+      </Say>
+      <Say x={204} y={144} tone="muted">
+        higher high, lower line
+      </Say>
+    </>
+  );
+}
+
+/** The four kinds side by side: price on top in white, the line under it in amber, no names */
+function DivergenceKinds() {
+  const cells: [number, number][] = [
+    [100, 14],
+    [210, 14],
+    [100, 78],
+    [210, 78],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {DIVERGENCE_SHAPES.map((shape, i) => (
+        <DivergencePair key={i} x={cells[i][0]} y={cells[i][1]} shape={shape} />
+      ))}
+      <Say x={204} y={149} tone="muted">
+        price on top, the line under it
+      </Say>
+    </>
+  );
+}
+
+/** Our count on the RSI: the share that went the way each kind hints, against an ordinary day */
+function CountBarsDivergence() {
+  const base = 66;
+  const k = 0.62;
+  const groups: [number, string, string, number, string][] = [
+    [128, 'regular', 'bullish', 32.6, '14 of 43'],
+    [182, 'hidden', 'bullish', 50.0, '35 of 70'],
+    [236, 'regular', 'bearish', 55.8, '29 of 52'],
+    [290, 'hidden', 'bearish', 50.0, '31 of 62'],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={19} tone="muted">
+        % higher (left), % lower (right)
+      </Say>
+      {groups.map(([cx, line1, line2, v, n]) => (
+        <g key={`${line1}${line2}`}>
+          <rect
+            x={cx - 16}
+            y={base - v * k}
+            width="32"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={base + 11} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 22} tone="muted">
+            {line2}
+          </Say>
+          <Say x={cx} y={base + 33} tone="white">
+            {v.toFixed(1)}
+          </Say>
+          <Say x={cx} y={base + 44} tone="muted">
+            {n}
+          </Say>
+        </g>
+      ))}
+      <line
+        x1="106"
+        x2="204"
+        y1={base - 48.5 * k}
+        y2={base - 48.5 * k}
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+      />
+      <line
+        x1="214"
+        x2="312"
+        y1={base - 51.4 * k}
+        y2={base - 51.4 * k}
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+      />
+      <Say x={155} y={base - 48.5 * k - 4} tone="white">
+        any day 48.5
+      </Say>
+      <Say x={263} y={base - 51.4 * k - 4} tone="white">
+        any day 51.4
+      </Say>
+      <Say x={204} y={124} tone="muted">
+        RSI, three coins, ten days later
+      </Say>
+      <Say x={204} y={136} tone="muted">
+        overlapping days
+      </Say>
+      <Say x={204} y={148} tone="amber">
+        before fees; a tilt, not a test
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 69 (chapter 20, 2026-12-22): where a disagreement happens ───
+// Drawn, no chart. `placeNotOdds` is made-up SunCoin and carries no number but the label "same"; `countBarsPlace`
+// is drawn from our count of the RSI's regular bearish divergences on Bitcoin, Solana and LINK (Bybit spot daily
+// candles, closed days to 20 Dec 2026, the close ten days after the signal day against the signal day).
+
+const PeekDivergencePlaces = peek([
+  { Icon: MagnifyingGlass, line1: 'A place', line2: 'to look' },
+  { Icon: Stack, line1: 'Zones,', line2: 'shapes' },
+  { Icon: Gauge, line1: 'A place', line2: 'is no odds' },
+  { Icon: Warning, line1: 'A wrong', line2: 'price' },
+]);
+
+/** A zone with the wrong price above it, a reading under it, and equal odds at a zone and anywhere */
+function PlaceNotOdds() {
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <line
+        x1="108"
+        x2="300"
+        y1="26"
+        y2="26"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={204} y={20} tone="amber">
+        wrong price
+      </Say>
+      <rect x="108" y="36" width="192" height="26" rx="4" className={styles.panel} />
+      <Say x={204} y={53} tone="white">
+        zone
+      </Say>
+      <line
+        x1="112"
+        x2="228"
+        y1="82"
+        y2="82"
+        className={`${styles.stroke} ${styles.muted} ${styles.guideLine}`}
+      />
+      <PathArrow
+        points={[
+          [228, 82],
+          [260, 96],
+        ]}
+        className={styles.amber}
+      />
+      <Say x={284} y={90} tone="muted">
+        line
+      </Say>
+      <Say x={204} y={108} tone="amber">
+        odds: same
+      </Say>
+      <rect
+        x="126"
+        y="114"
+        width="60"
+        height="8"
+        rx="2"
+        className={`${styles.body} ${styles.white}`}
+      />
+      <rect
+        x="222"
+        y="114"
+        width="60"
+        height="8"
+        rx="2"
+        className={`${styles.body} ${styles.white}`}
+      />
+      <Say x={156} y={135} tone="muted">
+        at a zone
+      </Say>
+      <Say x={252} y={135} tone="muted">
+        anywhere
+      </Say>
+      <Say x={204} y={148} tone="muted">
+        SunCoin, made up
+      </Say>
+    </>
+  );
+}
+
+/** Our count near an old high: the share that closed lower ten days later, against an ordinary day */
+function CountBarsPlace() {
+  const base = 72;
+  const k = 0.62;
+  const groups: [number, string, string, number, string][] = [
+    [132, 'near,', 'divergence', 42.9, '12 of 28'],
+    [204, 'further,', 'divergence', 70.8, '17 of 24'],
+    [276, 'near, plain', 'higher highs', 55.6, '30 of 54'],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="150" rx="10" className={styles.panel} />
+      <Say x={204} y={19} tone="muted">
+        % that closed lower
+      </Say>
+      {groups.map(([cx, line1, line2, v, n]) => (
+        <g key={line1 + line2}>
+          <rect
+            x={cx - 18}
+            y={base - v * k}
+            width="36"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={base + 11} tone="muted">
+            {line1}
+          </Say>
+          <Say x={cx} y={base + 22} tone="muted">
+            {line2}
+          </Say>
+          <Say x={cx} y={base + 33} tone="white">
+            {v.toFixed(1)}
+          </Say>
+          <Say x={cx} y={base + 44} tone="muted">
+            {n}
+          </Say>
+        </g>
+      ))}
+      <line
+        x1="106"
+        x2="312"
+        y1={base - 51.4 * k}
+        y2={base - 51.4 * k}
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+      />
+      <Say x={146} y={base - 51.4 * k - 4} tone="white">
+        any day 51.4
+      </Say>
+      <Say x={204} y={128} tone="muted">
+        RSI, three coins, ten days later
+      </Say>
+      <Say x={204} y={140} tone="muted">
+        before fees; small sets
+      </Say>
+      <Say x={204} y={152} tone="amber">
+        no sign a place helped
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 70 (chapter 20, 2026-12-22): stacking clues ───
+// Drawn, no chart. `clueSources` is the five kinds of clue; `clueCount` the same five with the ones our count uses (three
+// of them read one line); `countBarsStack` is drawn from our count of five bullish clues on Bitcoin, Solana and LINK
+// (Bybit spot daily candles, closed days to 20 Dec 2026, the close ten days after the day against the day).
+
+const PeekConfluence = peek([
+  { Icon: Stack, line1: 'Stacked', line2: 'clues' },
+  { Icon: Eye, line1: 'One', line2: 'opinion' },
+  { Icon: ListChecks, line1: 'Count', line2: 'the clues' },
+  { Icon: Prohibit, line1: 'No stack,', line2: 'no trade' },
+]);
+
+/** The five kinds of clue, each joined to one arrow toward a plan */
+function ClueSources() {
+  const kinds = ['a place', 'a shape', 'a candle', 'a line’s reading', 'a bigger clock'];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {kinds.map((name, i) => (
+        <g key={name}>
+          <rect x="100" y={16 + i * 23} width="112" height="19" rx="4" className={styles.panel} />
+          <Say x={156} y={29 + i * 23} tone="white">
+            {name}
+          </Say>
+          <line
+            x1="212"
+            x2="232"
+            y1={25.5 + i * 23}
+            y2={25.5 + i * 23}
+            className={`${styles.stroke} ${styles.muted} ${styles.guideLine}`}
+          />
+        </g>
+      ))}
+      <line
+        x1="232"
+        x2="232"
+        y1="25.5"
+        y2="117.5"
+        className={`${styles.stroke} ${styles.muted} ${styles.guideLine}`}
+      />
+      <PathArrow
+        points={[
+          [232, 71.5],
+          [256, 71.5],
+        ]}
+        className={styles.amber}
+      />
+      <rect x="258" y="56" width="50" height="31" rx="4" className={styles.panel} />
+      <Say x={283} y={75} tone="amber">
+        plan
+      </Say>
+      <Say x={204} y={146} tone="muted">
+        five kinds of clue
+      </Say>
+    </>
+  );
+}
+
+/** The five kinds again, with the clues we count under their kind: three of them read one line */
+function ClueCount() {
+  const rows: [string, number, number, string[] | null][] = [
+    ['a place', 12, 17, ['floor']],
+    ['a candle', 33, 17, ['hammer']],
+    ['a line’s reading', 54, 29, ['RSI, histogram,', 'divergence']],
+    ['a shape', 87, 17, null],
+    ['a bigger clock', 108, 17, null],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {rows.map(([name, y, h, chips]) => (
+        <g key={name}>
+          <rect
+            x="100"
+            y={y}
+            width="102"
+            height={h}
+            rx="4"
+            className={chips ? styles.panel : styles.eaten}
+          />
+          <Say x={151} y={y + h / 2 + 4} tone={chips ? 'white' : 'muted'}>
+            {name}
+          </Say>
+          {chips ? (
+            <>
+              <rect x="212" y={y} width="96" height={h} rx="4" className={styles.panel} />
+              {chips.map((chip, j) => (
+                <Say
+                  key={chip}
+                  x={260}
+                  y={chips.length === 1 ? y + h / 2 + 4 : y + 11 + j * 12}
+                  tone="amber"
+                >
+                  {chip}
+                </Say>
+              ))}
+            </>
+          ) : (
+            <Say x={260} y={y + h / 2 + 4} tone="muted">
+              not counted
+            </Say>
+          )}
+        </g>
+      ))}
+      <Say x={204} y={138} tone="muted">
+        three of our five counted clues
+      </Say>
+      <Say x={204} y={150} tone="amber">
+        come from one line
+      </Say>
+    </>
+  );
+}
+
+/** Our count: the share that closed higher ten days later, by how many of the five clues showed */
+function CountBarsStack() {
+  const base = 62;
+  const k = 0.62;
+  const groups: [number, string, number, string, string][] = [
+    [128, 'no clues', 48.9, '1,418 of', '2,901'],
+    [182, '1 clue', 49.8, '766 of', '1,537'],
+    [236, '2 clues', 45.5, '385 of', '846'],
+    [290, '3 or more', 45.1, '83 of', '184'],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <Say x={204} y={16} tone="muted">
+        % that closed higher
+      </Say>
+      {groups.map(([cx, label, v, n1, n2]) => (
+        <g key={label}>
+          <rect
+            x={cx - 16}
+            y={base - v * k}
+            width="32"
+            height={v * k}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={base + 11} tone="muted">
+            {label}
+          </Say>
+          <Say x={cx} y={base + 22} tone="white">
+            {v.toFixed(1)}
+          </Say>
+          <Say x={cx} y={base + 33} tone="muted">
+            {n1}
+          </Say>
+          <Say x={cx} y={base + 44} tone="muted">
+            {n2}
+          </Say>
+        </g>
+      ))}
+      <line
+        x1="106"
+        x2="312"
+        y1={base - 48.5 * k}
+        y2={base - 48.5 * k}
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+      />
+      <Say x={204} y={base - 48.5 * k - 4} tone="white">
+        any day 48.5
+      </Say>
+      <Say x={204} y={124} tone="muted">
+        three coins, ten days later
+      </Say>
+      <Say x={204} y={136} tone="muted">
+        before fees; our recipe
+      </Say>
+      <Say x={204} y={148} tone="amber">
+        more clues, fewer days
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 71 (chapter 20, 2026-12-22): reading a whole chart ───
+// Drawn, no chart. `readOrder` is the eight steps of the reading order, top to bottom, with one arrow beside them.
+
+const PeekReadSetup = peek([
+  { Icon: ListChecks, line1: 'Read in', line2: 'order' },
+  { Icon: Compass, line1: 'Plan the', line2: 'entry' },
+  { Icon: Target, line1: 'Stop and', line2: 'target' },
+  { Icon: Gauge, line1: 'Worth', line2: 'the risk?' },
+]);
+
+/** The eight steps of the reading order, one under the other, with one arrow down beside them */
+function ReadOrder() {
+  const steps = [
+    'bigger clock',
+    'the place',
+    'a shape',
+    'line’s two points',
+    'a candle',
+    'trigger, order',
+    'stop and room',
+    'target and size',
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      {steps.map((name, i) => (
+        <g key={name}>
+          <rect x="100" y={12 + i * 17.5} width="132" height="15" rx="4" className={styles.panel} />
+          <Say x={166} y={23.5 + i * 17.5} tone="white">
+            {`${i + 1}. ${name}`}
+          </Say>
+        </g>
+      ))}
+      <PathArrow
+        points={[
+          [248, 16],
+          [248, 142],
+        ]}
+        className={styles.amber}
+      />
+      <Say x={284} y={70} tone="amber">
+        one fixed
+      </Say>
+      <Say x={284} y={83} tone="amber">
+        order
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 72 (chapter 21, 2026-12-22): what sits behind a price ───
+// Drawn, no chart data. Made-up BrightCoin and PlumCoin carry no number; `factNote` is the note the card asks for.
+
+const PeekBehindPrice = peek([
+  { Icon: ChartLine, line1: 'Price', line2: 'and thing' },
+  { Icon: ListChecks, line1: 'Four', line2: 'questions' },
+  { Icon: MagnifyingGlass, line1: 'Where', line2: 'to look' },
+  { Icon: Prohibit, line1: 'Not', line2: 'a signal' },
+]);
+
+/** Two made-up coins with the same rising line: one has a team, an app and a plan under it, one only a logo */
+function PriceAndThing() {
+  const line = 'M0 50 L24 42 L46 28 L68 20 L90 8';
+  return (
+    <>
+      {[100, 210].map((x, i) => (
+        <g key={x}>
+          <Say x={x + 49} y={17} tone="white">
+            {i === 0 ? 'BrightCoin' : 'PlumCoin'}
+          </Say>
+          <rect x={x} y="24" width="98" height="62" rx="8" className={styles.panel} />
+          <g className={styles.up} transform={`translate(${x + 4} 30)`}>
+            <path d={line} className={styles.stroke} />
+          </g>
+        </g>
+      ))}
+      {[
+        [100, 'team'],
+        [134, 'app'],
+        [168, 'plan'],
+      ].map(([x, name]) => (
+        <g key={name}>
+          <rect x={Number(x)} y="94" width="30" height="17" rx="4" className={styles.panel} />
+          <Say x={Number(x) + 15} y={106} tone="amber">
+            {String(name)}
+          </Say>
+        </g>
+      ))}
+      <circle cx="259" cy="103" r="10" className={styles.tokenRing} />
+      <Say x={259} y={130} tone="muted">
+        a logo only
+      </Say>
+      <Say x={204} y={150} tone="muted">
+        both made up
+      </Say>
+    </>
+  );
+}
+
+/** A candle chart (the price's past) beside a fact sheet with three ticks */
+function ChartVsFacts() {
+  const rows = ['what it does', 'how many exist', 'who uses it'];
+  return (
+    <>
+      <rect x="98" y="20" width="86" height="92" rx="8" className={styles.panel} />
+      <Candles
+        bars={fromCloses([10, 11, 10.4, 12, 13, 12.2, 14, 13.2, 15])}
+        x={106}
+        y={30}
+        width={70}
+        height={72}
+      />
+      <Say x={141} y={130} tone="muted">
+        the price’s past
+      </Say>
+      <rect x="198" y="20" width="116" height="92" rx="8" className={styles.panel} />
+      {rows.map((name, i) => {
+        const y = 44 + i * 25;
+        return (
+          <g key={name}>
+            <path
+              d={`M210 ${y} L214 ${y + 4} L221 ${y - 5}`}
+              className={`${styles.stroke} ${styles.white}`}
+            />
+            <Say x={230} y={y + 4} tone="white" anchor="start">
+              {name}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={256} y={130} tone="muted">
+        the coin’s facts
+      </Say>
+    </>
+  );
+}
+
+/** Four numbered tiles: the four questions to ask about any coin */
+function BehindQuestions() {
+  const tiles: [number, number, string, string][] = [
+    [100, 20, 'What does', 'it do?'],
+    [210, 20, 'How many', 'exist?'],
+    [100, 82, 'When do locked', 'coins open?'],
+    [210, 82, 'Who really', 'uses it?'],
+  ];
+  return (
+    <>
+      {tiles.map(([x, y, l1, l2], i) => (
+        <g key={l1}>
+          <rect x={x} y={y} width="104" height="54" rx="8" className={styles.panel} />
+          <circle cx={x + 14} cy={y + 14} r="8" className={styles.badge} />
+          <text x={x + 14} y={y + 18} textAnchor="middle" className={styles.badgeText}>
+            {i + 1}
+          </text>
+          <Say x={x + 52} y={y + 34} tone="white">
+            {l1}
+          </Say>
+          <Say x={x + 52} y={y + 47} tone="white">
+            {l2}
+          </Say>
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** Three rungs: the project's own pages first, a post repeating them, a rumour; a date stamp under them */
+function SourceLadder() {
+  const rungs = ['docs, code, the chain', 'a post repeating it', 'a rumour'];
+  return (
+    <>
+      <line x1="94" x2="94" y1="16" y2="112" className={`${styles.stroke} ${styles.muted}`} />
+      {rungs.map((name, i) => (
+        <g key={name}>
+          <rect x="100" y={14 + i * 34} width="140" height="26" rx="6" className={styles.panel} />
+          <Say x={170} y={31 + i * 34} tone={i === 0 ? 'white' : 'muted'}>
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={248} y={31} tone="amber" anchor="start">
+        start here
+      </Say>
+      <rect
+        x="100"
+        y="124"
+        width="210"
+        height="22"
+        rx="6"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={205} y={139} tone="amber">
+        read on: write the date
+      </Say>
+    </>
+  );
+}
+
+/** What a fact can say (two ticks) and what it cannot (two crosses) */
+function CanCannot() {
+  const can = ['what the coin is', 'what changes slowly'];
+  const cannot = ['tomorrow’s price', 'buy or sell'];
+  return (
+    <>
+      <rect x="100" y="10" width="212" height="64" rx="8" className={styles.panel} />
+      <Say x={112} y={25} tone="muted" anchor="start">
+        a fact can say
+      </Say>
+      {can.map((name, i) => {
+        const y = 42 + i * 18;
+        return (
+          <g key={name}>
+            <path
+              d={`M114 ${y} L118 ${y + 4} L125 ${y - 5}`}
+              className={`${styles.stroke} ${styles.white}`}
+            />
+            <Say x={136} y={y + 4} tone="white" anchor="start">
+              {name}
+            </Say>
+          </g>
+        );
+      })}
+      <rect x="100" y="84" width="212" height="64" rx="8" className={styles.panel} />
+      <Say x={112} y={99} tone="muted" anchor="start">
+        a fact cannot say
+      </Say>
+      {cannot.map((name, i) => {
+        const y = 116 + i * 18;
+        return (
+          <g key={name}>
+            <path
+              d={`M115 ${y - 4} L124 ${y + 4} M124 ${y - 4} L115 ${y + 4}`}
+              className={`${styles.stroke} ${styles.muted}`}
+            />
+            <Say x={136} y={y + 4} tone="muted" anchor="start">
+              {name}
+            </Say>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+/** The note to write: the fact, the date, where, and what would change my mind */
+function FactNote() {
+  const rows: [string, 'white' | 'amber'][] = [
+    ['1. the fact', 'white'],
+    ['2. the date you read it', 'white'],
+    ['3. where you read it', 'white'],
+    ['and: what would change my mind', 'amber'],
+  ];
+  return (
+    <>
+      <rect x="96" y="8" width="220" height="146" rx="10" className={styles.panel} />
+      {rows.map(([name, tone], i) => (
+        <g key={name}>
+          <rect x="106" y={18 + i * 33} width="200" height="25" rx="5" className={styles.panel} />
+          <Say x={116} y={34 + i * 33} tone={tone} anchor="start">
+            {name}
+          </Say>
+        </g>
+      ))}
+    </>
+  );
+}
+
+// ─── Lesson 73 (chapter 21, 2026-12-22): how many coins exist ───
+// Drawn, no chart data. MintCoin, OakCoin and SunCoin are made up; every figure is the card's own (Bitcoin's 210,000-block steps).
+
+const PeekSupply = peek([
+  { Icon: Coins, line1: 'Max and', line2: 'out now' },
+  { Icon: Hammer, line1: 'Coins', line2: 'made new' },
+  { Icon: Fire, line1: 'Coins', line2: 'destroyed' },
+  { Icon: Ruler, line1: 'Size of', line2: 'a coin' },
+]);
+
+/** Two made-up price tags, a question mark between them: the price alone does not say which coin is bigger */
+function PriceTags() {
+  const tags: [number, string, string][] = [
+    [100, 'MintCoin', '1.00 USDT'],
+    [222, 'OakCoin', '100.00 USDT'],
+  ];
+  return (
+    <>
+      {tags.map(([x, name, price]) => (
+        <g key={name}>
+          <Say x={x + 47} y={34} tone="muted">
+            bigger?
+          </Say>
+          <rect x={x} y="44" width="94" height="54" rx="8" className={styles.panel} />
+          <circle cx={x + 12} cy="56" r="3" className={styles.badge} />
+          <Say x={x + 47} y={72} tone="white">
+            {name}
+          </Say>
+          <Say x={x + 47} y={88} tone="amber">
+            {price}
+          </Say>
+        </g>
+      ))}
+      <text x="208" y="76" textAnchor="middle" className={`${styles.bigNumber} ${styles.amber}`}>
+        ?
+      </text>
+      <Say x={208} y={130} tone="muted">
+        both made up
+      </Say>
+    </>
+  );
+}
+
+/** Three bars, longest on top: the most that can ever exist, the coins made so far, the coins out now */
+function ThreeCounts() {
+  const bars: [number, string, string][] = [
+    [216, 'max supply', 'the most that can ever exist'],
+    [173, 'total supply', 'made so far'],
+    [130, 'circulating supply', 'out now'],
+  ];
+  return (
+    <>
+      {bars.map(([w, name, what], i) => (
+        <g key={name}>
+          <rect x="96" y={10 + i * 48} width={w} height="40" rx="8" className={styles.panel} />
+          <Say x={108} y={28 + i * 48} tone={i === 2 ? 'amber' : 'white'} anchor="start">
+            {name}
+          </Say>
+          <Say x={108} y={43 + i * 48} tone="muted" anchor="start">
+            {what}
+          </Say>
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** Five coins and where each one's supply rule is written, with the date it was read */
+function SupplyRules() {
+  const rows: [string, string][] = [
+    ['Bitcoin · its code', 'halves every 210,000 blocks'],
+    ['Avalanche · its FAQ', '720 million cap'],
+    ['XRP · xrpl.org', '100 billion at the start'],
+    ['Ethereum · ethereum.org', 'no maximum stated on its page'],
+    ['Dogecoin · its code', '10,000 new coins a block'],
+  ];
+  return (
+    <>
+      {rows.map(([name, rule], i) => (
+        <g key={name}>
+          <rect x="94" y={4 + i * 28} width="222" height="26" rx="6" className={styles.panel} />
+          <Say x={102} y={15 + i * 28} tone="white" anchor="start">
+            {name}
+          </Say>
+          <Say x={102} y={26 + i * 28} tone="muted" anchor="start">
+            {rule}
+          </Say>
+        </g>
+      ))}
+      <Say x={205} y={153} tone="muted">
+        read 22 December 2026
+      </Say>
+    </>
+  );
+}
+
+/** A ledger and two arrows into one box: new coins and fees both pay the keepers */
+function NewCoinsFlow() {
+  return (
+    <>
+      <Notebook weight={DUO} x={100} y={44} size={44} className={styles.white} />
+      <Say x={122} y={104} tone="muted">
+        ledger
+      </Say>
+      <Say x={190} y={42} tone="amber">
+        new coins
+      </Say>
+      <PathArrow
+        points={[
+          [152, 54],
+          [226, 68],
+        ]}
+        className={styles.amber}
+      />
+      <PathArrow
+        points={[
+          [152, 98],
+          [226, 84],
+        ]}
+        className={styles.muted}
+      />
+      <Say x={190} y={120} tone="muted">
+        fees
+      </Say>
+      <rect x="232" y="54" width="80" height="44" rx="8" className={styles.panel} />
+      <Say x={272} y={80} tone="white">
+        keepers
+      </Say>
+    </>
+  );
+}
+
+/** Bitcoin's new coins in each step of 210,000 blocks (millions), halving each time, with the coins out in all */
+function SupplyCurve() {
+  const base = 84;
+  const k = 5;
+  const steps: [number, string, string][] = [
+    [10.5, '10.5', 'to 2012'],
+    [5.25, '5.25', 'to 2016'],
+    [2.625, '2.625', 'to 2020'],
+    [1.3125, '1.3125', 'to 2024'],
+    [0.65625, '', 'next'],
+  ];
+  return (
+    <>
+      <Say x={206} y={14} tone="muted">
+        new coins in each step, millions
+      </Say>
+      {steps.map(([v, value, until], i) => {
+        const cx = 118 + i * 44;
+        const last = i === steps.length - 1;
+        return (
+          <g key={value}>
+            {last ? (
+              <rect
+                x={cx - 15}
+                y={base - Math.max(v * k, 3)}
+                width="30"
+                height={Math.max(v * k, 3)}
+                rx="2"
+                className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+              />
+            ) : (
+              <rect
+                x={cx - 15}
+                y={base - v * k}
+                width="30"
+                height={v * k}
+                rx="2"
+                className={`${styles.body} ${styles.amber}`}
+              />
+            )}
+            <Say x={cx} y={96} tone="white">
+              {value}
+            </Say>
+            <Say x={cx} y={108} tone="muted">
+              {until}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={206} y={126} tone="muted">
+        out in all, millions:
+      </Say>
+      <Say x={206} y={138} tone="white">
+        10.5, 15.75, 18.375, 19.6875
+      </Say>
+      <Say x={206} y={153} tone="muted">
+        210,000 blocks, about four years
+      </Say>
+    </>
+  );
+}
+
+/** A coin dropping into a flame, with the two ways the lesson names fees destroyed */
+function BurnRule() {
+  return (
+    <>
+      <Coins weight={DUO} x={118} y={20} size={40} className={styles.white} />
+      <PathArrow
+        points={[
+          [138, 66],
+          [138, 86],
+        ]}
+        className={styles.muted}
+      />
+      <Fire weight={DUO} x={114} y={92} size={48} className={styles.amber} />
+      <Say x={190} y={52} tone="white" anchor="start">
+        Ethereum: a base fee
+      </Say>
+      <Say x={190} y={118} tone="white" anchor="start">
+        XRP, Avalanche: fees
+      </Say>
+    </>
+  );
+}
+
+/** Two numbers that moved: Bitcoin's reward at the 2024 halving, and new ETH at the Merge */
+function OldNumbers() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="66" rx="8" className={styles.panel} />
+      <Say x={206} y={24} tone="muted">
+        Bitcoin’s reward a block
+      </Say>
+      <Say x={206} y={44} tone="white">
+        6.25 before 20 April 2024
+      </Say>
+      <Say x={206} y={62} tone="amber">
+        3.125 since
+      </Say>
+      <rect x="96" y="78" width="220" height="66" rx="8" className={styles.panel} />
+      <Say x={206} y={96} tone="muted">
+        New ether a day
+      </Say>
+      <Say x={206} y={116} tone="white">
+        the Merge, September 2022
+      </Say>
+      <Say x={206} y={134} tone="amber">
+        down about 88%
+      </Say>
+      <Say x={206} y={156} tone="muted">
+        read the date on every page
+      </Say>
+    </>
+  );
+}
+
+/** Two made-up coins, price times coins out: the cheap coin is the bigger, and Bitcoin's size as text only */
+function CapSizes() {
+  return (
+    <>
+      <Say x={100} y={16} tone="white" anchor="start">
+        MintCoin: 1.00 × 5,000 million
+      </Say>
+      <rect
+        x="100"
+        y="22"
+        width="200"
+        height="14"
+        rx="3"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={100} y={50} tone="white" anchor="start">
+        = 5,000 million
+      </Say>
+      <Say x={100} y={72} tone="white" anchor="start">
+        OakCoin: 100.00 × 20 million
+      </Say>
+      <rect
+        x="100"
+        y="78"
+        width="80"
+        height="14"
+        rx="3"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={100} y={106} tone="white" anchor="start">
+        = 2,000 million
+      </Say>
+      <Say x={100} y={128} tone="muted" anchor="start">
+        Bitcoin at the 20 December close:
+      </Say>
+      <Say x={100} y={142} tone="white" anchor="start">
+        about 934.85 billion USDT
+      </Say>
+      <Say x={100} y={156} tone="muted" anchor="start">
+        MintCoin and OakCoin are made up
+      </Say>
+    </>
+  );
+}
+
+/** One bar for SunCoin: half its coins out, half not out yet */
+function HalfOut() {
+  return (
+    <>
+      <Say x={204} y={22} tone="white">
+        SunCoin: 2.00 USDT
+      </Say>
+      <line x1="96" x2="312" y1="44" y2="44" className={`${styles.stroke} ${styles.muted}`} />
+      <Say x={204} y={38} tone="muted">
+        1,000 million will ever exist
+      </Say>
+      <rect
+        x="96"
+        y="54"
+        width="108"
+        height="24"
+        rx="4"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <rect
+        x="204"
+        y="54"
+        width="108"
+        height="24"
+        rx="4"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={150} y={96} tone="white">
+        500 million
+      </Say>
+      <Say x={150} y={108} tone="muted">
+        out
+      </Say>
+      <Say x={258} y={96} tone="white">
+        500 million
+      </Say>
+      <Say x={258} y={108} tone="muted">
+        not out yet
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 74 (chapter 21, 2026-12-22): locked coins and the day they open ───
+// Drawn, no chart data. SunCoin is made up. Arbitrum's split is the Foundation docs' (read 22 December 2026) and the
+// closes are Bybit's spot daily closes (UTC), 12 to 25 March 2024. Green and red are not used.
+
+const PeekUnlocks = peek([
+  { Icon: Lock, line1: 'Locked', line2: 'coins' },
+  { Icon: CalendarBlank, line1: 'Cliff', line2: 'and months' },
+  { Icon: Ruler, line1: 'Size', line2: 'vs out' },
+  { Icon: Prohibit, line1: 'Not', line2: 'a signal' },
+]);
+
+/** A calendar with one day circled and an arrow to it from an unsourced post */
+function UnlockCalendar() {
+  const cells = Array.from({ length: 21 }, (_, i) => i);
+  const circled = 11;
+  const at = (i: number): [number, number] => [112 + (i % 7) * 14, 46 + Math.floor(i / 7) * 16];
+  const [cx, cy] = at(circled);
+  return (
+    <>
+      <rect x="100" y="28" width="104" height="66" rx="8" className={styles.panel} />
+      {cells.map((i) => {
+        const [x, y] = at(i);
+        return i === circled ? null : (
+          <circle key={i} cx={x} cy={y} r="3" className={`${styles.body} ${styles.muted}`} />
+        );
+      })}
+      <circle cx={cx} cy={cy} r="9" className={`${styles.stroke} ${styles.amber}`} />
+      <PathArrow
+        points={[
+          [226, 62],
+          [cx + 12, cy],
+        ]}
+        className={styles.amber}
+      />
+      <rect x="228" y="30" width="86" height="54" rx="8" className={styles.panel} />
+      <Say x={271} y={50} tone="white">
+        100 million
+      </Say>
+      <Say x={271} y={64} tone="white">
+        SunCoin unlock
+      </Say>
+      <Say x={271} y={78} tone="white">
+        on Friday!
+      </Say>
+      <Say x={271} y={102} tone="amber">
+        no source
+      </Say>
+      <Say x={205} y={140} tone="muted">
+        SunCoin is made up
+      </Say>
+    </>
+  );
+}
+
+/** 36 months in three rows of 12: a year of nothing, then 24 pieces, the first and the last ringed */
+function VestingGrid() {
+  const rows: [number, string][] = [
+    [30, 'year 1: 12 months, nothing opens'],
+    [64, 'year 2: month 13 is the first piece'],
+    [98, 'year 3: month 36 is the last piece'],
+  ];
+  return (
+    <>
+      {rows.map(([y, name], r) => (
+        <g key={name}>
+          <Say x={100} y={y - 5} tone={r === 0 ? 'muted' : 'white'} anchor="start">
+            {name}
+          </Say>
+          {Array.from({ length: 12 }, (_, c) => {
+            const x = 100 + c * 18;
+            const ringed = (r === 1 && c === 0) || (r === 2 && c === 11);
+            return r === 0 ? (
+              <rect
+                key={c}
+                x={x}
+                y={y}
+                width="14"
+                height="16"
+                rx="3"
+                className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+              />
+            ) : (
+              <g key={c}>
+                <rect
+                  x={x}
+                  y={y}
+                  width="14"
+                  height="16"
+                  rx="3"
+                  className={`${styles.body} ${styles.amber}`}
+                />
+                {ringed ? (
+                  <rect
+                    x={x - 2}
+                    y={y - 2}
+                    width="18"
+                    height="20"
+                    rx="4"
+                    className={`${styles.stroke} ${styles.white}`}
+                  />
+                ) : null}
+              </g>
+            );
+          })}
+        </g>
+      ))}
+      <Say x={208} y={140} tone="muted">
+        one piece at each month’s end
+      </Say>
+    </>
+  );
+}
+
+/** SunCoin's 1,000 million coins in four groups: 40, 24, 20 and 16 percent, named under the bar */
+function SplitBar() {
+  const parts: [number, string, 'amber' | 'cool' | 'panel'][] = [
+    [40, '40%', 'amber'],
+    [24, '24%', 'cool'],
+    [20, '20%', 'amber'],
+    [16, '16%', 'panel'],
+  ];
+  let x = 96;
+  return (
+    <>
+      <Say x={204} y={20} tone="muted">
+        SunCoin: 1,000 million coins
+      </Say>
+      {parts.map(([pct, name, fill]) => {
+        const w = (pct / 100) * 216 - 2;
+        const x0 = x;
+        x += (pct / 100) * 216;
+        const fillClass =
+          fill === 'amber' ? styles.amberFill : fill === 'cool' ? styles.coolFill : styles.panel;
+        return (
+          <g key={name}>
+            <rect x={x0} y="32" width={w} height="40" rx="3" className={fillClass} />
+            <text
+              x={x0 + w / 2}
+              y="56"
+              textAnchor="middle"
+              className={fill === 'amber' ? styles.tagText : styles.badgeText}
+            >
+              {name}
+            </text>
+          </g>
+        );
+      })}
+      <Say x={100} y={96} tone="white" anchor="start">
+        40% community · 24% team
+      </Say>
+      <Say x={100} y={112} tone="white" anchor="start">
+        20% early backers · 16% project fund
+      </Say>
+      <Say x={204} y={140} tone="muted">
+        SunCoin is made up
+      </Say>
+    </>
+  );
+}
+
+/** Arbitrum's 10 billion starting coins by group (docs, read 22 Dec 2026); striped = on a vesting lock */
+function ArbSplit() {
+  const parts: [number, string, boolean][] = [
+    [35.28, 'DAO treasury 35.28%', false],
+    [26.94, 'team, contributors, advisors 26.94%', true],
+    [17.53, 'investors 17.53%', true],
+    [11.62, 'users (airdrop) 11.62%', false],
+    [7.5, 'Foundation 7.5%', true],
+    [1.13, 'DAOs (airdrop) 1.13%', false],
+  ];
+  const id = `arb-split-stripes-${useId().replace(/:/g, '')}`;
+  let x = 96;
+  const spans = parts.map(([pct]) => {
+    const x0 = x;
+    x += (pct / 100) * 216;
+    return [x0, (pct / 100) * 216] as const;
+  });
+  return (
+    <>
+      <defs>
+        <pattern id={id} width="6" height="6" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="6" x2="6" y2="0" className={styles.hatchLine} />
+        </pattern>
+      </defs>
+      {parts.map(([, name, locked], i) => (
+        <g key={name}>
+          <rect
+            x={spans[i][0]}
+            y="12"
+            width={Math.max(spans[i][1] - 1, 1)}
+            height="24"
+            className={locked ? styles.coolFill : styles.amberFill}
+          />
+          {locked ? (
+            <rect
+              x={spans[i][0]}
+              y="12"
+              width={Math.max(spans[i][1] - 1, 1)}
+              height="24"
+              fill={`url(#${id})`}
+            />
+          ) : null}
+          <rect
+            x="98"
+            y={46 + i * 12}
+            width="8"
+            height="8"
+            className={locked ? styles.coolFill : styles.amberFill}
+          />
+          {locked ? (
+            <rect x="98" y={46 + i * 12} width="8" height="8" fill={`url(#${id})`} />
+          ) : null}
+          <Say x={112} y={54 + i * 12} tone="white" anchor="start">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={128} tone="muted">
+        Arbitrum docs, read 22 Dec 2026
+      </Say>
+      <Say x={204} y={140} tone="muted">
+        striped: on a vesting lock
+      </Say>
+      <Say x={204} y={152} tone="muted">
+        not a coin you can trade here
+      </Say>
+    </>
+  );
+}
+
+/** The same 100 million piece beside two coins' coins already out: 20% of the first, 2.5% of the second */
+function UnlockSize() {
+  const rows: [number, string, number, string][] = [
+    [26, '500 million out', 32, '+ 100 million = 20% of 500 million'],
+    [88, '4,000 million out', 4, '+ 100 million = 2.5% of 4,000 million'],
+  ];
+  return (
+    <>
+      {rows.map(([y, head, piece, foot]) => (
+        <g key={head}>
+          <Say x={100} y={y - 4} tone="muted" anchor="start">
+            {head}
+          </Say>
+          <rect x="100" y={y} width="160" height="22" rx="3" className={styles.panel} />
+          <rect
+            x="260"
+            y={y}
+            width={piece}
+            height="22"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={100} y={y + 38} tone="white" anchor="start">
+            {foot}
+          </Say>
+        </g>
+      ))}
+      <Say x={205} y={150} tone="muted">
+        each long bar is the coins already out
+      </Say>
+    </>
+  );
+}
+
+// Arbitrum's spot daily closes in USDT (Bybit v5 kline, UTC), 12 to 25 March 2024
+const ARB_CLOSES = [
+  2.017, 2.116, 2.016, 1.889, 1.757, 1.737, 1.623, 1.625, 1.746, 1.684, 1.604, 1.596, 1.671, 1.724,
+];
+const arbX = (i: number) => 106 + i * (196 / 13);
+const arbY = (v: number) => 18 + (2.116 - v) * 120;
+
+/** The line, its dots and the dashed day the first unlock starts (16 March, the fifth close) */
+function ArbLine() {
+  const pts = ARB_CLOSES.map((v, i) => [arbX(i), arbY(v)] as const);
+  return (
+    <>
+      <line
+        x1={arbX(4)}
+        x2={arbX(4)}
+        y1="20"
+        y2="92"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <polyline
+        points={pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')}
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      {pts.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="2.5" className={`${styles.body} ${styles.white}`} />
+      ))}
+      <Say x={176} y={12} tone="amber" anchor="start">
+        16 Mar: first unlock starts
+      </Say>
+    </>
+  );
+}
+
+/** Three numbered dots on the closes the card's sums use: 12, 13 and 16 March */
+function UnlockDay() {
+  const notes: [number, number, number, string][] = [
+    [1, arbX(0), arbY(ARB_CLOSES[0]) + 13, '1: 12 Mar close 2.017'],
+    [2, arbX(1), arbY(ARB_CLOSES[1]) - 10, '2: 13 Mar close 2.116'],
+    [3, arbX(4), arbY(ARB_CLOSES[4]) + 13, '3: 16 Mar close 1.757'],
+  ];
+  return (
+    <>
+      <ArbLine />
+      {notes.map(([n, x, y, line], i) => (
+        <g key={n}>
+          <circle cx={x} cy={y} r="6" className={styles.badge} />
+          <text x={x} y={y + 4} textAnchor="middle" className={styles.badgeText}>
+            {n}
+          </text>
+          <Say x={100} y={106 + i * 12} tone="white" anchor="start">
+            {line}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={142} tone="muted">
+        Bybit spot daily closes, UTC
+      </Say>
+      <Say x={204} y={153} tone="muted">
+        not a coin you can trade here
+      </Say>
+    </>
+  );
+}
+
+/** The same closes with the three falls the card quotes, each against its start day */
+function UnlockAfter() {
+  return (
+    <>
+      <ArbLine />
+      <Say x={arbX(3) - 18} y={60} tone="white">
+        −10.7%
+      </Say>
+      <Say x={arbX(6)} y={94} tone="white">
+        −7.6%
+      </Say>
+      <Say x={arbX(13) - 14} y={56} tone="white">
+        −1.9%
+      </Say>
+      <Say x={100} y={110} tone="white" anchor="start">
+        15 Mar: against the 13 Mar close
+      </Say>
+      <Say x={100} y={122} tone="white" anchor="start">
+        18 and 25 Mar: against the 16 Mar close
+      </Say>
+      <Say x={204} y={142} tone="muted">
+        Bybit spot daily closes, UTC
+      </Say>
+      <Say x={204} y={153} tone="muted">
+        not a coin you can trade here
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 75 (chapter 21, 2026-12-22): is anyone using it? ───
+// Drawn, no chart data. AppCoin and SunCoin are made up. `sixBlocks` is Bitcoin blocks 981,087 to 981,092 (mempool.space and
+// blockstream.info, read 21 December 2026): the counts are each block's transaction count, reward transaction included.
+
+const PeekRealUse = peek([
+  { Icon: Receipt, line1: 'Counting', line2: 'use' },
+  { Icon: UsersThree, line1: 'One', line2: 'person ?' },
+  { Icon: Megaphone, line1: 'Story', line2: 'or count' },
+  { Icon: Note, line1: 'One page', line2: 'of facts' },
+]);
+
+/** A made-up coin's banner with a big number, a question mark and no date, link or source */
+function UsersBanner() {
+  return (
+    <>
+      <rect x="100" y="14" width="212" height="58" rx="8" className={styles.panel} />
+      <Say x={170} y={38} tone="white">
+        1,000,000 users!
+      </Say>
+      <Say x={170} y={58} tone="muted">
+        no date, link or source
+      </Say>
+      <circle cx="278" cy="43" r="18" className={styles.tokenRing} />
+      <Question weight={DUO} x={266} y={31} size={24} className={styles.amber} />
+      <Say x={206} y={102} tone="white">
+        people? phones? payments? clicks?
+      </Say>
+      <Say x={206} y={122} tone="muted">
+        what was counted?
+      </Say>
+      <Say x={206} y={150} tone="muted">
+        AppCoin is made up
+      </Say>
+    </>
+  );
+}
+
+/** Three bars of made-up heights: transactions, fees paid and active addresses */
+function UsageBars() {
+  const bars: [number, number, string, string][] = [
+    [130, 70, 'Transactions', ''],
+    [206, 36, 'Fees paid', ''],
+    [282, 52, 'Active', 'addresses'],
+  ];
+  return (
+    <>
+      <line x1="96" x2="316" y1="104" y2="104" className={`${styles.stroke} ${styles.muted}`} />
+      {bars.map(([cx, h, a, b]) => (
+        <g key={a}>
+          <rect
+            x={cx - 20}
+            y={104 - h}
+            width="40"
+            height={h}
+            rx="3"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={cx} y={120} tone="white">
+            {a}
+          </Say>
+          {b ? (
+            <Say x={cx} y={132} tone="white">
+              {b}
+            </Say>
+          ) : null}
+        </g>
+      ))}
+      <Say x={206} y={152} tone="muted">
+        made-up heights
+      </Say>
+    </>
+  );
+}
+
+// Bitcoin blocks 981,087 to 981,092: transactions in each (mempool.space and blockstream.info, 21 December 2026)
+const BLOCK_TXS = [4434, 3885, 3074, 8262, 4401, 3892];
+
+/** Six real blocks as bars of their transaction counts, the most and the fewest marked */
+function SixBlocks() {
+  const most = BLOCK_TXS.indexOf(Math.max(...BLOCK_TXS));
+  const fewest = BLOCK_TXS.indexOf(Math.min(...BLOCK_TXS));
+  return (
+    <>
+      {BLOCK_TXS.map((n, i) => {
+        const h = (n / 8262) * 44;
+        const cx = 114 + i * 38;
+        return (
+          <g key={i}>
+            <rect
+              x={cx - 15}
+              y={80 - h}
+              width="30"
+              height={h}
+              rx="3"
+              className={`${styles.body} ${styles.amber}`}
+            />
+            <Say x={cx} y={76 - h} tone="white">
+              {n.toLocaleString('en-US')}
+            </Say>
+            {i === most || i === fewest ? (
+              <Say x={cx} y={64 - h} tone="amber">
+                {i === most ? 'most' : 'fewest'}
+              </Say>
+            ) : null}
+          </g>
+        );
+      })}
+      <line x1="96" x2="316" y1="80" y2="80" className={`${styles.stroke} ${styles.muted}`} />
+      <Say x={206} y={97} tone="white">
+        blocks 981,087 to 981,092, 21 Dec 2026
+      </Say>
+      <Say x={206} y={111} tone="white">
+        27,948 transactions · 0.10558 BTC fees
+      </Say>
+      <Say x={206} y={130} tone="muted">
+        16:22 to 17:18 UTC · mempool.space
+      </Say>
+      <Say x={206} y={143} tone="muted">
+        counts include each miner’s payout
+      </Say>
+    </>
+  );
+}
+
+/** One person with three addresses, and one address with three people behind it */
+function AddressVsPerson() {
+  const slot = (x: number, y: number, key: string) => (
+    <rect key={key} x={x} y={y} width="22" height="12" rx="3" className={styles.panel} />
+  );
+  return (
+    <>
+      <User weight={DUO} x={112} y={42} size={30} className={styles.white} />
+      {[28, 46, 64].map((y) => (
+        <g key={y}>
+          <PathArrow
+            points={[
+              [148, 57],
+              [170, y + 6],
+            ]}
+            className={styles.muted}
+          />
+          {slot(174, y, `a${y}`)}
+        </g>
+      ))}
+      <Say x={146} y={102} tone="white">
+        one person,
+      </Say>
+      <Say x={146} y={114} tone="white">
+        many addresses
+      </Say>
+      {[28, 46, 64].map((y) => (
+        <g key={y}>
+          <User weight={DUO} x={236} y={y - 6} size={20} className={styles.white} />
+          <PathArrow
+            points={[
+              [262, y + 4],
+              [284, 57],
+            ]}
+            className={styles.muted}
+          />
+        </g>
+      ))}
+      {slot(286, 51, 'shared')}
+      <Say x={262} y={102} tone="white">
+        one address,
+      </Say>
+      <Say x={262} y={114} tone="white">
+        many people
+      </Say>
+      <Say x={206} y={146} tone="amber">
+        addresses are not people
+      </Say>
+    </>
+  );
+}
+
+/** A speech bubble beside a tally with a source line: a story against a count */
+function StoryOrCount() {
+  return (
+    <>
+      <rect x="100" y="16" width="100" height="56" rx="10" className={styles.panel} />
+      <path d="M124 72 L116 86 L140 72 Z" className={styles.panel} />
+      <Say x={150} y={40} tone="white">
+        “partnered with
+      </Say>
+      <Say x={150} y={54} tone="white">
+        a big company”
+      </Say>
+      <Say x={150} y={108} tone="muted">
+        a story
+      </Say>
+      <rect x="212" y="16" width="100" height="56" rx="8" className={styles.panel} />
+      {[0, 1, 2, 3].map((i) => (
+        <line
+          key={i}
+          x1={230 + i * 14}
+          x2={230 + i * 14}
+          y1="28"
+          y2="50"
+          className={`${styles.stroke} ${styles.white}`}
+        />
+      ))}
+      <Say x={262} y={64} tone="amber">
+        source · date
+      </Say>
+      <Say x={262} y={108} tone="muted">
+        a count
+      </Say>
+      <Say x={206} y={146} tone="muted">
+        could a stranger redo it?
+      </Say>
+    </>
+  );
+}
+
+/** A one-page fact sheet: five lines, each with a date and a source, the last the change-my-mind line */
+function FactSheet() {
+  const rows: [string, 'white' | 'amber'][] = [
+    ['what it does', 'white'],
+    ['coins out, and the most', 'white'],
+    ['when locked coins open', 'white'],
+    ['how it is used: one count', 'white'],
+    ['what would change my mind', 'amber'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={106} y={24} tone="muted" anchor="start">
+        each line: a date and a source
+      </Say>
+      {rows.map(([name, tone], i) => (
+        <g key={name}>
+          <rect x="106" y={34 + i * 24} width="200" height="20" rx="4" className={styles.panel} />
+          <Say x={114} y={48 + i * 24} tone={tone} anchor="start">
+            {name}
+          </Say>
+        </g>
+      ))}
+    </>
+  );
+}
+
+// ─── Lesson 76 (chapter 22, 2026-12-22): what anyone can look up ───
+// Drawn, no chart data. RiverCoin and the post are made up; the explorer page's values are made up (0.3000 + 0.1990 + 0.0010 =
+// 0.5000). Neutral colours only: a flow in or out is not a gain or a loss, so green and red stay out.
+
+const PeekPublicLedger = peek([
+  { Icon: Cube, line1: 'On-chain', line2: 'data' },
+  { Icon: MagnifyingGlass, line1: 'Block', line2: 'explorer' },
+  { Icon: Bank, line1: 'Coins on', line2: 'exchanges' },
+  { Icon: ListChecks, line1: 'Our', line2: 'count' },
+]);
+
+/** A made-up post about coins landing on an exchange, and three friends' answers */
+function FlowPost() {
+  const answers: [number, string][] = [
+    [128, 'Sell now'],
+    [206, 'Short it'],
+    [284, 'Ignore it'],
+  ];
+  return (
+    <>
+      <rect x="96" y="8" width="220" height="68" rx="10" className={styles.panel} />
+      <Say x={106} y={24} tone="muted" anchor="start">
+        made-up post
+      </Say>
+      <Say x={206} y={44} tone="white">
+        7,500 coins just landed
+      </Say>
+      <Say x={206} y={60} tone="white">
+        on an exchange. Dump coming?
+      </Say>
+      {answers.map(([cx, say]) => (
+        <g key={say}>
+          <rect x={cx - 34} y="92" width="68" height="26" rx="9" className={styles.panel} />
+          <Say x={cx} y={109} tone="amber">
+            {say}
+          </Say>
+        </g>
+      ))}
+      <Say x={206} y={142} tone="muted">
+        three friends answer at once
+      </Say>
+    </>
+  );
+}
+
+/** One made-up payment as an explorer page shows it: what it spends, what it pays, the fee, the block's time stamp */
+function ExplorerPage() {
+  const rows: [string, 'white' | 'amber'][] = [
+    ['Spends: 0.5000 (earlier payment)', 'white'],
+    ['Pays: 0.3000 to address A', 'white'],
+    ['Pays: 0.1990 to address B', 'white'],
+    ['Fee: 0.0010', 'amber'],
+    ['Block time stamp: 14:02 UTC', 'white'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={106} y={22} tone="muted" anchor="start">
+        Payment (made up)
+      </Say>
+      {rows.map(([row, tone], i) => (
+        <Say key={row} x={106} y={44 + i * 18} tone={tone} anchor="start">
+          {row}
+        </Say>
+      ))}
+      <Say x={206} y={140} tone="muted">
+        made-up values; a real explorer
+      </Say>
+      <Say x={206} y={152} tone="muted">
+        shows the same kinds of fields
+      </Say>
+    </>
+  );
+}
+
+// RiverCoin's ten made-up days of net flow, in coins: a plus is a net inflow, a minus a net outflow. The nine small days add up to 75
+const FLOW_DAYS = [40, -30, 60, -20, 50, -35, 25, -300, 30, -45];
+
+/** Ten made-up days of net flow: bars above a zero line for inflow, below it for outflow, one long bar down */
+function FlowBars() {
+  const zero = 66;
+  const k = 0.16;
+  const big = FLOW_DAYS.indexOf(Math.min(...FLOW_DAYS));
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        RiverCoin, made up: daily net flow
+      </Say>
+      <line x1="106" x2="306" y1={zero} y2={zero} className={`${styles.stroke} ${styles.muted}`} />
+      {FLOW_DAYS.map((v, i) => {
+        const h = Math.abs(v) * k;
+        const cx = 120 + i * 20;
+        return (
+          <rect
+            key={i}
+            x={cx - 7}
+            y={v >= 0 ? zero - h : zero}
+            width="14"
+            height={h}
+            rx="2"
+            className={`${styles.body} ${i === big ? styles.amber : styles.white}`}
+          />
+        );
+      })}
+      <Say x={120 + big * 20} y={zero + Math.abs(FLOW_DAYS[big]) * k + 12} tone="amber">
+        −300
+      </Say>
+      <Say x={120} y={138} tone="muted">
+        day 1
+      </Say>
+      <Say x={300} y={138} tone="muted">
+        day 10
+      </Say>
+      <Say x={206} y={151} tone="muted">
+        above the line in, below it out
+      </Say>
+    </>
+  );
+}
+
+/** One long bar for a made-up coin's 4,000 coins, 600 of them at labelled exchange addresses */
+function ExchangeShare() {
+  const left = 108;
+  const width = 192;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={28} tone="muted">
+        RiverCoin, made up: 4,000 coins
+      </Say>
+      <rect
+        x={left}
+        y="44"
+        width={width}
+        height="26"
+        rx="3"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <rect
+        x={left}
+        y="44"
+        width={(600 / 4000) * width}
+        height="26"
+        rx="3"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={left} y={92} tone="amber" anchor="start">
+        600 at labelled exchange addresses
+      </Say>
+      <Say x={left} y={108} tone="white" anchor="start">
+        3,400 elsewhere
+      </Say>
+      <Say x={206} y={140} tone="white">
+        600 ÷ 4,000 = 15%
+      </Say>
+    </>
+  );
+}
+
+/** RiverCoin's made-up count: the share of stretches with a higher price 30 days later, after a fall and after a rise in the balance */
+function CountBarsFlow() {
+  const base = 96;
+  const k = 0.7;
+  const groups: [number, string, number, number][] = [
+    [146, 'first 20', 60, 50],
+    [206, 'next 20', 40, 60],
+    [266, 'all 40', 50, 55],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        higher 30 days later
+      </Say>
+      {groups.map(([cx, name, fall, rise]) => (
+        <g key={name}>
+          {[fall, rise].map((v, i) => (
+            <g key={i}>
+              <rect
+                x={cx - 24 + i * 26}
+                y={base - v * k}
+                width="20"
+                height={v * k}
+                rx="2"
+                className={`${styles.body} ${i === 0 ? styles.amber : styles.white}`}
+              />
+              <Say x={cx - 14 + i * 26} y={base - v * k - 4} tone="white">
+                {`${v}%`}
+              </Say>
+            </g>
+          ))}
+          <Say x={cx} y={110} tone="muted">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={206} y={124} tone="amber">
+        amber: after a fall in the balance
+      </Say>
+      <Say x={206} y={137} tone="white">
+        white: after a rise
+      </Say>
+      <Say x={206} y={151} tone="muted">
+        RiverCoin, made up · 40 stretches
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 77 (chapter 22, 2026-12-22): what holders paid ───
+// Drawn, no chart data. PineCoin is made up (piles of 100 coins at 8.00, 12.00 and 20.00; 15.00 today: 800 + 1,200 + 2,000 = 4,000
+// and 300 × 15.00 = 4,500). The rulers are exact: NUPL = 1 − 1 ÷ MVRV. Neutral colours only: a coin under water is not a candle
+// that closed lower, so green and red stay out.
+
+const PeekHolderCosts = peek([
+  { Icon: Receipt, line1: 'Realized', line2: 'cap' },
+  { Icon: Gauge, line1: 'MVRV', line2: 'and NUPL' },
+  { Icon: Clock, line1: 'Long-term', line2: 'holders' },
+  { Icon: ListChecks, line1: 'Our', line2: 'count' },
+]);
+
+/** Three books with stickers of 8.00, 12.00 and 20.00 and a tag of 15.00 today: the 20.00 book is under water */
+function StickerBooks() {
+  const books: [number, string, boolean][] = [
+    [140, '8.00', false],
+    [206, '12.00', false],
+    [272, '20.00', true],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        PineCoin, made up: sticker on each book
+      </Say>
+      {books.map(([cx, price, under]) => (
+        <g key={price}>
+          <rect
+            x={cx - 24}
+            y="34"
+            width="48"
+            height="56"
+            rx="4"
+            className={`${styles.body} ${under ? styles.amber : styles.muted}`}
+          />
+          <Say x={cx} y={66} tone="white">
+            {price}
+          </Say>
+          <Say x={cx} y={106} tone={under ? 'amber' : 'muted'}>
+            {under ? 'under water' : 'ahead'}
+          </Say>
+        </g>
+      ))}
+      <Say x={206} y={132} tone="white">
+        tag today: 15.00
+      </Say>
+      <Say x={206} y={148} tone="muted">
+        sticker 20.00 is above today’s price
+      </Say>
+    </>
+  );
+}
+
+/** Two bars: every coin at today's price (market cap), each coin at its sticker (realized cap) */
+function RealizedCap() {
+  const left = 108;
+  const k = 192 / 4500;
+  const rows: [number, string, number, string, 'white' | 'amber'][] = [
+    [32, 'market cap 4,500.00', 4500, 'every coin at 15.00', 'white'],
+    [86, 'realized cap 4,000.00', 4000, 'each coin at its sticker', 'amber'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        PineCoin, made up
+      </Say>
+      {rows.map(([y, name, v, note, tone]) => (
+        <g key={name}>
+          <rect
+            x={left}
+            y={y}
+            width={v * k}
+            height="22"
+            rx="3"
+            className={`${styles.body} ${tone === 'amber' ? styles.amber : styles.muted}`}
+          />
+          <Say x={left} y={y + 35} tone={tone} anchor="start">
+            {name}
+          </Say>
+          <Say x={left} y={y + 46} tone="muted" anchor="start">
+            {note}
+          </Say>
+        </g>
+      ))}
+      <Say x={206} y={150} tone="white">
+        4,500.00 ÷ 4,000.00 = 1.125
+      </Say>
+    </>
+  );
+}
+
+/** A made-up line across a dashed mark at 1.0: above it coins are worth more than their stickers, under it less */
+function MvrvLine() {
+  const ys = [92, 70, 52, 40, 56, 84, 108, 96, 74];
+  const points = ys.map((y, i) => `${116 + i * 22},${y}`).join(' ');
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        MVRV over time
+      </Say>
+      <line
+        x1="106"
+        x2="306"
+        y1="80"
+        y2="80"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      <Say x={288} y={94} tone="muted" anchor="start">
+        1.0
+      </Say>
+      <polyline points={points} fill="none" className={`${styles.stroke} ${styles.amber}`} />
+      <Say x={206} y={126} tone="white">
+        above 1.0: worth more than the stickers
+      </Say>
+      <Say x={206} y={140} tone="white">
+        under 1.0: worth less
+      </Say>
+      <Say x={206} y={152} tone="muted">
+        made-up values
+      </Say>
+    </>
+  );
+}
+
+/** Two scales side by side: MVRV 0.5, 1, 1.5, 2 over NUPL −1, 0, 0.33, 0.5 (NUPL = 1 − 1 ÷ MVRV) */
+function NuplLine() {
+  const cols: [number, string, string][] = [
+    [160, '0.5', '−1'],
+    [200, '1', '0'],
+    [240, '1.5', '0.33'],
+    [280, '2', '0.5'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        one reading, two scales
+      </Say>
+      <Say x={106} y={48} tone="muted" anchor="start">
+        MVRV
+      </Say>
+      <Say x={106} y={104} tone="muted" anchor="start">
+        NUPL
+      </Say>
+      {cols.map(([cx, mvrv, nupl]) => (
+        <g key={mvrv}>
+          <Say x={cx} y={48} tone="white">
+            {mvrv}
+          </Say>
+          <line
+            x1={cx}
+            x2={cx}
+            y1="58"
+            y2="90"
+            className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+          />
+          <Say x={cx} y={104} tone="amber">
+            {nupl}
+          </Say>
+        </g>
+      ))}
+      <Say x={206} y={130} tone="white">
+        NUPL = 1 − 1 ÷ MVRV
+      </Say>
+      <Say x={206} y={148} tone="muted">
+        an MVRV of 1 is a NUPL of 0
+      </Say>
+    </>
+  );
+}
+
+/** Two rows of coins: recent buyers, with a sticker near today's price, and older holders, far under it */
+function TwoGroups() {
+  const rows: [number, string, string, 'white' | 'amber'][] = [
+    [50, 'recent buyers: sticker 14.00', 'close to the price', 'amber'],
+    [104, 'older holders: sticker 8.00', 'far under the price', 'white'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        PineCoin, made up: 15.00 today
+      </Say>
+      {rows.map(([y, name, note, tone]) => (
+        <g key={name}>
+          <Say x={106} y={y - 6} tone={tone} anchor="start">
+            {name}
+          </Say>
+          {[0, 1, 2, 3, 4].map((i) => (
+            <circle
+              key={i}
+              cx={122 + i * 28}
+              cy={y + 10}
+              r="9"
+              className={`${styles.body} ${tone === 'amber' ? styles.amber : styles.muted}`}
+            />
+          ))}
+          <Say x={106} y={y + 34} tone="muted" anchor="start">
+            {note}
+          </Say>
+        </g>
+      ))}
+    </>
+  );
+}
+
+// PineCoin's five made-up stretches under 1: [days, higher after 90 days]. 40 + 150 + 100 + 10 + 200 = 500 days; 40 + 90 + 90 + 10 + 100 = 330 = 66%
+const STRETCHES: [number, number][] = [
+  [40, 40],
+  [150, 90],
+  [100, 90],
+  [10, 10],
+  [200, 100],
+];
+
+/** Five made-up stretches: the share higher 90 days later in each, against all days at 60% */
+function StretchBars() {
+  const base = 96;
+  const k = 0.6;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={20} tone="muted">
+        higher 90 days later
+      </Say>
+      {STRETCHES.map(([days, higher], i) => {
+        const v = Math.round((higher / days) * 100);
+        const cx = 146 + i * 38;
+        return (
+          <g key={i}>
+            <rect
+              x={cx - 12}
+              y={base - v * k}
+              width="24"
+              height={v * k}
+              rx="2"
+              className={`${styles.body} ${styles.white}`}
+            />
+            <Say x={cx} y={Math.min(base - v * k - 4, base - 60 * k - 4)} tone="white">
+              {`${v}%`}
+            </Say>
+            <Say x={cx} y={108} tone="muted">
+              {String(i + 1)}
+            </Say>
+            <Say x={cx} y={120} tone="muted">
+              {String(days)}
+            </Say>
+          </g>
+        );
+      })}
+      <line
+        x1="106"
+        x2="306"
+        y1={base - 60 * k}
+        y2={base - 60 * k}
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={106} y={120} tone="muted" anchor="start">
+        days
+      </Say>
+      <Say x={206} y={136} tone="amber">
+        dashed: all days 60%
+      </Say>
+      <Say x={206} y={151} tone="muted">
+        PineCoin, made up · 500 days under 1
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 78 (chapter 22, 2026-12-22): coins, profit and value locked ───
+// Drawn, no chart data. SunCoin is made up (three coins 6.00 to 9.00, 14.00 to 11.00 and 5.00 to 5.00; a till of 37.00 over 38.00).
+// The one real pair is DefiLlama's all-chains total, 3 and 5 December 2026 (66.10 and 57.25 billion dollars, read 2026-12-22). Green
+// and red mark only the coins that gained and lost, with the words beside them; a falling total of dollars is amber.
+
+const PeekCoinProfit = peek([
+  { Icon: Gauge, line1: 'SOPR', line2: 'and 1.0' },
+  { Icon: MagnifyingGlass, line1: 'Thin', line2: 'readings' },
+  { Icon: Vault, line1: 'Value', line2: 'locked' },
+  { Icon: Note, line1: 'A clue,', line2: 'not a call' },
+]);
+
+/** Three coins, each with the price it last moved at and its value today: one ahead, one behind, one level */
+function ThreeCoins() {
+  const coins: [number, string, string, string, 'up' | 'down' | 'muted', string][] = [
+    [140, 'A', '6.00', '9.00', 'up', 'up'],
+    [206, 'B', '14.00', '11.00', 'down', 'down'],
+    [272, 'C', '5.00', '5.00', 'muted', 'level'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={20} tone="muted">
+        SunCoin, made up
+      </Say>
+      {coins.map(([cx, name, sticker, today, tone, word]) => (
+        <g key={name}>
+          <Say x={cx} y={38} tone="white">
+            {`coin ${name}`}
+          </Say>
+          <Say x={cx} y={52} tone="muted">
+            sticker
+          </Say>
+          <Say x={cx} y={64} tone="white">
+            {sticker}
+          </Say>
+          {tone === 'muted' ? (
+            <line
+              x1={cx - 10}
+              x2={cx + 10}
+              y1="86"
+              y2="86"
+              className={`${styles.stroke} ${styles.muted}`}
+            />
+          ) : (
+            <PathArrow
+              points={
+                tone === 'up'
+                  ? [
+                      [cx, 98],
+                      [cx, 74],
+                    ]
+                  : [
+                      [cx, 74],
+                      [cx, 98],
+                    ]
+              }
+              className={styles[tone]}
+            />
+          )}
+          <Say x={cx} y={114} tone="muted">
+            today
+          </Say>
+          <Say x={cx} y={126} tone="white">
+            {today}
+          </Say>
+          <Say x={cx} y={144} tone={tone}>
+            {word}
+          </Say>
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** A shop till: what the coins were spent for over what they were worth before, 37.00 ÷ 38.00 = 0.97 */
+function SoprTill() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={20} tone="muted">
+        SunCoin, made up
+      </Say>
+      <Say x={176} y={40} tone="muted">
+        spent for
+      </Say>
+      <Say x={176} y={55} tone="white">
+        12.00 + 15.00 + 10.00
+      </Say>
+      <Say x={176} y={69} tone="white">
+        = 37.00
+      </Say>
+      <line x1="112" x2="240" y1="80" y2="80" className={`${styles.stroke} ${styles.muted}`} />
+      <Say x={176} y={96} tone="muted">
+        worth before
+      </Say>
+      <Say x={176} y={111} tone="white">
+        10.00 + 20.00 + 8.00
+      </Say>
+      <Say x={176} y={125} tone="white">
+        = 38.00
+      </Say>
+      <Say x={282} y={76} tone="muted">
+        ratio
+      </Say>
+      <Say x={282} y={92} tone="amber">
+        0.97
+      </Say>
+      <Say x={206} y={148} tone="muted">
+        37.00 ÷ 38.00
+      </Say>
+    </>
+  );
+}
+
+/** A made-up wavy line across a dashed mark at 1.0: above it the coins that moved sold for more than their last price */
+function SoprLine() {
+  const ys = [70, 52, 42, 60, 94, 112, 98, 70, 50];
+  const points = ys.map((y, i) => `${116 + i * 22},${y}`).join(' ');
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={20} tone="muted">
+        Made-up line, to show the 1.0 mark
+      </Say>
+      <line
+        x1="106"
+        x2="306"
+        y1="80"
+        y2="80"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      <Say x={288} y={94} tone="muted" anchor="start">
+        1.0
+      </Say>
+      <polyline points={points} fill="none" className={`${styles.stroke} ${styles.amber}`} />
+      <Say x={206} y={134} tone="white">
+        above 1: more than the last price
+      </Say>
+      <Say x={206} y={149} tone="white">
+        below 1: less
+      </Say>
+    </>
+  );
+}
+
+/** Your own ratio: sold price over paid price, 45.00 ÷ 50.00 = 0.90 */
+function OwnRatio() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={20} tone="muted">
+        Made up
+      </Say>
+      <rect
+        x="156"
+        y="34"
+        width="100"
+        height="24"
+        rx="12"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <Say x={206} y={50} tone="white">
+        Sold 45.00
+      </Say>
+      <line x1="146" x2="266" y1="72" y2="72" className={`${styles.stroke} ${styles.muted}`} />
+      <rect
+        x="156"
+        y="86"
+        width="100"
+        height="24"
+        rx="12"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <Say x={206} y={102} tone="white">
+        Paid 50.00
+      </Say>
+      <Say x={206} y={136} tone="amber">
+        ratio 0.90
+      </Say>
+    </>
+  );
+}
+
+/** A busy day (many coins, near 1.00) beside a quiet one (three coins and one old coin, 1.56) */
+function ThinReading() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={20} tone="muted">
+        SunCoin, made up
+      </Say>
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <rect
+          key={i}
+          x={110 + i * 12}
+          y={86 - (i % 2 ? 22 : 26)}
+          width="8"
+          height={i % 2 ? 22 : 26}
+          rx="1"
+          className={`${styles.body} ${styles.muted}`}
+        />
+      ))}
+      {[0, 1, 2].map((i) => (
+        <rect
+          key={i}
+          x={224 + i * 12}
+          y="64"
+          width="8"
+          height="22"
+          rx="1"
+          className={`${styles.body} ${styles.muted}`}
+        />
+      ))}
+      <rect
+        x="260"
+        y="36"
+        width="8"
+        height="50"
+        rx="1"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <line x1="106" x2="306" y1="86" y2="86" className={`${styles.stroke} ${styles.muted}`} />
+      <Say x={154} y={102} tone="white">
+        busy day
+      </Say>
+      <Say x={154} y={116} tone="muted">
+        many coins
+      </Say>
+      <Say x={154} y={130} tone="white">
+        near 1.00
+      </Say>
+      <Say x={256} y={102} tone="white">
+        quiet day
+      </Say>
+      <Say x={256} y={116} tone="muted">
+        3 coins + 1 old
+      </Say>
+      <Say x={256} y={130} tone="amber">
+        1.56
+      </Say>
+    </>
+  );
+}
+
+/** Four made-up readings in a column with no arrow: MVRV and NUPL are one reading on two scales */
+function ChainRead() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={20} tone="muted">
+        SunCoin, made up
+      </Say>
+      <Say x={152} y={46} tone="white">
+        MVRV 0.90
+      </Say>
+      <Say x={262} y={46} tone="white">
+        NUPL −0.111
+      </Say>
+      <path
+        d="M122 56 L122 62 L292 62 L292 56"
+        fill="none"
+        className={`${styles.stroke} ${styles.amber}`}
+      />
+      <Say x={206} y={78} tone="amber">
+        one reading, two scales
+      </Say>
+      <Say x={206} y={104} tone="white">
+        on exchanges: 8%
+      </Say>
+      <Say x={206} y={122} tone="white">
+        net flow: up and down
+      </Say>
+      <Say x={206} y={146} tone="muted">
+        a clue each, none says what comes next
+      </Say>
+    </>
+  );
+}
+
+// DefiLlama all-chains total value locked (https://api.llama.fi/v2/historicalChainTvl, read 2026-12-22): 3 Dec 66,102,770,914, 5 Dec 57,245,959,880
+const TVL_BARS: [number, number][] = [
+  [66.1, 54],
+  [57.25, 46.8],
+];
+
+/** Left: DefiLlama's real all-chains total on 3 and 5 December 2026; right: 1,000 made-up coins at 10.00 and at 8.00 */
+function TvlBars() {
+  const base = 96;
+  const bars: [number, number, string, string, string][] = [
+    [120, TVL_BARS[0][1], '3 Dec', '66.10 bn', 'amber'],
+    [170, TVL_BARS[1][1], '5 Dec', '57.25 bn', 'amber'],
+    [226, 54, 'at 10.00', '10,000.00', 'muted'],
+    [288, 43.2, 'at 8.00', '8,000.00', 'muted'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={145} y={19} tone="white">
+        DefiLlama
+      </Say>
+      <Say x={145} y={31} tone="muted">
+        all chains, real
+      </Say>
+      <Say x={257} y={19} tone="white">
+        SunCoin, made up
+      </Say>
+      <Say x={257} y={31} tone="muted">
+        1,000 coins
+      </Say>
+      {bars.map(([cx, h, label, value, tone]) => (
+        <g key={label}>
+          <rect
+            x={cx - 14}
+            y={base - h}
+            width="28"
+            height={h}
+            rx="2"
+            className={`${styles.body} ${tone === 'amber' ? styles.amber : styles.muted}`}
+          />
+          <Say x={cx} y={108} tone="muted">
+            {label}
+          </Say>
+          <Say x={cx} y={120} tone="white">
+            {value}
+          </Say>
+        </g>
+      ))}
+      <Say x={145} y={140} tone="amber">
+        down 13.4%
+      </Say>
+      <Say x={257} y={140} tone="amber">
+        down 20%
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 79 (chapter 23, 2026-12-22): what memory forgets ───
+// Drawn, no chart data. Zoe's twelve SunCoin results are made up, after fees: wins 96.00, 18.50 and 22.00, nine losses
+// (21.00, 14.50, 18.00, 12.00, 25.50, 16.00, 19.50, 13.00, 20.50). Green and red mark only a win and a loss, with words beside them.
+
+const PeekWhyJournal = peek([
+  { Icon: Notebook, line1: 'A record', line2: 'beats memory' },
+  { Icon: Receipt, line1: 'What the app', line2: 'already holds' },
+  { Icon: ArrowsClockwise, line1: 'Read it back,', line2: 'change one' },
+  { Icon: ChartPieSlice, line1: 'Twelve is', line2: 'a small sample' },
+]);
+
+/** Twelve results as chips: wins above a line (the tall one is +96.00), losses below it, drawn to one scale */
+function TwelveTrades() {
+  // In the order Zoe took them; a win is drawn up, a loss down, 0.5 a unit
+  const results = [-21, -14.5, 96, -18, -12, -25.5, 18.5, -16, -19.5, -13, 22, -20.5];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={20} tone="muted">
+        SunCoin, made up, after fees
+      </Say>
+      {results.map((r, i) => {
+        const h = Math.abs(r) * 0.5;
+        return (
+          <rect
+            key={i}
+            x={110 + i * 16}
+            y={r > 0 ? 88 - h : 88}
+            width="12"
+            height={h}
+            rx="1"
+            className={`${styles.body} ${r > 0 ? styles.up : styles.down}`}
+          />
+        );
+      })}
+      <line x1="106" x2="306" y1="88" y2="88" className={`${styles.stroke} ${styles.muted}`} />
+      <Say x={174} y={40} tone="up">
+        +96.00
+      </Say>
+      <Say x={206} y={122} tone="up">
+        3 wins
+      </Say>
+      <Say x={206} y={138} tone="down">
+        9 losses
+      </Say>
+    </>
+  );
+}
+
+/** A balance: the feeling says up, the list says 23.50 down */
+function MemoryScale() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={20} tone="muted">
+        Zoe’s month, made up
+      </Say>
+      <line x1="206" x2="206" y1="38" y2="116" className={`${styles.stroke} ${styles.muted}`} />
+      <line x1="170" x2="242" y1="116" y2="116" className={`${styles.stroke} ${styles.muted}`} />
+      <line x1="136" x2="276" y1="52" y2="64" className={`${styles.stroke} ${styles.amber}`} />
+      <rect
+        x="116"
+        y="56"
+        width="76"
+        height="30"
+        rx="8"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <Say x={154} y={70} tone="white">
+        feeling
+      </Say>
+      <Say x={154} y={82} tone="white">
+        “I’m up”
+      </Say>
+      <rect
+        x="226"
+        y="68"
+        width="76"
+        height="30"
+        rx="8"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <Say x={264} y={82} tone="white">
+        list
+      </Say>
+      <Say x={264} y={94} tone="down">
+        23.50 down
+      </Say>
+      <Say x={206} y={138} tone="amber">
+        add up every line
+      </Say>
+    </>
+  );
+}
+
+/** A note written at the time: the reason before the click, a line after the close, a typo may be fixed, a reason may not */
+function LineAtTheTime() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={20} tone="muted">
+        Made up
+      </Say>
+      <circle cx="120" cy="46" r="9" className={styles.badge} />
+      <text x="120" y="50" textAnchor="middle" className={styles.badgeText}>
+        1
+      </text>
+      <Say x={138} y={50} tone="white" anchor="start">
+        before the click: my reason
+      </Say>
+      <circle cx="120" cy="80" r="9" className={styles.badge} />
+      <text x="120" y="84" textAnchor="middle" className={styles.badgeText}>
+        2
+      </text>
+      <Say x={138} y={84} tone="white" anchor="start">
+        after the close: what I did
+      </Say>
+      <line x1="108" x2="304" y1="104" y2="104" className={`${styles.dashed} ${styles.muted}`} />
+      <Say x={206} y={124} tone="up">
+        fix a typo: yes
+      </Say>
+      <Say x={206} y={142} tone="down">
+        never change a reason
+      </Say>
+    </>
+  );
+}
+
+/** Where each thing lives in the app: the Journal tab, Closed P&L and Balance History */
+function JournalMap() {
+  const rows: [string, string][] = [
+    ['Journal tab · newest 200', 'your lines and the app’s'],
+    ['Closed P&L · newest 100', 'closed trades'],
+    ['Balance History', 'balance before, after a close'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      {rows.map(([name, holds], i) => (
+        <g key={name}>
+          <rect
+            x="108"
+            y={16 + i * 46}
+            width="196"
+            height="38"
+            rx="8"
+            className={`${styles.body} ${styles.muted}`}
+          />
+          <Say x={118} y={32 + i * 46} tone="amber" anchor="start">
+            {name}
+          </Say>
+          <Say x={118} y={46 + i * 46} tone="white" anchor="start">
+            {holds}
+          </Say>
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** The loop in four steps, with the arrow from the last back to the first */
+function LoopFour() {
+  const nodes: [number, number, string][] = [
+    [150, 40, '1 trade + write'],
+    [262, 40, '2 read'],
+    [262, 112, '3 change one'],
+    [150, 112, '4 trade again'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      {nodes.map(([cx, cy, label]) => (
+        <g key={label}>
+          <rect
+            x={cx - 46}
+            y={cy - 14}
+            width="92"
+            height="28"
+            rx="14"
+            className={`${styles.body} ${styles.muted}`}
+          />
+          <Say x={cx} y={cy + 4} tone="white">
+            {label}
+          </Say>
+        </g>
+      ))}
+      <PathArrow
+        points={[
+          [198, 40],
+          [214, 40],
+        ]}
+        className={styles.amber}
+      />
+      <PathArrow
+        points={[
+          [262, 56],
+          [262, 94],
+        ]}
+        className={styles.amber}
+      />
+      <PathArrow
+        points={[
+          [214, 112],
+          [198, 112],
+        ]}
+        className={styles.amber}
+      />
+      <PathArrow
+        points={[
+          [150, 96],
+          [150, 56],
+        ]}
+        className={styles.amber}
+      />
+      <Say x={206} y={78} tone="muted">
+        the loop
+      </Say>
+      <Say x={206} y={146} tone="amber">
+        read it back, or it is a diary
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 80 (chapter 23, 2026-12-22): what to write down ───
+// Drawn, no chart data. Every figure is made up (SunCoin): in at 8.20, stop 8.00, target 8.60, 100 coins, a loss accepted of 20.00,
+// sold by hand at 8.06 for -15.61 after fees (the engine's spot rule: the buy fee comes off the coins). No green or red: a yes is
+// white and a no is amber, so the colours keep their meaning of a win and a loss.
+
+const PeekWhatToWrite = peek([
+  { Icon: Notebook, line1: 'The parts', line2: 'of a line' },
+  { Icon: User, line1: 'App or', line2: 'you' },
+  { Icon: ListChecks, line1: 'Five', line2: 'answers' },
+  { Icon: Ticket, line1: 'Tags to', line2: 'count' },
+]);
+
+/** Two notes about one trade: a short one, and a longer one with every part */
+function EntryCard() {
+  const rows = [
+    'B · SunCoin, 14:00 UTC, made up',
+    'Why in: a break over 8.15',
+    'In 8.20, stop 8.00, target 8.60',
+    '100 coins, I accept 20.00',
+    'Why out: worry, sold at 8.06',
+    'Result: −15.61 after fees',
+    'Felt: rushed',
+    'Plan kept: 4 yes, exit no',
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <rect
+        x="104"
+        y="12"
+        width="204"
+        height="24"
+        rx="6"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <Say x={112} y={28} anchor="start">
+        A · Bought SunCoin, lost 15.61.
+      </Say>
+      <rect
+        x="104"
+        y="42"
+        width="204"
+        height="108"
+        rx="6"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      {rows.map((row, i) => (
+        <Say key={row} x={112} y={56 + i * 13} anchor="start" tone={i === 0 ? 'amber' : 'white'}>
+          {row}
+        </Say>
+      ))}
+    </>
+  );
+}
+
+/** What the app writes and what only you write: two columns */
+function AppVsYou() {
+  const app = ['fills', 'stops, targets', 'closes, P&L pill'];
+  const you = ['your reason', 'your feeling', 'your plan check'];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={158} y={26} tone="amber">
+        The app writes
+      </Say>
+      <Say x={254} y={26} tone="amber">
+        Only you write
+      </Say>
+      <line x1="206" x2="206" y1="36" y2="144" className={`${styles.stroke} ${styles.muted}`} />
+      {app.map((t, i) => (
+        <g key={t}>
+          <rect
+            x="106"
+            y={40 + i * 36}
+            width="96"
+            height="28"
+            rx="8"
+            className={`${styles.body} ${styles.muted}`}
+          />
+          <Say x={154} y={58 + i * 36}>
+            {t}
+          </Say>
+        </g>
+      ))}
+      {you.map((t, i) => (
+        <g key={t}>
+          <rect
+            x="212"
+            y={40 + i * 36}
+            width="96"
+            height="28"
+            rx="8"
+            className={`${styles.body} ${styles.muted}`}
+          />
+          <Say x={260} y={58 + i * 36}>
+            {t}
+          </Say>
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** Five rows after a close, each a yes or a no: three yes, then target and exit no (the card's SunCoin trade) */
+function PlanCheck() {
+  const rows: [string, boolean][] = [
+    ['Entry', true],
+    ['Stop', true],
+    ['Size', true],
+    ['Target', false],
+    ['Exit', false],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        five answers, made up
+      </Say>
+      {rows.map(([label, yes], i) => (
+        <g key={label}>
+          <rect
+            x="112"
+            y={32 + i * 24}
+            width="188"
+            height="20"
+            rx="6"
+            className={`${styles.body} ${styles.muted}`}
+          />
+          <Say x={122} y={46 + i * 24} anchor="start">
+            {label}
+          </Say>
+          <Say x={288} y={46 + i * 24} tone={yes ? 'white' : 'amber'}>
+            {yes ? 'yes' : 'no'}
+          </Say>
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** One journal line, ending in three word chips */
+function TagStrip() {
+  const tags: [number, number, string][] = [
+    [112, 62, 'SunCoin'],
+    [180, 50, 'break'],
+    [236, 56, '14 UTC'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={24} tone="muted">
+        one line, made up
+      </Say>
+      <rect
+        x="106"
+        y="40"
+        width="200"
+        height="28"
+        rx="6"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <Say x={114} y={58} anchor="start">
+        Bought over 8.15, calm
+      </Say>
+      {tags.map(([x, w, label]) => (
+        <g key={label}>
+          <rect x={x} y="80" width={w} height="20" rx="10" className={styles.amberFill} />
+          <text x={x + w / 2} y="94" textAnchor="middle" className={styles.tagText}>
+            {label}
+          </text>
+        </g>
+      ))}
+      <Say x={206} y={126} tone="amber">
+        the coin · the setup · the hour
+      </Say>
+    </>
+  );
+}
+
+/** Six lines with every other one missing: the wins written down, the losses left out */
+function HalfJournal() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      {[0, 1, 2, 3, 4, 5].map((i) => {
+        const written = i % 2 === 0;
+        return written ? (
+          <g key={i}>
+            <rect
+              x="112"
+              y={14 + i * 20}
+              width="188"
+              height="16"
+              rx="5"
+              className={`${styles.body} ${styles.muted}`}
+            />
+            <Say x={122} y={26 + i * 20} anchor="start">
+              a win, written down
+            </Say>
+          </g>
+        ) : (
+          <g key={i}>
+            <rect
+              x="112"
+              y={14 + i * 20}
+              width="188"
+              height="16"
+              rx="5"
+              className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+            />
+            <Say x={122} y={26 + i * 20} anchor="start" tone="muted">
+              a loss, left out
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={206} y={148} tone="amber">
+        half a journal
+      </Say>
+    </>
+  );
+}
+
+/** A price line with two horizontal marks drawn before the click: the entry and the stop */
+function MarkedChart() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        drawn before the click
+      </Say>
+      <path
+        d="M 112 112 L 140 96 L 162 106 L 190 78 L 216 90 L 246 58 L 276 70 L 300 52"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <line
+        x1="106"
+        x2="306"
+        y1="90"
+        y2="90"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <line
+        x1="106"
+        x2="306"
+        y1="124"
+        y2="124"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      <Say x={112} y={84} tone="amber" anchor="start">
+        entry
+      </Say>
+      <Say x={112} y={140} anchor="start">
+        stop
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 81 (chapter 23, 2026-12-22): your numbers ───
+// Drawn, no chart data. Every figure is made up. Lena: 6 wins of 12.00 and 2 losses of 45.00 (75% won, 18.00 down). Zoe's twenty SunCoin
+// results, after fees: eight wins adding to 367.00, twelve losses to 273.00, net +94.00; average win 45.875, average loss 22.75, win side
+// 18.35, loss side 13.65, 4.70 a trade; break even at about 33 wins in 100, she won 40. Green and red mark only a win and a loss, with words.
+
+const PeekYourNumbers = peek([
+  { Icon: Target, line1: 'How often', line2: 'you win' },
+  { Icon: Ruler, line1: 'Results', line2: 'in R' },
+  { Icon: Gauge, line1: 'Average', line2: 'per trade' },
+  { Icon: Note, line1: 'Paper is', line2: 'not real' },
+]);
+
+/** The hook: four of Lena's results (three short wins, one tall loss) and a balance lower now than at the start; no figures */
+function ThreeInFour() {
+  const chips: [number, string][] = [
+    [112, 'win'],
+    [140, 'win'],
+    [168, 'loss'],
+    [196, 'win'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={20} tone="muted">
+        Lena, made up
+      </Say>
+      <line x1="106" x2="306" y1="86" y2="86" className={`${styles.stroke} ${styles.muted}`} />
+      {chips.map(([x, word]) => (
+        <g key={x}>
+          <rect
+            x={x}
+            y={word === 'loss' ? 86 : 72}
+            width="22"
+            height={word === 'loss' ? 48 : 14}
+            rx="2"
+            className={`${styles.body} ${word === 'loss' ? styles.down : styles.up}`}
+          />
+          <Say x={x + 11} y={word === 'loss' ? 148 : 101} tone={word === 'loss' ? 'down' : 'up'}>
+            {word}
+          </Say>
+        </g>
+      ))}
+      <rect
+        x="244"
+        y="42"
+        width="24"
+        height="44"
+        rx="2"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <rect
+        x="276"
+        y="56"
+        width="24"
+        height="30"
+        rx="2"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <Say x={256} y={101} tone="muted">
+        start
+      </Say>
+      <Say x={288} y={101} tone="muted">
+        now
+      </Say>
+      <Say x={206} y={130} tone="amber">
+        wins most, balance lower
+      </Say>
+    </>
+  );
+}
+
+/** Zoe's twenty results as bars on a zero line, wins up and losses down at 0.3 a unit, each with its figure */
+function TwentyTrades() {
+  const results = [
+    38, -25, -22.5, 51, -25, -18, 27.5, -25, -24, 70, -25, 62.5, -20, -25, 33, -23, 41, -19.5, 44,
+    -21,
+  ];
+  const fmt = (r: number) => `${r > 0 ? '+' : '−'}${Math.abs(r).toFixed(2)}`;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        SunCoin, made up, after fees
+      </Say>
+      <line x1="106" x2="306" y1="88" y2="88" className={`${styles.stroke} ${styles.muted}`} />
+      {results.map((r, i) => {
+        const x = 112 + i * 10;
+        const h = Math.abs(r) * 0.3;
+        return (
+          <g key={i}>
+            <rect
+              x={x - 3}
+              y={r > 0 ? 88 - h : 88}
+              width="6"
+              height={h}
+              rx="1"
+              className={`${styles.body} ${r > 0 ? styles.up : styles.down}`}
+            />
+            <text
+              x={x}
+              y={r > 0 ? 62 : 100}
+              textAnchor={r > 0 ? 'start' : 'end'}
+              transform={`rotate(-90 ${x} ${r > 0 ? 62 : 100})`}
+              dy="3"
+              className={`${styles.tiny} ${r > 0 ? styles.up : styles.down}`}
+            >
+              {fmt(r)}
+            </text>
+          </g>
+        );
+      })}
+      <Say x={206} y={143} tone="white">
+        8 wins 367.00 · 12 losses 273.00
+      </Say>
+      <Say x={206} y={154} tone="amber">
+        net +94.00
+      </Say>
+    </>
+  );
+}
+
+/** Two accounts, one bar a trade, wins up and losses down at 0.5 a unit: A wins often and is down, B wins less often and is up */
+function WinRateTrap() {
+  const a = [12, 12, -45, 12, 12, 12, -45, 12];
+  // Account B: eight wins of the average size 45.875, twelve losses of the average size 22.75
+  const b = [...Array(8).fill(45.875), ...Array(12).fill(-22.75)];
+  const row = (xs: number[], x0: number, base: number) =>
+    xs.map((v, i) => {
+      const h = Math.abs(v) * 0.5;
+      return (
+        <rect
+          key={i}
+          x={x0 + i * 10}
+          y={v > 0 ? base - h : base}
+          width="8"
+          height={h}
+          rx="1"
+          className={`${styles.body} ${v > 0 ? styles.up : styles.down}`}
+        />
+      );
+    });
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        Made up
+      </Say>
+      <line x1="106" x2="306" y1="38" y2="38" className={`${styles.stroke} ${styles.muted}`} />
+      {row(a, 166, 38)}
+      <Say x={206} y={74} tone="white">
+        A · 75% won · 6 of 8
+      </Say>
+      <Say x={206} y={86} tone="down">
+        72.00 − 90.00 = −18.00
+      </Say>
+      <line x1="106" x2="306" y1="140" y2="140" className={`${styles.stroke} ${styles.muted}`} />
+      {row(b, 106, 140)}
+      <Say x={206} y={106} tone="white">
+        B · 40% won · 8 of 20 · +94.00
+      </Say>
+    </>
+  );
+}
+
+/** A ruler made from the planned loss of 25.00: 0 in the middle, a win above it and two losses below */
+function RLadder() {
+  const zero = 82;
+  const unit = 28;
+  const ticks: [number, string, string, 'up' | 'down' | 'white'][] = [
+    [1.52, '+1.52R', '+38.00 win', 'up'],
+    [0, '0', '', 'white'],
+    [-1, '−1.00R', '−25.00 as planned', 'down'],
+    [-1.5, '−1.50R', '−37.50 past the plan', 'down'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={20} tone="muted">
+        1R = the loss planned, 25.00
+      </Say>
+      <line x1="150" x2="150" y1="32" y2="132" className={`${styles.stroke} ${styles.muted}`} />
+      {ticks.map(([r, label, money, tone]) => {
+        const y = zero - r * unit;
+        return (
+          <g key={label}>
+            <circle cx="150" cy={y} r="4" className={`${styles.body} ${styles[tone]}`} />
+            <Say x={140} y={y + 4} tone={tone} anchor="end">
+              {label}
+            </Say>
+            {money && (
+              <Say x={162} y={y + 4} tone={tone} anchor="start">
+                {money}
+              </Say>
+            )}
+          </g>
+        );
+      })}
+      <Say x={206} y={150} tone="muted">
+        Made up
+      </Say>
+    </>
+  );
+}
+
+/** Win side against loss side, the 4.70 gap, and a strip of wins in 100: 33 to break even, 40 won */
+function ExpectancyBars() {
+  const base = 80;
+  const x0 = 116;
+  const per = 1.8; // wins in 100 on the strip
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        SunCoin, made up
+      </Say>
+      <rect
+        x="130"
+        y={base - 46}
+        width="30"
+        height="46"
+        rx="2"
+        className={`${styles.body} ${styles.up}`}
+      />
+      <rect
+        x="176"
+        y={base - 34}
+        width="30"
+        height="34"
+        rx="2"
+        className={`${styles.body} ${styles.down}`}
+      />
+      <line
+        x1="212"
+        x2="222"
+        y1={base - 46}
+        y2={base - 46}
+        className={`${styles.stroke} ${styles.amber}`}
+      />
+      <line
+        x1="212"
+        x2="222"
+        y1={base - 34}
+        y2={base - 34}
+        className={`${styles.stroke} ${styles.amber}`}
+      />
+      <line
+        x1="222"
+        x2="222"
+        y1={base - 46}
+        y2={base - 34}
+        className={`${styles.stroke} ${styles.amber}`}
+      />
+      <Say x={230} y={base - 36} tone="amber" anchor="start">
+        4.70 a trade
+      </Say>
+      <Say x={145} y={base + 12} tone="white">
+        win side
+      </Say>
+      <Say x={145} y={base + 24} tone="up">
+        18.35
+      </Say>
+      <Say x={191} y={base + 12} tone="white">
+        loss side
+      </Say>
+      <Say x={191} y={base + 24} tone="down">
+        13.65
+      </Say>
+      <line
+        x1={x0}
+        x2={x0 + 100 * per}
+        y1="134"
+        y2="134"
+        className={`${styles.stroke} ${styles.muted}`}
+      />
+      <circle cx={x0 + 33 * per} cy="134" r="4" className={`${styles.body} ${styles.amber}`} />
+      <circle cx={x0 + 40 * per} cy="134" r="4" className={`${styles.body} ${styles.white}`} />
+      <Say x={206} y={124} tone="amber">
+        33 in 100 to break even
+      </Say>
+      <Say x={206} y={152} tone="white">
+        40 won
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 82 (chapter 23, 2026-12-22): pattern or luck ───
+// Drawn, no chart data. Every figure is made up or counted exactly. A fair flipper's ranges (at least 95 in 100 lists): 10 trades 2 to 8
+// wins, 20 trades 6 to 14, 50 trades 18 to 32, 100 trades 40 to 60, 400 trades 180 to 220; the rates a list cannot rule out (exact 95%
+// range): 9 of 20 about 23% to 68%, 90 of 200 about 38% to 52%; streaks in 100 trades: 5 in a row at 50% wins 81.0%, 7 in a row 31.8%, 5
+// in a row at 40% wins 97.6%. Lesson 81's 20 results on a 1,000.00 account: the line below. Zoe's tags: 5 of 6 against 7 of 18, then 25 of
+// 30 against 35 of 90. Green and red only mark lost trades (red); no id is used, so no useId.
+
+const PeekPatternLuck = peek([
+  { Icon: Question, line1: 'Luck or', line2: 'skill' },
+  { Icon: Stack, line1: 'How many', line2: 'trades' },
+  { Icon: TrendDown, line1: 'Streaks', line2: 'and falls' },
+  { Icon: PencilSimple, line1: 'Change', line2: 'one thing' },
+]);
+
+/** A fair flipper's win range by list length, on a line from 0% to 100% of the trades, and a dot for 12 wins in 20 */
+function LuckBars() {
+  const x0 = 158;
+  const per = 1.44; // px a percent: 0% at 158, 100% at 302
+  const rows: [string, number, number][] = [
+    ['10 trades · 2 to 8 wins', 20, 80],
+    ['20 trades · 6 to 14 wins', 30, 70],
+    ['50 trades · 18 to 32 wins', 36, 64],
+    ['100 trades · 40 to 60 wins', 40, 60],
+    ['400 trades · 180 to 220 wins', 45, 55],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        a fair flip, made up
+      </Say>
+      {rows.map(([label, lo, hi], i) => {
+        const y = 38 + i * 20;
+        return (
+          <g key={label}>
+            <Say x={104} y={y} anchor="start">
+              {label}
+            </Say>
+            <line
+              x1={x0 + 50 * per}
+              x2={x0 + 50 * per}
+              y1={y + 2}
+              y2={y + 13}
+              className={`${styles.stroke} ${styles.muted}`}
+            />
+            <rect
+              x={x0 + lo * per}
+              y={y + 4}
+              width={(hi - lo) * per}
+              height="7"
+              rx="3"
+              className={`${styles.body} ${styles.amber}`}
+            />
+          </g>
+        );
+      })}
+      <circle
+        cx={x0 + 60 * per}
+        cy={38 + 20 + 7.5}
+        r="3.5"
+        className={`${styles.body} ${styles.white}`}
+      />
+      <Say x={x0 + 50 * per} y={141} tone="muted">
+        half
+      </Say>
+      <Say x={206} y={153} tone="white">
+        dot: 12 wins in 20
+      </Say>
+    </>
+  );
+}
+
+/** The true rates a list cannot rule out: 9 of 20 and 90 of 200 (both 45%), on a line from 0% to 100% */
+function TrueRates() {
+  const x0 = 116;
+  const per = 1.8; // 0% at 116, 100% at 296
+  const rows: [string, number, number, number][] = [
+    ['9 wins in 20 · about 23% to 68%', 46, 23.06, 68.47],
+    ['90 wins in 200 · about 38% to 52%', 94, 37.98, 52.18],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        what the list cannot rule out
+      </Say>
+      {rows.map(([label, y, lo, hi]) => (
+        <g key={label}>
+          <Say x={206} y={y} tone="white">
+            {label}
+          </Say>
+          <line
+            x1={x0 + 50 * per}
+            x2={x0 + 50 * per}
+            y1={y + 3}
+            y2={y + 18}
+            className={`${styles.stroke} ${styles.muted}`}
+          />
+          <rect
+            x={x0 + lo * per}
+            y={y + 6}
+            width={(hi - lo) * per}
+            height="9"
+            rx="4"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <circle
+            cx={x0 + 45 * per}
+            cy={y + 10.5}
+            r="3.5"
+            className={`${styles.body} ${styles.white}`}
+          />
+        </g>
+      ))}
+      <Say x={x0 + 50 * per} y={124} tone="muted">
+        50%
+      </Say>
+      <Say x={206} y={148} tone="white">
+        dot: the list’s 45%
+      </Say>
+    </>
+  );
+}
+
+/** Three bars: the share of 100-trade lists with a run of losses, if trades are independent */
+function LossRunBars() {
+  const x0 = 110;
+  const per = 1.5; // px a percent: the full track is 150 wide
+  const rows: [string, number, string][] = [
+    ['5 in a row · 50% wins', 81.0, '81.0%'],
+    ['7 in a row · 50% wins', 31.8, '31.8%'],
+    ['5 in a row · 40% wins', 97.6, '97.6%'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        lists of 100 trades with the run
+      </Say>
+      {rows.map(([label, pct, text], i) => {
+        const y = 42 + i * 34;
+        return (
+          <g key={label}>
+            <Say x={x0} y={y} anchor="start">
+              {label}
+            </Say>
+            <rect
+              x={x0}
+              y={y + 5}
+              width={100 * per}
+              height="9"
+              rx="4"
+              className={`${styles.body} ${styles.muted}`}
+            />
+            <rect
+              x={x0}
+              y={y + 5}
+              width={pct * per}
+              height="9"
+              rx="4"
+              className={`${styles.body} ${styles.amber}`}
+            />
+            <Say x={x0 + 100 * per + 6} y={y + 14} anchor="start" tone="amber">
+              {text}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={206} y={148} tone="muted">
+        if trades are independent
+      </Say>
+    </>
+  );
+}
+
+/** Lesson 81's 20 results on a 1,000.00 account: the peak after trade 4, the low after trade 9, the fall between them */
+function PeakAndLow() {
+  const line = [
+    1000, 1038, 1013, 990.5, 1041.5, 1016.5, 998.5, 1026, 1001, 977, 1047, 1022, 1084.5, 1064.5,
+    1039.5, 1072.5, 1049.5, 1090.5, 1071, 1115, 1094,
+  ];
+  const px = (i: number) => 112 + i * 8.4;
+  const py = (v: number) => 104 - (v - 977) * 0.4638;
+  const d = line.map((v, i) => `${i === 0 ? 'M' : 'L'} ${px(i)} ${py(v)}`).join(' ');
+  const peakY = py(1041.5);
+  const lowY = py(977);
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        SunCoin, made up · 20 trades
+      </Say>
+      <Say x={300} y={32} anchor="end" tone="white">
+        1,115.00 after trade 19
+      </Say>
+      <line
+        x1={px(4)}
+        x2="292"
+        y1={peakY}
+        y2={peakY}
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      <line
+        x1={px(9)}
+        x2="292"
+        y1={lowY}
+        y2={lowY}
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      <path d={d} className={`${styles.stroke} ${styles.white}`} />
+      <line x1="292" x2="292" y1={peakY} y2={lowY} className={`${styles.stroke} ${styles.amber}`} />
+      <circle cx={px(4)} cy={peakY} r="3.5" className={`${styles.body} ${styles.amber}`} />
+      <circle cx={px(9)} cy={lowY} r="3.5" className={`${styles.body} ${styles.amber}`} />
+      <circle cx={px(19)} cy={py(1115)} r="3" className={`${styles.body} ${styles.white}`} />
+      <Say x={px(4)} y={53} tone="amber">
+        Peak 1,041.50
+      </Say>
+      <Say x={px(4)} y={64} tone="amber">
+        after trade 4
+      </Say>
+      <Say x={px(9)} y={118} tone="amber">
+        Low 977.00
+      </Say>
+      <Say x={px(9)} y={129} tone="amber">
+        after trade 9
+      </Say>
+      <Say x={206} y={143} tone="amber">
+        Fall 64.50 = 6.19%
+      </Say>
+      <Say x={206} y={154} tone="muted">
+        climb back 6.60%
+      </Say>
+    </>
+  );
+}
+
+/** Zoe's two tables: the share of lost trades with the "chased" tag and without, in 24 trades and in 120 */
+function TagTable() {
+  const tables: [number, string, string, [string, number, string][], string][] = [
+    [
+      150,
+      '24 trades',
+      '15.5 in 100',
+      [
+        ['chased 5 of 6', 83.3, '83% lost'],
+        ['others 7 of 18', 38.9, '39% lost'],
+      ],
+      'luck alone',
+    ],
+    [
+      262,
+      '120 trades',
+      '4 in 100,000',
+      [
+        ['chased 25 of 30', 83.3, '83% lost'],
+        ['others 35 of 90', 38.9, '39% lost'],
+      ],
+      'luck alone',
+    ],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <line x1="206" x2="206" y1="16" y2="148" className={`${styles.stroke} ${styles.muted}`} />
+      {tables.map(([cx, head, luck, rows, label]) => (
+        <g key={head}>
+          <Say x={cx} y={24} tone="amber">
+            {head}
+          </Say>
+          {rows.map(([name, pct, text], i) => {
+            const y = 48 + i * 40;
+            return (
+              <g key={name}>
+                <Say x={cx} y={y} tone="white">
+                  {name}
+                </Say>
+                <rect
+                  x={cx - 46}
+                  y={y + 5}
+                  width="92"
+                  height="8"
+                  rx="3"
+                  className={`${styles.body} ${styles.muted}`}
+                />
+                <rect
+                  x={cx - 46}
+                  y={y + 5}
+                  width={(pct / 100) * 92}
+                  height="8"
+                  rx="3"
+                  className={`${styles.body} ${styles.down}`}
+                />
+                <Say x={cx} y={y + 25} tone="down">
+                  {text}
+                </Say>
+              </g>
+            );
+          })}
+          <Say x={cx} y={133} tone="muted">
+            {label}
+          </Say>
+          <Say x={cx} y={145} tone="white">
+            {luck}
+          </Say>
+        </g>
+      ))}
+    </>
+  );
+}
+
+// ─── Lesson 83 (chapter 24, 2026-12-22): rules you can count ───
+// Drawn. Made-up candles and SunCoin results; the July 2025 Bitcoin trade's prices are real (Bybit spot daily, read 2026-12-22): entry
+// 111,256.30, stop 4% under = 106,806.05, target 8% over = 120,156.80, the target twice as far as the stop. Ten made-up trades in R:
+// -1, +2, -1, -1, +2, -1, +1.5, -1, -1, +2 (wins +7.5R, losses -6.0R, total +1.5R). Green and red only mark wins and losses; no id is
+// used, so no useId.
+
+const PeekRuleSheet = peek([
+  { Icon: ListChecks, line1: 'Rules', line2: 'to count' },
+  { Icon: Ruler, line1: 'One trade', line2: 'in R' },
+  { Icon: ChartLineUp, line1: 'Wins vs', line2: 'losses' },
+  { Icon: Receipt, line1: 'Costs', line2: 'count' },
+]);
+
+/** The same five made-up candles twice: Zoe's plan leaves every day a question mark, Mia's has one clear buy day */
+function RuleOrFeel() {
+  const bars = fromCloses([10, 10.2, 9.8, 10.1, 11.6, 11.4]);
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <line x1="206" x2="206" y1="14" y2="132" className={`${styles.stroke} ${styles.muted}`} />
+      <Say x={151} y={24} tone="amber">
+        Zoe’s plan
+      </Say>
+      <Say x={151} y={39}>
+        buy when it
+      </Say>
+      <Say x={151} y={51}>
+        looks strong
+      </Say>
+      <Say x={261} y={24} tone="amber">
+        Mia’s plan
+      </Say>
+      <Say x={261} y={39}>
+        a close above the
+      </Say>
+      <Say x={261} y={51}>
+        highest price of
+      </Say>
+      <Say x={261} y={63}>
+        the 20 days before
+      </Say>
+      <Say x={261} y={75}>
+        then buy at
+      </Say>
+      <Say x={261} y={87}>
+        the next open
+      </Say>
+      <Candles bars={bars} x={104} y={108} width={96} height={26} />
+      <Candles bars={bars} x={212} y={108} width={96} height={26} />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <Say key={i} x={104 + 9.6 + i * 19.2} y={102} tone="amber">
+          ?
+        </Say>
+      ))}
+      <polygon points="293,93 303,93 298,102" className={`${styles.body} ${styles.amber}`} />
+      <Say x={206} y={148} tone="muted">
+        same chart, two plans
+      </Say>
+    </>
+  );
+}
+
+/** A sheet of five ruled lines, each with the lesson it comes from, and two people who read it the same way */
+function RuleSheet() {
+  const lines = [
+    '1 Trigger (Lesson 61)',
+    '2 Stop (Lesson 65)',
+    '3 Exit (Lesson 66)',
+    '4 Size (Lesson 17)',
+    '5 What I skip',
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="166" height="132" rx="8" className={styles.panel} />
+      {lines.map((text, i) => (
+        <g key={text}>
+          <Say x={106} y={30 + i * 24} anchor="start">
+            {text}
+          </Say>
+          <line
+            x1="106"
+            x2="252"
+            y1={36 + i * 24}
+            y2={36 + i * 24}
+            className={`${styles.guideLine} ${styles.muted} ${styles.stroke}`}
+          />
+        </g>
+      ))}
+      <User weight={DUO} x={272} y={30} size={28} className={styles.white} />
+      <Say x={286} y={76} tone="amber">
+        =
+      </Say>
+      <User weight={DUO} x={272} y={84} size={28} className={styles.white} />
+      <Say x={286} y={128}>
+        same
+      </Say>
+      <Say x={286} y={140}>
+        trades
+      </Say>
+      <Say x={179} y={152} tone="muted">
+        one sheet, two readers
+      </Say>
+    </>
+  );
+}
+
+/** Ten made-up trades in R: wins up, losses down, the running total as a line, and the two sums */
+function TradeTally() {
+  const rs = [-1, 2, -1, -1, 2, -1, 1.5, -1, -1, 2];
+  const unit = 16;
+  const base = 78;
+  const x = (i: number) => 118 + i * 19;
+  let total = 0;
+  const pts = rs.map((r, i) => {
+    total += r;
+    return `${i === 0 ? 'M' : 'L'} ${x(i)} ${base - total * unit}`;
+  });
+  const fmt = (r: number) => `${r > 0 ? '+' : '−'}${Math.abs(r)}`;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        SunCoin, made up, in R
+      </Say>
+      <line x1="106" x2="306" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      {rs.map((r, i) => {
+        const h = Math.abs(r) * unit;
+        return (
+          <g key={i}>
+            <rect
+              x={x(i) - 5}
+              y={r > 0 ? base - h : base}
+              width="10"
+              height={h}
+              rx="1"
+              className={`${styles.body} ${r > 0 ? styles.up : styles.down}`}
+            />
+            <text
+              x={x(i)}
+              y={r > 0 ? base - h - 3 : base + h + 10}
+              textAnchor="middle"
+              className={`${styles.tiny} ${r > 0 ? styles.up : styles.down}`}
+            >
+              {fmt(r)}
+            </text>
+          </g>
+        );
+      })}
+      <path d={pts.join(' ')} className={`${styles.stroke} ${styles.white}`} />
+      <Say x={206} y={126}>
+        wins +7.5R · losses −6.0R
+      </Say>
+      <Say x={206} y={139} tone="amber">
+        total +1.5R
+      </Say>
+      <Say x={206} y={152} tone="muted">
+        line: the running total
+      </Say>
+    </>
+  );
+}
+
+/** One Bitcoin trade of 10 July 2025 as three lines: the target twice as far above the entry as the stop is below */
+function JulyTrade() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        Bitcoin, 10 July 2025, before fees
+      </Say>
+      <line
+        x1="106"
+        x2="306"
+        y1="46"
+        y2="46"
+        className={`${styles.stroke} ${styles.up} ${styles.dashed}`}
+      />
+      <Say x={106} y={41} anchor="start">
+        Target 120,156.80
+      </Say>
+      <line x1="106" x2="306" y1="86" y2="86" className={`${styles.stroke} ${styles.white}`} />
+      <Say x={106} y={81} anchor="start">
+        Entry 111,256.30
+      </Say>
+      <line
+        x1="106"
+        x2="306"
+        y1="106"
+        y2="106"
+        className={`${styles.stroke} ${styles.down} ${styles.dashed}`}
+      />
+      <Say x={106} y={121} anchor="start">
+        Stop 106,806.05
+      </Say>
+      <Say x={304} y={69} anchor="end" tone="up">
+        +2.00R
+      </Say>
+      <Say x={304} y={101} anchor="end" tone="down">
+        −1.00R
+      </Say>
+      <Say x={206} y={146} tone="muted">
+        the target is twice as far as the stop
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 84 (chapter 24, 2026-12-22): test it on the past ───
+// Drawn. Real figures from Bybit's spot daily candles (read 2026-12-22): the 10 July and 17 September 2025 trades, the four log rows,
+// the 9 July close 735.50 (0.67%) over the 20-day high, and the Bitcoin log of 63 trades from 5 July 2021 to 20 December 2026 (27 up,
+// 36 down, total +7.80R, peak +3.00R after trade 3, low −3.36R after trade 17). Green and red only mark wins and losses; no id is
+// used, so no useId.
+
+const PeekBacktest = peek([
+  { Icon: Clock, line1: 'Test', line2: 'the past' },
+  { Icon: Notebook, line1: 'Log', line2: 'each trade' },
+  { Icon: CalendarBlank, line1: 'Next', line2: 'open' },
+  { Icon: MagnifyingGlass, line1: 'Read', line2: 'the log' },
+]);
+
+/** The two real days of the hook, as lines: the same rule, a target hit and a stop hit */
+function TwoTrades() {
+  const trades = [
+    { x: 100, date: '10 Jul 2025', target: '120,156.80', buy: '111,256.30', stop: '106,806.05' },
+    { x: 208, date: '17 Sep 2025', target: '126,135.90', buy: '116,792.50', stop: '112,120.80' },
+  ];
+  return (
+    <>
+      {trades.map((t, i) => (
+        <g key={t.date}>
+          <rect x={t.x} y="6" width="106" height="132" rx="8" className={styles.panel} />
+          <Say x={t.x + 53} y={22} tone="muted">
+            {t.date}
+          </Say>
+          <line
+            x1={t.x + 6}
+            x2={t.x + 100}
+            y1="50"
+            y2="50"
+            className={`${styles.stroke} ${styles.up} ${styles.dashed}`}
+          />
+          <text x={t.x + 6} y={44} className={`${styles.tiny} ${styles.white}`}>
+            {`Target ${t.target}`}
+          </text>
+          <line
+            x1={t.x + 6}
+            x2={t.x + 100}
+            y1="80"
+            y2="80"
+            className={`${styles.stroke} ${styles.white}`}
+          />
+          <text x={t.x + 6} y={74} className={`${styles.tiny} ${styles.white}`}>
+            {`Buy ${t.buy}`}
+          </text>
+          <line
+            x1={t.x + 6}
+            x2={t.x + 100}
+            y1="110"
+            y2="110"
+            className={`${styles.stroke} ${styles.down} ${styles.dashed}`}
+          />
+          <text x={t.x + 6} y={104} className={`${styles.tiny} ${styles.white}`}>
+            {`Stop ${t.stop}`}
+          </text>
+          <text
+            x={t.x + 53}
+            y={129}
+            textAnchor="middle"
+            className={`${styles.tiny} ${i === 0 ? styles.up : styles.down}`}
+          >
+            {i === 0 ? 'target hit: +2.00R' : 'stop hit: −1.00R'}
+          </text>
+        </g>
+      ))}
+      <Say x={206} y={152} tone="muted">
+        the same rule, two real days
+      </Say>
+    </>
+  );
+}
+
+/** Four rows of Bitcoin's log, July to October 2025: one win, three stops, net −1.00R */
+function TradeLog() {
+  const head = ['Day in', 'Buy', 'Day out', 'Exit', 'R'];
+  const cols = [104, 142, 202, 244];
+  const rows: [string, string, string, string, string][] = [
+    ['10 Jul', '111,256.30', '14 Jul', 'target', '+2.00'],
+    ['14 Aug', '123,319.00', '14 Aug', 'stop', '−1.00'],
+    ['17 Sep', '116,792.50', '22 Sep', 'stop', '−1.00'],
+    ['2 Oct', '118,584.00', '10 Oct', 'stop', '−1.00'],
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        Bitcoin log, 2025, 4 of 63 trades
+      </Say>
+      {head.map((h, i) => (
+        <text
+          key={h}
+          x={i < 4 ? cols[i] : 308}
+          y={38}
+          textAnchor={i < 4 ? 'start' : 'end'}
+          className={`${styles.tiny} ${styles.muted}`}
+        >
+          {h}
+        </text>
+      ))}
+      <line
+        x1="104"
+        x2="308"
+        y1="43"
+        y2="43"
+        className={`${styles.guideLine} ${styles.muted} ${styles.stroke}`}
+      />
+      {rows.map((row, r) => (
+        <g key={row[0] + row[2]}>
+          {row.map((cell, i) => (
+            <text
+              key={i}
+              x={i < 4 ? cols[i] : 308}
+              y={62 + r * 20}
+              textAnchor={i < 4 ? 'start' : 'end'}
+              className={`${styles.tiny} ${i === 4 ? (r === 0 ? styles.up : styles.down) : styles.white}`}
+            >
+              {cell}
+            </text>
+          ))}
+        </g>
+      ))}
+      <line
+        x1="104"
+        x2="308"
+        y1="140"
+        y2="140"
+        className={`${styles.guideLine} ${styles.muted} ${styles.stroke}`}
+      />
+      <text x="104" y="152" className={`${styles.tiny} ${styles.muted}`}>
+        Net, one win in four
+      </text>
+      <text x="308" y="152" textAnchor="end" className={`${styles.tiny} ${styles.down}`}>
+        −1.00
+      </text>
+    </>
+  );
+}
+
+/** The 20-day high as a flat line, the 9 July close over it and the gap between them */
+function LevelGap() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        Bitcoin, 9 July 2025
+      </Say>
+      <line
+        x1="106"
+        x2="306"
+        y1="104"
+        y2="104"
+        className={`${styles.stroke} ${styles.white} ${styles.dashed}`}
+      />
+      <Say x={106} y={120} anchor="start">
+        Level 110,520.80
+      </Say>
+      <circle cx="224" cy="56" r="4" className={`${styles.body} ${styles.amber}`} />
+      <Say x={214} y={51} anchor="end" tone="amber">
+        Close 111,256.30
+      </Say>
+      <Say x={214} y={64} anchor="end" tone="amber">
+        = next open
+      </Say>
+      <line x1="224" x2="224" y1="60" y2="104" className={`${styles.stroke} ${styles.amber}`} />
+      <Say x={232} y={78} anchor="start" tone="amber">
+        735.50
+      </Say>
+      <Say x={232} y={91} anchor="start" tone="amber">
+        0.67%
+      </Say>
+      <Say x={206} y={146} tone="muted">
+        a close is known only at the end
+      </Say>
+    </>
+  );
+}
+
+/** Bitcoin's 63 trades in R, in order: wins up, losses down, the running total as a line to +7.80 */
+const BT_RS = [
+  2, -1, 2, -1, -1, -1, 2, -1, -1, -1, -1, -1, 2, -1, -1, 0.64, -1, 2, 2, 0.17, -1, 2, -1, -1, 2,
+  -1, 2, -1, 2, -1, -1, -1, 2, 2, 2, -1, -1, 2, 0.42, -1, 1.65, -0.14, -1, 2, -1, 0.56, -1, -1,
+  0.92, 0.77, -1, 2, -1, -1, -1, 1.48, -1, -1, 1.29, 0.39, -0.35, 2, -1,
+];
+
+/** The running total after each of the 63 trades */
+const BT_TOTALS = BT_RS.reduce<number[]>((all, r) => [...all, (all[all.length - 1] ?? 0) + r], []);
+
+function BtTally() {
+  const unit = 6;
+  const base = 104;
+  const x = (i: number) => 107 + i * 3.1;
+  const pts = BT_TOTALS.map((t, i) => `${i === 0 ? 'M' : 'L'} ${x(i)} ${base - t * unit}`);
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        Bitcoin, 5 Jul 2021 to 20 Dec 2026
+      </Say>
+      <line x1="104" x2="308" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      {BT_RS.map((r, i) => (
+        <rect
+          key={i}
+          x={x(i) - 1.1}
+          y={r > 0 ? base - r * unit : base}
+          width="2.2"
+          height={Math.abs(r) * unit}
+          className={`${styles.body} ${r > 0 ? styles.up : styles.down}`}
+        />
+      ))}
+      <path d={pts.join(' ')} className={`${styles.stroke} ${styles.white}`} />
+      <Say x={300} y={42} anchor="end" tone="amber">
+        +7.80R
+      </Say>
+      <Say x={206} y={140}>
+        63 trades: 27 up, 36 down
+      </Say>
+      <Say x={206} y={152} tone="muted">
+        line: the running total, our recipe
+      </Say>
+    </>
+  );
+}
+
+/** Average R a trade before fees (solid) and after fees (faded): Bitcoin, Solana, Chainlink and all 195 together */
+function CoinTally() {
+  const groups: [string, number, number][] = [
+    ['Bitcoin', 0.12, 0.07],
+    ['Solana', 0.22, 0.17],
+    ['Chainlink', -0.17, -0.22],
+    ['all 195', 0.05, 0],
+  ];
+  const zero = 76;
+  const unit = 150;
+  const bar = (v: number, cx: number, faded: boolean) => {
+    const h = Math.max(Math.abs(v) * unit, 1);
+    const flat = Math.abs(v) < 0.005;
+    return (
+      <g key={`${cx}`}>
+        <rect
+          x={cx - 8}
+          y={v >= 0 ? zero - h : zero}
+          width="16"
+          height={h}
+          rx="1"
+          fillOpacity={faded ? 0.5 : 1}
+          className={`${styles.body} ${flat ? styles.white : v >= 0 ? styles.up : styles.down}`}
+        />
+        <text
+          x={cx}
+          y={v >= 0 ? zero - h - 3 : zero + h + 10}
+          textAnchor="middle"
+          className={`${styles.tiny} ${flat ? styles.muted : v >= 0 ? styles.up : styles.down}`}
+        >
+          {v === 0 ? '0.00' : `${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`}
+        </text>
+      </g>
+    );
+  };
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        average R a trade
+      </Say>
+      <line x1="104" x2="308" y1={zero} y2={zero} className={`${styles.stroke} ${styles.muted}`} />
+      {groups.map(([name, before, after], i) => {
+        const cx = 128 + i * 52;
+        return (
+          <g key={name}>
+            {bar(before, cx - 13, false)}
+            {bar(after, cx + 13, true)}
+            <Say x={cx} y={134}>
+              {name}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={206} y={150} tone="muted">
+        solid: before fees · faded: after fees
+      </Say>
+    </>
+  );
+}
+
+/** How far a result can swing: a win rate's exact range, and the ranges of 25-trade windows of the same log */
+function WindowRange() {
+  const px = (pct: number) => 110 + (pct - 25) * 5.4;
+  const rx = (r: number) => 110 + (r + 0.1) * 316;
+  const ticks = [30, 40, 50, 60];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        Bitcoin log, how far it swings
+      </Say>
+      <Say x={110} y={38} anchor="start">
+        63 trades: win rate 30% to 56%
+      </Say>
+      <rect
+        x={px(30.46)}
+        y="43"
+        width={px(55.95) - px(30.46)}
+        height="8"
+        rx="2"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <circle cx={px(42.9)} cy="47" r="3" className={`${styles.body} ${styles.white}`} />
+      <Say x={110} y={72} anchor="start">
+        windows of 25: win rate 36% to 52%
+      </Say>
+      <rect
+        x={px(36)}
+        y="77"
+        width={px(52) - px(36)}
+        height="8"
+        rx="2"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      {ticks.map((t) => (
+        <text
+          key={t}
+          x={px(t)}
+          y="97"
+          textAnchor="middle"
+          className={`${styles.tiny} ${styles.muted}`}
+        >
+          {`${t}%`}
+        </text>
+      ))}
+      <Say x={110} y={116} anchor="start">
+        windows of 25: R −0.05 to +0.44
+      </Say>
+      <rect
+        x={rx(-0.05)}
+        y="121"
+        width={rx(0.44) - rx(-0.05)}
+        height="8"
+        rx="2"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <line
+        x1={rx(0)}
+        x2={rx(0)}
+        y1="118"
+        y2="133"
+        className={`${styles.guideLine} ${styles.muted} ${styles.stroke}`}
+      />
+      <text x={rx(0)} y="143" textAnchor="middle" className={`${styles.tiny} ${styles.muted}`}>
+        0 R
+      </text>
+      <Say x={206} y={153} tone="muted">
+        one rule, 39 overlapping windows
+      </Say>
+    </>
+  );
+}
+
+/** The 63 running totals of Bitcoin's log, with the peak, the low and the end marked */
+function LogCurve() {
+  const zero = 100;
+  const unit = 6.2;
+  const x = (i: number) => 108 + i * 3.25;
+  const d = BT_TOTALS.map((t, i) => `${i === 0 ? 'M' : 'L'} ${x(i)} ${zero - t * unit}`).join(' ');
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        Bitcoin log, total in R
+      </Say>
+      <line
+        x1="104"
+        x2="308"
+        y1={zero}
+        y2={zero}
+        className={`${styles.guideLine} ${styles.muted} ${styles.stroke}`}
+      />
+      <path d={d} className={`${styles.stroke} ${styles.white}`} />
+      <circle cx={x(2)} cy={zero - 3 * unit} r="3.5" className={`${styles.body} ${styles.amber}`} />
+      <circle
+        cx={x(16)}
+        cy={zero - -3.36 * unit}
+        r="3.5"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <circle
+        cx={x(62)}
+        cy={zero - 7.8 * unit}
+        r="3"
+        className={`${styles.body} ${styles.white}`}
+      />
+      <Say x={110} y={50} anchor="start" tone="amber">
+        High +3.00R, trade 3
+      </Say>
+      <Say x={110} y={62} anchor="start" tone="amber">
+        9 Aug 2021
+      </Say>
+      <Say x={x(16) + 24} y={138} tone="amber">
+        Low −3.36R, trade 17
+      </Say>
+      <Say x={x(16) + 24} y={150} tone="amber">
+        16 Dec 2022
+      </Say>
+      <Say x={308} y={34} anchor="end">
+        End +7.80R
+      </Say>
+      <line
+        x1={x(16) + 12}
+        x2={x(16) + 12}
+        y1={zero - 3 * unit}
+        y2={zero + 3.36 * unit}
+        className={`${styles.guideLine} ${styles.amber} ${styles.stroke}`}
+      />
+      <Say x={x(16) + 16} y={92} anchor="start" tone="amber">
+        fall 6.36R
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 85 (chapter 24, 2026-12-22): will it hold up? ───
+// Drawn. Made-up figures: the best of 200 no-edge systems (+0.62R on 30 trades, then +0.00R) and the ruin chances of a made-up system
+// (about 0%, 0.1%, 14%, 50%). Real figures from Bybit's spot daily candles (read 2026-12-22, after fees): the stop sweep (-0.17, -0.08,
+// 0.00, +0.10, +0.19, +0.09 on 237, 218, 195, 178, 169, 159 trades), the 504-setting split (best ten +0.24 then +0.14, the very best
+// +0.25 then +0.07, 127th of 504), the entry years (-0.41, -0.43, +0.26, +0.21, -0.17, -0.03 on 14, 27, 49, 48, 28, 29 trades) and
+// the nine worst five-day falls (six with no trade open, a +0.64R time exit, two stops at -1R). Green and red only mark profit and
+// loss; no id is used, so no useId.
+
+const PeekHoldUp = peek([
+  { Icon: Stack, line1: 'Best', line2: 'of many' },
+  { Icon: Tray, line1: 'Keep', line2: 'some aside' },
+  { Icon: Question, line1: 'What', line2: 'if' },
+  { Icon: Gauge, line1: 'Size', line2: 'decides' },
+]);
+
+/** The best of 200 made-up systems on its first 30 trades, and the same system on its next 30 */
+function BestOfMany() {
+  const zero = 112;
+  const h = 0.62 * 120;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        average R a trade, made up
+      </Say>
+      <line x1="104" x2="308" y1={zero} y2={zero} className={`${styles.stroke} ${styles.muted}`} />
+      <rect
+        x="132"
+        y={zero - h}
+        width="36"
+        height={h}
+        rx="1"
+        className={`${styles.body} ${styles.up}`}
+      />
+      <Say x={150} y={zero - h - 5} tone="up">
+        +0.62R
+      </Say>
+      <rect
+        x="244"
+        y={zero - 1}
+        width="36"
+        height="2"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <Say x={262} y={zero - 7}>
+        +0.00R
+      </Say>
+      <Say x={150} y={126}>
+        best of 200,
+      </Say>
+      <Say x={150} y={138}>
+        first 30 trades
+      </Say>
+      <Say x={262} y={126}>
+        the same system,
+      </Say>
+      <Say x={262} y={138}>
+        next 30 trades
+      </Say>
+      <Say x={206} y={152} tone="muted">
+        1,000 repeats
+      </Say>
+    </>
+  );
+}
+
+/** Six bars of average R after fees, one for each stop size, with the number of trades under each */
+function StopSweep() {
+  const rows: [string, number, number][] = [
+    ['2%', -0.17, 237],
+    ['3%', -0.08, 218],
+    ['4%', -0.0007, 195],
+    ['5%', 0.1, 178],
+    ['6%', 0.19, 169],
+    ['8%', 0.09, 159],
+  ];
+  const zero = 74;
+  const unit = 180;
+  const fmt = (v: number) =>
+    Math.abs(v) < 0.005 ? '0.00' : `${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        average R a trade, by stop
+      </Say>
+      <line x1="104" x2="308" y1={zero} y2={zero} className={`${styles.stroke} ${styles.muted}`} />
+      {rows.map(([stop, v, n], i) => {
+        const cx = 126 + i * 33;
+        const flat = Math.abs(v) < 0.005;
+        const hh = Math.max(Math.abs(v) * unit, 1.5);
+        const tone = flat ? styles.muted : v > 0 ? styles.up : styles.down;
+        return (
+          <g key={stop}>
+            <rect
+              x={cx - 9}
+              y={v > 0 ? zero - hh : zero}
+              width="18"
+              height={hh}
+              rx="1"
+              className={`${styles.body} ${tone}`}
+            />
+            <text
+              x={cx}
+              y={v > 0 ? zero - hh - 3 : zero + hh + 10}
+              textAnchor="middle"
+              className={`${styles.tiny} ${tone}`}
+            >
+              {fmt(v)}
+            </text>
+            <Say x={cx} y={128}>
+              {stop}
+            </Say>
+            <text x={cx} y={139} textAnchor="middle" className={`${styles.tiny} ${styles.muted}`}>
+              {String(n)}
+            </text>
+          </g>
+        );
+      })}
+      <Say x={206} y={151} tone="muted">
+        stop, then trades · after fees
+      </Say>
+    </>
+  );
+}
+
+/** One stretch of candles split in two: the part we chose on and the part kept aside, with the averages on each */
+function SplitHistory() {
+  const first = 87;
+  const second = 103;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        504 settings, after fees
+      </Say>
+      <rect
+        x="110"
+        y="28"
+        width={first}
+        height="22"
+        rx="2"
+        fillOpacity="0.45"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <rect
+        x={110 + first}
+        y="28"
+        width={second}
+        height="22"
+        rx="2"
+        fillOpacity="0.45"
+        className={`${styles.body} ${styles.white}`}
+      />
+      <Say x={110 + first / 2} y={43}>
+        choose
+      </Say>
+      <Say x={110 + first + second / 2} y={43}>
+        kept aside
+      </Say>
+      <text x="110" y="62" textAnchor="start" className={`${styles.tiny} ${styles.muted}`}>
+        5 Jul 2021
+      </text>
+      <text x={110 + first} y="62" textAnchor="middle" className={`${styles.tiny} ${styles.muted}`}>
+        31 Dec 2023
+      </text>
+      <text x="300" y="62" textAnchor="end" className={`${styles.tiny} ${styles.muted}`}>
+        20 Dec 2026
+      </text>
+      <Say x={206} y={82} tone="muted">
+        best ten, average R
+      </Say>
+      <Say x={110 + first / 2} y={96} tone="up">
+        +0.24R
+      </Say>
+      <Say x={110 + first + second / 2} y={96} tone="up">
+        +0.14R
+      </Say>
+      <Say x={206} y={116} tone="muted">
+        the very best one
+      </Say>
+      <Say x={110 + first / 2} y={130} tone="up">
+        +0.25R
+      </Say>
+      <Say x={110 + first + second / 2} y={130} tone="up">
+        +0.07R
+      </Say>
+      <Say x={206} y={151} tone="muted">
+        ranked 127th of 504 there
+      </Say>
+    </>
+  );
+}
+
+/** Six bars of average R after fees by the year each trade began, with the number of trades under each */
+function YearBars() {
+  const rows: [string, number, number][] = [
+    ['2021', -0.41, 14],
+    ['2022', -0.43, 27],
+    ['2023', 0.26, 49],
+    ['2024', 0.21, 48],
+    ['2025', -0.17, 28],
+    ['2026', -0.03, 29],
+  ];
+  const zero = 70;
+  const unit = 90;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        average R a trade, by year
+      </Say>
+      <line x1="104" x2="308" y1={zero} y2={zero} className={`${styles.stroke} ${styles.muted}`} />
+      {rows.map(([year, v, n], i) => {
+        const cx = 126 + i * 33;
+        const hh = Math.max(Math.abs(v) * unit, 1.5);
+        const tone = v > 0 ? styles.up : styles.down;
+        return (
+          <g key={year}>
+            <rect
+              x={cx - 9}
+              y={v > 0 ? zero - hh : zero}
+              width="18"
+              height={hh}
+              rx="1"
+              className={`${styles.body} ${tone}`}
+            />
+            <text
+              x={cx}
+              y={v > 0 ? zero - hh - 3 : zero + hh + 10}
+              textAnchor="middle"
+              className={`${styles.tiny} ${tone}`}
+            >
+              {`${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`}
+            </text>
+            <Say x={cx} y={128}>
+              {year}
+            </Say>
+            <text x={cx} y={139} textAnchor="middle" className={`${styles.tiny} ${styles.muted}`}>
+              {String(n)}
+            </text>
+          </g>
+        );
+      })}
+      <Say x={206} y={151} tone="muted">
+        year, then trades · after fees
+      </Say>
+    </>
+  );
+}
+
+/** The nine worst five-day falls of three coins, one bar each, by what the rule had open at the time */
+function FallBars() {
+  const falls: [number, 'none' | 'win' | 'loss'][] = [
+    [28.2, 'none'],
+    [27.7, 'none'],
+    [24.8, 'win'],
+    [58.6, 'loss'],
+    [42.9, 'none'],
+    [32.4, 'none'],
+    [35.7, 'none'],
+    [33.3, 'none'],
+    [31.8, 'loss'],
+  ];
+  const coins = ['Bitcoin', 'Solana', 'Chainlink'];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        worst five-day falls, in %
+      </Say>
+      <line x1="104" x2="308" y1="28" y2="28" className={`${styles.stroke} ${styles.muted}`} />
+      {falls.map(([pct, open], i) => {
+        const g = Math.floor(i / 3);
+        const x = 112 + g * 66 + (i % 3) * 20;
+        const hh = pct * 1.05;
+        const cls =
+          open === 'none'
+            ? styles.hollow
+            : `${styles.body} ${open === 'win' ? styles.up : styles.down}`;
+        return (
+          <g key={i}>
+            <rect x={x} y="28" width="14" height={hh} rx="1" className={cls} />
+            <text
+              x={x + 7}
+              y={28 + hh + 9}
+              textAnchor="middle"
+              className={`${styles.tiny} ${styles.muted}`}
+            >
+              {`−${Math.round(pct)}`}
+            </text>
+          </g>
+        );
+      })}
+      {coins.map((c, g) => (
+        <Say key={c} x={112 + g * 66 + 24} y={116}>
+          {c}
+        </Say>
+      ))}
+      <Say x={206} y={134} tone="muted">
+        hollow: no trade open
+      </Say>
+      <Say x={206} y={147} tone="muted">
+        green +0.64R · red −1R stop
+      </Say>
+    </>
+  );
+}
+
+/** How often a made-up system ever falls to half in 200 trades, at four sizes */
+function RuinBars() {
+  const rows: [string, number, string][] = [
+    ['1%', 0, 'about 0%'],
+    ['2%', 0.2, 'about 0.2%'],
+    ['5%', 14, 'about 14%'],
+    ['10%', 50, 'about 50%'],
+  ];
+  const base = 112;
+  const unit = 1.6;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        chance of falling to half
+      </Say>
+      <line x1="104" x2="308" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      {rows.map(([size, p, label], i) => {
+        const cx = 132 + i * 50;
+        const hh = Math.max(p * unit, 1.5);
+        return (
+          <g key={size}>
+            <rect
+              x={cx - 14}
+              y={base - hh}
+              width="28"
+              height={hh}
+              rx="1"
+              className={`${styles.body} ${styles.amber}`}
+            />
+            <text
+              x={cx}
+              y={base - hh - 4}
+              textAnchor="middle"
+              className={`${styles.tiny} ${styles.white}`}
+            >
+              {label}
+            </text>
+            <Say x={cx} y={126}>
+              {size}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={206} y={140} tone="muted">
+        share risked a trade
+      </Say>
+      <Say x={206} y={152} tone="muted">
+        made up, worked out exactly
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 86 (chapter 24, 2026-12-22): paper first, rules fixed ───
+// Drawn. Every figure is made up and rounded, fees in: eight trades (one +2R, seven -1R, total -5R) and Zoe's 25 (six +2.0R,
+// three +1.5R, 16 -1.0R; the running total lows at -3.0R after trades 6 and 20 and ends at +0.5R). Green and red only mark profit
+// and loss; no id is used, so no useId.
+
+const PeekForward = peek([
+  { Icon: Lock, line1: 'Rules', line2: 'frozen' },
+  { Icon: Stack, line1: 'Read', line2: 'a batch' },
+  { Icon: Eye, line1: 'Check', line2: 'first' },
+  { Icon: Notebook, line1: 'Keep', line2: 'numbers' },
+]);
+
+/** Eight made-up trades: one win of +2R, then seven stops of -1R, -5R in all */
+function OneInEight() {
+  const zero = 66;
+  const unit = 20;
+  const rs = [2, -1, -1, -1, -1, -1, -1, -1];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        Zoe’s first eight trades
+      </Say>
+      <line x1="104" x2="308" y1={zero} y2={zero} className={`${styles.stroke} ${styles.muted}`} />
+      {rs.map((r, i) => (
+        <rect
+          key={i}
+          x={112 + i * 24}
+          y={r > 0 ? zero - r * unit : zero}
+          width="14"
+          height={Math.abs(r) * unit}
+          rx="1"
+          className={`${styles.body} ${r > 0 ? styles.up : styles.down}`}
+        />
+      ))}
+      <Say x={119} y={zero - 2 * unit - 4} tone="up">
+        +2R
+      </Say>
+      <Say x={191} y={zero + unit + 12} tone="down">
+        seven stops, −1R each
+      </Say>
+      <Say x={206} y={128}>
+        −5R in all
+      </Say>
+      <Say x={206} y={146} tone="muted">
+        made up
+      </Say>
+    </>
+  );
+}
+
+/** Zoe's 25 made-up trades in R, in order, and their running total */
+const BATCH_RS = [
+  -1, -1, 2, -1, -1, -1, 1.5, -1, 2, -1, -1, 2, -1, -1, 1.5, -1, 2, -1, -1, -1, 2, -1, 1.5, -1, 2,
+];
+const BATCH_TOTALS = BATCH_RS.reduce<number[]>(
+  (all, r) => [...all, (all[all.length - 1] ?? 0) + r],
+  []
+);
+
+function BatchBars() {
+  const base = 66;
+  const unit = 10;
+  const x = (i: number) => 112 + i * 8;
+  const d = BATCH_TOTALS.map((t, i) => `${i === 0 ? 'M' : 'L'} ${x(i)} ${base - t * unit}`).join(
+    ' '
+  );
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        one batch of 25 trades, in R
+      </Say>
+      <line x1="104" x2="308" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      {BATCH_RS.map((r, i) => (
+        <rect
+          key={i}
+          x={x(i) - 2.5}
+          y={r > 0 ? base - r * unit : base}
+          width="5"
+          height={Math.abs(r) * unit}
+          className={`${styles.body} ${r > 0 ? styles.up : styles.down}`}
+        />
+      ))}
+      <path d={d} className={`${styles.stroke} ${styles.white}`} />
+      {[5, 19].map((i) => (
+        <circle
+          key={i}
+          cx={x(i)}
+          cy={base - BATCH_TOTALS[i] * unit}
+          r="3"
+          className={`${styles.body} ${styles.amber}`}
+        />
+      ))}
+      <Say x={x(5)} y={base + 52} tone="amber">
+        low −3.0R
+      </Say>
+      <Say x={x(19)} y={base + 52} tone="amber">
+        low −3.0R
+      </Say>
+      <Say x={300} y={34} anchor="end" tone="amber">
+        ends +0.5R
+      </Say>
+      <Say x={206} y={140}>
+        9 wins, 16 losses
+      </Say>
+      <Say x={206} y={152} tone="muted">
+        made up, rounded, fees in
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 87 (chapter 25, 2026-12-22): after a loss ───
+// Drawn. Every figure is made up: a loss of 12.00; a coin of +100 against a coin of -100; the risks 100, 200, 400 and 800 on a
+// 10,000 account (1,500 in all, 15%; four flat 1% bets, 400, 4%). Green and red mark profit and loss only (+100, -100, the 12.00 and
+// the four losses); the urge's Buy button is amber, not green. No id is used, so no useId.
+
+const PeekAfterLoss = peek([
+  { Icon: TrendDown, line1: 'Loss', line2: 'pain' },
+  { Icon: ArrowUUpLeft, line1: 'Win it', line2: 'back' },
+  { Icon: PersonSimpleRun, line1: 'Chase', line2: 'a loss' },
+  { Icon: Note, line1: 'First', line2: 'step' },
+]);
+
+/** The same stop, two rooms: the plan (a note, the loss) and the urge (a hand over a Buy button) */
+function LossTwoRooms() {
+  return (
+    <>
+      <rect x="96" y="6" width="104" height="150" rx="10" className={styles.panel} />
+      <rect x="212" y="6" width="104" height="150" rx="10" className={styles.panel} />
+      <Say x={148} y={24} tone="muted">
+        Plan
+      </Say>
+      <Say x={264} y={24} tone="muted">
+        Urge
+      </Say>
+      <Note weight={DUO} x={132} y={36} size={32} className={styles.white} />
+      <Say x={148} y={86}>
+        stop hit,
+      </Say>
+      <Say x={148} y={100}>
+        plan kept
+      </Say>
+      <Say x={148} y={122} tone="down">
+        −12.00
+      </Say>
+      <CursorClick weight={DUO} x={248} y={36} size={32} className={styles.white} />
+      <rect
+        x="236"
+        y="78"
+        width="56"
+        height="28"
+        rx="6"
+        className={`${styles.stroke} ${styles.amber}`}
+      />
+      <Say x={264} y={96} tone="amber">
+        Buy
+      </Say>
+      <Say x={206} y={150} tone="muted">
+        made up
+      </Say>
+    </>
+  );
+}
+
+/** A balance: the coin of +100 on the left, the coin of -100 on the right, the heavier pan lower */
+function LossScale() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <line x1="206" x2="206" y1="38" y2="124" className={`${styles.stroke} ${styles.muted}`} />
+      <line x1="184" x2="228" y1="124" y2="124" className={`${styles.stroke} ${styles.muted}`} />
+      <line x1="146" x2="266" y1="28" y2="48" className={`${styles.stroke} ${styles.white}`} />
+      <circle cx="206" cy="38" r="4" className={`${styles.body} ${styles.white}`} />
+      <path
+        d="M 146 28 L 128 66 M 146 28 L 164 66"
+        className={`${styles.stroke} ${styles.muted}`}
+      />
+      <path
+        d="M 266 48 L 248 90 M 266 48 L 284 90"
+        className={`${styles.stroke} ${styles.muted}`}
+      />
+      <path d="M 124 66 L 168 66" className={`${styles.stroke} ${styles.white}`} />
+      <path d="M 244 90 L 288 90" className={`${styles.stroke} ${styles.white}`} />
+      <circle cx="146" cy="55" r="10" className={`${styles.body} ${styles.amber}`} />
+      <circle cx="266" cy="79" r="10" className={`${styles.body} ${styles.amber}`} />
+      <Say x={146} y={84} tone="up">
+        +100
+      </Say>
+      <Say x={266} y={108} tone="down">
+        −100
+      </Say>
+      <Say x={206} y={146} tone="muted">
+        same size, different weight
+      </Say>
+    </>
+  );
+}
+
+/** The risk doubled after each loss on a made-up 10,000 account: 100, 200, 400, 800 */
+function DoubleBars() {
+  const base = 40; // losses hang below the line (wins would sit above it)
+  const unit = 0.07;
+  const risks = [100, 200, 400, 800];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        risk doubled after each loss
+      </Say>
+      <line x1="104" x2="308" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      {risks.map((r, i) => {
+        const cx = 134 + i * 52;
+        return (
+          <g key={r}>
+            <rect
+              x={cx - 14}
+              y={base}
+              width="28"
+              height={r * unit}
+              rx="1"
+              className={`${styles.body} ${styles.down}`}
+            />
+            <Say x={cx} y={base + r * unit + 11} tone="down">
+              {String(r)}
+            </Say>
+            <Say x={cx} y={base - 6} tone="muted">
+              {`loss ${i + 1}`}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={206} y={127}>
+        lost 1,500: 15% of 10,000
+      </Say>
+      <Say x={206} y={139}>
+        four flat 1% bets: 400, 4%
+      </Say>
+      <Say x={206} y={151} tone="muted">
+        made up, fees left out
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 88 (chapter 25, 2026-12-22): too sure, too busy ───
+// Drawn. Every figure is made up: a list of 20 trades (nine wins up in green, eleven losses down in red, one run of three wins ringed:
+// trades 5 to 7). Green and red mark up and down only. The door has no text (decorative): a queue of people at a door, the first
+// of them wondering. Ids: none, so no useId.
+
+const PeekTooSure = peek([
+  { Icon: TrendUp, line1: 'Win', line2: 'streak' },
+  { Icon: Receipt, line1: 'Busy', line2: 'week' },
+  { Icon: PersonSimpleRun, line1: 'Hurry', line2: 'to join' },
+  { Icon: ShieldCheck, line1: 'Steady', line2: 'size' },
+]);
+
+/** One made-up list of 20 trades: 1 is a win. Trades 5, 6 and 7 are the only run of three wins */
+const STREAK_LIST = [0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0];
+
+function StreakBars() {
+  const base = 78;
+  const x = (i: number) => 112 + i * 10;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        20 trades, in order
+      </Say>
+      <line x1="104" x2="308" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      {STREAK_LIST.map((w, i) => (
+        <rect
+          key={i}
+          x={x(i) - 3}
+          y={w ? base - 22 : base}
+          width="6"
+          height="22"
+          rx="1"
+          className={`${styles.body} ${w ? styles.up : styles.down}`}
+        />
+      ))}
+      <rect
+        x={x(4) - 6}
+        y={base - 28}
+        width="32"
+        height="32"
+        rx="4"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={x(5)} y={base - 34} tone="amber">
+        three wins in a row
+      </Say>
+      <Say x={206} y={122}>
+        9 wins up, 11 losses down
+      </Say>
+      <Say x={206} y={146} tone="muted">
+        made up
+      </Say>
+    </>
+  );
+}
+
+/** A queue at a door: the first person wonders, the rest are already in line */
+function FomoDoor() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <rect
+        x="262"
+        y="40"
+        width="38"
+        height="84"
+        rx="4"
+        className={`${styles.stroke} ${styles.amber}`}
+      />
+      <circle cx="292" cy="84" r="2.5" className={`${styles.body} ${styles.amber}`} />
+      {[170, 200, 230].map((cx) => (
+        <User key={cx} weight={DUO} x={cx - 14} y={78} size={28} className={styles.white} />
+      ))}
+      <User weight={DUO} x={110} y={78} size={28} className={styles.amber} />
+      <Question weight={DUO} x={113} y={46} size={22} className={styles.amber} />
+      <PathArrow
+        points={[
+          [236, 100],
+          [256, 100],
+        ]}
+        className={styles.muted}
+      />
+    </>
+  );
+}
+
+// ─── Lesson 89 (chapter 25, 2026-12-22): stories we tell ourselves ───
+// Drawn. Every figure is made up: 1,000 traders in a coin-flip game, 16 of them green six months in a row (15.625 rounded; 984 are
+// not on the list); SunCoin bought at 10.00 and now 7.00, down 30%. The lit dots are amber, not green: they mark who is on the list,
+// not a profit. Red only for the loss. No id is used, so no useId.
+
+const PeekStories = peek([
+  { Icon: Notebook, line1: 'Agree', line2: 'only' },
+  { Icon: UsersThree, line1: 'Winners', line2: 'only' },
+  { Icon: Receipt, line1: 'Price', line2: 'paid' },
+  { Icon: MagnifyingGlass, line1: 'Own', line2: 'records' },
+]);
+
+/** 1,000 dots in 50 columns and 20 rows; 16 lit, spread by a step coprime to 1,000 (so none repeats) */
+const LEADER_LIT = new Set(Array.from({ length: 16 }, (_, i) => (i * 61 + 7) % 1000));
+
+/** A page of winners: 16 lit dots among 1,000, what luck alone gives in a coin-flip game */
+function Leaderboard() {
+  const dots = Array.from({ length: 1000 }, (_, i) => i);
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={19} tone="muted">
+        1,000 traders
+      </Say>
+      {dots.map((i) => {
+        const lit = LEADER_LIT.has(i);
+        return (
+          <circle
+            key={i}
+            cx={110 + (i % 50) * 3.9}
+            cy={28 + Math.floor(i / 50) * 4.4}
+            r={lit ? 1.9 : 1.2}
+            className={`${styles.body} ${lit ? styles.amber : styles.muted}`}
+          />
+        );
+      })}
+      <Say x={206} y={125} tone="amber">
+        16 green six months running
+      </Say>
+      <Say x={206} y={138}>
+        984 are not on the list
+      </Say>
+      <Say x={206} y={151} tone="muted">
+        made up: luck alone
+      </Say>
+    </>
+  );
+}
+
+/** A price tag on a coin sinking under a wavy line: what she paid, what it is now */
+function SunkTag() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <rect
+        x="114"
+        y="28"
+        width="72"
+        height="26"
+        rx="4"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <Say x={150} y={45}>
+        paid 10.00
+      </Say>
+      <line x1="150" x2="150" y1="54" y2="94" className={`${styles.stroke} ${styles.muted}`} />
+      <circle cx="150" cy="108" r="16" className={`${styles.body} ${styles.amber}`} />
+      <path
+        d="M 104 100 q 12 -8 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0"
+        className={`${styles.stroke} ${styles.muted}`}
+      />
+      <Say x={248} y={50}>
+        now 7.00
+      </Say>
+      <Say x={248} y={66} tone="down">
+        down 30%
+      </Say>
+      <Say x={206} y={148} tone="muted">
+        made up, fees left out
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 90 (chapter 25, 2026-12-22): staying steady ───
+// Drawn. Every figure is made up: one tall red candle (a fall) over a Close button; an if-then card, "down 2% today" then "stop for
+// the day" (the 2% a day example of Lesson 25), with a seat-belt strap along its bottom edge. Red marks only the falling candle; the
+// tick, the arrow and the buckle are amber and white. No id is used, so no useId.
+
+const PeekSteady = peek([
+  { Icon: Eye, line1: 'Notice', line2: 'the urge' },
+  { Icon: Clock, line1: 'Pause', line2: 'ten min' },
+  { Icon: ListChecks, line1: 'If-then', line2: 'rule' },
+  { Icon: Moon, line1: 'Rest', line2: 'a result' },
+]);
+
+/** A phone with one tall red candle, and a pointer hovering over its Close button */
+function RedCandle() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <rect
+        x="166"
+        y="14"
+        width="80"
+        height="138"
+        rx="12"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <line x1="206" x2="206" y1="30" y2="106" className={`${styles.stroke} ${styles.down}`} />
+      <rect
+        x="196"
+        y="40"
+        width="20"
+        height="52"
+        rx="1"
+        className={`${styles.body} ${styles.down}`}
+      />
+      <rect
+        x="178"
+        y="116"
+        width="56"
+        height="22"
+        rx="6"
+        className={`${styles.stroke} ${styles.amber}`}
+      />
+      <Say x={206} y={131} tone="amber">
+        Close
+      </Say>
+      <CursorClick weight={DUO} x={222} y={96} size={24} className={styles.white} />
+      <Say x={131} y={66} tone="down">
+        one tall
+      </Say>
+      <Say x={131} y={79} tone="down">
+        red candle
+      </Say>
+      <Say x={282} y={84} tone="muted">
+        made up
+      </Say>
+    </>
+  );
+}
+
+/** One card: If (a visible trigger, with a tick) then Then (one action); a seat-belt strap under it */
+function IfThenCard() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <rect
+        x="116"
+        y="22"
+        width="78"
+        height="64"
+        rx="6"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <Say x={148} y={40} tone="amber">
+        If
+      </Say>
+      <path d="M 160 33 l 4 4 l 8 -9" className={`${styles.stroke} ${styles.amber}`} />
+      <Say x={155} y={62}>
+        down 2%
+      </Say>
+      <Say x={155} y={75}>
+        today
+      </Say>
+      <PathArrow
+        points={[
+          [198, 54],
+          [214, 54],
+        ]}
+        className={styles.muted}
+      />
+      <rect
+        x="218"
+        y="22"
+        width="78"
+        height="64"
+        rx="6"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <Say x={257} y={40} tone="amber">
+        Then
+      </Say>
+      <Say x={257} y={62}>
+        stop for
+      </Say>
+      <Say x={257} y={75}>
+        the day
+      </Say>
+      <rect
+        x="108"
+        y="108"
+        width="196"
+        height="8"
+        rx="3"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <rect
+        x="196"
+        y="102"
+        width="20"
+        height="20"
+        rx="3"
+        className={`${styles.stroke} ${styles.amber}`}
+      />
+      <Say x={206} y={146} tone="muted">
+        written before, like a belt
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 91 (chapter 26, 2026-12-22): practice money, real money ───
+// Drawn. Two rooms with the same coin, Practice and Real (no figures); four bars for the real daily closes of 2 to 5 December 2026
+// (Bybit v5 kline, BTCUSDT spot, UTC), each bar as tall as its close above a 30,000 floor, so the heights are in proportion; the first bar
+// is the buy day (white), the three lower closes are the fall (red, a loss). No id is used, so no useId.
+
+const PeekPracticeLive = peek([
+  { Icon: Money, line1: 'Paper', line2: 'money' },
+  { Icon: Prohibit, line1: 'What it', line2: 'leaves out' },
+  { Icon: Gauge, line1: 'Heavier', line2: 'loss' },
+  { Icon: MagnifyingGlass, line1: 'What it', line2: 'tells you' },
+]);
+
+/** Two rooms, the same coin and the same rules in each: practice and real */
+function TwoRooms() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <rect
+        x="108"
+        y="16"
+        width="92"
+        height="100"
+        rx="6"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <rect
+        x="212"
+        y="16"
+        width="92"
+        height="100"
+        rx="6"
+        className={`${styles.stroke} ${styles.amber}`}
+      />
+      <Say x={154} y={36}>
+        Practice
+      </Say>
+      <Say x={258} y={36} tone="amber">
+        Real
+      </Say>
+      <circle cx="154" cy="68" r="16" className={`${styles.body} ${styles.amber}`} />
+      <circle cx="258" cy="68" r="16" className={`${styles.body} ${styles.amber}`} />
+      <Say x={154} y={106}>
+        same rules
+      </Say>
+      <Say x={258} y={106}>
+        same rules
+      </Say>
+      <Say x={206} y={142} tone="muted">
+        same coin, made up
+      </Say>
+    </>
+  );
+}
+
+/** The real closes of 2 to 5 December 2026 as four bars, in proportion above a 30,000 floor */
+function BtcFallBars() {
+  const closes = [58934.2, 52851.1, 45490.8, 43081.3];
+  const days = ['2 Dec', '3 Dec', '4 Dec', '5 Dec'];
+  const labels = ['58,934.20', '52,851.10', '45,490.80', '43,081.30'];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      {closes.map((close, i) => {
+        const h = ((close - 30000) / 30000) * 100;
+        const cx = 128 + i * 52;
+        return (
+          <g key={days[i]}>
+            <rect
+              x={cx - 15}
+              y={132 - h}
+              width="30"
+              height={h}
+              rx="2"
+              className={`${styles.body} ${i === 0 ? styles.white : styles.down}`}
+            />
+            <Say x={cx} y={132 - h - 5}>
+              {labels[i]}
+            </Say>
+            <Say x={cx} y={147} tone="muted">
+              {days[i]}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={262} y={22} tone="down">
+        down 26.9%
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 92 (chapter 26, 2026-12-22): a fair check of your practice log ───
+// Drawn. Made up: two accounts of six monthly results in percent, added, not compounded (Lena +2.0, +1.5, −0.5, +1.0, +1.8, +0.2;
+// Zoe +8.0, −5.0, +7.0, −6.0, +4.0, −2.0, both +6.0); 24 trades of one account (9 wins of 32.00 = 288.00, 15 losses of 10.00 = 150.00,
+// net 138.00); a pattern of lit dots, the same share on a short list and on a longer one (no figure). Real, as the fallback of the two
+// chart scenes: Bitcoin's average daily range, 2.25% (5 Jul to 18 Aug 2026) against 6.56% (20 Nov to 20 Dec), moves +1.7% and −21.2%;
+// the highest and lowest close of 20 Jun to 20 Dec, 86,616.30 (21 Sep) and 43,081.30 (5 Dec), a fall of 50.3% (Bybit v5 kline, BTCUSDT
+// spot, UTC). Green and red mark gains and losses only; no id is used, so no useId.
+
+const PeekReadyCheck = peek([
+  { Icon: CalendarBlank, line1: 'What the', line2: 'weeks held' },
+  { Icon: ListChecks, line1: 'Enough', line2: 'trades' },
+  { Icon: Gauge, line1: 'Rate, size', line2: 'worst run' },
+  { Icon: PencilSimple, line1: 'Write it', line2: 'down' },
+]);
+
+/** Two rows of six monthly bars, in percent added: the same total, a shallow worst month and a deep one */
+function MonthBars() {
+  const rows = [
+    {
+      name: 'Lena',
+      base: 44,
+      title: 'Lena · total +6.0 · worst −0.5',
+      months: [2.0, 1.5, -0.5, 1.0, 1.8, 0.2],
+    },
+    {
+      name: 'Zoe',
+      base: 114,
+      title: 'Zoe · total +6.0 · worst −6.0',
+      months: [8.0, -5.0, 7.0, -6.0, 4.0, -2.0],
+    },
+  ];
+  const unit = 2.5;
+  const fmt = (v: number) => `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(1)}`;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      {rows.map(({ name, base, title, months }, r) => (
+        <g key={name}>
+          <Say x={206} y={r === 0 ? 19 : 78}>
+            {title}
+          </Say>
+          <line
+            x1="104"
+            x2="308"
+            y1={base}
+            y2={base}
+            className={`${styles.stroke} ${styles.muted}`}
+          />
+          {months.map((m, i) => {
+            const cx = 150 + i * 28;
+            const h = Math.abs(m) * unit;
+            return (
+              <g key={i}>
+                <rect
+                  x={cx - 8}
+                  y={m >= 0 ? base - h : base}
+                  width="16"
+                  height={h}
+                  className={`${styles.body} ${m >= 0 ? styles.up : styles.down}`}
+                />
+                <Say x={cx} y={m >= 0 ? base - h - 3 : base + h + 11} tone={m >= 0 ? 'up' : 'down'}>
+                  {fmt(m)}
+                </Say>
+                {m < 0 && (
+                  <Say x={cx} y={base + h + 22} tone="down">
+                    loss
+                  </Say>
+                )}
+              </g>
+            );
+          })}
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** A short list of dots and a longer one, the same share lit in each (no figure on it) */
+function SampleDots() {
+  const lit = (i: number) => i % 5 === 0 || i % 5 === 2;
+  const dot = (key: string, cx: number, cy: number, on: boolean, r: number) => (
+    <circle
+      key={key}
+      cx={cx}
+      cy={cy}
+      r={r}
+      className={`${styles.body} ${on ? styles.white : styles.muted}`}
+    />
+  );
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      {Array.from({ length: 20 }, (_, i) =>
+        dot(`s${i}`, 114 + (i % 5) * 12, 40 + Math.floor(i / 5) * 12, lit(i), 3.5)
+      )}
+      {Array.from({ length: 80 }, (_, i) =>
+        dot(`l${i}`, 180 + (i % 20) * 6.5, 40 + Math.floor(i / 20) * 12, lit(i), 2.2)
+      )}
+      <Say x={138} y={104}>
+        a short list
+      </Say>
+      <Say x={243} y={104}>
+        a longer list
+      </Say>
+      <Say x={206} y={140} tone="muted">
+        same pattern, made up
+      </Say>
+    </>
+  );
+}
+
+/** One account's 24 trades: 9 wins of 32.00 up, 15 losses of 10.00 down, net 138.00 */
+function WinLossBlocks() {
+  const base = 76;
+  const unit = 0.16;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <line x1="104" x2="308" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      <rect
+        x="135"
+        y={base - 288 * unit}
+        width="50"
+        height={288 * unit}
+        className={`${styles.body} ${styles.up}`}
+      />
+      <rect
+        x="225"
+        y={base}
+        width="50"
+        height={150 * unit}
+        className={`${styles.body} ${styles.down}`}
+      />
+      <Say x={160} y={base - 288 * unit - 4} tone="up">
+        wins 288.00
+      </Say>
+      <Say x={160} y={base + 13} tone="muted">
+        9 × 32.00
+      </Say>
+      <Say x={250} y={base - 6} tone="muted">
+        15 × 10.00
+      </Say>
+      <Say x={250} y={base + 150 * unit + 13} tone="down">
+        losses 150.00
+      </Say>
+      <Say x={206} y={130}>
+        net 138.00 over 24 trades
+      </Say>
+      <Say x={206} y={146} tone="muted">
+        made up, after fees
+      </Say>
+    </>
+  );
+}
+
+/** Bitcoin's average daily range in a quiet stretch and a fast one, and what each stretch did */
+function TwoStretchBars() {
+  const base = 112;
+  const unit = 11;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <line x1="104" x2="308" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      <rect
+        x="130"
+        y={base - 2.25 * unit}
+        width="44"
+        height={2.25 * unit}
+        className={`${styles.body} ${styles.white}`}
+      />
+      <rect
+        x="230"
+        y={base - 6.56 * unit}
+        width="44"
+        height={6.56 * unit}
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={152} y={base - 2.25 * unit - 4}>
+        2.25% a day
+      </Say>
+      <Say x={252} y={base - 6.56 * unit - 4} tone="amber">
+        6.56% a day
+      </Say>
+      <Say x={152} y={base + 13} tone="muted">
+        5 Jul to 18 Aug
+      </Say>
+      <Say x={252} y={base + 13} tone="muted">
+        20 Nov to 20 Dec
+      </Say>
+      <Say x={152} y={base + 28} tone="up">
+        moved +1.7%
+      </Say>
+      <Say x={252} y={base + 28} tone="down">
+        moved −21.2%
+      </Say>
+    </>
+  );
+}
+
+/** Bitcoin's highest close of six months and its lowest, as two bars in proportion: down 50.3% */
+function HalfFallBars() {
+  const base = 124;
+  const peak = 100;
+  const low = (43081.3 / 86616.3) * peak;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <line x1="104" x2="308" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      <rect
+        x="130"
+        y={base - peak}
+        width="44"
+        height={peak}
+        className={`${styles.body} ${styles.white}`}
+      />
+      <rect
+        x="230"
+        y={base - low}
+        width="44"
+        height={low}
+        className={`${styles.body} ${styles.down}`}
+      />
+      <Say x={152} y={base - peak - 4}>
+        86,616.30
+      </Say>
+      <Say x={252} y={base - low - 4} tone="down">
+        43,081.30
+      </Say>
+      <Say x={152} y={base + 13} tone="muted">
+        21 Sep, close
+      </Say>
+      <Say x={252} y={base + 13} tone="muted">
+        5 Dec, close
+      </Say>
+      <Say x={206} y={34} tone="down">
+        down 50.3%
+      </Say>
+      <Say x={206} y={150} tone="muted">
+        20 Dec: still 46.4% under the peak
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 93 (chapter 26, 2026-12-22): money rules, written first ───
+// Drawn, all made up. `twoSizes`: 1% of a 10,000.00 account (100.00) against 1% of a 750.00 account (7.50), two bars in proportion
+// (the second is 13.3 times shorter); `flatCostBars`: the same flat 1.00 as 1% of 100.00 and 0.05% of 2,000.00, two bars in proportion
+// (20 times); an envelope; a month with one circled day; a ladder of three steps; a jar with a coin sliding out (120.00 gain, 30.00 out,
+// 90.00 stays). Amber and white only: green and red are for gains and losses, and nothing here is one. No id is used, so no useId.
+
+const PeekMoneyRules = peek([
+  { Icon: EnvelopeSimple, line1: 'Risk', line2: 'capital' },
+  { Icon: Coins, line1: 'Small', line2: 'account' },
+  { Icon: CalendarBlank, line1: 'Review and', line2: 'growth' },
+  { Icon: PencilSimple, line1: 'Rule and', line2: 'reason' },
+]);
+
+/** Two bars for 1% of two accounts, in proportion: 100.00 of 10,000.00 and 7.50 of 750.00 */
+function TwoSizes() {
+  const full = 150;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={108} y={24} anchor="start">
+        practice, 10,000.00
+      </Say>
+      <rect
+        x="108"
+        y="30"
+        width={full}
+        height="14"
+        rx="2"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={264} y={42} anchor="start" tone="amber">
+        100.00
+      </Say>
+      <Say x={108} y={74} anchor="start">
+        small account, 750.00
+      </Say>
+      <rect
+        x="108"
+        y="80"
+        width={full * 0.075}
+        height="14"
+        rx="2"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={126} y={92} anchor="start" tone="amber">
+        7.50
+      </Say>
+      <Say x={206} y={126} tone="muted">
+        both are 1%, made up
+      </Say>
+      <Say x={206} y={144} tone="amber">
+        same rule, a bar 13 times shorter
+      </Say>
+    </>
+  );
+}
+
+/** An envelope with a bill and a coin: the money you could lose without touching the rent */
+function RiskEnvelope() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={24}>
+        a hobby envelope
+      </Say>
+      <rect
+        x="150"
+        y="40"
+        width="112"
+        height="68"
+        rx="6"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <path
+        d="M150 44 L206 82 L262 44"
+        className={`${styles.stroke} ${styles.white}`}
+        fill="none"
+      />
+      <Money weight={DUO} x={166} y={74} size={26} className={styles.amber} />
+      <Coins weight={DUO} x={222} y={74} size={26} className={styles.amber} />
+      <Say x={206} y={128} tone="muted">
+        empty: the hobby pauses
+      </Say>
+      <Say x={206} y={146} tone="amber">
+        the rent is still paid, made up
+      </Say>
+    </>
+  );
+}
+
+/** The same flat 1.00 as a share of a small amount and of a large one, in proportion */
+function FlatCostBars() {
+  const full = 150;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={108} y={24} anchor="start">
+        a small amount, 100.00
+      </Say>
+      <rect
+        x="108"
+        y="30"
+        width={full}
+        height="14"
+        rx="2"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={264} y={42} anchor="start" tone="amber">
+        1%
+      </Say>
+      <Say x={108} y={74} anchor="start">
+        a large amount, 2,000.00
+      </Say>
+      <rect
+        x="108"
+        y="80"
+        width={full * 0.05}
+        height="14"
+        rx="2"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <Say x={122} y={92} anchor="start" tone="amber">
+        0.05%
+      </Say>
+      <Say x={206} y={126} tone="muted">
+        the same flat 1.00, made up
+      </Say>
+      <Say x={206} y={144} tone="amber">
+        20 times the share
+      </Say>
+    </>
+  );
+}
+
+/** A month of days with one circled as the review date */
+function ReviewCalendar() {
+  const days = Array.from({ length: 28 }, (_, i) => i);
+  const at = (i: number) => ({ cx: 138 + (i % 7) * 24, cy: 40 + Math.floor(i / 7) * 20 });
+  const mark = at(21);
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22}>
+        a month, made up
+      </Say>
+      {days.map((i) => (
+        <circle
+          key={i}
+          cx={at(i).cx}
+          cy={at(i).cy}
+          r="3.5"
+          className={`${styles.body} ${styles.muted}`}
+        />
+      ))}
+      <circle
+        cx={mark.cx}
+        cy={mark.cy}
+        r="10"
+        className={`${styles.stroke} ${styles.amber}`}
+        fill="none"
+      />
+      <Say x={206} y={126} tone="amber">
+        review date: change a rule only here
+      </Say>
+      <Say x={206} y={144} tone="muted">
+        not on a bad day
+      </Say>
+    </>
+  );
+}
+
+/** A ladder of three steps: size 1 is the start, each higher one comes after a review */
+function SizeSteps() {
+  const base = 112;
+  const steps = [
+    { x: 122, h: 28, name: 'size 1', note: 'start' },
+    { x: 180, h: 52, name: 'size 2', note: 'a review' },
+    { x: 238, h: 76, name: 'size 3', note: 'a review' },
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      {steps.map((s) => (
+        <g key={s.name}>
+          <rect
+            x={s.x}
+            y={base - s.h}
+            width="52"
+            height={s.h}
+            rx="2"
+            className={`${styles.body} ${styles.amber}`}
+          />
+          <Say x={s.x + 26} y={base - s.h - 5}>
+            {s.name}
+          </Say>
+          <Say x={s.x + 26} y={base + 13} tone="muted">
+            {s.note}
+          </Say>
+        </g>
+      ))}
+      <Say x={206} y={146} tone="amber">
+        one rung at a time, made up
+      </Say>
+    </>
+  );
+}
+
+/** A jar with a gain of 120.00, one coin sliding out to a separate box: 30.00 out, 90.00 stays */
+function MoneyOut() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={150} y={24}>
+        gain 120.00
+      </Say>
+      <Jar weight={DUO} x={122} y={32} size={56} className={styles.amber} />
+      <PathArrow
+        points={[
+          [184, 62],
+          [236, 62],
+        ]}
+        className={styles.amber}
+      />
+      <Wallet weight={DUO} x={242} y={40} size={44} className={styles.white} />
+      <Say x={264} y={34} tone="amber">
+        30.00 out
+      </Say>
+      <Say x={150} y={104} tone="white">
+        90.00 stays
+      </Say>
+      <Say x={206} y={130} tone="muted">
+        decide before the gain exists
+      </Say>
+      <Say x={206} y={146} tone="muted">
+        a made-up share, not advice
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 94 (chapter 26, 2026-12-22): check the place before the trade ───
+// Drawn, all made up. `loginLocked` has no text; `placeChecklist` three checks that cost nothing; `lockCodes` a password and a code
+// opening a lock, recovery codes kept on paper; `microTest` a coin, a fee slip and a stop line; `testFeeBars` the sums of card 8
+// (10.00 at 0.1% each way: 0.01, 0.01, 0.02, 0.2%), words only, no bars, so nothing to be out of scale; `wayIn` four second ways in;
+// `recordsSheet` five column heads over two empty rows; `neverGoLive` two signposts, not yet and never. Amber and white only: green and
+// red are for gains and losses, and nothing here is one. No id is used, so no useId.
+
+const PeekPlatformCheck = peek([
+  { Icon: MagnifyingGlass, line1: 'Check the', line2: 'place' },
+  { Icon: LockKey, line1: 'Lock the', line2: 'account' },
+  { Icon: Coins, line1: 'A tiny', line2: 'test' },
+  { Icon: Notebook, line1: 'Keep', line2: 'records' },
+]);
+
+/** A phone with a crossed-out message beside a locked door: the code went to the old phone */
+function LoginLocked() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <DeviceMobile weight={DUO} x={116} y={52} size={52} className={styles.white} />
+      <EnvelopeSimple weight={DUO} x={182} y={60} size={36} className={styles.muted} />
+      <line x1="176" x2="224" y1="56" y2="104" className={`${styles.stroke} ${styles.amber}`} />
+      <rect
+        x="244"
+        y="40"
+        width="56"
+        height="84"
+        rx="6"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <Lock weight={DUO} x={252} y={64} size={40} className={styles.amber} />
+    </>
+  );
+}
+
+/** Three checks that cost no money, each with an empty tick box */
+function PlaceChecklist() {
+  const rows = ['licensed where you live?', 'fees easy to find?', 'how it handled trouble'];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={24} tone="muted">
+        three checks, no deposit
+      </Say>
+      {rows.map((text, i) => {
+        const y = 52 + i * 30;
+        return (
+          <g key={text}>
+            <rect
+              x="112"
+              y={y - 12}
+              width="16"
+              height="16"
+              rx="3"
+              className={`${styles.stroke} ${styles.amber}`}
+            />
+            <Say x={138} y={y} anchor="start">
+              {text}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={206} y={146} tone="muted">
+        read first, pay nothing
+      </Say>
+    </>
+  );
+}
+
+/** A password and a code from a phone open a lock; recovery codes sit on paper beside it */
+function LockCodes() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Key weight={DUO} x={112} y={26} size={34} className={styles.amber} />
+      <Say x={158} y={50} tone="muted">
+        +
+      </Say>
+      <DeviceMobile weight={DUO} x={170} y={26} size={34} className={styles.white} />
+      <PathArrow
+        points={[
+          [214, 43],
+          [240, 43],
+        ]}
+        className={styles.muted}
+      />
+      <LockKey weight={DUO} x={248} y={22} size={44} className={styles.amber} />
+      <Say x={129} y={78}>
+        password
+      </Say>
+      <Say x={187} y={78}>
+        a code
+      </Say>
+      <Say x={270} y={78}>
+        locked
+      </Say>
+      <Note weight={DUO} x={114} y={98} size={32} className={styles.white} />
+      <Say x={154} y={112} anchor="start">
+        recovery codes
+      </Say>
+      <Say x={154} y={128} anchor="start" tone="amber">
+        kept on paper, offline
+      </Say>
+    </>
+  );
+}
+
+/** A small coin, a fee slip and a dashed stop line: what a tiny test order lets you watch */
+function MicroTest() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Coins weight={DUO} x={122} y={32} size={36} className={styles.amber} />
+      <Receipt weight={DUO} x={188} y={32} size={36} className={styles.white} />
+      <line
+        x1="252"
+        x2="296"
+        y1="52"
+        y2="52"
+        className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
+      />
+      <Say x={140} y={92}>
+        tiny order
+      </Say>
+      <Say x={206} y={92}>
+        fee line
+      </Say>
+      <Say x={274} y={92}>
+        stop line
+      </Say>
+      <Say x={206} y={124} tone="amber">
+        it waits and can be cancelled
+      </Say>
+      <Say x={206} y={144} tone="muted">
+        made up
+      </Say>
+    </>
+  );
+}
+
+/** The sums of a made-up 10.00 buy and sell at 0.1% each way, in words */
+function TestFeeBars() {
+  const rows: { name: string; value: string; y: number }[] = [
+    { name: 'buy 10.00 USDT', value: 'fee 0.01', y: 28 },
+    { name: 'sell 10.00 USDT', value: 'fee 0.01', y: 50 },
+    { name: 'both fees', value: '0.02', y: 80 },
+    { name: '0.02 of 10.00', value: '0.2%', y: 102 },
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      {rows.map((r) => (
+        <g key={r.name}>
+          <Say x={108} y={r.y} anchor="start">
+            {r.name}
+          </Say>
+          <Say x={304} y={r.y} anchor="end" tone="amber">
+            {r.value}
+          </Say>
+        </g>
+      ))}
+      <line x1="108" x2="304" y1="62" y2="62" className={`${styles.stroke} ${styles.muted}`} />
+      <Say x={206} y={132} tone="muted">
+        0.1% each way, made up
+      </Say>
+      <Say x={206} y={148} tone="muted">
+        a real place’s rates are its own
+      </Say>
+    </>
+  );
+}
+
+/** Four ways in when the usual one fails */
+function WayIn() {
+  const ways = [
+    { Icon: DeviceMobile, line1: 'another', line2: 'device' },
+    { Icon: Note, line1: 'codes on', line2: 'paper' },
+    { Icon: Headset, line1: 'support', line2: 'route' },
+    { Icon: WifiHigh, line1: 'phone', line2: 'hotspot' },
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={24} tone="muted">
+        a second way in
+      </Say>
+      {ways.map(({ Icon, line1, line2 }, i) => {
+        const cx = 134 + i * 50;
+        return (
+          <g key={line1}>
+            <Icon weight={DUO} x={cx - 17} y={40} size={34} className={styles.amber} />
+            <Say x={cx} y={98}>
+              {line1}
+            </Say>
+            <Say x={cx} y={112}>
+              {line2}
+            </Say>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+/** A record sheet: five column heads over two empty rows */
+function RecordsSheet() {
+  const heads = ['Date', 'Coin', 'Amount', 'Price', 'Fee'];
+  // Uneven columns: "Amount" is the widest head and must not touch the lines either side
+  const widths = [36, 36, 56, 46, 30];
+  const edges = widths.map((_, i) => widths.slice(0, i).reduce((a, b) => a + b, 0));
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <rect
+        x="104"
+        y="18"
+        width="204"
+        height="112"
+        rx="4"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      {heads.map((h, i) => (
+        <Say key={h} x={104 + edges[i] + widths[i] / 2} y={40} tone="amber">
+          {h}
+        </Say>
+      ))}
+      {[48, 80, 112].map((y) => (
+        <line
+          key={y}
+          x1="104"
+          x2="308"
+          y1={y}
+          y2={y}
+          className={`${styles.stroke} ${styles.muted}`}
+        />
+      ))}
+      {[1, 2, 3, 4].map((i) => (
+        <line
+          key={i}
+          x1={104 + edges[i]}
+          x2={104 + edges[i]}
+          y1="18"
+          y2="130"
+          className={`${styles.stroke} ${styles.muted}`}
+        />
+      ))}
+      <Say x={206} y={148} tone="muted">
+        one row for each real trade
+      </Say>
+    </>
+  );
+}
+
+/** Two signposts: not yet, and never */
+function NeverGoLive() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <rect
+        x="118"
+        y="32"
+        width="84"
+        height="38"
+        rx="6"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <rect
+        x="212"
+        y="32"
+        width="84"
+        height="38"
+        rx="6"
+        className={`${styles.stroke} ${styles.white}`}
+      />
+      <Say x={160} y={56}>
+        not yet
+      </Say>
+      <Say x={254} y={56}>
+        never
+      </Say>
+      <line x1="160" x2="160" y1="70" y2="104" className={`${styles.stroke} ${styles.muted}`} />
+      <line x1="254" x2="254" y1="70" y2="104" className={`${styles.stroke} ${styles.muted}`} />
+      <Say x={206} y={128} tone="amber">
+        both are fine answers
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 95 (chapter 27, 2026-12-23): one page, eight lines ───
+// Drawn, all made up, amber and white only (nothing here is a gain or a loss, so no green or red). `scatteredNotes` eight loose notes,
+// one holding only a question mark; `planPage` a card of eight numbered lines with two-word labels; `zoePage` the same card with Zoe's
+// words (card 4, short forms of its text); `readInOut` lines 3 to 5 as three boxes; `clueList` two or three clues written, not a
+// dozen. No number is a price or a sum, and no id is used, so no useId.
+
+const PeekPlanPage = peek([
+  { Icon: Note, line1: 'One page', line2: 'for all' },
+  { Icon: ListChecks, line1: 'Eight', line2: 'lines' },
+  { Icon: Gauge, line1: 'Size and', line2: 'limits' },
+  { Icon: Notebook, line1: 'Keep', line2: 'a copy' },
+]);
+
+/** Eight loose paper notes in a pile; the one for a limit holds only a question mark */
+function ScatteredNotes() {
+  const notes = [
+    'Stop idea',
+    'Size sum',
+    'Which coins',
+    'Entry rule',
+    'Exit rule',
+    '?',
+    'Journal tip',
+    'Lost one',
+  ];
+  const tilt = [-3, 2, -2, 3, -2, 2, -3, 2];
+  const col = [0, 1, 2, 0, 1, 2, 0, 1];
+  const row = [0, 0, 0, 1, 1, 1, 2, 2];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      {notes.map((text, i) => {
+        const x = 108 + col[i] * 70;
+        const y = 16 + row[i] * 38;
+        return (
+          <g key={i} transform={`rotate(${tilt[i]} ${x + 31} ${y + 15})`}>
+            <rect
+              x={x}
+              y={y}
+              width="62"
+              height="30"
+              rx="3"
+              className={`${styles.stroke} ${text === '?' ? styles.amber : styles.white}`}
+            />
+            <Say x={x + 31} y={y + 19} tone={text === '?' ? 'amber' : 'white'}>
+              {text}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={206} y={146} tone="muted">
+        made up
+      </Say>
+    </>
+  );
+}
+
+const PAGE_LABELS = ['clock', 'coins', 'read', 'in', 'out', 'size', 'skip', 'record'];
+
+/** A card with eight numbered ruled lines, each with a two-word label */
+function PlanPage() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        one page, eight lines
+      </Say>
+      {PAGE_LABELS.map((label, i) => {
+        const y = 40 + i * 14;
+        return (
+          <g key={label}>
+            <Say x={108} y={y} anchor="start" tone="amber">
+              {String(i + 1)}
+            </Say>
+            <Say x={124} y={y} anchor="start">
+              {label}
+            </Say>
+            <line
+              x1="172"
+              x2="304"
+              y1={y + 2}
+              y2={y + 2}
+              className={`${styles.stroke} ${styles.muted}`}
+            />
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+/** Zoe's page: the eight lines in short forms, made up */
+function ZoePage() {
+  const lines = [
+    'daily candles, 20 min a night',
+    'two coins, no thin hours',
+    'daily chart first',
+    'buy after a close above the zone',
+    'stop under zone, sell at 2 to 1',
+    'risk 1%, ceiling 5%, day stop 2%',
+    'no clean stack, no trade',
+    'one journal line a close',
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="amber">
+        Zoe’s page
+      </Say>
+      {lines.map((text, i) => (
+        <g key={text}>
+          <Say x={106} y={40 + i * 13} anchor="start" tone="amber">
+            {String(i + 1)}
+          </Say>
+          <Say x={120} y={40 + i * 13} anchor="start">
+            {text}
+          </Say>
+        </g>
+      ))}
+      <Say x={206} y={150} tone="muted">
+        made up, not advice
+      </Say>
+    </>
+  );
+}
+
+/** Lines 3 to 5 as three boxes: how I read, my way in, my ways out */
+function ReadInOut() {
+  const boxes = [
+    { n: '3', name: 'read', note: 'one fixed order' },
+    { n: '4', name: 'in', note: 'a trigger and an order' },
+    { n: '5', name: 'out', note: 'a stop and a way out' },
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={24} tone="muted">
+        lines 3 to 5 of your page
+      </Say>
+      {boxes.map((b, i) => {
+        const y = 36 + i * 36;
+        return (
+          <g key={b.n}>
+            <rect
+              x="112"
+              y={y}
+              width="188"
+              height="28"
+              rx="5"
+              className={`${styles.stroke} ${styles.white}`}
+            />
+            <Say x={126} y={y + 18} anchor="start" tone="amber">
+              {b.n}
+            </Say>
+            <Say x={142} y={y + 18} anchor="start">
+              {b.name}
+            </Say>
+            <Say x={290} y={y + 18} anchor="end" tone="muted">
+              {b.note}
+            </Say>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+/** A short clue list: two or three written, and a long list crossed out of the plan */
+function ClueList() {
+  const clues = ['a place on the chart', 'a candle', 'a reading'];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={24} tone="muted">
+        clue list
+      </Say>
+      {clues.map((text, i) => {
+        const y = 52 + i * 26;
+        return (
+          <g key={text}>
+            <rect
+              x="118"
+              y={y - 12}
+              width="16"
+              height="16"
+              rx="3"
+              className={`${styles.stroke} ${styles.amber}`}
+            />
+            <Say x={146} y={y} anchor="start">
+              {text}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={206} y={134} tone="amber">
+        two or three, written
+      </Say>
+      <Say x={206} y={150} tone="muted">
+        each extra rule is one more to follow
+      </Say>
+    </>
+  );
+}
+
+// ─── Lesson 96 (chapter 27, 2026-12-23): rules for a bad day ───
+// Drawn, made up, amber and white only (nothing here is a gain or a loss, so no green or red): `fourHardDays` is four tiles, one icon
+// and a two-line caption each. No number is a price, and no id is used, so no useId.
+
+const PeekBadDay = peek([
+  { Icon: Warning, line1: 'Hard', line2: 'days' },
+  { Icon: Note, line1: 'Read the', line2: 'page' },
+  { Icon: Question, line1: 'Silent', line2: 'lines' },
+  { Icon: CalendarBlank, line1: 'Change', line2: 'at review' },
+]);
+
+/** Four tiles: a stop fires, the price jumps past a trigger, losses reach the day limit, a winner passes its target */
+function FourHardDays() {
+  const tiles = [
+    { Icon: HandPalm, line1: 'Stop', line2: 'fires' },
+    { Icon: Lightning, line1: 'Jump', line2: 'past' },
+    { Icon: Gauge, line1: 'Day', line2: 'limit' },
+    { Icon: Target, line1: 'Target', line2: 'passed' },
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      {tiles.map(({ Icon, line1, line2 }, i) => {
+        const x = 108 + (i % 2) * 100;
+        const y = 16 + Math.floor(i / 2) * 68;
+        return (
+          <g key={line1}>
+            <rect
+              x={x}
+              y={y}
+              width="92"
+              height="60"
+              rx="6"
+              className={`${styles.stroke} ${styles.white}`}
+            />
+            <Icon weight={DUO} x={x + 8} y={y + 12} size={32} className={styles.amber} />
+            <Say x={x + 66} y={y + 27} anchor="middle">
+              {line1}
+            </Say>
+            <Say x={x + 66} y={y + 40} anchor="middle" tone="muted">
+              {line2}
+            </Say>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+// ─── Lesson 97 (chapter 27, 2026-12-23): your first batch of trades ───
+// Drawn, all made up except `fourRuns` (our counts of one rule on Bybit spot daily candles, three coins). Wins and targets hit first
+// stand above a line in green, stops and losses below it in red (up is gain, down is loss); nothing else is green or red. No id is
+// used, so no useId. `runStrip` 25 trades with five stops in a row outlined; `runSheet` 25 rows of five empty boxes; `fourRuns` four
+// batches of 25; `lossRun` three strips with a stretch of five losses and the exact chance of one in 25 trades.
+
+const PeekFirstRun = peek([
+  { Icon: ListChecks, line1: 'A batch', line2: 'of 25' },
+  { Icon: Target, line1: 'Score the', line2: 'following' },
+  { Icon: Gauge, line1: 'What 25', line2: 'can show' },
+  { Icon: Note, line1: 'Paper is', line2: 'not real' },
+]);
+
+/** One strip of trades on a line: a win a short bar above it, a stop one below; the first stretch of five stops outlined */
+function TradeStrip({
+  trades,
+  x,
+  base,
+  pitch,
+  half,
+}: {
+  trades: string;
+  x: number;
+  base: number;
+  pitch: number;
+  half: number;
+}) {
+  const start = trades.indexOf('LLLLL');
+  return (
+    <>
+      <line
+        x1={x - 2}
+        x2={x + trades.length * pitch}
+        y1={base}
+        y2={base}
+        className={`${styles.stroke} ${styles.muted}`}
+      />
+      {[...trades].map((t, i) => (
+        <rect
+          key={i}
+          x={x + i * pitch}
+          y={t === 'W' ? base - half - 1 : base + 1}
+          width={pitch - 1.6}
+          height={half}
+          className={`${styles.body} ${t === 'W' ? styles.up : styles.down}`}
+        />
+      ))}
+      {start >= 0 && (
+        <rect
+          x={x + start * pitch - 1.5}
+          y={base - 0.5}
+          width={5 * pitch - 1.6 + 3}
+          height={half + 3}
+          rx="2"
+          className={`${styles.stroke} ${styles.amber}`}
+          strokeWidth="1.2"
+        />
+      )}
+    </>
+  );
+}
+
+/** Zoe's 25 made-up trades: 13 wins above the line, 12 stops below, trades 14 to 18 five stops in a row */
+function RunStrip() {
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={24} tone="muted">
+        25 trades, made up
+      </Say>
+      <TradeStrip trades="WLWWLWLWWLWLWLLLLLWLWWLWW" x={108} base={74} pitch={8} half={26} />
+      <Say x={206} y={116} tone="amber">
+        trades 14 to 18: five stops in a row
+      </Say>
+      <Say x={206} y={134} tone="muted">
+        13 wins above the line, 12 stops below
+      </Say>
+    </>
+  );
+}
+
+/** 25 rows of five empty boxes under the five plan-check headings: one batch of 25 trades */
+function RunSheet() {
+  const heads = ['Entry', 'Stop', 'Size', 'Target', 'Exit'];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      {heads.map((h, c) => (
+        <Say key={h} x={140 + c * 34} y={22} tone="muted">
+          {h}
+        </Say>
+      ))}
+      {Array.from({ length: 25 }, (_, r) =>
+        heads.map((h, c) => (
+          <rect
+            key={`${r}-${h}`}
+            x={126 + c * 34}
+            y={28 + r * 4.3}
+            width="28"
+            height="3"
+            rx="0.8"
+            className={`${styles.stroke} ${styles.white}`}
+            strokeWidth="0.8"
+          />
+        ))
+      )}
+      <Say x={206} y={148} tone="amber">
+        one batch: 25 trades, 5 boxes each
+      </Say>
+    </>
+  );
+}
+
+/** Four batches of 25, one rule: targets first above the line, stops first below it, neither and the dates under */
+function FourRuns() {
+  const runs = [
+    { t: 9, s: 14, n: 2, when: '2021–23' },
+    { t: 11, s: 11, n: 3, when: '2023–24' },
+    { t: 13, s: 7, n: 5, when: '2024' },
+    { t: 9, s: 7, n: 9, when: '2024–26' },
+  ];
+  const base = 60;
+  const unit = 2.9;
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <line x1="104" x2="308" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
+      {runs.map((r, i) => {
+        const cx = 134 + i * 50;
+        return (
+          <g key={r.when}>
+            <rect
+              x={cx - 15}
+              y={base - r.t * unit}
+              width="30"
+              height={r.t * unit}
+              className={`${styles.body} ${styles.up}`}
+            />
+            <rect
+              x={cx - 15}
+              y={base}
+              width="30"
+              height={r.s * unit}
+              className={`${styles.body} ${styles.down}`}
+            />
+            <Say x={cx} y={base - r.t * unit - 4} tone="up">
+              {String(r.t)}
+            </Say>
+            <Say x={cx} y={base + r.s * unit + 12} tone="down">
+              {String(r.s)}
+            </Say>
+            <Say x={cx} y={127} tone="muted">
+              {`neither ${r.n}`}
+            </Say>
+            <Say x={cx} y={139} tone="muted">
+              {r.when}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={206} y={152} tone="amber">
+        three coins, one rule, our recipe
+      </Say>
+    </>
+  );
+}
+
+/** Three strips of 25 made-up trades with a stretch of five losses, and the exact chance of one: 12.8%, 31.2%, 56.9% */
+function LossRun() {
+  const strips = [
+    { trades: 'WWLWWWLLLLLWWLWWLWWWLWWLW', label: 'about 60% wins', share: '12.8%' },
+    { trades: 'WLWWLWLLLLLWLWLWWLWLWWLWW', label: 'about 50%', share: '31.2%' },
+    { trades: 'LWLLWLLLLLWLWLLWWLWLLWLWW', label: 'about 40%', share: '56.9%' },
+  ];
+  return (
+    <>
+      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
+      <Say x={206} y={22} tone="muted">
+        five losses in a row, 25 trades
+      </Say>
+      {strips.map((s, i) => (
+        <g key={s.label}>
+          <TradeStrip trades={s.trades} x={106} base={50 + i * 36} pitch={5.6} half={11} />
+          <Say x={252} y={47 + i * 36} anchor="start" tone="muted">
+            {s.label}
+          </Say>
+          <Say x={252} y={60 + i * 36} anchor="start" tone="amber">
+            {s.share}
+          </Say>
+        </g>
+      ))}
+      <Say x={206} y={152} tone="muted">
+        exact sums: a model
+      </Say>
+    </>
+  );
+}
+
 const ART: Record<LessonArtId, () => JSX.Element> = {
   friends: Friends,
   lena: LenaAlone,
@@ -9463,6 +20804,289 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   countBarsLean: CountBarsLean,
   peekFullRead: PeekFullRead,
   addedThree: AddedThree,
+  peekTurnShapes: PeekTurnShapes,
+  measuredMove: MeasuredMove,
+  measuredMoveUp: MeasuredMoveUp,
+  headShoulders: HeadShoulders,
+  countBarsNecklines: CountBarsNecklines,
+  peekPauseShapes: PeekPauseShapes,
+  pauseShapes: PauseShapes,
+  channelFlag: ChannelFlag,
+  countBarsPause: CountBarsPause,
+  countBarsWedges: CountBarsWedges,
+  peekTriangles: PeekTriangles,
+  triangleTrio: TriangleTrio,
+  triangleLines: TriangleLines,
+  countBarsTriangles: CountBarsTriangles,
+  peekPatternFails: PeekPatternFails,
+  countBarsFailed: CountBarsFailed,
+  countBarsShapeLean: CountBarsShapeLean,
+  cloudFaces: CloudFaces,
+  peekIndicators: PeekIndicators,
+  fromCandles: FromCandles,
+  windowSlide: WindowSlide,
+  seasonLine: SeasonLine,
+  indicatorKinds: IndicatorKinds,
+  countBarsCross: CountBarsCross,
+  peekEarlyLate: PeekEarlyLate,
+  earlyLate: EarlyLate,
+  windVanes: WindVanes,
+  weightBars: WeightBars,
+  lagBars: LagBars,
+  peekPriceVolume: PeekPriceVolume,
+  climbVolume: ClimbVolume,
+  shopDoor: ShopDoor,
+  obvSteps: ObvSteps,
+  obvPanel: ObvPanel,
+  vwapPull: VwapPull,
+  oneOpinion: OneOpinion,
+  countBarsCrowd: CountBarsCrowd,
+  peekFibLevels: PeekFibLevels,
+  ladderDip: LadderDip,
+  fibNumbers: FibNumbers,
+  legSplit: LegSplit,
+  dipDepths: DipDepths,
+  peekLineUp: PeekLineUp,
+  lineUp: LineUp,
+  lineBars: LineBars,
+  peekFibTargets: PeekFibTargets,
+  extProject: ExtProject,
+  extMirror: ExtMirror,
+  targetBars: TargetBars,
+  scaleOut: ScaleOut,
+  peekMomentumRsi: PeekMomentumRsi,
+  pushGauge: PushGauge,
+  speedometer: Speedometer,
+  rsiGauge: RsiGauge,
+  rsiMarks: RsiMarks,
+  upDownBars: UpDownBars,
+  countBarsRsi: CountBarsRsi,
+  peekMacd: PeekMacd,
+  macdParts: MacdParts,
+  twoRunners: TwoRunners,
+  countBarsMacd: CountBarsMacd,
+  peekSpeedPlan: PeekSpeedPlan,
+  twoThermometers: TwoThermometers,
+  clashPanes: ClashPanes,
+  countBarsAgree: CountBarsAgree,
+  peekBands: PeekBands,
+  distanceBars: DistanceBars,
+  bandLines: BandLines,
+  bandsInside: BandsInside,
+  countBarsBands: CountBarsBands,
+  peekSqueeze: PeekSqueeze,
+  countBarsSqueeze: CountBarsSqueeze,
+  countBarsPoke: CountBarsPoke,
+  squeezeExits: SqueezeExits,
+  peekAtr: PeekAtr,
+  fixedStops: FixedStops,
+  trueRange: TrueRange,
+  atrSmooth: AtrSmooth,
+  atrStops: AtrStops,
+  atrStopSum: AtrStopSum,
+  countBarsTarget: CountBarsTarget,
+  atrBars: AtrBars,
+  peekEntryStyles: PeekEntryStyles,
+  entryTrigger: EntryTrigger,
+  countBarsReturn: CountBarsReturn,
+  peekEarlyProof: PeekEarlyProof,
+  earlyOrProof: EarlyOrProof,
+  countBarsEarly: CountBarsEarly,
+  splitEntry: SplitEntry,
+  peekStyleOrder: PeekStyleOrder,
+  orderMap: OrderMap,
+  limitMiss: LimitMiss,
+  cancelRule: CancelRule,
+  peekEntryTraps: PeekEntryTraps,
+  countBarsJumps: CountBarsJumps,
+  clockFlips: ClockFlips,
+  topDownMap: TopDownMap,
+  countBarsMap: CountBarsMap,
+  peekStopRoom: PeekStopRoom,
+  stopRoom: StopRoom,
+  countBarsRoom: CountBarsRoom,
+  peekExitPlan: PeekExitPlan,
+  exitFour: ExitFour,
+  exitPairPlain: ExitPairPlain,
+  countBarsExits: CountBarsExits,
+  peekTrailStop: PeekTrailStop,
+  ratchetStop: RatchetStop,
+  countBarsTrail: CountBarsTrail,
+  countBarsRuns: CountBarsRuns,
+  countBarsEntry: CountBarsEntry,
+  entryStop: EntryStop,
+  moveStop: MoveStop,
+  peekDivergence: PeekDivergence,
+  divergenceOne: DivergenceOne,
+  divergenceKinds: DivergenceKinds,
+  countBarsDivergence: CountBarsDivergence,
+  peekDivergencePlaces: PeekDivergencePlaces,
+  placeNotOdds: PlaceNotOdds,
+  countBarsPlace: CountBarsPlace,
+  peekConfluence: PeekConfluence,
+  clueSources: ClueSources,
+  clueCount: ClueCount,
+  countBarsStack: CountBarsStack,
+  peekReadSetup: PeekReadSetup,
+  peekBehindPrice: PeekBehindPrice,
+  priceAndThing: PriceAndThing,
+  chartVsFacts: ChartVsFacts,
+  behindQuestions: BehindQuestions,
+  sourceLadder: SourceLadder,
+  canCannot: CanCannot,
+  factNote: FactNote,
+  peekSupply: PeekSupply,
+  priceTags: PriceTags,
+  threeCounts: ThreeCounts,
+  supplyRules: SupplyRules,
+  newCoinsFlow: NewCoinsFlow,
+  supplyCurve: SupplyCurve,
+  burnRule: BurnRule,
+  oldNumbers: OldNumbers,
+  capSizes: CapSizes,
+  halfOut: HalfOut,
+  peekUnlocks: PeekUnlocks,
+  unlockCalendar: UnlockCalendar,
+  vestingGrid: VestingGrid,
+  splitBar: SplitBar,
+  arbSplit: ArbSplit,
+  unlockSize: UnlockSize,
+  unlockDay: UnlockDay,
+  unlockAfter: UnlockAfter,
+  peekRealUse: PeekRealUse,
+  usersBanner: UsersBanner,
+  usageBars: UsageBars,
+  sixBlocks: SixBlocks,
+  addressVsPerson: AddressVsPerson,
+  storyOrCount: StoryOrCount,
+  factSheet: FactSheet,
+  peekPublicLedger: PeekPublicLedger,
+  flowPost: FlowPost,
+  explorerPage: ExplorerPage,
+  flowBars: FlowBars,
+  exchangeShare: ExchangeShare,
+  countBarsFlow: CountBarsFlow,
+  peekHolderCosts: PeekHolderCosts,
+  stickerBooks: StickerBooks,
+  realizedCap: RealizedCap,
+  mvrvLine: MvrvLine,
+  nuplLine: NuplLine,
+  twoGroups: TwoGroups,
+  stretchBars: StretchBars,
+  peekCoinProfit: PeekCoinProfit,
+  threeCoins: ThreeCoins,
+  soprTill: SoprTill,
+  soprLine: SoprLine,
+  ownRatio: OwnRatio,
+  thinReading: ThinReading,
+  chainRead: ChainRead,
+  tvlBars: TvlBars,
+  readOrder: ReadOrder,
+  peekWhyJournal: PeekWhyJournal,
+  twelveTrades: TwelveTrades,
+  memoryScale: MemoryScale,
+  lineAtTheTime: LineAtTheTime,
+  journalMap: JournalMap,
+  loopFour: LoopFour,
+  peekWhatToWrite: PeekWhatToWrite,
+  entryCard: EntryCard,
+  appVsYou: AppVsYou,
+  planCheck: PlanCheck,
+  tagStrip: TagStrip,
+  halfJournal: HalfJournal,
+  markedChart: MarkedChart,
+  peekYourNumbers: PeekYourNumbers,
+  threeInFour: ThreeInFour,
+  twentyTrades: TwentyTrades,
+  winRateTrap: WinRateTrap,
+  rLadder: RLadder,
+  expectancyBars: ExpectancyBars,
+  peekPatternLuck: PeekPatternLuck,
+  luckBars: LuckBars,
+  trueRates: TrueRates,
+  lossRunBars: LossRunBars,
+  peakAndLow: PeakAndLow,
+  tagTable: TagTable,
+  peekRuleSheet: PeekRuleSheet,
+  ruleOrFeel: RuleOrFeel,
+  ruleSheet: RuleSheet,
+  tradeTally: TradeTally,
+  julyTrade: JulyTrade,
+  peekBacktest: PeekBacktest,
+  twoTrades: TwoTrades,
+  tradeLog: TradeLog,
+  levelGap: LevelGap,
+  btTally: BtTally,
+  coinTally: CoinTally,
+  windowRange: WindowRange,
+  logCurve: LogCurve,
+  peekHoldUp: PeekHoldUp,
+  bestOfMany: BestOfMany,
+  stopSweep: StopSweep,
+  splitHistory: SplitHistory,
+  yearBars: YearBars,
+  fallBars: FallBars,
+  ruinBars: RuinBars,
+  peekForward: PeekForward,
+  oneInEight: OneInEight,
+  batchBars: BatchBars,
+  peekAfterLoss: PeekAfterLoss,
+  lossTwoRooms: LossTwoRooms,
+  lossScale: LossScale,
+  doubleBars: DoubleBars,
+  peekTooSure: PeekTooSure,
+  streakBars: StreakBars,
+  fomoDoor: FomoDoor,
+  peekStories: PeekStories,
+  leaderboard: Leaderboard,
+  sunkTag: SunkTag,
+  peekSteady: PeekSteady,
+  redCandle: RedCandle,
+  ifThenCard: IfThenCard,
+  peekPracticeLive: PeekPracticeLive,
+  twoRooms: TwoRooms,
+  btcFallBars: BtcFallBars,
+  // Lesson 92 (2026-12-22)
+  peekReadyCheck: PeekReadyCheck,
+  monthBars: MonthBars,
+  sampleDots: SampleDots,
+  winLossBlocks: WinLossBlocks,
+  twoStretchBars: TwoStretchBars,
+  halfFallBars: HalfFallBars,
+  // Lesson 93 (2026-12-22)
+  peekMoneyRules: PeekMoneyRules,
+  twoSizes: TwoSizes,
+  riskEnvelope: RiskEnvelope,
+  flatCostBars: FlatCostBars,
+  reviewCalendar: ReviewCalendar,
+  sizeSteps: SizeSteps,
+  moneyOut: MoneyOut,
+  // Lesson 94 (2026-12-22)
+  peekPlatformCheck: PeekPlatformCheck,
+  loginLocked: LoginLocked,
+  placeChecklist: PlaceChecklist,
+  lockCodes: LockCodes,
+  microTest: MicroTest,
+  testFeeBars: TestFeeBars,
+  wayIn: WayIn,
+  recordsSheet: RecordsSheet,
+  neverGoLive: NeverGoLive,
+  // Lesson 95 (2026-12-23)
+  peekPlanPage: PeekPlanPage,
+  scatteredNotes: ScatteredNotes,
+  planPage: PlanPage,
+  zoePage: ZoePage,
+  readInOut: ReadInOut,
+  clueList: ClueList,
+  // Lesson 96 (2026-12-23)
+  peekBadDay: PeekBadDay,
+  fourHardDays: FourHardDays,
+  // Lesson 97 (2026-12-23)
+  peekFirstRun: PeekFirstRun,
+  runStrip: RunStrip,
+  runSheet: RunSheet,
+  fourRuns: FourRuns,
+  lossRun: LossRun,
 };
 
 /** A card's picture, with its presenting guide standing in the bottom-left corner */

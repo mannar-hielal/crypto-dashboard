@@ -504,6 +504,306 @@ describe('/api/learn/progress', () => {
     expect(res.statusCode).toBe(200);
   });
 
+  it('PUT: should take chapter 13’s checkpoint pass at its version 1 only (owner 2026-12-21)', async () => {
+    vi.mocked(app.prisma.learningProgress.upsert).mockResolvedValueOnce({
+      itemId: 'checkpoint-ch13',
+      status: 'completed',
+      updatedAt: AT,
+    } as never);
+    const put = (payload: unknown) =>
+      app.inject({
+        method: 'PUT',
+        url: '/api/learn/progress/checkpoint-ch13',
+        headers: auth(),
+        payload: payload as never,
+      });
+    expect((await put({ status: 'completed' })).statusCode).toBe(409);
+    expect((await put({ status: 'completed', step: 2 })).statusCode).toBe(400);
+    expect(app.prisma.learningProgress.upsert).not.toHaveBeenCalled();
+    const res = await put({ status: 'completed', step: 1 });
+    expect(res.statusCode).toBe(200);
+  });
+
+  it('PUT: should take chapter 14’s checkpoint pass at its version 1 only (owner 2026-12-22)', async () => {
+    vi.mocked(app.prisma.learningProgress.upsert).mockResolvedValueOnce({
+      itemId: 'checkpoint-ch14',
+      status: 'completed',
+      updatedAt: AT,
+    } as never);
+    const put = (payload: unknown) =>
+      app.inject({
+        method: 'PUT',
+        url: '/api/learn/progress/checkpoint-ch14',
+        headers: auth(),
+        payload: payload as never,
+      });
+    expect((await put({ status: 'completed' })).statusCode).toBe(409);
+    expect((await put({ status: 'completed', step: 2 })).statusCode).toBe(400);
+    expect(app.prisma.learningProgress.upsert).not.toHaveBeenCalled();
+    const res = await put({ status: 'completed', step: 1 });
+    expect(res.statusCode).toBe(200);
+  });
+
+  it('PUT: should take chapter 15’s checkpoint pass at its version 1 only (owner 2026-12-22)', async () => {
+    vi.mocked(app.prisma.learningProgress.upsert).mockResolvedValueOnce({
+      itemId: 'checkpoint-ch15',
+      status: 'completed',
+      updatedAt: AT,
+    } as never);
+    const put = (payload: unknown) =>
+      app.inject({
+        method: 'PUT',
+        url: '/api/learn/progress/checkpoint-ch15',
+        headers: auth(),
+        payload: payload as never,
+      });
+    expect((await put({ status: 'completed' })).statusCode).toBe(409);
+    expect((await put({ status: 'completed', step: 2 })).statusCode).toBe(400);
+    expect(app.prisma.learningProgress.upsert).not.toHaveBeenCalled();
+    const res = await put({ status: 'completed', step: 1 });
+    expect(res.statusCode).toBe(200);
+  });
+
+  it('PUT: should take chapter 16’s checkpoint pass at its version 1 only (owner 2026-12-22)', async () => {
+    vi.mocked(app.prisma.learningProgress.upsert).mockResolvedValueOnce({
+      itemId: 'checkpoint-ch16',
+      status: 'completed',
+      updatedAt: AT,
+    } as never);
+    const put = (payload: unknown) =>
+      app.inject({
+        method: 'PUT',
+        url: '/api/learn/progress/checkpoint-ch16',
+        headers: auth(),
+        payload: payload as never,
+      });
+    expect((await put({ status: 'completed' })).statusCode).toBe(409);
+    expect((await put({ status: 'completed', step: 2 })).statusCode).toBe(400);
+    expect(app.prisma.learningProgress.upsert).not.toHaveBeenCalled();
+    const res = await put({ status: 'completed', step: 1 });
+    expect(res.statusCode).toBe(200);
+  });
+
+  it('PUT: should take chapter 17’s checkpoint pass at its version 1 only (owner 2026-12-22)', async () => {
+    vi.mocked(app.prisma.learningProgress.upsert).mockResolvedValueOnce({
+      itemId: 'checkpoint-ch17',
+      status: 'completed',
+      updatedAt: AT,
+    } as never);
+    const put = (payload: unknown) =>
+      app.inject({
+        method: 'PUT',
+        url: '/api/learn/progress/checkpoint-ch17',
+        headers: auth(),
+        payload: payload as never,
+      });
+    expect((await put({ status: 'completed' })).statusCode).toBe(409);
+    expect((await put({ status: 'completed', step: 2 })).statusCode).toBe(400);
+    expect(app.prisma.learningProgress.upsert).not.toHaveBeenCalled();
+    const res = await put({ status: 'completed', step: 1 });
+    expect(res.statusCode).toBe(200);
+  });
+
+  it('PUT: should take chapter 18’s checkpoint pass at its version 1 only (owner 2026-12-22)', async () => {
+    vi.mocked(app.prisma.learningProgress.upsert).mockResolvedValueOnce({
+      itemId: 'checkpoint-ch18',
+      status: 'completed',
+      updatedAt: AT,
+    } as never);
+    const put = (payload: unknown) =>
+      app.inject({
+        method: 'PUT',
+        url: '/api/learn/progress/checkpoint-ch18',
+        headers: auth(),
+        payload: payload as never,
+      });
+    expect((await put({ status: 'completed' })).statusCode).toBe(409);
+    expect((await put({ status: 'completed', step: 2 })).statusCode).toBe(400);
+    expect(app.prisma.learningProgress.upsert).not.toHaveBeenCalled();
+    const res = await put({ status: 'completed', step: 1 });
+    expect(res.statusCode).toBe(200);
+  });
+
+  it('PUT: should take chapter 19’s checkpoint pass at its version 1 only (owner 2026-12-22)', async () => {
+    vi.mocked(app.prisma.learningProgress.upsert).mockResolvedValueOnce({
+      itemId: 'checkpoint-ch19',
+      status: 'completed',
+      updatedAt: AT,
+    } as never);
+    const put = (payload: unknown) =>
+      app.inject({
+        method: 'PUT',
+        url: '/api/learn/progress/checkpoint-ch19',
+        headers: auth(),
+        payload: payload as never,
+      });
+    expect((await put({ status: 'completed' })).statusCode).toBe(409);
+    expect((await put({ status: 'completed', step: 2 })).statusCode).toBe(400);
+    expect(app.prisma.learningProgress.upsert).not.toHaveBeenCalled();
+    const res = await put({ status: 'completed', step: 1 });
+    expect(res.statusCode).toBe(200);
+  });
+
+  it('PUT: should take chapter 20’s checkpoint pass at its version 1 only (owner 2026-12-22)', async () => {
+    vi.mocked(app.prisma.learningProgress.upsert).mockResolvedValueOnce({
+      itemId: 'checkpoint-ch20',
+      status: 'completed',
+      updatedAt: AT,
+    } as never);
+    const put = (payload: unknown) =>
+      app.inject({
+        method: 'PUT',
+        url: '/api/learn/progress/checkpoint-ch20',
+        headers: auth(),
+        payload: payload as never,
+      });
+    expect((await put({ status: 'completed' })).statusCode).toBe(409);
+    expect((await put({ status: 'completed', step: 2 })).statusCode).toBe(400);
+    expect(app.prisma.learningProgress.upsert).not.toHaveBeenCalled();
+    const res = await put({ status: 'completed', step: 1 });
+    expect(res.statusCode).toBe(200);
+  });
+
+  it('PUT: should take chapter 21’s checkpoint pass at its version 1 only (owner 2026-12-22)', async () => {
+    vi.mocked(app.prisma.learningProgress.upsert).mockResolvedValueOnce({
+      itemId: 'checkpoint-ch21',
+      status: 'completed',
+      updatedAt: AT,
+    } as never);
+    const put = (payload: unknown) =>
+      app.inject({
+        method: 'PUT',
+        url: '/api/learn/progress/checkpoint-ch21',
+        headers: auth(),
+        payload: payload as never,
+      });
+    expect((await put({ status: 'completed' })).statusCode).toBe(409);
+    expect((await put({ status: 'completed', step: 2 })).statusCode).toBe(400);
+    expect(app.prisma.learningProgress.upsert).not.toHaveBeenCalled();
+    const res = await put({ status: 'completed', step: 1 });
+    expect(res.statusCode).toBe(200);
+  });
+
+  it('PUT: should take chapter 22’s checkpoint pass at its version 1 only (owner 2026-12-22)', async () => {
+    vi.mocked(app.prisma.learningProgress.upsert).mockResolvedValueOnce({
+      itemId: 'checkpoint-ch22',
+      status: 'completed',
+      updatedAt: AT,
+    } as never);
+    const put = (payload: unknown) =>
+      app.inject({
+        method: 'PUT',
+        url: '/api/learn/progress/checkpoint-ch22',
+        headers: auth(),
+        payload: payload as never,
+      });
+    expect((await put({ status: 'completed' })).statusCode).toBe(409);
+    expect((await put({ status: 'completed', step: 2 })).statusCode).toBe(400);
+    expect(app.prisma.learningProgress.upsert).not.toHaveBeenCalled();
+    const res = await put({ status: 'completed', step: 1 });
+    expect(res.statusCode).toBe(200);
+  });
+
+  it('PUT: should take chapter 23’s checkpoint pass at its version 1 only (owner 2026-12-22)', async () => {
+    vi.mocked(app.prisma.learningProgress.upsert).mockResolvedValueOnce({
+      itemId: 'checkpoint-ch23',
+      status: 'completed',
+      updatedAt: AT,
+    } as never);
+    const put = (payload: unknown) =>
+      app.inject({
+        method: 'PUT',
+        url: '/api/learn/progress/checkpoint-ch23',
+        headers: auth(),
+        payload: payload as never,
+      });
+    expect((await put({ status: 'completed' })).statusCode).toBe(409);
+    expect((await put({ status: 'completed', step: 2 })).statusCode).toBe(400);
+    expect(app.prisma.learningProgress.upsert).not.toHaveBeenCalled();
+    const res = await put({ status: 'completed', step: 1 });
+    expect(res.statusCode).toBe(200);
+  });
+
+  it('PUT: should take chapter 24’s checkpoint pass at its version 1 only (owner 2026-12-22)', async () => {
+    vi.mocked(app.prisma.learningProgress.upsert).mockResolvedValueOnce({
+      itemId: 'checkpoint-ch24',
+      status: 'completed',
+      updatedAt: AT,
+    } as never);
+    const put = (payload: unknown) =>
+      app.inject({
+        method: 'PUT',
+        url: '/api/learn/progress/checkpoint-ch24',
+        headers: auth(),
+        payload: payload as never,
+      });
+    expect((await put({ status: 'completed' })).statusCode).toBe(409);
+    expect((await put({ status: 'completed', step: 2 })).statusCode).toBe(400);
+    expect(app.prisma.learningProgress.upsert).not.toHaveBeenCalled();
+    const res = await put({ status: 'completed', step: 1 });
+    expect(res.statusCode).toBe(200);
+  });
+
+  it('PUT: should take chapter 25’s checkpoint pass at its version 1 only (owner 2026-12-22)', async () => {
+    vi.mocked(app.prisma.learningProgress.upsert).mockResolvedValueOnce({
+      itemId: 'checkpoint-ch25',
+      status: 'completed',
+      updatedAt: AT,
+    } as never);
+    const put = (payload: unknown) =>
+      app.inject({
+        method: 'PUT',
+        url: '/api/learn/progress/checkpoint-ch25',
+        headers: auth(),
+        payload: payload as never,
+      });
+    expect((await put({ status: 'completed' })).statusCode).toBe(409);
+    expect((await put({ status: 'completed', step: 2 })).statusCode).toBe(400);
+    expect(app.prisma.learningProgress.upsert).not.toHaveBeenCalled();
+    const res = await put({ status: 'completed', step: 1 });
+    expect(res.statusCode).toBe(200);
+  });
+
+  it('PUT: should take chapter 26’s checkpoint pass at its version 1 only (owner 2026-12-22)', async () => {
+    vi.mocked(app.prisma.learningProgress.upsert).mockResolvedValueOnce({
+      itemId: 'checkpoint-ch26',
+      status: 'completed',
+      updatedAt: AT,
+    } as never);
+    const put = (payload: unknown) =>
+      app.inject({
+        method: 'PUT',
+        url: '/api/learn/progress/checkpoint-ch26',
+        headers: auth(),
+        payload: payload as never,
+      });
+    expect((await put({ status: 'completed' })).statusCode).toBe(409);
+    expect((await put({ status: 'completed', step: 2 })).statusCode).toBe(400);
+    expect(app.prisma.learningProgress.upsert).not.toHaveBeenCalled();
+    const res = await put({ status: 'completed', step: 1 });
+    expect(res.statusCode).toBe(200);
+  });
+
+  it('PUT: should take chapter 27’s checkpoint pass at its version 1 only (owner 2026-12-23)', async () => {
+    vi.mocked(app.prisma.learningProgress.upsert).mockResolvedValueOnce({
+      itemId: 'checkpoint-ch27',
+      status: 'completed',
+      updatedAt: AT,
+    } as never);
+    const put = (payload: unknown) =>
+      app.inject({
+        method: 'PUT',
+        url: '/api/learn/progress/checkpoint-ch27',
+        headers: auth(),
+        payload: payload as never,
+      });
+    expect((await put({ status: 'completed' })).statusCode).toBe(409);
+    expect((await put({ status: 'completed', step: 2 })).statusCode).toBe(400);
+    expect(app.prisma.learningProgress.upsert).not.toHaveBeenCalled();
+    const res = await put({ status: 'completed', step: 1 });
+    expect(res.statusCode).toBe(200);
+  });
+
   it('PUT dismissed: only creates, so it never overwrites a completion', async () => {
     vi.mocked(app.prisma.learningProgress.findUnique).mockResolvedValueOnce({
       itemId: 'welcome-card',
@@ -865,6 +1165,59 @@ describe('/api/learn/progress', () => {
       'lesson-market-cycle',
       'lesson-lean',
       'lesson-three-charts',
+      'lesson-turn-shapes',
+      'lesson-pause-shapes',
+      'lesson-triangles',
+      'lesson-pattern-fails',
+      'lesson-indicators',
+      'lesson-early-late',
+      'lesson-price-volume',
+      'lesson-fib-retracement',
+      'lesson-fib-lineup',
+      'lesson-fib-targets',
+      'lesson-momentum-rsi',
+      'lesson-macd',
+      'lesson-speed-together',
+      'lesson-bollinger-bands',
+      'lesson-squeeze',
+      'lesson-atr',
+      'lesson-entry-styles',
+      'lesson-early-or-proof',
+      'lesson-style-to-order',
+      'lesson-entry-traps',
+      'lesson-stop-room',
+      'lesson-exit-plan',
+      'lesson-trailing-stop',
+      'lesson-divergence',
+      'lesson-divergence-places',
+      'lesson-confluence',
+      'lesson-read-setup',
+      'lesson-behind-the-price',
+      'lesson-supply-rules',
+      'lesson-token-unlocks',
+      'lesson-real-use',
+      'lesson-public-ledger',
+      'lesson-holder-costs',
+      'lesson-coin-profit',
+      'lesson-why-journal',
+      'lesson-what-to-write',
+      'lesson-your-numbers',
+      'lesson-pattern-or-luck',
+      'lesson-rule-sheet',
+      'lesson-backtest',
+      'lesson-hold-up',
+      'lesson-forward-test',
+      'lesson-after-a-loss',
+      'lesson-too-sure-too-busy',
+      'lesson-stories-we-tell',
+      'lesson-steady-hands',
+      'lesson-practice-vs-real',
+      'lesson-ready-check',
+      'lesson-money-rules',
+      'lesson-platform-check',
+      'lesson-plan-page',
+      'lesson-bad-day',
+      'lesson-first-run',
     ]) {
       const url = `/api/learn/progress/${id}`;
       expect((await put(url, { status: 'started', step: 21 })).statusCode, id).toBe(409);

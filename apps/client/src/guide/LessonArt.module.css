@@ -284,6 +284,17 @@
   font-size: 11px;
 }
 
+.hollow {
+  fill: none;
+  stroke: var(--color-brand-muted); /* color.muted: a fall with no trade open (Lesson 85) */
+  stroke-width: 1.5;
+}
+
+.tiny {
+  fill: currentColor;
+  font-size: 9px; /* the 14 bars' dollar figures (Lesson 55), too many for the usual 11 px */
+}
+
 .bigNumber {
   fill: currentColor;
   font-size: 16px;
@@ -386,6 +397,12 @@
 /* Hot: amber (color.amber), always beside signal bars and an "online" tag */
 .amberFill {
   fill: var(--color-brand-amber); /* color.amber */
+}
+
+.hatchLine {
+  stroke: var(--color-brand-white); /* color.white, the stripes of a locked part */
+  stroke-width: 1.5;
+  opacity: 0.55;
 }
 
 .tagText {

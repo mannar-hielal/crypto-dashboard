@@ -77,7 +77,10 @@ describe('layoutWalk', () => {
 
   it('should lean the cards 10 degrees on a wide screen, the second the other way, and keep them upright on a phone', () => {
     const angles = layoutWalk(1100).cards.map((c) => c.angle);
-    expect(angles).toEqual([-10, 10, -10, 10, -10, 10, -10, 10, -10, 10, -10, 10]);
+    expect(angles).toEqual([
+      -10, 10, -10, 10, -10, 10, -10, 10, -10, 10, -10, 10, -10, 10, -10, 10, -10, 10, -10, 10, -10,
+      10, -10, 10, -10, 10, -10,
+    ]);
     for (const c of layoutWalk(1100).cards) {
       // Tilted, a card takes more room than it is: the layout leaves it
       expect(c.box.h).toBeGreaterThan(c.h);
@@ -111,9 +114,9 @@ describe('layoutWalk', () => {
   });
 
   it('should walk the open stops only, and leave the coming-soon ones locked', () => {
-    // Every chapter is written today, so a stop still to write is added to the last chapter here
+    // Every chapter is written in full (chapter 27 on 2026-12-23), so a stop still to write is added to the last here
     const chapters = PATH_WALK_CHAPTERS.map((c, i) =>
-      i === 11 ? { ...c, soon: [{ kind: 'practice' as const, title: 'Later' }] } : c
+      i === 26 ? { ...c, soon: [{ kind: 'practice' as const, title: 'Later' }] } : c
     );
     const l = layoutWalk(1100, chapters);
     const open = chapters.reduce((n, c) => n + c.stops.length, 0);
@@ -125,18 +128,98 @@ describe('layoutWalk', () => {
   });
 
   it('should flash only a finished chapter as passed (2026-11-30)', () => {
-    // Every chapter is written in full (chapter 12 on 2026-12-21)
-    expect(Object.values(chapterEnds())).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    // Every chapter is written in full (chapter 27 on 2026-12-23)
+    expect(Object.values(chapterEnds())).toEqual([
+      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+      26,
+    ]);
     // One with a stop still to write does not: reaching its last open stop ticks nothing
     const partly = PATH_WALK_CHAPTERS.map((c, i) =>
-      i === 11 ? { ...c, soon: [{ kind: 'practice' as const, title: 'Later' }] } : c
+      i === 26 ? { ...c, soon: [{ kind: 'practice' as const, title: 'Later' }] } : c
     );
-    expect(Object.values(chapterEnds(partly))).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(Object.values(chapterEnds(partly))).toEqual([
+      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+    ]);
   });
 
   it('should carry the dots and the caption on the way the last row runs', () => {
+    // Twenty-seven rows: the twenty-seventh runs left to right, so they sit right of its last stop
+    const twentySeven = layoutWalk(1100);
+    const twentySeventh = twentySeven.nodes[twentySeven.nodes.length - 1];
+    for (const d of twentySeven.dots) expect(d.x).toBeGreaterThan(twentySeventh.x + STOP_R);
+    expect(twentySeven.caption.x).toBeGreaterThan(twentySeventh.x);
+    // Twenty-six rows: the twenty-sixth runs back, so they sit left of its last stop
+    const twentySix = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 26));
+    const twentySixth = twentySix.nodes[twentySix.nodes.length - 1];
+    for (const d of twentySix.dots) expect(d.x).toBeLessThan(twentySixth.x - STOP_R);
+    expect(twentySix.caption.x).toBeLessThan(twentySixth.x);
+    // Twenty-five rows: the twenty-fifth runs left to right, so they sit right of its last stop
+    const twentyFive = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 25));
+    const twentyFifth = twentyFive.nodes[twentyFive.nodes.length - 1];
+    for (const d of twentyFive.dots) expect(d.x).toBeGreaterThan(twentyFifth.x + STOP_R);
+    expect(twentyFive.caption.x).toBeGreaterThan(twentyFifth.x);
+    // Twenty-four rows: the twenty-fourth runs back, so they sit left of its last stop
+    const twentyFour = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 24));
+    const twentyFourth = twentyFour.nodes[twentyFour.nodes.length - 1];
+    for (const d of twentyFour.dots) expect(d.x).toBeLessThan(twentyFourth.x - STOP_R);
+    expect(twentyFour.caption.x).toBeLessThan(twentyFourth.x);
+    // Twenty-three rows: the twenty-third runs left to right, so they sit right of its last stop
+    const twentyThree = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 23));
+    const twentyThird = twentyThree.nodes[twentyThree.nodes.length - 1];
+    for (const d of twentyThree.dots) expect(d.x).toBeGreaterThan(twentyThird.x + STOP_R);
+    expect(twentyThree.caption.x).toBeGreaterThan(twentyThird.x);
+    // Twenty-two rows: the twenty-second runs back, so they sit left of its last stop
+    const twentyTwo = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 22));
+    const twentySecond = twentyTwo.nodes[twentyTwo.nodes.length - 1];
+    for (const d of twentyTwo.dots) expect(d.x).toBeLessThan(twentySecond.x - STOP_R);
+    expect(twentyTwo.caption.x).toBeLessThan(twentySecond.x);
+    // Twenty-one rows: the twenty-first runs left to right, so they sit right of its last stop
+    const twentyOne = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 21));
+    const twentyFirst = twentyOne.nodes[twentyOne.nodes.length - 1];
+    for (const d of twentyOne.dots) expect(d.x).toBeGreaterThan(twentyFirst.x + STOP_R);
+    expect(twentyOne.caption.x).toBeGreaterThan(twentyFirst.x);
+    // Twenty rows: the twentieth runs back, so they sit left of its last stop
+    const twenty = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 20));
+    const twentieth = twenty.nodes[twenty.nodes.length - 1];
+    for (const d of twenty.dots) expect(d.x).toBeLessThan(twentieth.x - STOP_R);
+    expect(twenty.caption.x).toBeLessThan(twentieth.x);
+    // Nineteen rows: the nineteenth runs left to right, so they sit right of its last stop
+    const nineteen = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 19));
+    const nineteenth = nineteen.nodes[nineteen.nodes.length - 1];
+    for (const d of nineteen.dots) expect(d.x).toBeGreaterThan(nineteenth.x + STOP_R);
+    expect(nineteen.caption.x).toBeGreaterThan(nineteenth.x);
+    // Eighteen rows: the eighteenth runs back, so they sit left of its last stop
+    const eighteen = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 18));
+    const eighteenth = eighteen.nodes[eighteen.nodes.length - 1];
+    for (const d of eighteen.dots) expect(d.x).toBeLessThan(eighteenth.x - STOP_R);
+    expect(eighteen.caption.x).toBeLessThan(eighteenth.x);
+    // Seventeen rows: the seventeenth runs left to right, so they sit right of its last stop
+    const seventeen = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 17));
+    const seventeenth = seventeen.nodes[seventeen.nodes.length - 1];
+    for (const d of seventeen.dots) expect(d.x).toBeGreaterThan(seventeenth.x + STOP_R);
+    expect(seventeen.caption.x).toBeGreaterThan(seventeenth.x);
+    // Sixteen rows: the sixteenth runs back, so they sit left of its last stop
+    const sixteen = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 16));
+    const sixteenth = sixteen.nodes[sixteen.nodes.length - 1];
+    for (const d of sixteen.dots) expect(d.x).toBeLessThan(sixteenth.x - STOP_R);
+    expect(sixteen.caption.x).toBeLessThan(sixteenth.x);
+    // Fifteen rows: the fifteenth runs left to right, so they sit right of its last stop
+    const fifteen = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 15));
+    const fifteenth = fifteen.nodes[fifteen.nodes.length - 1];
+    for (const d of fifteen.dots) expect(d.x).toBeGreaterThan(fifteenth.x + STOP_R);
+    expect(fifteen.caption.x).toBeGreaterThan(fifteenth.x);
+    // Fourteen rows: the fourteenth runs back, so they sit left of its last stop
+    const fourteen = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 14));
+    const fourteenth = fourteen.nodes[fourteen.nodes.length - 1];
+    for (const d of fourteen.dots) expect(d.x).toBeLessThan(fourteenth.x - STOP_R);
+    expect(fourteen.caption.x).toBeLessThan(fourteenth.x);
+    // Thirteen rows: the thirteenth runs left to right, so they sit right of its last stop
+    const thirteen = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 13));
+    const thirteenth = thirteen.nodes[thirteen.nodes.length - 1];
+    for (const d of thirteen.dots) expect(d.x).toBeGreaterThan(thirteenth.x + STOP_R);
+    expect(thirteen.caption.x).toBeGreaterThan(thirteenth.x);
     // Twelve rows: the twelfth runs back, so they sit left of its last stop
-    const twelve = layoutWalk(1100);
+    const twelve = layoutWalk(1100, PATH_WALK_CHAPTERS.slice(0, 12));
     const twelfth = twelve.nodes[twelve.nodes.length - 1];
     for (const d of twelve.dots) expect(d.x).toBeLessThan(twelfth.x - STOP_R);
     expect(twelve.caption.x).toBeLessThan(twelfth.x);
@@ -334,6 +417,21 @@ describe('PathRun', () => {
       50: 9,
       55: 10,
       60: 11,
+      65: 12,
+      69: 13,
+      73: 14,
+      77: 15,
+      81: 16,
+      86: 17,
+      90: 18,
+      95: 19,
+      100: 20,
+      104: 21,
+      109: 22,
+      114: 23,
+      119: 24,
+      124: 25,
+      128: 26,
     });
   });
 });
