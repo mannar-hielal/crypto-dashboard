@@ -158,7 +158,9 @@ describe('XP with PUT /api/learn/progress', () => {
     const res = await finish('lesson-02', 141);
     expect(res.statusCode).toBe(200);
     expect(res.json()).not.toHaveProperty('xpAwarded');
-    expect(db().xpEvent.createMany).not.toHaveBeenCalled();
+    // Noted as owed, so a later replay can pay it
+    expect(db().xpEvent.createMany.mock.calls[0][0].data[0]).toMatchObject({ amount: 0 });
+    expect(db().leagueMember.updateMany).not.toHaveBeenCalled();
   });
 
   it('should pay a first checkpoint pass, and never a replay', async () => {

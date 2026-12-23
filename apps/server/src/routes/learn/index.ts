@@ -18,7 +18,7 @@ import {
 } from '../../services/LearnVersions.js';
 import { recordTime } from '../../services/LearningTime.js';
 import { joinLeague } from '../../services/Leagues.js';
-import { lockUser, payCheckpoint, payLesson, payReview } from '../../services/Xp.js';
+import { lockUser, payCheckpoint, payLesson, payOwedLesson, payReview } from '../../services/Xp.js';
 
 // ─── SHARED RESPONSE SCHEMAS ────────────────────────────────────────────────
 
@@ -323,7 +323,9 @@ export async function learnRoutes(app: FastifyInstance) {
           // Only a first finish pays: a replay of a finished lesson never does (no backfill)
           const first = before?.status !== 'completed' || isStaleRow(before);
           const row = await tx.learningProgress.upsert(save);
-          if (!first) return { row, xp: 0 };
+          if (!first) {
+            return { row, xp: lessonId ? await payOwedLesson(tx, userId, lessonId, now) : 0 };
+          }
           const xp = lessonId
             ? await payLesson(tx, userId, lessonId, now)
             : await payCheckpoint(tx, userId, itemId, now);

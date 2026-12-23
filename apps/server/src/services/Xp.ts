@@ -25,6 +25,13 @@ export async function lockUser(tx: Tx, userId: string): Promise<void> {
   await tx.user.updateMany({ where: { id: userId }, data: { updatedAt: new Date() } });
 }
 
+async function addToWeek(tx: Tx, userId: string, amount: number, now: Date): Promise<void> {
+  await tx.leagueMember.updateMany({
+    where: { userId, weekStart: weekStartOf(now) },
+    data: { xp: { increment: amount }, xpAt: now },
+  });
+}
+
 /** Pays `amount` unless the key was already paid; adds it to this week's ladder row, if any */
 async function award(
   tx: Tx,
@@ -38,25 +45,63 @@ async function award(
     skipDuplicates: true,
   });
   if (count !== 1) return 0;
-  await tx.leagueMember.updateMany({
-    where: { userId, weekStart: weekStartOf(now) },
-    data: { xp: { increment: amount }, xpAt: now },
-  });
+  await addToWeek(tx, userId, amount, now);
   return amount;
 }
 
-/** A lesson's first finish: 15, if the learner's tracked time covers it. Call after `lockUser` */
+/** How many lessons have actually paid. A refused one is an owed row of 0 and doesn't count */
+const lessonAwardsHeld = (tx: Tx, userId: string) =>
+  tx.xpEvent.count({ where: { userId, key: { startsWith: 'lesson:' }, amount: { gt: 0 } } });
+
+async function timeCoversNextLesson(tx: Tx, userId: string): Promise<boolean> {
+  // One after the other: a transaction has one connection
+  const time = await tx.learningTime.aggregate({ where: { userId }, _sum: { seconds: true } });
+  return lessonPays(time._sum.seconds ?? 0, await lessonAwardsHeld(tx, userId));
+}
+
+/**
+ * A lesson's first finish: 15, if the learner's tracked time covers it. If not (the time report may
+ * have been lost), the lesson is noted as owed, and a later finish pays it (`payOwedLesson`).
+ * Call after `lockUser`
+ */
 export async function payLesson(
   tx: Tx,
   userId: string,
   lessonId: string,
   now: Date
 ): Promise<number> {
-  // One after the other: a transaction has one connection
-  const time = await tx.learningTime.aggregate({ where: { userId }, _sum: { seconds: true } });
-  const held = await tx.xpEvent.count({ where: { userId, key: { startsWith: 'lesson:' } } });
-  if (!lessonPays(time._sum.seconds ?? 0, held)) return 0;
-  return award(tx, userId, `lesson:${lessonId}`, XP_REWARDS.lesson, now);
+  const key = `lesson:${lessonId}`;
+  if (await timeCoversNextLesson(tx, userId)) {
+    return award(tx, userId, key, XP_REWARDS.lesson, now);
+  }
+  await tx.xpEvent.createMany({
+    data: [{ userId, key, amount: 0, createdAt: now }],
+    skipDuplicates: true,
+  });
+  return 0;
+}
+
+/**
+ * A replay of a finished lesson: pays only what its first finish was refused. A lesson finished
+ * before XP existed has no owed row, so it never pays. Call after `lockUser`
+ */
+export async function payOwedLesson(
+  tx: Tx,
+  userId: string,
+  lessonId: string,
+  now: Date
+): Promise<number> {
+  const owed = { userId, key: `lesson:${lessonId}`, amount: 0 };
+  if ((await tx.xpEvent.count({ where: owed })) === 0) return 0;
+  if (!(await timeCoversNextLesson(tx, userId))) return 0;
+  const amount = XP_REWARDS.lesson;
+  const { count } = await tx.xpEvent.updateMany({
+    where: owed,
+    data: { amount, createdAt: now },
+  });
+  if (count !== 1) return 0;
+  await addToWeek(tx, userId, amount, now);
+  return amount;
 }
 
 /** A checkpoint's first pass: 30. Call after `lockUser` */

@@ -8,7 +8,7 @@ import { cleanDatabase, createUser, integrationPrisma } from './db.js';
 import { ensureMember, loadLeaderboard, rollOverWeek } from '../../services/Leagues.js';
 import { recordTime } from '../../services/LearningTime.js';
 import { loadProfile } from '../../services/Profile.js';
-import { lockUser, payLesson, payReview } from '../../services/Xp.js';
+import { lockUser, payLesson, payOwedLesson, payReview } from '../../services/Xp.js';
 import { weekStartOf } from '../../services/leagueRules.js';
 
 const db = integrationPrisma();
@@ -90,6 +90,25 @@ describe('profile and leagues (Postgres)', () => {
       });
     const paid = await Promise.all([pay('lesson-01'), pay('lesson-02')]);
     expect(paid.sort()).toEqual([0, 15]);
+  });
+
+  it('pays a refused lesson on a later replay, once, and never one that was not refused', async () => {
+    const userId = await verified();
+    await ensureMember(prisma, userId, WEEK_1);
+    const run = (pay: typeof payLesson, lesson: string) =>
+      prisma.$transaction(async (tx) => {
+        await lockUser(tx, userId);
+        return pay(tx, userId, lesson, WEEK_1);
+      });
+    expect(await run(payLesson, 'lesson-01')).toBe(0);
+    expect(await run(payOwedLesson, 'lesson-01')).toBe(0);
+    await recordTime(prisma, userId, 60, WEEK_1);
+    // Finished before XP existed: no owed row, so no pay
+    expect(await run(payOwedLesson, 'lesson-02')).toBe(0);
+    expect(await run(payOwedLesson, 'lesson-01')).toBe(15);
+    expect(await run(payOwedLesson, 'lesson-01')).toBe(0);
+    const row = await db.leagueMember.findFirst({ where: { userId } });
+    expect(row?.xp).toBe(15);
   });
 
   it('never credits more than the clock, and goes with the account', async () => {

@@ -20,7 +20,8 @@ String? @db.VarChar(10)`.
 - **XP** (server-awarded, once per key, never twice after a lesson reset): lesson first finish 15
   (`lesson:<id>`), checkpoint first pass 30 (`checkpoint:<id>`), daily review 10 (`review:<UTC date>`).
   No backfill: everyone starts at 0. A lesson pays only if the learner's total tracked seconds are at least
-  60 × (lesson awards already held + 1).
+  60 × (lesson awards already held + 1). A finish refused for this is noted as owed
+  (an event of 0) and paid by a later replay of that lesson once the time covers it.
 - **Time:** `POST /api/learn/time { seconds: 1..60 }`; the server credits no more than the wall-clock time
   since the last report (first report of a day: the seconds sent). UTC day.
 - **League week:** Monday 00:00 UTC. Groups of 30. The first request of a new week enrols every eligible
