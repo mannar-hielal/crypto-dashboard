@@ -3112,9 +3112,9 @@ const lesson02: Lesson = {
   moment: {
     context:
       '10 January 2024: the US approves the first funds that hold Bitcoin directly, widely called the year’s biggest crypto news. The chart stops on that day.',
-    question: 'What happened to the price next?',
+    question: 'On that day, what could you know about the next two weeks?',
     presenter: { who: 'tock', mood: 'thinking' },
-    options: ['It went up', 'It went down', 'No one could know in advance'],
+    options: ['The price would go up', 'The price would go down', 'No one could know in advance'],
     correct: 2,
     explain:
       'It fell about 15% in two weeks, but that’s hindsight: on the day, no one could know, and the halving went both ways. Careful traders plan for both directions before they act.',
@@ -6890,7 +6890,7 @@ const lessonChainReaction: Lesson = {
       title: 'When the exchange closes you',
       art: 'marginBar',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'The exchange sets your liquidation price. If its fair price, the mark price, reaches that line, it closes your position. That is [[liquidation|liquidation]]. In isolated margin you lose only that position’s margin. Our practice account starts in cross margin, where your whole balance backs it.',
+      text: 'The exchange sets your liquidation price. If the fair price, the mark price, reaches it, your position is closed: [[liquidation|liquidation]]. In isolated margin, you lose only that position’s margin. In cross margin, our practice default, you can lose your whole USDT balance.',
       analogy: {
         who: 'tock',
         text: 'Think of it as a rental deposit. When damage nearly uses it up, the landlord keeps it and ends the rental. Where it stops matching: a landlord decides; an exchange follows a price rule.',
@@ -6915,7 +6915,7 @@ const lessonChainReaction: Lesson = {
           { label: 'As a percent', sum: '0.1 × 100 = 10%' },
         ],
         answer:
-          'At 10x, a fall of about **10%** uses up the margin. The real line is a little closer, because the exchange also keeps a small safety margin. On Bitcoin, in isolated margin, it is about 9.7% below the entry. In cross margin the line sits further out.',
+          'At 10x, a fall of about **10%** uses up the margin. The real line is a little closer, because the exchange also keeps a small safety margin. On Bitcoin, in isolated margin, it is about 9.7% below the entry. In cross margin the line sits further out, but more of your money is at risk.',
       },
     },
     {
@@ -13196,7 +13196,7 @@ const lessonThreeCharts: Lesson = {
       title: 'The read, three questions longer',
       art: 'addedThree',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Lesson 32’s five steps stay: the clock, the last swing points, the direction and its line, the price that proves you wrong, a sign first. After step 3, add three questions. Which part is it in (Lesson 42)? Is the latest move a dip or a turn (Lesson 41)? What is my lean (Lesson 43), changing only when swing points do? Step 4’s price is your flip price. A rule can fail, so the plan comes first.',
+      text: 'Lesson 32’s five steps stay: the clock, the last swing points, the direction and its line, the price that proves you wrong, a sign first. After step 3, add three questions. Which part is it in (Lesson 42)? Is the latest move a dip or a turn (Lesson 41)? What is my lean (Lesson 43)? Step 4 now has two prices: the flip price changes your view, and your stop sits a little beyond it.',
     },
     {
       title: 'Case 1: which part?',
@@ -18806,19 +18806,18 @@ const lessonEarlyOrProof: Lesson = {
       title: 'Math: two pieces, one average',
       art: 'splitEntry',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Let’s do the math. You accept losing 120.00 on SunCoin (made up), with one stop price at 96.00. The second price is not known yet, so you size the whole for the highest one you accept: here 104.00. You buy 10 coins at 100.00, then 10 more at 104.00. Does the stop keep the loss to 120.00? Fees are left out.',
+      text: 'Let’s do the math. You accept losing 120.00 on SunCoin (made up), with one stop at 96.00. You buy two equal pieces: the first at 100.00, the second at 104.00 at most. So size for the worst case. How many coins can you buy?',
       math: {
         who: 'tock',
         steps: [
-          { label: 'First piece', sum: '10 × 100.00 = 1,000.00' },
-          { label: 'Second piece', sum: '10 × 104.00 = 1,040.00' },
-          { label: 'Both pieces cost', sum: '1,000.00 + 1,040.00 = 2,040.00' },
-          { label: 'Average cost', sum: '2,040.00 ÷ 20 = 102.00' },
+          { label: 'One coin at each price', sum: '100.00 + 104.00 = 204.00' },
+          { label: 'Cost ÷ coins', sum: '204.00 ÷ 2 = 102.00' },
           { label: 'Loss per coin', sum: '102.00 − 96.00 = 6.00' },
-          { label: 'Whole loss', sum: '6.00 × 20 = 120.00' },
+          { label: 'Coins in all', sum: '120.00 ÷ 6.00 = 20' },
+          { label: 'Each piece', sum: '20 ÷ 2 = 10' },
         ],
         answer:
-          'One average cost of **102.00**, and one stop price at 96.00 puts **120.00** at risk across all 20 coins: exactly the loss accepted, before fees.',
+          'Buy **10 coins**, then **10 more**. Average cost is money paid ÷ coins, so equal pieces sit halfway: 102.00 at most. There the stop loses 20 × 6.00 = **120.00**, before fees. A cheaper second piece loses less.',
       },
     },
     {
@@ -18837,7 +18836,7 @@ const lessonEarlyOrProof: Lesson = {
         options: [],
         correct: 0,
         explain:
-          'The plan comes first. The second price is unknown until the close, so size the whole for the highest price you accept (the last card’s sum, at that price). The first piece goes in with its stop, so it is never unprotected. The second piece waits for the close, the proof. You can only check one Avg cost and both stops after the second buy: Assets shows an Avg cost about 0.1% over what you paid, since the fee comes out of the coins.',
+          'The plan comes first. The second price is unknown until the close, so size the whole for the average you would pay at the highest price you accept (the last card’s sum). The first piece goes in with its stop, so it is never unprotected. The second piece waits for the close, the proof. You can only check one Avg cost and both stops after the second buy: Assets shows an Avg cost about 0.1% over what you paid, since the fee comes out of the coins.',
       },
     },
   ],

@@ -9981,3 +9981,12 @@ only (no card added, removed or moved, so no progress reset): plain words at fir
 liquidation price, break even, bands), steps shown before an order quiz asks for them, and unused
 detail removed. Lesson 59's order quiz no longer puts the stop on the floor or ceiling, and Lesson
 64's order quiz has four steps.
+
+### 2026-12-23 — The learning review's show-stoppers fixed
+
+- **Lesson 3:** "Your call" now asks what could be known on the day, so a true answer about the
+  price is no longer marked wrong.
+- **Lesson 20:** says cross margin, the practice default, can lose the whole USDT balance.
+- **Lesson 44:** the flip price and the stop are two prices; the stop sits a little beyond.
+- **Lesson 62:** the two-piece sum now shows where 20 coins comes from. A changed sum, fact checked.
+- Lesson 59's was fixed with the previous entry. No card added or moved, so no progress reset.
