@@ -36,7 +36,15 @@ export async function recordTime(
     await lockUser(tx, userId);
     const id = { userId_day: { userId, day } };
     const row = await tx.learningTime.findUnique({ where: id });
-    const next = creditSeconds(sent, row?.lastAt ?? null, now);
+    // The cap runs across midnight: a day's first report is measured from the day before's last
+    const previous =
+      row ??
+      (await tx.learningTime.findFirst({
+        where: { userId },
+        orderBy: { day: 'desc' },
+        select: { lastAt: true },
+      }));
+    const next = creditSeconds(sent, previous?.lastAt ?? null, now);
     const todaySeconds = (row?.seconds ?? 0) + next.credit;
     await tx.learningTime.upsert({
       where: id,
