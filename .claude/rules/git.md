@@ -10,6 +10,12 @@ Per `.claude/skills/session-bootstrap`: **never** run `git commit`, `git push`, 
 without the user explicitly asking for that specific action in that moment. A prior approval to
 commit does not carry forward to the next change — confirm each time.
 
+**Exception, the lesson sprint (owner, 2026-12-19, until 31 Dec 2026):** for lesson work the owner has given a
+standing go-ahead to commit, push, open PRs, merge them to `develop` and release `develop` -> `main` every
+2-3 days, on the engineer's own judgment, per `.claude/skills/lesson-authoring` ("Who decides what"). Gates,
+review threads and the e2e release gate still apply in full. Anything outside lesson work still needs the
+explicit word. The owner can withdraw it at any time.
+
 ## Commit messages
 
 - One prefix, colon, one-line subject: `type: subject`.

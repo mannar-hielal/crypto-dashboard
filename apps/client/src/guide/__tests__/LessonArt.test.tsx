@@ -15,6 +15,18 @@ const ARTS: LessonArtId[] = [
   'candleAnatomy',
   'swings',
   'checkCoin',
+  'liquidityParts',
+  'practiceFill',
+  'partFill',
+  'makerTaker',
+  'shortQueue',
+  'limitCap',
+  'tightLoose',
+  'twoQuestions',
+  'practiceSwap',
+  'twoStudies',
+  'spreadCoins',
+  'twoFees',
   'threePaths',
   'buySell',
   'closeToKeep',
@@ -130,7 +142,17 @@ const ARTS: LessonArtId[] = [
   'crowdLast',
   'pumpPlot',
   'fallClimb',
-  'checkTile',
+  'checkTile1',
+  'checkTile2',
+  'checkTile3',
+  'checkTile5',
+  'checkTile6',
+  'chartStudy',
+  'planFour',
+  'rewardRiskZone',
+  'rewardRiskLineUp',
+  'stopUnderClimb',
+  'macdSignal',
   'holdersBar',
   'peekHype',
   'watchlist',
@@ -559,6 +581,17 @@ const ARTS: LessonArtId[] = [
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
 const TELLING: LessonArtId[] = [
+  'liquidityParts',
+  'practiceFill',
+  'partFill',
+  'makerTaker',
+  'shortQueue',
+  'limitCap',
+  'tightLoose',
+  'twoQuestions',
+  'practiceSwap',
+  'twoStudies',
+  'twoFees',
   'staircase',
   'deepThin',
   'threePaths',
@@ -667,7 +700,17 @@ const TELLING: LessonArtId[] = [
   'crowdLast',
   'pumpPlot',
   'fallClimb',
-  'checkTile',
+  'checkTile1',
+  'checkTile2',
+  'checkTile3',
+  'checkTile5',
+  'checkTile6',
+  'chartStudy',
+  'planFour',
+  'rewardRiskZone',
+  'rewardRiskLineUp',
+  'stopUnderClimb',
+  'macdSignal',
   'holdersBar',
   'peekHype',
   'watchlist',
@@ -1386,7 +1429,20 @@ describe('LessonArt', () => {
     expect(words('crowdLast')).toMatch(/early buyers.*the crowd.*arrives last/);
     expect(words('pumpPlot')).toMatch(/quiet buying.*buzz.*group sells.*crash/);
     expect(words('fallClimb')).toMatch(/8\.00.*1\.00.*87\.5%.*700%/);
-    expect(words('checkTile')).toMatch(/six checks, one at a time/);
+    for (const n of [1, 2, 3, 5, 6] as const) {
+      expect(words(`checkTile${n}`)).toMatch(
+        new RegExp(`six checks, one at a time.*now: check ${n}`)
+      );
+    }
+    // The pictures that carry their card's own numbers (2026-12-23)
+    expect(words('rewardRiskZone')).toMatch(/119,500.*116,000.*114,500.*3,500.*1,500.*2\.33 to 1/);
+    expect(words('rewardRiskLineUp')).toMatch(/57\.00.*50\.00.*47\.00.*7\.00.*3\.00.*2\.33 to 1/);
+    expect(words('stopUnderClimb')).toMatch(/60\.00.*50\.00.*40\.00.*39\.00/);
+    expect(words('planFour')).toMatch(/Entry.*Stop.*Target.*Size/);
+    expect(words('chartStudy')).toMatch(/past prices.*what price did/);
+    expect(words('macdSignal')).toMatch(
+      /MACD line.*signal line.*a cross.*bars = MACD line minus signal/
+    );
     expect(words('holdersBar')).toMatch(/30%.*30%.*20%.*3 wallets hold 80%.*the rest/);
     // Lesson 16: the watchlist, the fee that follows the money, the eggs, the plan card
     expect(words('watchlist')).toMatch(/ten.*made-up coins.*one pair of eyes/);
@@ -2776,7 +2832,7 @@ describe('LessonArt', () => {
     );
     expect(chips).toHaveLength(12);
     expect(
-      render(<LessonArt id="loopFour" />).container.querySelectorAll('rect[class*="body"]')
+      render(<LessonArt id="loopFour" />).container.querySelectorAll('rect[class*="plate"]')
     ).toHaveLength(4);
     // 12 + 15 + 10 = 37; 10 + 20 + 8 = 38; 37 ÷ 38 = 0.97; 45 ÷ 50 = 0.90; (30 + 20) ÷ (30 + 2) = 1.56; the bars keep their scale
     expect([12 + 15 + 10, 10 + 20 + 8, Math.round((37 / 38) * 100) / 100]).toEqual([37, 38, 0.97]);

@@ -63,6 +63,13 @@
   stroke-width: 1;
 }
 
+/* A box inside a drawing that holds words: dark, so white and amber text read on it */
+.plate {
+  fill: var(--color-bg-navy); /* bg.navy */
+  stroke: rgba(202, 197, 212, 0.3); /* color.muted at 30 % */
+  stroke-width: 1;
+}
+
 .chipText {
   fill: currentColor;
   font-size: 12px;
@@ -111,6 +118,85 @@
   stroke: currentColor;
   stroke-width: 5;
   stroke-linecap: round;
+}
+
+/* The guide beside the path icon: wave, push the glasses up, wave again, then a short rest */
+.greetWave {
+  animation: greetWave 4.5s ease-in-out infinite;
+}
+
+.greetAdjust {
+  opacity: 0;
+  animation: greetAdjust 4.5s ease-in-out infinite;
+}
+
+.greetGlasses {
+  animation: greetGlasses 4.5s ease-in-out infinite;
+}
+
+@keyframes greetWave {
+  0%,
+  30%,
+  60%,
+  90%,
+  100% {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+  5%,
+  15%,
+  25%,
+  65%,
+  75%,
+  85% {
+    opacity: 1;
+    transform: rotate(22deg);
+  }
+  10%,
+  20%,
+  70%,
+  80% {
+    opacity: 1;
+    transform: rotate(-12deg);
+  }
+  35%,
+  55% {
+    opacity: 0;
+  }
+}
+
+@keyframes greetAdjust {
+  0%,
+  31%,
+  59%,
+  100% {
+    opacity: 0;
+  }
+  35%,
+  55% {
+    opacity: 1;
+  }
+}
+
+@keyframes greetGlasses {
+  0%,
+  40%,
+  55%,
+  100% {
+    transform: translateY(0);
+  }
+  45%,
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .greetWave,
+  .greetAdjust,
+  .greetGlasses {
+    animation: none;
+  }
 }
 
 /* A presenting guide steps into the scene once (none with reduced motion) */

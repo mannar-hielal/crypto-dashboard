@@ -299,7 +299,6 @@ export const badge = {
     bronze: ['#e8a06a', '#8a4b22'],
     silver: ['#eef1f8', '#8a93ad'],
     gold: ['#ffd96b', '#b07a10'],
-    locked: ['#4a4768', '#2e2c4a'],
   },
   faces: ['#7b6cff', '#14b8a6', '#2f9bff', '#f0559f', '#f59e0b'],
   light: '#fff',

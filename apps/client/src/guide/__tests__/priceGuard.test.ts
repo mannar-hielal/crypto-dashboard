@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { guardMessage, limitBuyGuard, parseTyped, usdt100Guard } from '../priceGuard';
+import { exitGuard, guardMessage, limitBuyGuard, parseTyped, usdt100Guard } from '../priceGuard';
 
 const last = 63_100;
 
@@ -60,5 +60,25 @@ describe('usdt100Guard() and parseTyped()', () => {
     expect(guardMessage('not-below')).toMatch(/not under the market price/);
     expect(guardMessage('too-far')).toMatch(/Too far below/);
     expect(guardMessage(null)).toBeNull();
+  });
+});
+
+describe('exitGuard()', () => {
+  it('should take a stop 1% to 10% under the price, and suggest 3%', () => {
+    const at = (value: string) => exitGuard({ side: 'stop', value, last: 100, tick: 0.1 });
+    expect(at('').reason).toBe('empty');
+    expect(at('101').reason).toBe('stop-not-below');
+    expect(at('99.5').reason).toBe('exit-too-close');
+    expect(at('80').reason).toBe('exit-too-far');
+    expect([at('99').ok, at('90').ok, at('97').suggest]).toEqual([true, true, '97']);
+  });
+
+  it('should take a take-profit 1% to 10% over the price', () => {
+    const at = (value: string) => exitGuard({ side: 'target', value, last: 100, tick: 0.1 });
+    expect(at('99').reason).toBe('target-not-above');
+    expect(at('100.5').reason).toBe('exit-too-close');
+    expect(at('111').reason).toBe('exit-too-far');
+    expect([at('103').ok, at('103').suggest]).toEqual([true, '103']);
+    expect(guardMessage('target-not-above')).toMatch(/over the price/);
   });
 });

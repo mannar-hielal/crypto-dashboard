@@ -4,6 +4,7 @@
  * them as `dismissed` / `completed`); a reload simply closes a checkpoint.
  */
 
+import { useRewardStore } from './rewardStore';
 import { create } from 'zustand';
 import type { PathTourId } from '@/guide/tours';
 import { checkpointScore, getCheckpoint, type CheckpointId } from './checkpoints';
@@ -57,7 +58,10 @@ export const usePathStore = create<PathStoreState>()((set, get) => ({
 
   skipTour: (id) => set((s) => ({ skippedTours: { ...s.skippedTours, [id]: true } })),
 
-  startCheckpoint: (id) => set({ checkpointId: id, question: 0, answers: [], justEarned: null }),
+  startCheckpoint: (id) => {
+    useRewardStore.getState().clear(id);
+    set({ checkpointId: id, question: 0, answers: [], justEarned: null });
+  },
 
   answer: (option) => {
     const { checkpointId, question, answers } = get();

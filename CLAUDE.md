@@ -23,7 +23,8 @@ that enforces these conventions; `api-best-practices`; `figma-theme-source` — 
 source, the
 ["Exgen – Crypto Exchange Dashboard Template"](https://www.figma.com/design/XnbW6uGFwCVYzz3MGGCjFM/Exgen-–-Crypto-Exchange-Dashboard-Template-–-Fintech---AI)
 Figma file; `lightweight-charts-patterns`; `drawing-tools`; `paper-trading-logic`; `add-page` — the
-checklist for adding, renaming or removing a page/route; `lesson-authoring`). Claude Code loads
+checklist for adding, renaming or removing a page/route; `lesson-authoring`; `lesson-review` — the
+audit of a written lesson). Claude Code loads
 every skill in `.claude/skills/` automatically; each is also invocable as `/<name>`.
 
 ## Quick commands

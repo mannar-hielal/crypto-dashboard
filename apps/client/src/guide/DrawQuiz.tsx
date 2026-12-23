@@ -88,6 +88,14 @@ function targetOf(
   return { buy, sell, path, spacing: Math.abs(next.x - first.x), height };
 }
 
+/** "16 Apr", for a marked day */
+const shortDay = (date: string) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
+
 const toPoints = (pts: Pt[]) => pts.map((p) => `${p.x},${p.y}`).join(' ');
 
 export function DrawQuiz({
@@ -308,6 +316,37 @@ export function DrawQuiz({
           {...guide('lesson.draw-area')}
         >
           <svg className={styles.svg} aria-hidden="true" focusable="false">
+            {/* The two days the line runs between, marked (not their prices: finding those is the task) */}
+            {target &&
+              !showModel &&
+              [
+                [draw.buy.date, target.buy.x],
+                [draw.sell.date, target.sell.x],
+              ].map(([date, x]) => (
+                <g key={date} data-draw-day={date}>
+                  <line
+                    x1={x}
+                    x2={x}
+                    y1={18}
+                    y2={height}
+                    stroke={color.muted}
+                    strokeDasharray="3 5"
+                  />
+                  <text
+                    x={x}
+                    y={13}
+                    textAnchor="middle"
+                    fill={color.white}
+                    stroke={bg.page}
+                    strokeWidth={3}
+                    paintOrder="stroke"
+                    fontFamily={font.sans}
+                    fontSize={12}
+                  >
+                    {shortDay(String(date))}
+                  </text>
+                </g>
+              ))}
             {keyboardPhase && markerX !== null && (
               <line
                 x1={markerX}

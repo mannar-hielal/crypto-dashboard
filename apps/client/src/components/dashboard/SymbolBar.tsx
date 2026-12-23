@@ -265,6 +265,7 @@ export function SymbolBar({
     >
       {/* ── Toolbar toggle (mobile) ──────────────────────────────────────── */}
       <button
+        {...guide('toolbar.toggle')}
         onClick={onToggleLeftToolbar}
         title={leftToolbarOpen ? 'Hide toolbar' : 'Show toolbar'}
         className="shrink-0 transition-colors hover:text-white lg:hidden"

@@ -42,6 +42,7 @@ export const GUIDE_ANCHORS = [
   // Profile, leaderboard and the daily review
   'profile.page',
   'profile.back',
+  'profile.avatar-edit',
   'profile.avatar-option',
   'profile.goal',
   'profile.review',
@@ -121,6 +122,10 @@ export const GUIDE_ANCHORS = [
   'chart.amend.cancel',
   // toolbar (drawing tools, left of the chart; key = the tool group id)
   'toolbar.tool',
+  // the small arrow that opens a group's menu (key = the group id), and the phone's button that shows
+  // the toolbar
+  'toolbar.menu',
+  'toolbar.toggle',
   // a tool in a group's menu (key = the tool id, e.g. horizontal-line, eraser)
   'toolbar.subtool',
   // the selected drawing's floating toolbar, its right-click menu and its settings dialog
@@ -382,6 +387,7 @@ export const GUIDE_ANCHORS = [
   'lesson.photo',
   'lesson.meet',
   'lesson.option',
+  'lesson.guess',
   // Choose buy or sell: the Buy or Sell button (variant `buy` / `sell`)
   'lesson.side',
   // Drag and drop: a numbered slot (variant: its index), a step to place (variant: its index)

@@ -534,6 +534,175 @@ function Swings() {
 }
 
 /** "Check before you trust": a made-up coin under the magnifier, three checks beside it */
+/** The two ways to study a coin: its price chart, or the project behind it */
+function TwoStudies() {
+  return (
+    <>
+      <rect x="94" y="28" width="104" height="104" rx="8" className={styles.panel} />
+      <ChartLine weight={DUO} x={124} y={40} size={44} className={styles.amber} />
+      <Say x={146} y={104}>
+        the chart
+      </Say>
+      <Say x={146} y={120} tone="muted">
+        technical
+      </Say>
+      <rect x="208" y="28" width="104" height="104" rx="8" className={styles.panel} />
+      <MagnifyingGlass weight={DUO} x={238} y={40} size={44} className={styles.white} />
+      <Say x={260} y={104}>
+        the project
+      </Say>
+      <Say x={260} y={120} tone="muted">
+        fundamental
+      </Say>
+    </>
+  );
+}
+
+/** Money spread over several coins, which can still fall together */
+function SpreadCoins() {
+  return (
+    <>
+      {(['BTC', 'ETH', 'SOL'] as const).map((t, i) => (
+        <CoinLogo key={t} symbol={t} x={112 + i * 68} y={40} size={44} />
+      ))}
+      <Say x={202} y={114}>
+        spread across coins
+      </Say>
+      <Say x={202} y={134} tone="amber">
+        helps, but is no shield
+      </Say>
+    </>
+  );
+}
+
+/** The trading fee of an order, and the network fee of a send */
+function TwoFees() {
+  return (
+    <>
+      <rect x="94" y="28" width="104" height="104" rx="8" className={styles.panel} />
+      <Receipt weight={DUO} x={124} y={40} size={44} className={styles.white} />
+      <Say x={146} y={104}>
+        trading fee
+      </Say>
+      <Say x={146} y={120} tone="muted">
+        for an order
+      </Say>
+      <rect x="208" y="28" width="104" height="104" rx="8" className={styles.panel} />
+      <Coins weight={DUO} x={238} y={40} size={44} className={styles.amber} />
+      <Say x={260} y={104}>
+        network fee
+      </Say>
+      <Say x={260} y={120} tone="muted">
+        for a send
+      </Say>
+    </>
+  );
+}
+
+/** A card's point as a short stack of named boxes (owner 2026-12-23: a text card gets a picture) */
+function Rows({
+  rows,
+}: {
+  rows: readonly (readonly [string, string, ('up' | 'down' | 'amber')?])[];
+}) {
+  const top = rows.length === 2 ? 26 : 6;
+  return (
+    <>
+      {rows.map(([head, note, tone], i) => (
+        <g key={head}>
+          <rect x="96" y={top + i * 52} width="218" height="44" rx="8" className={styles.plate} />
+          <Say x={108} y={top + 18 + i * 52} anchor="start" tone={tone ?? 'white'}>
+            {head}
+          </Say>
+          <Say x={108} y={top + 35 + i * 52} anchor="start" tone="muted">
+            {note}
+          </Say>
+        </g>
+      ))}
+    </>
+  );
+}
+
+const LiquidityParts = () => (
+  <Rows
+    rows={[
+      ['Depth', 'many coins waiting'],
+      ['Tight spread', '14.98 ↔ 15.00'],
+      ['Steady trading', 'deals all day'],
+    ]}
+  />
+);
+const PracticeFill = () => (
+  <Rows
+    rows={[
+      ['Buy', 'fills at the best ask', 'up'],
+      ['Sell', 'fills at the best bid', 'down'],
+      ['Any size', 'the price stays put here'],
+    ]}
+  />
+);
+const PartFill = () => (
+  <Rows
+    rows={[
+      ['You want 10 LINK', 'limit buy at 15.00'],
+      ['4 filled now', 'all that was on offer', 'up'],
+      ['6 still waiting', 'as a buy order', 'amber'],
+    ]}
+  />
+);
+const MakerTaker = () => (
+  <Rows
+    rows={[
+      ['Maker', 'your order waits'],
+      ['Taker', 'you trade at once'],
+      ['Practice fee', '0.1% for both', 'amber'],
+    ]}
+  />
+);
+const ShortQueue = () => (
+  <Rows
+    rows={[
+      ['4 LINK at 15.00', 'the best price, used up', 'up'],
+      ['The next level', 'costs more', 'amber'],
+      ['That gap', 'is called slippage'],
+    ]}
+  />
+);
+const LimitCap = () => (
+  <Rows
+    rows={[
+      ['4 LINK at 15.00', 'filled ✓', 'up'],
+      ['6 LINK at 15.02', 'filled ✓', 'up'],
+      ['2 LINK at 15.05', 'over your limit ✕', 'down'],
+    ]}
+  />
+);
+const TightLoose = () => (
+  <Rows
+    rows={[
+      ['Too tight', 'refused again and again', 'amber'],
+      ['Too loose', 'almost any price goes', 'down'],
+    ]}
+  />
+);
+const TwoQuestions = () => (
+  <Rows
+    rows={[
+      ['How deep is the pool?', 'small pool, it moves a lot'],
+      ['How fast is the market?', 'fast, prices jump'],
+    ]}
+  />
+);
+const PracticeSwap = () => (
+  <Rows
+    rows={[
+      ['Market order', 'only time moves the price'],
+      ['Quote', 'up to 10 seconds old'],
+      ['Swap floor', '0.5% under the quote', 'amber'],
+    ]}
+  />
+);
+
 function CheckCoin() {
   const rows = ['Who runs it?', 'Can you sell it?', 'What is promised?'];
   return (
@@ -1894,9 +2063,9 @@ function WaitingLine() {
     <>
       {line.map(({ x, label }) => (
         <g key={x}>
-          <rect x={x} y={52} width="38" height="34" rx="5" className={styles.panel} />
+          <rect x={x} y={52} width="38" height="44" rx="5" className={styles.panel} />
           <Package weight={DUO} x={x + 7} y={54} size={24} className={styles.white} />
-          <text x={x + 19} y={82} textAnchor="middle" className={`${styles.small} ${styles.amber}`}>
+          <text x={x + 19} y={91} textAnchor="middle" className={`${styles.small} ${styles.amber}`}>
             {label}
           </text>
         </g>
@@ -1961,10 +2130,10 @@ function FeeSpike() {
       <text x="130" y="132" textAnchor="middle" className={`${styles.small} ${styles.white}`}>
         early April ≈ $4
       </text>
-      <text x="268" y="84" textAnchor="middle" className={`${styles.small} ${styles.white}`}>
+      <text x="274" y="104" textAnchor="middle" className={`${styles.small} ${styles.white}`}>
         21 Apr ≈ $35
       </text>
-      <text x="238" y="150" textAnchor="middle" className={`${styles.small} ${styles.muted}`}>
+      <text x="190" y="150" textAnchor="middle" className={`${styles.small} ${styles.muted}`}>
         drawn from reported averages, not to scale
       </text>
     </>
@@ -1999,15 +2168,18 @@ function ChainsCompare() {
 function SimpleComplex() {
   return (
     <>
-      <rect x="94" y="28" width="92" height="86" rx="8" className={styles.panel} />
+      <rect x="94" y="28" width="96" height="100" rx="8" className={styles.panel} />
       <Package weight={DUO} x={118} y={38} size={44} className={styles.white} />
       <text x="140" y="94" textAnchor="middle" className={`${styles.chipText} ${styles.white}`}>
         a plain send
       </text>
       <text x="140" y="108" textAnchor="middle" className={`${styles.small} ${styles.up}`}>
-        less work, lower fee
+        less work,
       </text>
-      <rect x="198" y="28" width="116" height="86" rx="8" className={styles.panel} />
+      <text x="140" y="121" textAnchor="middle" className={`${styles.small} ${styles.up}`}>
+        lower fee
+      </text>
+      <rect x="198" y="28" width="116" height="100" rx="8" className={styles.panel} />
       <Swap weight={DUO} x={206} y={40} size={32} className={styles.white} />
       <Gear weight={DUO} x={242} y={40} size={32} className={styles.white} />
       <Package weight={DUO} x={278} y={40} size={32} className={styles.white} />
@@ -2015,7 +2187,10 @@ function SimpleComplex() {
         a swap
       </text>
       <text x="256" y="108" textAnchor="middle" className={`${styles.small} ${styles.amber}`}>
-        more work, higher fee
+        more work,
+      </text>
+      <text x="256" y="121" textAnchor="middle" className={`${styles.small} ${styles.amber}`}>
+        higher fee
       </text>
     </>
   );
@@ -3909,7 +4084,7 @@ function HypeSurge() {
       <Say x={104} y={142} tone="white">
         1.00
       </Say>
-      <Say x={262} y={22} tone="white">
+      <Say x={292} y={50} tone="white">
         10.00
       </Say>
       <Say x={176} y={150} tone="amber">
@@ -4014,8 +4189,8 @@ function FallClimb() {
   );
 }
 
-/** One of the six checks, drawn as six numbered tiles: ask them one at a time */
-function CheckTile() {
+/** The six checks as tiles, with the one this card asks lit */
+function CheckTile({ lit }: { lit: number }) {
   const tiles = [1, 2, 3, 4, 5, 6];
   return (
     <>
@@ -4024,10 +4199,17 @@ function CheckTile() {
         const y = 22 + Math.floor(i / 3) * 52;
         return (
           <g key={n}>
-            <rect x={x} y={y} width="66" height="44" rx="10" className={styles.panel} />
+            <rect
+              x={x}
+              y={y}
+              width="66"
+              height="44"
+              rx="10"
+              className={n === lit ? styles.amberFill : styles.panel}
+            />
             <circle cx={x + 33} cy={y + 22} r="12" className={styles.badge} />
             <text x={x + 33} y={y + 26} textAnchor="middle" className={styles.badgeText}>
-              {i + 1}
+              {n}
             </text>
           </g>
         );
@@ -4035,9 +4217,18 @@ function CheckTile() {
       <Say x={202} y={140} tone="amber">
         six checks, one at a time
       </Say>
+      <Say x={202} y={154} tone="muted">
+        {`now: check ${lit}`}
+      </Say>
     </>
   );
 }
+
+const CheckTile1 = () => <CheckTile lit={1} />;
+const CheckTile2 = () => <CheckTile lit={2} />;
+const CheckTile3 = () => <CheckTile lit={3} />;
+const CheckTile5 = () => <CheckTile lit={5} />;
+const CheckTile6 = () => <CheckTile lit={6} />;
 
 /** Three wallets that hold 80% of the coins: if one sells, the price can crash */
 function HoldersBar() {
@@ -4398,9 +4589,9 @@ function TwoCharts() {
 function FakeHeadline() {
   return (
     <>
-      <rect x="92" y="24" width="208" height="92" rx="10" className={styles.panel} />
+      <rect x="92" y="24" width="222" height="92" rx="10" className={styles.panel} />
       <User weight={DUO} x={102} y={32} size={26} className={styles.white} />
-      <Say x={186} y={46} tone="muted">
+      <Say x={132} y={49} tone="muted" anchor="start">
         a post from an “official” account
       </Say>
       <g className={styles.muted}>
@@ -5231,7 +5422,21 @@ function SizeFromRisk() {
 }
 
 /** Reward against risk: 8.00 up to the target against 4.00 down to the stop */
-function RewardRisk() {
+function RewardRiskLines({
+  target,
+  entry,
+  stop,
+  gain,
+  loss,
+  ratio,
+}: {
+  target: string;
+  entry: string;
+  stop: string;
+  gain: string;
+  loss: string;
+  ratio: string;
+}) {
   return (
     <>
       <g className={styles.amber}>
@@ -5242,13 +5447,13 @@ function RewardRisk() {
         <line x1="96" x2="240" y1="80" y2="80" className={styles.priceLine} />
       </g>
       <Say x={148} y={24} tone="amber">
-        target 88.00
+        {`target ${target}`}
       </Say>
       <Say x={148} y={72} tone="white">
-        entry 80.00
+        {`entry ${entry}`}
       </Say>
       <Say x={148} y={120} tone="amber">
-        stop 76.00
+        {`stop ${stop}`}
       </Say>
       <PathArrow
         points={[
@@ -5258,7 +5463,7 @@ function RewardRisk() {
         className={styles.up}
       />
       <Say x={290} y={54} tone="up">
-        8.00
+        {gain}
       </Say>
       <PathArrow
         points={[
@@ -5268,17 +5473,48 @@ function RewardRisk() {
         className={styles.down}
       />
       <Say x={290} y={96} tone="down">
-        4.00
+        {loss}
       </Say>
       <Say x={202} y={140} tone="muted">
         gain hoped for vs loss accepted
       </Say>
       <Say x={202} y={156} tone="amber">
-        2 to 1
+        {ratio}
       </Say>
     </>
   );
 }
+
+const RewardRisk = () => (
+  <RewardRiskLines
+    target="88.00"
+    entry="80.00"
+    stop="76.00"
+    gain="8.00"
+    loss="4.00"
+    ratio="2 to 1"
+  />
+);
+const RewardRiskZone = () => (
+  <RewardRiskLines
+    target="119,500"
+    entry="116,000"
+    stop="114,500"
+    gain="3,500"
+    loss="1,500"
+    ratio="about 2.33 to 1"
+  />
+);
+const RewardRiskLineUp = () => (
+  <RewardRiskLines
+    target="57.00"
+    entry="50.00"
+    stop="47.00"
+    gain="7.00"
+    loss="3.00"
+    ratio="about 2.33 to 1"
+  />
+);
 
 /** One parcel, two doors: a take-profit and a stop-loss on the same coins; one cancels the other */
 function ExitPair() {
@@ -6368,29 +6604,87 @@ function KnownNews() {
   );
 }
 
-/** Three people feeling the same thing, each with a similar curve: fall, pause, bounce */
+/** Past candles under the glass: studying a chart is looking at what price did */
+function ChartStudy() {
+  const bars = fromCloses([40, 42, 41, 43.5, 42.5, 45, 44, 46.5, 45.5, 43.5, 44.5, 42.5, 43]);
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="122" rx="10" className={styles.panel} />
+      <Candles bars={bars} x={104} y={22} width={196} height={90} />
+      <MagnifyingGlass weight={DUO} x={220} y={46} size={60} className={styles.amber} />
+      <Say x={204} y={144} tone="white">
+        past prices, in order
+      </Say>
+      <Say x={204} y={157} tone="amber">
+        what price did, not what it will do
+      </Say>
+    </>
+  );
+}
+
+/** A plan's four decisions, made before the click; the chart helps most with the stop */
+function PlanFour() {
+  const boxes = [
+    { a: 'Entry', b: 'buy at' },
+    { a: 'Stop', b: 'wrong at' },
+    { a: 'Target', b: 'sell at' },
+    { a: 'Size', b: 'how much' },
+  ];
+  return (
+    <>
+      <Say x={204} y={18} tone="muted">
+        a plan, before the click
+      </Say>
+      {boxes.map((box, i) => {
+        const x = 96 + i * 55;
+        const lit = box.a === 'Stop';
+        return (
+          <g key={box.a}>
+            <rect x={x} y="32" width="51" height="56" rx="6" className={styles.panel} />
+            <Say x={x + 25.5} y={56} tone={lit ? 'amber' : 'white'}>
+              {box.a}
+            </Say>
+            <Say x={x + 25.5} y={75} tone={lit ? 'amber' : 'muted'}>
+              {box.b}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={118} tone="amber">
+        a chart helps most with the stop
+      </Say>
+      <Say x={204} y={140} tone="white">
+        the choice is still yours
+      </Say>
+    </>
+  );
+}
+
+/** Three people feeling the same thing, and one made-up shape (fall, pause, bounce) that can end either way */
 function CrowdSame() {
   return (
     <>
-      {[130, 210, 290].map((x) => (
-        <g key={x}>
-          <g className={styles.amber}>
-            <path
-              d={`M${x - 28} 36 L${x - 10} 66 L${x + 4} 62 L${x + 28} 44`}
-              className={styles.stroke}
-            />
-          </g>
-          <User weight={DUO} x={x - 14} y={80} size={28} className={styles.white} />
-        </g>
-      ))}
-      <Say x={210} y={20} tone="muted">
+      <Say x={204} y={16} tone="muted">
         one feeling, three people
       </Say>
-      <Say x={210} y={130} tone="white">
+      <g className={styles.amber}>
+        <path d="M102 28 L140 74 L152 66 L164 72 L178 56" className={styles.stroke} />
+      </g>
+      <g className={styles.white}>
+        <path d="M178 56 L228 32" className={`${styles.stroke} ${styles.dashed}`} />
+        <path d="M178 56 L228 80" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={272} y={60} tone="white">
+        either way
+      </Say>
+      {[130, 204, 278].map((x) => (
+        <User key={x} weight={DUO} x={x - 13} y={88} size={26} className={styles.white} />
+      ))}
+      <Say x={204} y={132} tone="white">
         similar feelings, similar shapes
       </Say>
-      <Say x={210} y={148} tone="amber">
-        a tendency, not a rule
+      <Say x={204} y={147} tone="amber">
+        made up: a tendency, not a rule
       </Say>
     </>
   );
@@ -6910,6 +7204,32 @@ function StopFromLow() {
         room
       </Say>
       <Say x={204} y={152} tone="amber">
+        the stop sits just under the low
+      </Say>
+    </>
+  );
+}
+
+/** Lesson 52's sum: bought at the 50% line of a 40.00 to 60.00 climb, the stop just under the swing low */
+function StopUnderClimb() {
+  const lines: [number, string, 'muted' | 'white' | 'amber', string][] = [
+    [30, 'old high 60.00', 'muted', `${styles.muted} ${styles.dashed}`],
+    [62, 'bought 50.00', 'white', styles.white],
+    [100, 'swing low 40.00', 'muted', `${styles.muted} ${styles.dashed}`],
+    [118, 'stop 39.00', 'amber', styles.amber],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      {lines.map(([y, name, tone, line]) => (
+        <g key={name}>
+          <line x1="110" x2="300" y1={y} y2={y} className={`${styles.stroke} ${line}`} />
+          <Say x={112} y={name.startsWith('stop') ? y + 15 : y - 6} tone={tone} anchor="start">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={153} tone="amber">
         the stop sits just under the low
       </Say>
     </>
@@ -11793,6 +12113,67 @@ function MacdParts() {
   );
 }
 
+/** Made up: the MACD line and its slower signal line cross once, and under them the bars (one minus the other) flip sides of zero */
+function MacdSignal() {
+  const macd = [58, 60, 58, 52, 44, 36, 30, 27, 28];
+  const signal = [50, 53, 55, 54, 50, 44, 38, 34, 32];
+  const zero = 116;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <path
+        d={polyline(macd, 108, 292)}
+        className={`${styles.stroke} ${styles.amber}`}
+        fill="none"
+        strokeWidth="2.5"
+      />
+      <path
+        d={polyline(signal, 108, 292)}
+        className={`${styles.stroke} ${styles.white}`}
+        fill="none"
+        strokeWidth="2.5"
+      />
+      <circle cx="167" cy="55" r="7" className={`${styles.stroke} ${styles.muted}`} fill="none" />
+      <Say x={110} y={23} tone="amber" anchor="start">
+        MACD line
+      </Say>
+      <Say x={110} y={76} tone="white" anchor="start">
+        signal line
+      </Say>
+      <Say x={184} y={66} tone="muted" anchor="start">
+        a cross
+      </Say>
+      {macd.map((m, i) => {
+        const gap = (signal[i] - m) * 2.2;
+        return (
+          <rect
+            key={i}
+            x={103 + i * 23}
+            y={gap > 0 ? zero - gap : zero}
+            width="10"
+            height={Math.abs(gap)}
+            className={`${styles.body} ${gap > 0 ? styles.amber : styles.muted}`}
+          />
+        );
+      })}
+      <line
+        x1="102"
+        x2="300"
+        y1={zero}
+        y2={zero}
+        className={`${styles.stroke} ${styles.muted}`}
+        strokeWidth="1"
+      />
+      <Say x={307} y={zero + 4} tone="muted">
+        0
+      </Say>
+      <Say x={204} y={149} tone="white">
+        bars = MACD line minus signal
+      </Say>
+    </>
+  );
+}
+
 /** A sprinter ahead of a jogger on one oval track, a bracket between them tagged "the gap" */
 function TwoRunners() {
   return (
@@ -12319,49 +12700,62 @@ function CountBarsSqueeze() {
   );
 }
 
-/** Our count after the first close beyond a band that followed a squeeze, against any first close beyond a band */
+/** A made-up poke and close above a band, then the three-coin count of what followed first closes beyond one */
 function CountBarsPoke() {
-  const base = 88;
-  const k = 0.6;
-  const groups: [number, string, string, number, string][] = [
-    [128, 'back inside', 'next close', 36, styles.amber],
-    [204, 'further on', 'in 10 days', 66.7, styles.amber],
-    [280, 'any first', 'beyond band', 50.2, styles.muted],
+  const rows: [number, string, number, string][] = [
+    [89, 'back inside, next close', 36, styles.amber],
+    [104, 'further on, in 10 days', 66.7, styles.amber],
+    [119, 'any first, in 10 days', 50.2, styles.muted],
   ];
   return (
     <>
-      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
-      <Say x={204} y={22} tone="muted">
-        first close beyond a band
+      <rect x="92" y="6" width="224" height="152" rx="10" className={styles.panel} />
+      <line
+        x1="102"
+        x2="306"
+        y1="28"
+        y2="28"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      <Say x={104} y={23} tone="muted" anchor="start">
+        band
       </Say>
-      {groups.map(([cx, line1, line2, v, tone]) => (
-        <g key={line1}>
+      <Ohlc c={{ open: 23, close: 29, high: 41, low: 20 }} cx={162} w={14} sy={(v) => 60 - v} />
+      <Ohlc c={{ open: 24, close: 40, high: 43, low: 21 }} cx={262} w={14} sy={(v) => 60 - v} />
+      <Say x={162} y={50} tone="white">
+        a poke
+      </Say>
+      <Say x={262} y={50} tone="white">
+        a close beyond
+      </Say>
+      <Say x={204} y={72} tone="muted">
+        first close beyond a band, %
+      </Say>
+      {rows.map(([y, name, v, tone]) => (
+        <g key={name}>
           <rect
-            x={cx - 18}
-            y={base - v * k}
-            width="36"
-            height={v * k}
+            x="232"
+            y={y - 8}
+            width={v * 0.8}
+            height="9"
             rx="2"
             className={`${styles.body} ${tone}`}
           />
-          <Say x={cx} y={base - v * k - 4} tone="white">
+          <Say x={236 + v * 0.8} y={y} tone="white" anchor="start">
             {String(v)}
           </Say>
-          <Say x={cx} y={base + 13} tone="muted">
-            {line1}
-          </Say>
-          <Say x={cx} y={base + 25} tone="muted">
-            {line2}
+          <Say x={100} y={y} tone="muted" anchor="start">
+            {name}
           </Say>
         </g>
       ))}
-      <Say x={204} y={126} tone="amber">
+      <Say x={204} y={132} tone="amber">
         amber: after a squeeze (45)
       </Say>
-      <Say x={204} y={138} tone="muted">
+      <Say x={204} y={143} tone="muted">
         grey: any first close beyond a band (253)
       </Say>
-      <Say x={204} y={150} tone="muted">
+      <Say x={204} y={154} tone="muted">
         a small lean, not a rule
       </Say>
     </>
@@ -14851,7 +15245,7 @@ function PriceTags() {
 function ThreeCounts() {
   const bars: [number, string, string][] = [
     [216, 'max supply', 'the most that can ever exist'],
-    [173, 'total supply', 'made so far'],
+    [173, 'total supply', 'made so far − destroyed'],
     [130, 'circulating supply', 'out now'],
   ];
   return (
@@ -16375,26 +16769,12 @@ function OwnRatio() {
       <Say x={206} y={20} tone="muted">
         Made up
       </Say>
-      <rect
-        x="156"
-        y="34"
-        width="100"
-        height="24"
-        rx="12"
-        className={`${styles.body} ${styles.muted}`}
-      />
+      <rect x="156" y="34" width="100" height="24" rx="12" className={styles.plate} />
       <Say x={206} y={50} tone="white">
         Sold 45.00
       </Say>
       <line x1="146" x2="266" y1="72" y2="72" className={`${styles.stroke} ${styles.muted}`} />
-      <rect
-        x="156"
-        y="86"
-        width="100"
-        height="24"
-        rx="12"
-        className={`${styles.body} ${styles.muted}`}
-      />
+      <rect x="156" y="86" width="100" height="24" rx="12" className={styles.plate} />
       <Say x={206} y={102} tone="white">
         Paid 50.00
       </Say>
@@ -16564,10 +16944,10 @@ function TvlBars() {
 // (21.00, 14.50, 18.00, 12.00, 25.50, 16.00, 19.50, 13.00, 20.50). Green and red mark only a win and a loss, with words beside them.
 
 const PeekWhyJournal = peek([
-  { Icon: Notebook, line1: 'A record', line2: 'beats memory' },
-  { Icon: Receipt, line1: 'What the app', line2: 'already holds' },
-  { Icon: ArrowsClockwise, line1: 'Read it back,', line2: 'change one' },
-  { Icon: ChartPieSlice, line1: 'Twelve is', line2: 'a small sample' },
+  { Icon: Notebook, line1: 'Record or', line2: 'memory' },
+  { Icon: Receipt, line1: 'What you', line2: 'have' },
+  { Icon: ArrowsClockwise, line1: 'Change', line2: 'one thing' },
+  { Icon: ChartPieSlice, line1: 'Small', line2: 'sample' },
 ]);
 
 /** Twelve results as chips: wins above a line (the tall one is +96.00), losses below it, drawn to one scale */
@@ -16619,28 +16999,14 @@ function MemoryScale() {
       <line x1="206" x2="206" y1="38" y2="116" className={`${styles.stroke} ${styles.muted}`} />
       <line x1="170" x2="242" y1="116" y2="116" className={`${styles.stroke} ${styles.muted}`} />
       <line x1="136" x2="276" y1="52" y2="64" className={`${styles.stroke} ${styles.amber}`} />
-      <rect
-        x="116"
-        y="56"
-        width="76"
-        height="30"
-        rx="8"
-        className={`${styles.body} ${styles.muted}`}
-      />
+      <rect x="116" y="56" width="76" height="30" rx="8" className={styles.plate} />
       <Say x={154} y={70} tone="white">
         feeling
       </Say>
       <Say x={154} y={82} tone="white">
         “I’m up”
       </Say>
-      <rect
-        x="226"
-        y="68"
-        width="76"
-        height="30"
-        rx="8"
-        className={`${styles.body} ${styles.muted}`}
-      />
+      <rect x="226" y="68" width="76" height="30" rx="8" className={styles.plate} />
       <Say x={264} y={82} tone="white">
         list
       </Say>
@@ -16699,14 +17065,7 @@ function JournalMap() {
       <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
       {rows.map(([name, holds], i) => (
         <g key={name}>
-          <rect
-            x="108"
-            y={16 + i * 46}
-            width="196"
-            height="38"
-            rx="8"
-            className={`${styles.body} ${styles.muted}`}
-          />
+          <rect x="108" y={16 + i * 46} width="196" height="38" rx="8" className={styles.plate} />
           <Say x={118} y={32 + i * 46} tone="amber" anchor="start">
             {name}
           </Say>
@@ -16732,14 +17091,7 @@ function LoopFour() {
       <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
       {nodes.map(([cx, cy, label]) => (
         <g key={label}>
-          <rect
-            x={cx - 46}
-            y={cy - 14}
-            width="92"
-            height="28"
-            rx="14"
-            className={`${styles.body} ${styles.muted}`}
-          />
+          <rect x={cx - 46} y={cy - 14} width="92" height="28" rx="14" className={styles.plate} />
           <Say x={cx} y={cy + 4} tone="white">
             {label}
           </Say>
@@ -16810,25 +17162,11 @@ function EntryCard() {
   return (
     <>
       <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
-      <rect
-        x="104"
-        y="12"
-        width="204"
-        height="24"
-        rx="6"
-        className={`${styles.body} ${styles.muted}`}
-      />
+      <rect x="104" y="12" width="204" height="24" rx="6" className={styles.plate} />
       <Say x={112} y={28} anchor="start">
         A · Bought SunCoin, lost 15.61.
       </Say>
-      <rect
-        x="104"
-        y="42"
-        width="204"
-        height="108"
-        rx="6"
-        className={`${styles.body} ${styles.muted}`}
-      />
+      <rect x="104" y="42" width="204" height="108" rx="6" className={styles.plate} />
       {rows.map((row, i) => (
         <Say key={row} x={112} y={56 + i * 13} anchor="start" tone={i === 0 ? 'amber' : 'white'}>
           {row}
@@ -16854,14 +17192,7 @@ function AppVsYou() {
       <line x1="206" x2="206" y1="36" y2="144" className={`${styles.stroke} ${styles.muted}`} />
       {app.map((t, i) => (
         <g key={t}>
-          <rect
-            x="106"
-            y={40 + i * 36}
-            width="96"
-            height="28"
-            rx="8"
-            className={`${styles.body} ${styles.muted}`}
-          />
+          <rect x="106" y={40 + i * 36} width="96" height="28" rx="8" className={styles.plate} />
           <Say x={154} y={58 + i * 36}>
             {t}
           </Say>
@@ -16869,14 +17200,7 @@ function AppVsYou() {
       ))}
       {you.map((t, i) => (
         <g key={t}>
-          <rect
-            x="212"
-            y={40 + i * 36}
-            width="96"
-            height="28"
-            rx="8"
-            className={`${styles.body} ${styles.muted}`}
-          />
+          <rect x="212" y={40 + i * 36} width="96" height="28" rx="8" className={styles.plate} />
           <Say x={260} y={58 + i * 36}>
             {t}
           </Say>
@@ -16903,14 +17227,7 @@ function PlanCheck() {
       </Say>
       {rows.map(([label, yes], i) => (
         <g key={label}>
-          <rect
-            x="112"
-            y={32 + i * 24}
-            width="188"
-            height="20"
-            rx="6"
-            className={`${styles.body} ${styles.muted}`}
-          />
+          <rect x="112" y={32 + i * 24} width="188" height="20" rx="6" className={styles.plate} />
           <Say x={122} y={46 + i * 24} anchor="start">
             {label}
           </Say>
@@ -16936,14 +17253,7 @@ function TagStrip() {
       <Say x={206} y={24} tone="muted">
         one line, made up
       </Say>
-      <rect
-        x="106"
-        y="40"
-        width="200"
-        height="28"
-        rx="6"
-        className={`${styles.body} ${styles.muted}`}
-      />
+      <rect x="106" y="40" width="200" height="28" rx="6" className={styles.plate} />
       <Say x={114} y={58} anchor="start">
         Bought over 8.15, calm
       </Say>
@@ -16971,14 +17281,7 @@ function HalfJournal() {
         const written = i % 2 === 0;
         return written ? (
           <g key={i}>
-            <rect
-              x="112"
-              y={14 + i * 20}
-              width="188"
-              height="16"
-              rx="5"
-              className={`${styles.body} ${styles.muted}`}
-            />
+            <rect x="112" y={14 + i * 20} width="188" height="16" rx="5" className={styles.plate} />
             <Say x={122} y={26 + i * 20} anchor="start">
               a win, written down
             </Say>
@@ -20462,9 +20765,9 @@ function FourRuns() {
 /** Three strips of 25 made-up trades with a stretch of five losses, and the exact chance of one: 12.8%, 31.2%, 56.9% */
 function LossRun() {
   const strips = [
-    { trades: 'WWLWWWLLLLLWWLWWLWWWLWWLW', label: 'about 60% wins', share: '12.8%' },
-    { trades: 'WLWWLWLLLLLWLWLWWLWLWWLWW', label: 'about 50%', share: '31.2%' },
-    { trades: 'LWLLWLLLLLWLWLLWWLWLLWLWW', label: 'about 40%', share: '56.9%' },
+    { trades: 'WWLWWWLLLLLWWLWWLWWWLWWLW', label: '60% wins', share: '12.8%' },
+    { trades: 'WLWWLWLLLLLWLWLWWLWLWWLWW', label: '50% wins', share: '31.2%' },
+    { trades: 'LWLLWLLLLLWLWLLWWLWLLWLWW', label: '40% wins', share: '56.9%' },
   ];
   return (
     <>
@@ -20503,6 +20806,18 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   candleAnatomy: CandleAnatomy,
   swings: Swings,
   checkCoin: CheckCoin,
+  twoStudies: TwoStudies,
+  spreadCoins: SpreadCoins,
+  twoFees: TwoFees,
+  liquidityParts: LiquidityParts,
+  practiceFill: PracticeFill,
+  partFill: PartFill,
+  makerTaker: MakerTaker,
+  shortQueue: ShortQueue,
+  limitCap: LimitCap,
+  tightLoose: TightLoose,
+  twoQuestions: TwoQuestions,
+  practiceSwap: PracticeSwap,
   threePaths: ThreePaths,
   buySell: BuySellSwap,
   closeToKeep: CloseToKeep,
@@ -20615,7 +20930,11 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   crowdLast: CrowdLast,
   pumpPlot: PumpPlot,
   fallClimb: FallClimb,
-  checkTile: CheckTile,
+  checkTile1: CheckTile1,
+  checkTile2: CheckTile2,
+  checkTile3: CheckTile3,
+  checkTile5: CheckTile5,
+  checkTile6: CheckTile6,
   holdersBar: HoldersBar,
   peekHype: PeekHype,
   watchlist: Watchlist,
@@ -20655,6 +20974,8 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   takeProfitLine: TakeProfitLine,
   sizeFromRisk: SizeFromRisk,
   rewardRisk: RewardRisk,
+  rewardRiskZone: RewardRiskZone,
+  rewardRiskLineUp: RewardRiskLineUp,
   exitPair: ExitPair,
   staleOrder: StaleOrder,
   peekOrderPlan: PeekOrderPlan,
@@ -20691,6 +21012,8 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   footprints: Footprints,
   knownNews: KnownNews,
   crowdSame: CrowdSame,
+  chartStudy: ChartStudy,
+  planFour: PlanFour,
   chartCannot: ChartCannot,
   peekReadCandle: PeekReadCandle,
   twoCandles: TwoCandles,
@@ -20705,6 +21028,7 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   peekReadChart: PeekReadChart,
   trendRamp: TrendRamp,
   stopFromLow: StopFromLow,
+  stopUnderClimb: StopUnderClimb,
   fiveSteps: FiveSteps,
   peekDoji: PeekDoji,
   tugOfWar: TugOfWar,
@@ -20822,6 +21146,7 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   countBarsRsi: CountBarsRsi,
   peekMacd: PeekMacd,
   macdParts: MacdParts,
+  macdSignal: MacdSignal,
   twoRunners: TwoRunners,
   countBarsMacd: CountBarsMacd,
   peekSpeedPlan: PeekSpeedPlan,

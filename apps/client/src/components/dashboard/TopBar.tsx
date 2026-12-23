@@ -20,6 +20,7 @@ import { useAuthStore } from '@/store/authStore';
 import { useAuthStatus, useIsVisitor, useSignInToTrade } from '@/hooks/useSignIn';
 import { useTourStore } from '@/guide/tourStore';
 import { openKeys } from '@/learn/path';
+import { PathGuide } from './PathGuide';
 import { usePathSeen } from '@/learn/pathSeen';
 import { usePathView } from '@/learn/usePathView';
 import { isAdminEmail } from '@/lib/adminEmail';
@@ -61,10 +62,11 @@ function PathButton({ dot = false }: { dot?: boolean }) {
       title="Learning path"
       whileHover={{ scale: 1.06 }}
       whileTap={{ scale: 0.94 }}
-      className="relative flex h-8 w-8 items-center justify-center rounded-md transition-colors hover:text-white"
+      className="relative flex h-8 shrink-0 items-center justify-center gap-0.5 rounded-md px-1 transition-colors hover:text-white"
       style={{ color: panelOpen ? color.white : color.muted }}
       {...guide('nav.learn')}
     >
+      <PathGuide />
       <Route className="h-[18px] w-[18px]" aria-hidden="true" />
       {dot && (
         <span

@@ -2061,6 +2061,13 @@ right answers at positions 2 0 3 1 2 0 3 1 0 2 (0 x3, 1 x2, 2 x3, 3 x2). Text fr
 - **Practice tour pending** (unchanged): `read-the-fill`, `count-your-trades`, `live-size-practice` and `first-check-practice` do not exist in `tours.ts`; the checkpoint has no practice stop.
 - **Ids:** `checkpoint-ch26` in the client's `CHECKPOINT_IDS`, the map, the landing walk, the server's `LEARN_ITEM_IDS`, `LEARN_CHECKPOINT_IDS` and `CHECKPOINT_VERSION`, and the SDK's `LEARN_ITEM_IDS` and `CHECKPOINT_VERSIONS`. No migration.
 
+### 2026-12-23 — Guess first in chapter 3, a pinned Continue, and repaired pictures
+
+- **Guess first** (owner): a `guess` on a lesson card asks a two-way question before the card shows. It is not scored and adds no screen, so step ids and saved progress don't move. Lessons 10–14 have 14 of them, built from each card's own text, and no run of three reading cards is left there (a lesson rules test holds it). Nine text-only cards of those lessons got a picture.
+- **Pinned footer:** Continue and Back stay at the bottom of the lesson sheet; longer content scrolls under a fade, and a quiz answer scrolls into view. An order, match, pick or draw card shows no greyed Continue beside its own Check.
+- **Broken pictures** (from the UX sweep, `lesson-review` check 6): overlapping and clipped labels, pale boxes under white text, three cards with a picture about something else, and draw cards that didn't mark their two dates. A phone no longer shows the steps of a "Try it" that needs a larger screen.
+- Still open from the sweep: trimming the long lessons (screens move, so progress on them resets).
+
 ### 2026-12-23 — Chapter 26 second fact check and review applied (notes 356 and 357; Lessons 91 to 94 and `checkpoint-ch26`)
 
 Text only: no screen moved, no totals changed (16, 15, 16 and 17 screens), no id, step base or checkpoint version changed, every card still at most 80 words.
@@ -2132,6 +2139,24 @@ right answers at positions 2 0 3 1 2 0 1 3 0 2 (0 x3, 1 x2, 2 x3, 3 x2). Text fr
 - **The map and the pages:** the checkpoint closes chapter 27 and no stop is "coming soon"; the walk's twenty-seventh card reads "Chapter 27 · 4 of 4 done" and is ticked (all twenty-seven cards carry the check). It is the last chapter, so passing it says "More chapters are on the way" and no "next chapter is open" line (the existing screen; no new closing card). The FAQ answer is unchanged ("Ninety-seven lessons in twenty-seven chapters"). The landing walk's timing test plays 189,000 ms (one more built stop).
 - **Practice tour pending** (unchanged): `write-plan-page`, `plan-silent-day` and `start-batch` do not exist in `tours.ts`; the checkpoint has no practice stop.
 - **Ids:** `checkpoint-ch27` in the client's `CHECKPOINT_IDS`, the map, the landing walk, the server's `LEARN_ITEM_IDS`, `LEARN_CHECKPOINT_IDS` and `CHECKPOINT_VERSION`, and the SDK's `LEARN_ITEM_IDS` and `CHECKPOINT_VERSIONS`. No migration. Rollback: as Lesson 95 (the API alone may not be rolled back: an older API refuses the checkpoint's pass, which the app keeps and sends again).
+
+### 2026-12-23 — The open lesson review points (note 362)
+
+- Pictures and labels corrected (Lessons 15, 29, 40, 52, 53, 54, 56, 59, 73); wording and titles (1, 3, 51, 67, 73, 76, 77, 78, 89).
+- Practice walkthroughs on nine more cards: stop, both exits, limit and cancel, indicator, journal note, Fib retracement
+  (`docs/UI_REPRODUCTIONS.md`); the price guard now also covers exit prices.
+- Lesson 2 lost a card (liquidity moved into Lesson 3) and Lesson 22 gained a quiz: both reset
+  (`20261223160000_reset_two_lessons`).
+- Still open, needing a new chart, a new lesson id or a seventh question: L29 card 13, L31 card 8, L40 failed retest,
+  L45 draw quiz, L51/L78/L82/L85 splits.
+
+### 2026-12-23 — Fixes from the persona run (note 364)
+
+- Switches: the knob sits left when off and right when on. Profile: the privacy line names initials, picture and XP.
+- A retaken checkpoint or lesson no longer shows the XP an earlier run was paid.
+- Finishing a lesson reopens the learning path (not after "Next lesson" or a look back).
+- A guide in glasses waves beside the path icon, Pulin and Berwyn taking turns (`PathGuide`).
+- "Where it stops matching" is now "One difference" in the analogies. No screens moved.
 
 ## 🎓 Guided learning path — progress tracker
 

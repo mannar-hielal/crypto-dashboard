@@ -140,11 +140,11 @@ const LENS = 5.6;
  * round frames in the face's own line colour, a bridge between them and short arms to the body's
  * sides, so they read as glasses on green and red alike
  */
-function Glasses({ top }: { top: number }) {
+function Glasses({ top, className }: { top: number; className?: string }) {
   const L = CX - 6;
   const R = CX + 6;
   return (
-    <g className={styles.glasses} data-glasses="">
+    <g className={[styles.glasses, className].filter(Boolean).join(' ')} data-glasses="">
       <circle cx={L} cy={top} r={LENS} />
       <circle cx={R} cy={top} r={LENS} />
       <path d={`M${L + LENS} ${top} L${R - LENS} ${top}`} />
@@ -166,6 +166,26 @@ function Arms({ pose, shoulder }: { pose: Pose; shoulder: number }) {
         {left}
         <path d={`M${rx} ${shoulder} L${rx + 12} ${shoulder - 14}`} className={styles.arm} />
         <circle cx={rx + 13} cy={shoulder - 16} r="3.2" className={styles.body} />
+      </>
+    );
+  }
+  if (pose === 'greet') {
+    // Two right arms, one showing at a time: wave, push the glasses up, wave again
+    const eyes = shoulder - 10;
+    return (
+      <>
+        {left}
+        <g className={styles.greetWave} style={{ transformOrigin: `${rx}px ${shoulder}px` }}>
+          <path d={`M${rx} ${shoulder} L${rx + 6} ${shoulder - 18}`} className={styles.arm} />
+          <circle cx={rx + 6} cy={shoulder - 21} r="3.6" className={styles.body} />
+        </g>
+        <g className={styles.greetAdjust}>
+          <path
+            d={`M${rx} ${shoulder} L${rx + 8} ${shoulder - 2} L${CX + 6 + LENS + 2} ${eyes + 3}`}
+            className={styles.arm}
+          />
+          <circle cx={CX + 6 + LENS + 1} cy={eyes + 2} r="3.4" className={styles.body} />
+        </g>
       </>
     );
   }
@@ -223,10 +243,16 @@ export function Guide({
       ) : (
         <line x1={CX} y1={bodyTop + bodyH - 2} x2={CX} y2="88" className={styles.wick} />
       )}
-      <Arms pose={pose} shoulder={bodyTop + 26} />
+      {pose !== 'greet' && <Arms pose={pose} shoulder={bodyTop + 26} />}
       <rect x={BODY_X} y={bodyTop} width={BODY_W} height={bodyH} rx="9" className={styles.body} />
       <Face mood={mood} top={bodyTop + 16} />
-      {glasses && <Glasses top={bodyTop + 16} />}
+      {glasses && (
+        <Glasses
+          top={bodyTop + 16}
+          className={pose === 'greet' ? styles.greetGlasses : undefined}
+        />
+      )}
+      {pose === 'greet' && <Arms pose={pose} shoulder={bodyTop + 26} />}
     </g>
   );
 }

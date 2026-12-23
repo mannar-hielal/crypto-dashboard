@@ -220,7 +220,7 @@ export function CheckpointSheet() {
               </p>
               {passed && justEarned === checkpointId && chapterOf(checkpointId) !== null && (
                 <div className={styles.newBadge} {...guide('checkpoint.badge')}>
-                  <ChapterBadge chapter={chapterOf(checkpointId) ?? 0} earned size={104} />
+                  <ChapterBadge chapter={chapterOf(checkpointId) ?? 0} size={104} />
                   <p className={styles.text}>New badge</p>
                 </div>
               )}
