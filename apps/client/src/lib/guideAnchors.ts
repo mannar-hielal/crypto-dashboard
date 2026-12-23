@@ -36,6 +36,27 @@ export const GUIDE_ANCHORS = [
   // nav
   'nav.user-menu',
   'nav.settings',
+  // The account menu's two pages, and their tabs on those pages (key: tab)
+  'nav.profile',
+  'nav.leaderboard',
+  // Profile, leaderboard and the daily review
+  'profile.page',
+  'profile.back',
+  'profile.avatar-option',
+  'profile.goal',
+  'profile.review',
+  'profile.badge',
+  'profile.ladder-switch',
+  'profile.reminder-switch',
+  'profile.reminder-hour',
+  'leaderboard.league',
+  'leaderboard.row',
+  'leaderboard.recap',
+  'review.sheet',
+  'review.close',
+  'review.next',
+  'review.result',
+  'review.done',
   'nav.sign-out',
   'nav.trade-menu',
   'nav.trade-menu.option',
@@ -347,6 +368,10 @@ export const GUIDE_ANCHORS = [
   'checkpoint.review',
   'checkpoint.retry',
   'checkpoint.done',
+  // XP paid and the badge earned (profile and leagues)
+  'checkpoint.xp',
+  'checkpoint.badge',
+  'lesson.xp',
   // lesson (the lesson sheet: cards, questions, the journal line, the close)
   'lesson.overlay',
   'lesson.sheet',

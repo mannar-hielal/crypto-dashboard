@@ -80,12 +80,12 @@ export type PrismaVersion = {
 }
 
 /**
- * Prisma Client JS version: 7.8.0
- * Query Engine version: 3c6e192761c0362d496ed980de936e2f3cebcd3a
+ * Prisma Client JS version: 7.10.1
+ * Query Engine version: d1b3f377ca835d73fd50954a5e22128b9ebdd6b8
  */
 export const prismaVersion: PrismaVersion = {
-  client: "7.8.0",
-  engine: "3c6e192761c0362d496ed980de936e2f3cebcd3a"
+  client: "7.10.1",
+  engine: "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8"
 }
 
 /**
@@ -156,6 +156,19 @@ export type Subset<T, U> = {
 };
 
 /**
+ * Resolved type of the argument passed to the `PrismaClient` constructor.
+ *
+ * When called without a narrower options type (the common case), this resolves
+ * to `PrismaClientOptions` directly, which produces a clear TypeScript error
+ * message (`not assignable to parameter of type 'PrismaClientOptions'`) when
+ * the argument is missing or incomplete. When the user supplies a narrower
+ * options type (e.g. via a literal), it falls back to `Subset` to keep
+ * filtering out unknown properties.
+ */
+export type PrismaClientConstructorArgs<Options extends PrismaClientOptions> =
+  [PrismaClientOptions] extends [Options] ? PrismaClientOptions : Subset<Options, PrismaClientOptions>;
+
+/**
  * SelectSubset
  * @desc From `T` pick properties that exist in `U`. Simple version of Intersection.
  * Additionally, it validates, if both select and include are present. If the case, it errors.
@@ -187,7 +200,7 @@ type Without<T, U> = { [P in Exclude<keyof T, keyof U>]?: never };
 export type XOR<T, U> =
   T extends object ?
   U extends object ?
-    (Without<T, U> & U) | (Without<U, T> & T)
+    ((Without<T, U> & U) | (Without<U, T> & T)) & object
   : U : T
 
 
@@ -388,6 +401,10 @@ export const ModelName = {
   UserActivity: 'UserActivity',
   LearningProgress: 'LearningProgress',
   LearningEvent: 'LearningEvent',
+  LearningTime: 'LearningTime',
+  XpEvent: 'XpEvent',
+  LeagueWeek: 'LeagueWeek',
+  LeagueMember: 'LeagueMember',
   RefreshToken: 'RefreshToken',
   PasswordResetToken: 'PasswordResetToken',
   VerificationToken: 'VerificationToken',
@@ -417,7 +434,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userActivity" | "learningProgress" | "learningEvent" | "refreshToken" | "passwordResetToken" | "verificationToken" | "emailChangeToken" | "subscriber" | "account" | "spotBalance" | "symbolSetting" | "position" | "order" | "trade" | "journalEntry" | "balanceEvent" | "engineLease"
+    modelProps: "user" | "userActivity" | "learningProgress" | "learningEvent" | "learningTime" | "xpEvent" | "leagueWeek" | "leagueMember" | "refreshToken" | "passwordResetToken" | "verificationToken" | "emailChangeToken" | "subscriber" | "account" | "spotBalance" | "symbolSetting" | "position" | "order" | "trade" | "journalEntry" | "balanceEvent" | "engineLease"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -714,6 +731,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.LearningEventCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.LearningEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    LearningTime: {
+      payload: Prisma.$LearningTimePayload<ExtArgs>
+      fields: Prisma.LearningTimeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LearningTimeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningTimePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LearningTimeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningTimePayload>
+        }
+        findFirst: {
+          args: Prisma.LearningTimeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningTimePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LearningTimeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningTimePayload>
+        }
+        findMany: {
+          args: Prisma.LearningTimeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningTimePayload>[]
+        }
+        create: {
+          args: Prisma.LearningTimeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningTimePayload>
+        }
+        createMany: {
+          args: Prisma.LearningTimeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LearningTimeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningTimePayload>[]
+        }
+        delete: {
+          args: Prisma.LearningTimeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningTimePayload>
+        }
+        update: {
+          args: Prisma.LearningTimeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningTimePayload>
+        }
+        deleteMany: {
+          args: Prisma.LearningTimeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LearningTimeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LearningTimeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningTimePayload>[]
+        }
+        upsert: {
+          args: Prisma.LearningTimeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LearningTimePayload>
+        }
+        aggregate: {
+          args: Prisma.LearningTimeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLearningTime>
+        }
+        groupBy: {
+          args: Prisma.LearningTimeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LearningTimeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LearningTimeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LearningTimeCountAggregateOutputType> | number
+        }
+      }
+    }
+    XpEvent: {
+      payload: Prisma.$XpEventPayload<ExtArgs>
+      fields: Prisma.XpEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.XpEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.XpEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload>
+        }
+        findFirst: {
+          args: Prisma.XpEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.XpEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload>
+        }
+        findMany: {
+          args: Prisma.XpEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload>[]
+        }
+        create: {
+          args: Prisma.XpEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload>
+        }
+        createMany: {
+          args: Prisma.XpEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.XpEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload>[]
+        }
+        delete: {
+          args: Prisma.XpEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload>
+        }
+        update: {
+          args: Prisma.XpEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.XpEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.XpEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.XpEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.XpEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$XpEventPayload>
+        }
+        aggregate: {
+          args: Prisma.XpEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateXpEvent>
+        }
+        groupBy: {
+          args: Prisma.XpEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.XpEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.XpEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.XpEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    LeagueWeek: {
+      payload: Prisma.$LeagueWeekPayload<ExtArgs>
+      fields: Prisma.LeagueWeekFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LeagueWeekFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueWeekPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LeagueWeekFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueWeekPayload>
+        }
+        findFirst: {
+          args: Prisma.LeagueWeekFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueWeekPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LeagueWeekFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueWeekPayload>
+        }
+        findMany: {
+          args: Prisma.LeagueWeekFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueWeekPayload>[]
+        }
+        create: {
+          args: Prisma.LeagueWeekCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueWeekPayload>
+        }
+        createMany: {
+          args: Prisma.LeagueWeekCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LeagueWeekCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueWeekPayload>[]
+        }
+        delete: {
+          args: Prisma.LeagueWeekDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueWeekPayload>
+        }
+        update: {
+          args: Prisma.LeagueWeekUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueWeekPayload>
+        }
+        deleteMany: {
+          args: Prisma.LeagueWeekDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LeagueWeekUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LeagueWeekUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueWeekPayload>[]
+        }
+        upsert: {
+          args: Prisma.LeagueWeekUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueWeekPayload>
+        }
+        aggregate: {
+          args: Prisma.LeagueWeekAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLeagueWeek>
+        }
+        groupBy: {
+          args: Prisma.LeagueWeekGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeagueWeekGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LeagueWeekCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeagueWeekCountAggregateOutputType> | number
+        }
+      }
+    }
+    LeagueMember: {
+      payload: Prisma.$LeagueMemberPayload<ExtArgs>
+      fields: Prisma.LeagueMemberFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LeagueMemberFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueMemberPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LeagueMemberFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueMemberPayload>
+        }
+        findFirst: {
+          args: Prisma.LeagueMemberFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueMemberPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LeagueMemberFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueMemberPayload>
+        }
+        findMany: {
+          args: Prisma.LeagueMemberFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueMemberPayload>[]
+        }
+        create: {
+          args: Prisma.LeagueMemberCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueMemberPayload>
+        }
+        createMany: {
+          args: Prisma.LeagueMemberCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LeagueMemberCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueMemberPayload>[]
+        }
+        delete: {
+          args: Prisma.LeagueMemberDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueMemberPayload>
+        }
+        update: {
+          args: Prisma.LeagueMemberUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueMemberPayload>
+        }
+        deleteMany: {
+          args: Prisma.LeagueMemberDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LeagueMemberUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LeagueMemberUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueMemberPayload>[]
+        }
+        upsert: {
+          args: Prisma.LeagueMemberUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeagueMemberPayload>
+        }
+        aggregate: {
+          args: Prisma.LeagueMemberAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLeagueMember>
+        }
+        groupBy: {
+          args: Prisma.LeagueMemberGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeagueMemberGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LeagueMemberCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeagueMemberCountAggregateOutputType> | number
         }
       }
     }
@@ -1805,7 +2118,13 @@ export const UserScalarFieldEnum = {
   fillEmailOptIn: 'fillEmailOptIn',
   fillEmailOptInAt: 'fillEmailOptInAt',
   deletionRequestedAt: 'deletionRequestedAt',
-  deletionWarningSentAt: 'deletionWarningSentAt'
+  deletionWarningSentAt: 'deletionWarningSentAt',
+  avatarId: 'avatarId',
+  dailyGoalMinutes: 'dailyGoalMinutes',
+  ladderHidden: 'ladderHidden',
+  reminderHour: 'reminderHour',
+  timeZone: 'timeZone',
+  lastReminderOn: 'lastReminderOn'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -1840,6 +2159,46 @@ export const LearningEventScalarFieldEnum = {
 } as const
 
 export type LearningEventScalarFieldEnum = (typeof LearningEventScalarFieldEnum)[keyof typeof LearningEventScalarFieldEnum]
+
+
+export const LearningTimeScalarFieldEnum = {
+  userId: 'userId',
+  day: 'day',
+  seconds: 'seconds',
+  lastAt: 'lastAt'
+} as const
+
+export type LearningTimeScalarFieldEnum = (typeof LearningTimeScalarFieldEnum)[keyof typeof LearningTimeScalarFieldEnum]
+
+
+export const XpEventScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  key: 'key',
+  amount: 'amount',
+  createdAt: 'createdAt'
+} as const
+
+export type XpEventScalarFieldEnum = (typeof XpEventScalarFieldEnum)[keyof typeof XpEventScalarFieldEnum]
+
+
+export const LeagueWeekScalarFieldEnum = {
+  weekStart: 'weekStart'
+} as const
+
+export type LeagueWeekScalarFieldEnum = (typeof LeagueWeekScalarFieldEnum)[keyof typeof LeagueWeekScalarFieldEnum]
+
+
+export const LeagueMemberScalarFieldEnum = {
+  userId: 'userId',
+  weekStart: 'weekStart',
+  league: 'league',
+  groupNo: 'groupNo',
+  xp: 'xp',
+  xpAt: 'xpAt'
+} as const
+
+export type LeagueMemberScalarFieldEnum = (typeof LeagueMemberScalarFieldEnum)[keyof typeof LeagueMemberScalarFieldEnum]
 
 
 export const RefreshTokenScalarFieldEnum = {
@@ -2222,19 +2581,10 @@ export type BatchPayload = {
 export const defineExtension = runtime.Extensions.defineExtension as unknown as runtime.Types.Extensions.ExtendsHook<"define", TypeMapCb, runtime.Types.Extensions.DefaultArgs>
 export type DefaultPrismaClient = PrismaClient
 export type ErrorFormat = 'pretty' | 'colorless' | 'minimal'
-export type PrismaClientOptions = ({
-  /**
-   * Instance of a Driver Adapter, e.g., like one provided by `@prisma/adapter-pg`.
-   */
-  adapter: runtime.SqlDriverAdapterFactory
-  accelerateUrl?: never
-} | {
-  /**
-   * Prisma Accelerate URL allowing the client to connect through Accelerate instead of a direct database.
-   */
-  accelerateUrl: string
-  adapter?: never
-}) & {
+/**
+ * Options common to all variants of `PrismaClientOptions`, regardless of whether you connect to your database through a driver adapter or through Prisma Accelerate.
+ */
+export interface PrismaClientBaseOptions {
   /**
    * @default "colorless"
    */
@@ -2321,11 +2671,65 @@ export type PrismaClientOptions = ({
    */
   queryPlanCacheMaxSize?: number
 }
+
+/**
+ * `PrismaClient` options for connecting to your database through Prisma Accelerate instead of a driver adapter.
+ * 
+ * Learn more: https://pris.ly/d/accelerate
+ */
+export interface PrismaClientOptionsWithAccelerateUrl extends PrismaClientBaseOptions {
+  /**
+   * The Prisma Accelerate connection URL. Use this option to connect to your database through Prisma Accelerate instead of using a driver adapter to connect directly.
+   * 
+   * Learn more: https://pris.ly/d/accelerate
+   */
+  accelerateUrl: string
+  adapter?: never
+}
+
+/**
+ * `PrismaClient` options for connecting to your database through a driver adapter. This is the common case in Prisma 7.
+ * 
+ * Learn more: https://pris.ly/d/driver-adapters
+ */
+export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions {
+  /**
+   * A driver adapter that PrismaClient uses to connect to your database, such as the ones provided by `@prisma/adapter-pg`, `@prisma/adapter-libsql`, `@prisma/adapter-planetscale`, etc.
+   * 
+   * A driver adapter is **required** unless you connect to your database through Prisma Accelerate (in which case use `accelerateUrl` instead).
+   * 
+   * Learn more: https://pris.ly/d/driver-adapters
+   * 
+   * @example
+   * ```ts
+   * import { PrismaPg } from '@prisma/adapter-pg'
+   * import { PrismaClient } from './generated/prisma/client'
+   * 
+   * const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
+   * const prisma = new PrismaClient({ adapter })
+   * ```
+   */
+  adapter: runtime.SqlDriverAdapterFactory
+  accelerateUrl?: never
+}
+
+/**
+ * Options passed to the `PrismaClient` constructor.
+ * 
+ * A driver adapter (or, alternatively, a Prisma Accelerate URL) is **required**. See {@link PrismaClientOptionsWithAdapter} and {@link PrismaClientOptionsWithAccelerateUrl} for the two variants. All other properties live in {@link PrismaClientBaseOptions} and are optional.
+ * 
+ * Learn more about driver adapters: https://pris.ly/d/driver-adapters
+ */
+export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   userActivity?: Prisma.UserActivityOmit
   learningProgress?: Prisma.LearningProgressOmit
   learningEvent?: Prisma.LearningEventOmit
+  learningTime?: Prisma.LearningTimeOmit
+  xpEvent?: Prisma.XpEventOmit
+  leagueWeek?: Prisma.LeagueWeekOmit
+  leagueMember?: Prisma.LeagueMemberOmit
   refreshToken?: Prisma.RefreshTokenOmit
   passwordResetToken?: Prisma.PasswordResetTokenOmit
   verificationToken?: Prisma.VerificationTokenOmit

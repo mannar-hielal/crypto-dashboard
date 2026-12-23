@@ -38,6 +38,14 @@ model User {
   deletionRequestedAt   DateTime? // null = active; non-null = pending deletion
   deletionWarningSentAt DateTime? // null = warning not yet sent; non-null = already sent
 
+  // 🎓 Profile and leagues (docs/PROFILE_AND_LEAGUES.md)
+  avatarId         String? @db.VarChar(8) // av-01 … av-24; null = the letter
+  dailyGoalMinutes Int     @default(10)
+  ladderHidden     Boolean @default(false) // true = left the weekly ladder
+  reminderHour     Int? // 0..23 in `timeZone`; null = no reminder e-mail
+  timeZone         String? @db.VarChar(64) // IANA; kept only while a reminder is on
+  lastReminderOn   String? @db.VarChar(10) // the learner's date of the last reminder (YYYY-MM-DD)
+
   // Relations
   account             Account?
   trades              Trade[]
@@ -52,6 +60,9 @@ model User {
   activityDays        UserActivity[] // one row per UTC day the user signed in or resumed a session
   learningProgress    LearningProgress[] // guided tours finished / the welcome card dismissed
   learningEvents      LearningEvent[] // which tour steps were viewed (the funnel), capped per user
+  learningTime        LearningTime[] // seconds learned per UTC day
+  xpEvents            XpEvent[] // XP paid, once per key
+  leagueMembers       LeagueMember[] // one row per week in the ladder
 
   @@index([email])
   @@index([username])
@@ -100,6 +111,50 @@ model LearningEvent {
 
   @@index([userId])
   @@index([at]) // the purge and the funnel read by age
+}
+
+// Seconds the learner spent learning on one UTC day, as the server credited them: never more than
+// the wall-clock time between two reports. Part of the account: deleted with it.
+model LearningTime {
+  userId  String
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  day     DateTime @db.Date
+  seconds Int
+  lastAt  DateTime
+
+  @@id([userId, day])
+}
+
+// XP the server paid. `key` (`lesson:<id>`, `checkpoint:<id>`, `review:<date>`) is unique per user,
+// so nothing is paid twice, not even after a lesson reset.
+model XpEvent {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  key       String   @db.VarChar(60)
+  amount    Int
+  createdAt DateTime @default(now())
+
+  @@unique([userId, key])
+  @@index([userId, createdAt])
+}
+
+// Marks a league week as rolled over: the insert is what lets exactly one request enrol everyone
+model LeagueWeek {
+  weekStart DateTime @id @db.Date // Monday, UTC
+}
+
+model LeagueMember {
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weekStart DateTime  @db.Date
+  league    Int // 0..4
+  groupNo   Int
+  xp        Int       @default(0)
+  xpAt      DateTime? // when `xp` was last raised: the tie-break
+
+  @@id([userId, weekStart])
+  @@index([weekStart, league, groupNo])
 }
 
 // 🔐 One row per active session. Deleted on logout. Rotated on refresh.

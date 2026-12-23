@@ -45,6 +45,19 @@ vi.mock('../plugins/prisma.js', () => {
       order: { count: vi.fn() },
       journalEntry: { findMany: vi.fn() },
       user: { updateMany: vi.fn().mockResolvedValue({ count: 1 }) },
+      // Profile and leagues: a finish may pay XP, and habits count time and reviews as learning days.
+      // Here the week is rolled over, the caller is in no ladder and nothing was ever paid
+      learningTime: {
+        findMany: vi.fn().mockResolvedValue([]),
+        aggregate: vi.fn().mockResolvedValue({ _sum: {} }),
+      },
+      xpEvent: {
+        findMany: vi.fn().mockResolvedValue([]),
+        count: vi.fn().mockResolvedValue(0),
+        createMany: vi.fn().mockResolvedValue({ count: 0 }),
+      },
+      leagueWeek: { findUnique: vi.fn().mockResolvedValue({ weekStart: new Date(0) }) },
+      leagueMember: { findUnique: vi.fn().mockResolvedValue({ userId: 'user-1' }) },
       // An interactive transaction runs its callback; a batch runs its operations
       $transaction: vi
         .fn()
@@ -227,10 +240,10 @@ describe('/api/learn/progress', () => {
   it('PUT: should refuse a step past the current version (400: the client keeps it), before any write', async () => {
     const put = (url: string, payload: unknown) =>
       app.inject({ method: 'PUT', url, headers: auth(), payload: payload as never });
-    // Lesson 1's version spans steps 61..100; a checkpoint's is its one set. A 400 (what an older
+    // Lesson 1's version spans steps 101..140; a checkpoint's is its one set. A 400 (what an older
     // API answers a newer client): the client keeps it, unlike an earlier version's 409
     expect(
-      (await put('/api/learn/progress/lesson-01', { status: 'started', step: 101 })).statusCode
+      (await put('/api/learn/progress/lesson-01', { status: 'started', step: 141 })).statusCode
     ).toBe(400);
     expect(
       (await put('/api/learn/progress/lesson-01', { status: 'completed', step: 999 })).statusCode
@@ -242,20 +255,20 @@ describe('/api/learn/progress', () => {
     expect(app.prisma.learningProgress.createMany).not.toHaveBeenCalled();
   });
 
-  it('PUT completed: should finish Lesson 1 with the upsert alone (the client reads it as the card done)', async () => {
+  it('PUT completed: should finish Lesson 1 without saving a welcome-card row (the client reads it as the card done)', async () => {
     vi.mocked(app.prisma.learningProgress.upsert).mockResolvedValueOnce({
       itemId: 'lesson-01',
       status: 'completed',
-      step: 81,
+      step: 121,
       updatedAt: AT,
     } as never);
     await app.inject({
       method: 'PUT',
       url: '/api/learn/progress/lesson-01',
       headers: auth(),
-      payload: { status: 'completed', step: 81 },
+      payload: { status: 'completed', step: 121 },
     });
-    expect(app.prisma.$transaction).not.toHaveBeenCalled();
+    expect(app.prisma.learningProgress.upsert).toHaveBeenCalledTimes(1);
     expect(app.prisma.learningProgress.createMany).not.toHaveBeenCalled();
   });
 
@@ -828,17 +841,17 @@ describe('/api/learn/progress', () => {
     expect(res.json().item.status).toBe('completed');
   });
 
-  it('PUT started: Lessons 2 to 4 take steps 101 to 140 and refuse 141 (the sneak peek card, 2026-11-22)', async () => {
+  it('PUT started: Lessons 2 to 4 take steps 141 to 180 and refuse 181 (the card moves, 2026-12-23)', async () => {
     const put = (url: string, payload: unknown) =>
       app.inject({ method: 'PUT', url, headers: auth(), payload: payload as never });
     for (const id of ['lesson-ownership', 'lesson-02', 'lesson-04']) {
       const url = `/api/learn/progress/${id}`;
-      for (const step of [101, 140]) {
+      for (const step of [141, 180]) {
         vi.mocked(app.prisma.learningProgress.createMany).mockResolvedValueOnce({ count: 1 });
         expect((await put(url, { status: 'started', step })).statusCode, `${id} ${step}`).toBe(200);
       }
       // Past the version's span: refused as out of range (a lower step is an earlier version, 409)
-      expect((await put(url, { status: 'started', step: 141 })).statusCode, id).toBe(400);
+      expect((await put(url, { status: 'started', step: 181 })).statusCode, id).toBe(400);
     }
   });
 
@@ -925,18 +938,18 @@ describe('/api/learn/progress', () => {
       method: 'PUT',
       url: '/api/learn/progress/lesson-01',
       headers: auth(),
-      payload: { status: 'started', step: 64 },
+      payload: { status: 'started', step: 104 },
     });
-    expect(res.json().item).toMatchObject({ itemId: 'lesson-01', status: 'started', step: 64 });
+    expect(res.json().item).toMatchObject({ itemId: 'lesson-01', status: 'started', step: 104 });
     // The old finish is taken over by the update that only matches a finish
     expect(app.prisma.learningProgress.updateMany).toHaveBeenLastCalledWith({
       where: {
         userId: 'user-1',
         itemId: 'lesson-01',
-        OR: [{ step: null }, { step: { lt: 61 } }, { step: { gte: 101 } }],
+        OR: [{ step: null }, { step: { lt: 101 } }, { step: { gte: 141 } }],
         status: 'completed',
       },
-      data: { status: 'started', step: 64 },
+      data: { status: 'started', step: 104 },
     });
     // It was Lesson 1's earlier finish: the welcome card stays shut
     expect(app.prisma.learningProgress.createMany).toHaveBeenLastCalledWith({
@@ -963,17 +976,17 @@ describe('/api/learn/progress', () => {
       .mockResolvedValueOnce({
         itemId: 'lesson-01',
         status: 'started',
-        step: 61,
+        step: 101,
         updatedAt: AT,
       } as never);
     const res = await app.inject({
       method: 'PUT',
       url: '/api/learn/progress/lesson-01',
       headers: auth(),
-      payload: { status: 'started', step: 61 },
+      payload: { status: 'started', step: 101 },
     });
     // Not the old finish it read: the start the other tab stored
-    expect(res.json().item).toMatchObject({ itemId: 'lesson-01', status: 'started', step: 61 });
+    expect(res.json().item).toMatchObject({ itemId: 'lesson-01', status: 'started', step: 101 });
   });
 
   it('PUT started: should take over a begun row stuck past the version’s span', async () => {
@@ -1007,19 +1020,19 @@ describe('/api/learn/progress', () => {
     vi.mocked(app.prisma.learningProgress.findUnique).mockResolvedValueOnce({
       itemId: 'lesson-01',
       status: 'started',
-      step: 105, // past today's span: taken over, but no finish
+      step: 145, // past today's span: taken over, but no finish
       updatedAt: AT,
     } as never);
     await app.inject({
       method: 'PUT',
       url: '/api/learn/progress/lesson-01',
       headers: auth(),
-      payload: { status: 'started', step: 61 },
+      payload: { status: 'started', step: 101 },
     });
     expect(app.prisma.learningProgress.createMany).toHaveBeenCalledTimes(1); // the start's own
   });
 
-  it('PUT completed: should finish any other lesson with the upsert alone, no transaction', async () => {
+  it('PUT completed: should finish any other lesson without saving a welcome-card row', async () => {
     vi.mocked(app.prisma.learningProgress.upsert).mockResolvedValueOnce({
       itemId: 'lesson-coins',
       status: 'completed',
@@ -1032,7 +1045,7 @@ describe('/api/learn/progress', () => {
       headers: auth(),
       payload: { status: 'completed', step: 81 },
     });
-    expect(app.prisma.$transaction).not.toHaveBeenCalled();
+    expect(app.prisma.learningProgress.upsert).toHaveBeenCalledTimes(1);
     expect(app.prisma.learningProgress.createMany).not.toHaveBeenCalled();
   });
 
@@ -1042,14 +1055,14 @@ describe('/api/learn/progress', () => {
     vi.mocked(app.prisma.learningProgress.findUnique).mockResolvedValueOnce({
       itemId: 'lesson-01',
       status: 'completed',
-      step: 82,
+      step: 122,
       updatedAt: AT,
     } as never);
     const res = await app.inject({
       method: 'PUT',
       url: '/api/learn/progress/lesson-01',
       headers: auth(),
-      payload: { status: 'started', step: 83 },
+      payload: { status: 'started', step: 123 },
     });
     expect(res.statusCode).toBe(200);
     expect(res.json().item).toEqual({
@@ -1101,10 +1114,10 @@ describe('/api/learn/progress', () => {
       method: 'PUT',
       url: '/api/learn/progress/lesson-01',
       headers: auth(),
-      payload: { status: 'started', step: 81 },
+      payload: { status: 'started', step: 121 },
     });
     expect(res.statusCode).toBe(200);
-    expect(res.json().item).toMatchObject({ itemId: 'lesson-01', status: 'started', step: 81 });
+    expect(res.json().item).toMatchObject({ itemId: 'lesson-01', status: 'started', step: 121 });
     expect(app.prisma.learningProgress.updateMany).not.toHaveBeenCalled();
     expect(app.prisma.learningProgress.findUnique).not.toHaveBeenCalled();
   });
@@ -1224,6 +1237,9 @@ describe('/api/learn/progress', () => {
       expect((await put(url, { status: 'started', step: 60 })).statusCode, id).toBe(409);
       // Lessons 2 to 4 moved again with the sneak peek card (2026-11-22): their steps 61 to 100 are earlier too
       if (['lesson-ownership', 'lesson-02', 'lesson-04'].includes(id))
+        expect((await put(url, { status: 'started', step: 100 })).statusCode, id).toBe(409);
+      // The card moves (2026-12-23): the version before them, steps 61 to 100, is earlier too
+      if (id === 'lesson-total-exposure')
         expect((await put(url, { status: 'started', step: 100 })).statusCode, id).toBe(409);
       expect((await put(url, { status: 'completed' })).statusCode, id).toBe(409);
       expect((await put(url, { status: 'completed', step: 40 })).statusCode, id).toBe(409);

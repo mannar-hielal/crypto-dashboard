@@ -76,12 +76,15 @@ export function parseMarketPath(pathname: string): (Market & { canonical: string
 }
 
 /**
- * 🔐 Where a sign-in may send the user back to: only a dashboard market URL we trade, or the Crypto path entry. Anything
+ * 🔐 Where a sign-in may send the user back to: only a dashboard market URL we trade, or one of the
+ * fixed entries (Crypto path, profile, leaderboard). Anything
  * else (another origin, `//evil.example`, an arbitrary path) is refused — no open redirect.
  */
 export function safeReturnPath(from: unknown): string | null {
   if (typeof from !== 'string') return null;
   if (from === PATH_ENTRY) return PATH_ENTRY;
+  // The reminder e-mail links to the profile
+  if (from === '/profile' || from === '/leaderboard') return from;
   return parseMarketPath(from)?.canonical ?? null;
 }
 

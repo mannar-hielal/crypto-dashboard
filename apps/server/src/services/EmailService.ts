@@ -331,6 +331,39 @@ export const EmailService = {
     );
   },
 
+  /** The opt-in daily reminder; `profileUrl` is where it is turned off. No promotion, no prices */
+  async sendLearningReminderEmail(to: string, username: string, profileUrl: string): Promise<void> {
+    recordOutboxEmail({ kind: 'learning-reminder', to, url: profileUrl });
+    const client = getResend();
+
+    if (!client) {
+      logMissingResendKey('Learning reminder email', { to });
+      return;
+    }
+
+    const e = escapeHtml;
+    await sendEmail(
+      client,
+      {
+        from: config.resendFromEmail,
+        to,
+        subject: 'A few minutes of learning today? — cryptopapertrade.com',
+        html: `
+        <h2>Hi ${e(username)},</h2>
+        <p>You haven’t learned anything today yet. One short lesson keeps you going.</p>
+        <p><a href="${e(profileUrl)}">Open your profile</a></p>
+        <hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0"/>
+        <p style="font-size:12px;color:#9ca3af;">
+          You asked for this daily reminder.
+          <a href="${e(profileUrl)}" style="color:#6366f1;text-decoration:underline;">Turn it off on your profile page</a>
+        </p>
+      `,
+      },
+      'Failed to send learning reminder email',
+      { to }
+    );
+  },
+
   async sendDeletionCancelledEmail(to: string, username: string): Promise<void> {
     recordOutboxEmail({ kind: 'deletion-cancelled', to });
     const client = getResend();

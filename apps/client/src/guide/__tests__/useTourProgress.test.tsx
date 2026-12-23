@@ -5,11 +5,13 @@ import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 const getProgress = vi.fn();
 const setProgress = vi.fn();
 const trackEvent = vi.fn();
+const reportTime = vi.fn();
 vi.mock('@crypto-dashboard/sdk', () => ({
   learnApi: {
     getProgress: (...a: unknown[]) => getProgress(...a),
     setProgress: (...a: unknown[]) => setProgress(...a),
     trackEvent: (...a: unknown[]) => trackEvent(...a),
+    reportTime: (...a: unknown[]) => reportTime(...a),
   },
 }));
 
@@ -28,6 +30,8 @@ import { pendingDone, queueDone } from '@/learn/pendingDone';
 import { forgetSignedOutAccount } from '@/learn/signedOut';
 import { useLessonStore } from '@/guide/lessonStore';
 import { useTourStore } from '@/guide/tourStore';
+import { noteActivity, tick } from '@/learn/learningClock';
+import { useRewardStore } from '@/learn/rewardStore';
 import { usePathStore } from '@/learn/pathStore';
 
 const item = (itemId: string, status: string) => ({
@@ -36,8 +40,8 @@ const item = (itemId: string, status: string) => ({
   updatedAt: '2026-10-11T00:00:00Z',
 });
 
-/** Lesson 1's last screen as its funnel step: `stepBase` (60) + its screens */
-const LESSON_01_LAST_STEP = 60 + lessonScreens(getLesson('lesson-01')).length;
+/** Lesson 1's last screen as its funnel step: `stepBase` (100) + its screens */
+const LESSON_01_LAST_STEP = 100 + lessonScreens(getLesson('lesson-01')).length;
 
 describe('useTourProgress', () => {
   beforeEach(() => {
@@ -57,6 +61,30 @@ describe('useTourProgress', () => {
     trackEvent.mockResolvedValue(undefined);
   });
   afterEach(() => cleanup());
+
+  it('should report the learning time before it saves a finish, and keep the XP it paid', async () => {
+    const order: string[] = [];
+    reportTime.mockReset();
+    reportTime.mockImplementation(async () => {
+      order.push('time');
+      throw new Error('offline'); // never stops the save
+    });
+    setProgress.mockImplementation(async () => {
+      order.push('save');
+      return { xpAwarded: 30 };
+    });
+    getProgress.mockResolvedValue({ items: [] });
+    renderHook(() => useTourProgress());
+    await waitFor(() => expect(useTourStore.getState().loaded).toBe(true));
+    noteActivity(Date.now());
+    tick(Date.now(), true);
+    act(() =>
+      usePathStore.getState().setProgress({ skippedTours: [], checkpoints: ['checkpoint-ch1'] })
+    );
+    await waitFor(() => expect(useRewardStore.getState().xp['checkpoint-ch1']).toBe(30));
+    expect(order).toEqual(['time', 'save']);
+    expect(reportTime).toHaveBeenCalledWith(1, 'tok');
+  });
 
   it('should load the account’s finished tours and the dismissed card', async () => {
     getProgress.mockResolvedValue({
@@ -644,7 +672,7 @@ describe('useTourProgress', () => {
       setProgress.mockClear();
       rerender();
       await waitFor(() =>
-        expect(setProgress).toHaveBeenCalledWith('lesson-01', 'started', 'tok2', 61 + 4)
+        expect(setProgress).toHaveBeenCalledWith('lesson-01', 'started', 'tok2', 101 + 4)
       );
     });
 
@@ -739,7 +767,7 @@ describe('useTourProgress', () => {
 
     it('should drop a kept finish the server already has, without sending it again', async () => {
       localStorage.clear();
-      queueDone('u1', { itemId: 'lesson-01', step: 81 });
+      queueDone('u1', { itemId: 'lesson-01', step: 121 });
       // A send would fail and keep it queued: an empty queue means it was dropped, never sent
       setProgress.mockRejectedValue(new Error('down'));
       await loaded([item('lesson-01', 'completed')]);
@@ -761,7 +789,7 @@ describe('useTourProgress', () => {
     it('should load how far each begun lesson got, ignoring a step from an earlier version', async () => {
       await loaded([
         { ...item('lesson-coins', 'started'), step: 66 },
-        // Lesson 1's steps 1–60 were its earlier versions': no screen today
+        // Lesson 1's steps 1–100 were its earlier versions': no screen today
         { ...item('lesson-01', 'started'), step: 5 },
       ]);
       expect(useLessonStore.getState().reached).toEqual({ 'lesson-coins': 5 });
@@ -820,15 +848,15 @@ describe('useTourProgress', () => {
       act(() => useLessonStore.getState().close());
       expect(calls()).toEqual([
         { name: 'tour_started', itemId: 'lesson-01' },
-        // Lesson 1's screens count from 61 (`stepBase`): 1–60 are its earlier versions'
-        { name: 'tour_step', itemId: 'lesson-01', stepId: 'lesson-01.61' },
-        { name: 'tour_step', itemId: 'lesson-01', stepId: 'lesson-01.62' },
-        { name: 'tour_closed', itemId: 'lesson-01', stepId: 'lesson-01.62' },
+        // Lesson 1's screens count from 101 (`stepBase`): 1–100 are its earlier versions'
+        { name: 'tour_step', itemId: 'lesson-01', stepId: 'lesson-01.101' },
+        { name: 'tour_step', itemId: 'lesson-01', stepId: 'lesson-01.102' },
+        { name: 'tour_closed', itemId: 'lesson-01', stepId: 'lesson-01.102' },
       ]);
       // How far it got, once per new furthest screen (the map's ring, 2026-11-12); no finish
       expect(setProgress.mock.calls).toEqual([
-        ['lesson-01', 'started', 'tok', 61],
-        ['lesson-01', 'started', 'tok', 62],
+        ['lesson-01', 'started', 'tok', 101],
+        ['lesson-01', 'started', 'tok', 102],
       ]);
       setProgress.mockClear();
 

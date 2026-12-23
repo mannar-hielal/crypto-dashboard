@@ -37,6 +37,12 @@ import type {
   UpdatePositionExitsRequest,
   UpdateUserResponse,
   User,
+  ProfileResponse,
+  UpdateProfileRequest,
+  ProfileExport,
+  LeaderboardResponse,
+  LearningTimeResponse,
+  ReviewResponse,
   authApi,
 } from '@crypto-dashboard/sdk';
 
@@ -129,6 +135,7 @@ const user: Required<User> = {
   id: 'u1',
   email: 'contract@example.test',
   username: 'contract_user',
+  avatarId: 'av-03',
   emailVerifiedAt: '2026-09-29T00:00:00.000Z',
   deletionRequestedAt: null,
   termsAcceptedAt: '2026-09-29T00:00:00.000Z',
@@ -182,7 +189,55 @@ export const learnProgressCheckpointPassed = {
 
 export const learnProgressLessonDone = {
   item: { itemId: 'lesson-02', status: 'completed', updatedAt: '2026-11-16T00:00:00.000Z' },
+  xpAwarded: 15,
 } as const;
+
+export const profileResponse: ProfileResponse = {
+  avatarId: 'av-03',
+  dailyGoalMinutes: 10,
+  ladderVisible: true,
+  reminderHour: 18,
+  totalSeconds: 900,
+  todaySeconds: 120,
+  totalXp: 45,
+  weekXp: 15,
+  league: 1,
+  lessonsCompleted: 1,
+  passedCheckpoints: ['checkpoint-ch1'],
+  streakDays: 3,
+  streakFreezes: 0,
+  percentile: null,
+};
+export const fullProfileUpdate: Required<UpdateProfileRequest> = {
+  avatarId: 'av-03',
+  dailyGoalMinutes: 15,
+  ladderVisible: false,
+  reminderHour: null,
+};
+export const profileExport: ProfileExport = {
+  settings: {
+    avatarId: 'av-03',
+    dailyGoalMinutes: 10,
+    ladderVisible: true,
+    reminderHour: 18,
+    timeZone: 'Europe/Zurich',
+    lastReminderOn: '2026-12-23',
+  },
+  learningTime: [{ day: '2026-12-23', seconds: 60, lastAt: '2026-12-23T10:00:00.000Z' }],
+  xp: [{ key: 'review:2026-12-23', amount: 10, createdAt: '2026-12-23T10:00:00.000Z' }],
+  leagueWeeks: [
+    { weekStart: '2026-12-21', league: 0, groupNo: 0, xp: 10, xpAt: '2026-12-23T10:00:00.000Z' },
+  ],
+};
+export const leaderboardResponse: LeaderboardResponse = {
+  league: 1,
+  endsAt: '2026-12-28T00:00:00.000Z',
+  visible: true,
+  rows: [{ rank: 1, initials: 'AB', avatarId: null, xp: 15, me: true }],
+  lastWeek: { weekStart: '2026-12-14', rank: 4, league: 0, outcome: 'up' },
+};
+export const learningTimeResponse: LearningTimeResponse = { todaySeconds: 60, totalSeconds: 600 };
+export const reviewResponse: ReviewResponse = { awarded: 10 };
 
 export const learnProgressStarted = {
   item: { itemId: 'lesson-02', status: 'started', step: 76, updatedAt: '2026-11-12T00:00:00.000Z' },

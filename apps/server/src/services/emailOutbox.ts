@@ -18,6 +18,7 @@ export type OutboxKind =
   | 'deletion-completed'
   | 'newsletter-confirmation'
   | 'order-filled'
+  | 'learning-reminder'
   | 'bug-report';
 
 export interface OutboxEmail {

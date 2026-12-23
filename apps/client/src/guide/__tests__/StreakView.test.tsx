@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 const getHabits = vi.fn();
 vi.mock('@crypto-dashboard/sdk', () => ({
@@ -16,6 +16,7 @@ import { guideSelector } from '@/lib/guideAnchors';
 import { useTourStore } from '@/guide/tourStore';
 import { useLessonStore } from '@/guide/lessonStore';
 import { usePathStore } from '@/learn/pathStore';
+import { useRewardStore } from '@/learn/rewardStore';
 
 const habits = {
   badges: [],
@@ -34,6 +35,15 @@ describe('StreakView', () => {
     useTourStore.setState({ loaded: true }); // the account's progress is in
   });
   afterEach(cleanup);
+
+  it('should say the XP the finished lesson paid, and nothing when it paid none', () => {
+    getHabits.mockResolvedValue(habits);
+    useRewardStore.getState().reset();
+    render(<StreakView accessToken="t" itemId="lesson-01" onContinue={() => {}} />);
+    expect(document.querySelector(guideSelector('lesson.xp'))).toBeNull();
+    act(() => useRewardStore.getState().paid('lesson-01', 15));
+    expect(screen.getByText('+15 XP')).toBeTruthy();
+  });
 
   it('should read the habits with the token and show the streak and the line', async () => {
     getHabits.mockResolvedValue(habits);

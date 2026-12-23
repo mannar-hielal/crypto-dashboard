@@ -290,7 +290,8 @@ export const GROUPS: readonly Group[] = [
     label: 'Simulator games',
     headline: 'No ads between your trades.',
     text: 'Phone games are fun, but many are full of ads, and some make you watch one to refill your money. Here there are no ads, you can reset your account whenever you want, and the rules are the real ones: long and short, stop-loss, take-profit.',
-    theyWin: 'They have leaderboards and big communities. We have no leaderboards.',
+    theyWin:
+      'They have big communities. Our weekly leaderboard is small and counts learning only, never profit.',
   },
   {
     id: 'journals',

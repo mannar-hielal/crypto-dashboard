@@ -4,6 +4,8 @@ export interface User {
   id: string;
   email: string;
   username: string;
+  /** The chosen avatar; null or absent shows the letter */
+  avatarId?: string | null;
   emailVerifiedAt?: string | null;
   deletionRequestedAt?: string | null;
   termsAcceptedAt?: string | null;
@@ -294,100 +296,100 @@ export const LESSON_VERSION_SPAN = 40;
  * raise all three together with a lesson's `stepBase`
  */
 export const LESSON_FIRST_STEPS = {
-  'lesson-01': 61,
-  'lesson-ownership': 101,
-  'lesson-02': 101,
-  'lesson-04': 101,
+  'lesson-01': 101,
+  'lesson-ownership': 141,
+  'lesson-02': 141,
+  'lesson-04': 141,
   'lesson-coins': 61,
   'lesson-stablecoins': 61,
-  'lesson-wallets': 61,
+  'lesson-wallets': 101,
   'lesson-fees': 61,
-  'lesson-dapps': 61,
-  'lesson-first-buy': 61,
-  'lesson-pairs': 61,
+  'lesson-dapps': 101,
+  'lesson-first-buy': 101,
+  'lesson-pairs': 101,
   'lesson-order-book': 61,
   'lesson-orders': 61,
-  'lesson-slippage': 61,
+  'lesson-slippage': 101,
   'lesson-hype-trap': 61,
   'lesson-too-many-coins': 61,
   'lesson-position-size': 61,
   'lesson-bigger-picture': 61,
-  'lesson-quiet-hours': 61,
-  'lesson-chain-reaction': 61,
+  'lesson-quiet-hours': 101,
+  'lesson-chain-reaction': 101,
   'lesson-stop-orders': 61,
-  'lesson-order-plan': 61,
-  'lesson-total-exposure': 61,
+  'lesson-order-plan': 101,
+  'lesson-total-exposure': 101,
   'lesson-volatility-sizing': 61,
-  'lesson-spread-risk': 61,
-  'lesson-trading-speeds': 61,
-  'lesson-style-fit': 61,
+  'lesson-spread-risk': 101,
+  'lesson-trading-speeds': 101,
+  'lesson-style-fit': 101,
   'lesson-trade-plan': 61,
-  'lesson-chart-ideas': 61,
-  'lesson-read-candle': 61,
-  'lesson-swings-trends': 61,
-  'lesson-read-chart': 61,
-  'lesson-doji-pause': 61,
-  'lesson-hammer-star': 61,
-  'lesson-engulfing': 61,
+  'lesson-chart-ideas': 101,
+  'lesson-read-candle': 101,
+  'lesson-swings-trends': 101,
+  'lesson-read-chart': 101,
+  'lesson-doji-pause': 101,
+  'lesson-hammer-star': 101,
+  'lesson-engulfing': 101,
   'lesson-volume-check': 61,
   'lesson-floors-ceilings': 61,
   'lesson-level-bands': 61,
-  'lesson-breakouts': 61,
+  'lesson-breakouts': 101,
   'lesson-level-plan': 61,
-  'lesson-dip-bounce': 61,
-  'lesson-market-cycle': 61,
+  'lesson-dip-bounce': 101,
+  'lesson-market-cycle': 101,
   'lesson-lean': 61,
-  'lesson-three-charts': 61,
-  'lesson-turn-shapes': 61,
-  'lesson-pause-shapes': 61,
+  'lesson-three-charts': 101,
+  'lesson-turn-shapes': 101,
+  'lesson-pause-shapes': 101,
   'lesson-triangles': 61,
-  'lesson-pattern-fails': 61,
-  'lesson-indicators': 61,
-  'lesson-early-late': 61,
+  'lesson-pattern-fails': 101,
+  'lesson-indicators': 101,
+  'lesson-early-late': 101,
   'lesson-price-volume': 61,
   'lesson-fib-retracement': 61,
-  'lesson-fib-lineup': 61,
-  'lesson-fib-targets': 61,
+  'lesson-fib-lineup': 101,
+  'lesson-fib-targets': 101,
   'lesson-momentum-rsi': 61,
-  'lesson-macd': 61,
+  'lesson-macd': 101,
   'lesson-speed-together': 61,
-  'lesson-bollinger-bands': 61,
-  'lesson-squeeze': 61,
+  'lesson-bollinger-bands': 101,
+  'lesson-squeeze': 101,
   'lesson-atr': 61,
   'lesson-entry-styles': 61,
-  'lesson-early-or-proof': 61,
-  'lesson-style-to-order': 61,
+  'lesson-early-or-proof': 101,
+  'lesson-style-to-order': 101,
   'lesson-entry-traps': 61,
   'lesson-stop-room': 61,
   'lesson-exit-plan': 61,
   'lesson-trailing-stop': 61,
-  'lesson-divergence': 61,
-  'lesson-divergence-places': 61,
-  'lesson-confluence': 61,
+  'lesson-divergence': 101,
+  'lesson-divergence-places': 101,
+  'lesson-confluence': 101,
   'lesson-read-setup': 61,
   'lesson-behind-the-price': 61,
-  'lesson-supply-rules': 61,
+  'lesson-supply-rules': 101,
   'lesson-token-unlocks': 61,
   'lesson-real-use': 61,
   'lesson-public-ledger': 61,
-  'lesson-holder-costs': 61,
+  'lesson-holder-costs': 101,
   'lesson-coin-profit': 61,
   'lesson-why-journal': 61,
-  'lesson-what-to-write': 61,
-  'lesson-your-numbers': 61,
-  'lesson-pattern-or-luck': 61,
-  'lesson-rule-sheet': 61,
-  'lesson-backtest': 61,
-  'lesson-hold-up': 61,
+  'lesson-what-to-write': 101,
+  'lesson-your-numbers': 101,
+  'lesson-pattern-or-luck': 101,
+  'lesson-rule-sheet': 101,
+  'lesson-backtest': 101,
+  'lesson-hold-up': 101,
   'lesson-forward-test': 61,
   'lesson-after-a-loss': 61,
   'lesson-too-sure-too-busy': 61,
-  'lesson-stories-we-tell': 61,
+  'lesson-stories-we-tell': 101,
   'lesson-steady-hands': 61,
-  'lesson-practice-vs-real': 61,
-  'lesson-ready-check': 61,
+  'lesson-practice-vs-real': 101,
+  'lesson-ready-check': 101,
   'lesson-money-rules': 61,
-  'lesson-platform-check': 61,
+  'lesson-platform-check': 101,
   'lesson-plan-page': 61,
   'lesson-bad-day': 61,
   'lesson-first-run': 61,
@@ -1046,4 +1048,142 @@ export interface SetLeverageRequest {
 
 export interface JournalNoteRequest {
   text: string;
+}
+
+// ─── Profile, leagues and daily-return features ──────────────────────────────
+// The server holds its own copies of these lists (checked by `profileRules.test.ts`)
+
+export const AVATAR_IDS = [
+  'av-01',
+  'av-02',
+  'av-03',
+  'av-04',
+  'av-05',
+  'av-06',
+  'av-07',
+  'av-08',
+  'av-09',
+  'av-10',
+  'av-11',
+  'av-12',
+  'av-13',
+  'av-14',
+  'av-15',
+  'av-16',
+  'av-17',
+  'av-18',
+  'av-19',
+  'av-20',
+  'av-21',
+  'av-22',
+  'av-23',
+  'av-24',
+] as const;
+export type AvatarId = (typeof AVATAR_IDS)[number];
+
+/** The avatars that open with a checkpoint; every other one is open from the start */
+export const AVATAR_UNLOCKS: Partial<Record<AvatarId, LearnItemId>> = {
+  'av-17': 'checkpoint-ch3',
+  'av-18': 'checkpoint-ch6',
+  'av-19': 'checkpoint-ch9',
+  'av-20': 'checkpoint-ch12',
+  'av-21': 'checkpoint-ch15',
+  'av-22': 'checkpoint-ch18',
+  'av-23': 'checkpoint-ch21',
+  'av-24': 'checkpoint-ch24',
+};
+
+export const DAILY_GOAL_MINUTES = [5, 10, 15] as const;
+export type DailyGoalMinutes = (typeof DAILY_GOAL_MINUTES)[number];
+
+/** XP the server pays, once per lesson, checkpoint and review day */
+export const XP_REWARDS = { lesson: 15, checkpoint: 30, review: 10 } as const;
+
+/** The five leagues, lowest first: `league` is the index */
+export const LEAGUE_NAMES = ['Seedling', 'Sprout', 'Sapling', 'Oak', 'Summit'] as const;
+export type League = 0 | 1 | 2 | 3 | 4;
+
+export interface ProfileResponse {
+  avatarId: AvatarId | null;
+  dailyGoalMinutes: DailyGoalMinutes;
+  ladderVisible: boolean;
+  /** 0..23 in the learner's time zone; null = no reminder */
+  reminderHour: number | null;
+  totalSeconds: number;
+  /** The UTC day's */
+  todaySeconds: number;
+  totalXp: number;
+  weekXp: number;
+  league: League;
+  lessonsCompleted: number;
+  /** Item ids, such as `checkpoint-ch3`: the badges earned and the avatars opened */
+  passedCheckpoints: LearnItemId[];
+  streakDays: number;
+  streakFreezes: number;
+  /** The share of learners with fewer finished lessons; null until 50 learners have one */
+  percentile: number | null;
+}
+
+export interface UpdateProfileRequest {
+  avatarId?: AvatarId | null;
+  dailyGoalMinutes?: DailyGoalMinutes;
+  ladderVisible?: boolean;
+  reminderHour?: number | null;
+}
+
+export interface LearningTimeResponse {
+  todaySeconds: number;
+  totalSeconds: number;
+}
+
+export interface ReviewResponse {
+  /** XP this call paid: 10, or 0 (already paid today, or no finished lesson yet) */
+  awarded: number;
+}
+
+export interface LeaderboardRow {
+  rank: number;
+  initials: string;
+  avatarId: AvatarId | null;
+  xp: number;
+  me: boolean;
+}
+
+export interface LeaderboardResponse {
+  league: League;
+  /** ISO 8601: next Monday 00:00 UTC */
+  endsAt: string;
+  /** false: the learner left the ladder (`rows` is empty) */
+  visible: boolean;
+  /** Empty too while the account isn't eligible (e-mail not verified, deletion pending) */
+  rows: LeaderboardRow[];
+  lastWeek: {
+    /** YYYY-MM-DD */
+    weekStart: string;
+    rank: number;
+    /** The league played in that week */
+    league: League;
+    outcome: 'up' | 'stay' | 'down';
+  } | null;
+}
+
+/** What the profile feature stores about the account (for Export My Data) */
+export interface ProfileExport {
+  settings: {
+    avatarId: string | null;
+    dailyGoalMinutes: number;
+    ladderVisible: boolean;
+    reminderHour: number | null;
+    timeZone: string | null;
+    lastReminderOn: string | null;
+  };
+  learningTime: { day: string; seconds: number; lastAt: string }[];
+  xp: { key: string; amount: number; createdAt: string }[];
+  leagueWeeks: {
+    weekStart: string;
+    league: number;
+    groupNo: number;
+    xp: number;
+    xpAt: string | null;
+  }[];
 }

@@ -9958,3 +9958,96 @@ no right-answer position over three (0 x2, 1 x3, 2 x2, 3 x3). Text from note 191
 - **Percent:** the map's percent moves down by a point for everyone who had finished what was there (the checkpoint is a new counted stop).
 - **Rollback:** the web app alone may be rolled back. The API alone may not: an older API refuses the new checkpoint's pass (400), which the app keeps on the
   device and sends again once the API is back.
+
+### 2026-12-23 — Number-heavy lesson cards made simpler
+
+The first repeated problem from the learning review of all 97 lessons: cards that report our tests were
+walls of figures. Owner: simplify all number-heavy cards, no pilot.
+
+- **Layout for a test card:** at most two results, said as "about 4 in 10"; say it when chance did as
+  well; one line for the size of the test and "Our own test, not a rule."; no comparisons with other
+  lessons and no side details.
+- **Example and chart cards** keep only the figures the story, a sum, a quiz or a later lesson needs.
+- Text only, in `lessons.ts`: no card added, removed or moved, so no `stepBase` change and no progress
+  reset. Sum cards, quizzes, Whys and recaps are as before.
+- Every old and new pair was checked by a second reader; figures that a Why or a later lesson cites were
+  kept or put back. Lesson tests now assert the new wording.
+- **Left as they are:** the pictures and some Whys and checkpoint explanations still give exact counts.
+
+### 2026-12-23 — Words and results explained before they are used
+
+The second repeated problem from the learning review: 21 findings in 18 lessons; 20 fixed (Lesson 95’s page card is full). Fixed with wording
+only (no card added, removed or moved, so no progress reset): plain words at first use (market order,
+liquidation price, break even, bands), steps shown before an order quiz asks for them, and unused
+detail removed. Lesson 59's order quiz no longer puts the stop on the floor or ceiling, and Lesson
+64's order quiz has four steps.
+
+### 2026-12-23 — The learning review's show-stoppers fixed
+
+- **Lesson 3:** "Your call" now asks what could be known on the day, so a true answer about the
+  price is no longer marked wrong.
+- **Lesson 20:** says cross margin, the practice default, can lose the whole USDT balance.
+- **Lesson 44:** the flip price and the stop are two prices; the stop sits a little beyond.
+- **Lesson 62:** the two-piece sum now shows where 20 coins comes from. A changed sum, fact checked.
+- Lesson 59's was fixed with the previous entry. No card added or moved, so no progress reset.
+
+### 2026-12-23 — The rest of the learning review, fixed in place
+
+A text pass over all 97 lessons on the review's remaining findings (owner: finish the issues, then one
+PR).
+
+- Quizzes and "Your call": wrong options are now real beginner mistakes, about as long as the right
+  one. Order, count and the right answer's place are unchanged.
+- Shorter sentences, one word for one thing, and lost caveats or unclear wording fixed.
+- Every change was checked against the original by a second reader; 88 problems found there were
+  fixed. Lesson tests assert the new wording.
+- No card, quiz or step was added, removed or moved, so no progress is reset.
+- **Left open:** findings that need cards moved or added, new pictures or app support. Listed in the
+  git-ignored notes (361).
+
+### 2026-12-23 — Cards and quizzes moved in 54 lessons (progress reset)
+
+The owner approved the review findings that needed screens moved, added or split, knowing it resets
+progress on each changed lesson.
+
+- Quizzes now come earlier and between cards, overfull cards are split, and a few repeated cards and
+  quizzes are cut or swapped. No new art, widget or tour.
+- **Reset:** `stepBase` +40 on the 54 lessons, the SDK's `LESSON_FIRST_STEPS`, the server's
+  `LESSON_FIRST_STEP`, and migration `20261223120000_reset_moved_lessons`. Checkpoint passes stay.
+- **Rollback:** after this release never roll back the web app or the API alone, only both: the new
+  API refuses the previous app's lesson saves, and the old API refuses the new app's (`git.md`,
+  Emergencies).
+- The same day, the open points that needed no new material: eight more quizzes (those lessons now
+  ask up to 7), two cards cut (L42, L54), and picture labels.
+- **Left open:** fixes that need a new lesson, new drawings or chart scenes, or tour support.
+
+### 2026-12-23 — feat: profile, leagues and daily-return features
+
+Owner-approved; spec and rules in [`PROFILE_AND_LEAGUES.md`](./PROFILE_AND_LEAGUES.md).
+
+- **Owner decision:** the old "no leaderboard or XP" rule (2026-11-18, Lesson 4's entry and the
+  landing page's "We have no leaderboards") is **cancelled**. Everyone with a verified e-mail is on
+  the ladder by default, with a switch to leave. Others see initials, picture, XP and place only.
+  Nothing ever ranks profit or trading. No photo upload, paid rewards or certificates.
+- **XP** (server-awarded, once per key): lesson first finish 15, checkpoint first pass 30, daily
+  review 10 a day. No backfill. A lesson pays only if the tracked seconds are at least
+  60 x (lesson awards held + 1). The client reports time only while a lesson or checkpoint is open,
+  the tab is visible and the learner was active in the last 90 s, and reports before it saves a
+  finish. A lesson that didn't pay is not retried.
+- **Leagues:** five (Seedling, Sprout, Sapling, Oak, Summit), week from Monday 00:00 UTC, groups of
+  30, top 10 with XP move up, rank 21 and below move down in groups of 10 or more.
+- **Client:** avatar in the top bar with Profile and Leaderboard in its menu; `/profile` and
+  `/leaderboard` (signed in, `noindex`, disallowed in `robots.txt`); XP and the new badge at the end
+  of a lesson or checkpoint; daily review; streak freezes; last week's result once
+  (`cd-league-recap:<account>` in localStorage); Export My Data includes the new server data;
+  Privacy 1.9 and Terms 1.3.
+- **Rollback:** the migration (`20261223140000_profile_leagues`) only adds nullable or defaulted
+  columns and new tables, so the previous API runs on the new database, and either side can be
+  rolled back for this feature. Previous web app, new API: it ignores `xpAwarded` and `avatarId`;
+  learners stay on the ladder but have no switch until the web app is back. New web app, previous
+  API: the profile and leaderboard pages say they couldn't load, time reports fail quietly and no XP
+  or time is recorded; lessons still save. This does not lift the rollback rule of the lesson reset
+  released the same day (both sides together).
+- **Terms §16** promises an e-mail for material changes: whether this is one is the owner's call.
+- **Gates:** type-check, lint, `test:coverage`, `format:check`, `case-coverage --strict`, e2e
+  (chromium and mobile-chrome).

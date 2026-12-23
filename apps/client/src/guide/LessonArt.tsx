@@ -8396,7 +8396,7 @@ function CountBarsBreak() {
         All: 45 of 95 (47%)
       </Say>
       <Say x={204} y={152} tone="amber">
-        our recipe: small, overlapping
+        our own test; a small sample
       </Say>
     </>
   );
@@ -8779,50 +8779,6 @@ function Seasons() {
   );
 }
 
-/** Median daily volume per part, drawn from the real numbers on the card */
-function PhaseBars() {
-  const base = 98;
-  const k = 56 / 14490;
-  const bars: [number, number, string, boolean][] = [
-    [128, 6938, 'base', false],
-    [176, 7236, 'climb', false],
-    [224, 7308, 'stall', false],
-    [272, 14490, 'fall', true],
-  ];
-  return (
-    <>
-      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
-      <Say x={204} y={22} tone="muted">
-        typical day, Bitcoin traded
-      </Say>
-      {bars.map(([cx, n, name, hot]) => (
-        <g key={name}>
-          <rect
-            x={cx - 18}
-            y={base - n * k}
-            width="36"
-            height={n * k}
-            rx="2"
-            className={`${styles.body} ${hot ? styles.amber : styles.muted}`}
-          />
-          <Say x={cx} y={base - n * k - 5} tone="white">
-            {n.toLocaleString('en-US')}
-          </Say>
-          <Say x={cx} y={base + 14} tone="white">
-            {name}
-          </Say>
-        </g>
-      ))}
-      <Say x={204} y={130} tone="muted">
-        drawn from real numbers; the app
-      </Say>
-      <Say x={204} y={146} tone="muted">
-        draws no volume bars
-      </Say>
-    </>
-  );
-}
-
 /** How many days each part lasted: no two alike, and the last still open */
 function CycleLengths() {
   const base = 98;
@@ -8938,8 +8894,15 @@ function FlipSteps() {
       ))}
       <PathArrow
         points={[
-          [160, 31],
-          [172, 31],
+          [160, 25],
+          [174, 25],
+        ]}
+        className={styles.muted}
+      />
+      <PathArrow
+        points={[
+          [174, 38],
+          [160, 38],
         ]}
         className={styles.muted}
       />
@@ -8959,23 +8922,29 @@ function FlipSteps() {
         ]}
         className={styles.muted}
       />
-      <Say x={204} y={82} tone="amber">
+      <Say x={204} y={70} tone="amber">
         up to neutral
       </Say>
-      <Say x={204} y={95} tone="white">
+      <Say x={204} y={81} tone="white">
         first close under the last low
       </Say>
-      <Say x={204} y={111} tone="amber">
+      <Say x={204} y={93} tone="amber">
         neutral to down
       </Say>
-      <Say x={204} y={124} tone="white">
+      <Say x={204} y={104} tone="white">
         a lower high and a lower low
       </Say>
-      <Say x={204} y={140} tone="amber">
+      <Say x={204} y={116} tone="amber">
         down to neutral
       </Say>
-      <Say x={204} y={152} tone="white">
+      <Say x={204} y={127} tone="white">
         close over the last lower high
+      </Say>
+      <Say x={204} y={139} tone="amber">
+        neutral to up
+      </Say>
+      <Say x={204} y={150} tone="white">
+        a higher high and a higher low
       </Say>
     </>
   );
@@ -11234,14 +11203,8 @@ const PeekFibTargets = peek([
   { Icon: Coins, line1: 'Sell in', line2: 'pieces' },
 ]);
 
-/**
- * A made-up climb, a dip, and the first move copied up from the dip low as three dashed lines. `flip` draws the
- * mirror: a fall, a bounce, and the copies going down
- */
-function ExtProject({ flip = false }: { flip?: boolean } = {}) {
-  const y = (v: number) => (flip ? 162 - v : v);
-  // A label sits above its point, or below it in the mirror
-  const dy = (n: number) => (flip ? -n : n);
+/** A made-up climb, a dip, and the first move copied up from the dip low as three dashed lines */
+function ExtProject() {
   const path: readonly Point[] = [
     [116, 128],
     [128, 114],
@@ -11250,13 +11213,13 @@ function ExtProject({ flip = false }: { flip?: boolean } = {}) {
     [160, 96],
     [176, 108],
   ];
-  const d = path.map(([x, v], i) => `${i ? 'L' : 'M'}${x} ${y(v)}`).join(' ');
+  const d = path.map(([x, v], i) => `${i ? 'L' : 'M'}${x} ${v}`).join(' ');
   const lines: [string, number][] = [
     ['1.0', 68],
     ['1.272', 57],
     ['1.618', 43],
   ];
-  const mid = (y(108) + y(68)) / 2;
+  const mid = (108 + 68) / 2;
   return (
     <>
       <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
@@ -11265,25 +11228,25 @@ function ExtProject({ flip = false }: { flip?: boolean } = {}) {
           <line
             x1="176"
             x2="276"
-            y1={y(v)}
-            y2={y(v)}
+            y1={v}
+            y2={v}
             className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
             strokeWidth="1.5"
           />
-          <Say x={298} y={y(v) + 4} tone="amber">
+          <Say x={298} y={v + 4} tone="amber">
             {name}
           </Say>
         </g>
       ))}
       <path d={d} className={`${styles.stroke} ${styles.white}`} />
       <path
-        d={`M106 ${y(128)} L110 ${y(128)} L110 ${y(88)} L106 ${y(88)}`}
+        d="M106 128 L110 128 L110 88 L106 88"
         className={`${styles.stroke} ${styles.muted}`}
         fill="none"
         strokeWidth="1.5"
       />
       <path
-        d={`M190 ${y(108)} L194 ${y(108)} L194 ${y(68)} L190 ${y(68)}`}
+        d="M190 108 L194 108 L194 68 L190 68"
         className={`${styles.stroke} ${styles.amber}`}
         fill="none"
         strokeWidth="1.5"
@@ -11291,23 +11254,21 @@ function ExtProject({ flip = false }: { flip?: boolean } = {}) {
       <Say x={202} y={mid + 4} tone="amber" anchor="start">
         copy
       </Say>
-      <Say x={150} y={y(88) - dy(8)} tone="white">
-        {flip ? 'low' : 'high'}
+      <Say x={150} y={80} tone="white">
+        high
       </Say>
-      <Say x={122} y={y(128) + dy(13)} tone="white">
-        {flip ? 'high' : 'low'}
+      <Say x={122} y={141} tone="white">
+        low
       </Say>
-      <Say x={172} y={y(108) + dy(13)} tone="muted">
-        {flip ? 'bounce' : 'dip low'}
+      <Say x={172} y={121} tone="muted">
+        dip low
       </Say>
       <Say x={204} y={149} tone="muted">
-        {flip ? 'first move, copied down' : 'first move, copied up'}
+        first move, copied up
       </Say>
     </>
   );
 }
-
-const ExtMirror = () => <ExtProject flip />;
 
 /** Our count: how often a target came before a close under the dip low, and under a stop that fires on a touch */
 function TargetBars() {
@@ -12120,7 +12081,7 @@ const PeekBands = peek([
   { Icon: ChartLine, line1: 'Average', line2: 'and a gap' },
   { Icon: Ruler, line1: 'Wide or', line2: 'narrow' },
   { Icon: Prohibit, line1: 'Not a', line2: 'fence' },
-  { Icon: Target, line1: 'Touch is', line2: 'no signal' },
+  { Icon: Target, line1: 'Beyond is', line2: 'no signal' },
 ]);
 
 /** Four made-up closes, 96, 104, 96 and 104, round their average of 100: each with a bar showing how far it sits */
@@ -14266,7 +14227,7 @@ const PeekDivergencePlaces = peek([
   { Icon: MagnifyingGlass, line1: 'A place', line2: 'to look' },
   { Icon: Stack, line1: 'Zones,', line2: 'shapes' },
   { Icon: Gauge, line1: 'A place', line2: 'is no odds' },
-  { Icon: Warning, line1: 'A wrong', line2: 'price' },
+  { Icon: Warning, line1: 'Proves it', line2: 'wrong' },
 ]);
 
 /** A zone with the wrong price above it, a reading under it, and equal odds at a zone and anywhere */
@@ -14282,7 +14243,7 @@ function PlaceNotOdds() {
         className={`${styles.stroke} ${styles.amber} ${styles.dashed}`}
       />
       <Say x={204} y={20} tone="amber">
-        wrong price
+        proves it wrong
       </Say>
       <rect x="108" y="36" width="192" height="26" rx="4" className={styles.panel} />
       <Say x={204} y={53} tone="white">
@@ -14464,7 +14425,7 @@ function ClueCount() {
     ['a candle', 33, 17, ['hammer']],
     ['a line’s reading', 54, 29, ['RSI, histogram,', 'divergence']],
     ['a shape', 87, 17, null],
-    ['a bigger clock', 108, 17, null],
+    ['weekly chart', 108, 17, null],
   ];
   return (
     <>
@@ -14589,7 +14550,7 @@ const PeekReadSetup = peek([
 /** The eight steps of the reading order, one under the other, with one arrow down beside them */
 function ReadOrder() {
   const steps = [
-    'bigger clock',
+    'weekly chart',
     'the place',
     'a shape',
     'line’s two points',
@@ -15342,12 +15303,12 @@ function SplitBar() {
 /** Arbitrum's 10 billion starting coins by group (docs, read 22 Dec 2026); striped = on a vesting lock */
 function ArbSplit() {
   const parts: [number, string, boolean][] = [
-    [35.28, 'DAO treasury 35.28%', false],
+    [35.28, 'vote-run fund (DAO) 35.28%', false],
     [26.94, 'team, contributors, advisors 26.94%', true],
     [17.53, 'investors 17.53%', true],
-    [11.62, 'users (airdrop) 11.62%', false],
-    [7.5, 'Foundation 7.5%', true],
-    [1.13, 'DAOs (airdrop) 1.13%', false],
+    [11.62, 'users, given free 11.62%', false],
+    [7.5, 'Arbitrum Foundation 7.5%', true],
+    [1.13, 'other DAOs, free 1.13%', false],
   ];
   const id = `arb-split-stripes-${useId().replace(/:/g, '')}`;
   let x = 96;
@@ -15786,7 +15747,7 @@ const PeekPublicLedger = peek([
   { Icon: Cube, line1: 'On-chain', line2: 'data' },
   { Icon: MagnifyingGlass, line1: 'Block', line2: 'explorer' },
   { Icon: Bank, line1: 'Coins on', line2: 'exchanges' },
-  { Icon: ListChecks, line1: 'Our', line2: 'count' },
+  { Icon: ListChecks, line1: 'A made-up', line2: 'count' },
 ]);
 
 /** A made-up post about coins landing on an exchange, and three friends' answers */
@@ -15976,10 +15937,10 @@ function CountBarsFlow() {
         </g>
       ))}
       <Say x={206} y={124} tone="amber">
-        amber: after a fall in the balance
+        amber: after exchanges held fewer
       </Say>
       <Say x={206} y={137} tone="white">
-        white: after a rise
+        white: after they held more
       </Say>
       <Say x={206} y={151} tone="muted">
         RiverCoin, made up · 40 stretches
@@ -20795,7 +20756,6 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   peekCycle: PeekCycle,
   cycleLoop: CycleLoop,
   seasons: Seasons,
-  phaseBars: PhaseBars,
   cycleLengths: CycleLengths,
   peekLean: PeekLean,
   leanBend: LeanBend,
@@ -20851,7 +20811,6 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   lineBars: LineBars,
   peekFibTargets: PeekFibTargets,
   extProject: ExtProject,
-  extMirror: ExtMirror,
   targetBars: TargetBars,
   scaleOut: ScaleOut,
   peekMomentumRsi: PeekMomentumRsi,

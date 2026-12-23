@@ -64,6 +64,9 @@ function hasRefreshCookie(request: FastifyRequest): boolean {
 /** 🔐 Login attempts per visitor: brute-force / credential-stuffing cap (exported for its test) */
 export const LOGIN_RATE_LIMIT = { max: 10, timeWindow: '15 minutes' };
 
+/** Username changes per visitor: the 409 says whether a name exists, so keep probing slow */
+const USERNAME_RATE_LIMIT = { max: 10, timeWindow: '15 minutes' };
+
 export const REFRESH_RATE_LIMIT = {
   timeWindow: '15 minutes',
   max: (request: FastifyRequest) => (hasRefreshCookie(request) ? 20 : 100),
@@ -91,6 +94,7 @@ const userResponse = {
     id: { type: 'string' },
     email: { type: 'string' },
     username: { type: 'string' },
+    avatarId: { type: ['string', 'null'] },
     emailVerifiedAt: { type: ['string', 'null'] },
     // A pending deletion: the dashboard's banner (with its Cancel) reads it after sign-in
     deletionRequestedAt: { type: ['string', 'null'] },
@@ -114,6 +118,7 @@ type PublicUserRow = Pick<
   | 'id'
   | 'email'
   | 'username'
+  | 'avatarId'
   | 'emailVerifiedAt'
   | 'deletionRequestedAt'
   | 'termsAcceptedAt'
@@ -126,6 +131,7 @@ function publicUser(user: PublicUserRow) {
     id: user.id,
     email: user.email,
     username: user.username,
+    avatarId: user.avatarId ?? null,
     emailVerifiedAt: user.emailVerifiedAt?.toISOString() ?? null,
     deletionRequestedAt: user.deletionRequestedAt?.toISOString() ?? null,
     termsAcceptedAt: user.termsAcceptedAt?.toISOString() ?? null,
@@ -1235,7 +1241,11 @@ export async function authRoutes(app: FastifyInstance) {
   // ─── UPDATE USERNAME (protected) ─────────────────────────────────────────────
   app.patch(
     '/username',
-    { schema: updateUsernameSchema, onRequest: [app.authenticate] },
+    {
+      schema: updateUsernameSchema,
+      onRequest: [app.authenticate],
+      config: { rateLimit: USERNAME_RATE_LIMIT },
+    },
     async (request, reply) => {
       const { userId } = request.user as { userId: string };
       const { username } = request.body as { username?: string };
@@ -1254,13 +1264,20 @@ export async function authRoutes(app: FastifyInstance) {
         return reply.status(409).send({ error: 'Username already taken' });
       }
 
-      const user = await app.prisma.user.update({
-        where: { id: userId },
-        data: { username: normalizedUsername },
-        omit: { password: true },
-      });
-
-      return reply.send({ user: publicUser(user) });
+      try {
+        const user = await app.prisma.user.update({
+          where: { id: userId },
+          data: { username: normalizedUsername },
+          omit: { password: true },
+        });
+        return reply.send({ user: publicUser(user) });
+      } catch (err) {
+        // Someone took the name between the check and the write: the unique index says so
+        if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
+          return reply.status(409).send({ error: 'Username already taken' });
+        }
+        throw err;
+      }
     }
   );
 
