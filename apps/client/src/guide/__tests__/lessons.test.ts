@@ -1414,7 +1414,7 @@ describe('lessons', () => {
     // The analogy is Berwyn's and says where it stops matching
     const analogy = l.cards.find((c) => c.title === 'A token uses a road that exists')!.analogy;
     expect(analogy?.who).toBe('tock');
-    expect(analogy?.text).toMatch(/shop.*Where it stops matching/);
+    expect(analogy?.text).toMatch(/shop.*One difference/);
     // Stablecoins come next, so the altcoin card says they try not to swing
     expect(l.cards.find((c) => c.title === 'Altcoins')?.text).toMatch(/Stablecoins are altcoins/);
     // Your call: the honest answer is to find out who made it
@@ -1486,7 +1486,7 @@ describe('lessons', () => {
     // The analogy is Berwyn's, starts the approved way and says where it stops matching
     const analogy = l.cards.find((c) => c.title === 'A ticket for a dollar')!.analogy;
     expect(analogy?.who).toBe('tock');
-    expect(analogy?.text).toMatch(/^Think of it as a cloakroom ticket.*Where it stops matching/);
+    expect(analogy?.text).toMatch(/^Think of it as a cloakroom ticket.*One difference/);
     // Quizzes: match the three kinds, put a profit's steps in order, then two multiple choice
     const quiz = (title: string) => l.cards.find((c) => c.title === title)!.quiz!;
     expect(quiz('What stands behind the ticket?').format).toBe('match');
@@ -1636,7 +1636,7 @@ describe('lessons', () => {
     // The bus is Berwyn's analogy, and says where it stops matching
     const bus = l.cards.find((c) => c.title === 'A block is a bus')!.analogy;
     expect(bus?.who).toBe('tock');
-    expect(bus?.text).toMatch(/^Think of it as a bus.*Where it stops matching/);
+    expect(bus?.text).toMatch(/^Think of it as a bus.*One difference/);
     // Our real example: bitcoin's average fee, April 2024 (about $5, $128 on 20 April, $35 on 21 April)
     const spike = l.cards.find((c) => c.title === 'A real fee spike')!;
     expect(spike.text).toMatch(/few dollars, about \$4.*20 April.*about \$128.*about \$35/);
@@ -1707,7 +1707,7 @@ describe('lessons', () => {
     for (const title of ['A machine with no shopkeeper', 'Two jars instead of a queue']) {
       const analogy = l.cards.find((c) => c.title === title)!.analogy;
       expect(analogy?.who, title).toBe('tock');
-      expect(analogy?.text, title).toMatch(/^Think of it as .*Where it stops matching/);
+      expect(analogy?.text, title).toMatch(/^Think of it as .*One difference/);
     }
     // The new terms; a reused one names its lesson (the "Lesson N" rule checks it)
     expect(l.cards.flatMap((c) => cardTermIds(c))).toEqual([
@@ -2744,7 +2744,7 @@ describe('lessons', () => {
     expect(card('Leaving the stall downward').text).toMatch(/hindsight\]\], from Lesson 15/);
     expect(l.cards.some((c) => c.practice)).toBe(false);
     // The one analogy says where it stops matching; the real-number pictures carry the cards' figures
-    expect(card('Think of it as seasons').analogy?.text).toMatch(/It stops matching here/);
+    expect(card('Think of it as seasons').analogy?.text).toMatch(/One difference/);
     // The volume card was cut (owner 2026-12-23): not in the peek or the recap, never quizzed
     expect(l.cards.some((c) => /volume/i.test(c.text ?? ''))).toBe(false);
     expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 43/);
@@ -2819,7 +2819,7 @@ describe('lessons', () => {
     expect(termIds(card('A lean, not a forecast').text ?? '')).toEqual(['bias']);
     expect(termIds(card('A real one').text ?? '')).toEqual(['hindsight']);
     expect(card('A real one').text).toMatch(/hindsight\]\] \(Lesson 15\)/);
-    expect(card('A bend in the road').analogy?.text).toMatch(/Where it stops matching/);
+    expect(card('A bend in the road').analogy?.text).toMatch(/One difference/);
     expect(card('A false alarm').text).toMatch(/slow false breakout \(Lesson 39\)/);
     expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 44/);
   });
@@ -4297,9 +4297,7 @@ describe('lessons', () => {
     expect(l.cards.filter((c) => c.analogy).map((c) => [c.title, c.analogy!.who])).toEqual([
       ['Selling in pieces', 'tick'],
     ]);
-    expect(card('Selling in pieces').analogy!.text).toMatch(
-      /^Think of it as .*Where it stops matching/
-    );
+    expect(card('Selling in pieces').analogy!.text).toMatch(/^Think of it as .*One difference/);
     // A tool that does not predict, said plainly
     expect(card('What the count leaves out').text).toMatch(
       /Nothing here says price will reach one/
@@ -4451,7 +4449,7 @@ describe('lessons', () => {
       ['Think of it as a speedometer', 'tick'],
     ]);
     expect(card('Think of it as a speedometer').analogy!.text).toMatch(
-      /^Think of it as .*Where it stops matching/
+      /^Think of it as .*One difference/
     );
     // RSI is not in the app, said plainly, and never "add an RSI"; Momentum is
     expect(card('Squeezed into 0 to 100').text).toMatch(/RSI is not in the Indicators menu/);
@@ -4640,7 +4638,7 @@ describe('lessons', () => {
       ['Think of it as two runners', 'tock'],
     ]);
     expect(card('Think of it as two runners').analogy!.text).toMatch(
-      /^Think of it as .*Where it stops matching/
+      /^Think of it as .*One difference/
     );
     // New terms, two a card at most; the reused ones link by their ids
     expect(termIds(card('Fast average minus slow average').text ?? '')).toEqual([
@@ -4785,7 +4783,7 @@ describe('lessons', () => {
       ['Think of it as two thermometers', 'tick'],
     ]);
     expect(card('Think of it as two thermometers').analogy!.text).toMatch(
-      /^Think of it as .*Where it stops matching/
+      /^Think of it as .*One difference/
     );
     // Terms, two a card at most; new ones none
     expect(termIds(card('One set of closes').text ?? '')).toEqual(['rsi', 'macd']);
@@ -4948,7 +4946,7 @@ describe('lessons', () => {
       ['Three lines round the average', 'tick'],
     ]);
     expect(card('Three lines round the average').analogy!.text).toMatch(
-      /^Think of it as a dog on a long lead.*Where it stops matching/
+      /^Think of it as a dog on a long lead.*One difference/
     );
     // Terms, one a card; the four new ones, each once
     expect(l.cards.flatMap((c) => termIds(c.text ?? ''))).toEqual([
@@ -5147,7 +5145,7 @@ describe('lessons', () => {
       ['The narrowest bands in 125 days', 'tock'],
     ]);
     expect(card('The narrowest bands in 125 days').analogy!.text).toMatch(
-      /^Think of it as a long quiet in a classroom.*may speak.*Where it stops matching/
+      /^Think of it as a long quiet in a classroom.*may speak.*One difference/
     );
     // Terms: the two on card 3 and the average range, each reused one defined elsewhere, the new one once
     expect(l.cards.flatMap((c) => termIds(c.text ?? ''))).toEqual([
@@ -5331,7 +5329,7 @@ describe('lessons', () => {
       ['Fourteen days, smoothed', 'tick'],
     ]);
     expect(card('Fourteen days, smoothed').analogy!.text).toMatch(
-      /^Think of it as a river’s usual width.*Where it stops matching/
+      /^Think of it as a river’s usual width.*One difference/
     );
     // No practice is possible (ATR is not in the app), and no forecast wording, worried mood, hype or chapter numbers
     expect(l.cards.some((c) => c.practice)).toBe(false);
@@ -6597,7 +6595,7 @@ describe('lessons', () => {
       'fully-diluted-value',
     ]);
     expect(l.cards.filter((c) => c.analogy)).toHaveLength(1);
-    expect(card('Three counts').analogy!.text).toMatch(/hall: 1,000 seats planned.*stops matching/);
+    expect(card('Three counts').analogy!.text).toMatch(/hall: 1,000 seats planned.*One difference/);
     expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
     expect(l.cards.some((c) => c.practice)).toBe(false);
     expect(l.checks).toHaveLength(0);
@@ -6723,7 +6721,7 @@ describe('lessons', () => {
     expect(cardTermIds(card('An unlock opens, it does not sell'))).toEqual(['token-unlock']);
     expect(l.cards.filter((c) => c.analogy)).toHaveLength(1);
     expect(card('Locked, then handed out').analogy!.text).toMatch(
-      /allowance paid in parts.*stops matching/
+      /allowance paid in parts.*One difference/
     );
     expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
     expect(l.cards.some((c) => c.practice)).toBe(false);
@@ -6830,7 +6828,7 @@ describe('lessons', () => {
     expect(cardTermIds(card('Put it on one page'))).toEqual(['fact-sheet']);
     expect(l.cards.filter((c) => c.analogy)).toHaveLength(1);
     expect(card('One address, one person?').analogy!.text).toMatch(
-      /mailbox slots \(Lesson 7\).*stops matching/
+      /mailbox slots \(Lesson 7\).*One difference/
     );
     expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
     expect(l.cards.some((c) => c.practice)).toBe(false);
@@ -7194,9 +7192,7 @@ describe('lessons', () => {
     expect(cardTermIds(card('A till at closing'))).toEqual(['sopr']);
     expect(cardTermIds(card('Value locked'))).toEqual(['tvl']);
     expect(l.cards.filter((c) => c.analogy)).toHaveLength(1);
-    expect(card('A till at closing').analogy!.text).toMatch(
-      /^Think of it as .* It stops matching here/
-    );
+    expect(card('A till at closing').analogy!.text).toMatch(/^Think of it as .* One difference/);
     expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
     // No practice tour exists for reading a closed trade's ratio ("practice tour pending"): the journal note stands in
     expect(l.cards.some((c) => c.practice)).toBe(false);
@@ -7343,7 +7339,7 @@ describe('lessons', () => {
     expect(cardTermIds(card('Write it at the time'))).toEqual(['hindsight']);
     expect(cardTermIds(card('Read it back'))).toEqual(['feedback-loop']);
     expect(l.cards.filter((c) => c.analogy)).toHaveLength(1);
-    expect(card('Read it back').analogy!.text).toMatch(/^Think of it as .* It stops matching here/);
+    expect(card('Read it back').analogy!.text).toMatch(/^Think of it as .* One difference/);
     expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
     // No practice tour exists for writing a note ("practice tour pending"): no button is offered
     expect(l.cards.some((c) => c.practice)).toBe(false);
@@ -7627,9 +7623,7 @@ describe('lessons', () => {
     expect(cardTermIds(card('The average per trade'))).toEqual(['expectancy']);
     expect(cardTermIds(card('Edge, said carefully'))).toEqual(['edge']);
     expect(l.cards.filter((c) => c.analogy)).toHaveLength(1);
-    expect(card('Size the result in R').analogy!.text).toMatch(
-      /^Think of it as .* Where it stops matching/
-    );
+    expect(card('Size the result in R').analogy!.text).toMatch(/^Think of it as .* One difference/);
     expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
     // No practice tour exists for reading closes ("practice tour pending"): no button is offered
     expect(l.cards.some((c) => c.practice)).toBe(false);
@@ -7895,7 +7889,7 @@ describe('lessons', () => {
     expect(cardTermIds(card('A pattern in your tags'))).toEqual(['journal-tag']);
     expect(l.cards.filter((c) => c.analogy)).toHaveLength(2);
     for (const t of ['How wide is luck?', 'The fall from the top']) {
-      expect(card(t).analogy!.text).toMatch(/^Think of it as .* Where it stops matching/);
+      expect(card(t).analogy!.text).toMatch(/^Think of it as .* One difference/);
     }
     expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
     // No practice tour exists for reading closes ("practice tour pending"): no button is offered
@@ -8069,7 +8063,7 @@ describe('lessons', () => {
     expect(cardTermIds(card('Wins against losses'))).toEqual(['profit-factor']);
     expect(l.cards.filter((c) => c.analogy)).toHaveLength(1);
     expect(card('A system is rules on a sheet').analogy!.text).toMatch(
-      /^Think of it as .* Where it stops matching/
+      /^Think of it as .* One difference/
     );
     expect(card('A system is rules on a sheet').text).toMatch(/Lesson 95 grows this sheet/);
     expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
@@ -8298,9 +8292,7 @@ describe('lessons', () => {
     expect(cardTermIds(card('What a backtest is'))).toEqual(['backtest']);
     expect(cardTermIds(card('Next open, not the level'))).toEqual(['look-ahead']);
     expect(l.cards.filter((c) => c.analogy)).toHaveLength(1);
-    expect(card('What a backtest is').analogy!.text).toMatch(
-      /^Think of it as .* Where it stops matching/
-    );
+    expect(card('What a backtest is').analogy!.text).toMatch(/^Think of it as .* One difference/);
     expect(card('What a backtest is').text).toMatch(/The app has no backtester: you do it by hand/);
     expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
     // No practice tour exists (`practice-position-box` is pending): no button is offered
@@ -8466,7 +8458,7 @@ describe('lessons', () => {
     expect(cardTermIds(card('What if'))).toEqual(['stress-test']);
     expect(cardTermIds(card('Size decides'))).toEqual(['risk-of-ruin']);
     expect(l.cards.filter((c) => c.analogy)).toHaveLength(1);
-    expect(card('Best of many').analogy!.text).toMatch(/^Think of it as .* It stops matching here/);
+    expect(card('Best of many').analogy!.text).toMatch(/^Think of it as .* One difference/);
     expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
     expect(l.cards.some((c) => c.practice)).toBe(false);
     expect([l.tour, l.tryWidget, l.tryIntro]).toEqual([undefined, undefined, undefined]);
@@ -8582,7 +8574,7 @@ describe('lessons', () => {
     expect(cardTermIds(card('A test on live candles'))).toEqual(['forward-test']);
     expect(l.cards.filter((c) => c.analogy)).toHaveLength(1);
     expect(card('A test on live candles').analogy!.text).toMatch(
-      /^Think of it as .* It stops matching here/
+      /^Think of it as .* One difference/
     );
     expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
     expect(l.cards.some((c) => c.practice)).toBe(false);
@@ -8668,9 +8660,7 @@ describe('lessons', () => {
     expect(cardTermIds(card('A loss can weigh more'))).toEqual(['loss-aversion']);
     expect(cardTermIds(card('Revenge trading'))).toEqual(['revenge-trading']);
     expect(l.cards.filter((c) => c.analogy)).toHaveLength(1);
-    expect(card('Revenge trading').analogy!.text).toMatch(
-      /^Think of it as .* It stops matching here/
-    );
+    expect(card('Revenge trading').analogy!.text).toMatch(/^Think of it as .* One difference/);
     expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
     expect(l.cards.some((c) => c.practice)).toBe(false);
     expect([l.tour, l.tryWidget, l.tryIntro]).toEqual([undefined, undefined, undefined]);
@@ -8833,7 +8823,7 @@ describe('lessons', () => {
     expect(cardTermIds(card('The rush to join'))).toEqual(['fomo', 'fear-and-greed']);
     expect(l.cards.filter((c) => c.analogy)).toHaveLength(1);
     expect(card('A win feels like skill').analogy!.text).toMatch(
-      /^Think of it as .* Where it stops matching/
+      /^Think of it as .* One difference/
     );
     expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
     expect(l.cards.some((c) => c.practice)).toBe(false);
@@ -8997,7 +8987,7 @@ describe('lessons', () => {
     expect(cardTermIds(card('What you already paid'))).toEqual(['sunk-cost']);
     expect(l.cards.filter((c) => c.analogy)).toHaveLength(1);
     expect(card('The ones you do not see').analogy!.text).toMatch(
-      /^Think of it as .* Where it stops matching/
+      /^Think of it as .* One difference/
     );
     expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
     expect(l.cards.some((c) => c.practice)).toBe(false);
@@ -9140,9 +9130,7 @@ describe('lessons', () => {
     expect(cardTermIds(card('The if-then rule'))).toEqual(['if-then-rule']);
     expect(l.cards.flatMap((c) => cardTermIds(c))).toEqual(['if-then-rule']);
     expect(l.cards.filter((c) => c.analogy)).toHaveLength(1);
-    expect(card('The if-then rule').analogy!.text).toMatch(
-      /^Think of it as .* Where it stops matching/
-    );
+    expect(card('The if-then rule').analogy!.text).toMatch(/^Think of it as .* One difference/);
     expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
     expect(l.cards.some((c) => c.practice)).toBe(false);
     expect([l.tour, l.tryWidget, l.tryIntro]).toEqual([undefined, undefined, undefined]);
@@ -9332,7 +9320,7 @@ describe('lessons', () => {
     expect(l.cards.flatMap((c) => cardTermIds(c))).toEqual(['paper-trading']);
     expect(l.cards.filter((c) => c.analogy)).toHaveLength(1);
     expect(card('The same sum, a heavier room').analogy!.text).toMatch(
-      /^Think of it as .* Where it stops matching/
+      /^Think of it as .* One difference/
     );
     expect(l.cards.some((c) => c.practice)).toBe(false);
     expect([l.tour, l.tryWidget, l.tryIntro]).toEqual([undefined, undefined, undefined]);
@@ -9874,9 +9862,7 @@ describe('lessons', () => {
     expect([l.tour, l.tryWidget, l.tryIntro]).toEqual([undefined, undefined, undefined]);
     // Terms: two new ones, one a card each; the analogy says where it stops
     expect(l.cards.flatMap((c) => cardTermIds(c))).toEqual(['two-step-login', 'micro-test']);
-    expect(card('A tiny first order').analogy!.text).toMatch(
-      /^Think of it as .* Where it stops matching/
-    );
+    expect(card('A tiny first order').analogy!.text).toMatch(/^Think of it as .* One difference/);
     // Pictures: none reused for a number it does not hold
     expect(card('The code went to the old phone').art).toBe('loginLocked');
     expect(card('What you will learn').art).toBe('peekPlatformCheck');
