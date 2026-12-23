@@ -18,7 +18,7 @@ import { useLayoutStore } from '@/store/layoutStore';
 import { paneStores } from '@/store/paneStore';
 import { fmtMktPrice } from '@/lib/utils';
 import { findNewOrder, orderFate } from './tourOrder';
-import { guardMessage, limitBuyGuard, usdt100Guard } from './priceGuard';
+import { exitGuard, guardMessage, limitBuyGuard, usdt100Guard } from './priceGuard';
 import { placeBubble, type Box, type Placement } from './bubblePlacement';
 import { matchesHover, newestCandleBox, onHover } from './chartHover';
 import { skipContext, useTourStore } from './tourStore';
@@ -184,7 +184,7 @@ function useTracked(step: TourStep, orderId: string | null, alts: Target[] | nul
       const doneValue = doneEl ? doneEl.value : null;
       const visible = visibleSelector ? shown(document.querySelector(visibleSelector)) : false;
       const last =
-        valid === 'limit-buy-below'
+        valid && valid !== 'usdt-100'
           ? (paneStores[useLayoutStore.getState().activePane].getState().latestPrice ?? null)
           : null;
       const unitPressed =
@@ -348,7 +348,7 @@ function TourBubble({
         if (!el || !(e.target instanceof Node) || !el.contains(e.target)) return;
       }
       // The step's own signal decides, not the click: a refused edit or cancel must not move on
-      if (step.doneWhenOrderMoved || step.doneWhenOrderGone) return;
+      if (step.doneWhenOrderMoved || step.doneWhenOrderGone || step.doneWhenNoteSaved) return;
       if (step.doneWhenEmpty) {
         const input = document.querySelector<HTMLInputElement>(guideSelector(step.doneWhenEmpty));
         if (step.placesOrder) {
@@ -473,6 +473,19 @@ function TourBubble({
     return () => window.clearTimeout(t);
   }, [movedDone, onNext]);
 
+  // A journal step: done when a note of the learner's own appears that wasn't there before
+  useEffect(() => {
+    if (!step.doneWhenNoteSaved) return;
+    const notes = () => usePaperStore.getState().journal.filter((e) => e.isUserNote);
+    const before = new Set(notes().map((e) => e.id));
+    const unsubscribe = usePaperStore.subscribe(() => {
+      if (!notes().some((e) => !before.has(e.id))) return;
+      unsubscribe();
+      advance();
+    });
+    return unsubscribe;
+  }, [step.doneWhenNoteSaved, advance]);
+
   // Cancelling is done when the order has left the waiting list as cancelled (a fill is the card's)
   const goneStep = step.doneWhenOrderGone === true;
   useEffect(() => {
@@ -495,20 +508,22 @@ function TourBubble({
 
   // A guarded type step: the price under the market, or USDT with 100 (guide/priceGuard.ts)
   const symbolNow = useLayoutStore((s) => s.panes[s.activePane]);
+  const priceInput = () => ({
+    value: tracked.value,
+    last: tracked.last,
+    tick: priceTickSize(symbolNow.category, symbolNow.symbol),
+  });
   const priceGuard =
     step.valid === 'limit-buy-below'
-      ? limitBuyGuard({
-          value: tracked.value,
-          last: tracked.last,
-          tick: priceTickSize(symbolNow.category, symbolNow.symbol),
-        })
-      : null;
-  const guardOk =
-    step.valid === 'limit-buy-below'
-      ? !!priceGuard?.ok
-      : step.valid === 'usdt-100'
-        ? usdt100Guard({ unitPressed: tracked.unitPressed, value: tracked.value }).ok
-        : true;
+      ? limitBuyGuard(priceInput())
+      : step.valid === 'stop-below' || step.valid === 'target-above'
+        ? exitGuard({ side: step.valid === 'stop-below' ? 'stop' : 'target', ...priceInput() })
+        : null;
+  const guardOk = priceGuard
+    ? priceGuard.ok
+    : step.valid === 'usdt-100'
+      ? usdt100Guard({ unitPressed: tracked.unitPressed, value: tracked.value }).ok
+      : true;
   const canNext =
     step.kind === 'observe' ||
     (step.kind === 'type' && tracked.value.trim() !== '' && guardOk) ||
@@ -620,7 +635,8 @@ function TourBubble({
               <>
                 {priceGuard.suggest && tracked.last && (
                   <p className={styles.live}>
-                    Try {priceGuard.suggest}, which is 3% under {fmtMktPrice(tracked.last)}.
+                    Try {priceGuard.suggest}, which is 3%{' '}
+                    {step.valid === 'target-above' ? 'over' : 'under'} {fmtMktPrice(tracked.last)}.
                   </p>
                 )}
                 {priceGuard.reason && priceGuard.reason !== 'empty' && (
@@ -744,7 +760,8 @@ function useOrderWatch() {
       // A snapshot being loaded is not an order leaving
       if (paper.isSyncing || paper.pendingOrders.some((o) => o.id === tourOrder.id)) return;
       const fate = orderFate(tourOrder.id, paper.orders);
-      if (fate === 'gone' && useTourStore.getState().activeId === 'name-your-price-cancel') return;
+      const now = useTourStore.getState().activeId;
+      if (fate === 'gone' && (now === 'name-your-price-cancel' || now === 'review-limit')) return;
       useTourStore.getState().setInterrupt(fate);
     };
     check();
@@ -765,6 +782,11 @@ const CARDS = {
 /** The card that replaces a step when the order filled, left, or filled at once */
 function InterruptCard({ kind }: { kind: keyof typeof CARDS }) {
   const close = useTourStore((s) => s.close);
+  // The stop that placed the order: chapter 3's map stop, or its practice twin from a lesson card
+  const [from] = useState<'practice-limit' | 'name-your-price'>(() => {
+    const id = useTourStore.getState().activeId;
+    return id === 'practice-limit' || id === 'review-limit' ? 'practice-limit' : 'name-your-price';
+  });
   const [viewport] = useState({ width: window.innerWidth, height: window.innerHeight });
   // Esc closes this card, as it does the step bubble
   useEffect(() => {
@@ -779,12 +801,14 @@ function InterruptCard({ kind }: { kind: keyof typeof CARDS }) {
     <div
       className={styles.bubble}
       role="dialog"
-      aria-label="Name your price"
+      aria-label={getTour(from).title}
       style={{ top: placement.top, left: placement.left }}
       {...guide('tour.bubble')}
     >
       <p className={styles.text} role="status">
-        {CARDS[kind]}
+        {from === 'practice-limit' && kind === 'gone'
+          ? 'Your order is no longer waiting. The tour ends here.'
+          : CARDS[kind]}
       </p>
       <div className={styles.foot}>
         <span className={styles.spacer} />
@@ -792,7 +816,7 @@ function InterruptCard({ kind }: { kind: keyof typeof CARDS }) {
           <button
             type="button"
             className={styles.link}
-            onClick={() => useTourStore.getState().start('name-your-price')}
+            onClick={() => useTourStore.getState().start(from)}
             {...guide('tour.alt')}
           >
             Start again

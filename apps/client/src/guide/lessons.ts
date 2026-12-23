@@ -261,7 +261,17 @@ export type LessonArtId =
   | 'crowdLast'
   | 'pumpPlot'
   | 'fallClimb'
-  | 'checkTile'
+  | 'checkTile1'
+  | 'checkTile2'
+  | 'checkTile3'
+  | 'checkTile5'
+  | 'checkTile6'
+  | 'chartStudy'
+  | 'planFour'
+  | 'rewardRiskZone'
+  | 'rewardRiskLineUp'
+  | 'stopUnderClimb'
+  | 'macdSignal'
   | 'holdersBar'
   // Chapter 4, Lesson 16 (visual Q&A answered by the UX role 2026-12-19): ten coins, no plan
   | 'watchlist'
@@ -964,8 +974,16 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'A price line in four beats: quiet buying, buzz, the group sells at the top, then the crash.',
   fallClimb:
     'A bar falling from 8.00 to 1.00, a loss of 87.5%, and the climb back to 8.00 that needs a gain of 700%.',
-  checkTile:
-    'Six numbered tiles, one for each of the six checks, asked one at a time before you buy.',
+  checkTile1:
+    'Six numbered tiles, one for each check; tile 1 is lit, the check being asked: what does it do.',
+  checkTile2:
+    'Six numbered tiles, one for each check; tile 2 is lit, the check being asked: who is behind it.',
+  checkTile3:
+    'Six numbered tiles, one for each check; tile 3 is lit, the check being asked: does it work today.',
+  checkTile5:
+    'Six numbered tiles, one for each check; tile 5 is lit, the check being asked: is the pool locked.',
+  checkTile6:
+    'Six numbered tiles, one for each check; tile 6 is lit, the check being asked: how do they treat questions.',
   holdersBar:
     'One bar of all the coins: three wallets hold 30%, 30% and 20%, 80% together, and the rest holds 20%.',
   watchlist:
@@ -1105,7 +1123,19 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
   knownNews:
     'A price line rising toward a circled calendar date and then flat on the day: a date everyone knows is mostly priced in before it arrives.',
   crowdSame:
-    'Three people with a similar curve above each, a fall, a pause and a bounce: similar feelings can leave similar shapes, as a tendency and not a rule.',
+    'A made-up shape, a hard fall, a pause, then a bounce, with two dashed lines after it, one up and one down, marked either way, over three people: similar feelings can leave similar shapes, as a tendency and not a rule.',
+  chartStudy:
+    'Past candles with a magnifying glass over them: past prices, in order. It shows what price did, not what it will do.',
+  planFour:
+    'A plan in four boxes, filled in before the click: entry, buy at; stop, wrong at; target, sell at; size, how much. The stop box is lit: a chart helps most with the stop, and the choice is still yours.',
+  rewardRiskZone:
+    'A price line at the entry 116,000 with a dashed target at 119,500, 3,500 above, and a dashed stop at 114,500, 1,500 below: the gain you hope for against the loss you accept is about 2.33 to 1.',
+  rewardRiskLineUp:
+    'A price line at the entry 50.00 with a dashed target at 57.00, 7.00 above, and a dashed stop at 47.00, 3.00 below: the gain you hope for against the loss you accept is about 2.33 to 1.',
+  stopUnderClimb:
+    'Four levels of made-up SunCoin prices, top to bottom: the old high 60.00, bought 50.00, the swing low 40.00 and the stop at 39.00, just under the low.',
+  macdSignal:
+    'Made up: a MACD line and its slower signal line cross once. Under them the bars, the MACD line minus the signal line, sit below zero before the cross and above zero after it.',
   chartCannot:
     'One candle shows what happened, with three faded tags beside it for what it cannot say: why price moved, what comes next and how much you can lose.',
   peekReadCandle:
@@ -1389,7 +1419,7 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
   countBarsSqueeze:
     'Three bars: after a squeeze, wider swings followed 74.5% of the time; after any very calm stretch, 80.4%; after any day, 48.5%, on Bitcoin, Solana and LINK.',
   countBarsPoke:
-    'Three bars: after a squeeze, 36% of first closes beyond a band were followed by a close back inside; 10 days later 66.7% had gone further the same way, against 50.2% for any first close beyond a band.',
+    'Two made-up candles at a band: a poke, where only the wick goes past and the close stays inside, and a close beyond it. Under them three bars: after a squeeze, 36% of first closes beyond a band were followed by a close back inside; 10 days later 66.7% had gone further the same way, against 50.2% for any first close beyond a band.',
   peekAtr:
     'The lesson’s four topics as a numbered path: true range, the 14-day ATR, a stop at some multiple of ATR, swings carry on.',
   fixedStops:
@@ -1509,7 +1539,7 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
   priceTags:
     'Two coin price tags: MintCoin at 1.00 USDT and OakCoin at 100.00 USDT, with the word bigger over each, a question mark between them and the words both made up.',
   threeCounts:
-    'Three bars of different length, longest on top: max supply, the most that can ever exist; total supply, made so far; circulating supply, out now.',
+    'Three bars of different length, longest on top: max supply, the most that can ever exist; total supply, made so far minus destroyed; circulating supply, out now.',
   supplyRules:
     'Five rows, a coin and where its rule is written. Bitcoin, its code: halves every 210,000 blocks. Avalanche, its FAQ: a 720 million cap. XRP, xrpl.org: 100 billion at the start. Ethereum, ethereum.org: no maximum stated on its page. Dogecoin, its code: 10,000 new coins a block. A caption says read 22 December 2026.',
   newCoinsFlow:
@@ -2454,7 +2484,7 @@ const lesson01: Lesson = {
       text: 'Going **short**, on our USDT Perpetual market, means you win when the price falls.',
       analogy: {
         who: 'tock',
-        text: 'Think of it as borrowing. A friend lends you a $60 game; you sell it. At $40, buy one, give it back and keep $20. At $90, you lose $30. Here nothing is borrowed: a perpetual is a contract that follows the price. You put up a deposit, called margin, and gain or lose the difference. While open, you pay or receive a small funding fee.',
+        text: 'Think of it as borrowing. A friend lends you a $60 game; you sell it. At $40, buy one, give it back and keep $20. At $90, you lose $30. Here nothing is borrowed. You hold a perpetual, a deal that follows the price. You put down a deposit, called margin. While it is open, you pay or get a small funding fee.',
       },
       practice: { tour: 'practice-short', label: 'Try a short on the real chart' },
     },
@@ -2613,7 +2643,7 @@ const lessonOwnership: Lesson = {
   // Rewritten 2026-11-16, then moved again by the sneak peek card (2026-11-22), each time with
   // everyone's progress reset: today's screens are steps 101 on, past its earlier versions' 1–20,
   // 21–40 and 61–100
-  stepBase: 140, // the SDK's LESSON_FIRST_STEPS − 1; raised when its screens moved (2026-12-23)
+  stepBase: 180, // the SDK's LESSON_FIRST_STEPS − 1; raised when its screens moved (2026-12-23)
   tryWidget: 'block-chain',
   tryIntro:
     'Your turn: change a number in an old block and watch what happens to every block after it.',
@@ -2756,11 +2786,6 @@ const lessonOwnership: Lesson = {
       title: 'No borders',
       presenter: { who: 'tick', mood: 'surprised', pose: 'stand' },
       text: 'Bitcoin follows the same rules everywhere. Sending it from Lisbon to Lagos works like sending it next door: no bank holidays, no opening hours. The network itself has no borders.',
-    },
-    {
-      title: 'Liquidity, briefly',
-      presenter: { who: 'tock', mood: 'smile', pose: 'stand' },
-      text: 'How easily you can buy or sell something without moving its price is called [[liquidity]]. Bitcoin has lots of buyers and sellers, so it usually trades smoothly. Smaller coins have fewer, and prices jump more. Lesson 3 shows what that looks like.',
     },
     {
       title: 'Money that runs code',
@@ -3090,7 +3115,7 @@ const lesson02: Lesson = {
       title: 'Thin or deep',
       art: 'deepThin',
       presenter: { who: 'tock', mood: 'smile', pose: 'stand' },
-      text: 'Remember [[liquidity]] from Lesson 2? Picture buyers and sellers waiting with their prices. When many wait close to the price, the market is **deep**: a big order barely moves it. When few wait, it’s **thin**: a big order runs through them and the price jumps.',
+      text: 'How easily you can buy or sell without moving the price is called [[liquidity]]. Picture buyers and sellers waiting with their prices. When many wait close to the price, the market is **deep**: a big order barely moves it. When few wait, it’s **thin**: a big order runs through them and the price jumps.',
     },
     {
       title: 'The $8,200 moment',
@@ -5856,19 +5881,19 @@ const lessonHypeTrap: Lesson = {
     },
     {
       title: 'Check 1: what does it do?',
-      art: 'checkTile',
+      art: 'checkTile1',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
       text: 'Six checks come next, one at a time. First: what is the coin for? Lesson 5 showed the jobs a token can have: credits inside an app, a share in something real, a vote. “It will go up” is not a job. A good answer is one sentence you can repeat, such as “You spend it to do this.”',
     },
     {
       title: 'Check 2: who is behind it?',
-      art: 'checkTile',
+      art: 'checkTile2',
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
       text: 'Look for named people whose history you can check, not just a logo. A name alone is not proof, because profiles and photos can be faked. Bitcoin’s creator is unknown (Lesson 2), yet Bitcoin has open code and years of public scrutiny. A new coin with a hidden team usually has little of that, so be more careful.',
     },
     {
       title: 'Check 3: does it work today?',
-      art: 'checkTile',
+      art: 'checkTile3',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
       text: 'A slide deck is not a product. Can you use it now? An app you can open, a swap that runs, a payment that goes through. “Coming soon” is fine for a plan, but it is not a reason to buy today. Ask: if the team left tomorrow, would anything still work?',
     },
@@ -5895,13 +5920,13 @@ const lessonHypeTrap: Lesson = {
     },
     {
       title: 'Check 5: is the pool locked?',
-      art: 'checkTile',
+      art: 'checkTile5',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
       text: 'A new token usually trades in a [[liquidity pool|liquidity-pool]] (Lesson 9). Its creators can often take their money out of it. A lock stops that until a set date. It blocks one trick only: insiders can still sell their own coins. And “locked” can be a false claim. Ask who locked it, how much of the pool, and until when.',
     },
     {
       title: 'Check 6: how do they treat questions?',
-      art: 'checkTile',
+      art: 'checkTile6',
       presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
       text: 'Healthy projects usually answer questions in the open, even sharp ones. Warning signs: a countdown, as in Lesson 10’s hurry trick; a promise of sure gains; deleted questions and banned askers; no help desk when something goes wrong, as in Lesson 9. A good project can wait a day. A tip that cannot survive one day of questions is not worth buying.',
     },
@@ -7287,6 +7312,7 @@ const lessonStopOrders: Lesson = {
       art: 'stopWhere',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
       text: 'There are two places on Spot. Buying now? Open Exits, switch on Enable stop loss and type a price. Already hold the coin? In your Assets list, press TP/SL (Take profit / Stop loss) and fill in “Stop loss, price”. Take profit is a sell higher up (Lesson 22). The Stop tab is on USDT Perpetual only.',
+      practice: { tour: 'practice-stop', label: 'Try a buy with a stop-loss' },
     },
     {
       title: 'Math: where a 5% stop sits',
@@ -7439,7 +7465,7 @@ const lessonOrderPlan: Lesson = {
   title: 'In, out with a gain, out with a loss',
   stage: 'Order types',
   minutes: 10,
-  stepBase: 100, // the SDK's LESSON_FIRST_STEPS − 1; raised when its screens moved (2026-12-23)
+  stepBase: 140, // the SDK's LESSON_FIRST_STEPS − 1; raised when its screens moved (2026-12-23)
   cards: [
     {
       title: 'What you will learn',
@@ -7469,6 +7495,20 @@ const lessonOrderPlan: Lesson = {
       art: 'stopLossLine',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
       text: 'The third decision is the exit with a loss. From Lesson 21, and Lesson 17 before it: a [[stop-loss|stop-loss]] is a waiting sell below the price, a kind of [[stop order|stop-order]]. Its price is a trigger, not a promised fill. Zoe sets hers at 76.00, 4.00 under her entry. It is the loss she decided to accept, written down before the trade.',
+    },
+    {
+      title: 'Which one is the stop-loss?',
+      quiz: {
+        question: 'Zoe buys at 80.00. Which order is her stop-loss?',
+        options: [
+          'A waiting sell at 88.00, above her entry',
+          'A waiting sell at 76.00, under her entry',
+          'A waiting buy at 76.00, under her entry',
+        ],
+        correct: 1,
+        explain:
+          'A stop-loss is a waiting sell below the price, so it gets her out if the price falls. The sell at 88.00 is her take-profit, the exit with a gain. A buy at 76.00 would add more coins, not get her out.',
+      },
     },
     {
       title: 'How much to buy',
@@ -7562,6 +7602,7 @@ const lessonOrderPlan: Lesson = {
       title: 'Our exits attach to the buy',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
       text: 'On our Spot form, open Exits on a buy. You can fill in Take profit and Stop loss. When the buy fills, they become two waiting sells on the same coins. Orders shows them as two rows, and Assets shows the coins as locked. A limit buy gets its exits when it fills. Many large exchanges let you add exits to a buy, some only to a limit order. Not all do.',
+      practice: { tour: 'practice-exits', label: 'Try a buy with both exits' },
     },
     {
       title: 'Which exit fired?',
@@ -7629,7 +7670,7 @@ const lessonOrderPlan: Lesson = {
     explain:
       'Waiting is a plan too. She set the exits when she was calm, for a moment like this, and her size came from the loss she accepts. Moving the stop lower raises that loss. Selling now would be a new plan, made in a hurry. A fast jump can still fill the stop below 76.00 (Lesson 21), so expect that.',
   },
-  momentAfter: 14,
+  momentAfter: 15,
   checks: [],
   notePrompt:
     'Think of a coin you might buy. Where do you get in, where do you take the gain, where do you accept the loss, and how far is the target compared with the stop?',
@@ -8717,6 +8758,7 @@ const lessonStyleFit: Lesson = {
       title: 'Test a speed with practice money',
       presenter: { who: 'tick', mood: 'smile', pose: 'point' },
       text: 'Before you commit your time, try a speed with practice money. Lesson 13 had you place a small practice buy. The same buy works here: keep it as long as your speed would, then sell it. The Journal tab keeps a line for each fill (Lesson 28 shows it). Add one of your own: what you did, what you felt, what the clock cost you. A calm practice week does not promise a calm real one.',
+      practice: { tour: 'practice-buy', label: 'Try a buy on the real chart' },
     },
     {
       title: 'Which limit is hard to move?',
@@ -8877,6 +8919,7 @@ const lessonTradePlan: Lesson = {
       art: 'journalTab',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
       text: 'Open the panel under the chart and pick the Journal tab. It lists your lines, newest first. To add one, click the pencil in the header, or Add a note if the journal is empty. Type your plan and press Enter. You can edit your own lines later, but not the lines the app adds when an order fills or a trade closes. Write your plan here before the order.',
+      practice: { tour: 'practice-journal', label: 'Try writing a note' },
     },
     {
       title: 'After the close: review',
@@ -9033,7 +9076,7 @@ const lessonChartIdeas: Lesson = {
     },
     {
       title: 'Reading what price did',
-      art: 'checkCoin',
+      art: 'chartStudy',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
       text: 'Studying a chart to see what price has done, and which way it has been heading, is [[technical analysis|technical-analysis]]. Traders use it to weigh what may come next, but a chart cannot promise it (a tendency is what often happens, with no promise). From Lesson 4: traders mostly study charts (many also read the news), while investors study what a coin is for. A chart holds past prices, in order, and nothing else.',
     },
@@ -9202,7 +9245,7 @@ const lessonChartIdeas: Lesson = {
     },
     {
       title: 'Where the chart fits your plan',
-      art: 'planThree',
+      art: 'planFour',
       presenter: { who: 'tick', mood: 'smile', pose: 'point' },
       text: 'From Lesson 28: a plan has an entry, a stop, a target and a size. A chart helps most with the stop: the price where your idea would be wrong. The chart helps you choose. It does not choose for you.',
     },
@@ -10128,6 +10171,7 @@ const lessonReadChart: Lesson = {
         answer:
           'Buy **2 coins**. If the stop fires, the loss is about **9.00** plus fees, and a late fill can make it larger (Lesson 21).',
       },
+      practice: { tour: 'practice-stop', label: 'Try a buy with a stop-loss' },
     },
     {
       title: 'Where does the stop go?',
@@ -12266,13 +12310,13 @@ const BTC_PLAN_2025: ChartScene = {
   end: '2025-08-02',
   bars: 26,
   markers: [
-    { date: '2025-07-15', text: '1st', position: 'below' },
-    { date: '2025-07-25', text: '2nd', position: 'below' },
-    { date: '2025-07-30', text: '3rd', position: 'below' },
+    { date: '2025-07-15', text: 'Too soon', position: 'below' },
+    { date: '2025-07-25', text: 'Too soon', position: 'below' },
+    { date: '2025-07-30', text: 'Buy', position: 'below' },
     { date: '2025-08-01', text: 'Stop', position: 'above' },
   ],
   label:
-    'Bitcoin spot daily candles from 8 July to 2 August 2025 with the floor zone and the ceiling zone, three fills of a limit buy near 116,000 on 15, 25 and 30 July, and the stop hit on 1 August as price fell under the floor.',
+    'Bitcoin spot daily candles from 8 July to 2 August 2025 with the floor zone and the ceiling zone, dips to near 116,000 on 15 and 25 July, too soon to have this plan, the limit buy of 30 July, and its stop hit on 1 August as price fell under the floor.',
 };
 
 const SOL_BREAK_2026: ChartScene = {
@@ -12379,9 +12423,9 @@ const lessonLevelPlan: Lesson = {
     },
     {
       title: 'Math: floor against middle',
-      art: 'rewardRisk',
+      art: 'rewardRiskZone',
       presenter: { who: 'tock', mood: 'smile', pose: 'point' },
-      text: 'Same chart, same stop, same target. Only the entry changes: 116,000.00 at the floor, or 117,500.00, about where 21 July closed. Fees (0.1% each way on Spot) and a worse fill are left out. Size (Lesson 17): at the floor, risking $20 means about 0.0133 BTC, about $1,550 of coin. The picture is a separate, made-up example.',
+      text: 'Same chart, same stop, same target. Only the entry changes: 116,000.00 at the floor, or 117,500.00, about where 21 July closed. Fees (0.1% each way on Spot) and a worse fill are left out. Size (Lesson 17): at the floor, risking $20 means about 0.0133 BTC, about $1,550 of coin.',
       math: {
         who: 'tock',
         steps: [
@@ -15003,8 +15047,8 @@ const lessonPatternFails: Lesson = {
 // days, not a test): the 10-day line over the 20-day line 52 times, higher 10 days later 28 (53.8%); under it 52 times,
 // higher 30 (57.7%); any day 1,010 of 1,966 (51.4%); 50-day over 200-day five times (7 Feb 2023, 30 Oct 2023,
 // 28 Oct 2024, 22 May 2025, 8 Sep 2026), higher 90 days later in four; the newest, close 78,455.00, 47,426.60 on
-// 7 Dec 2026, 39.5% lower. The Try it card (add an SMA from the Indicators menu) is left out until its practice tour
-// exists: practice tour pending. No cause is named for any move.
+// 7 Dec 2026, 39.5% lower. The practice offer on "The simple moving average" card (2026-12-23) adds an SMA from
+// the Indicators menu (tour `practice-indicator`). No cause is named for any move.
 
 const BTC_LINE_2026: ChartScene = {
   symbol: 'BTCUSDT',
@@ -15089,6 +15133,7 @@ const lessonIndicators: Lesson = {
       art: 'windowSlide',
       presenter: { who: 'tick', mood: 'smile', pose: 'point' },
       text: 'From Lesson 24, you added 14 daily ranges and divided by 14. Do the same with closes: add the last 20 closes and divide by 20. That is a simple [[moving average|moving-average]], or SMA. Tomorrow the oldest close drops out and the newest comes in, so the number moves. Join the numbers day after day and you get the line. The Indicators menu starts at Length 20.',
+      practice: { tour: 'practice-indicator', label: 'Try adding the 20-day line' },
     },
     {
       title: 'What does the line use?',
@@ -15539,7 +15584,8 @@ const lessonEarlyLate: Lesson = {
 // 7,379.56 (-35.5%); the tally from 0 at the 3 May close 78,570.40 over 4 to 8 May, volumes rounded to 2 decimals:
 // 11,030.35, 7,011.13, 7,990.61, 8,293.15 (a down close), 7,633.98 = 25,372.92; OBV counted from 8 Apr stood at its
 // window high, 119,616.84, on 10 May, 35,070.63 over 4 to 10 May. 12 Aug 2025 BTC close 120,146.40, the highest of 20,
-// tally 55,515.8 under its 24 Jul level, 22 Aug 116,935.10 (-2.67%); 8 Aug 2025 LINK close 19.895, tally 2,634,286
+// tally 55,515.8 under its 24 Jul level (the first day of the 20, not a high; the card compares 22 Jul, the best July
+// close, 119,950.50, which 12 Aug beat with the tally further under), 22 Aug 116,935.10 (-2.67%); 8 Aug 2025 LINK close 19.895, tally 2,634,286
 // under its 22 Jul level, 18 Aug 25.782 (+29.59%). Our count (BTC, SOL, LINK, 1,816 closed days each from 31 Dec 2021,
 // 20-day high closes from the 60th day, usual = the five days before, days overlap): BTC 5 days higher 39 of 68
 // (57.4%) at 1.5 times usual or more against 32 of 81 (39.5%) under 1 times; SOL 47 of 70 (67.1%) against 38 of 64
@@ -15678,7 +15724,7 @@ const lessonPriceVolume: Lesson = {
       title: 'When they disagree',
       chart: BTC_OBV_AGREE_2025,
       presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
-      text: 'Two alike warnings, seen in [[hindsight]], from Lesson 15. On 12 August 2025 Bitcoin closed at a 20-day high. Yet on-balance volume sat well under its July level. Ten days later: down 2.7%. LINK did the same on 8 August. Ten days later: up 29.6%. Same warning, two outcomes: a reason to look again, not a verdict.',
+      text: 'Two alike warnings, seen in [[hindsight]], from Lesson 15. On 12 August 2025 Bitcoin closed at a 20-day high, above its best July close (22 July). Yet on-balance volume sat well under its 22 July level. Ten days later: down 2.7%. LINK did the same on 8 August. Ten days later: up 29.6%. Same warning, two outcomes: a reason to look again, not a verdict.',
     },
     {
       title: 'We counted',
@@ -15834,8 +15880,8 @@ const lessonPriceVolume: Lesson = {
 // at least half, 153 (54%) at least 61.8%, 67 (24%) at least 78.6%; 105 (37%) ended within 3 points of one of the five
 // marks, against 94, 108, 96 and 105 (33% to 38%) for a ladder moved 6 and 4 points down and up; by tenths 1, 2, 12, 32,
 // 41, 35, 43, 54, 31, 31. The app's Fib Retracement tool (Fib & Gann group, two clicks: low, then high, the high on the 0
-// line) was read from `lib/libraryTools.ts` and the vendored `fib.ts`; the Try it card is left out until its practice
-// tour exists: practice tour pending. No cause is named for any move.
+// line) was read from `lib/libraryTools.ts` and the vendored `fib.ts`; the "Draw it in two clicks" card offers
+// `practice-fib` (2026-12-23). No cause is named for any move.
 
 const BTC_DIP_AUG2025: ChartScene = {
   symbol: 'BTCUSDT',
@@ -15987,6 +16033,7 @@ const lessonFibRetracement: Lesson = {
       chart: BTC_DIP_LADDER_2025,
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
       text: 'In the left toolbar’s Fib & Gann group, pick Fib Retracement. For a climb, click the low first, then the high: the high sits on the 0 line. Each line shows its percent and its price. Ignore the longer lines past the low. You need not draw yet: this is where the tool lives. A swing is known late (Lesson 31), so the ladder is drawn after the fact. In a fall, click the high, then the low.',
+      practice: { tour: 'practice-fib', label: 'Try the two clicks' },
     },
     {
       title: 'Which two candles mark the climb?',
@@ -16080,9 +16127,9 @@ const lessonFibRetracement: Lesson = {
     },
     {
       title: 'Math: where to put the stop',
-      art: 'stopFromLow',
+      art: 'stopUnderClimb',
       presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
-      text: 'Let’s do the math. SunCoin is made up, and fees are left out. The climb ran from a low of 40.00 to a high of 60.00. You buy at the 50% line, 50.00. The stop goes just under the swing low (Lesson 32): 39.00. From Lesson 17, you accept a loss of 22.00 USDT. The picture shows other prices.',
+      text: 'Let’s do the math. SunCoin is made up, and fees are left out. The climb ran from a low of 40.00 to a high of 60.00. You buy at the 50% line, 50.00. The stop goes just under the swing low (Lesson 32): 39.00. From Lesson 17, you accept a loss of 22.00 USDT.',
       math: {
         who: 'tick',
         steps: [
@@ -16353,9 +16400,9 @@ const lessonFibLineup: Lesson = {
     },
     {
       title: 'Math: the plan at a line-up',
-      art: 'rewardRisk',
+      art: 'rewardRiskLineUp',
       presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
-      text: 'Let’s do the math. SunCoin is made up, and fees are left out. Entry at the 50% line, 50.00, inside an old floor. Lesson 52 put the stop under the swing low. Here a close under the floor ends your reason, so the stop goes just beyond it: 47.00. Being closer, it is hit more often. Target 57.00, under the old high (Lesson 40). The picture shows other prices.',
+      text: 'Let’s do the math. SunCoin is made up, and fees are left out. Entry at the 50% line, 50.00, inside an old floor. Lesson 52 put the stop under the swing low. Here a close under the floor ends your reason, so the stop goes just beyond it: 47.00. Being closer, it is hit more often. Target 57.00, under the old high (Lesson 40).',
       math: {
         who: 'tick',
         steps: [
@@ -16496,6 +16543,14 @@ const BTC_EXT_REAL_2025: ChartScene = {
     'Bitcoin spot daily candles from 16 April to 30 May 2025 with three dashed lines at 108,182.90, 112,206.65 and 117,325.10: price passed the first line on 21 May and topped at 111,999.00 on 22 May, just under the second.',
 };
 
+/** The same days for the question: the lines without the arrows and words that give the answer away */
+const BTC_EXT_ASK_2025: ChartScene = {
+  ...BTC_EXT_REAL_2025,
+  markers: [],
+  label:
+    'Bitcoin spot daily candles from 16 April to 30 May 2025 with three dashed lines at 108,182.90, 112,206.65 and 117,325.10, and a highest high of 111,999.00.',
+};
+
 const BTC_EXT_2026: ChartScene = {
   symbol: 'BTCUSDT',
   category: 'spot',
@@ -16592,7 +16647,7 @@ const lessonFibTargets: Lesson = {
       quiz: {
         question: 'On this chart, up to 30 May, what did Bitcoin do against the two lines?',
         presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-        chart: BTC_EXT_REAL_2025,
+        chart: BTC_EXT_ASK_2025,
         options: [
           'It passed the 1.0 line and stopped short of the 1.272 line',
           'It never reached the 1.0 line',
@@ -17274,7 +17329,7 @@ const lessonMacd: Lesson = {
     },
     {
       title: 'A signal line and gap bars',
-      art: 'macdParts',
+      art: 'macdSignal',
       presenter: { who: 'tick', mood: 'smile', pose: 'point' },
       text: 'A second line makes a cross easy to see. The [[signal line|signal-line]] is a 9-day EMA of the MACD line: a slower copy of it. The bars, the [[histogram|macd-histogram]], are the MACD line minus the signal line. Where the MACD line is over its signal, the bars are above zero. Where it is under, they are below. When the two lines cross, the bars move to the other side of zero.',
     },
@@ -19214,7 +19269,7 @@ const lessonEarlyOrProof: Lesson = {
 // (14.62, 13.62% from 107.37), a stop at 105.50 first hit 12 Oct (low 105.40); 107.50 x 1.10 = 118.25, first reached
 // 21 Sep. "Filled" and "fired" are daily-candle readings (the live engine fills a resting limit when the last price
 // reaches it, and a stop sells at the live bid). The SOL scenes start 31 Aug, as Lessons 39, 40, 61 and 62. Practice:
-// `practice-buy` only (a $100 Bitcoin market buy on Spot); a limit-at-a-level tour is practice tour pending
+// `practice-buy` only (a $100 Bitcoin market buy on Spot); plus `practice-limit` (a waiting limit buy, then its cancel) on "Cancel if it fails" (2026-12-23)
 
 /** Solana, 31 August to 20 September 2026: a limit at 107.37 and a low of 107.42 */
 const SOL_ORDER_MISS_2026: ChartScene = {
@@ -19342,6 +19397,7 @@ const lessonStyleToOrder: Lesson = {
       art: 'cancelRule',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
       text: 'A waiting order stays open, and its money stays reserved (Lesson 13). Zoe’s Solana order filled 18 days late. So write a cancel rule before you place it. The app will not cancel for you: you press Cancel yourself. By days: cancel after 5. By price: cancel if price rises to 118.25, 10% above your 107.50 limit, and the order has not filled. Both numbers are our examples.',
+      practice: { tour: 'practice-limit', label: 'Try a limit buy and cancel it' },
     },
     {
       title: 'Order: write the entry note',
@@ -20543,7 +20599,7 @@ const lessonTrailingStop: Lesson = {
       title: 'We counted: five ways',
       art: 'countBarsTrail',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'We checked five ways to exit the same 125 buys, held up to 30 days. All averaged between +0.7% and +3.4%. Only 19% to 39% of trades ended above the buy. No way was clearly ahead. Before fees. Our own test, not a rule.',
+      text: 'We checked five ways to exit the same 125 buys, held up to 30 days. All averaged between +0.7% and +3.4%. Only 19% to 39% of trades ended above the buy. No way was clearly ahead. Before fees. Our own test, not a rule. “10-day low” means the lowest low of the last 10 days.',
     },
     {
       title: 'Five big climbs',
@@ -22259,7 +22315,7 @@ const lessonSupplyRules: Lesson = {
       title: 'Three counts',
       art: 'threeCounts',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'A coin has three counts. [[Circulating supply|circulating-supply]]: the coins out in the world now. Total supply: the coins made so far, locked ones too (made, but not free to move yet). [[Max supply|max-supply]]: the most that can ever exist. Sites differ: read each one’s definition.',
+      text: 'A coin has three counts. [[Circulating supply|circulating-supply]]: the coins out in the world now. Total supply: the coins made so far, minus any destroyed, locked ones too (made, but not free to move yet). [[Max supply|max-supply]]: the most that can ever exist. Sites differ: read each one’s definition.',
       analogy: {
         who: 'tick',
         text: 'Think of it as a hall: 1,000 seats planned, 800 built, 600 tickets sold. Where it stops matching: coins are not seats, and sites count “out” differently.',
@@ -22280,7 +22336,7 @@ const lessonSupplyRules: Lesson = {
         ],
         correct: 1,
         explain:
-          'Circulating supply counts the coins out now: 500 million. The 1,000 million is the coins made, which is also the max, because the rules will never make more. Locked coins are made, but they are not out yet. Those 1,000 million are also the total supply: all made, locked ones too.',
+          'Circulating supply counts the coins out now: 500 million. The 1,000 million is the coins made, which is also the max, because the rules will never make more. Locked coins are made, but they are not out yet. Those 1,000 million are also the total supply: all made, none destroyed, locked ones too.',
       },
     },
     {
@@ -23072,7 +23128,7 @@ const lessonPublicLedger: Lesson = {
       },
     },
     {
-      title: 'The textbook, and its holes',
+      title: 'The usual story, and its gaps',
       art: 'flowBars',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
       text: 'The usual story: coins leaving exchanges may be kept by their owners, so fewer are around to sell. Coins arriving may be for sale. But arriving coins can also be for trading, lending or a wallet move. Labels can be incomplete. And flows are uneven. In RiverCoin’s ten made-up days, on day 8, 300 more coins left than arrived. The other nine days together: only 75 more arrived than left.',
@@ -23362,7 +23418,7 @@ const lessonHolderCosts: Lesson = {
       },
     },
     {
-      title: 'We counted: MVRV under 1',
+      title: 'An example count: MVRV under 1',
       art: 'stretchBars',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
       text: 'PineCoin and this count are made up: 500 days with MVRV under 1, in five stretches (runs of days), picked afterwards (hindsight, Lesson 15). The price was higher 90 days later after 66% of those days, against 60% of all days. Two stretches did no better than all days. From the first day of each of the four later stretches, the 90-day change ran from −24% to +40%. A tilt, not a rule.',
@@ -23587,7 +23643,7 @@ const lessonCoinProfit: Lesson = {
       text: 'A second number you see in threads is [[total value locked|tvl]], or TVL: the dollars users have deposited in an app’s contracts (Lesson 9). Free sites show it; each decides what to count. A price fall lowers it with no one leaving. DefiLlama’s all-chains total, read 22 December 2026: 66.10 billion dollars on 3 December, 57.25 billion on 5 December, down 13.4%. Bitcoin and Ether each fell by more than 14% then (Bybit spot).',
     },
     {
-      title: 'Math: coins, not value',
+      title: 'Math: same coins, fewer dollars',
       art: 'tvlBars',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
       text: 'SunCoin: an app holds 1,000 coins. The price falls from 10.00 to 8.00 and nobody leaves. Let’s do the math.',
@@ -23891,7 +23947,7 @@ const lessonWhyJournal: Lesson = {
 // price or licence is involved. The sums use the engine's spot rule (`engine/spot.ts`): the 0.1% buy fee comes off the coins received,
 // the 0.1% sell fee off the proceeds, so a trade in at 8.20 and sold by hand at 8.06 reads −15.61 after fees. The app's lines are the
 // spot ones ("Spot sell SunCoin @ $… (qty: …)", "Stop-Loss order placed — Sell SunCoin @ $…"). Settings, Data & Privacy, Export My Data
-// (`SettingsModal.tsx`). No practice tour exists for writing a line ("practice tour pending: practice-journal-note"): no button.
+// (`SettingsModal.tsx`). The "write one line" card offers `practice-journal` (2026-12-23).
 const lessonWhatToWrite: Lesson = {
   id: 'lesson-what-to-write',
   number: 80,
@@ -24070,6 +24126,7 @@ const lessonWhatToWrite: Lesson = {
       art: 'planCheck',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
       text: 'Open the Journal tab (Lesson 28) and add a note for one closed trade, or a made-up one. Write the reason, stop, target and size. Add how you came out, the result after fees and one word for the feeling. Then answer the five plan-check questions, yes or no. A note holds up to 500 characters. Nothing is placed.',
+      practice: { tour: 'practice-journal', label: 'Write it in the Journal' },
     },
   ],
   // Your call, after the marked chart; the Try it card follows it
@@ -26184,11 +26241,9 @@ const lessonStoriesWeTell: Lesson = {
           { label: 'Three months in a row', sum: '0.25 × 0.5 = 0.125' },
           { label: 'Six months (3 + 3)', sum: '0.125 × 0.125 = 0.015625' },
           { label: 'Six months, of 1,000', sum: '1,000 × 0.015625 = 15.625' },
-          { label: 'Twelve months (6 + 6)', sum: '0.015625 × 0.015625 ≈ 0.000244' },
-          { label: 'Twelve months, of 1,000', sum: '1,000 × 0.000244 ≈ 0.24' },
         ],
         answer:
-          'About **16** of 1,000 are green six months in a row by luck alone. Twelve months gives 0.24, less than one trader. Still, in about 1 game in 5 (22%), at least one does it. So a list of names shows little about skill. This is a model: real months are not coin flips.',
+          'About **16** of 1,000 are green six months in a row by luck alone. For twelve months it is less than one trader (0.24), yet in about 1 game in 5 (22%), at least one does it. So a list of names shows little about skill. This is a model: real months are not coin flips.',
       },
     },
     {

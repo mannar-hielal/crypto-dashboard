@@ -2133,6 +2133,16 @@ right answers at positions 2 0 3 1 2 0 1 3 0 2 (0 x3, 1 x2, 2 x3, 3 x2). Text fr
 - **Practice tour pending** (unchanged): `write-plan-page`, `plan-silent-day` and `start-batch` do not exist in `tours.ts`; the checkpoint has no practice stop.
 - **Ids:** `checkpoint-ch27` in the client's `CHECKPOINT_IDS`, the map, the landing walk, the server's `LEARN_ITEM_IDS`, `LEARN_CHECKPOINT_IDS` and `CHECKPOINT_VERSION`, and the SDK's `LEARN_ITEM_IDS` and `CHECKPOINT_VERSIONS`. No migration. Rollback: as Lesson 95 (the API alone may not be rolled back: an older API refuses the checkpoint's pass, which the app keeps and sends again).
 
+### 2026-12-23 — The open lesson review points (note 362)
+
+- Pictures and labels corrected (Lessons 15, 29, 40, 52, 53, 54, 56, 59, 73); wording and titles (1, 3, 51, 67, 73, 76, 77, 78, 89).
+- Practice walkthroughs on nine more cards: stop, both exits, limit and cancel, indicator, journal note, Fib retracement
+  (`docs/UI_REPRODUCTIONS.md`); the price guard now also covers exit prices.
+- Lesson 2 lost a card (liquidity moved into Lesson 3) and Lesson 22 gained a quiz: both reset
+  (`20261223160000_reset_two_lessons`).
+- Still open, needing a new chart, a new lesson id or a seventh question: L29 card 13, L31 card 8, L40 failed retest,
+  L45 draw quiz, L51/L78/L82/L85 splits.
+
 ## 🎓 Guided learning path — progress tracker
 
 The one place to see what is done, pending and not yet built. **Update it in the same change** whenever a lesson,

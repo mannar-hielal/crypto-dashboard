@@ -583,7 +583,7 @@ wallet, chain or paper account is touched. At 390, 820 and 1280 px. Since 2026-1
 2026-12-02.
 
 1. Open the map → Expect chapter 3 with Lesson 11 open after Lesson 10 and three stops "coming soon" (Lessons 12 and 13 follow it once Lesson 11 is done). [learn.card.start]
-   it → Expect screen 1 of 19, **What you will learn**: a path of four stops (Two names, Give and get, Coin to coin, The
+   it → Expect screen 1 of 20, **What you will learn**: a path of four stops (Two names, Give and get, Coin to coin, The
    price), Pulin pointing, four numbered lines.
 2. **Two names, one market** (_trading pair_ and _base currency_ tappable; Berwyn's stall-sign analogy), **One price, read
    it right** (_quote currency_), **What moves on Buy and Sell** (Buy: USDT to BTC; Sell: BTC to USDT), **Which way does
@@ -855,6 +855,19 @@ No practice trade. Since 2026-12-19.
    line about a leveraged trade.
 8. Phone (390 px): no sideways scroll; the pictures and both charts sit inside the picture box.
 9. Signed out, the landing page's path walk → Expect chapter 5's card "Chapter 5 · 2 of 3 done" with no check.
+
+### Learning path — practice walkthroughs added on 2026-12-23 (no Part B rows yet)
+
+**UI reproduction** — a signed-in account with practice USDT, desktop and phone. On each card, tap its button, follow
+the ring to the end, then expect the lesson to reopen on the next screen; **Skip tour** returns the same way.
+
+1. Lesson 21 "Where to find it here" and Lesson 32 "Math: stop, distance, size" → a $100 buy with a stop-loss.
+2. Lesson 22 "Our exits attach to the buy" → a $100 buy with a take-profit and a stop-loss.
+3. Lesson 27 "Test a speed with practice money" → the $100 market buy.
+4. Lesson 28 "The Journal tab holds your plan" and Lesson 80 "Try it: write one line" → write a journal note.
+5. Lesson 49 "The simple moving average" → add the 20-day SMA on the 1d chart.
+6. Lesson 52 "Draw it in two clicks" → place a Fib Retracement.
+7. Lesson 63 "Cancel if it fails" → place a limit buy, then cancel it.
 
 ### Learning path — the learning map (no Part B rows yet)
 
@@ -1485,21 +1498,21 @@ No practice trade (the `practice-stop-loss` tour is pending). Since 2026-12-19.
 
 ### Learning path — Chapter 6, Lesson 22 "In, out with a gain, out with a loss" (no Part B rows yet)
 
-**UI reproduction** — the same account as Lesson 21, after finishing it, on `http://localhost:5173/dashboard/spot/BTC/USDT`. No
-practice trade (the `practice-plan` tour is pending). Since 2026-12-19.
+**UI reproduction** — the same account as Lesson 21, after finishing it, on `http://localhost:5173/dashboard/spot/BTC/USDT`.
+Since 2026-12-19.
 
 1. Open the map → Expect chapter 6 "Order types" with Lessons 21 and 22 open and one stop "coming soon" (Checkpoint: orders and
    plans); "Chapter 6 · 0 of 3 done" until Lesson 21 is done. [learn.card.start] Lesson 22 → Expect screen 1 of 19, **What you will
    learn**: a path of four stops (Three/parts, Worth/the risk?, Exits/together, Plan/and buy), four numbered lines.
 2. **Three decisions before you click** (Zoe's note: In, Out up, Out down), **The way out up: take-profit** (_take-profit_ tappable),
-   **The way out down: stop-loss** (_stop-loss_ and _stop order_ tappable, "Lesson 21" and "Lesson 17") → **How much to buy**
+   **The way out down: stop-loss** (_stop-loss_ and _stop order_ tappable, "Lesson 21" and "Lesson 17") → **Which one is the stop-loss?** → **How much to buy**
    ("Lesson 17", 10 ÷ 4 = 2.5 coins, estimates leave fees out) → then **Put the plan in order**
    (drag five steps: the way in, the stop, the amount, the take-profit with the estimates, place the order).
 3. **Reward against risk** (_reward against risk_
    tappable), **Math: 2 to 1** (Berwyn's five steps: 4.00, 8.00, 2, 10.00, 20.00; the answer "2 to 1", $20 for each $10 risked, before fees), **Math: breaking even** (two wins of 2.00 against one loss of 4.00 = 0.00; "Two wins and one loss break even…") → then **Is it worth it?** → **It aims for half of what it risks, so it must win twice as often as it loses just to break
    even**.
 4. **Two exits, one coin** (_linked exits_ tappable, Berwyn's parcel-and-two-doors analogy), **Our exits attach to the buy**
-   → then **Which exit fired?** → **It is cancelled, because the pair is linked and the coins are gone**.
+   (its button starts a guided $100 buy with both exits on practice money, then comes back) → then **Which exit fired?** → **It is cancelled, because the pair is linked and the coins are gone**.
 5. **Exits cover all the coins they lock**, **A waiting order does not retire** → **Your call: the report is in 20 minutes** →
    **Keep the plan as set** → **Pick three: the note has** (way in, a price for the gain, a price for the loss).
 6. The summary ("Next up: the chapter 6 checkpoint") and the journal line about a coin you might buy. No "Try it" screen.

@@ -114,6 +114,7 @@ function ToolbarSlot({
           aria-label={caretLabel}
           aria-haspopup="menu"
           aria-expanded={menuOpen}
+          {...(attrs?.['data-guide-key'] ? guide('toolbar.menu', attrs['data-guide-key']) : {})}
           onClick={(e) => onOpenMenu(e.currentTarget.parentElement ?? e.currentTarget)}
         >
           <span className="toolbar-caret-arrow" aria-hidden="true" />

@@ -4014,8 +4014,8 @@ function FallClimb() {
   );
 }
 
-/** One of the six checks, drawn as six numbered tiles: ask them one at a time */
-function CheckTile() {
+/** The six checks as tiles, with the one this card asks lit */
+function CheckTile({ lit }: { lit: number }) {
   const tiles = [1, 2, 3, 4, 5, 6];
   return (
     <>
@@ -4024,10 +4024,17 @@ function CheckTile() {
         const y = 22 + Math.floor(i / 3) * 52;
         return (
           <g key={n}>
-            <rect x={x} y={y} width="66" height="44" rx="10" className={styles.panel} />
+            <rect
+              x={x}
+              y={y}
+              width="66"
+              height="44"
+              rx="10"
+              className={n === lit ? styles.amberFill : styles.panel}
+            />
             <circle cx={x + 33} cy={y + 22} r="12" className={styles.badge} />
             <text x={x + 33} y={y + 26} textAnchor="middle" className={styles.badgeText}>
-              {i + 1}
+              {n}
             </text>
           </g>
         );
@@ -4035,9 +4042,18 @@ function CheckTile() {
       <Say x={202} y={140} tone="amber">
         six checks, one at a time
       </Say>
+      <Say x={202} y={154} tone="muted">
+        {`now: check ${lit}`}
+      </Say>
     </>
   );
 }
+
+const CheckTile1 = () => <CheckTile lit={1} />;
+const CheckTile2 = () => <CheckTile lit={2} />;
+const CheckTile3 = () => <CheckTile lit={3} />;
+const CheckTile5 = () => <CheckTile lit={5} />;
+const CheckTile6 = () => <CheckTile lit={6} />;
 
 /** Three wallets that hold 80% of the coins: if one sells, the price can crash */
 function HoldersBar() {
@@ -5231,7 +5247,21 @@ function SizeFromRisk() {
 }
 
 /** Reward against risk: 8.00 up to the target against 4.00 down to the stop */
-function RewardRisk() {
+function RewardRiskLines({
+  target,
+  entry,
+  stop,
+  gain,
+  loss,
+  ratio,
+}: {
+  target: string;
+  entry: string;
+  stop: string;
+  gain: string;
+  loss: string;
+  ratio: string;
+}) {
   return (
     <>
       <g className={styles.amber}>
@@ -5242,13 +5272,13 @@ function RewardRisk() {
         <line x1="96" x2="240" y1="80" y2="80" className={styles.priceLine} />
       </g>
       <Say x={148} y={24} tone="amber">
-        target 88.00
+        {`target ${target}`}
       </Say>
       <Say x={148} y={72} tone="white">
-        entry 80.00
+        {`entry ${entry}`}
       </Say>
       <Say x={148} y={120} tone="amber">
-        stop 76.00
+        {`stop ${stop}`}
       </Say>
       <PathArrow
         points={[
@@ -5258,7 +5288,7 @@ function RewardRisk() {
         className={styles.up}
       />
       <Say x={290} y={54} tone="up">
-        8.00
+        {gain}
       </Say>
       <PathArrow
         points={[
@@ -5268,17 +5298,48 @@ function RewardRisk() {
         className={styles.down}
       />
       <Say x={290} y={96} tone="down">
-        4.00
+        {loss}
       </Say>
       <Say x={202} y={140} tone="muted">
         gain hoped for vs loss accepted
       </Say>
       <Say x={202} y={156} tone="amber">
-        2 to 1
+        {ratio}
       </Say>
     </>
   );
 }
+
+const RewardRisk = () => (
+  <RewardRiskLines
+    target="88.00"
+    entry="80.00"
+    stop="76.00"
+    gain="8.00"
+    loss="4.00"
+    ratio="2 to 1"
+  />
+);
+const RewardRiskZone = () => (
+  <RewardRiskLines
+    target="119,500"
+    entry="116,000"
+    stop="114,500"
+    gain="3,500"
+    loss="1,500"
+    ratio="about 2.33 to 1"
+  />
+);
+const RewardRiskLineUp = () => (
+  <RewardRiskLines
+    target="57.00"
+    entry="50.00"
+    stop="47.00"
+    gain="7.00"
+    loss="3.00"
+    ratio="about 2.33 to 1"
+  />
+);
 
 /** One parcel, two doors: a take-profit and a stop-loss on the same coins; one cancels the other */
 function ExitPair() {
@@ -6368,29 +6429,87 @@ function KnownNews() {
   );
 }
 
-/** Three people feeling the same thing, each with a similar curve: fall, pause, bounce */
+/** Past candles under the glass: studying a chart is looking at what price did */
+function ChartStudy() {
+  const bars = fromCloses([40, 42, 41, 43.5, 42.5, 45, 44, 46.5, 45.5, 43.5, 44.5, 42.5, 43]);
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="122" rx="10" className={styles.panel} />
+      <Candles bars={bars} x={104} y={22} width={196} height={90} />
+      <MagnifyingGlass weight={DUO} x={220} y={46} size={60} className={styles.amber} />
+      <Say x={204} y={144} tone="white">
+        past prices, in order
+      </Say>
+      <Say x={204} y={157} tone="amber">
+        what price did, not what it will do
+      </Say>
+    </>
+  );
+}
+
+/** A plan's four decisions, made before the click; the chart helps most with the stop */
+function PlanFour() {
+  const boxes = [
+    { a: 'Entry', b: 'buy at' },
+    { a: 'Stop', b: 'wrong at' },
+    { a: 'Target', b: 'sell at' },
+    { a: 'Size', b: 'how much' },
+  ];
+  return (
+    <>
+      <Say x={204} y={18} tone="muted">
+        a plan, before the click
+      </Say>
+      {boxes.map((box, i) => {
+        const x = 96 + i * 55;
+        const lit = box.a === 'Stop';
+        return (
+          <g key={box.a}>
+            <rect x={x} y="32" width="51" height="56" rx="6" className={styles.panel} />
+            <Say x={x + 25.5} y={56} tone={lit ? 'amber' : 'white'}>
+              {box.a}
+            </Say>
+            <Say x={x + 25.5} y={75} tone={lit ? 'amber' : 'muted'}>
+              {box.b}
+            </Say>
+          </g>
+        );
+      })}
+      <Say x={204} y={118} tone="amber">
+        a chart helps most with the stop
+      </Say>
+      <Say x={204} y={140} tone="white">
+        the choice is still yours
+      </Say>
+    </>
+  );
+}
+
+/** Three people feeling the same thing, and one made-up shape (fall, pause, bounce) that can end either way */
 function CrowdSame() {
   return (
     <>
-      {[130, 210, 290].map((x) => (
-        <g key={x}>
-          <g className={styles.amber}>
-            <path
-              d={`M${x - 28} 36 L${x - 10} 66 L${x + 4} 62 L${x + 28} 44`}
-              className={styles.stroke}
-            />
-          </g>
-          <User weight={DUO} x={x - 14} y={80} size={28} className={styles.white} />
-        </g>
-      ))}
-      <Say x={210} y={20} tone="muted">
+      <Say x={204} y={16} tone="muted">
         one feeling, three people
       </Say>
-      <Say x={210} y={130} tone="white">
+      <g className={styles.amber}>
+        <path d="M102 28 L140 74 L152 66 L164 72 L178 56" className={styles.stroke} />
+      </g>
+      <g className={styles.white}>
+        <path d="M178 56 L228 32" className={`${styles.stroke} ${styles.dashed}`} />
+        <path d="M178 56 L228 80" className={`${styles.stroke} ${styles.dashed}`} />
+      </g>
+      <Say x={272} y={60} tone="white">
+        either way
+      </Say>
+      {[130, 204, 278].map((x) => (
+        <User key={x} weight={DUO} x={x - 13} y={88} size={26} className={styles.white} />
+      ))}
+      <Say x={204} y={132} tone="white">
         similar feelings, similar shapes
       </Say>
-      <Say x={210} y={148} tone="amber">
-        a tendency, not a rule
+      <Say x={204} y={147} tone="amber">
+        made up: a tendency, not a rule
       </Say>
     </>
   );
@@ -6910,6 +7029,32 @@ function StopFromLow() {
         room
       </Say>
       <Say x={204} y={152} tone="amber">
+        the stop sits just under the low
+      </Say>
+    </>
+  );
+}
+
+/** Lesson 52's sum: bought at the 50% line of a 40.00 to 60.00 climb, the stop just under the swing low */
+function StopUnderClimb() {
+  const lines: [number, string, 'muted' | 'white' | 'amber', string][] = [
+    [30, 'old high 60.00', 'muted', `${styles.muted} ${styles.dashed}`],
+    [62, 'bought 50.00', 'white', styles.white],
+    [100, 'swing low 40.00', 'muted', `${styles.muted} ${styles.dashed}`],
+    [118, 'stop 39.00', 'amber', styles.amber],
+  ];
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
+      {lines.map(([y, name, tone, line]) => (
+        <g key={name}>
+          <line x1="110" x2="300" y1={y} y2={y} className={`${styles.stroke} ${line}`} />
+          <Say x={112} y={name.startsWith('stop') ? y + 15 : y - 6} tone={tone} anchor="start">
+            {name}
+          </Say>
+        </g>
+      ))}
+      <Say x={204} y={153} tone="amber">
         the stop sits just under the low
       </Say>
     </>
@@ -11793,6 +11938,67 @@ function MacdParts() {
   );
 }
 
+/** Made up: the MACD line and its slower signal line cross once, and under them the bars (one minus the other) flip sides of zero */
+function MacdSignal() {
+  const macd = [58, 60, 58, 52, 44, 36, 30, 27, 28];
+  const signal = [50, 53, 55, 54, 50, 44, 38, 34, 32];
+  const zero = 116;
+  return (
+    <>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <path
+        d={polyline(macd, 108, 292)}
+        className={`${styles.stroke} ${styles.amber}`}
+        fill="none"
+        strokeWidth="2.5"
+      />
+      <path
+        d={polyline(signal, 108, 292)}
+        className={`${styles.stroke} ${styles.white}`}
+        fill="none"
+        strokeWidth="2.5"
+      />
+      <circle cx="167" cy="55" r="7" className={`${styles.stroke} ${styles.muted}`} fill="none" />
+      <Say x={110} y={23} tone="amber" anchor="start">
+        MACD line
+      </Say>
+      <Say x={110} y={76} tone="white" anchor="start">
+        signal line
+      </Say>
+      <Say x={184} y={66} tone="muted" anchor="start">
+        a cross
+      </Say>
+      {macd.map((m, i) => {
+        const gap = (signal[i] - m) * 2.2;
+        return (
+          <rect
+            key={i}
+            x={103 + i * 23}
+            y={gap > 0 ? zero - gap : zero}
+            width="10"
+            height={Math.abs(gap)}
+            className={`${styles.body} ${gap > 0 ? styles.amber : styles.muted}`}
+          />
+        );
+      })}
+      <line
+        x1="102"
+        x2="300"
+        y1={zero}
+        y2={zero}
+        className={`${styles.stroke} ${styles.muted}`}
+        strokeWidth="1"
+      />
+      <Say x={307} y={zero + 4} tone="muted">
+        0
+      </Say>
+      <Say x={204} y={149} tone="white">
+        bars = MACD line minus signal
+      </Say>
+    </>
+  );
+}
+
 /** A sprinter ahead of a jogger on one oval track, a bracket between them tagged "the gap" */
 function TwoRunners() {
   return (
@@ -12319,49 +12525,62 @@ function CountBarsSqueeze() {
   );
 }
 
-/** Our count after the first close beyond a band that followed a squeeze, against any first close beyond a band */
+/** A made-up poke and close above a band, then the three-coin count of what followed first closes beyond one */
 function CountBarsPoke() {
-  const base = 88;
-  const k = 0.6;
-  const groups: [number, string, string, number, string][] = [
-    [128, 'back inside', 'next close', 36, styles.amber],
-    [204, 'further on', 'in 10 days', 66.7, styles.amber],
-    [280, 'any first', 'beyond band', 50.2, styles.muted],
+  const rows: [number, string, number, string][] = [
+    [89, 'back inside, next close', 36, styles.amber],
+    [104, 'further on, in 10 days', 66.7, styles.amber],
+    [119, 'any first, in 10 days', 50.2, styles.muted],
   ];
   return (
     <>
-      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
-      <Say x={204} y={22} tone="muted">
-        first close beyond a band
+      <rect x="92" y="6" width="224" height="152" rx="10" className={styles.panel} />
+      <line
+        x1="102"
+        x2="306"
+        y1="28"
+        y2="28"
+        className={`${styles.stroke} ${styles.muted} ${styles.dashed}`}
+      />
+      <Say x={104} y={23} tone="muted" anchor="start">
+        band
       </Say>
-      {groups.map(([cx, line1, line2, v, tone]) => (
-        <g key={line1}>
+      <Ohlc c={{ open: 23, close: 29, high: 41, low: 20 }} cx={162} w={14} sy={(v) => 60 - v} />
+      <Ohlc c={{ open: 24, close: 40, high: 43, low: 21 }} cx={262} w={14} sy={(v) => 60 - v} />
+      <Say x={162} y={50} tone="white">
+        a poke
+      </Say>
+      <Say x={262} y={50} tone="white">
+        a close beyond
+      </Say>
+      <Say x={204} y={72} tone="muted">
+        first close beyond a band, %
+      </Say>
+      {rows.map(([y, name, v, tone]) => (
+        <g key={name}>
           <rect
-            x={cx - 18}
-            y={base - v * k}
-            width="36"
-            height={v * k}
+            x="232"
+            y={y - 8}
+            width={v * 0.8}
+            height="9"
             rx="2"
             className={`${styles.body} ${tone}`}
           />
-          <Say x={cx} y={base - v * k - 4} tone="white">
+          <Say x={236 + v * 0.8} y={y} tone="white" anchor="start">
             {String(v)}
           </Say>
-          <Say x={cx} y={base + 13} tone="muted">
-            {line1}
-          </Say>
-          <Say x={cx} y={base + 25} tone="muted">
-            {line2}
+          <Say x={100} y={y} tone="muted" anchor="start">
+            {name}
           </Say>
         </g>
       ))}
-      <Say x={204} y={126} tone="amber">
+      <Say x={204} y={132} tone="amber">
         amber: after a squeeze (45)
       </Say>
-      <Say x={204} y={138} tone="muted">
+      <Say x={204} y={143} tone="muted">
         grey: any first close beyond a band (253)
       </Say>
-      <Say x={204} y={150} tone="muted">
+      <Say x={204} y={154} tone="muted">
         a small lean, not a rule
       </Say>
     </>
@@ -14851,7 +15070,7 @@ function PriceTags() {
 function ThreeCounts() {
   const bars: [number, string, string][] = [
     [216, 'max supply', 'the most that can ever exist'],
-    [173, 'total supply', 'made so far'],
+    [173, 'total supply', 'made so far − destroyed'],
     [130, 'circulating supply', 'out now'],
   ];
   return (
@@ -20615,7 +20834,11 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   crowdLast: CrowdLast,
   pumpPlot: PumpPlot,
   fallClimb: FallClimb,
-  checkTile: CheckTile,
+  checkTile1: CheckTile1,
+  checkTile2: CheckTile2,
+  checkTile3: CheckTile3,
+  checkTile5: CheckTile5,
+  checkTile6: CheckTile6,
   holdersBar: HoldersBar,
   peekHype: PeekHype,
   watchlist: Watchlist,
@@ -20655,6 +20878,8 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   takeProfitLine: TakeProfitLine,
   sizeFromRisk: SizeFromRisk,
   rewardRisk: RewardRisk,
+  rewardRiskZone: RewardRiskZone,
+  rewardRiskLineUp: RewardRiskLineUp,
   exitPair: ExitPair,
   staleOrder: StaleOrder,
   peekOrderPlan: PeekOrderPlan,
@@ -20691,6 +20916,8 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   footprints: Footprints,
   knownNews: KnownNews,
   crowdSame: CrowdSame,
+  chartStudy: ChartStudy,
+  planFour: PlanFour,
   chartCannot: ChartCannot,
   peekReadCandle: PeekReadCandle,
   twoCandles: TwoCandles,
@@ -20705,6 +20932,7 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   peekReadChart: PeekReadChart,
   trendRamp: TrendRamp,
   stopFromLow: StopFromLow,
+  stopUnderClimb: StopUnderClimb,
   fiveSteps: FiveSteps,
   peekDoji: PeekDoji,
   tugOfWar: TugOfWar,
@@ -20822,6 +21050,7 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   countBarsRsi: CountBarsRsi,
   peekMacd: PeekMacd,
   macdParts: MacdParts,
+  macdSignal: MacdSignal,
   twoRunners: TwoRunners,
   countBarsMacd: CountBarsMacd,
   peekSpeedPlan: PeekSpeedPlan,

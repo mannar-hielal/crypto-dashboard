@@ -122,6 +122,10 @@ export const GUIDE_ANCHORS = [
   'chart.amend.cancel',
   // toolbar (drawing tools, left of the chart; key = the tool group id)
   'toolbar.tool',
+  // the small arrow that opens a group's menu (key = the group id), and the phone's button that shows
+  // the toolbar
+  'toolbar.menu',
+  'toolbar.toggle',
   // a tool in a group's menu (key = the tool id, e.g. horizontal-line, eraser)
   'toolbar.subtool',
   // the selected drawing's floating toolbar, its right-click menu and its settings dialog

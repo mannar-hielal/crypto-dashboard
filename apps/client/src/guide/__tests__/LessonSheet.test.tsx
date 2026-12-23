@@ -466,7 +466,7 @@ describe('LessonSheet', () => {
   });
 
   it('should show a peek with its definition and no Read more, and keep the lesson open (owner 2026-11-18)', () => {
-    at(15); // Thin or deep: [[liquidity]] (Lesson 2)
+    at(15); // Thin or deep: [[liquidity]]
     renderSheet();
     fireEvent.click(
       document.querySelector('[data-guide="lesson.term"][data-guide-key="liquidity"]')!
@@ -825,7 +825,7 @@ describe('LessonSheet', () => {
   });
 
   it('should sum Lesson 2 up in plain points, the why first, with no birth story (owner 2026-11-17)', () => {
-    at(20, 'lesson-ownership');
+    at(19, 'lesson-ownership');
     renderSheet();
     expect(document.querySelector('#lesson-heading')!.textContent).toBe('Why Bitcoin exists');
     // Fact check 2026-11-17: the actual why leads, a fourth point on the same screen
@@ -860,11 +860,11 @@ describe('LessonSheet', () => {
 
   it('should run Lesson 2’s blockchain piece inside the sheet, and lead to Lesson 3', () => {
     desktop = false;
-    at(19, 'lesson-ownership');
+    at(18, 'lesson-ownership');
     renderSheet();
     expect(sheet()!.textContent).toContain('change a number in an old block');
     expect(screen.queryByText('Show me')).toBeNull();
-    act(() => useLessonStore.getState().start('lesson-ownership', 21));
+    act(() => useLessonStore.getState().start('lesson-ownership', 20));
     expect(document.querySelector('[data-guide="lesson.next-lesson"]')!.textContent).toBe(
       'Lesson 3: News, swings and traps'
     );

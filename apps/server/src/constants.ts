@@ -310,7 +310,7 @@ export const LESSON_VERSION_SPAN = 40;
  */
 export const LESSON_FIRST_STEP: Record<(typeof LEARN_LESSON_IDS)[number], number> = {
   'lesson-01': 101,
-  'lesson-ownership': 141,
+  'lesson-ownership': 181,
   'lesson-02': 141,
   'lesson-04': 141,
   'lesson-coins': 61,
@@ -330,7 +330,7 @@ export const LESSON_FIRST_STEP: Record<(typeof LEARN_LESSON_IDS)[number], number
   'lesson-quiet-hours': 101,
   'lesson-chain-reaction': 101,
   'lesson-stop-orders': 61,
-  'lesson-order-plan': 101,
+  'lesson-order-plan': 141,
   'lesson-total-exposure': 101,
   'lesson-volatility-sizing': 61,
   'lesson-spread-risk': 101,

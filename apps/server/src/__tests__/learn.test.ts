@@ -841,17 +841,21 @@ describe('/api/learn/progress', () => {
     expect(res.json().item.status).toBe('completed');
   });
 
-  it('PUT started: Lessons 2 to 4 take steps 141 to 180 and refuse 181 (the card moves, 2026-12-23)', async () => {
+  it('PUT started: Lessons 2 to 4 take one version’s steps and refuse the next (the card moves, 2026-12-23)', async () => {
     const put = (url: string, payload: unknown) =>
       app.inject({ method: 'PUT', url, headers: auth(), payload: payload as never });
-    for (const id of ['lesson-ownership', 'lesson-02', 'lesson-04']) {
+    for (const [id, first] of [
+      ['lesson-ownership', 181], // moved once more: a card left it
+      ['lesson-02', 141],
+      ['lesson-04', 141],
+    ] as const) {
       const url = `/api/learn/progress/${id}`;
-      for (const step of [141, 180]) {
+      for (const step of [first, first + 39]) {
         vi.mocked(app.prisma.learningProgress.createMany).mockResolvedValueOnce({ count: 1 });
         expect((await put(url, { status: 'started', step })).statusCode, `${id} ${step}`).toBe(200);
       }
       // Past the version's span: refused as out of range (a lower step is an earlier version, 409)
-      expect((await put(url, { status: 'started', step: 181 })).statusCode, id).toBe(400);
+      expect((await put(url, { status: 'started', step: first + 40 })).statusCode, id).toBe(400);
     }
   });
 
