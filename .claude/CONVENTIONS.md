@@ -51,6 +51,11 @@ each hook's docstring cites the convention section it encodes.
   - a fact check by a technical-writer agent;
   - illustrations, and the learning path's order;
   - where the benchmark's screenshots live (`guided-learning-topics/`, git-ignored).
+- **`.claude/skills/lesson-review/SKILL.md`** is the audit for a lesson that is already written (owner
+  2026-12-19), run on one lesson or swept across all of them, and as a step of `lesson-authoring`:
+  - concept breakdown, sequence of delivery, engagement, language and terms;
+  - a blind beginner simulation that captures the learner's feedback;
+  - report only, in the git-ignored `guided-learning-topics/notes/`; fixes go through `lesson-authoring`.
 - Domain-specific deep dives (`lightweight-charts-patterns`, `drawing-tools`, `paper-trading-logic`)
   stay in `.claude/skills/` — these convention files link to them rather than re-explaining them.
 

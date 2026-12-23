@@ -1,6 +1,6 @@
 ---
 name: lesson-authoring
-description: "Use when writing or rewriting a guided lesson (cards, quizzes, the 'Your call' moment, Try it) for cryptopapertrade.com's learning path, benchmarked against a reference course (its screenshots and the comparison files live in the git-ignored guided-learning-topics/). Covers: same concepts and a similar length, never paraphrased text; the beginner tone; quiz formats (multiple choice, drag and drop, choose buy or sell, match boxes); practice paper trades from a card and the look at what just happened; the one label set (Continue, Back, Finish lesson); Try again until right; the math breakdown and the analogy (a guide in glasses); pictures on top; linking terms to articles; the technical-writer fact check; illustrations; the learning path's order; lessons.ts rules, tests and docs. Trigger words: write a lesson, new card, rewrite Lesson N, match the benchmark, compare lessons, lesson quiz, drag and drop, buy or sell quiz, match boxes, lesson coverage, fact check a lesson, lesson illustration, path order, new unit, practice trade, paper trade from the lesson, try it on the chart, do the math, percent, analogy, glasses, try again, button label, draw a line, chart practice, freehand, trash button, bull, bear, human characters, the friends."
+description: "Use when writing or rewriting a guided lesson (cards, quizzes, the 'Your call' moment, Try it) for cryptopapertrade.com's learning path, benchmarked against a reference course (its screenshots and the comparison files live in the git-ignored guided-learning-topics/). Covers: same concepts and a similar length, never paraphrased text; the beginner tone; quiz formats (multiple choice, drag and drop, choose buy or sell, match boxes); practice paper trades from a card and the look at what just happened; the one label set (Continue, Back, Finish lesson); Try again until right; the math breakdown and the analogy (a guide in glasses); pictures on top; linking terms to articles; the technical-writer fact check; illustrations; the learning path's order; lessons.ts rules, tests and docs. Trigger words: write a lesson, new card, rewrite Lesson N, match the benchmark, compare lessons, lesson quiz, drag and drop, buy or sell quiz, match boxes, lesson coverage, fact check a lesson, lesson illustration, path order, new unit, practice trade, paper trade from the lesson, try it on the chart, do the math, percent, analogy, glasses, try again, button label, draw a line, chart practice, freehand, trash button, bull, bear, human characters, the friends. Judging a lesson that is already written (audit, sweep, learner simulation) is the `lesson-review` skill, not this one."
 ---
 
 # Lesson authoring — cryptopapertrade.com
@@ -72,7 +72,7 @@ The benchmark course is a **coverage and format benchmark**, not a source text.
 2. The tone: the beginner tone in "Writing the cards" below (owner 2026-11-16).
 3. The lessons: `apps/client/src/guide/lessons.ts`. Ids in code: `lesson-01` (Lesson 1),
    `lesson-ownership` (Lesson 2), `lesson-02` (Lesson 3), `lesson-04` (Lesson 4), `lesson-coins` (Lesson 5,
-   chapter 2's first lesson), `lesson-stablecoins` (Lesson 6), `lesson-wallets` (Lesson 7), `lesson-fees` (Lesson 8), `lesson-dapps` (Lesson 9), `lesson-first-buy` (Lesson 10, chapter 3's first lesson), `lesson-pairs` (Lesson 11), `lesson-order-book` (Lesson 12). The chapter's
+   chapter 2's first lesson), `lesson-stablecoins` (Lesson 6), `lesson-wallets` (Lesson 7), `lesson-fees` (Lesson 8), `lesson-dapps` (Lesson 9), `lesson-first-buy` (Lesson 10, chapter 3's first lesson), `lesson-pairs` (Lesson 11), `lesson-order-book` (Lesson 12), `lesson-orders` (Lesson 13). The chapter's
    checkpoints are in `learn/checkpoints.ts` (`checkpoint-ch1` version 3, `checkpoint-ch2` version 1: ten questions, pass at eight):
    a new chapter gets its own, with its question-set version in `CHECKPOINT_VERSIONS` (SDK) and
    `CHECKPOINT_VERSION` (server).
@@ -135,6 +135,8 @@ guided-learning-topics/
      progress write, so its rings never sync and it's missing from the funnel.
    - the pictures each screen uses (see "Illustrations").
    - the sneak peek card and its 3 or 4 lines (see "The opening"), taken from the recap.
+   - **Outline review** (owner 2026-12-19): run `lesson-review` checks 1 and 2 (concept breakdown, sequence) on the
+     outline before drafting. Moving a screen now is free; after the build it moves `stepBase` and resets progress.
 3. **Draft the text** in the outline's order, in our voice (rules below).
 4. **Fact check by a technical-writer agent** (owner 2026-11-14), on every freshly written screen,
    before the owner sees the draft. See "Fact check" below. Apply its corrections, then show the
@@ -157,9 +159,52 @@ guided-learning-topics/
      now stands in `lessons.ts`, so the shipped cards, quiz options and Whys are what was checked.
    - Each fix gets its test where it can. Show the owner the findings and what changed with the
      built lesson (screenshots), then go on.
-8. **Coverage check before the PR:** go down the step-1 checklist; every _take_ concept is ticked
-   with the screen that teaches it. Report any gap. It comes last so that the fixes from step 7
+8. **Learning review of the built lesson** (owner 2026-12-19): run the `lesson-review` skill on it, all five
+   checks (concept breakdown, sequence, engagement, language and terms, the blind beginner simulation). It
+   reports only; apply its findings per "Who decides what" (the owner can overturn any of them) and show
+   them with the built lesson. A fix that
+   changes a fact, a number or a quiz answer gets the technical-writer check again on those screens; a fix
+   that adds, removes or reorders cards moves `stepBase` (see "Tests and docs").
+9. **Coverage check before the PR:** go down the step-1 checklist; every _take_ concept is ticked
+   with the screen that teaches it. Report any gap. It comes last so that the fixes from steps 7 and 8
    can't drop a concept unnoticed.
+
+## Who decides what: don't wait for the owner (owner 2026-12-19)
+
+Every "ask the owner" or "wait for the owner's OK" in this workflow is replaced by the table below, so a
+decision never idles the work. Sort each open decision into one category, take the answer from that
+role, record it, and carry on.
+
+| Kind of decision                                                                                                                                    | Who decides                                      | How                                                                                                                                                                                                                                                                                                                                                 |
+| --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Security** (auth, tokens, validation, rate limits, headers, secrets, dependencies, anything on `.claude/rules/security.md`)                       | A **cyber security expert** subagent             | Ask it for a recommendation with the context and the options; its recommendation is the decision.                                                                                                                                                                                                                                                   |
+| **UX / UI** (layout, a new widget or card layout, a picture, copy placement, interaction, the visual Q&A questions)                                 | A **senior UX designer and user-journey expert** | Act in that role (or a subagent), answer the visual Q&A questions as that expert, then build. It replaces the owner's answers in the `session-bootstrap` visual gate; the result still goes in the PR as screenshots.                                                                                                                               |
+| **Lesson content** (what a lesson teaches, order, wording, quiz answers, depth, coverage gaps, which findings to apply)                             | The **`lesson-review` skill**                    | Run it (checks 1 and 2 on the outline, all five on the built lesson) and apply its findings. A fix that changes a fact, a number or a quiz answer gets the technical-writer check again. The IP rule (Hard rule above) is not a decision: it is never traded away.                                                                                  |
+| **Workflow** (what goes in which PR, branch and PR order, commit slicing, when to release, CI cost, doc updates)                                    | A **senior software engineer and senior DevOps** | Act in that role. Releasing should make sense: preferably **one big release `develop` -> `main` at the end of the day**, after the day's chapter PRs have merged and with the full e2e set green (`.claude/rules/git.md` gates), not one release per lesson. Check the Actions minutes against the budget table and its 75 % brake before choosing. |
+| **Anything else** (product direction, the owner's own money or accounts, legal wording, a conflict between categories that the roles cannot settle) | **The owner**                                    | Ask in a message with a recommended default, then **keep working on something that does not depend on the answer** (the next lesson, the next chapter's outline, tests, docs). Never stop the line to wait, and never build on the open point as if it were settled.                                                                                |
+
+Rules for all of the above:
+
+- **Record every delegated decision** (one line: the question, the category, the role, the answer, why) in the
+  lesson's numbered notes file and in the lesson's APP_LOG entry, so the owner can review and overturn any of
+  them later. An overturned decision is changed like any other bug, in its own commit.
+- **A decision that crosses categories** (a security-motivated UX change) goes to each role that owns a part;
+  if they disagree, security wins, then content correctness, then UX.
+- **Git actions are delegated too, for the lesson sprint** (owner 2026-12-19, standing, until 31 Dec 2026 unless
+  withdrawn): the senior engineer / DevOps role decides what goes in each commit and PR and **does the commit,
+  push, PR and the merges** without waiting for a word each time. This is the owner's standing "ask" that
+  `.claude/rules/git.md` requires; it covers lesson work only (not unrelated changes found on the way).
+  - **One PR per finished chapter** to `develop` (or per few small chapters), commits one testable unit each,
+    PR body exactly the template in `git.md`.
+  - **Merge to `develop` only when** every check is green and no Claude review thread is unresolved (the
+    `check-claude-review-threads` hook still blocks it; threads go through `pr-review-comments`, and a thread
+    whose fix is a judgment call is decided by the matching role above).
+  - **Release `develop` -> `main` every 2 or 3 days** (owner), as one big release PR with the full e2e set green
+    (`deploy.yml` enforces it); never after every PR. A security fix is the exception: its own PR and release at once.
+  - Before each release: check the Actions minutes against the budget table; at the 75 % brake release less often.
+  - Never `--no-verify`, never force-push `main` or `develop`, never skip a gate. A red gate is fixed, not bypassed.
+- The hard prohibitions in `CLAUDE.md` and `.claude/rules/` (no secrets, no benchmark names in anything
+  committed, the refactor-safety checklist, the gates) are not decisions and are never overridden by a role.
 
 ## Fact check (technical-writer agent)
 
@@ -676,6 +721,8 @@ can-do line, no "Read more" in a peek.
 - Practice trades offered: the card, the concept (buy, sell, long, short, close) and the tour.
 - Terms marked (their concepts) and proposed new Blog posts.
 - Any Table 2 instruction declined under the IP rule, and the alternative offered.
+- The learning review (`lesson-review`): the top findings, which were applied, which declined and why.
+- Delegated decisions taken (see "Who decides what"): category, role, answer; plus any question left open for the owner.
 
 ## Pick the right ones: the decided design (owner 2026-11-18)
 
