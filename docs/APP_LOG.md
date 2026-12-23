@@ -9958,3 +9958,18 @@ no right-answer position over three (0 x2, 1 x3, 2 x2, 3 x3). Text from note 191
 - **Percent:** the map's percent moves down by a point for everyone who had finished what was there (the checkpoint is a new counted stop).
 - **Rollback:** the web app alone may be rolled back. The API alone may not: an older API refuses the new checkpoint's pass (400), which the app keeps on the
   device and sends again once the API is back.
+
+### 2026-12-23 — Number-heavy lesson cards made simpler
+
+The first repeated problem from the learning review of all 97 lessons: cards that report our tests were
+walls of figures. Owner: simplify all number-heavy cards, no pilot.
+
+- **Layout for a test card:** at most two results, said as "about 4 in 10"; say it when chance did as
+  well; one line for the size of the test and "Our own test, not a rule."; no comparisons with other
+  lessons and no side details.
+- **Example and chart cards** keep only the figures the story, a sum, a quiz or a later lesson needs.
+- Text only, in `lessons.ts`: no card added, removed or moved, so no `stepBase` change and no progress
+  reset. Sum cards, quizzes, Whys and recaps are as before.
+- Every old and new pair was checked by a second reader; figures that a Why or a later lesson cites were
+  kept or put back. Lesson tests now assert the new wording.
+- **Left as they are:** the pictures and some Whys and checkpoint explanations still give exact counts.

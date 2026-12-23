@@ -5469,7 +5469,7 @@ const lessonSlippage: Lesson = {
       title: 'Math: on an order book',
       art: 'bookLink',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'You buy 12 LINK with a [[market order|market-order]], from Lesson 13, on a real exchange. Our book offers 4 at 15.00, 6 at 15.02 and 10 at 15.05. At the best ask alone, 12 LINK would cost 12 × 15.00 = 180.00. Fees left out to keep it clear.',
+      text: 'You buy 12 LINK with a [[market order|market-order]], from Lesson 13, on a real exchange. Our book offers 4 at 15.00, 6 at 15.02 and 10 at 15.05. At 15.00 alone, all 12 would cost 180.00. Fees left out to keep it clear.',
       math: {
         who: 'tock',
         steps: [
@@ -5487,7 +5487,7 @@ const lessonSlippage: Lesson = {
     {
       title: 'A limit caps it, with a catch',
       presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
-      text: 'A [[limit order|limit-order]] can stop the price from rising too far. Say you set a limit buy for 12 LINK at 15.02. It takes 4 at 15.00 and 6 at 15.02, 150.12 in all, but it will not touch 15.05. The last 2 LINK stay unfilled on the book: that is a [[partial fill|partial-fill]], from Lesson 13. So a limit guards the price. It does not promise the whole order.',
+      text: 'A [[limit order|limit-order]] can stop the price from rising too far. Say you set a limit buy for 12 LINK at 15.02. It takes the 4 at 15.00 and the 6 at 15.02, but not 15.05. The last 2 LINK stay unfilled on the book: a [[partial fill|partial-fill]], from Lesson 13. So a limit guards the price. It does not promise the whole order.',
     },
     {
       title: 'On a swap: in the quote or after it',
@@ -6678,7 +6678,7 @@ const lessonQuietHours: Lesson = {
       title: 'Quiet hours are not safe hours',
       art: 'quietCandle',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: '22:00 and 23:00 UTC are usually among the quiet hours. Yet on 20 November 2025, Bitcoin opened that hour at $88,071 and closed at $86,629 on Bybit’s spot market: 1.6% lower, with a low of $86,550. It was the widest 23:00 hour of the month, an extreme case. A quiet slot can still hold a sharp hour. A stop-loss from Lesson 17 keeps working while you are away, though it can fill a little worse.',
+      text: '22:00 and 23:00 UTC are usually quiet hours. Yet on 20 November 2025, Bitcoin fell 1.6% in the 23:00 hour on Bybit’s spot market. It was the month’s widest 23:00 hour, an extreme case. A quiet slot can still hold a sharp hour. A stop-loss (Lesson 17) keeps working while you are away. It can fill a little worse.',
     },
     {
       title: 'Match: cause to effect',
@@ -6721,7 +6721,7 @@ const lessonQuietHours: Lesson = {
       title: 'Big coins, small coins',
       art: 'twoRanges',
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'Same day, Dogecoin, a smaller coin than Bitcoin. Its candle had a high of 0.1678, a low of 0.15695 and a close of 0.1616. That is a range of 0.01085, about 6.7% of its close, against Bitcoin’s 3.9%. Smaller coins often swing wider in a day, as Lesson 1 said. Over those 28 days Dogecoin’s daily range averaged about 7.5% and Bitcoin’s about 4.3%. Often, never always.',
+      text: 'Same day, Dogecoin, a smaller coin, had a range of about 6.7% of its close. Bitcoin’s was 3.9%. Smaller coins often swing wider in a day, as Lesson 1 said. Over those 28 days, Dogecoin’s range averaged about 7.5% and Bitcoin’s 4.3%. Often, never always.',
     },
     {
       title: 'Which coin hits the stop?',
@@ -7601,7 +7601,7 @@ const lessonTotalExposure: Lesson = {
     {
       title: 'Leverage does not set your risk',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Lesson 20 showed that leverage sets how much cash a position locks, the margin. It does not set the loss. The stop and the size do, as Lesson 17 said. Take Zoe’s $20 risk and a stop 5% below the entry: her size is $20 ÷ 5% = $400. At 10x it locks about $40 of margin. At 2x it locks about $200. If the stop is hit, both lose about $20, fees aside.',
+      text: 'Lesson 20 showed that leverage sets how much cash a position locks, the margin. It does not set the loss. The stop and the size do, as Lesson 17 said. Take Zoe’s $20 risk and a stop 5% below entry. Her size is $400. At 10x it locks about $40, at 2x about $200. If the stop is hit, both lose about $20, fees aside.',
     },
     {
       title: 'The stop must come first',
@@ -7822,7 +7822,7 @@ const lessonVolatilitySizing: Lesson = {
       title: 'The range changes',
       art: 'quietThenWild',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'A coin’s swing changes, and so does its average. Bitcoin, 11 to 13 December 2026 (a Friday and a weekend, often quieter): ranges of 3.9%, 2.9% and 2.8% of the price, about 3.2% on average. From Monday 14 to Friday 18: 6.5%, 5.7%, 6.2%, 5.9% and 5.3%, about 5.9%. A stop sized for the quiet days would sit inside the new swing. Measure again now and then, for example every week, or after a few unusually calm or wild days.',
+      text: 'A coin’s swing changes, and so does its average. From 11 to 13 December 2026, Bitcoin’s daily range averaged about 3.2% of the price. Those were a Friday and a weekend, often quieter. From 14 to 18 December it averaged about 5.9%. A stop sized for the quiet days would sit inside the new swing. Measure again now and then, for example every week.',
     },
     {
       title: 'Match: coin type, what you do',
@@ -8074,7 +8074,7 @@ const lessonSpreadRisk: Lesson = {
       title: 'The mix drifts',
       art: 'driftPie',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'Say the smaller coin doubles: $300 becomes $600. Zoe now holds $500, $600 and $200: $1,300. The smaller coin is about 46% of the money, not 30%, so one storm can hurt more. [[Rebalancing|rebalancing]] means selling some of what grew to bring the shares back. To bring it back to 30% of the $1,300, she sells $210 and keeps the cash. Our spot fee of 0.1% costs $0.21 on that sale. Selling a part is called trimming.',
+      text: 'Say the smaller coin doubles, from $300 to $600. Zoe’s mix is now $1,300. The smaller coin is about 46% of it, not 30%, so one storm can hurt more. [[Rebalancing|rebalancing]] means selling some of what grew to restore the shares. To get back to 30%, she sells $210 and keeps the cash. Our spot fee is 0.1%. Selling a part is called trimming.',
     },
     {
       title: 'Trim or hold?',
@@ -9186,7 +9186,7 @@ const lessonReadCandle: Lesson = {
       title: 'A long wick: went there, came back',
       art: 'candleShapes',
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: '21 November 2026. Bitcoin opened at 58,951.60 and fell as low as 55,120.00, in the 06:00 UTC hour. Then it climbed back, reached 61,000.00 in the 14:00 UTC hour and closed at 60,214.70, above the open. The lower wick is much longer than the body. Price went there and came back. A wick shows the reach, not the reason: the candle does not say why.',
+      text: '21 November 2026. Bitcoin opened at 58,951.60 and fell as low as 55,120.00. Then it climbed back, reached 61,000.00 and closed above the open. The lower wick is much longer than the body. Price went there and came back. A wick shows the reach, not the reason: the candle does not say why.',
     },
     {
       title: 'Math: the wick as a share',
@@ -9613,7 +9613,7 @@ const lessonSwingsTrends: Lesson = {
       title: 'The break',
       chart: BTC_BREAK_2026,
       presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
-      text: 'On 14 May a second lower high formed, 82,056.20 (known on 16 May). On 15 May the day closed at 79,110.40, just under the last swing low, 79,179.80. A close under a low matters more than a dip under it. The 18 May low, 76,028.10, was a lower swing low, known on 20 May. Hindsight (Lesson 15): the close on 5 June, 61,060.80, was 22.8% under 15 May’s. On the day, nobody knew.',
+      text: 'On 14 May a second lower high formed, known on 16 May. On 15 May the day closed just under the last swing low. A close under a low matters more than a dip under it. A lower swing low came on 18 May, known on 20 May. Hindsight (Lesson 15): 5 June closed 22.8% under the 15 May close. On the day, nobody knew.',
     },
     {
       title: 'Put the warnings in order',
@@ -9637,7 +9637,7 @@ const lessonSwingsTrends: Lesson = {
       title: 'Same coin, two clocks',
       chart: BTC_CLOCKS_2026,
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'The same coin looks different on a longer and a shorter view. On a 45-day chart, Bitcoin’s close rose from 67,300.70 (4 April) to 76,999.40 (18 May): up 14.4%. On a 7-day chart, from 80,496.40 (12 May) to the same 76,999.40: down 4.3%. Same coin, same day, two directions.',
+      text: 'The same coin looks different on a longer and a shorter view. On a 45-day chart, Bitcoin’s close rose 14.4%, from 4 April to 18 May. On a 7-day chart, it fell 4.3%, from 12 May to 18 May. Same coin, same day, two directions.',
     },
     {
       title: 'Who is right?',
@@ -10431,7 +10431,7 @@ const lessonHammerStar: Lesson = {
       title: 'Two hammers, two endings',
       chart: HAMMER_TWO_ENDINGS,
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'Left, 15 June 2022: the next close, 20,401.20, stayed under the hammer’s high, 22,804.62. Three days later Bitcoin closed at 18,980.40. Right, 10 March 2023: the next close, 20,457.85, passed the high, 20,365.81. Three days later it closed at 24,104.02. Same shape, different endings. That is hindsight (Lesson 15): on the day, nobody knew.',
+      text: 'Left, 15 June 2022: the next close stayed under the hammer’s high. Three days later Bitcoin had closed lower still. Right, 10 March 2023: the next close passed the high. Three days later it had closed far higher. Same shape, different endings. That is hindsight (Lesson 15): on the day, nobody knew.',
     },
     {
       title: 'Was it confirmed?',
@@ -10471,7 +10471,7 @@ const lessonHammerStar: Lesson = {
       title: 'We counted',
       art: 'countBars',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'Bitcoin, Solana and Chainlink daily candles, 21 January 2022 to 19 December 2026, after a move of 7% or more in five days, each judged by the next close. 19 hammers: 8 closed higher (42%). 18 shooting stars: 11 closed lower (61%). Any day: 49% higher, 50% lower. A small, overlapping sample, testing the next close, not the wait for a sign. So a hammer is a place to look, then wait, set a stop, size small.',
+      text: 'Three coins, 2022 to 2026, after moves of 7% or more in five days. Next day, 8 of 19 hammers closed higher. 11 of 18 shooting stars closed lower. Any day: about half. Too few to prove much, and we did not test waiting. Our own test, not a rule. So a hammer is a place to look. Wait, set a stop, size small.',
     },
     {
       title: 'Put the steps in order',
@@ -10797,7 +10797,7 @@ const lessonEngulfing: Lesson = {
       title: 'We counted, with a bigger sample',
       art: 'countBarsEngulf',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Same test as Lesson 34, 21 January 2022 to 19 December 2026. 101 bullish engulfings: 52 closed higher the next day (51%). 106 bearish ones: 44 closed lower (42%). Any day: 49% higher, 50% lower. No better than a normal day, and it tested only the next close. So the pair is a place to look, then wait for a sign, set a stop, size small.',
+      text: 'Same test as Lesson 34: 101 bullish engulfings and 106 bearish ones. Next day, about half the bullish ones closed higher. About 4 in 10 bearish ones closed lower. No better than a normal day. Our own test of the next close, not a rule. So the pair is a place to look. Wait for a sign, set a stop, size small.',
     },
   ],
   // Your call, after the count (the last card): a clean pair with a far stop
@@ -11014,13 +11014,13 @@ const lessonVolumeCheck: Lesson = {
       title: 'Big moves bring a crowd',
       chart: BTC_MAR_2023_VOLUME,
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'On 4 March 2023 Bitcoin’s candle barely moved, and about 1,331 BTC traded: 0.36 times its usual. On 13 March it rose 9.6%, on about 14,317 BTC: 1.76 times its usual. We checked Bitcoin, Solana and LINK since January 2022: on the days with the biggest moves, the top tenth, volume averaged about 1.6 to 1.8 times its usual. On the other nine in ten, about 1.0.',
+      text: 'On 4 March 2023 Bitcoin barely moved, on about a third of its usual volume. On 13 March it rose 9.6%, on about 1.8 times its usual. We checked three coins since 2022. On the biggest-move days, 1 in 10, volume averaged about 1.6 to 1.8 times usual. On other days, about 1.0. Our own test, not a rule.',
     },
     {
       title: 'Two hammers, two crowds',
       chart: HAMMER_TWO_CROWDS,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Two hammer shapes. Bitcoin’s, from Lesson 34, was on 10 March 2023 and traded about 3.1 times its usual volume. LINK’s, on 28 February 2025, traded about 0.8 times. Compare only that figure: the two coins’ amounts cannot be compared. Hindsight, as in Lesson 15: three days later Bitcoin’s close was 19.6% higher and LINK’s 2.5% lower. Two cases cannot show whether volume matters. The count comes soon.',
+      text: 'Two hammer shapes: Bitcoin’s from 10 March 2023 (Lesson 34), and LINK’s from 28 February 2025. Bitcoin’s traded about 3.1 times its usual volume, LINK’s about 0.8. Compare only that: the coins’ amounts cannot be compared. Hindsight (Lesson 15): three days later, Bitcoin was far higher, LINK a bit lower. Two cases cannot show whether volume matters. The count comes soon.',
     },
     {
       title: 'Match: reading to meaning',
@@ -11056,7 +11056,7 @@ const lessonVolumeCheck: Lesson = {
       title: 'We counted',
       art: 'countBarsVolume',
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'In Lesson 35 we found 101 bullish (leaning up) engulfings. With a crowd (1.5 times usual or more), 10 of 17 closed higher the next day (59%); under 1 times, 31 of 60 (52%); 24 sat between. Bearish: 5 of 15 lower (33%) with a crowd, 23 of 54 (43%) without. Luck gives gaps this size; volume did not sort good signals from bad. A pattern still marks a place to look, then wait, set a stop, size small.',
+      text: 'We split Lesson 35’s engulfings by volume. With a crowd, bullish ones closed higher next day about 6 in 10 times. With thin volume, about half did. Bearish ones closed lower less often with a crowd. Gaps this size can be luck: volume did not sort good from bad. A pattern marks a place to look. Wait, set a stop, size small.',
     },
     {
       title: 'Before you trust a shape',
@@ -11253,7 +11253,7 @@ const lessonFloorsCeilings: Lesson = {
       title: 'A ceiling',
       chart: BTC_CEILING_2025,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Price keeps turning down at about the same height. The swing highs (from Lesson 31) of 17, 22 and 28 July were 120,957.70, 120,236.80 and 119,800.00, all within 1% of each other. A price where it has turned down before is [[resistance|resistance]]: a ceiling. Each time price reaches it and turns away counts as a touch. The 14 July high, 123,260.20, was a lone peak 1.9% above the top one, so we leave it out; that day closed at 119,844.50.',
+      text: 'Price keeps turning down at about the same height. Swing highs (Lesson 31) on 17, 22 and 28 July sat near 120,000, within 1%. A price where it has turned down before is [[resistance|resistance]]: a ceiling. Each time price reaches it and turns away is a touch. The 14 July peak stood alone above them, so we leave it out.',
     },
     {
       title: 'A floor',
@@ -11589,7 +11589,7 @@ const lessonLevelBands: Lesson = {
       title: 'We counted: round numbers',
       art: 'countBarsRound',
       presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
-      text: 'One case can mislead, so we counted. Bitcoin had 525 swing points at prices above 20,000 between July 2021 and 20 December 2026. 12.2% sat within 50 of a multiple of 1,000. Luck alone gives about 10%: grids moved off the round numbers gave 7% to 12%. 9.9% sat within 250 of a multiple of 5,000. Gaps that small are weak evidence, and 12.2% is just above the luck range. A reason to look, not a rule.',
+      text: 'One case can mislead, so we checked 525 Bitcoin swing points since 2021. About 12 in 100 sat within 50 of a round thousand. Luck alone gives about 10, anywhere from 7 to 12. So 12 is at the top edge of luck: weak evidence. Near multiples of 5,000, it matched luck. Our own test: a reason to look, not a rule.',
     },
     {
       title: 'What does the count say?',
@@ -11610,7 +11610,7 @@ const lessonLevelBands: Lesson = {
       title: 'A floor becomes a ceiling',
       chart: BTC_FLIP_FULL_2025,
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'When a level breaks, it may switch jobs: a [[flip|role-flip]]. Bitcoin’s floor zone, 114,711.90 to 116,100.10, closed under on 1 August 2025. On 4, 5 and 6 August price climbed back into it, but no high passed 116,100.10: a ceiling for three days. On 7 August a close of 117,456.70 ended it. One case, seen in hindsight (Lesson 15).',
+      text: 'When a level breaks, it may switch jobs: a [[flip|role-flip]]. Bitcoin closed under its floor zone on 1 August 2025. On 4, 5 and 6 August price climbed back in. No high passed the zone’s top. For three days it was a ceiling. A close above it on 7 August ended that. One case, seen in hindsight (Lesson 15).',
       analogy: {
         who: 'tick',
         text: 'Think of it as one slab: the floor above is the ceiling below. Unlike a slab, a level can fade.',
@@ -11657,7 +11657,7 @@ const lessonLevelBands: Lesson = {
       title: 'We counted: did the level hold?',
       art: 'countBarsHold',
       presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
-      text: 'We counted 92 times price came back to a level with three or more touches (Bitcoin, Solana, Chainlink, 2021 to 2026). Three days on, 53% had no close beyond it; five days on, 37%. At ordinary prices 3% above and below each level, with no turn marked: 52% and 44%. So levels held about as often as ordinary prices. Small sample. A level is a place to look and plan from, not a promise (Lessons 39 and 40).',
+      text: 'We checked 92 returns to levels with three or more touches, on three coins since 2021. About half held for three days, with no close beyond. After five days, 4 in 10 held. Ordinary prices 3% away did about as well, or better. Small sample, our own test. A level is a place to look and plan from, not a promise.',
     },
   ],
   // Your call, after the last card: "it must bounce at exactly 60.00"
@@ -11886,19 +11886,19 @@ const lessonBreakouts: Lesson = {
       title: 'We counted: breakouts',
       art: 'countBarsBreak',
       presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
-      text: 'We counted breakouts on Bitcoin, Solana and Chainlink daily candles since 2021. A level here is three or more turns at about the same price. False: a close back under the top within three days. Of 95 breakouts, 45 were false (47%). Of the 40 that closed under 1% beyond the level, 25 were (63%). Of the other 55, 20 were (36%). We tried several cuts, so a gap this size can be luck. Our recipe, overlapping days.',
+      text: 'We checked 95 breakouts on three coins since 2021. About half were false: back under the top within three days. Small breaks, under 1% past the level, failed about 6 in 10 times. Bigger ones failed about 4 in 10. We tried several size limits, so this gap can be luck. Our own test, not a rule.',
     },
     {
       title: 'The retest',
       chart: SOL_RETEST_2026,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'After a spike in late August, Solana’s highs on 3, 6 and 11 September 2026 made a ceiling zone, 105.78 to 107.37. On 18 September it closed at 112.74, 5.00% over the top. On 20 September it came back down to the old level: low 107.42, only 0.05 over the top, close 111.17. A [[retest|retest]] is a return to the old level to see if it holds. This one held, and 21 September closed at 118.92. Another can fail.',
+      text: 'Solana’s early September 2026 highs made a ceiling zone topping at 107.37. On 18 September it closed 5% over that top. On 20 September it came back down almost to it, then closed above. A [[retest|retest]] is a return to the old level to see if it holds. This one held, and 21 September closed higher. Another can fail.',
     },
     {
       title: 'A loud candle: one input',
       art: 'volumeBreaks',
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'From Lesson 36, [[relative volume|relative-volume]] sets a day against the five days before. Solana’s break traded 2.60 times its usual, Bitcoin’s false break 1.42 times. In our count, breaks at 1.5 times or more were false 19 of 53 times (36%); all the rest, 26 of 42 (62%). Louder breaks failed less often, but the sample is small and a gap this size can be luck. Like the size of the close, volume is a clue, one input.',
+      text: 'From Lesson 36, [[relative volume|relative-volume]] sets a day against its usual. Solana’s break traded 2.6 times its usual, Bitcoin’s false one 1.4. In our count, loud breaks, 1.5 times or more, failed about 4 in 10 times. The rest failed about 6 in 10. The sample is small, so this gap can be luck. Volume is a clue, one input.',
     },
     {
       title: 'Which signs make a break more believable?',
@@ -12156,7 +12156,7 @@ const lessonLevelPlan: Lesson = {
       title: 'The same plan on three real days',
       chart: BTC_PLAN_2025,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'With [[hindsight|hindsight]], from Lesson 15. The plan: limit buy 116,000.00, stop 114,500.00, target 119,500.00, for one whole Bitcoin. Three fills: not a test. 15 July: filled, target reached by 16 July, +3,500.00. 25 July: filled, target reached 27 July, +3,500.00. 30 July: filled, stop hit 1 August, −1,500.00. Per coin, before fees. The first two fills came before both zones could be drawn. The third came on the day the second zone was confirmed, and it lost.',
+      text: 'With [[hindsight|hindsight]] (Lesson 15). Plan: limit buy at 116,000.00, stop 114,500.00, target 119,500.00. Fills on 15 and 25 July reached the target: +3,500.00 each. The 30 July fill hit the stop: −1,500.00. Per Bitcoin, before fees. Three fills are not a test. The first two came before both zones could be drawn. The third came as the second zone was confirmed, and lost.',
     },
     {
       title: 'A level that slopes',
@@ -12204,7 +12204,7 @@ const lessonLevelPlan: Lesson = {
       title: 'Two breaks, two endings',
       chart: BTC_DEC_2022,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'One pair, picked after the fact: not a test. Left, 13 December 2022: a close 2.08% over the top, on 2.40 times its usual volume, back under the top two days later. Right, 8 January 2023: a close only 0.42% over, on 0.68 times, then 22.3% higher in six days. Lesson 39’s count found small margins failed more often; this pair went the other way. Neither ending could be read in advance: a stop and a small size protect you.',
+      text: 'One pair, picked after the fact: not a test. 13 December 2022: 2% over the top, with a crowd, back under in two days. 8 January 2023: only 0.4% over, thin volume, then up 22% in six days. Lesson 39 found small breaks failed more often. This pair did the opposite. Nobody could tell in advance: a stop and small size protect you.',
     },
     {
       title: 'Put the plan together',
@@ -12331,7 +12331,7 @@ const lessonDipBounce: Lesson = {
       title: 'The long line, then a bounce',
       chart: BTC_BOUNCE_2026,
       presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
-      text: 'Zoe opens a Bitcoin chart. Bitcoin fell 32.1%, from 81,195.70 on 4 November 2026 to 55,120.00 on 21 November (the long wick of Lesson 30). On 23 November its high was 64,593.00, 17.2% above that low. Zoe says: “Up 17% in two days. Is the fall over?” The chart stops on 25 November. What would you say?',
+      text: 'Zoe opens a Bitcoin chart. Bitcoin fell 32% from its 4 November 2026 high. The low was 55,120.00 on 21 November (Lesson 30’s long wick). On 23 November it reached 64,593.00, 17.2% above that low. Zoe says: “Up 17% in two days. Is the fall over?” The chart stops on 25 November. What would you say?',
     },
     {
       title: 'What you will learn',
@@ -12348,7 +12348,7 @@ const lessonDipBounce: Lesson = {
       title: 'A dip inside a climb',
       chart: BTC_DIP_2024,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'From Lesson 31, a climb is a staircase. A dip in it that stays above the last swing low is a [[pullback|pullback]]. Many traders call a dip under 10% a pullback and a deeper one a correction; that line is habit, not law. Bitcoin rose 49.0%, from 66,830.44 on 4 November 2024 to 99,593.20 on 22 November. It dipped to 90,777.61 on 26 November, then made a new high on 5 December. On the day, nobody knew that.',
+      text: 'From Lesson 31, a climb is a staircase. A dip that stays above the last swing low is a [[pullback|pullback]]. Many call a dip under 10% a pullback, a deeper one a correction. That is habit, not law. In November 2024, Bitcoin climbed from 66,830.44 to 99,593.20. It dipped to 90,777.61, then made a new high. On the day, nobody knew it would.',
     },
     {
       title: 'Math: how much it gave back',
@@ -12432,7 +12432,7 @@ const lessonDipBounce: Lesson = {
       title: 'What happened next',
       chart: BTC_BOUNCE_NEXT_2026,
       presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
-      text: 'Now [[hindsight|hindsight]], from Lesson 15. From 24 November to 20 December, Bitcoin never closed above 64,593.00. On 3 December it closed at 52,851.10, the first close under the 55,120.00 low. By 20 December it closed at 46,444.30. This is one chart, not a rule, and the chart does not say why. On 25 November, nobody could know any of it.',
+      text: 'Now [[hindsight|hindsight]], from Lesson 15. From 24 November to 20 December, Bitcoin never closed above 64,593.00. On 3 December it first closed under the 55,120.00 low. By 20 December it was lower still. This is one chart, not a rule, and it does not say why. On 25 November, nobody could know this.',
     },
     {
       title: 'Match: name to scene',
@@ -12499,7 +12499,7 @@ const lessonDipBounce: Lesson = {
       title: 'We counted',
       art: 'countBarsBounce',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Our rule, our sample. A big fall: a low close at least 30% under the highest close of the 90 days before. A bounce: a close at least 15% over that low within 30 days. We found 40 on three coins we chose, mostly Solana and Chainlink. Within 60 days of the bounce’s top, 19 closed under the low close again, 9 passed the old peak and 12 did neither. Small and overlapping: a clue, not a rule.',
+      text: 'We checked 40 bounces of 15% or more, after falls of 30% or more. We chose three coins; most cases are Solana and Chainlink. Within 60 days of the bounce’s top, about half closed under the fall’s lowest close again. About 1 in 4 passed the old peak. Small, overlapping sample: our own test, not a rule.',
     },
   ],
   // Your call, after the last card: the bounce of card 1, with no plan yet
@@ -12635,7 +12635,7 @@ const lessonMarketCycle: Lesson = {
       title: 'A map in four parts',
       art: 'cycleLoop',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'After a fall, price often goes sideways (Lesson 31). Bitcoin did, from 5 July to 18 August 2026: 45 days between 61,308.80 and 66,968.50, after a fall of about 29% (the 10 May close to the 30 June close). Call this a base. A base, a climb, a stall and a fall make one [[market cycle|market-cycle]]. Charts call a base [[accumulation|accumulation]]. That name guesses that buyers are quietly collecting, which a chart cannot show.',
+      text: 'After a fall, price often goes sideways (Lesson 31). Bitcoin did, from 5 July to 18 August 2026, after a fall of about 29%. Call this a base. A base, a climb, a stall and a fall make one [[market cycle|market-cycle]]. Charts call a base [[accumulation|accumulation]]. That name guesses buyers are quietly collecting, which a chart cannot show.',
     },
     {
       title: 'Think of it as seasons',
@@ -12662,7 +12662,7 @@ const lessonMarketCycle: Lesson = {
       title: 'Leaving the base upward',
       chart: BTC_CYCLE_CLIMB_2026,
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'A climb starts when price closes above the top of the base. From Lesson 39, that is a [[breakout|breakout]]. The base’s top was 66,968.50. The first close above it came on 19 August: 69,338.40. The highs mostly stepped up (Lesson 31). Dips came on the way, like 6.4% from 28 August to 2 September, whose closes held above the 23 August swing low (a pullback, Lesson 41). Charts call a climb [[markup|markup]].',
+      text: 'A climb starts when price closes above the top of the base. From Lesson 39, that is a [[breakout|breakout]]. The base’s top was 66,968.50. The first close above it came on 19 August: 69,338.40. The highs mostly stepped up (Lesson 31). One dip’s closes held above the swing low before it: a pullback (Lesson 41). Charts call a climb [[markup|markup]].',
     },
     {
       title: 'Math: how far it climbed',
@@ -12683,7 +12683,7 @@ const lessonMarketCycle: Lesson = {
       title: 'A stall after a climb',
       chart: BTC_CYCLE_STALL_2026,
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'After a climb, price can drift sideways: a stall. Bitcoin’s began on 22 September and lasted 37 days. No day went higher than 21 September’s 87,401.90. The highs sagged, from 87,285.70 on 23 September to 84,906.10 on 21 October. Lows on 8, 15 and 24 October, down to 79,217.90, made the floor (Lesson 37). A stall that breaks upward was only a pause. Charts call a stall [[distribution|distribution]]: a guess that sellers are quietly unloading, which a chart cannot show.',
+      text: 'After a climb, price can drift sideways: a stall. Bitcoin’s began on 22 September and lasted 37 days. No day topped 21 September’s high. The highs sagged, and October’s lows made a floor at 79,217.90 (Lesson 37). A stall that breaks upward was only a pause. Charts call a stall [[distribution|distribution]]. That name guesses sellers are quietly unloading, which a chart cannot show.',
     },
     {
       title: 'A stall, or only a pause?',
@@ -12706,7 +12706,7 @@ const lessonMarketCycle: Lesson = {
       title: 'Leaving the stall downward',
       chart: BTC_CYCLE_FALL_2026,
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'A fall starts when price closes under the stall’s floor. From Lesson 39, that is a breakdown. The floor was 79,217.90, and the close on 29 October was 77,984.20. The swing highs then stepped down, each under the one before (Lesson 31). On 20 December the close was 46,444.30, about 40% under the 29 October close, and the fall may not be over. Charts call a fall [[markdown|markdown]]. Seeing it clearly now is [[hindsight|hindsight]], from Lesson 15.',
+      text: 'A fall starts when price closes under the stall’s floor. From Lesson 39, that is a breakdown. Bitcoin did so on 29 October. The swing highs then stepped down (Lesson 31). By 20 December it was about 40% lower, and the fall may not be over. Charts call a fall [[markdown|markdown]]. Seeing it clearly now is [[hindsight|hindsight]], from Lesson 15.',
     },
     {
       title: 'Match: look to part',
@@ -12739,7 +12739,7 @@ const lessonMarketCycle: Lesson = {
       title: 'Not on a calendar',
       art: 'cycleLengths',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'A cycle has no clock. These four parts lasted 45, 34, 37 and 53 days so far. Real markets skip parts, repeat them or stop halfway. Even inside the climb, a close of 75,645.00 on 15 September fell under the 11 September low, 76,000.00, a sign of a broken staircase (Lesson 31). Six days later came the climb’s top. The labels are drawn afterwards: a map describes what price did, it cannot promise what comes next (Lesson 29).',
+      text: 'A cycle has no clock. These parts lasted 34 to 53 days so far. Real markets skip parts, repeat them or stop halfway. Even inside the climb, one close gave a sign of a broken staircase (Lesson 31). The climb’s top came six days later. The labels are drawn afterwards. A map describes the past; it cannot promise what comes next (Lesson 29).',
     },
     {
       title: 'What can you check to name a part?',
@@ -12926,7 +12926,7 @@ const lessonLean: Lesson = {
       title: 'A false alarm',
       chart: BTC_FALSE_2024,
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'Back to 1 October 2024. The close was 2.97% under the last swing low, on loud volume (Lesson 36). Like Lesson 39’s false breakout, only slower: the first close back over the low came on 6 October. By 9 October a lower low and a lower high made Lesson 31’s down pair. Yet on 15 October a close, 67,071.48, topped the old high. Neutral stayed open to both. A rule can be wrong.',
+      text: 'Back to 1 October 2024. The close was 2.97% under the last swing low, on loud volume (Lesson 36). Like a slow false breakout (Lesson 39), price closed back over that low on 6 October. By 9 October Lesson 31’s down pair had formed. Yet on 15 October a close topped the old high. Neutral stayed open to both. A rule can be wrong.',
     },
     {
       title: 'Name the lean after a close',
@@ -12944,7 +12944,7 @@ const lessonLean: Lesson = {
       title: 'A real one',
       chart: BTC_REAL_2021,
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'Now 16 November 2021, the same set-up: swing highs and lows stepping up, then a close, 60,104.47, under the last swing low, 62,304.06. Volume was loud too, so volume did not settle it. By 21 November a lower high (15 November) and a lower low (19 November) stood. No day closed above 62,304.06 until 28 February 2024. On the day, nobody knew: that is [[hindsight|hindsight]] (Lesson 15).',
+      text: 'Now 16 November 2021, with the same set-up. Swings were rising, then came a close under the last swing low. Volume was loud too, so volume did not settle it. By 21 November a lower high and a lower low stood. No day closed above the broken swing low until 28 February 2024. On the day, nobody knew: that is [[hindsight|hindsight]] (Lesson 15).',
     },
     {
       title: 'Math: how far under',
@@ -12985,7 +12985,7 @@ const lessonLean: Lesson = {
       title: 'We counted',
       art: 'countBarsLean',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'We counted, in daily candles of BTC, SOL and LINK since 2021. 32 times the last three swing highs and swing lows were each rising, then a first close under the last swing low. Within 30 days, 14 closed 5% above that close first, and 18 closed 5% below it first. Counting only the last two highs and lows, it was 37 and 35 of 73, and one stayed undecided. Close to half and half. Too few to say more.',
+      text: 'We checked 32 first breaks of a swing low, on three coins since 2021. Highs and lows had been rising. Within 30 days, did price first close 5% above or below the break’s close? It was close to half and half. Too few to say more. Our own test, not a rule.',
     },
     {
       title: 'A downtrend line',
@@ -13201,7 +13201,7 @@ const lessonThreeCharts: Lesson = {
       title: 'Case 1: which part?',
       chart: LINK_FALL_FROZEN_2026,
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'Case 1. LINK, daily candles, up to 19 November 2026. The swing highs (Lesson 31) stepped down from 15.77 on 29 September: 13.51, 12.81, 12.01, 11.80, then 9.41. The swing lows stepped down too, from 13.20 to 8.58, with one higher low on 5 November, 10.50. Look at where price came from, and at the highs and lows.',
+      text: 'Case 1. LINK, daily candles, up to 19 November 2026. From 29 September, the swing highs (Lesson 31) stepped down from 15.77 to 9.41. The swing lows fell too, from 13.20 to 8.58, with one higher low on 5 November. Look at where price came from, and at the highs and lows.',
     },
     {
       title: 'Name the part',
@@ -13234,7 +13234,7 @@ const lessonThreeCharts: Lesson = {
       title: 'Case 2: a 23% bounce',
       chart: SOL_BOUNCE_FROZEN_2025,
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'Case 2. SOL, daily candles, up to 2 October 2025. Highs and lows rose to a top of 253.49 on 18 September. On 22 September it closed at 220.38, under the last swing low, 230.15. It sank to a low of 190.83, a lower low, then rose to a high of 235.00. On 2 October it closed at 234.74, back over 230.15 and 18.75 under the top. The lower low made 190.83 the last swing low.',
+      text: 'Case 2. SOL, daily candles, up to 2 October 2025. Highs and lows rose to a top of 253.49. Then it closed under the last swing low, 230.15. It sank to 190.83, a lower low, then bounced to 235.00. On 2 October it closed back over 230.15, still under the top. The lower low made 190.83 the last swing low.',
       math: {
         who: 'tock',
         steps: [
@@ -13265,7 +13265,7 @@ const lessonThreeCharts: Lesson = {
       title: 'Case 2: what came next',
       chart: SOL_BOUNCE_2025,
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'What came next. On 6 October SOL’s high was 237.81, lower than the top of 253.49, and it closed at 232.39. On 10 October a wick took the low to 157.00; the day closed at 187.87. On 21 November the low was 121.63. From 3 October 2025 to 20 December 2026 SOL did not close above 253.49. We name no cause.',
+      text: 'What came next. On 6 October SOL’s high was 237.81, lower than the top of 253.49. On 10 October a wick took the low to 157.00. By 21 November it was lower still. From 3 October 2025 to 20 December 2026, SOL did not close above 253.49. We name no cause.',
       math: {
         who: 'tick',
         steps: [
@@ -13280,7 +13280,7 @@ const lessonThreeCharts: Lesson = {
       title: 'Case 3: a thin break',
       chart: LINK_FALSE_FROZEN_2026,
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'Case 3. LINK, daily candles, up to 31 July 2026. For weeks the highs and lows had stepped up: lows 7.795, 8.007, 8.265, highs 8.630, 8.758, 8.914. Today closed at 8.173, 0.092 (about 1.1%) under the last swing low, 8.265. Its [[relative volume|relative-volume]] (Lesson 36) was 0.97: about usual, no crowd. A close under a low is a warning. This one is thin.',
+      text: 'Case 3. LINK, daily candles, up to 31 July 2026. For weeks the highs and lows had stepped up. Today closed at 8.173, about 1.1% under the last swing low, 8.265. Its [[relative volume|relative-volume]] (Lesson 36) was about usual, no crowd. A close under a low is a warning. This one is thin.',
     },
     {
       title: 'What does your lean say?',
@@ -13301,7 +13301,7 @@ const lessonThreeCharts: Lesson = {
       title: 'Case 3: what came next',
       chart: LINK_FALSE_2026,
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'What came next. By 3 August Lesson 31’s down pair was known, since a swing point shows only after later candles: a lower high (30 July, 8.531 under 8.914) and a lower low (1 August, 7.89). A rule that said down then would have been wrong: on 22 August LINK’s high was 12.61, about 54% over the 31 July close. We name no cause. A rule can be wrong, and a plan is for that.',
+      text: 'What came next. By 3 August Lesson 31’s down pair was known: a lower high and a lower low. Swing points show only after later candles. A rule that said down then would have been wrong. On 22 August LINK’s high was 12.61, about 54% over the 31 July close. We name no cause. A rule can be wrong, and a plan is for that.',
       math: {
         who: 'tick',
         steps: [
@@ -13610,7 +13610,7 @@ const lessonTurnShapes: Lesson = {
       title: 'Turned upside down',
       chart: BTC_DBOT_2025,
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'Turn the shape upside down and you get a [[double bottom|double-bottom]]: two lows at about the same height, a rally between. Bitcoin’s lows were 76,589.78 on 11 March 2025 and 74,500.00 on 7 April, the second 2.73% lower. The neckline is the rally’s high, 88,773.50 on 24 March. On 22 April it closed at 93,444.20, 5.26% over. The target, 88,773.50 + (88,773.50 − 74,500.00) = 103,047.00, was first reached on 8 May.',
+      text: 'Turn the shape upside down: a [[double bottom|double-bottom]]. Two lows at about the same height, a rally between. Bitcoin’s lows came in March and April 2025, the lower at 74,500.00. The neckline is the rally’s high, 88,773.50. On 22 April price closed over it. The shape’s height, added above, gives the target: 103,047.00. Price reached it on 8 May.',
     },
     {
       title: 'Where the stop goes',
@@ -13667,13 +13667,13 @@ const lessonTurnShapes: Lesson = {
       title: 'A real one, and a catch',
       chart: SOL_HS_2026,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Solana, 2026. Shoulders: 88.10 on 27 April and 88.00 on 21 May. Head: 98.39 on 11 May, 11.7% higher. Neckline: 81.40, flat at the lower dip. SOL first closed under it on 1 June, only 0.16% under. The target, 64.41, was reached on 5 June (low 61.47). A catch: SOL had not climbed first, so by our rule it was not a turning point (Lesson 31). It fell to the target anyway. A hit does not prove a rule.',
+      text: 'Solana, 2026. Two shoulders sit beside a higher head, over a neckline at 81.40. SOL first closed under it on 1 June, by a sliver. The target, 64.41, was reached on 5 June. A catch: SOL had not climbed first. So by our rule this was not a turning point (Lesson 31). A hit does not prove a rule.',
     },
     {
       title: 'We counted: necklines',
       art: 'countBarsNecklines',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'We counted these shapes on Bitcoin, Solana and LINK since 2021, only after a clear climb or fall: 85 closes beyond a neckline. Price reached the measured target within 40 days 47 times (55%). The same distance from a random day, a control with no shape: 56%. It came back across the neckline within five days 35 times (41%). Our own recipe: not a rule. In our count, a close beyond a neckline did not beat a random day.',
+      text: 'We checked 85 closes beyond a neckline, on three coins since 2021. Each followed a clear climb or fall. About half reached the measured target within 40 days. A random day, with no shape, did just as well. Our own test, not a rule.',
     },
     {
       title: 'What does the count say?',
@@ -13932,7 +13932,7 @@ const lessonPauseShapes: Lesson = {
       title: 'Both lines fall: a falling wedge',
       chart: BTC_FWEDGE_2026,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Both lines fall, the upper line faster: a [[falling wedge|falling-wedge]]. Bitcoin’s highs on 17 March, 25 March and 1 April 2026 sank from 76,030.00 to 69,335.10. Real wedges are rough: the 29 March low, 64,978.50, poked under the lower line, and three closes sat just under it (by less than half a percent). On 5 April a close at 69,035.30 went over the upper line. Textbooks read this as a hint of a rise.',
+      text: 'Both lines fall, the upper line faster: a [[falling wedge|falling-wedge]]. Bitcoin’s highs sank from 17 March to 1 April 2026. Real wedges are rough. One low poked under the lower line, and three closes sat just under it. On 5 April a close went over the upper line. Textbooks read this as a hint of a rise.',
     },
     {
       title: 'Two lines side by side',
@@ -13962,13 +13962,13 @@ const lessonPauseShapes: Lesson = {
       title: 'We counted: do pauses carry on?',
       art: 'countBarsPause',
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'We counted pauses on Bitcoin, Solana and LINK daily candles since 2021: boxes, wedges and the triangles you meet next. 42 followed a move of 10% or more. 22 of them (52%) broke the same way as that move. After any such move, the next big break out of a pause went the same way about half the time too. Other cut-offs gave 45% to 63%. A pause did not carry the move on more than chance.',
+      text: 'We checked 42 pauses on three coins since 2021. Each followed a move of 10% or more. About half broke the same way as that move. A pause did not carry the move on more than chance. Our own test, not a rule.',
     },
     {
       title: 'We counted: wedges',
       art: 'countBarsWedges',
       presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
-      text: 'We counted wedges, 12 to 80 days long, on the same coins. As a control we put a same-size band on random days. Rising wedges broke down 17 times in 22; the band left downward first 65% of the time. Falling wedges broke up 12 in 18, against 60%. The target was reached within 40 days 23 times in 40, against 63%. Twenty days on, 15 of 40 had gone the textbook way, against 50%. All inside luck.',
+      text: 'We checked wedges on three coins since 2021. Rising wedges broke down 17 times in 22. Falling wedges broke up 12 times in 18. A same-size band on random days leaned the same way, only less. That difference can be luck. Our own test, not a rule.',
     },
     {
       title: 'What does the count say?',
@@ -14185,7 +14185,7 @@ const lessonTriangles: Lesson = {
       title: 'A flat ceiling, rising lows',
       chart: BTC_TRI_2023,
       presenter: { who: 'tick', mood: 'smile', pose: 'point' },
-      text: 'Price keeps stopping at one ceiling, and each dip is higher. Bitcoin touched 37,960.09 on 15 November 2023, then 38,413.00 and 38,470.71 on 24 and 29 November: within 1.33% (touches, from Lesson 37). Its swing lows rose: 34,601.00, 35,617.00, 36,704.02 (Lesson 32). A flat top with rising lows is an [[ascending triangle|ascending-triangle]], which chart books read as bullish (hoped to go up). The last touch is too new to be a swing high (Lesson 31).',
+      text: 'Price keeps stopping at one ceiling, and each dip is higher. Bitcoin stopped near 38,470.71 three times in November 2023. Its swing lows rose from 34,601.00 to 36,704.02 (Lesson 32). A flat top with rising lows is an [[ascending triangle|ascending-triangle]]. Books read it as bullish (hoped to go up). The last touch is too new to be a swing high (Lesson 31).',
     },
     {
       title: 'The way out, and a target',
@@ -14227,7 +14227,7 @@ const lessonTriangles: Lesson = {
       title: 'A flat floor, falling tops',
       chart: SOL_DTRI_2026,
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'Solana’s lows hit one floor, 81.29 on 12 April 2026 and 81.40 on 29 April, while its tops fell: 90.74, 89.32, 88.10. A flat floor with falling tops is a [[descending triangle|descending-triangle]]. Books read it as bearish (hoped to go down), mostly a pause in a fall; Solana had been flat. It broke up: on 5 May it closed at 86.31, over the falling line (85.99), and hit 96.89 by 10 May.',
+      text: 'Solana’s lows hit one floor, about 81, twice in April 2026. Meanwhile its tops fell. A flat floor with falling tops is a [[descending triangle|descending-triangle]]. Books read it as bearish (hoped to go down), mostly a pause in a fall. Solana had been flat. It broke up. On 5 May it closed over the falling line, then hit 96.89 by 10 May.',
     },
     {
       title: 'Both lines lean in',
@@ -14267,7 +14267,7 @@ const lessonTriangles: Lesson = {
       title: 'We counted: triangles',
       art: 'countBarsTriangles',
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'We found 36 triangle breaks on Bitcoin, Solana and LINK daily candles since 2021, by our own rule; both triangles here are among them. Ascending ones broke up 8 times in 19 (42%), against 46% for a random day. Descending ones broke down 4 in 10 (40%), against 49%. Symmetrical ones broke up 5 in 7. The measured target was reached 23 times in 36 (64%), against 56% from random days (Lesson 45). Small samples, our count, not a rule.',
+      text: 'We checked 36 triangle breaks on three coins since 2021. Ascending ones broke up 8 times in 19. Descending ones broke down 4 in 10. A random day did a bit better. So the name did not call the way out. Targets were reached 64% of the time, against 56% from random days. Small samples: our own test, not a rule.',
     },
     {
       title: 'What does the count say?',
@@ -14482,7 +14482,7 @@ const lessonPatternFails: Lesson = {
       title: 'Under the line, by a sliver',
       chart: LINK_HOOK_2026,
       presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
-      text: 'A friend sends Zoe a LINK chart. LINK had climbed from 8.299 on 10 August, and he has drawn a head and shoulders by looking, not measuring (Lesson 45): shoulders at 12.057 and 11.967, a head at 13.679, a flat neckline at 10.91. Zoe holds some LINK. On 15 September 2026 the daily close is 10.886, just under his line. “Sell!” he writes. Is a close this thin a signal?',
+      text: 'A friend sends Zoe a LINK chart after a climb. He drew a head and shoulders by looking, not measuring (Lesson 45). Its flat neckline is at 10.91. Zoe holds some LINK. On 15 September 2026 the daily close is 10.886, just under his line. “Sell!” he writes. Is a close this thin a signal?',
     },
     {
       title: 'What you will learn',
@@ -14544,7 +14544,7 @@ const lessonPatternFails: Lesson = {
       title: 'We counted: did the breaks hold?',
       art: 'countBarsFailed',
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'We counted shape breaks on Bitcoin, Solana and LINK daily candles since 2021: double tops and bottoms, head and shoulders, wedges, triangles and boxes. Of 165 breaks, 65 (39%) closed back inside within five days (three days in Lesson 39). As there, thin ones came back more: 26 of 43 (60%) under 1% beyond the line, 39 of 122 (32%) otherwise, partly because a barely crossed line is easy to cross back. Our own recipe: not a rule.',
+      text: 'We checked 165 breaks on three coins since 2021. About **4 in 10** came back inside within five days. Small breaks, less than 1% past the line, came back more often: **6 in 10**. That’s partly because a small step is easy to take back. Our own test, not a rule.',
     },
     {
       title: 'What does the count say?',
@@ -14593,7 +14593,7 @@ const lessonPatternFails: Lesson = {
       title: 'Same candles, two readings',
       chart: SOL_WIDE_2026,
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'Lesson 39 began this Solana chart on 31 August and saw a ceiling at 107.37, then a break on 18 September. Begin on 15 August and two tops show, 110.58 and 107.37, with a low of 97.39 between: a double top (Lesson 45). On 15 September SOL closed at 96.89, 0.51% under that neckline. On the 16th it was back over, at 98.65. On the 18th it closed at 112.74, over both tops. Same candles, two readings.',
+      text: 'Lesson 39 began this Solana chart on 31 August. It saw a ceiling at 107.37. Begin on 15 August and two tops show: a double top (Lesson 45). On 15 September SOL closed 0.51% under its neckline. On the 16th it was back over. On the 18th it closed over both tops. Same candles, two readings.',
     },
     {
       title: 'Faces in the clouds',
@@ -14633,7 +14633,7 @@ const lessonPatternFails: Lesson = {
       title: 'One event, not three',
       chart: LINK_SOL_SAME_DAY_2026,
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'On 15 September 2026 SOL closed 0.51% under its line and LINK 0.22% under its own, and both were back over on the 16th. From Lesson 18: look at the market before the coin. That day Bitcoin fell 3.3%, Ether (ETH) 4.7%, SOL 5.5% and LINK 5.5%, and all four rose the next day. Two shapes failing together may be one market day, not two signals. No cause is named.',
+      text: 'On 15 September 2026 SOL and LINK both closed just under their lines. Both were back over on the 16th. From Lesson 18: look at the market before the coin. That day Bitcoin, Ether (ETH), SOL and LINK all fell more than 3%. All four rose the next day. Two shapes failing together may be one market day, not two signals. No cause is named.',
     },
     {
       title: 'What was it?',
@@ -14867,7 +14867,7 @@ const lessonIndicators: Lesson = {
       title: 'We counted: lines crossing',
       art: 'countBarsCross',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'We counted on Bitcoin since July 2021. After the 10-day line crossed over the 20-day line (52 times), the price was higher 10 days later 54% of the time. After it crossed under (52 times): 58%. On an ordinary day: 51%. So a cross down was no warning. A 50-day over a 200-day is a golden cross: of 5, 4 were higher 90 days on, but the newest (8 September 2026) fell 39.5%.',
+      text: 'We checked Bitcoin since July 2021. The 10-day line crossed under the 20-day line 52 times. Ten days later, price was higher 58% of the time. Any day: 51%. So a cross down was no warning. A 50-day over a 200-day is a golden cross. Of 5, 4 were higher 90 days on. The newest fell 39.5%. Our own test, not a rule.',
     },
     {
       title: 'Four jobs',
@@ -15033,7 +15033,7 @@ const lessonEarlyLate: Lesson = {
       title: 'Eight flips against none',
       chart: BTC_HOOK_2026,
       presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
-      text: 'Zoe has three lines on her Bitcoin chart: a 5-day, a 20-day and a 50-day line. In the 30 days from 20 April to 19 May 2026, the close crossed the 5-day line 8 times, the 20-day line once and the 50-day line never. Same coin, same days. Three lines told three very different stories. Which one is right?',
+      text: 'Zoe has three lines on Bitcoin: 5-day, 20-day and 50-day. In 30 days of April and May 2026, the close crossed the 5-day line 8 times. It crossed the 20-day line once, and the 50-day line never. Same coin, same days, three very different stories. Which one is right?',
     },
     {
       title: 'What you will learn',
@@ -15098,13 +15098,13 @@ const lessonEarlyLate: Lesson = {
       title: 'A fall, and a line that barely noticed',
       chart: BTC_FALL_2026,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'On 2 June 2026 Bitcoin closed at 66,754.80, down 6.5% from the day before. Its 20-day line fell only 0.8%, from 76,362.96 to 75,734.60, because the new close is just one of the 20 in it and the other 19 were all higher. The close now sat 11.9% under the line. A line is a slow witness: it reports a fall after it has happened.',
+      text: 'On 2 June 2026 Bitcoin closed 6.5% down on the day. Its 20-day line fell only 0.8%. The new close is just one of the 20 in it, and the rest were higher. The close now sat far under the line. A line is a slow witness: it reports a fall after it has happened.',
     },
     {
       title: 'The price of waiting',
       art: 'lagBars',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'A swing is known late (Lesson 31). A big low is one nothing beat for 20 days either side, so you learn of it 20 days late: [[hindsight]] (Lesson 15). On about 30 such Bitcoin lows, price closed back above the 5-day line a typical 2 days later, the 20-day line 7, the 50-day line 11. By then 28% of the climb to the next big high had gone for the 5-day line, 45% for the 50-day.',
+      text: 'A big low is one nothing beat for 20 days either side (Lesson 31). You learn that 20 days late: [[hindsight]] (Lesson 15). We checked about 30 such Bitcoin lows. Price closed back above the 5-day line after a typical 2 days. The 20-day took 7, the 50-day 11. By then 28% of the climb was gone (5-day), 45% (50-day).',
     },
     {
       title: 'Which line gave the first sign?',
@@ -15125,13 +15125,13 @@ const lessonEarlyLate: Lesson = {
       title: 'The cost of being early',
       chart: BTC_WHIPSAW_2026,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'A cross undone days later is a [[whipsaw|whipsaw]]: the line says one thing, then the opposite. It is a false breakout (Lesson 39) for a line. From 5 July to 16 August 2026 Bitcoin drifted sideways (Lesson 31): its close crossed the 20-day line 9 times and the 5-day line 13. Over five years, 60% of the 5-day line’s crosses were undone within 3 days, against 45% and 43% for the 20-day and 50-day lines: those two are alike.',
+      text: 'A cross undone days later is a [[whipsaw|whipsaw]]. The line says one thing, then the opposite. It is a false breakout (Lesson 39) for a line. Bitcoin drifted sideways in July and August 2026. The close crossed the 5-day line 13 times. Over five years, 6 in 10 such crosses were undone within 3 days. For the 20-day and 50-day lines, fewer than half.',
     },
     {
       title: 'Heavier at the end: the EMA',
       art: 'weightBars',
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'The [[exponential moving average|exponential-moving-average]], or EMA, gives the newest close more say. At Length 20 the newest close counts about 0.095 of the line (nearly a tenth), against 0.05 in the simple line from Lesson 49. The Indicators menu has both. On 2 June the EMA fell about 1.1%, the simple line 0.8%. On Bitcoin in our count they crossed equally often and both turned a median 7 days late. The length mattered more than the type.',
+      text: 'The [[exponential moving average|exponential-moving-average]], or EMA, gives the newest close more say. At Length 20 that close is nearly a tenth of the EMA. In the simple line, a twentieth. The Indicators menu has both lines. On 2 June the EMA fell 1.1%, the simple line 0.8%. In our Bitcoin count they crossed equally often and turned equally late. Length mattered more than type.',
     },
     {
       title: 'Match: line to character',
@@ -15284,7 +15284,7 @@ const lessonPriceVolume: Lesson = {
       title: 'Up 16%, on a thinner crowd',
       art: 'climbVolume',
       presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
-      text: 'On 12 April 2026 Bitcoin closed at 70,742.70. By 10 May it closed at 82,215.50, up 16.2%. Zoe is pleased. Then she checks the crowd. An average day from 9 to 15 April traded about 11,440 BTC. An average day from 4 to 10 May traded only about 7,380, down 35.5%. Fewer coins changing hands, and still a climb. Does a thinner crowd matter?',
+      text: 'From 12 April to 10 May 2026, Bitcoin’s close rose 16.2%. Zoe is pleased. Then she checks the crowd. She compares 4 to 10 May with 9 to 15 April. In the May week, an average day traded 35.5% fewer coins. Fewer coins changing hands, and still a climb. Does a thinner crowd matter?',
     },
     {
       title: 'What you will learn',
@@ -15375,13 +15375,13 @@ const lessonPriceVolume: Lesson = {
       title: 'When they disagree',
       chart: BTC_OBV_AGREE_2025,
       presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
-      text: 'Two alike warnings, seen in [[hindsight]], from Lesson 15. On 12 August 2025 Bitcoin closed at 120,146.40, its highest close in 20 days, yet on-balance volume sat about 55,500 BTC under where it stood on 24 July. Ten days later: down 2.7%. LINK did the same on 8 August, about 2.6 million LINK under its 22 July level. Ten days later: up 29.6%. Same warning, two outcomes: a reason to look again, not a verdict.',
+      text: 'Two alike warnings, seen in [[hindsight]], from Lesson 15. On 12 August 2025 Bitcoin closed at a 20-day high. Yet on-balance volume sat well under its July level. Ten days later: down 2.7%. LINK did the same on 8 August. Ten days later: up 29.6%. Same warning, two outcomes: a reason to look again, not a verdict.',
     },
     {
       title: 'We counted',
       art: 'countBarsCrowd',
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'We counted days that closed at a 20-day high on Bitcoin, Solana and LINK since the end of 2021: was the crowd big or small that day, and did the close rise over the next 5 days? On Bitcoin it did 57% of the time when volume was at least 1.5 times usual (39 of 68), against 40% when under 1 times (32 of 81). Of 12 comparisons, 10 leaned toward the crowd agreeing: a tilt, not a rule.',
+      text: 'We checked days that closed at a 20-day high on three coins since late 2021. On Bitcoin, after a big crowd, price rose over 5 days about 6 in 10 times. With a below-usual crowd: 4 in 10. In 10 of 12 comparisons, the bigger crowd did better. Our own test: a tilt, not a rule.',
     },
     {
       title: 'Match: reading to meaning',
@@ -15674,7 +15674,7 @@ const lessonFibRetracement: Lesson = {
       title: 'Where the numbers come from',
       art: 'fibNumbers',
       presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
-      text: 'Whether prices respect these numbers is a question for data, not a given. Each number is the sum of the two before: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. Divide a number by the next: 34 ÷ 55 is about 0.618. The 0.382 and 0.236 marks come the same way, from numbers two and three places on. The 0.5 mark is half, and 0.786 is the square root of 0.618.',
+      text: 'Whether prices respect these numbers is a question for data, not a given. Each number is the sum of the two before. It runs 1, 1, 2, 3, 5, 8, 13, 21, 34, 55. Divide one by the next: 34 ÷ 55 is about 0.618. Most other marks come from these numbers too. The 0.5 mark is just half.',
     },
     {
       title: 'Draw it in two clicks',
@@ -15709,7 +15709,7 @@ const lessonFibRetracement: Lesson = {
       title: 'Two real dips',
       chart: BTC_DIP_CLOSE_2025,
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'August 2025: the dip low, 116,795.10, sat 74.45 above the 61.8% line, 0.06%. On 18 August, three days on, a close fell under that line. August 2026: Bitcoin climbed 30.3%, to 81,463.20. The dip went 738.23 under the 23.6% line, stopped 2,025.61 above the 38.2% line, and the next high was a new one. Same ladder, two stories. Both are [[hindsight|hindsight]] (Lesson 15).',
+      text: 'August 2025: the dip stopped just above the 61.8% line. On 18 August a close fell under that line. August 2026: Bitcoin climbed 30.3%. The dip went under the 23.6% line but stopped above the 38.2% line. Then came a new high. Same ladder, two stories. Both are [[hindsight|hindsight]] (Lesson 15).',
     },
     {
       title: 'Which sentence is fair?',
@@ -15732,7 +15732,7 @@ const lessonFibRetracement: Lesson = {
       title: 'We counted climbs',
       art: 'legSplit',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'Bitcoin, Solana and Chainlink daily candles on Bybit spot since 2021: 411 climbs of at least 10%, from a swing low to the next swing high (Lesson 31). In 129 (31%), the dip fell under the climb’s low and undid it all. In the other 282 the low held. Of those, 69% gave back at least half, 54% at least 61.8%, and 24% at least 78.6%. Shallow dips are not counted.',
+      text: 'We checked 411 climbs of at least 10% on three coins since 2021. In 129 of them (31%), the dip undid the whole climb. In the other 282 the low held. Of those, 69% gave back at least half, and 54% at least 61.8%. Shallow dips are not counted. Our own test, not a rule.',
     },
     {
       title: 'Did dips stop at the marks?',
@@ -15921,7 +15921,7 @@ const lessonFibLineup: Lesson = {
       title: 'Three old highs, one new line',
       chart: BTC_ZONE_2026,
       presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
-      text: 'Bitcoin climbed 16.6% in six days, from 74,961.20 on 15 September 2026 to 87,401.90 on 21 September. On 28 September the day’s low, 82,539.10, came just under the 38.2% line of that climb’s ladder (drawn as in Lesson 52): 82,649.55. Old highs sit in that same place: 82,853.00 on 6 May, 82,478.10 on 10 May and 82,280.10 on 3 September. Zoe wonders: does a line beside old highs mean more than a line alone?',
+      text: 'Bitcoin climbed 16.6% in six days, to a high on 21 September 2026. On 28 September it dipped just under the 38.2% line, about 82,650. The ladder is drawn as in Lesson 52. Old highs from 6 May, 10 May and 3 September sit there too. Zoe wonders: does a line beside old highs mean more than a line alone?',
     },
     {
       title: 'What you will learn',
@@ -15962,7 +15962,7 @@ const lessonFibLineup: Lesson = {
       title: 'We counted lined-up levels',
       art: 'lineBars',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'We counted the 282 dips of Lesson 52. Each meets up to three lines, so we count lines. A line lined up if a swing point from the 150 days before the climb sat within 1% of it; it turned if the dip low ended within 1% of it. Lined-up lines the dip reached turned 20.4% of the time (59 of 289); the others 14.7% (53 of 360). A small tilt, not proof. Most dips ended elsewhere.',
+      text: 'We checked lines reached by the 282 dips of Lesson 52. A line lined up if an earlier swing point sat within 1% of it. The dip turned within 1% of lined-up lines 20.4% of the time. For other lines: 14.7%. A small tilt, not proof. Most dips ended elsewhere. Our own test, not a rule.',
     },
     {
       title: 'Which reading is fair?',
@@ -15985,13 +15985,13 @@ const lessonFibLineup: Lesson = {
       title: 'One real case, to its end',
       chart: BTC_ZONE_END_2026,
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: '[[Hindsight|hindsight]], from Lesson 15: we know the end, and on 28 September nobody did. That low held through 7 October, and it only counted as a swing low two days after it (Lesson 31). On 2 October Bitcoin reached 87,256.30, 145.60 under the 21 September high. Then it fell: on 8 October it closed at 81,753.40, under the dip low. Lesson 42 names this stretch a stall. The line-up said where to look. It did not say what came next.',
+      text: '[[Hindsight|hindsight]], from Lesson 15: on 28 September, nobody knew the end. That low held through 7 October. It only counted as a swing low two days after (Lesson 31). On 2 October Bitcoin nearly reached the 21 September high. On 8 October it closed under the dip low. Lesson 42 calls this a stall. The line-up said where to look, not what came next.',
     },
     {
       title: 'Your two points matter',
       chart: BTC_ANCHORS_2026,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Same high: 81,463.20 on 28 August 2026. Two swing lows (Lesson 31) were already known: 57,802.20 on 1 July and 62,532.80 on 14 August. Start the ladder at the first and the 61.8% line is 66,840.70. Start at the second and it is 69,764.21. That is 2,923.51 apart, 4.4% of the lower line.',
+      text: 'Take one high, on 28 August 2026. Two swing lows (Lesson 31) were already known: 1 July and 14 August. Start the ladder at one or the other. The two 61.8% lines end up 2,923.51 apart.',
       analogy: {
         who: 'tock',
         text: 'Think of it as two people measuring one hill from two spots: both are right. Where it stops matching: a chart has no one true spot.',
@@ -16043,7 +16043,7 @@ const lessonFibLineup: Lesson = {
       title: 'Math: the plan at a line-up',
       art: 'rewardRisk',
       presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
-      text: 'Let’s do the math. SunCoin is made up, and fees are left out. Entry at the 50% line, 50.00, inside an old floor from 49.60 to 50.40. Lesson 52 put the stop under the swing low; with a line-up the stop goes just beyond the zone: 47.00, under the floor and the 61.8% line (47.64). Target 57.00, under the old high of 60.00 (Lesson 40). The picture shows other prices.',
+      text: 'Let’s do the math. SunCoin is made up, and fees are left out. Entry at the 50% line, 50.00, inside an old floor. Lesson 52 put the stop under the swing low. With a line-up it goes just beyond the zone. That is 47.00, under the floor and 61.8% line. Target 57.00, under the old high (Lesson 40). The picture shows other prices.',
       math: {
         who: 'tick',
         steps: [
@@ -16209,7 +16209,7 @@ const lessonFibTargets: Lesson = {
       title: 'Sell at the old high?',
       chart: BTC_EXT_2025,
       presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
-      text: 'On 7 May 2025 Zoe buys Bitcoin at 97,033.50, that day’s close (a made-up trade at a real price). Bitcoin had climbed from 83,102.70 on 16 April to 97,895.90 on 2 May, then dipped to 93,389.70 on 6 May. The old high is only 862.40 (0.9%) above her price. Where could she put a target: at the old high, or higher? This lesson gives her numbers to weigh. The chart stops on 7 May.',
+      text: 'On 7 May 2025 Zoe buys Bitcoin at that day’s close. It is a made-up trade at a real price. Bitcoin had climbed, then dipped. The old high, from 2 May, is only 0.9% above her price. Where could she put a target: at the old high, or higher? This lesson gives her numbers to weigh. The chart stops on 7 May.',
     },
     {
       title: 'What you will learn',
@@ -16269,7 +16269,7 @@ const lessonFibTargets: Lesson = {
       title: 'The same move on a real chart',
       chart: BTC_EXT_REAL_2025,
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'This is [[hindsight|hindsight]], from Lesson 15. Bitcoin’s first move ran from 83,102.70 to 97,895.90 and the dip low was 93,389.70. The 1.0 line sat at 108,182.90, the 1.272 line at 112,206.65. By 30 May the highest high, 111,999.00 on 22 May, had passed the first line and stopped 207.65 (0.19%) under the second. That second line was reached later, on 10 July, a day that also passed the third.',
+      text: 'This is [[hindsight|hindsight]], from Lesson 15. By 30 May, price had passed the 1.0 line. Its highest high, on 22 May, stopped 0.19% under the 1.272 line. That second line was reached later, on 10 July, a day that also passed the third.',
     },
     {
       title: 'What did price do?',
@@ -16292,19 +16292,19 @@ const lessonFibTargets: Lesson = {
       title: 'We counted how often',
       art: 'targetBars',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'We counted Bitcoin, Solana and Chainlink climbs of at least 10% since 2021: 411. In 129, the dip undid the whole climb (Lesson 52): we left them out. In the other 282, a target one first move above the dip low came, within 120 days, before a daily close under the dip low 135 times (48%). The 1.272 line: 116 (41%). The 1.618 line: 89 (32%). A stop that sells on a touch gives 42%, 36% and 28%.',
+      text: 'We checked 282 climbs on three coins since 2021 whose low held. Did price reach a target before a daily close under the dip low? We gave it 120 days. The 1.0 line: 48% of the time. The far 1.618 line: 32%. A stop that sells on a touch gives lower shares. Our own test, not a rule.',
     },
     {
       title: 'What the count leaves out',
       art: 'targetBars',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'A dip low is known two days late (Lesson 31) and no one buys the exact low. Fees (0.1% each way on spot) come off. No one knows beforehand if a climb is one of the 129. Three coins move together, so 282 is not 282 tests. Lines moved a few points did as well: the next high ended near ours 27 of 282 times (10%), against 6% to 12%. Nothing here says price will reach one.',
+      text: 'A dip low is known two days late (Lesson 31). No one buys the exact low. Fees (0.1% each way on spot) come off. No one knows beforehand if a dip will undo the climb; we left those out. Three coins move together, so 282 is not 282 tests. Moved lines did about as well as ours. Nothing here says price will reach one.',
     },
     {
       title: 'A miss, and a target that came too late',
       chart: BTC_EXT_2026,
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'This is hindsight (Lesson 15). On 8 May 2026 Bitcoin’s dip low was 79,179.80, after a climb from 74,936.60 to 82,853.00. The 1.0 line sat at 87,096.20. On 15 May it closed at 79,110.40, under the dip low: the stop. The line was reached on 21 September, 129 days after that close. A target that comes after the stop does not count.',
+      text: 'This is hindsight (Lesson 15). Bitcoin climbed, then made a dip low on 8 May 2026. On 15 May it closed under that low: the stop. The 1.0 line was reached on 21 September, 129 days after that close. A target that comes after the stop does not count.',
     },
     {
       title: 'Pick three: what the counts support',
@@ -16670,13 +16670,13 @@ const lessonMomentumRsi: Lesson = {
       title: 'Stretched, and still going',
       chart: BTC_PUSH_RSI_2026,
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'From 19 to 29 August 2026, Bitcoin’s RSI read over 70 for 11 days in a row. It peaked at 86.0 on 21 August, and the close rose 12.8%, from 69,338.40 to 78,235.80. A mark is not a switch.',
+      text: 'From 19 to 29 August 2026, Bitcoin’s RSI read over 70. That lasted 11 days in a row, and the close rose 12.8%. A mark is not a switch.',
     },
     {
       title: 'We counted',
       art: 'countBarsRsi',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'We counted on Bybit spot daily closes. After a day with RSI over 70, the close 10 days later was higher for Bitcoin 68% of the time (110 of 162), against 51% on any day. Solana 58%, LINK 57%. Most of those days fall inside a few long stretches, so they are not 162 separate tests. After a reading under 30: mixed. Not a buy signal: a stretch can end any day. A tendency (Lesson 29), not a rule.',
+      text: 'We checked 162 Bitcoin days with RSI over 70. Ten days later, the close was higher about 7 in 10 times. On any day: about half. The 162 days are not separate tests. Solana and LINK leaned the same way, but less. Under 30: mixed. A stretch can end any day. Not a buy signal: a tendency (Lesson 29), not a rule.',
     },
     {
       title: 'A sixth day at 78',
@@ -16700,7 +16700,7 @@ const lessonMomentumRsi: Lesson = {
       title: 'Oversold is no floor',
       chart: BTC_STRETCH_DOWN_2026,
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'From 12 November to 8 December, Bitcoin’s RSI read under 30 for 27 days in a row, down to 11.4 on 5 December. The close fell 39.7%, from 71,463.60 to 43,081.30, the lowest of the stretch. A very low reading can sit near a low, but the first day under 30 was no floor. Our counts after readings under 30 are mixed: the close was higher 10 days later 43% of the time for Bitcoin, 51% Solana, 59% LINK.',
+      text: 'From 12 November to 8 December, Bitcoin’s RSI read under 30. That lasted 27 days in a row. The close fell 39.7%, down to the stretch’s lowest close. A very low reading can sit near a low. But the first day under 30 was no floor. Our counts after readings under 30 are mixed.',
     },
     {
       title: 'Higher price, lower reading',
@@ -17019,7 +17019,7 @@ const lessonMacd: Lesson = {
       title: 'Three crosses in two weeks',
       chart: BTC_MACD_CROSSES_2026,
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'Three crosses in two weeks. On 28 April the MACD line crossed under its signal. Ten days later the close was 5.1% higher. On 4 May it crossed over: 1.5% higher ten days on. On 12 May it crossed under again: 6.2% lower ten days on, and 24.1% lower by 5 June. Only the last was followed by a real fall. That is [[hindsight]], from Lesson 15. On 12 May nobody knew which cross this was.',
+      text: 'On 28 April the MACD line crossed under its signal; on 4 May, over. Ten days after each, the close was higher. On 12 May it crossed under again. Then came a real fall: 24.1% lower by 5 June. That is [[hindsight]], from Lesson 15. On 12 May nobody knew which cross this was.',
     },
     {
       title: 'What happened next?',
@@ -17042,7 +17042,7 @@ const lessonMacd: Lesson = {
       title: 'Zero is slower',
       chart: BTC_MACD_ZERO_2026,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Zero crosses come later and less often: the MACD line crosses zero when the fast EMA crosses the slow. The zero cross after the 12 May signal cross came 22 May. Bitcoin since December 2021: 58 zero crosses, 139 signal crosses. A cross up was followed by a higher close ten days on 25 of 43 times with the line under zero and 11 of 26 over it. Solana and LINK split differently. Any day: 51%. No steady tilt.',
+      text: 'Zero crosses come later and less often: they happen when the fast EMA crosses the slow. After the 12 May signal cross, the zero cross came on 22 May. Since December 2021, Bitcoin had 58 zero crosses and 139 signal crosses. Did a signal cross up do better under zero than over it? On Bitcoin, yes. Solana and LINK differed: no steady tilt.',
     },
     {
       title: 'Four crosses in five days',
@@ -17054,7 +17054,7 @@ const lessonMacd: Lesson = {
       title: 'We counted',
       art: 'countBarsMacd',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'Bitcoin’s daily candles on Bybit spot, from December 2021: 139 signal crosses, 138 with ten days after. Ten days after a cross up, the close was higher 36 times in 69 (52%). After a cross down: 38 of 69 (55%). On any day: 51%. Gaps this small can be chance. Solana and LINK also rose after a cross down at least as often. One cross in five was undone within 3 days. Little to lean on.',
+      text: 'We checked 139 Bitcoin signal crosses since December 2021. Ten days after a cross up, the close was higher 52% of the time. After a cross down: 55%. On any day: 51%. Gaps this small can be chance. Solana and LINK also rose after a cross down at least as often. Little to lean on. Our own test, not a rule.',
     },
     {
       title: 'A friend says “it crossed up”',
@@ -17229,7 +17229,7 @@ const lessonSpeedTogether: Lesson = {
       title: 'We counted',
       art: 'countBarsAgree',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'We looked 10 days ahead from every day, on Bitcoin since January 2022, Solana since May 2022 and LINK since April 2022. After "both lean up", the next close was higher 55% of the time on Bitcoin (331 of 600). After "both lean down": 48%. Any day: 52%. Solana and LINK are in the picture: almost no lean in Solana, the other way in LINK. Neighbouring days overlap, so these are not separate tests.',
+      text: 'We looked 10 days ahead from every day since 2022. On Bitcoin, after "both lean up", the close was higher 55% of the time. After "both lean down": 48%. Any day: 52%. Solana barely leaned, and LINK leaned the other way. Neighbouring days overlap, so these are not separate tests. Our own test, not a rule.',
     },
     {
       title: 'What do the counts say?',
@@ -17252,7 +17252,7 @@ const lessonSpeedTogether: Lesson = {
       title: 'A flat stretch, a quiet line',
       chart: BTC_SIDE_PANES_2026,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Back to Lesson 31’s sideways Bitcoin, 5 July to 16 August 2026. RSI stayed between 42 and 62, never near 70 or 30. MACD crossed its signal 3 times in 43 days, and the price ended 1.2% under where it began. In a flat stretch the 70 and 30 marks stay quiet and the crosses flip back and forth. In a trend (Lesson 55) a line can sit at one end for days or weeks.',
+      text: 'Back to Lesson 31’s sideways Bitcoin, 5 July to 16 August 2026. RSI never came near 70 or 30. MACD crossed its signal 3 times, and price ended about where it began. In a flat stretch the 70 and 30 marks stay quiet. Crosses flip back and forth. In a trend (Lesson 55) a line can sit at one end for days or weeks.',
     },
     {
       title: 'A mixed message, then nothing',
@@ -17578,19 +17578,19 @@ const lessonBollingerBands: Lesson = {
       title: 'Not a fence',
       art: 'bandsInside',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'We counted every day of Bybit spot history for Bitcoin, Solana and LINK, from the 20th candle of each. The close sat between the lines on 5,017 of 5,741 days: 87.4% (Bitcoin 88.0, Solana 86.7, LINK 87.4). A bell curve would put about 95% there, but prices trend and jump more than a bell curve allows. About one close in eight sat outside. The lines are a usual range, not a fence.',
+      text: 'We checked 5,741 days on Bitcoin, Solana and LINK. About 87 closes in 100 sat between the lines. A bell curve would put about 95 there. Prices trend and jump more than it allows. The lines are a usual range, not a fence. Our own test, not a rule.',
     },
     {
       title: 'A touch is not a bounce',
       art: 'countBarsBands',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'We counted the first close beyond a line, with none on that side in the five days before: 132 above, 121 below, on three coins. After a close above, the price was back at the middle line within 10 days 44.7% (33.9% after a close below), and the next close was also over the top line 62.1%. Ten days later it was higher 47.7%, against 48.5% on any day. A touch pulled back less than half the time.',
+      text: 'We checked 253 first closes beyond a line, on three coins. After a close above, price returned to the middle within 10 days 44.7% of the time. The next close was also over the top line 62.1% of the time. Ten days on, price rose about as often as on any day. Our own test, not a rule.',
     },
     {
       title: 'Riding the band',
       chart: BTC_WALK_2026,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'A [[band walk|band-walk]] is a run of closes along one line. Bitcoin closed over the top line five days in a row, 19 to 23 August 2026, while the close rose 12.1% from the first of them to the fifth (69,338.40 to 77,733.20). In Lesson 55 the RSI also read over 70 for 11 days: one push, seen two ways. A strong move can sit on a line. Both views were picked afterwards (hindsight, Lesson 15).',
+      text: 'A [[band walk|band-walk]] is a run of closes along one line. Bitcoin closed over the top line five days in a row, 19 to 23 August 2026. Over those closes it rose 12.1%. In Lesson 55 the RSI also read over 70: one push, seen two ways. A strong move can sit on a line. We picked this afterwards (hindsight, Lesson 15).',
     },
     {
       title: 'Pick three: what a close beyond a line can show',
@@ -17634,7 +17634,7 @@ const lessonBollingerBands: Lesson = {
       title: 'The lines open with the move',
       chart: BTC_WALK_2026,
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'The lines are built from closes (Lesson 50: every line runs late). On 18 August the bandwidth was 4.66%. On the 19 August jump it read 8.68%; on 29 August, 39.85%. It did not open before the move, only with it. The top line and RSI over 70 come from the same closes: of 412 closes over the top line (every one, not only the first of a run), 165 (40%) also had RSI over 70. They overlap (Lesson 51).',
+      text: 'The lines are built from closes, so they run late (Lesson 50). On 18 August the bandwidth was 4.66%. Price jumped on 19 August. By 29 August the bandwidth read 39.85%. They opened with the move, not before it. The top line and RSI over 70 use the same closes. About 4 in 10 closes over that line also had RSI over 70 (Lesson 51).',
     },
   ],
   // Your call, after the last card: a friend sells at the touch of the top line
@@ -17872,13 +17872,13 @@ const lessonSqueeze: Lesson = {
       title: 'We counted: calm, then wider',
       art: 'countBarsSqueeze',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'We found 47 band squeezes on Bitcoin, Solana and LINK. In 35 (74.5%) the next 10 days had a wider average daily range, as a share of the price, than the 10 days before. Any day: 48.5%. But any very calm stretch, squeeze or not, saw wider swings next in 341 of 424 (80.4%). So a squeeze is a way to spot a calm, not a special one. Coins often squeezed together, so these are not 47 separate tests.',
+      text: 'We checked 47 band squeezes on three coins. In 35, the next 10 days swung wider than the 10 before. Any day did that about half the time. But any very calm stretch did even better: about 8 in 10. So a squeeze spots a calm, not a special one. Coins often squeezed together. Our own test, not a rule.',
     },
     {
       title: 'Which way? Two squeezes, two exits',
       chart: BTC_TWO_EXITS,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'August 2026: the first close beyond a band was above (19 August, 69,338.40); ten days later, 12.8% higher. February 2025: the first close was below (24 February, 91,514.37); ten days later, 1.7% lower, after a 9.6% jump day and an 8.6% drop the day after. We picked both afterwards. Of 47 squeezes, 45 had a close beyond a band within 20 days: 26 times above first, 19 below.',
+      text: 'August 2026: the first close beyond a band was above. Ten days later, price was 12.8% higher. February 2025: the first close was below. Ten days later, price was 1.7% lower. We picked both afterwards. In our count, 45 squeezes closed beyond a band within 20 days. First above: 26. Below: 19.',
     },
     {
       title: 'Up or down?',
@@ -17905,7 +17905,7 @@ const lessonSqueeze: Lesson = {
       title: 'A close, not a poke',
       art: 'countBarsPoke',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'The bands are made from closes, so count a close beyond one, not a wick poking out (Lesson 32). After a squeeze, ten days on from the first close beyond a band, the close was further the same way in 30 of 45 (66.7%). Any first close beyond a band: 127 of 253 (50.2%). A small lean, not a rule: 16 of 45 (36%) had closed back inside. Coins often squeezed together, so these events overlap.',
+      text: 'Bands come from closes, so count a close beyond one, not a wick (Lesson 32). Take each squeeze’s first such close. Ten days on, about 2 in 3 had gone further that way. About 1 in 3 had closed back inside. For any first close beyond a band, about half went further. Coins often squeezed together. A small lean, not a rule.',
     },
     {
       title: 'Real move or false alarm?',
@@ -18183,13 +18183,13 @@ const lessonAtr: Lesson = {
       title: 'A stop in ATRs',
       art: 'atrStops',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'On three coins we put a stop under every close: did a low reach it within five days? A stop 1 × ATR below: reached on 44.4% of days. 2 ×: 15.7%. 3 ×: 6.0%. The three coins ended within two points of each other, where a flat 3% split 54% from 75%. A multiple of ATR is the same usual travel on every coin. A wider stop is hit less often, and costs a smaller size (Lesson 24).',
+      text: 'We put a stop under every close on three coins. Was it reached within five days? 1 × ATR below: about 44 days in 100. 3 × ATR below: about 6 in 100. The three coins gave similar results, unlike with a flat 3%. A wider stop is hit less, but means a smaller size (Lesson 24). Our own test, not a rule.',
     },
     {
       title: 'Math: stop, distance, size',
       art: 'atrStopSum',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'Made-up SunCoin at 100.00. Its ATR is 4.36 (from an old ATR of 4.00 and a true range of 9.00 today: (4.00 × 13 + 9.00) ÷ 14). You accept losing 20.00 and put the stop 2 × ATR below the entry.',
+      text: 'Made-up SunCoin is at 100.00. Its ATR is 4.36. You accept losing 20.00 and put the stop 2 × ATR below the entry.',
       math: {
         who: 'tock',
         steps: [
@@ -18224,13 +18224,13 @@ const lessonAtr: Lesson = {
       title: 'A day that beat the stop',
       chart: BTC_ATR_STOP_2026,
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'Picked afterwards (Lesson 15). Bitcoin closed at 58,934.20 on 2 December 2026, ATR 2,765.59. A stop 2 × ATR below sits at about 53,403. On 3 December the low was 50,848.00: reached. A stop 3 × ATR below, about 50,637, survived that day, but not 4 December (low 41,858.00). No distance is safe on every day. Size keeps the loss small, and a fill can land below the stop (Lesson 21). No cause is given for the fall.',
+      text: 'Picked afterwards (Lesson 15). Take Bitcoin’s 2 December 2026 close. A stop 2 × ATR under it sits near 53,403. Price reached it the next day. At 3 × ATR, a stop survived that day, but not 4 December. No distance is safe every day. Size keeps the loss small; a fill can land lower (Lesson 21). No cause is given for the fall.',
     },
     {
       title: 'A target the same distance up',
       art: 'countBarsTarget',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'Does a distance alone give an edge? From each close we set a target 2 × ATR above and a stop 2 × ATR below, and watched five days. The target was touched on 16.6% of days, the stop on 15.7%. At 1 ×: 43.4% against 44.4%. Up and down were about equally likely in our count. A distance is a measure, not an edge: reward against risk (Lesson 22) still decides whether a plan is worth taking.',
+      text: 'Does a distance alone give an edge? We set a target 2 × ATR above each close, and a stop as far below. In five days, the target was touched about 17 days in 100. The stop, about 16. At 1 × the two were about equal too. A distance is not an edge: reward against risk (Lesson 22) still decides. Our own test, not a rule.',
     },
     {
       title: 'Put the steps in order',
@@ -18255,7 +18255,7 @@ const lessonAtr: Lesson = {
       title: 'The size of swings carries on',
       chart: BTC_ATR_AFTER_2026,
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'We sorted days by ATR as a share of the close and looked 10 days on. Bitcoin’s top fifth (the highest 20%): ATR 5.89%, then a daily range of 5.04%. Its bottom fifth: 2.50%, then 2.87%. All days: a range of 3.94%. Solana: 8.69% after its top fifth, 5.37% after its bottom. LINK: 8.71% and 5.42%. Width tends to last, then drifts back toward usual (Lesson 59). Direction is not in it, so re-measure (Lesson 24).',
+      text: 'We sorted days by ATR against price and looked 10 days on. After Bitcoin’s widest fifth, the daily range was about 5%. After its calmest fifth, about 3%. All days: about 4%. Solana and LINK split the same way. Swings tend to last, then drift toward usual. No direction here, so re-measure (Lesson 24). Our own test, not a rule.',
     },
     {
       title: 'Pick three: what ATR can do',
@@ -18458,7 +18458,7 @@ const lessonEntryStyles: Lesson = {
       title: 'Way 1: buy the break',
       chart: SOL_ENTRY_ZONE_2026,
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'From Lesson 39, a [[breakout|breakout]] is a close beyond the zone. Solana’s first close above 107.37 came on 18 September at 112.74, 5.0% over. Zoe puts the stop just under the zone’s bottom, 105.78: say 105.50. That is 7.24 under her entry, more than a usual day’s swing, 4.2 (Lesson 24).',
+      text: 'From Lesson 39, a [[breakout|breakout]] is a close beyond the zone. Solana first closed above 107.37 on 18 September, at 112.74. Zoe puts the stop just under the zone’s bottom, at 105.50. That is 7.24 under her entry, more than a usual day’s swing of 4.2 (Lesson 24).',
     },
     {
       title: 'Way 2: buy the return',
@@ -18504,13 +18504,13 @@ const lessonEntryStyles: Lesson = {
       title: 'Way 3: buy the floor',
       chart: BTC_ENTRY_FLOOR_2025,
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'From Lesson 40, a bounce plan buys near a floor. The trigger is the price coming down to the floor zone’s top, 116,100.10. Zoe’s plan: a limit buy at 116,000.00, 100.10 under it, stop 114,500.00, target 119,500.00. A limit waits: no close to watch. On 15 July 2025 the low was 115,735.50, so it filled, and 119,500.00 traded by 16 July. A second order at the same price filled on 30 July and was stopped out on 1 August.',
+      text: 'From Lesson 40, a bounce plan buys near a floor. The trigger: price falls to the floor zone’s top. Zoe’s limit buy waits just under it, at 116,000.00. Stop 114,500.00, target 119,500.00. It filled on 15 July 2025; price reached the target by 16 July. A second order filled on 30 July and was stopped on 1 August.',
     },
     {
       title: 'Way 4: buy the turn',
       chart: BTC_ENTRY_TURN_2026,
       presenter: { who: 'tock', mood: 'worried', pose: 'point' },
-      text: 'From Lesson 34, a [[hammer|hammer]] is a clue, so you wait for the next candle. The trigger: a close above its high. Bitcoin’s 21 November 2026 hammer had a high of 61,000.00 and a low of 55,120.00. The next day closed at 61,273.70. The stop sits just under the low, at 55,000.00: 6,273.70 under that close, 10.2%. On 3 December the low was 50,848.00 and the stop fired. Hindsight (Lesson 15) shows a stop can fill worse (Lesson 21).',
+      text: 'From Lesson 34, a [[hammer|hammer]] is a clue, so wait for the next candle. The trigger: a close above its high. Bitcoin’s 21 November 2026 hammer got one the next day. The stop sat just under the hammer’s low, at 55,000.00, 10.2% below that close. It fired on 3 December. That is hindsight (Lesson 15). Stops can fill worse (Lesson 21).',
     },
     {
       title: 'Match: way to trigger',
@@ -18537,7 +18537,7 @@ const lessonEntryStyles: Lesson = {
       title: 'We counted',
       art: 'countBarsReturn',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'We counted 167 pushes above a 20-day high on Bitcoin, Solana and LINK (a wick counts): stop 4% under, target 8% over, 10 days, closes. 124 closed above it. A limit 1% over the old high filled in 106; 18 never did. No fill counts as zero: waiting earned about +1.1% a confirmed break, buying at the close +1.8%. Of the 18, 17 rose in 10 days: a price that never returns was rising. Before fees; not a rule.',
+      text: 'We checked 167 pushes above a 20-day high on three coins. We compared those that closed above it, over 10 days. Waiting for the return earned about +1.1% a break. Buying at the close earned about +1.8%. Waiting missed some breaks, and nearly all of those rose. A miss counted as zero. Before fees. Our own test, not a rule.',
     },
     {
       title: 'Pick three: a way to get in sets',
@@ -18697,7 +18697,7 @@ const lessonEarlyOrProof: Lesson = {
       title: 'Waiting for the close',
       chart: SOL_PROOF_2026,
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'Same idea on another break, with Zoe on Solana. From Lesson 32, a close counts and a wick does not. Its ceiling zone (Lesson 39) ran 105.78 to 107.37. On 18 September it crossed the top and closed at 112.74. A buyer near 107.37, a best case, paid 5.37 less a coin than a buyer who waited. By 27 September Solana was at 121.99: up 13.6% for the early buyer, 8.2% for the waiting one. That is hindsight (Lesson 15).',
+      text: 'On Solana, Zoe waited for the close (Lesson 32: a wick does not count). On 18 September price closed at 112.74, above the zone (Lesson 39). An early buyer near the zone’s top, 107.37, paid less: a best case. By 27 September the early buyer was up 13.6%, the waiting one 8.2%. That is hindsight (Lesson 15).',
     },
     {
       title: 'Math: the price of waiting',
@@ -18734,7 +18734,7 @@ const lessonEarlyOrProof: Lesson = {
       title: 'The other side',
       chart: BTC_PROOF_FAILS_2026,
       presenter: { who: 'tock', mood: 'worried', pose: 'point' },
-      text: 'Back to Bitcoin. Its 4 March close is Lesson 32’s confirmation of a turn. On 5 March it closed at 70,879.20, 94.20 under the zone’s top: a false breakout (Lesson 39). On 6 March the low hit 67,744.90, under a stop at 69,900.00. At the stop price Lena lost 1,075.00 a coin (1.5%), Zoe 2,768.20 (3.8%), before fees; a real stop fills lower (Lesson 21). A daily candle hides its order: Lena’s stop may have fired on 4 March.',
+      text: 'Back to Bitcoin. Its 4 March close confirmed a turn (Lesson 32). The next day it closed under the zone’s top: a false breakout (Lesson 39). On 6 March price fell through the stop at 69,900.00. Lena lost 1.5%, Zoe 3.8%, before fees. Real stops fill lower (Lesson 21). Daily candles hide timing: Lena’s stop may have fired on 4 March.',
     },
     {
       title: 'Math: how many coins',
@@ -18773,7 +18773,7 @@ const lessonEarlyOrProof: Lesson = {
       title: 'We counted',
       art: 'countBarsEarly',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: '167 pushes above a 20-day high on Bitcoin, Solana and LINK (a wick counts). Stop 4% under each entry, target 8% over, 10 days, closes only, before fees. Buying at the level (best case): +1.5% a push. Waiting for a close above that day or within 3 days, no trade as zero: +1.4%. The 0.1-point gap is smaller than the noise, the luck in any average. Our recipe is the rule we tested, and the days overlap: not a rule.',
+      text: 'We checked 167 pushes above a 20-day high on three coins. Buying at the level, a best case: about +1.5% each. Waiting up to 3 days for a close above: about +1.4%. No close meant no trade, counted as zero. A gap this small can be luck. Before fees. Our own test, not a rule.',
     },
     {
       title: 'Pick three: waiting for proof',
@@ -19010,7 +19010,7 @@ const lessonStyleToOrder: Lesson = {
       title: 'It kept waiting',
       chart: SOL_ORDER_WAIT_2026,
       presenter: { who: 'tock', mood: 'worried', pose: 'stand' },
-      text: 'Zoe left the order alone. Solana climbed to 124.96 on 27 September. On 8 October it fell through 107.37 and the order filled. A stop at 105.50, just under the zone’s bottom, fired on 12 October (low 105.40): a loss of about 1.87 a coin, 1.7%, before fees, and a stop can fill lower (Lesson 21). A missed order is not dead: it waits until you cancel it (Lesson 13). Fills and stops are daily-candle readings.',
+      text: 'Zoe left the order alone. Solana climbed, then fell through 107.37 on 8 October, and the order filled. On 12 October it hit the stop at 105.50: about 1.7% lost, before fees. A stop can fill lower (Lesson 21). A missed order waits until you cancel it (Lesson 13). We read this from daily candles.',
     },
     {
       title: 'The order did not fill',
@@ -19270,7 +19270,7 @@ const lessonEntryTraps: Lesson = {
       title: 'Chasing',
       chart: SOL_JUMP_FEB_2026,
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'From Lesson 13: [[chasing|chasing]] is paying more than the price you chose, usually because of a feeling. A break you wrote down first (Lesson 61) is a plan, not a chase. A big jump invites it: greed says you will miss out (Lesson 18). After 25 February, Solana closed at 85.89 and 81.85, then touched 77.09 on 28 February, 12.5% under the 88.06 close. On 7 March it closed at 83.22, 5.5% under. That is hindsight (Lesson 15).',
+      text: 'From Lesson 13: [[chasing|chasing]] is paying more than your chosen price, usually from a feeling. A break you wrote down first (Lesson 61) is a plan. A big jump tempts you: greed says you will miss out (Lesson 18). After the 88.06 close on 25 February, Solana fell. On 7 March it was 5.5% lower. That is hindsight (Lesson 15).',
     },
     {
       title: 'The other ending',
@@ -19299,13 +19299,13 @@ const lessonEntryTraps: Lesson = {
       title: 'We counted: jumps',
       art: 'countBarsJumps',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'We found 184 days that closed 8% or more over the day before, on three coins. Bought at that close, 81 (44.0%) were higher ten days later. On any day it is 48.4%. We tried 5% and 10% too: 47.4% and 44.9%. In our count a jump was no better a day to buy than any other, and the gap is small enough to be luck. Our recipe is the rule we tested, and days overlap: not a rule.',
+      text: 'We checked 184 days that jumped 8% or more, on three coins. Ten days later, price was higher about 44 times in 100. After any day, about 48. Jumps of 5% or 10% did no better. So a jump was no better a day to buy. The small gap can be luck. Our own test, not a rule.',
     },
     {
       title: 'Waiting has a cost too',
       chart: SOL_JUMP_LIMITS_2026,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'A limit order waits for your price (Lesson 13). Zoe tries one 3% under each jump’s close, open 5 days. It filled on 143 of 184 jumps (77.7%); 66 of those closed above the limit ten days later (46.2%). Of the 41 that never dipped, 30 closed higher (73.2%): a price that never dips tends to be climbing (Lesson 61). February filled at 85.42. August never filled: its low stayed above 82.83. Waiting avoids the chase and misses some climbs.',
+      text: 'Zoe tries a limit 3% under each jump’s close, open 5 days (Lesson 13). Most filled. Ten days on, under half of those were above the limit. Of jumps that never dipped, about 7 in 10 closed higher. February filled at 85.42; August never did. Waiting avoids the chase but misses some climbs. Our own test, not a rule.',
     },
     {
       title: 'Math: chase and wait in February',
@@ -19348,7 +19348,7 @@ const lessonEntryTraps: Lesson = {
       title: 'Small clocks, more signals',
       art: 'clockFlips',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'The time menu (Lesson 30) sets your clock. One rule, three clocks: a high above the 20 candles before (20 hours, about 3 days, 20 days). Per 100 days of one coin it signalled 75.4 times hourly, 18.4 on 4-hour, 2.9 daily. A flip-back is a close back under within 3 candles, as in Lesson 39: 47.8% hourly, 40.2% daily. Three candles are not the same time, and the daily sample is small: a tilt, not a law.',
+      text: 'One rule on three coins: a high above the 20 candles before. Per 100 days of one coin, it signalled 75.4 times hourly, 2.9 daily. A flip-back closes back under within 3 candles (Lesson 39). Hourly: about 48 in 100. Daily: about 40. Three candles cover different times, and daily data is thin. A tilt, not a law.',
     },
     {
       title: 'Think of it as a map',
@@ -19382,7 +19382,7 @@ const lessonEntryTraps: Lesson = {
       title: 'We counted: the bigger clock',
       art: 'countBarsMap',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: '3,092 hourly breaks on three coins, the flip-back test again. When the hourly close was above the daily 20-day high, fewer flipped back: 39.7% (131 of 330), against 48.3% (1,109 of 2,296) when it was more than 3% under it. That held on Bitcoin and Solana, not on LINK, and not in every year. The daily 50-day line (Lesson 49), over or under, made no difference: 48.1% and 47.2%. A map, not a filter: it shows where to look.',
+      text: 'We checked 3,092 hourly breaks on three coins for flip-backs. Above the daily 20-day high, about 40 in 100 flipped back. More than 3% under it, about 48. This held on Bitcoin and Solana, not LINK, and not every year. The daily 50-day line (Lesson 49) made no difference. A map, not a filter. Our own test.',
     },
     {
       title: 'Math: a small clock’s close stop',
@@ -19557,7 +19557,7 @@ const lessonStopRoom: Lesson = {
       title: 'Stopped by a wick',
       chart: SOL_ROOM_HOOK,
       presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
-      text: 'Zoe, from Lesson 16, bought Solana at the 164.33 close of 10 July 2025, a close over the old high of 159.96. Following Lessons 32 and 39, she put her stop a little under that level, at 159.80. The next day’s low was 159.55. Her stop was reached and sold her coins near 159.80, about 4.53 below her buy, a loss of 2.8%. A little room was not enough. How much room is enough?',
+      text: 'Zoe (Lesson 16) bought Solana at 164.33 on 10 July 2025. That was over the old high, 159.96. She put her stop a little under that high, at 159.80 (Lessons 32 and 39). The next day’s low, 159.55, reached it. She lost about 2.8%. A little room was not enough. How much is enough?',
     },
     {
       title: 'What you will learn',
@@ -19601,7 +19601,7 @@ const lessonStopRoom: Lesson = {
       title: 'The same wick, with room',
       chart: SOL_ROOM_JULY,
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'Back to Zoe’s chart. The 11 July low, 159.55, was only 0.41 under the old high, 0.26%. A stop one average range under, at 152.26, was never reached: the lowest low up to 20 July was 157.24. By 21 July Solana closed at 195.70, 19.1% over her buy. Nobody could know that on the day: hindsight, Lesson 15.',
+      text: 'Back to Zoe’s chart. The 11 July low was barely under the old high. A stop one average range under, at 152.26, was not reached up to 20 July. By 21 July Solana closed 19.1% over her buy. Nobody could know that on the day: hindsight, Lesson 15.',
     },
     {
       title: 'Math: room and coins',
@@ -19650,7 +19650,7 @@ const lessonStopRoom: Lesson = {
       title: 'We counted: stop room',
       art: 'countBarsRoom',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'We found 125 breaks on Bitcoin, Solana and LINK, each bought at the first close over the old high. The stop sat on that high, or half, one or two average ranges under it. Touched within 10 days: 74%, 61%, 44%, 26%. The buy sat a median 1.7% over the high; a usual day is 4.4% of the price. Average result: +2.2%, +1.8%, +2.0%, +1.5%, all close. Our recipe, not a rule.',
+      text: 'We checked 125 breaks on three coins, bought over an old high. A stop on that high was hit 74 times in 100 within 10 days. Two average ranges under it: 26 in 100. Average results were all close, from +1.5% to +2.2%. Our own test, not a rule.',
     },
     {
       title: 'What can you say?',
@@ -19942,7 +19942,7 @@ const lessonExitPlan: Lesson = {
       title: 'We counted: four ways out',
       art: 'countBarsExits',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'We recounted the breaks: 172, a little more than Lesson 62’s 167. In 125, a close came over the old high within 3 days (Lesson 62: 124); we held up to 10 days, before fees. Stop 4% under, target 8% over: +0.6% a trade. Plus the sign: +0.3%. Stop only: +1.3%. Clock only: +1.7%, but one trade lost 33.5%. Such gaps could be luck. The sign fired on 32; 15 closed higher by day 10. Our recipe, not a rule.',
+      text: 'We checked 125 breaks, held up to 10 days. Four ways: stop and target; the same plus the sign; stop only; clock only. All averaged +0.3% to +1.7% a trade, maybe luck. Clock only averaged most, but one trade lost 33.5%. With a 4% stop filled at its price, the worst lost 4%. Before fees. Our own test, not a rule.',
     },
     {
       title: 'What can you say?',
@@ -20193,7 +20193,7 @@ const lessonTrailingStop: Lesson = {
       title: 'Bitcoin, step by step',
       chart: BTC_TRAIL_2025,
       presenter: { who: 'tock', mood: 'calm', pose: 'stand' },
-      text: 'Zoe’s first stop was 105,205.54. Swing lows then appeared: 107,434.30 on 8 July (known 10 July), 115,735.50 on 15 July (known 17 July) and 116,100.10 on 22 July (known 24 July). To keep the sums plain she put each stop exactly on the low; Lesson 65 leaves a little room. On 25 July the low, 114,711.90, fell through 116,100.10 and she sold there, at best, with no worse fill. A plain 4% stop held to 2 August, closing at 112,568.50.',
+      text: 'Zoe raised her stop to new swing lows on 10, 17 and 24 July. To keep sums plain, she used the exact low; Lesson 65 leaves room. On 25 July price fell through her stop, 116,100.10. She sold there, at best, with no worse fill. A plain 4% stop held to 2 August.',
     },
     {
       title: 'Math: gain and give-back',
@@ -20216,7 +20216,7 @@ const lessonTrailingStop: Lesson = {
       title: 'The other ending',
       chart: LINK_TRAIL_2025,
       presenter: { who: 'tick', mood: 'calm', pose: 'stand' },
-      text: 'LINK closed at 14.249 on 9 July 2025. The same rule, stop exactly on the low, raised Zoe’s stop to 17.156, the 24 July swing low, known on 26 July. Price fell through it on 30 July and she sold there, at best: +20.4%. A plain 4% stop at 13.679 was never reached, and LINK closed at 19.895 on 8 August: +39.6%. A trail can leave early in a rise that keeps going. Which paid more is hindsight (Lesson 15).',
+      text: 'Now LINK, which Zoe bought on 9 July 2025. Same rule, stop exactly on the low. Her raised stop sold on 30 July: +20.4% at best. A plain 4% stop was never reached. By 8 August LINK was up 39.6%. A trail can leave early in a rise that keeps going. Which paid more is hindsight (Lesson 15).',
     },
     {
       title: 'What can you say?',
@@ -20238,13 +20238,13 @@ const lessonTrailingStop: Lesson = {
       title: 'We counted: five ways',
       art: 'countBarsTrail',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'The same 125 buys as Lesson 65 (first close over an old high), held up to 30 days, 4% stop to start, daily lows, before fees. A winner ended above the buy. Stop only: +3.4%, winners 23%. Raised to each swing low: +2.2%, 28%. At the 10-day low: +2.7%, 27%. Moved to the buy price after a close 4% up: +3.3%, 19%. Stop and 8% target: +0.7%, 39%. No way was clearly ahead. Our recipe, overlapping days: not a rule.',
+      text: 'We checked five ways to exit the same 125 buys, held up to 30 days. All averaged between +0.7% and +3.4%. Only 19% to 39% of trades ended above the buy. No way was clearly ahead. Before fees. Our own test, not a rule.',
     },
     {
       title: 'Five runs',
       art: 'countBarsRuns',
       presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
-      text: 'Five of the 125 climbed 54% to 97% in 30 days with the plain stop. Take those same five out of every way, and the averages fall to +0.7% (stop only), +0.4% (swing low), +0.5% (10-day low), +1.1% (entry) and +0.4% (target). A few big runs carry the average, and nobody knows on the day which trade is one. That is hindsight (Lesson 15). The typical trade, the middle one of 125, lost 4% in every way.',
+      text: 'Five of the 125 buys climbed 54% to 97% in 30 days with the plain stop. Without those five, every way averaged just +0.4% to +1.1%. A few big runs carry the average. Nobody knows on the day which trade will run: hindsight (Lesson 15). The middle trade of 125 lost 4% in every way.',
     },
     {
       title: 'What carried it?',
@@ -20266,7 +20266,7 @@ const lessonTrailingStop: Lesson = {
       title: 'A stop at your entry price',
       art: 'countBarsEntry',
       presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
-      text: 'Some move the stop to the entry price. It is not free. Both fees can still come out: the price that pays them, about 0.2% over the buy, is Lesson 26’s break-even. A fast fall can fill below the stop (Lesson 21). Our count: 53 of 125 closed 4% up before any stop. 29 were stopped at the entry: 11 closed above the buy at day 30, 18 did not. A plain stop was hit on 23 of the 29.',
+      text: 'Some move the stop to the entry price. It is not free: the fees are still lost (Lesson 26). A fast fall can fill lower (Lesson 21). We checked 53 buys that closed 4% up. Over half fell back to the entry. About 4 in 10 of those ended above the buy. A plain stop hit most of that group too.',
     },
     {
       title: 'Math: the cost of the entry stop',
@@ -20544,7 +20544,7 @@ const lessonDivergence: Lesson = {
       title: 'The line says tired',
       chart: LINK_DIV_HOOK,
       presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
-      text: 'On 27 July 2026, Chainlink (LINK) reached 8.914, a new high, 1.8% over its high of 21 July. Zoe says, “Still climbing.” Lena points at the line under the chart, the RSI of Lesson 55. It read 63.9 on 21 July and only 52.6 on 27 July. “The force behind it is weaker,” she says. Same chart, two readings. Which friend reads it better?',
+      text: 'On 27 July 2026, Chainlink (LINK) reached a new high, above its high of 21 July. Zoe says, “Still climbing.” Lena points at the line under the chart, the RSI of Lesson 55. It read 63.9 on 21 July and only 52.6 on 27 July. “The force behind it is weaker,” she says. Same chart, two readings. Which friend reads it better?',
     },
     {
       title: 'What you will learn',
@@ -20588,7 +20588,7 @@ const lessonDivergence: Lesson = {
       title: 'Fix the pair before you look',
       chart: LINK_DIV_PAIR,
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'Pick the two points by a rule, before you look at the line. Take the latest swing high (Lesson 31) and the one before it, 5 to 40 days apart; read the line on those two candles. A higher high with a lower line is a regular bearish divergence: a warning about a climb. LINK: 21 July, 8.758, RSI 63.9; 27 July, 8.914, RSI 52.6. A swing high is known two days late, so this reads on 29 July.',
+      text: 'Pick the two points by a rule, before you look at the line. Take the latest swing high (Lesson 31) and the one before. Keep them 5 to 40 days apart. Read the line there. A higher high with a lower line is a regular bearish divergence, a warning. Swing highs show two days late. So LINK’s shows on 29 July.',
     },
     {
       title: 'Math: how far apart',
@@ -20611,7 +20611,7 @@ const lessonDivergence: Lesson = {
       title: 'The mirror, with two endings',
       chart: { ...BTC_DIV_JULY, beside: SOL_DIV_NOV },
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'Same signal on two coins; one went on, one did not. The mirror is regular bullish: a lower low in price, a higher low in the line. Bitcoin: 25 June 58,112.00, RSI 30.6; 1 July 57,802.20, RSI 37.2; known 3 July. It did not trade under 57,802.20 until 20 November. Solana: 15 November 67.41, RSI 21.1; 21 November 64.87, RSI 27.1. On 4 December it traded to 51.99, 19.9% under 64.87. Both picked afterwards (Lesson 15).',
+      text: 'Same signal on two coins, two endings. The mirror is regular bullish: a lower low in price, a higher low in the line. Bitcoin’s 1 July 2026 low showed it, and held until 20 November. Solana’s 21 November low showed it too. By 4 December it traded about 20% under that low. Both picked afterwards (Lesson 15).',
     },
     {
       title: 'Which kind is this chart?',
@@ -20641,7 +20641,7 @@ const lessonDivergence: Lesson = {
       title: 'Hidden, the other way',
       chart: BTC_DIV_FALL,
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'The same idea works downhill. In a fall, price makes a lower high while the line makes a higher one: hidden bearish. Bitcoin’s highs: 29 October 81,977.30, RSI 36.0; 4 November 81,195.70, RSI 50.7. Known on 6 November, close 75,848.30; ten days later the close was 14.5% under. That is the fall in which Lesson 55’s RSI stayed under 30 for 27 days. Hindsight again (Lesson 15).',
+      text: 'The same idea works downhill. In a fall, price’s high is lower but the line’s is higher: hidden bearish. Bitcoin showed it on 29 October and 4 November 2026. It was known on 6 November. Ten days later the close was 14.5% under 6 November’s. Hindsight again (Lesson 15).',
     },
     {
       title: 'Match: the pair to its name',
@@ -20666,13 +20666,13 @@ const lessonDivergence: Lesson = {
       title: 'The same idea on the MACD line',
       chart: BTC_DIV_MACD,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'The same idea works on any line made from price. RSI is not in the app, so we show it as a picture; the note at the end uses MACD (Lesson 56), which is. Bitcoin’s highs: 28 August 81,463.20, MACD line 4,073.11; 3 September 82,280.10, MACD line 3,485.14. Price up 1.0%, line lower. Known 5 September, close 79,829.20; ten days later the close was 5.2% under that.',
+      text: 'The same idea works on any line made from price. RSI is not in the app, but MACD (Lesson 56) is. From 28 August to 3 September, Bitcoin’s high rose 1.0%, but the MACD line fell. It was known on 5 September. Ten days later the close was 5.2% lower than that day’s.',
     },
     {
       title: 'The pair changes the answer',
       chart: BTC_DIV_PAIRS,
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'Lesson 55 looked at the closes of 27 August and 3 September: RSI 82.0, then 73.0, a divergence. This lesson’s rule takes the swing highs, 28 August and 3 September: RSI 70.8, then 73.0, none. One chart, two answers. Careful readers can differ, so write the rule for the pair first, as a plan (Lesson 28). A pair chosen after looking can be chosen to fit. Arrows above mark the highs, below the closes.',
+      text: 'Lesson 55 used the closes of 27 August and 3 September. RSI fell: a divergence. This lesson uses the swing highs of 28 August and 3 September. RSI rose: none. One chart, two answers. So write your rule first, as a plan (Lesson 28). A pair chosen after looking can be chosen to fit. Arrows above mark highs, below mark closes.',
     },
     {
       title: 'Pick three: what a divergence says',
@@ -20702,7 +20702,7 @@ const lessonDivergence: Lesson = {
       title: 'We counted',
       art: 'countBarsDivergence',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'No kind clearly beat an ordinary day. Three coins; after an ordinary day the close ten days later was higher 48.5% of the time. Regular bullish on RSI: higher 14 times in 43, worse than usual. Hidden bullish: higher 35 in 70. Regular bearish: lower 29 in 52, where an ordinary day was lower 51.4%. Hidden bearish: lower 31 in 62. Small sets, coins moving together, before fees: a tilt, not a test.',
+      text: 'No kind clearly beat an ordinary day. We checked four RSI kinds on three coins, ten days later. Regular bullish did worse: higher only 14 times in 43. An ordinary day was higher about half the time. Small groups, coins moving together, before fees. Our own test, not a rule.',
     },
     {
       title: 'What does the count say?',
@@ -20886,7 +20886,7 @@ const lessonDivergencePlaces: Lesson = {
       title: 'Three touches, a falling line',
       chart: BTC_CEIL_HOOK,
       presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
-      text: 'Zoe holds some Bitcoin. On 29 April 2026 she sees a ceiling: the price turned down at 78,347.90 on 17 April, 79,472.20 on 22 April and 79,500.00 on 27 April. The RSI of Lesson 55 read lower each time: 67.4, 65.3, 59.9. A friend writes: “A ceiling and a tired line. Sell.” Another says the line is only noise. Who is reading it better?',
+      text: 'Zoe holds some Bitcoin. On 29 April 2026 she sees a ceiling. The price turned down three times, last at 79,500.00 on 27 April. The RSI of Lesson 55 read lower each time. A friend writes: “A ceiling and a tired line. Sell.” Another says the line is only noise. Who is reading it better?',
     },
     {
       title: 'What you will learn',
@@ -20927,7 +20927,7 @@ const lessonDivergencePlaces: Lesson = {
       title: 'What happened at the ceiling',
       chart: BTC_CEIL_AFTER,
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'From Lesson 15, hindsight. The 27 April high became known on 29 April, when BTC closed at 75,782.00, 4.7% under it: that warning came after the dip. The first close over the zone came on 4 May, 79,861.00, 0.45% beyond 79,500.00. On 9 May the close was 80,668.30, 6.4% over the 29 April close. The MACD line (Lesson 56) rose at each touch: 1,653.56, 1,906.73, 2,013.08, the opposite of the RSI: two lines can clash (Lesson 70). One case.',
+      text: 'From Lesson 15, hindsight. The 27 April high became known on 29 April, after a 4.7% dip. So that warning came late. On 4 May the close broke over the zone. By 9 May it was 6.4% over 29 April’s. The MACD line (Lesson 56) rose at each touch, unlike the RSI. Two lines can clash (Lesson 70). One case.',
     },
     {
       title: 'Math: how big was the pause?',
@@ -20949,7 +20949,7 @@ const lessonDivergencePlaces: Lesson = {
       title: 'In a shape: a head that the line doubted',
       chart: LINK_DIV_HEAD,
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'From Lesson 48, a head and shoulders that failed. LINK’s head on 7 September 2026, 13.679, stood 13.5% over the left shoulder’s 12.057 while its MACD line (Lesson 56) fell from 0.860 to 0.758: a regular bearish divergence, known on 9 September (close 11.804). The shape said sell: on 15 September the close slipped under the 10.91 neckline, to 10.886, but on 16 September it was back over. By 28 September it was 15.446.',
+      text: 'From Lesson 48, a head and shoulders that failed. LINK’s head on 7 September 2026 topped its left shoulder. The MACD line (Lesson 56) fell. That is a regular bearish divergence. On 15 September the close slipped under the 10.91 neckline. Next day it was back over. By 28 September it was 15.446.',
     },
     {
       title: 'Match: the place to the price that matters',
@@ -20985,7 +20985,7 @@ const lessonDivergencePlaces: Lesson = {
       title: 'A climb’s own line',
       chart: BTC_CEIL_LINE,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'From Lesson 32, a trend line joins two swing lows. Drawn through 16 April (73,292.00) and 29 April (74,936.60), it rises about 126.51 a day. Lesson 68’s hidden divergence sits on it: the 20 April low dipped 0.1% under, a wick. For a plan that the climb goes on, a close under this line is the price that proves it wrong. The first came on 18 May: 76,999.40, with the line at 77,340.25, after the 6 May high of 82,853.00.',
+      text: 'From Lesson 32, a trend line joins two swing lows. This one joins 16 and 29 April, and it rises. Lesson 68’s hidden divergence sits on it. The 20 April wick dipped just under. For a climb plan, a close under the line proves it wrong. The first came on 18 May.',
     },
     {
       title: 'Where is the wrong price?',
@@ -21010,7 +21010,7 @@ const lessonDivergencePlaces: Lesson = {
       title: 'We counted: near an old high',
       art: 'countBarsPlace',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'No sign a place helped. Regular bearish divergences on RSI, three coins, 52 in all. Second high within 3% of the first: 12 of 28 closed lower ten days later (42.9%); further away, 17 of 24 (70.8%), but with this many sets one looks good by luck. Plain higher highs near an old high: 30 of 54 fell. On the MACD line: 12 of 22 near, 12 of 20 further. On any day, 51.4% fell. Small sets, before fees.',
+      text: 'No sign a place helped. We checked 52 RSI warnings on three coins. Near an old high, about 4 in 10 closed lower ten days later. On any day, about half did. Farther away, 7 in 10 did. That can be luck. Farther away on the MACD line, only 6 in 10 did. Small groups, before fees. Our own test, not a rule.',
     },
     {
       title: 'What does the count say?',
@@ -21166,7 +21166,7 @@ const lessonConfluence: Lesson = {
       title: 'Three clues, two endings',
       chart: BTC_STACK_2026,
       presenter: { who: 'tick', mood: 'curious', pose: 'stand' },
-      text: 'On 30 June 2026 Bitcoin closed at 58,631.00 with three clues: near its lowest low of 60 days, an RSI of 30.3, and a divergence (from Lesson 68) on the MACD line. Ten days later it was 9.4% higher. On 9 November it closed at 75,359.80, again with three: near that floor, a hammer, an RSI of 37.8. Ten days later it was 17.7% lower. Both days picked afterwards (hindsight, Lesson 15). Could the number of clues tell them apart?',
+      text: 'On 30 June 2026 Bitcoin had three clues. It was near its 60-day low, with a low RSI and a MACD divergence (Lesson 68). Ten days later it was 9.4% higher. On 9 November it had three again: near that floor, a hammer, a low RSI. Ten days later it was 17.7% lower. Both picked afterwards (hindsight, Lesson 15). Could counting clues tell them apart?',
     },
     {
       title: 'What you will learn',
@@ -21254,7 +21254,7 @@ const lessonConfluence: Lesson = {
       title: 'We counted: more clues',
       art: 'countBarsStack',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'We counted the five bullish clues on 5,468 days of Bitcoin, Solana and LINK since 2021. None showing: 1,418 of 2,901 closed higher ten days later (48.9%). One clue: 49.8%. Two: 45.5%. Three or more: 83 of 184 (45.1%), on 3.4% of days. Any day: 48.5% higher. The bearish mirror gave the same picture: lower on 150 of 317 (47.3%), any day 51.4%. More clues, fewer days, no better odds. Before fees.',
+      text: 'We counted five bullish clues over 5,468 days on three coins. With no clue, about half closed higher ten days later. With three or more, slightly fewer did. Such days were rare: 3.4%. The bearish mirror looked the same. More clues, no better odds. Before fees. Our own test, not a rule.',
     },
     {
       title: 'What does the count say?',
@@ -21276,7 +21276,7 @@ const lessonConfluence: Lesson = {
       title: 'Clues that clash',
       chart: BTC_STACK_CLASH,
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'Lines can clash (from Lesson 57). Bitcoin’s high on 28 August 2026 was 81,463.20, and on 3 September 82,280.10, 1.0% higher. The MACD line fell, from 4,073.11 to 3,485.14: a divergence. The RSI rose, from 70.8 to 73.0: none. Ten days after the 5 September close, when the second high was known, the price was 5.2% lower. One case, picked afterwards. When clues clash, write “no clean stack” and wait.',
+      text: 'Lines can clash (from Lesson 57). Bitcoin’s high of 3 September 2026 topped that of 28 August. The MACD line fell: a divergence. The RSI rose: none. The second high was known on 5 September. Ten days later the close was 5.2% under that day’s. One case, picked afterwards. When clues clash, write “no clean stack” and wait.',
     },
     {
       title: 'What a list does for you',
@@ -21568,7 +21568,7 @@ const lessonReadSetup: Lesson = {
       title: 'Plan the entry, the stop and the target',
       chart: BTC_READ_PLAN,
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'Write it that evening; the weekly view and a shape are left out here. Trigger (Lesson 61): a close over 1 July’s high, 61,343.60. Our spot market has no Stop tab (Lesson 21), so after that close you press a market buy (Lesson 63). Stop (Lesson 65): one average range, 2,271.35 (Lesson 24), under the floor: 55,530.85, not just under 57,802.20. Target (Lessons 40 and 66): a level, the nearest swing high above on this chart, 22 June, 65,624.70.',
+      text: 'Write it that evening, leaving out the weekly view and shapes. Trigger (Lesson 61): a close over 1 July’s high, 61,343.60. Our spot market has no Stop tab (Lesson 21). So after that close, press a market buy (Lesson 63). Stop (Lesson 65): one average range (Lesson 24) under the floor, at 55,530.85. Target (Lessons 40 and 66): the nearest swing high above, 65,624.70.',
     },
     {
       title: 'Math: the stop, the reward, the ratio',
@@ -21611,13 +21611,13 @@ const lessonReadSetup: Lesson = {
       title: 'What happened',
       chart: BTC_READ_AFTER,
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'The next day, 2 July, closed at 61,557.60: over the trigger by only 0.35%, a thin break (Lesson 39). The RSI pair of Lesson 68 showed only on 3 July. The target was touched on 20 July (high 65,806.70), 18 days later; the stop level, 55,530.85, was not touched until 21 November. One case. A skipped plan that would have won is not a wrong rule, and a lucky one is not a right rule (Lessons 15 and 28).',
+      text: 'The next day, 2 July, closed just over the trigger: a thin break (Lesson 39). The target was touched on 20 July, 18 days later. The stop was not touched until 21 November. One case. A skipped plan that would have won is not a wrong rule. A lucky one is not a right rule (Lessons 15 and 28).',
     },
     {
       title: 'The stack with no trade',
       chart: BTC_READ_HAMMER,
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'Bitcoin on 9 November 2026 showed a hammer (Lesson 34), a low 0.4% over its 60-day floor and RSI 37.8. The trigger (Lesson 61) was a close over the hammer’s high, 75,603.40. In ten days no close got there; the best was 74,013.60, so no trade was placed. On 19 November the close was 61,985.20, 17.7% under the hammer’s close. We picked this day afterwards (Lesson 15). A trigger that never fires is a skip, not a miss.',
+      text: 'Bitcoin on 9 November 2026 showed a hammer (Lesson 34). It was near its floor, with a low RSI. The trigger (Lesson 61) was a close over 75,603.40, the hammer’s high. No close got there in ten days. By 19 November it was 17.7% under the hammer’s close. Picked afterwards (Lesson 15). A trigger that never fires is a skip, not a miss.',
     },
     {
       title: 'Order: put the plan in order',
@@ -21643,7 +21643,7 @@ const lessonReadSetup: Lesson = {
       title: 'A friend’s setup',
       chart: SOL_READ_FRIEND,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Lena’s friend sends Solana on 23 November 2026: close 72.03, RSI 31.4 and an RSI divergence on lows of 67.41 and 64.87. Two of five clues. “Buy at 72.03, stop at 64.87.” No target, so no ratio; the stop sits on the low with no room (Lesson 65), 7.16 away, 9.9%. On 3 December the low was 62.33, so the stop was reached; a stop can fill lower (Lesson 21). On 4 December: 51.99, 27.8% under 72.03.',
+      text: 'Lena’s friend sends Solana on 23 November 2026: “Buy at 72.03, stop at 64.87.” Two of five clues. No target, so no ratio. The stop has no room under the low (Lesson 65). On 3 December the price reached it, and a stop can fill lower (Lesson 21). On 4 December the price was about 28% under the buy.',
     },
     {
       title: 'Which plan does the rule skip?',
@@ -21798,7 +21798,7 @@ const lessonBehindPrice: Lesson = {
       title: 'A fact is not a signal',
       chart: HALVING_2024,
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'From Lesson 29: a date everyone knows may already be in the price. The halving of 20 April 2024 (block 840,000, the reward cut from 6.25 to 3.125) was known for years. After the 19 April close at 63,775, Bitcoin fell to 58,299 by 1 May, then rose to 71,437 by 20 May. The fact was true and certain. It did not tell which way the price would go.',
+      text: 'From Lesson 29: a date everyone knows may already be in the price. The halving of April 2024 was known for years. After it, Bitcoin fell from 63,775 to 58,299, then rose to 71,437. The fact was true and certain. It did not tell which way the price would go.',
     },
     {
       title: 'What a fact can and cannot say',
@@ -22046,7 +22046,7 @@ const lessonSupplyRules: Lesson = {
       title: 'Same price, different size',
       art: 'capSizes',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Lesson 5’s “total value” has a name: [[market cap|market-cap]], the price times the coins out. [[Fully diluted value|fully-diluted-value]] uses the most that can exist instead. Zoe looks up her two coins. MintCoin: 1.00 × 5,000 million out = 5,000 million. OakCoin: 100.00 × 20 million out = 2,000 million. The cheap coin is bigger. Bitcoin: 20,128,418.75 coins (21 December count) × 46,444.30 USDT (20 December Bybit spot close) is about 934.85 billion USDT.',
+      text: 'Lesson 5’s “total value” has a name: [[market cap|market-cap]], price times coins out. [[Fully diluted value|fully-diluted-value]] uses the most that can exist. MintCoin: 1.00 × 5,000 million out = 5,000 million. OakCoin: 100.00 × 20 million out = 2,000 million. The cheap coin is bigger. Bitcoin’s market cap was about 934.85 billion USDT on 20 December.',
     },
     {
       title: 'Math: SunCoin, out and not out',
@@ -22069,7 +22069,7 @@ const lessonSupplyRules: Lesson = {
       title: 'A cap is not a promise',
       chart: BTC_CAP_2021,
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'A cap says how many coins can exist, never how much people will pay. From Lesson 15, a rising price is not value, and a rare coin still needs buyers. Bitcoin’s cap did not change between the 10 November 2021 close of 64,894 and the 18 June 2022 close of 18,965 (Lesson 1): down about 71%. After the 2024 halving it fell from 63,775 to 58,299, then rose to 71,437 (Lesson 3).',
+      text: 'A cap says how many coins can exist, never how much people will pay. Bitcoin’s cap did not change from November 2021 to June 2022. Yet the price fell about 71% (Lesson 1). From Lesson 15, a rising price is not value. A rare coin still needs buyers.',
     },
     {
       title: 'Which coin is bigger?',
@@ -22284,7 +22284,7 @@ const lessonTokenUnlocks: Lesson = {
       title: 'One real unlock',
       art: 'arbSplit',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'Arbitrum’s ARB, a governance token (Lesson 5), started with 10 billion coins. Its docs give team, contributors and advisors 26.94% and investors 17.53%, on four-year locks, the first unlock one year in. Its supply page says it starts on 16 March 2024 and expects a quarter of both groups out by 17 March. That adds 1,111.75 million to the 1,537.4 million out on 7 March: 72.3% more (our sum; the docs call theirs an estimate).',
+      text: 'Arbitrum’s ARB, a governance token (Lesson 5), started with 10 billion coins. Team, contributors, advisors and investors got four-year locks. Their first unlock started on 16 March 2024, a year in. The docs expected a quarter of those coins out by 17 March. By our sum, that would add about 72% to the coins already out.',
     },
     {
       title: 'Math: two starts, one fall',
@@ -22445,7 +22445,7 @@ const lessonRealUse: Lesson = {
       title: 'Math: six real blocks',
       art: 'sixBlocks',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Are fees big or small next to the new coins? Real Bitcoin, six blocks in a row, numbers 981,087 to 981,092, found between 16:22 and 17:18 UTC on 21 December 2026. Together they held 27,948 transactions, and users paid 0.10558 BTC in fees. Each block also pays 3.125 new coins to its miner, since the 2024 halving (Lesson 3). Let’s do the math.',
+      text: 'Are fees big or small next to the new coins? Six real Bitcoin blocks from 21 December 2026 held 27,948 transactions. Users paid 0.10558 BTC in fees. Each block also pays 3.125 new coins to its miner (Lesson 3). Let’s do the math.',
       math: {
         who: 'tock',
         steps: [
@@ -22792,7 +22792,7 @@ const lessonPublicLedger: Lesson = {
       title: 'A tilt, and its flip',
       art: 'countBarsFlow',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'RiverCoin, made up: 40 stretches of 30 days. A tilt is a small lean. First 20 stretches: the price was higher 30 days later after 6 of 10 falls in the exchange balance (60%) and 5 of 10 rises (50%). Next 20: it flipped, 4 of 10 (40%) and 6 of 10 (60%). All 40: 10 of 20 (50%) and 11 of 20 (55%). Too small to trust, not a rule.',
+      text: 'RiverCoin, made up: 40 stretches of 30 days. A tilt is a small lean. First 20 stretches: 30 days later, price was higher after 6 in 10 balance falls. After rises, 5 in 10. Next 20 flipped: 4 in 10 after falls, 6 in 10 after rises. Too small to trust, not a rule.',
     },
     {
       title: 'What did the count show?',
@@ -23043,7 +23043,7 @@ const lessonHolderCosts: Lesson = {
       title: 'We counted: MVRV under 1',
       art: 'stretchBars',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'PineCoin, made up: 500 days with MVRV under 1, in five stretches picked out afterwards, which is hindsight (Lesson 15). The price was higher 90 days later after 330 of them (66%), against 60% on all days. Two stretches did no better than all days. The first days of the four later stretches ended −4%, −24%, +40% and −3%. A tilt from five stretches, not a rule.',
+      text: 'PineCoin, made up: 500 days with MVRV under 1, in five stretches. We picked them afterwards (hindsight, Lesson 15). Price was higher 90 days later after 66% of them, against 60% of all days. Two stretches did no better than all days. The four later stretches’ first days ended from −24% to +40%. A tilt, not a rule.',
     },
     {
       title: 'What did our count find?',
@@ -23938,7 +23938,7 @@ const lessonYourNumbers: Lesson = {
       title: 'How often you must win',
       art: 'expectancyBars',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'From Lesson 22: a plan with smaller wins must win more often to break even. Zoe’s average loss is 22.75 and her average win 45.88. Break even is where wins share × 45.88 = losses share × 22.75, so the wins share is 22.75 ÷ (45.88 + 22.75) = 22.75 ÷ 68.63 ≈ 0.33, or 33 wins in 100. She won 40. That gap, 7 in 100, is where her profit came from.',
+      text: 'From Lesson 22: smaller wins mean you must win more often to break even. Zoe wins 45.88 on average and loses 22.75. Break even is 22.75 ÷ (45.88 + 22.75), about 33 wins in 100. She won 40. Those extra 7 are where her profit came from.',
     },
     {
       title: 'Read a list',
@@ -24087,7 +24087,7 @@ const lessonPatternOrLuck: Lesson = {
       title: 'How wide is luck?',
       art: 'luckBars',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: '[[Sample size|sample-size]] is how many trades you count from. If 100 fair flippers each made 20 trades, at least 95 would win 6 to 14 (30% to 70%). With 100 trades, 40 to 60; with 400, 180 to 220. It narrows as the list grows.',
+      text: '[[Sample size|sample-size]] is how many trades you count from. Picture 100 fair coin flippers. With 20 trades each, at least 95 would win 6 to 14. With 400 trades, at least 95 would win 180 to 220. The range narrows as the list grows.',
       analogy: {
         who: 'tick',
         text: 'Think of it as tasting soup: one spoonful tells little, a bowl tells more. Where it stops matching: soup is stirred, but trades change with the market.',
@@ -24116,7 +24116,7 @@ const lessonPatternOrLuck: Lesson = {
       title: 'Turn it around',
       art: 'trueRates',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'A real win rate is what you would see over endless trades. A list can only point near it. So far we knew it was 50%; with your own list you do not. Counting backwards, 9 wins in 20 (45%) fits real rates from about 23% to 68%, which a list cannot rule out at the 95% level. 90 wins in 200, also 45%, narrows it to about 38% to 52%.',
+      text: 'A real win rate is what you would see over endless trades. A list only points near it. So far we knew it was 50%. With your list, you do not. 9 wins in 20 fits real rates from about 23% to 68% (a 95% range). 90 wins in 200, the same share, narrows that to about 38% to 52%.',
     },
     {
       title: 'Read a win rate',
@@ -24139,7 +24139,7 @@ const lessonPatternOrLuck: Lesson = {
       title: 'Streaks are normal',
       art: 'lossRunBars',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'A [[losing streak|losing-streak]] is losses in a row. Flip a fair coin 100 times: five tails in a row show up somewhere about 8 times in 10 (81.0%), seven in a row about 3 times in 10 (31.8%). That holds if one trade does not change the next. At 40% wins, five in a row is 97.6%. A streak alone does not mean the plan broke. In Lesson 81’s 20 trades the longest losing streak was 2.',
+      text: 'A [[losing streak|losing-streak]] is losses in a row. Flip a fair coin 100 times. Five tails in a row show up about 8 times in 10. At 40% wins, five losses in a row come almost every time. That holds if one trade does not change the next. A streak alone does not mean the plan broke.',
     },
     {
       title: 'Which streak is a warning?',
@@ -24172,7 +24172,7 @@ const lessonPatternOrLuck: Lesson = {
       title: 'Math: the fall',
       art: 'peakAndLow',
       presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
-      text: 'Lesson 81’s 20 trades, on a made-up account of 1,000.00 that risks 25.00 (2.5%) a trade: more than Lesson 17’s often 1% to 2%, chosen for readable numbers, not a suggestion. After trade 4 it stood at 1,041.50, the highest point so far. After trade 9 it stood at 977.00, the next low. Let’s do the math.',
+      text: 'Lesson 81’s 20 trades, on a made-up account of 1,000.00. Each trade risks 25.00 (2.5%). That is more than Lesson 17’s often 1% to 2%. It keeps the numbers readable, and is not a suggestion. Early on, the high so far was 1,041.50. The next low was 977.00. Let’s do the math.',
       math: {
         who: 'tick',
         steps: [
@@ -24216,7 +24216,7 @@ const lessonPatternOrLuck: Lesson = {
       title: 'More lines, same rates',
       art: 'tagTable',
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'Say the same rates held over 120 trades: chased 30, lost 25; the other 90, lost 35. The rates are the same, 83% and 39%. Now luck alone would show a gap this big about 4 times in 100,000. The rates did not change; the list did. A gap shows a link, not the cause. Collect more lines: the next 30 trades is a start, still small. Weekly, read the lines; monthly, copy and count; then change one thing.',
+      text: 'Say the same rates held over 120 trades. Chased trades still lost 83% of the time, the others 39%. Now luck alone would show a gap this big about 4 times in 100,000. Only the list grew. A gap shows a link, not the cause. Collect 30 more lines, still a small list. Read weekly, copy and count monthly, then change one thing.',
     },
     {
       title: 'Math: many tags',
@@ -24416,7 +24416,7 @@ const lessonRuleSheet: Lesson = {
       title: 'One trade of the rule, in R',
       chart: BTC_BT_JUL25,
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'Hindsight, from Lesson 15: one trade picked after the fact. On 9 July 2025 Bitcoin closed at 111,256.30, 735.50 over 110,520.80, the highest price of the 20 days before (the 20-day high). The sheet says buy at the next open, 10 July, with a stop 4% under and a target 8% over. The target was reached during 14 July (high 123,260.20). One win says little about the next trade.',
+      text: 'Hindsight, from Lesson 15: one trade picked after the fact. On 9 July 2025 Bitcoin closed at 111,256.30. That was over 110,520.80, the highest price of the 20 days before (the 20-day high). Buy at the next open, 10 July. The stop is 4% under, the target 8% over. The target was reached during 14 July. One win says little about the next trade.',
     },
     {
       title: 'Math: the trade in R',
@@ -24456,7 +24456,7 @@ const lessonRuleSheet: Lesson = {
       title: 'Ten trades on a sheet',
       art: 'tradeTally',
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'A made-up SunCoin sheet, ten trades in a row: four wins (+2, +2, +1.5, +2) and six stops (−1 each). The wins add to +7.5R, the stops to −6.0R, a total of +1.5R. The average per trade is the total ÷ the count, as in Lesson 81: 1.5 ÷ 10 = +0.15R. Ten trades say little (Lesson 82).',
+      text: 'A made-up SunCoin sheet, ten trades in a row: four wins and six stops. The wins add to +7.5R, the stops to −6.0R, a total of +1.5R. As in Lesson 81, the average is the total ÷ the count. That is 1.5 ÷ 10 = +0.15R. Ten trades say little (Lesson 82).',
     },
     {
       title: 'Which sheet is best?',
@@ -24500,7 +24500,7 @@ const lessonRuleSheet: Lesson = {
     {
       title: 'Costs come off in R',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'On spot here a trade pays 0.1% on the buy and 0.1% on the sell: about 0.2%. The stop distance is 1R, so a fee of 0.2 out of the 4 that make 1R is 0.2 ÷ 4 = 0.05R a trade. On the Bitcoin trade, +2.00R becomes +1.95R and −1.00R becomes −1.05R. A real fill can be worse still (slippage). A system that earns less than its costs loses.',
+      text: 'On spot here, a trade pays 0.1% on the buy and 0.1% on the sell. That is about 0.2%. The stop is 4% away, and that is 1R. So fees take 0.2 ÷ 4 = 0.05R a trade. A real fill can be worse still (slippage). A system that earns less than its costs loses.',
     },
     {
       title: 'Pick the lines a sheet can count',
@@ -24633,7 +24633,7 @@ const lessonBacktest: Lesson = {
       title: 'Two trades, one rule',
       chart: BTC_BT_TWO,
       presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
-      text: 'Mia trusts the rule from Lesson 83. She shows Zoe the buy of 10 July 2025 at 111,256.30: target reached during 14 July, +2.00R. Zoe shows her the same rule on 17 September: bought at 116,792.50, stopped on 22 September, −1.00R. Both are real, picked after the fact (hindsight, Lesson 15). What would Zoe want to know before she trusts the rule?',
+      text: 'Mia trusts the rule from Lesson 83. She shows Zoe a buy on 10 July 2025. It reached the target: +2.00R. Zoe shows a buy by the same rule on 17 September. It hit the stop: −1.00R. Both are real, picked after the fact (hindsight, Lesson 15). What would Zoe want to know before she trusts the rule?',
     },
     {
       title: 'What you will learn',
@@ -24730,13 +24730,13 @@ const lessonBacktest: Lesson = {
       title: 'The run, Bitcoin',
       art: 'btTally',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'Bitcoin, 5 July 2021 to 20 December 2026: 63 trades. Wins 27 (42.9%), average win +1.57R, average loss −0.96R. Total +7.80R, so +0.12R a trade (7.80 ÷ 63, as in Lesson 81), or +0.07R after fees. Profit factor 1.23 (Lesson 83), 1.13 after fees. Our recipe is an example to count, not a signal.',
+      text: 'Bitcoin, 5 July 2021 to 20 December 2026: 63 trades, and 42.9% were wins. Before fees the total was +7.80R, or +0.12R a trade. After fees it was +0.07R a trade. Our recipe is an example to count, not a signal.',
     },
     {
       title: 'Three coins, three answers',
       art: 'coinTally',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'Solana: 63 trades, +0.22R a trade (+0.17R after fees). Chainlink: 69 trades, −0.17R (−0.22R after). All 195 trades together: +0.05R, and about 0.00R after fees (−0.0007R). One coin is one test; together, after costs, the rule roughly broke even. Three coins over five and a half years: a worked test, not a signal.',
+      text: 'Solana made money: +0.22R a trade before fees. Chainlink lost: −0.17R a trade over 69 trades. All 195 trades together made +0.05R a trade. After fees that was about 0.00R: roughly break even. One coin is one test. Three coins over five and a half years: a worked test, not a signal.',
     },
     {
       title: 'Match a result to its reading',
@@ -24763,13 +24763,13 @@ const lessonBacktest: Lesson = {
       title: 'How far a result swings',
       art: 'windowRange',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Bitcoin’s win rate, 42.9% on 63 trades, cannot rule out a true rate anywhere from about 30% to 56% (a 95% range worked from exact counts, as in Lesson 82). Now slide a window of 25 trades along the log: 39 windows that overlap. The average ran from −0.05R to +0.44R before fees, the win rate from 36% to 52%. Read in one short window, the same rule looks flat or a clear winner.',
+      text: 'Bitcoin won 42.9% of 63 trades. The true rate could be about 30% to 56% (a 95% range, Lesson 82). Now take any 25 trades in a row from the log. Their average ran from −0.05R to +0.44R before fees. In one short stretch, the same rule can look flat or a clear winner.',
     },
     {
       title: 'A fall in the log',
       art: 'logCurve',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'Add each trade’s R in order. The total stood at +3.00R after trade 3 (9 August 2021) and fell to −3.36R after trade 17 (16 December 2022): the log’s biggest drawdown: 6.36R, over 14 trades and 16 months. The log still ended at +7.80R. Chainlink lost 12 in a row; at its win rate that happens in about 31 of 100 logs of 69 trades, if one trade does not change the next. Its trouble was its average.',
+      text: 'Add each trade’s R in order. The total fell from +3.00R to −3.36R by trade 17. That 6.36R fall was the log’s biggest drawdown. The log still ended at +7.80R. Chainlink lost 12 in a row. At its win rate, about 3 logs in 10 have such a run. That assumes one trade does not change the next. Its trouble was its average.',
     },
     {
       title: 'What does this log show?',
@@ -24891,7 +24891,7 @@ const lessonHoldUp: Lesson = {
       title: 'The best of two hundred',
       art: 'bestOfMany',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'Picture 200 made-up systems with no edge (Lesson 81). Each wins 40% of the time: a win is +1.5R, a loss is −1R (R, from Lesson 81). So the true average is 0.00R. Test each on 30 trades and keep the best. It looked like +0.62R a trade, with about 19 wins. We did that 1,000 times. On its next 30 trades, the best one averaged +0.00R.',
+      text: 'Picture 200 made-up systems with no edge (Lesson 81). Each wins 40% of the time: +1.5R a win, −1R a loss. So the true average is 0.00R. Test each on 30 trades and keep the best. We did that 1,000 times. The best looked like +0.62R a trade. On its next 30 trades, it averaged +0.00R.',
     },
     {
       title: 'What you will learn',
@@ -24939,7 +24939,7 @@ const lessonHoldUp: Lesson = {
       title: 'One change at a time',
       art: 'stopSweep',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'We moved only the stop: 20-day high, a target twice the stop (it moves along), 10 days held, three coins, 0.1% fee each way. Stop 2%: −0.17R (237 trades). 3%: −0.08R. 4%: 0.00R. 5%: +0.10R. 6%: +0.19R. 8%: +0.09R (159 trades). Each row is one try, so the best row is already flattered. Change one setting at a time (as in Lesson 82’s one change): with two, you cannot tell which one did it.',
+      text: 'We tried six stops on three coins, with the target twice the stop. After fees, a 4% stop averaged 0.00R a trade. The best, 6%, averaged +0.19R. The best of six tries is already flattered. Change one setting at a time (Lesson 82). With two, you cannot tell which did it. Our own test, not a rule.',
     },
     {
       title: 'Math: how many tries',
@@ -24959,7 +24959,7 @@ const lessonHoldUp: Lesson = {
       title: 'Keep a stretch aside',
       art: 'splitHistory',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'Choose on one stretch, then look once at a stretch you kept aside: [[out of sample|out-of-sample]]. We chose on 5 July 2021 to 31 December 2023 and kept 1 January 2024 to 20 December 2026. After fees, the best ten of 504 settings averaged +0.24R on the first stretch, then +0.14R on the kept-aside one. The very best (60 days, 6% stop, 3 to 1, 20 days held): +0.25R, then +0.07R, 127th of 504 there. Hindsight, Lesson 15.',
+      text: 'Choose on one stretch, then look once at a stretch you kept aside: [[out of sample|out-of-sample]]. We chose on July 2021 to 2023 and kept 2024 to 2026. After fees, the best ten of 504 settings fell from +0.24R to +0.14R a trade. The very best fell from +0.25R to +0.07R. Hindsight, Lesson 15.',
     },
     {
       title: 'Read the shrink',
@@ -25014,13 +25014,13 @@ const lessonHoldUp: Lesson = {
       title: 'Same rule, different years',
       art: 'yearBars',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'Same rule, three coins, after fees, by the year each trade began. 2021 (from July): −0.41R over 14 trades. 2022: −0.43R (27). 2023: +0.26R (49). 2024: +0.21R (48). 2025: −0.17R (28). 2026, to 20 December: −0.03R (29). A rule that waits for strength may have good and bad seasons, with no calendar to say when (Lesson 42). A year of 14 trades is too few to judge. Hindsight, Lesson 15.',
+      text: 'We split the same rule’s results by year: three coins, after fees. 2022 averaged −0.43R a trade, and 2023 +0.26R. A rule that waits for strength may have good and bad seasons. No calendar says when (Lesson 42). 2021 had only 14 trades, too few to judge. Hindsight, Lesson 15. Our own test, not a rule.',
     },
     {
       title: 'The worst falls',
       art: 'fallBars',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'We took each coin’s three worst separate five-day falls, close to close. Bitcoin’s worst: −28.2% to 16 June 2022. Solana’s: −58.6% to 9 November 2022. Chainlink’s: −35.7% to 12 May 2022. Of the nine, six had no trade open, one a trade already closed by its time exit (+0.64R, before fees) before the drop, and two a stop (−1R at the stop price). A daily candle hides the real fill, which can be worse (Lesson 21). No cause named.',
+      text: 'We took each coin’s three worst separate five-day falls. The biggest was Solana’s, about 59% in 2022. Of the nine falls, six had no trade open. In one, the time exit had closed the trade before the drop. Two hit a stop, −1R at the stop price. A daily candle hides the real fill, which can be worse (Lesson 21). No cause named.',
     },
     {
       title: 'Match: a worry to a question',
@@ -25053,7 +25053,7 @@ const lessonHoldUp: Lesson = {
       title: 'Size decides',
       art: 'ruinBars',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'A made-up system: 45% wins of +1.5R, losses of −1R, an average of +0.125R a trade. Each trade risks a share of the account. Over 200 trades, how often does the account ever fall to half (we count that as ruin)? In this made-up system, at 1% a trade: about 0%. 2%: about 0.2%. 5%: about 14%. 10%: about 50%. That chance is [[risk of ruin|risk-of-ruin]]. Same edge: the size decides (Lesson 17).',
+      text: 'A made-up system wins 45% of the time: +1.5R a win, −1R a loss. Over 200 trades, how often does the account fall to half? We call that ruin. At 1% risk a trade, about 0%. At 5%, about 14%. At 10%, about 50%. That chance is [[risk of ruin|risk-of-ruin]]. Same edge: the size decides (Lesson 17).',
     },
     {
       title: 'Math: losses to half',
@@ -25201,7 +25201,7 @@ const lessonForwardTest: Lesson = {
     {
       title: 'Freeze it for a batch',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'Freeze the sheet for a batch of 25 trades: enough to read, few enough to finish. Change a rule at trade 12 and you have two half-size tests. Lesson 84’s real 25-trade windows on Bitcoin ran from −0.05R to +0.44R before fees, −0.10R to +0.39R after. Zoe’s eight: a rule that wins 42.9 in 100 shows one win or none in eight about 8 times in 100 (7.9%). Rare, not impossible. A batch is a first look, not proof.',
+      text: 'Freeze the sheet for a batch of 25 trades. Change a rule at trade 12 and you have two half-size tests. On Bitcoin, Lesson 84’s 25-trade stretches ran −0.05R to +0.44R before fees, −0.10R to +0.39R after. With 42.9% wins, Zoe’s eight trades hold one win or none about 8 times in 100. Rare, not impossible. A batch is a first look, not proof.',
     },
     {
       title: 'What the app keeps for you',
@@ -25213,7 +25213,7 @@ const lessonForwardTest: Lesson = {
       title: 'Reading a batch',
       art: 'batchBars',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'Zoe’s 25 made-up trades, rounded, fees in: nine wins (six of +2.0R, three of +1.5R) and 16 losses of −1.0R. The backtest said +0.07R a trade. Nine wins in 25 is 36%. Deal 25 trades at random from Lesson 84’s Bitcoin log, again and again (a model, not a forecast): about 43 deals in 100 give +0.02R or less. Let’s do the math.',
+      text: 'Zoe’s 25 made-up trades, rounded, fees in. Six wins of +2.0R, three of +1.5R, 16 losses of −1.0R. The backtest said +0.07R a trade. Deal 25 trades at random from Lesson 84’s Bitcoin log, again and again. About 43 deals in 100 give +0.02R or less (a model, not a forecast). Let’s do the math.',
       math: {
         who: 'tick',
         steps: [
@@ -26552,7 +26552,7 @@ const lessonReadyCheck: Lesson = {
       title: 'Time is not the test',
       chart: BTC_SIX_MONTHS_2026,
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'You may hear that some number of weeks of practice is enough. We know of no study or rule that sets one. What counts is what the weeks held. Bitcoin, from 5 Jul to 18 Aug: an average daily range of 2.25% (Lessons 19 and 24), and a move of +1.7%. From 20 Nov to 20 Dec: 6.56% a day, and −21.2%. One coin, measured by us. A log from the quiet stretch never met the fast one.',
+      text: 'You may hear that some number of weeks of practice is enough. We know of no study or rule that sets one. What counts is what the weeks held. Bitcoin’s daily range averaged 2.25% from 5 July to 18 August. From 20 November to 20 December: 6.56%. One coin, measured by us. A log from the quiet stretch never met the fast one.',
     },
     {
       title: 'What does a quiet log show?',
@@ -26602,7 +26602,7 @@ const lessonReadyCheck: Lesson = {
       title: 'Math: under half wins, still pays',
       art: 'winLossBlocks',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'Ana’s 24 closed trades, made up, after fees. She won 9, adding to 288.00: an average win of 32.00. She lost 15, adding to 150.00: an average loss of 10.00. Her net is 288.00 − 150.00 = 138.00. It is Lesson 81’s sum on a new list. Let’s do the math.',
+      text: 'Ana closed 24 trades, made up, after fees. Her 9 wins averaged 32.00. Her 15 losses averaged 10.00. Her net is 138.00. This is Lesson 81’s sum on a new list. Let’s do the math.',
       math: {
         who: 'tock',
         steps: [
@@ -27355,7 +27355,7 @@ const lessonPlanPage: Lesson = {
       title: 'Lines 6 and 7: size, limits and standing aside',
       art: 'sizeFromRisk',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'Line 6: size from the loss you accept (Lesson 17), a ceiling for all open trades (Lesson 23), a day and a week limit (Lesson 25). Line 7: one “no” means wait (Lesson 28); no clean stack, meaning no agreeing clues of different kinds, no trade (Lesson 70). The numbers are yours: 1%, 5%, 2% and a week limit such as 4% are examples, not advice. The app will not stop you; the brake is your rule.',
+      text: 'Line 6: size from the loss you accept (Lesson 17). Set a ceiling for open trades (Lesson 23), and day and week limits (Lesson 25). Line 7: one “no” means wait (Lesson 28). No clean stack of different clues, no trade (Lesson 70). Numbers like 1% or 5% are examples, not advice. The app will not stop you; the brake is your rule.',
     },
     {
       title: 'Math: fill the size line',
@@ -27527,7 +27527,7 @@ const lessonBadDay: Lesson = {
       title: 'The stop day',
       chart: BTC_STOP_DAY_2026,
       presenter: { who: 'tick', mood: 'frank', pose: 'stand' },
-      text: 'Zoe, made up, bought Bitcoin at about the close of 22 November 2026, 61,273.70. It was the first close above the high of the long-wick day of 21 November (Lesson 30), the sign Lesson 34 waits for. She wrote her stop at 55,000.00, just under that day’s low of 55,120.00. It is the evening of 2 December, and the chart ends here: the last close is 58,934.20. What does Zoe do if her stop fires tomorrow? Hold that question.',
+      text: 'Zoe, made up, bought Bitcoin at 61,273.70, about the close of 22 November 2026. That was the first close above the long-wick day’s high, 21 November (Lessons 30 and 34). Her stop is at 55,000.00, just under that day’s low. It is the evening of 2 December, and the chart ends here. What does Zoe do if her stop fires tomorrow? Hold that question.',
     },
     {
       title: 'What you will learn',
@@ -27866,13 +27866,13 @@ const lessonFirstRun: Lesson = {
       title: 'The same rule, four batches of 25',
       art: 'fourRuns',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'The same rule on the same three coins, cut into four batches of 25. Batch 1 hit its target 9 times and its stop 14 times; batch 4, 9 and 7. The rule never changed: buy at the first close above the last 20 days’ high within 3 days, stop 4% under, target 8% over, 10 days. Our recipe, before fees, not a rule to copy. The first 100 of Lesson 61’s 124 breaks (Lesson 84 counted 195 trades).',
+      text: 'We cut one rule’s trades on three coins into four batches of 25. Batch 1 hit its target 9 times and its stop 14 times. Batch 4 hit them 9 and 7 times. The rule never changed. Our own test, before fees, not a rule to copy.',
     },
     {
       title: 'What 25 can and cannot show',
       art: 'lossRun',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
-      text: 'Lesson 82: long losing streaks are normal over 100 trades. In 25 trades where one trade does not change the next, five or more losses in a row somewhere happen about 31.2% of the time at a 50% win rate: 1 batch in 3. At 60% wins it is 12.8%, at 40% 56.9%. So five stops do not say the page is broken, and a good batch does not say it works: both need more trades. A simple model.',
+      text: 'Losing streaks are normal (Lesson 82). Say you win half your trades, and one does not change the next. About 3 in 10 batches of 25 have five losses in a row. With 4 wins in 10, more than half do. So five stops do not prove the page broken. A good batch does not prove it works. Both need more trades. A simple model.',
     },
     {
       title: 'After five stops',

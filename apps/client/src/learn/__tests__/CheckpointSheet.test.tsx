@@ -16,7 +16,7 @@ import { useTourStore } from '@/guide/tourStore';
 import { guideSelector } from '@/lib/guideAnchors';
 import { CheckpointSheet } from '@/learn/CheckpointSheet';
 import { getCheckpoint } from '@/learn/checkpoints';
-import { LESSONS } from '@/guide/lessons';
+import { ART_LABELS, LESSONS } from '@/guide/lessons';
 import { usePathStore } from '@/learn/pathStore';
 
 const checkpoint = getCheckpoint('checkpoint-ch1');
@@ -1147,9 +1147,14 @@ describe('chapter 16’s checkpoint (owner 2026-12-22)', () => {
     // The lessons say the same counts, and name the lesson ids the questions point to
     const text = (id: string) =>
       JSON.stringify(LESSONS.find((l) => l.id === id)).replace(/\\u2019|\u2019/g, '’');
-    expect(text('lesson-momentum-rsi')).toMatch(/68% of the time \(110 of 162\)/);
+    expect(text('lesson-momentum-rsi')).toMatch(
+      /162 Bitcoin days with RSI over 70\. Ten days later, the close was higher about 7 in 10 times/
+    );
+    expect(Math.round((110 / 162) * 10)).toBe(7);
     expect(text('lesson-momentum-rsi')).toMatch(/27 days in a row/);
-    expect(text('lesson-macd')).toMatch(/36 times in 69 \(52%\).*38 of 69 \(55%\)/);
+    expect(text('lesson-macd')).toMatch(
+      /close was higher 52% of the time\. After a cross down: 55%/
+    );
     expect(text('lesson-speed-together')).toMatch(/RSI 45, MACD over its signal/);
     for (const k of q) expect(LESSONS.some((l) => l.id === k.taughtIn.id)).toBe(true);
   });
@@ -1236,7 +1241,10 @@ describe('chapter 17’s checkpoint (owner 2026-12-22)', () => {
       JSON.stringify(LESSONS.find((l) => l.id === id)).replace(/\\u2019|\u2019/g, '’');
     expect(text('lesson-bollinger-bands')).toMatch(/\(44\.7%\)/);
     expect(text('lesson-bollinger-bands')).toMatch(/SMA at Length 20 is the middle line/);
-    expect(text('lesson-squeeze')).toMatch(/35 \(74\.5%\).*341 of 424 \(80\.4%\)/);
+    expect(text('lesson-squeeze')).toMatch(
+      /47 band squeezes on three coins\. In 35,.*very calm stretch did even better: about 8 in 10/
+    );
+    expect(Math.round((341 / 424) * 10)).toBe(8);
     expect(text('lesson-squeeze')).toMatch(/26 went above first and 19 below/);
     expect(text('lesson-squeeze')).toMatch(/125 days/);
     expect(text('lesson-atr')).toMatch(/biggest of three distances/);
@@ -1323,7 +1331,7 @@ describe('chapter 18’s checkpoint (owner 2026-12-22)', () => {
       /167 pushes.*\+1\.5%.*\+1\.4%.*43 of 167.*50 of the 124/
     );
     expect(text('lesson-entry-traps')).toMatch(
-      /184 days.*81 \(44\.0%\).*48\.4%.*47\.4% and 44\.9%/
+      /184 days that jumped 8%.*about 44 times in 100\. After any day, about 48\. Jumps of 5% or 10% did no better/
     );
     expect(text('lesson-style-to-order')).toMatch(
       /Spot has a Market tab and a Limit tab, and no Stop tab/
@@ -1407,7 +1415,7 @@ describe('chapter 19’s checkpoint (owner 2026-12-22)', () => {
     expect(text('lesson-stop-room')).toMatch(/74%, 61%, 44%, 26%|two ranges under 26 times in 100/);
     expect(text('lesson-exit-plan')).toMatch(/\+1\.7%.*33\.5%/);
     expect(text('lesson-trailing-stop')).toMatch(/54% to 97%.*\+0\.4% and \+1\.1%/);
-    expect(text('lesson-trailing-stop')).toMatch(/Lesson 26’s break-even/);
+    expect(text('lesson-trailing-stop')).toMatch(/the fees are still lost \(Lesson 26\)/);
     expect(text('lesson-trailing-stop')).toMatch(
       /place new exits with TP\/SL \(take profit and stop loss\) in your Assets list/
     );
@@ -1495,8 +1503,11 @@ describe('chapter 20’s checkpoint (owner 2026-12-22)', () => {
     const text = (id: string) =>
       JSON.stringify(LESSONS.find((l) => l.id === id)).replace(/\\u2019|\u2019/g, '’');
     expect(text('lesson-divergence-places')).toMatch(/12 of 28 closed lower.*17 of 24.*12 of 20/);
-    expect(text('lesson-confluence')).toMatch(/83 of 184 \(45\.1%\), on 3\.4% of days/);
-    expect(text('lesson-confluence')).toMatch(/Any day: 48\.5% higher/);
+    expect(text('lesson-confluence')).toMatch(
+      /With three or more, slightly fewer did\. Such days were rare: 3\.4%/
+    );
+    // The exact counts the why quotes are on the card's picture
+    expect(ART_LABELS.countBarsStack).toMatch(/83 of 184.*any day, 48\.5%/);
     expect(text('lesson-read-setup')).toMatch(/the bigger clock, the place, a shape/);
     expect(text('lesson-read-setup')).toMatch(/under 1\.00/);
     for (const k of q) expect(LESSONS.some((l) => l.id === k.taughtIn.id)).toBe(true);
@@ -1584,7 +1595,7 @@ describe('chapter 21’s checkpoint (owner 2026-12-22)', () => {
     const text = (id: string) =>
       JSON.stringify(LESSONS.find((l) => l.id === id)).replace(/\\u2019|\u2019/g, '’');
     expect(text('lesson-behind-the-price')).toMatch(/63,775.*58,299.*71,437/);
-    expect(text('lesson-behind-the-price')).toMatch(/6\.25 to 3\.125/);
+    expect(text('lesson-behind-the-price')).toMatch(/6\.25 coins, not 3\.125/);
     expect(text('lesson-supply-rules')).toMatch(/64,894.*18,965.*about 71%/);
     expect(text('lesson-token-unlocks')).toMatch(/equal monthly pieces/);
     expect(text('lesson-real-use')).toMatch(/reason to look closer/);
@@ -1802,7 +1813,9 @@ describe('chapter 23’s checkpoint (owner 2026-12-22)', () => {
       /divided by the loss you planned|units of the loss you planned/
     );
     expect(text('lesson-your-numbers')).toMatch(/share of wins times the average win/);
-    expect(text('lesson-pattern-or-luck')).toMatch(/with 400, 180 to 220/);
+    expect(text('lesson-pattern-or-luck')).toMatch(
+      /With 400 trades, at least 95 would win 180 to 220/
+    );
     expect(text('lesson-pattern-or-luck')).toMatch(/fall from the highest account value/);
     // Made up people, from the built cast only
     expect(JSON.stringify(q)).not.toMatch(/Ivo|Kai|Tomas|Eva/);
@@ -2218,7 +2231,10 @@ describe('chapter 27’s checkpoint, the final challenge (owner 2026-12-23)', ()
     expect(text('lesson-bad-day')).toMatch(/one line at a time, at a review/);
     expect(text('lesson-first-run')).toMatch(/five boxes of Lesson 80’s plan check/);
     expect(text('lesson-first-run')).toMatch(/A profit never ticks a box/);
-    expect(text('lesson-first-run')).toMatch(/31\.2% of the time at a 50% win rate/);
+    expect(text('lesson-first-run')).toMatch(
+      /About 3 in 10 batches of 25 have five losses in a row/
+    );
+    expect(text('lesson-first-run')).toMatch(/about 31 of 100 batches of 25 at a 50% win rate/);
     expect(text('lesson-first-run')).toMatch(
       /paper results do not carry over one to one \(Lesson 81\)/
     );
