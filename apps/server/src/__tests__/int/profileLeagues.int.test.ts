@@ -111,6 +111,13 @@ describe('profile and leagues (Postgres)', () => {
     expect(row?.xp).toBe(15);
   });
 
+  it('keeps the clock cap across midnight UTC', async () => {
+    const userId = await verified();
+    await recordTime(prisma, userId, 60, new Date('2026-12-23T23:59:59Z'));
+    const after = await recordTime(prisma, userId, 60, new Date('2026-12-24T00:00:04Z'));
+    expect(after).toEqual({ todaySeconds: 5, totalSeconds: 65 });
+  });
+
   it('never credits more than the clock, and goes with the account', async () => {
     const userId = await verified();
     await recordTime(prisma, userId, 60, WEEK_1);
