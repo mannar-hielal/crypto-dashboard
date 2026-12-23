@@ -214,7 +214,7 @@ export function ProfilePage() {
                   <h2 id="profile-you" className={styles.name}>
                     {username}
                   </h2>
-                  <p className={styles.muted}>Others see only your initials.</p>
+                  <p className={styles.muted}>Others see your initials, picture and XP.</p>
                   <button
                     type="button"
                     className={styles.secondary}
