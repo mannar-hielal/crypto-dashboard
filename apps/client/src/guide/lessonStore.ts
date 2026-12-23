@@ -11,6 +11,7 @@
 
 import type { TourId } from './tours';
 import { create } from 'zustand';
+import { useRewardStore } from '@/learn/rewardStore';
 import { getLesson, lessonScreens, type LessonId, screenQuestion, screenTour } from './lessons';
 
 /** The journal line on the last screen: typed, on its way, or in the journal */
@@ -226,6 +227,7 @@ export const useLessonStore = create<LessonState>()((set, get) => ({
       return;
     }
     const run = freshRun(id, screen);
+    useRewardStore.getState().clear(id);
     set({
       ...run,
       reached: raised(s.reached, id, run.screen),

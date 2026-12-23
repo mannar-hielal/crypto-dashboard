@@ -5,6 +5,8 @@ import { create } from 'zustand';
 interface RewardState {
   xp: Partial<Record<string, number>>;
   paid: (itemId: string, amount: number | undefined) => void;
+  /** A new run of the item: what an earlier one paid is no longer news */
+  clear: (itemId: string) => void;
   reset: () => void;
 }
 
@@ -15,5 +17,6 @@ export const useRewardStore = create<RewardState>()((set) => ({
       set((s) => ({ xp: { ...s.xp, [itemId]: amount } }));
     }
   },
+  clear: (itemId) => set((s) => ({ xp: { ...s.xp, [itemId]: undefined } })),
   reset: () => set({ xp: {} }),
 }));
