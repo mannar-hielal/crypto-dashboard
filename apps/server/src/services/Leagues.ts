@@ -146,11 +146,19 @@ async function enrolEveryone(tx: Tx, weekStart: Date): Promise<void> {
 
 /** XP paid while the enrolment ran found no ladder row to add to: set those rows right */
 async function catchUp(prisma: Prisma, weekStart: Date): Promise<void> {
-  const earners = await prisma.xpEvent.groupBy({
+  const earned = await prisma.xpEvent.groupBy({
     by: ['userId'],
     where: { createdAt: { gte: weekStart }, amount: { gt: 0 } },
+    _sum: { amount: true },
   });
-  for (const { userId } of earners) {
+  const rows = await prisma.leagueMember.findMany({
+    where: { weekStart, userId: { in: earned.map((e) => e.userId) } },
+    select: { userId: true, xp: true },
+  });
+  // Only rows that are short get a lock: every machine runs this once after each start
+  const held = new Map(rows.map((r) => [r.userId, r.xp]));
+  const short = earned.filter((e) => (held.get(e.userId) ?? Infinity) < (e._sum.amount ?? 0));
+  for (const { userId } of short) {
     await prisma.$transaction(async (tx) => {
       // 🔐 An award can't slip between the sum and the write
       await lockUser(tx, userId);
