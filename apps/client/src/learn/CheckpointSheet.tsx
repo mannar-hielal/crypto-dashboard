@@ -2,8 +2,8 @@
  * A chapter's checkpoint (learning map, owner's visual Q&A 2026-10-24), in the lesson sheet's frame
  * and with its question view: ten mixed questions, each explained once answered, then the result.
  * A pass opens the rest of the path; a miss names where the idea was taught, with a way back
- * there, and the checkpoint can be taken again at once. No lives, timers or prizes. Closing it goes
- * back to the map.
+ * there, and the checkpoint can be taken again at once. No lives or timers. A first pass shows the
+ * XP paid and the chapter's new badge (docs/PROFILE_AND_LEAGUES.md). Closing it goes back to the map.
  */
 
 import { useTourWide } from '@/guide/useTourWide';
@@ -27,6 +27,9 @@ import {
 } from './checkpoints';
 import { usePathStore } from './pathStore';
 import { ReportBugButton } from '@/components/report/ReportBugButton';
+import { ChapterBadge } from '@/components/profile/ChapterBadge';
+import { chapterOf } from '@/lib/profileLogic';
+import { useRewardStore } from './rewardStore';
 
 /**
  * Where a Review goes: the place it was taught, unless that's a tour locked behind another (Sell
@@ -96,6 +99,8 @@ export function CheckpointSheet() {
   // Subscribed: a Buy finish landing while the result is open moves a Review to Sell
   const toursDone = useTourStore((st) => st.completed);
   const dialogRef = useRef<HTMLDivElement>(null);
+  const justEarned = usePathStore((s) => s.justEarned);
+  const xp = useRewardStore((s) => (checkpointId ? s.xp[checkpointId] : undefined));
 
   // Esc closes, back to the map
   useEffect(() => {
@@ -213,6 +218,17 @@ export function CheckpointSheet() {
               <p className={styles.rule}>
                 {score} of {total} right
               </p>
+              {passed && justEarned === checkpointId && chapterOf(checkpointId) !== null && (
+                <div className={styles.newBadge} {...guide('checkpoint.badge')}>
+                  <ChapterBadge chapter={chapterOf(checkpointId) ?? 0} earned size={104} />
+                  <p className={styles.text}>New badge</p>
+                </div>
+              )}
+              {passed && xp !== undefined && (
+                <p className={styles.xp} role="status" {...guide('checkpoint.xp')}>
+                  +{xp} XP
+                </p>
+              )}
               <p className={styles.text}>
                 {passed
                   ? `You know this chapter. Everything in it stays open to revisit${

@@ -20,8 +20,20 @@ export type UserModel = runtime.Types.Result.DefaultSelection<Prisma.$UserPayloa
 
 export type AggregateUser = {
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
+}
+
+export type UserAvgAggregateOutputType = {
+  dailyGoalMinutes: number | null
+  reminderHour: number | null
+}
+
+export type UserSumAggregateOutputType = {
+  dailyGoalMinutes: number | null
+  reminderHour: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -38,6 +50,12 @@ export type UserMinAggregateOutputType = {
   fillEmailOptInAt: Date | null
   deletionRequestedAt: Date | null
   deletionWarningSentAt: Date | null
+  avatarId: string | null
+  dailyGoalMinutes: number | null
+  ladderHidden: boolean | null
+  reminderHour: number | null
+  timeZone: string | null
+  lastReminderOn: string | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -54,6 +72,12 @@ export type UserMaxAggregateOutputType = {
   fillEmailOptInAt: Date | null
   deletionRequestedAt: Date | null
   deletionWarningSentAt: Date | null
+  avatarId: string | null
+  dailyGoalMinutes: number | null
+  ladderHidden: boolean | null
+  reminderHour: number | null
+  timeZone: string | null
+  lastReminderOn: string | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -70,9 +94,25 @@ export type UserCountAggregateOutputType = {
   fillEmailOptInAt: number
   deletionRequestedAt: number
   deletionWarningSentAt: number
+  avatarId: number
+  dailyGoalMinutes: number
+  ladderHidden: number
+  reminderHour: number
+  timeZone: number
+  lastReminderOn: number
   _all: number
 }
 
+
+export type UserAvgAggregateInputType = {
+  dailyGoalMinutes?: true
+  reminderHour?: true
+}
+
+export type UserSumAggregateInputType = {
+  dailyGoalMinutes?: true
+  reminderHour?: true
+}
 
 export type UserMinAggregateInputType = {
   id?: true
@@ -88,6 +128,12 @@ export type UserMinAggregateInputType = {
   fillEmailOptInAt?: true
   deletionRequestedAt?: true
   deletionWarningSentAt?: true
+  avatarId?: true
+  dailyGoalMinutes?: true
+  ladderHidden?: true
+  reminderHour?: true
+  timeZone?: true
+  lastReminderOn?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -104,6 +150,12 @@ export type UserMaxAggregateInputType = {
   fillEmailOptInAt?: true
   deletionRequestedAt?: true
   deletionWarningSentAt?: true
+  avatarId?: true
+  dailyGoalMinutes?: true
+  ladderHidden?: true
+  reminderHour?: true
+  timeZone?: true
+  lastReminderOn?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -120,6 +172,12 @@ export type UserCountAggregateInputType = {
   fillEmailOptInAt?: true
   deletionRequestedAt?: true
   deletionWarningSentAt?: true
+  avatarId?: true
+  dailyGoalMinutes?: true
+  ladderHidden?: true
+  reminderHour?: true
+  timeZone?: true
+  lastReminderOn?: true
   _all?: true
 }
 
@@ -161,6 +219,18 @@ export type UserAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: UserAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: UserSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: UserMinAggregateInputType
@@ -191,6 +261,8 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: UserCountAggregateInputType | true
+  _avg?: UserAvgAggregateInputType
+  _sum?: UserSumAggregateInputType
   _min?: UserMinAggregateInputType
   _max?: UserMaxAggregateInputType
 }
@@ -209,7 +281,15 @@ export type UserGroupByOutputType = {
   fillEmailOptInAt: Date | null
   deletionRequestedAt: Date | null
   deletionWarningSentAt: Date | null
+  avatarId: string | null
+  dailyGoalMinutes: number
+  ladderHidden: boolean
+  reminderHour: number | null
+  timeZone: string | null
+  lastReminderOn: string | null
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
@@ -246,6 +326,12 @@ export type UserWhereInput = {
   fillEmailOptInAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   deletionRequestedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   deletionWarningSentAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  avatarId?: Prisma.StringNullableFilter<"User"> | string | null
+  dailyGoalMinutes?: Prisma.IntFilter<"User"> | number
+  ladderHidden?: Prisma.BoolFilter<"User"> | boolean
+  reminderHour?: Prisma.IntNullableFilter<"User"> | number | null
+  timeZone?: Prisma.StringNullableFilter<"User"> | string | null
+  lastReminderOn?: Prisma.StringNullableFilter<"User"> | string | null
   account?: Prisma.XOR<Prisma.AccountNullableScalarRelationFilter, Prisma.AccountWhereInput> | null
   trades?: Prisma.TradeListRelationFilter
   orders?: Prisma.OrderListRelationFilter
@@ -259,6 +345,9 @@ export type UserWhereInput = {
   activityDays?: Prisma.UserActivityListRelationFilter
   learningProgress?: Prisma.LearningProgressListRelationFilter
   learningEvents?: Prisma.LearningEventListRelationFilter
+  learningTime?: Prisma.LearningTimeListRelationFilter
+  xpEvents?: Prisma.XpEventListRelationFilter
+  leagueMembers?: Prisma.LeagueMemberListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -275,6 +364,12 @@ export type UserOrderByWithRelationInput = {
   fillEmailOptInAt?: Prisma.SortOrderInput | Prisma.SortOrder
   deletionRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   deletionWarningSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  avatarId?: Prisma.SortOrderInput | Prisma.SortOrder
+  dailyGoalMinutes?: Prisma.SortOrder
+  ladderHidden?: Prisma.SortOrder
+  reminderHour?: Prisma.SortOrderInput | Prisma.SortOrder
+  timeZone?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastReminderOn?: Prisma.SortOrderInput | Prisma.SortOrder
   account?: Prisma.AccountOrderByWithRelationInput
   trades?: Prisma.TradeOrderByRelationAggregateInput
   orders?: Prisma.OrderOrderByRelationAggregateInput
@@ -288,6 +383,9 @@ export type UserOrderByWithRelationInput = {
   activityDays?: Prisma.UserActivityOrderByRelationAggregateInput
   learningProgress?: Prisma.LearningProgressOrderByRelationAggregateInput
   learningEvents?: Prisma.LearningEventOrderByRelationAggregateInput
+  learningTime?: Prisma.LearningTimeOrderByRelationAggregateInput
+  xpEvents?: Prisma.XpEventOrderByRelationAggregateInput
+  leagueMembers?: Prisma.LeagueMemberOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -307,6 +405,12 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   fillEmailOptInAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   deletionRequestedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   deletionWarningSentAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  avatarId?: Prisma.StringNullableFilter<"User"> | string | null
+  dailyGoalMinutes?: Prisma.IntFilter<"User"> | number
+  ladderHidden?: Prisma.BoolFilter<"User"> | boolean
+  reminderHour?: Prisma.IntNullableFilter<"User"> | number | null
+  timeZone?: Prisma.StringNullableFilter<"User"> | string | null
+  lastReminderOn?: Prisma.StringNullableFilter<"User"> | string | null
   account?: Prisma.XOR<Prisma.AccountNullableScalarRelationFilter, Prisma.AccountWhereInput> | null
   trades?: Prisma.TradeListRelationFilter
   orders?: Prisma.OrderListRelationFilter
@@ -320,6 +424,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   activityDays?: Prisma.UserActivityListRelationFilter
   learningProgress?: Prisma.LearningProgressListRelationFilter
   learningEvents?: Prisma.LearningEventListRelationFilter
+  learningTime?: Prisma.LearningTimeListRelationFilter
+  xpEvents?: Prisma.XpEventListRelationFilter
+  leagueMembers?: Prisma.LeagueMemberListRelationFilter
 }, "id" | "email" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -336,9 +443,17 @@ export type UserOrderByWithAggregationInput = {
   fillEmailOptInAt?: Prisma.SortOrderInput | Prisma.SortOrder
   deletionRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   deletionWarningSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  avatarId?: Prisma.SortOrderInput | Prisma.SortOrder
+  dailyGoalMinutes?: Prisma.SortOrder
+  ladderHidden?: Prisma.SortOrder
+  reminderHour?: Prisma.SortOrderInput | Prisma.SortOrder
+  timeZone?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastReminderOn?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
+  _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
+  _sum?: Prisma.UserSumOrderByAggregateInput
 }
 
 export type UserScalarWhereWithAggregatesInput = {
@@ -358,6 +473,12 @@ export type UserScalarWhereWithAggregatesInput = {
   fillEmailOptInAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   deletionRequestedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   deletionWarningSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  avatarId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  dailyGoalMinutes?: Prisma.IntWithAggregatesFilter<"User"> | number
+  ladderHidden?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  reminderHour?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
+  timeZone?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  lastReminderOn?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
 }
 
 export type UserCreateInput = {
@@ -374,6 +495,12 @@ export type UserCreateInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
@@ -387,6 +514,9 @@ export type UserCreateInput = {
   activityDays?: Prisma.UserActivityCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -403,6 +533,12 @@ export type UserUncheckedCreateInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
@@ -416,6 +552,9 @@ export type UserUncheckedCreateInput = {
   activityDays?: Prisma.UserActivityUncheckedCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressUncheckedCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -432,6 +571,12 @@ export type UserUpdateInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
@@ -445,6 +590,9 @@ export type UserUpdateInput = {
   activityDays?: Prisma.UserActivityUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -461,6 +609,12 @@ export type UserUncheckedUpdateInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
@@ -474,6 +628,9 @@ export type UserUncheckedUpdateInput = {
   activityDays?: Prisma.UserActivityUncheckedUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUncheckedUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -490,6 +647,12 @@ export type UserCreateManyInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
 }
 
 export type UserUpdateManyMutationInput = {
@@ -506,6 +669,12 @@ export type UserUpdateManyMutationInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -522,6 +691,12 @@ export type UserUncheckedUpdateManyInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -538,6 +713,17 @@ export type UserCountOrderByAggregateInput = {
   fillEmailOptInAt?: Prisma.SortOrder
   deletionRequestedAt?: Prisma.SortOrder
   deletionWarningSentAt?: Prisma.SortOrder
+  avatarId?: Prisma.SortOrder
+  dailyGoalMinutes?: Prisma.SortOrder
+  ladderHidden?: Prisma.SortOrder
+  reminderHour?: Prisma.SortOrder
+  timeZone?: Prisma.SortOrder
+  lastReminderOn?: Prisma.SortOrder
+}
+
+export type UserAvgOrderByAggregateInput = {
+  dailyGoalMinutes?: Prisma.SortOrder
+  reminderHour?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -554,6 +740,12 @@ export type UserMaxOrderByAggregateInput = {
   fillEmailOptInAt?: Prisma.SortOrder
   deletionRequestedAt?: Prisma.SortOrder
   deletionWarningSentAt?: Prisma.SortOrder
+  avatarId?: Prisma.SortOrder
+  dailyGoalMinutes?: Prisma.SortOrder
+  ladderHidden?: Prisma.SortOrder
+  reminderHour?: Prisma.SortOrder
+  timeZone?: Prisma.SortOrder
+  lastReminderOn?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -570,6 +762,17 @@ export type UserMinOrderByAggregateInput = {
   fillEmailOptInAt?: Prisma.SortOrder
   deletionRequestedAt?: Prisma.SortOrder
   deletionWarningSentAt?: Prisma.SortOrder
+  avatarId?: Prisma.SortOrder
+  dailyGoalMinutes?: Prisma.SortOrder
+  ladderHidden?: Prisma.SortOrder
+  reminderHour?: Prisma.SortOrder
+  timeZone?: Prisma.SortOrder
+  lastReminderOn?: Prisma.SortOrder
+}
+
+export type UserSumOrderByAggregateInput = {
+  dailyGoalMinutes?: Prisma.SortOrder
+  reminderHour?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -595,6 +798,22 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type UserCreateNestedOneWithoutActivityDaysInput = {
@@ -637,6 +856,48 @@ export type UserUpdateOneRequiredWithoutLearningEventsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutLearningEventsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLearningEventsInput, Prisma.UserUpdateWithoutLearningEventsInput>, Prisma.UserUncheckedUpdateWithoutLearningEventsInput>
+}
+
+export type UserCreateNestedOneWithoutLearningTimeInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLearningTimeInput, Prisma.UserUncheckedCreateWithoutLearningTimeInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLearningTimeInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutLearningTimeNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLearningTimeInput, Prisma.UserUncheckedCreateWithoutLearningTimeInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLearningTimeInput
+  upsert?: Prisma.UserUpsertWithoutLearningTimeInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLearningTimeInput, Prisma.UserUpdateWithoutLearningTimeInput>, Prisma.UserUncheckedUpdateWithoutLearningTimeInput>
+}
+
+export type UserCreateNestedOneWithoutXpEventsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutXpEventsInput, Prisma.UserUncheckedCreateWithoutXpEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutXpEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutXpEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutXpEventsInput, Prisma.UserUncheckedCreateWithoutXpEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutXpEventsInput
+  upsert?: Prisma.UserUpsertWithoutXpEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutXpEventsInput, Prisma.UserUpdateWithoutXpEventsInput>, Prisma.UserUncheckedUpdateWithoutXpEventsInput>
+}
+
+export type UserCreateNestedOneWithoutLeagueMembersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLeagueMembersInput, Prisma.UserUncheckedCreateWithoutLeagueMembersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLeagueMembersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutLeagueMembersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLeagueMembersInput, Prisma.UserUncheckedCreateWithoutLeagueMembersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLeagueMembersInput
+  upsert?: Prisma.UserUpsertWithoutLeagueMembersInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLeagueMembersInput, Prisma.UserUpdateWithoutLeagueMembersInput>, Prisma.UserUncheckedUpdateWithoutLeagueMembersInput>
 }
 
 export type UserCreateNestedOneWithoutRefreshTokensInput = {
@@ -793,6 +1054,12 @@ export type UserCreateWithoutActivityDaysInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
@@ -805,6 +1072,9 @@ export type UserCreateWithoutActivityDaysInput = {
   emailChangeTokens?: Prisma.EmailChangeTokenCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutActivityDaysInput = {
@@ -821,6 +1091,12 @@ export type UserUncheckedCreateWithoutActivityDaysInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
@@ -833,6 +1109,9 @@ export type UserUncheckedCreateWithoutActivityDaysInput = {
   emailChangeTokens?: Prisma.EmailChangeTokenUncheckedCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressUncheckedCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutActivityDaysInput = {
@@ -865,6 +1144,12 @@ export type UserUpdateWithoutActivityDaysInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
@@ -877,6 +1162,9 @@ export type UserUpdateWithoutActivityDaysInput = {
   emailChangeTokens?: Prisma.EmailChangeTokenUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutActivityDaysInput = {
@@ -893,6 +1181,12 @@ export type UserUncheckedUpdateWithoutActivityDaysInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
@@ -905,6 +1199,9 @@ export type UserUncheckedUpdateWithoutActivityDaysInput = {
   emailChangeTokens?: Prisma.EmailChangeTokenUncheckedUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUncheckedUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutLearningProgressInput = {
@@ -921,6 +1218,12 @@ export type UserCreateWithoutLearningProgressInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
@@ -933,6 +1236,9 @@ export type UserCreateWithoutLearningProgressInput = {
   emailChangeTokens?: Prisma.EmailChangeTokenCreateNestedManyWithoutUserInput
   activityDays?: Prisma.UserActivityCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutLearningProgressInput = {
@@ -949,6 +1255,12 @@ export type UserUncheckedCreateWithoutLearningProgressInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
@@ -961,6 +1273,9 @@ export type UserUncheckedCreateWithoutLearningProgressInput = {
   emailChangeTokens?: Prisma.EmailChangeTokenUncheckedCreateNestedManyWithoutUserInput
   activityDays?: Prisma.UserActivityUncheckedCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLearningProgressInput = {
@@ -993,6 +1308,12 @@ export type UserUpdateWithoutLearningProgressInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
@@ -1005,6 +1326,9 @@ export type UserUpdateWithoutLearningProgressInput = {
   emailChangeTokens?: Prisma.EmailChangeTokenUpdateManyWithoutUserNestedInput
   activityDays?: Prisma.UserActivityUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLearningProgressInput = {
@@ -1021,6 +1345,12 @@ export type UserUncheckedUpdateWithoutLearningProgressInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
@@ -1033,6 +1363,9 @@ export type UserUncheckedUpdateWithoutLearningProgressInput = {
   emailChangeTokens?: Prisma.EmailChangeTokenUncheckedUpdateManyWithoutUserNestedInput
   activityDays?: Prisma.UserActivityUncheckedUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutLearningEventsInput = {
@@ -1049,6 +1382,12 @@ export type UserCreateWithoutLearningEventsInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
@@ -1061,6 +1400,9 @@ export type UserCreateWithoutLearningEventsInput = {
   emailChangeTokens?: Prisma.EmailChangeTokenCreateNestedManyWithoutUserInput
   activityDays?: Prisma.UserActivityCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutLearningEventsInput = {
@@ -1077,6 +1419,12 @@ export type UserUncheckedCreateWithoutLearningEventsInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
@@ -1089,6 +1437,9 @@ export type UserUncheckedCreateWithoutLearningEventsInput = {
   emailChangeTokens?: Prisma.EmailChangeTokenUncheckedCreateNestedManyWithoutUserInput
   activityDays?: Prisma.UserActivityUncheckedCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressUncheckedCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLearningEventsInput = {
@@ -1121,6 +1472,12 @@ export type UserUpdateWithoutLearningEventsInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
@@ -1133,6 +1490,9 @@ export type UserUpdateWithoutLearningEventsInput = {
   emailChangeTokens?: Prisma.EmailChangeTokenUpdateManyWithoutUserNestedInput
   activityDays?: Prisma.UserActivityUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLearningEventsInput = {
@@ -1149,6 +1509,12 @@ export type UserUncheckedUpdateWithoutLearningEventsInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
@@ -1161,6 +1527,501 @@ export type UserUncheckedUpdateWithoutLearningEventsInput = {
   emailChangeTokens?: Prisma.EmailChangeTokenUncheckedUpdateManyWithoutUserNestedInput
   activityDays?: Prisma.UserActivityUncheckedUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUncheckedUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutLearningTimeInput = {
+  id?: string
+  email: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  termsAcceptedIp?: string | null
+  fillEmailOptIn?: boolean
+  fillEmailOptInAt?: Date | string | null
+  deletionRequestedAt?: Date | string | null
+  deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
+  account?: Prisma.AccountCreateNestedOneWithoutUserInput
+  trades?: Prisma.TradeCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  positions?: Prisma.PositionCreateNestedManyWithoutUserInput
+  journalEntries?: Prisma.JournalEntryCreateNestedManyWithoutUserInput
+  balanceEvents?: Prisma.BalanceEventCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationTokens?: Prisma.VerificationTokenCreateNestedManyWithoutUserInput
+  emailChangeTokens?: Prisma.EmailChangeTokenCreateNestedManyWithoutUserInput
+  activityDays?: Prisma.UserActivityCreateNestedManyWithoutUserInput
+  learningProgress?: Prisma.LearningProgressCreateNestedManyWithoutUserInput
+  learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutLearningTimeInput = {
+  id?: string
+  email: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  termsAcceptedIp?: string | null
+  fillEmailOptIn?: boolean
+  fillEmailOptInAt?: Date | string | null
+  deletionRequestedAt?: Date | string | null
+  deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
+  account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
+  trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  positions?: Prisma.PositionUncheckedCreateNestedManyWithoutUserInput
+  journalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutUserInput
+  balanceEvents?: Prisma.BalanceEventUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationTokens?: Prisma.VerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  emailChangeTokens?: Prisma.EmailChangeTokenUncheckedCreateNestedManyWithoutUserInput
+  activityDays?: Prisma.UserActivityUncheckedCreateNestedManyWithoutUserInput
+  learningProgress?: Prisma.LearningProgressUncheckedCreateNestedManyWithoutUserInput
+  learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutLearningTimeInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLearningTimeInput, Prisma.UserUncheckedCreateWithoutLearningTimeInput>
+}
+
+export type UserUpsertWithoutLearningTimeInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLearningTimeInput, Prisma.UserUncheckedUpdateWithoutLearningTimeInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLearningTimeInput, Prisma.UserUncheckedCreateWithoutLearningTimeInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLearningTimeInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLearningTimeInput, Prisma.UserUncheckedUpdateWithoutLearningTimeInput>
+}
+
+export type UserUpdateWithoutLearningTimeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fillEmailOptIn?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  account?: Prisma.AccountUpdateOneWithoutUserNestedInput
+  trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  positions?: Prisma.PositionUpdateManyWithoutUserNestedInput
+  journalEntries?: Prisma.JournalEntryUpdateManyWithoutUserNestedInput
+  balanceEvents?: Prisma.BalanceEventUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationTokens?: Prisma.VerificationTokenUpdateManyWithoutUserNestedInput
+  emailChangeTokens?: Prisma.EmailChangeTokenUpdateManyWithoutUserNestedInput
+  activityDays?: Prisma.UserActivityUpdateManyWithoutUserNestedInput
+  learningProgress?: Prisma.LearningProgressUpdateManyWithoutUserNestedInput
+  learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLearningTimeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fillEmailOptIn?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
+  trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  positions?: Prisma.PositionUncheckedUpdateManyWithoutUserNestedInput
+  journalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutUserNestedInput
+  balanceEvents?: Prisma.BalanceEventUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationTokens?: Prisma.VerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  emailChangeTokens?: Prisma.EmailChangeTokenUncheckedUpdateManyWithoutUserNestedInput
+  activityDays?: Prisma.UserActivityUncheckedUpdateManyWithoutUserNestedInput
+  learningProgress?: Prisma.LearningProgressUncheckedUpdateManyWithoutUserNestedInput
+  learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutXpEventsInput = {
+  id?: string
+  email: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  termsAcceptedIp?: string | null
+  fillEmailOptIn?: boolean
+  fillEmailOptInAt?: Date | string | null
+  deletionRequestedAt?: Date | string | null
+  deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
+  account?: Prisma.AccountCreateNestedOneWithoutUserInput
+  trades?: Prisma.TradeCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  positions?: Prisma.PositionCreateNestedManyWithoutUserInput
+  journalEntries?: Prisma.JournalEntryCreateNestedManyWithoutUserInput
+  balanceEvents?: Prisma.BalanceEventCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationTokens?: Prisma.VerificationTokenCreateNestedManyWithoutUserInput
+  emailChangeTokens?: Prisma.EmailChangeTokenCreateNestedManyWithoutUserInput
+  activityDays?: Prisma.UserActivityCreateNestedManyWithoutUserInput
+  learningProgress?: Prisma.LearningProgressCreateNestedManyWithoutUserInput
+  learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutXpEventsInput = {
+  id?: string
+  email: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  termsAcceptedIp?: string | null
+  fillEmailOptIn?: boolean
+  fillEmailOptInAt?: Date | string | null
+  deletionRequestedAt?: Date | string | null
+  deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
+  account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
+  trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  positions?: Prisma.PositionUncheckedCreateNestedManyWithoutUserInput
+  journalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutUserInput
+  balanceEvents?: Prisma.BalanceEventUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationTokens?: Prisma.VerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  emailChangeTokens?: Prisma.EmailChangeTokenUncheckedCreateNestedManyWithoutUserInput
+  activityDays?: Prisma.UserActivityUncheckedCreateNestedManyWithoutUserInput
+  learningProgress?: Prisma.LearningProgressUncheckedCreateNestedManyWithoutUserInput
+  learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutXpEventsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutXpEventsInput, Prisma.UserUncheckedCreateWithoutXpEventsInput>
+}
+
+export type UserUpsertWithoutXpEventsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutXpEventsInput, Prisma.UserUncheckedUpdateWithoutXpEventsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutXpEventsInput, Prisma.UserUncheckedCreateWithoutXpEventsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutXpEventsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutXpEventsInput, Prisma.UserUncheckedUpdateWithoutXpEventsInput>
+}
+
+export type UserUpdateWithoutXpEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fillEmailOptIn?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  account?: Prisma.AccountUpdateOneWithoutUserNestedInput
+  trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  positions?: Prisma.PositionUpdateManyWithoutUserNestedInput
+  journalEntries?: Prisma.JournalEntryUpdateManyWithoutUserNestedInput
+  balanceEvents?: Prisma.BalanceEventUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationTokens?: Prisma.VerificationTokenUpdateManyWithoutUserNestedInput
+  emailChangeTokens?: Prisma.EmailChangeTokenUpdateManyWithoutUserNestedInput
+  activityDays?: Prisma.UserActivityUpdateManyWithoutUserNestedInput
+  learningProgress?: Prisma.LearningProgressUpdateManyWithoutUserNestedInput
+  learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutXpEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fillEmailOptIn?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
+  trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  positions?: Prisma.PositionUncheckedUpdateManyWithoutUserNestedInput
+  journalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutUserNestedInput
+  balanceEvents?: Prisma.BalanceEventUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationTokens?: Prisma.VerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  emailChangeTokens?: Prisma.EmailChangeTokenUncheckedUpdateManyWithoutUserNestedInput
+  activityDays?: Prisma.UserActivityUncheckedUpdateManyWithoutUserNestedInput
+  learningProgress?: Prisma.LearningProgressUncheckedUpdateManyWithoutUserNestedInput
+  learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutLeagueMembersInput = {
+  id?: string
+  email: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  termsAcceptedIp?: string | null
+  fillEmailOptIn?: boolean
+  fillEmailOptInAt?: Date | string | null
+  deletionRequestedAt?: Date | string | null
+  deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
+  account?: Prisma.AccountCreateNestedOneWithoutUserInput
+  trades?: Prisma.TradeCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  positions?: Prisma.PositionCreateNestedManyWithoutUserInput
+  journalEntries?: Prisma.JournalEntryCreateNestedManyWithoutUserInput
+  balanceEvents?: Prisma.BalanceEventCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationTokens?: Prisma.VerificationTokenCreateNestedManyWithoutUserInput
+  emailChangeTokens?: Prisma.EmailChangeTokenCreateNestedManyWithoutUserInput
+  activityDays?: Prisma.UserActivityCreateNestedManyWithoutUserInput
+  learningProgress?: Prisma.LearningProgressCreateNestedManyWithoutUserInput
+  learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutLeagueMembersInput = {
+  id?: string
+  email: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  termsAcceptedIp?: string | null
+  fillEmailOptIn?: boolean
+  fillEmailOptInAt?: Date | string | null
+  deletionRequestedAt?: Date | string | null
+  deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
+  account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
+  trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  positions?: Prisma.PositionUncheckedCreateNestedManyWithoutUserInput
+  journalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutUserInput
+  balanceEvents?: Prisma.BalanceEventUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationTokens?: Prisma.VerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  emailChangeTokens?: Prisma.EmailChangeTokenUncheckedCreateNestedManyWithoutUserInput
+  activityDays?: Prisma.UserActivityUncheckedCreateNestedManyWithoutUserInput
+  learningProgress?: Prisma.LearningProgressUncheckedCreateNestedManyWithoutUserInput
+  learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutLeagueMembersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLeagueMembersInput, Prisma.UserUncheckedCreateWithoutLeagueMembersInput>
+}
+
+export type UserUpsertWithoutLeagueMembersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLeagueMembersInput, Prisma.UserUncheckedUpdateWithoutLeagueMembersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLeagueMembersInput, Prisma.UserUncheckedCreateWithoutLeagueMembersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLeagueMembersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLeagueMembersInput, Prisma.UserUncheckedUpdateWithoutLeagueMembersInput>
+}
+
+export type UserUpdateWithoutLeagueMembersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fillEmailOptIn?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  account?: Prisma.AccountUpdateOneWithoutUserNestedInput
+  trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  positions?: Prisma.PositionUpdateManyWithoutUserNestedInput
+  journalEntries?: Prisma.JournalEntryUpdateManyWithoutUserNestedInput
+  balanceEvents?: Prisma.BalanceEventUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationTokens?: Prisma.VerificationTokenUpdateManyWithoutUserNestedInput
+  emailChangeTokens?: Prisma.EmailChangeTokenUpdateManyWithoutUserNestedInput
+  activityDays?: Prisma.UserActivityUpdateManyWithoutUserNestedInput
+  learningProgress?: Prisma.LearningProgressUpdateManyWithoutUserNestedInput
+  learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLeagueMembersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fillEmailOptIn?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
+  trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  positions?: Prisma.PositionUncheckedUpdateManyWithoutUserNestedInput
+  journalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutUserNestedInput
+  balanceEvents?: Prisma.BalanceEventUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationTokens?: Prisma.VerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  emailChangeTokens?: Prisma.EmailChangeTokenUncheckedUpdateManyWithoutUserNestedInput
+  activityDays?: Prisma.UserActivityUncheckedUpdateManyWithoutUserNestedInput
+  learningProgress?: Prisma.LearningProgressUncheckedUpdateManyWithoutUserNestedInput
+  learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRefreshTokensInput = {
@@ -1177,6 +2038,12 @@ export type UserCreateWithoutRefreshTokensInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
@@ -1189,6 +2056,9 @@ export type UserCreateWithoutRefreshTokensInput = {
   activityDays?: Prisma.UserActivityCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRefreshTokensInput = {
@@ -1205,6 +2075,12 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
@@ -1217,6 +2093,9 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   activityDays?: Prisma.UserActivityUncheckedCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressUncheckedCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRefreshTokensInput = {
@@ -1249,6 +2128,12 @@ export type UserUpdateWithoutRefreshTokensInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
@@ -1261,6 +2146,9 @@ export type UserUpdateWithoutRefreshTokensInput = {
   activityDays?: Prisma.UserActivityUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRefreshTokensInput = {
@@ -1277,6 +2165,12 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
@@ -1289,6 +2183,9 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   activityDays?: Prisma.UserActivityUncheckedUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUncheckedUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -1305,6 +2202,12 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
@@ -1317,6 +2220,9 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   activityDays?: Prisma.UserActivityCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -1333,6 +2239,12 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
@@ -1345,6 +2257,9 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   activityDays?: Prisma.UserActivityUncheckedCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressUncheckedCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -1377,6 +2292,12 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
@@ -1389,6 +2310,9 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   activityDays?: Prisma.UserActivityUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -1405,6 +2329,12 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
@@ -1417,6 +2347,9 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   activityDays?: Prisma.UserActivityUncheckedUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUncheckedUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutVerificationTokensInput = {
@@ -1433,6 +2366,12 @@ export type UserCreateWithoutVerificationTokensInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
@@ -1445,6 +2384,9 @@ export type UserCreateWithoutVerificationTokensInput = {
   activityDays?: Prisma.UserActivityCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutVerificationTokensInput = {
@@ -1461,6 +2403,12 @@ export type UserUncheckedCreateWithoutVerificationTokensInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
@@ -1473,6 +2421,9 @@ export type UserUncheckedCreateWithoutVerificationTokensInput = {
   activityDays?: Prisma.UserActivityUncheckedCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressUncheckedCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutVerificationTokensInput = {
@@ -1505,6 +2456,12 @@ export type UserUpdateWithoutVerificationTokensInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
@@ -1517,6 +2474,9 @@ export type UserUpdateWithoutVerificationTokensInput = {
   activityDays?: Prisma.UserActivityUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerificationTokensInput = {
@@ -1533,6 +2493,12 @@ export type UserUncheckedUpdateWithoutVerificationTokensInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
@@ -1545,6 +2511,9 @@ export type UserUncheckedUpdateWithoutVerificationTokensInput = {
   activityDays?: Prisma.UserActivityUncheckedUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUncheckedUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEmailChangeTokensInput = {
@@ -1561,6 +2530,12 @@ export type UserCreateWithoutEmailChangeTokensInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
@@ -1573,6 +2548,9 @@ export type UserCreateWithoutEmailChangeTokensInput = {
   activityDays?: Prisma.UserActivityCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmailChangeTokensInput = {
@@ -1589,6 +2567,12 @@ export type UserUncheckedCreateWithoutEmailChangeTokensInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
@@ -1601,6 +2585,9 @@ export type UserUncheckedCreateWithoutEmailChangeTokensInput = {
   activityDays?: Prisma.UserActivityUncheckedCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressUncheckedCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmailChangeTokensInput = {
@@ -1633,6 +2620,12 @@ export type UserUpdateWithoutEmailChangeTokensInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
@@ -1645,6 +2638,9 @@ export type UserUpdateWithoutEmailChangeTokensInput = {
   activityDays?: Prisma.UserActivityUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmailChangeTokensInput = {
@@ -1661,6 +2657,12 @@ export type UserUncheckedUpdateWithoutEmailChangeTokensInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
@@ -1673,6 +2675,9 @@ export type UserUncheckedUpdateWithoutEmailChangeTokensInput = {
   activityDays?: Prisma.UserActivityUncheckedUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUncheckedUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAccountInput = {
@@ -1689,6 +2694,12 @@ export type UserCreateWithoutAccountInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   trades?: Prisma.TradeCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   positions?: Prisma.PositionCreateNestedManyWithoutUserInput
@@ -1701,6 +2712,9 @@ export type UserCreateWithoutAccountInput = {
   activityDays?: Prisma.UserActivityCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAccountInput = {
@@ -1717,6 +2731,12 @@ export type UserUncheckedCreateWithoutAccountInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   positions?: Prisma.PositionUncheckedCreateNestedManyWithoutUserInput
@@ -1729,6 +2749,9 @@ export type UserUncheckedCreateWithoutAccountInput = {
   activityDays?: Prisma.UserActivityUncheckedCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressUncheckedCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAccountInput = {
@@ -1761,6 +2784,12 @@ export type UserUpdateWithoutAccountInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   positions?: Prisma.PositionUpdateManyWithoutUserNestedInput
@@ -1773,6 +2802,9 @@ export type UserUpdateWithoutAccountInput = {
   activityDays?: Prisma.UserActivityUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountInput = {
@@ -1789,6 +2821,12 @@ export type UserUncheckedUpdateWithoutAccountInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   positions?: Prisma.PositionUncheckedUpdateManyWithoutUserNestedInput
@@ -1801,6 +2839,9 @@ export type UserUncheckedUpdateWithoutAccountInput = {
   activityDays?: Prisma.UserActivityUncheckedUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUncheckedUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPositionsInput = {
@@ -1817,6 +2858,12 @@ export type UserCreateWithoutPositionsInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
@@ -1829,6 +2876,9 @@ export type UserCreateWithoutPositionsInput = {
   activityDays?: Prisma.UserActivityCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPositionsInput = {
@@ -1845,6 +2895,12 @@ export type UserUncheckedCreateWithoutPositionsInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
@@ -1857,6 +2913,9 @@ export type UserUncheckedCreateWithoutPositionsInput = {
   activityDays?: Prisma.UserActivityUncheckedCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressUncheckedCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPositionsInput = {
@@ -1889,6 +2948,12 @@ export type UserUpdateWithoutPositionsInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
@@ -1901,6 +2966,9 @@ export type UserUpdateWithoutPositionsInput = {
   activityDays?: Prisma.UserActivityUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPositionsInput = {
@@ -1917,6 +2985,12 @@ export type UserUncheckedUpdateWithoutPositionsInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
@@ -1929,6 +3003,9 @@ export type UserUncheckedUpdateWithoutPositionsInput = {
   activityDays?: Prisma.UserActivityUncheckedUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUncheckedUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutOrdersInput = {
@@ -1945,6 +3022,12 @@ export type UserCreateWithoutOrdersInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeCreateNestedManyWithoutUserInput
   positions?: Prisma.PositionCreateNestedManyWithoutUserInput
@@ -1957,6 +3040,9 @@ export type UserCreateWithoutOrdersInput = {
   activityDays?: Prisma.UserActivityCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOrdersInput = {
@@ -1973,6 +3059,12 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
   positions?: Prisma.PositionUncheckedCreateNestedManyWithoutUserInput
@@ -1985,6 +3077,9 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   activityDays?: Prisma.UserActivityUncheckedCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressUncheckedCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOrdersInput = {
@@ -2017,6 +3112,12 @@ export type UserUpdateWithoutOrdersInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
   positions?: Prisma.PositionUpdateManyWithoutUserNestedInput
@@ -2029,6 +3130,9 @@ export type UserUpdateWithoutOrdersInput = {
   activityDays?: Prisma.UserActivityUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrdersInput = {
@@ -2045,6 +3149,12 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
   positions?: Prisma.PositionUncheckedUpdateManyWithoutUserNestedInput
@@ -2057,6 +3167,9 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   activityDays?: Prisma.UserActivityUncheckedUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUncheckedUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTradesInput = {
@@ -2073,6 +3186,12 @@ export type UserCreateWithoutTradesInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountCreateNestedOneWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   positions?: Prisma.PositionCreateNestedManyWithoutUserInput
@@ -2085,6 +3204,9 @@ export type UserCreateWithoutTradesInput = {
   activityDays?: Prisma.UserActivityCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTradesInput = {
@@ -2101,6 +3223,12 @@ export type UserUncheckedCreateWithoutTradesInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   positions?: Prisma.PositionUncheckedCreateNestedManyWithoutUserInput
@@ -2113,6 +3241,9 @@ export type UserUncheckedCreateWithoutTradesInput = {
   activityDays?: Prisma.UserActivityUncheckedCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressUncheckedCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTradesInput = {
@@ -2145,6 +3276,12 @@ export type UserUpdateWithoutTradesInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUpdateOneWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   positions?: Prisma.PositionUpdateManyWithoutUserNestedInput
@@ -2157,6 +3294,9 @@ export type UserUpdateWithoutTradesInput = {
   activityDays?: Prisma.UserActivityUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTradesInput = {
@@ -2173,6 +3313,12 @@ export type UserUncheckedUpdateWithoutTradesInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   positions?: Prisma.PositionUncheckedUpdateManyWithoutUserNestedInput
@@ -2185,6 +3331,9 @@ export type UserUncheckedUpdateWithoutTradesInput = {
   activityDays?: Prisma.UserActivityUncheckedUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUncheckedUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutJournalEntriesInput = {
@@ -2201,6 +3350,12 @@ export type UserCreateWithoutJournalEntriesInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
@@ -2213,6 +3368,9 @@ export type UserCreateWithoutJournalEntriesInput = {
   activityDays?: Prisma.UserActivityCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutJournalEntriesInput = {
@@ -2229,6 +3387,12 @@ export type UserUncheckedCreateWithoutJournalEntriesInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
@@ -2241,6 +3405,9 @@ export type UserUncheckedCreateWithoutJournalEntriesInput = {
   activityDays?: Prisma.UserActivityUncheckedCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressUncheckedCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutJournalEntriesInput = {
@@ -2273,6 +3440,12 @@ export type UserUpdateWithoutJournalEntriesInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
@@ -2285,6 +3458,9 @@ export type UserUpdateWithoutJournalEntriesInput = {
   activityDays?: Prisma.UserActivityUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJournalEntriesInput = {
@@ -2301,6 +3477,12 @@ export type UserUncheckedUpdateWithoutJournalEntriesInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
@@ -2313,6 +3495,9 @@ export type UserUncheckedUpdateWithoutJournalEntriesInput = {
   activityDays?: Prisma.UserActivityUncheckedUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUncheckedUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutBalanceEventsInput = {
@@ -2329,6 +3514,12 @@ export type UserCreateWithoutBalanceEventsInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
@@ -2341,6 +3532,9 @@ export type UserCreateWithoutBalanceEventsInput = {
   activityDays?: Prisma.UserActivityCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutBalanceEventsInput = {
@@ -2357,6 +3551,12 @@ export type UserUncheckedCreateWithoutBalanceEventsInput = {
   fillEmailOptInAt?: Date | string | null
   deletionRequestedAt?: Date | string | null
   deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
   account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
   trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
@@ -2369,6 +3569,9 @@ export type UserUncheckedCreateWithoutBalanceEventsInput = {
   activityDays?: Prisma.UserActivityUncheckedCreateNestedManyWithoutUserInput
   learningProgress?: Prisma.LearningProgressUncheckedCreateNestedManyWithoutUserInput
   learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutBalanceEventsInput = {
@@ -2401,6 +3604,12 @@ export type UserUpdateWithoutBalanceEventsInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
@@ -2413,6 +3622,9 @@ export type UserUpdateWithoutBalanceEventsInput = {
   activityDays?: Prisma.UserActivityUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBalanceEventsInput = {
@@ -2429,6 +3641,12 @@ export type UserUncheckedUpdateWithoutBalanceEventsInput = {
   fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
   trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
@@ -2441,6 +3659,9 @@ export type UserUncheckedUpdateWithoutBalanceEventsInput = {
   activityDays?: Prisma.UserActivityUncheckedUpdateManyWithoutUserNestedInput
   learningProgress?: Prisma.LearningProgressUncheckedUpdateManyWithoutUserNestedInput
   learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -2461,6 +3682,9 @@ export type UserCountOutputType = {
   activityDays: number
   learningProgress: number
   learningEvents: number
+  learningTime: number
+  xpEvents: number
+  leagueMembers: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2476,6 +3700,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   activityDays?: boolean | UserCountOutputTypeCountActivityDaysArgs
   learningProgress?: boolean | UserCountOutputTypeCountLearningProgressArgs
   learningEvents?: boolean | UserCountOutputTypeCountLearningEventsArgs
+  learningTime?: boolean | UserCountOutputTypeCountLearningTimeArgs
+  xpEvents?: boolean | UserCountOutputTypeCountXpEventsArgs
+  leagueMembers?: boolean | UserCountOutputTypeCountLeagueMembersArgs
 }
 
 /**
@@ -2572,6 +3799,27 @@ export type UserCountOutputTypeCountLearningEventsArgs<ExtArgs extends runtime.T
   where?: Prisma.LearningEventWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLearningTimeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LearningTimeWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountXpEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.XpEventWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLeagueMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LeagueMemberWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2587,6 +3835,12 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   fillEmailOptInAt?: boolean
   deletionRequestedAt?: boolean
   deletionWarningSentAt?: boolean
+  avatarId?: boolean
+  dailyGoalMinutes?: boolean
+  ladderHidden?: boolean
+  reminderHour?: boolean
+  timeZone?: boolean
+  lastReminderOn?: boolean
   account?: boolean | Prisma.User$accountArgs<ExtArgs>
   trades?: boolean | Prisma.User$tradesArgs<ExtArgs>
   orders?: boolean | Prisma.User$ordersArgs<ExtArgs>
@@ -2600,6 +3854,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   activityDays?: boolean | Prisma.User$activityDaysArgs<ExtArgs>
   learningProgress?: boolean | Prisma.User$learningProgressArgs<ExtArgs>
   learningEvents?: boolean | Prisma.User$learningEventsArgs<ExtArgs>
+  learningTime?: boolean | Prisma.User$learningTimeArgs<ExtArgs>
+  xpEvents?: boolean | Prisma.User$xpEventsArgs<ExtArgs>
+  leagueMembers?: boolean | Prisma.User$leagueMembersArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2617,6 +3874,12 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   fillEmailOptInAt?: boolean
   deletionRequestedAt?: boolean
   deletionWarningSentAt?: boolean
+  avatarId?: boolean
+  dailyGoalMinutes?: boolean
+  ladderHidden?: boolean
+  reminderHour?: boolean
+  timeZone?: boolean
+  lastReminderOn?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2633,6 +3896,12 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   fillEmailOptInAt?: boolean
   deletionRequestedAt?: boolean
   deletionWarningSentAt?: boolean
+  avatarId?: boolean
+  dailyGoalMinutes?: boolean
+  ladderHidden?: boolean
+  reminderHour?: boolean
+  timeZone?: boolean
+  lastReminderOn?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -2649,9 +3918,15 @@ export type UserSelectScalar = {
   fillEmailOptInAt?: boolean
   deletionRequestedAt?: boolean
   deletionWarningSentAt?: boolean
+  avatarId?: boolean
+  dailyGoalMinutes?: boolean
+  ladderHidden?: boolean
+  reminderHour?: boolean
+  timeZone?: boolean
+  lastReminderOn?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "password" | "createdAt" | "updatedAt" | "emailVerifiedAt" | "termsAcceptedAt" | "termsAcceptedIp" | "fillEmailOptIn" | "fillEmailOptInAt" | "deletionRequestedAt" | "deletionWarningSentAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "password" | "createdAt" | "updatedAt" | "emailVerifiedAt" | "termsAcceptedAt" | "termsAcceptedIp" | "fillEmailOptIn" | "fillEmailOptInAt" | "deletionRequestedAt" | "deletionWarningSentAt" | "avatarId" | "dailyGoalMinutes" | "ladderHidden" | "reminderHour" | "timeZone" | "lastReminderOn", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   account?: boolean | Prisma.User$accountArgs<ExtArgs>
   trades?: boolean | Prisma.User$tradesArgs<ExtArgs>
@@ -2666,6 +3941,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   activityDays?: boolean | Prisma.User$activityDaysArgs<ExtArgs>
   learningProgress?: boolean | Prisma.User$learningProgressArgs<ExtArgs>
   learningEvents?: boolean | Prisma.User$learningEventsArgs<ExtArgs>
+  learningTime?: boolean | Prisma.User$learningTimeArgs<ExtArgs>
+  xpEvents?: boolean | Prisma.User$xpEventsArgs<ExtArgs>
+  leagueMembers?: boolean | Prisma.User$leagueMembersArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2687,6 +3965,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     activityDays: Prisma.$UserActivityPayload<ExtArgs>[]
     learningProgress: Prisma.$LearningProgressPayload<ExtArgs>[]
     learningEvents: Prisma.$LearningEventPayload<ExtArgs>[]
+    learningTime: Prisma.$LearningTimePayload<ExtArgs>[]
+    xpEvents: Prisma.$XpEventPayload<ExtArgs>[]
+    leagueMembers: Prisma.$LeagueMemberPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2702,6 +3983,12 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     fillEmailOptInAt: Date | null
     deletionRequestedAt: Date | null
     deletionWarningSentAt: Date | null
+    avatarId: string | null
+    dailyGoalMinutes: number
+    ladderHidden: boolean
+    reminderHour: number | null
+    timeZone: string | null
+    lastReminderOn: string | null
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -3109,6 +4396,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   activityDays<T extends Prisma.User$activityDaysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$activityDaysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   learningProgress<T extends Prisma.User$learningProgressArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$learningProgressArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LearningProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   learningEvents<T extends Prisma.User$learningEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$learningEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LearningEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  learningTime<T extends Prisma.User$learningTimeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$learningTimeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LearningTimePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  xpEvents<T extends Prisma.User$xpEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$xpEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$XpEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  leagueMembers<T extends Prisma.User$leagueMembersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$leagueMembersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeagueMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3151,6 +4441,12 @@ export interface UserFieldRefs {
   readonly fillEmailOptInAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly deletionRequestedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly deletionWarningSentAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly avatarId: Prisma.FieldRef<"User", 'String'>
+  readonly dailyGoalMinutes: Prisma.FieldRef<"User", 'Int'>
+  readonly ladderHidden: Prisma.FieldRef<"User", 'Boolean'>
+  readonly reminderHour: Prisma.FieldRef<"User", 'Int'>
+  readonly timeZone: Prisma.FieldRef<"User", 'String'>
+  readonly lastReminderOn: Prisma.FieldRef<"User", 'String'>
 }
     
 
@@ -3848,6 +5144,78 @@ export type User$learningEventsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.LearningEventScalarFieldEnum | Prisma.LearningEventScalarFieldEnum[]
+}
+
+/**
+ * User.learningTime
+ */
+export type User$learningTimeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LearningTime
+   */
+  select?: Prisma.LearningTimeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LearningTime
+   */
+  omit?: Prisma.LearningTimeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LearningTimeInclude<ExtArgs> | null
+  where?: Prisma.LearningTimeWhereInput
+  orderBy?: Prisma.LearningTimeOrderByWithRelationInput | Prisma.LearningTimeOrderByWithRelationInput[]
+  cursor?: Prisma.LearningTimeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LearningTimeScalarFieldEnum | Prisma.LearningTimeScalarFieldEnum[]
+}
+
+/**
+ * User.xpEvents
+ */
+export type User$xpEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the XpEvent
+   */
+  select?: Prisma.XpEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the XpEvent
+   */
+  omit?: Prisma.XpEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.XpEventInclude<ExtArgs> | null
+  where?: Prisma.XpEventWhereInput
+  orderBy?: Prisma.XpEventOrderByWithRelationInput | Prisma.XpEventOrderByWithRelationInput[]
+  cursor?: Prisma.XpEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.XpEventScalarFieldEnum | Prisma.XpEventScalarFieldEnum[]
+}
+
+/**
+ * User.leagueMembers
+ */
+export type User$leagueMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LeagueMember
+   */
+  select?: Prisma.LeagueMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LeagueMember
+   */
+  omit?: Prisma.LeagueMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeagueMemberInclude<ExtArgs> | null
+  where?: Prisma.LeagueMemberWhereInput
+  orderBy?: Prisma.LeagueMemberOrderByWithRelationInput | Prisma.LeagueMemberOrderByWithRelationInput[]
+  cursor?: Prisma.LeagueMemberWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LeagueMemberScalarFieldEnum | Prisma.LeagueMemberScalarFieldEnum[]
 }
 
 /**

@@ -19,11 +19,13 @@ import type { FastifyInstance } from 'fastify';
 import {
   adminApi,
   authApi,
+  leaderboardApi,
   learnApi,
   marketApi,
   newsletterApi,
   notificationsApi,
   paperApi,
+  profileApi,
   reportBug,
 } from '@crypto-dashboard/sdk';
 
@@ -412,6 +414,49 @@ const CALLS: Call[] = [
     status: 204,
     response: undefined,
   },
+  {
+    name: 'learnApi.reportTime',
+    run: () => learnApi.reportTime(30, T),
+    status: 200,
+    response: f.learningTimeResponse,
+  },
+  {
+    name: 'learnApi.completeReview',
+    run: () => learnApi.completeReview(T),
+    status: 200,
+    response: f.reviewResponse,
+  },
+  // profile and leaderboard
+  {
+    name: 'profileApi.get',
+    run: () => profileApi.get(T, 'Europe/Zurich'),
+    status: 200,
+    response: f.profileResponse,
+  },
+  {
+    name: 'profileApi.update',
+    run: () => profileApi.update(f.fullProfileUpdate, T),
+    status: 200,
+    response: f.profileResponse,
+  },
+  {
+    name: 'profileApi.update (one field)',
+    run: () => profileApi.update({ dailyGoalMinutes: 5 }, T),
+    status: 200,
+    response: f.profileResponse,
+  },
+  {
+    name: 'profileApi.exportData',
+    run: () => profileApi.exportData(T),
+    status: 200,
+    response: f.profileExport,
+  },
+  {
+    name: 'leaderboardApi.get',
+    run: () => leaderboardApi.get(T),
+    status: 200,
+    response: f.leaderboardResponse,
+  },
   // notifications
   {
     name: 'notificationsApi.get',
@@ -563,11 +608,13 @@ describe('SDK ↔ server contract (F9)', () => {
     const apis = {
       adminApi,
       authApi,
+      leaderboardApi,
       learnApi,
       marketApi,
       newsletterApi,
       notificationsApi,
       paperApi,
+      profileApi,
     };
     const called = new Set(CALLS.map((c) => c.name.split(' ')[0]));
     const functions = Object.entries(apis).flatMap(([api, members]) =>

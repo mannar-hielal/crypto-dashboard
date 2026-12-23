@@ -12,6 +12,7 @@ import { useEffect, useState, useRef } from 'react';
 import { animate, useReducedMotion } from 'framer-motion';
 import { Flame } from 'lucide-react';
 import { guide } from '@/lib/guideAnchors';
+import { useRewardStore } from '@/learn/rewardStore';
 import styles from './StreakView.module.css';
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -20,11 +21,15 @@ const COUNT_UP_S = 0.8;
 export function StreakView({
   accessToken,
   onContinue,
+  itemId,
 }: {
   accessToken: string;
   onContinue: () => void;
+  /** The lesson just finished: its XP shows once the save's answer says it paid */
+  itemId?: string;
 }) {
   const reduced = useReducedMotion();
+  const xp = useRewardStore((s) => (itemId ? s.xp[itemId] : undefined));
   // Read at once (useHabits): the lesson's own start already counted today; a run carried past
   // midnight shows its new day on the next read (recorded in useHabits)
   const { habits, failed } = useHabits(accessToken);
@@ -89,6 +94,11 @@ export function StreakView({
         </p>
       ) : (
         <p className={styles.line}>Counting your days…</p>
+      )}
+      {xp !== undefined && (
+        <p className={styles.xp} role="status" {...guide('lesson.xp')}>
+          +{xp} XP
+        </p>
       )}
       <button
         type="button"

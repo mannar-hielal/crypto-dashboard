@@ -1,6 +1,8 @@
 import { useLessonStore } from '@/guide/lessonStore';
 import { useTourStore } from '@/guide/tourStore';
 import { usePathStore } from './pathStore';
+import { resetLearningClock } from './learningClock';
+import { useRewardStore } from './rewardStore';
 import { forgetAllDone } from './pendingDone';
 
 /**
@@ -36,4 +38,6 @@ export function resetLearningStores(): void {
   useLessonStore.getState().reset();
   useTourStore.getState().reset();
   usePathStore.getState().reset();
+  useRewardStore.getState().reset();
+  resetLearningClock();
 }

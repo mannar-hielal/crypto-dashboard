@@ -55,6 +55,10 @@ export const ModelName = {
   UserActivity: 'UserActivity',
   LearningProgress: 'LearningProgress',
   LearningEvent: 'LearningEvent',
+  LearningTime: 'LearningTime',
+  XpEvent: 'XpEvent',
+  LeagueWeek: 'LeagueWeek',
+  LeagueMember: 'LeagueMember',
   RefreshToken: 'RefreshToken',
   PasswordResetToken: 'PasswordResetToken',
   VerificationToken: 'VerificationToken',
@@ -100,7 +104,13 @@ export const UserScalarFieldEnum = {
   fillEmailOptIn: 'fillEmailOptIn',
   fillEmailOptInAt: 'fillEmailOptInAt',
   deletionRequestedAt: 'deletionRequestedAt',
-  deletionWarningSentAt: 'deletionWarningSentAt'
+  deletionWarningSentAt: 'deletionWarningSentAt',
+  avatarId: 'avatarId',
+  dailyGoalMinutes: 'dailyGoalMinutes',
+  ladderHidden: 'ladderHidden',
+  reminderHour: 'reminderHour',
+  timeZone: 'timeZone',
+  lastReminderOn: 'lastReminderOn'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -135,6 +145,46 @@ export const LearningEventScalarFieldEnum = {
 } as const
 
 export type LearningEventScalarFieldEnum = (typeof LearningEventScalarFieldEnum)[keyof typeof LearningEventScalarFieldEnum]
+
+
+export const LearningTimeScalarFieldEnum = {
+  userId: 'userId',
+  day: 'day',
+  seconds: 'seconds',
+  lastAt: 'lastAt'
+} as const
+
+export type LearningTimeScalarFieldEnum = (typeof LearningTimeScalarFieldEnum)[keyof typeof LearningTimeScalarFieldEnum]
+
+
+export const XpEventScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  key: 'key',
+  amount: 'amount',
+  createdAt: 'createdAt'
+} as const
+
+export type XpEventScalarFieldEnum = (typeof XpEventScalarFieldEnum)[keyof typeof XpEventScalarFieldEnum]
+
+
+export const LeagueWeekScalarFieldEnum = {
+  weekStart: 'weekStart'
+} as const
+
+export type LeagueWeekScalarFieldEnum = (typeof LeagueWeekScalarFieldEnum)[keyof typeof LeagueWeekScalarFieldEnum]
+
+
+export const LeagueMemberScalarFieldEnum = {
+  userId: 'userId',
+  weekStart: 'weekStart',
+  league: 'league',
+  groupNo: 'groupNo',
+  xp: 'xp',
+  xpAt: 'xpAt'
+} as const
+
+export type LeagueMemberScalarFieldEnum = (typeof LeagueMemberScalarFieldEnum)[keyof typeof LeagueMemberScalarFieldEnum]
 
 
 export const RefreshTokenScalarFieldEnum = {

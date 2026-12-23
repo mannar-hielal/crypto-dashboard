@@ -62,6 +62,26 @@ export type LearningProgress = Prisma.LearningProgressModel
  */
 export type LearningEvent = Prisma.LearningEventModel
 /**
+ * Model LearningTime
+ * 
+ */
+export type LearningTime = Prisma.LearningTimeModel
+/**
+ * Model XpEvent
+ * 
+ */
+export type XpEvent = Prisma.XpEventModel
+/**
+ * Model LeagueWeek
+ * 
+ */
+export type LeagueWeek = Prisma.LeagueWeekModel
+/**
+ * Model LeagueMember
+ * 
+ */
+export type LeagueMember = Prisma.LeagueMemberModel
+/**
  * Model RefreshToken
  * 
  */

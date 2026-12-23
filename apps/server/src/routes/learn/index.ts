@@ -5,14 +5,20 @@ import {
   LEARN_EVENT_ITEM_IDS,
   LEARN_EVENT_NAMES,
   LEARN_ITEM_IDS,
-  LEARN_CHECKPOINT_IDS,
-  LEARN_LESSON_IDS,
-  CHECKPOINT_VERSION,
-  LESSON_FIRST_STEP,
-  LESSON_VERSION_SPAN,
 } from '../../constants.js';
 import { loadHabits } from '../../services/Habits.js';
 import { recordLearningEvent } from '../../services/LearningEvents.js';
+import {
+  isCheckpoint,
+  isStaleRow,
+  lessonOf,
+  outsideVersion,
+  staleWhere,
+  versionRange,
+} from '../../services/LearnVersions.js';
+import { recordTime } from '../../services/LearningTime.js';
+import { joinLeague } from '../../services/Leagues.js';
+import { lockUser, payCheckpoint, payLesson, payOwedLesson, payReview } from '../../services/Xp.js';
 
 // ─── SHARED RESPONSE SCHEMAS ────────────────────────────────────────────────
 
@@ -50,63 +56,6 @@ const toItem = (r: ItemRow) => ({
   ...(r.status === 'started' && typeof r.step === 'number' ? { step: r.step } : {}),
   updatedAt: r.updatedAt.toISOString(),
 });
-
-/** The lesson an item id names, or null for a tour, an offer or a checkpoint */
-const lessonOf = (itemId: string) =>
-  (LEARN_LESSON_IDS as readonly string[]).includes(itemId)
-    ? (itemId as (typeof LEARN_LESSON_IDS)[number])
-    : null;
-
-/**
- * The lowest `step` of an item's current version: a lesson's first funnel step, a checkpoint's
- * question set version. Null for an item with no versions (a tour, an offer)
- */
-const versionFloorOf = (itemId: string): number | null => {
-  const lesson = lessonOf(itemId);
-  // eslint-disable-next-line security/detect-object-injection -- lesson is from the fixed list
-  if (lesson) return LESSON_FIRST_STEP[lesson];
-  return (LEARN_CHECKPOINT_IDS as readonly string[]).includes(itemId)
-    ? CHECKPOINT_VERSION[itemId as (typeof LEARN_CHECKPOINT_IDS)[number]]
-    : null;
-};
-
-/**
- * 🔐 The steps of an item's current version, `from` up to (not including) `to`: a lesson's span
- * from its first step, a checkpoint's one question set. Null for an item with no versions. The one
- * rule the write check, the reads and the takeover all use. (Weighed, review round 34: the whole
- * span, not the lesson's screen count: the server holds no lesson content, and a lesson whose
- * screens change raises its stepBase by the span (lessons.test, the lesson-authoring skill), so a
- * step in the span that names no screen never comes from a released client)
- */
-const versionRange = (itemId: string): { from: number; to: number } | null => {
-  const from = versionFloorOf(itemId);
-  if (from === null) return null;
-  return { from, to: from + (lessonOf(itemId) ? LESSON_VERSION_SPAN : 1) };
-};
-
-/** The same rule as a Prisma filter: a row outside the range (no step, below it, past it) */
-const staleWhere = (range: { from: number; to: number }) => ({
-  OR: [{ step: null }, { step: { lt: range.from } }, { step: { gte: range.to } }],
-});
-
-/**
- * A step outside the item's current version (none counts as outside). A step past the span (a newer
- * version's) counts too: weighed, review after #311. An API rolled back alone across a stepBase
- * raise would hide newer finishes, so such a release says in its APP_LOG entry that the API alone
- * may not be rolled back (git.md, Emergencies)
- */
-const outsideVersion = (range: { from: number; to: number }, step: number | null | undefined) =>
-  typeof step !== 'number' || step < range.from || step >= range.to;
-
-/**
- * 🔐 A row from another version of a lesson or a checkpoint: no step, or one outside the current
- * version's range. Written by an old client, or by an old API machine during a rolling deploy (the
- * reset migrations run before the old machines are gone), so it never counts.
- */
-const isStaleRow = (r: { itemId: string; step?: number | null }) => {
-  const range = versionRange(r.itemId);
-  return range !== null && outsideVersion(range, r.step);
-};
 
 /**
  * A finished Lesson 1 means the welcome card is done with (the reset migration's rule too): saved
@@ -217,7 +166,11 @@ export async function learnRoutes(app: FastifyInstance) {
           200: {
             type: 'object',
             required: ['item'],
-            properties: { item: itemSchema },
+            properties: {
+              item: itemSchema,
+              /** XP this finish or pass paid; absent when it paid nothing */
+              xpAwarded: { type: 'integer' },
+            },
           },
           400: errorResponse,
           401: errorResponse,
@@ -347,13 +300,38 @@ export async function learnRoutes(app: FastifyInstance) {
         // reads a finished Lesson 1 as the card done with. One is saved only where an old finish is
         // about to be hidden or replaced: the reset migration and the takeover; GET answers one for
         // an old finish in between)
-        const row = await app.prisma.learningProgress.upsert({
+        const save = {
           where: { userId_itemId: { userId, itemId } },
           create: { userId, itemId, status, step: step ?? null },
           update: { status, step: step ?? null },
           select: ROW,
+        };
+        // A tour pays no XP
+        if (!lessonId && !isCheckpoint(itemId)) {
+          const row = await app.prisma.learningProgress.upsert(save);
+          return reply.send({ item: toItem(row) });
+        }
+        const now = new Date();
+        await joinLeague(app, userId, now);
+        // The save and its XP in one transaction: a failure keeps neither, so a resend still pays
+        const { row, xp } = await app.prisma.$transaction(async (tx) => {
+          await lockUser(tx, userId);
+          const before = await tx.learningProgress.findUnique({
+            where: save.where,
+            select: ROW,
+          });
+          // Only a first finish pays: a replay of a finished lesson never does (no backfill)
+          const first = before?.status !== 'completed' || isStaleRow(before);
+          const row = await tx.learningProgress.upsert(save);
+          if (!first) {
+            return { row, xp: lessonId ? await payOwedLesson(tx, userId, lessonId, now) : 0 };
+          }
+          const xp = lessonId
+            ? await payLesson(tx, userId, lessonId, now)
+            : await payCheckpoint(tx, userId, itemId, now);
+          return { row, xp };
         });
-        return reply.send({ item: toItem(row) });
+        return reply.send({ item: toItem(row), ...(xp > 0 ? { xpAwarded: xp } : {}) });
       }
 
       // 🔐 A dismissal only creates the row: it never overwrites a completion
@@ -415,6 +393,76 @@ export async function learnRoutes(app: FastifyInstance) {
       }
       await recordLearningEvent(app.prisma, { userId, ...body });
       return reply.status(204).send();
+    }
+  );
+
+  // ─── POST /time ───────────────────────────────────────────────────────────
+  app.post(
+    '/time',
+    {
+      schema: {
+        tags: ['Learn'],
+        summary: 'Report time spent learning',
+        description:
+          'At most 60 seconds a report, and never more than the wall-clock time since the last ' +
+          'one (the first report of a UTC day counts as sent).',
+        security: [{ bearerAuth: [] }],
+        body: {
+          type: 'object',
+          required: ['seconds'],
+          additionalProperties: false,
+          properties: { seconds: { type: 'integer', minimum: 1, maximum: 60 } },
+        },
+        response: {
+          200: {
+            type: 'object',
+            required: ['todaySeconds', 'totalSeconds'],
+            properties: { todaySeconds: { type: 'integer' }, totalSeconds: { type: 'integer' } },
+          },
+          400: errorResponse,
+          401: errorResponse,
+        },
+      },
+      config: { rateLimit: { max: 60, timeWindow: '1 minute' } },
+      onRequest: [app.authenticate],
+    },
+    async (request, reply) => {
+      const { userId } = request.user as { userId: string };
+      const { seconds } = request.body as { seconds: number };
+      const now = new Date();
+      await joinLeague(app, userId, now);
+      return reply.send(await recordTime(app.prisma, userId, seconds, now));
+    }
+  );
+
+  // ─── POST /review ─────────────────────────────────────────────────────────
+  app.post(
+    '/review',
+    {
+      schema: {
+        tags: ['Learn'],
+        summary: 'The daily review was finished',
+        description:
+          'Pays 10 XP once per UTC day, to an account with a finished lesson. `awarded` is the XP ' +
+          'paid by this call (0 when it paid nothing).',
+        security: [{ bearerAuth: [] }],
+        response: {
+          200: {
+            type: 'object',
+            required: ['awarded'],
+            properties: { awarded: { type: 'integer' } },
+          },
+          401: errorResponse,
+        },
+      },
+      config: { rateLimit: { max: 10, timeWindow: '1 minute' } },
+      onRequest: [app.authenticate],
+    },
+    async (request, reply) => {
+      const { userId } = request.user as { userId: string };
+      const now = new Date();
+      await joinLeague(app, userId, now);
+      return reply.send({ awarded: await payReview(app.prisma, userId, now) });
     }
   );
 

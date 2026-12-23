@@ -45,6 +45,19 @@ vi.mock('../plugins/prisma.js', () => {
       order: { count: vi.fn() },
       journalEntry: { findMany: vi.fn() },
       user: { updateMany: vi.fn().mockResolvedValue({ count: 1 }) },
+      // Profile and leagues: a finish may pay XP, and habits count time and reviews as learning days.
+      // Here the week is rolled over, the caller is in no ladder and nothing was ever paid
+      learningTime: {
+        findMany: vi.fn().mockResolvedValue([]),
+        aggregate: vi.fn().mockResolvedValue({ _sum: {} }),
+      },
+      xpEvent: {
+        findMany: vi.fn().mockResolvedValue([]),
+        count: vi.fn().mockResolvedValue(0),
+        createMany: vi.fn().mockResolvedValue({ count: 0 }),
+      },
+      leagueWeek: { findUnique: vi.fn().mockResolvedValue({ weekStart: new Date(0) }) },
+      leagueMember: { findUnique: vi.fn().mockResolvedValue({ userId: 'user-1' }) },
       // An interactive transaction runs its callback; a batch runs its operations
       $transaction: vi
         .fn()
@@ -242,7 +255,7 @@ describe('/api/learn/progress', () => {
     expect(app.prisma.learningProgress.createMany).not.toHaveBeenCalled();
   });
 
-  it('PUT completed: should finish Lesson 1 with the upsert alone (the client reads it as the card done)', async () => {
+  it('PUT completed: should finish Lesson 1 without saving a welcome-card row (the client reads it as the card done)', async () => {
     vi.mocked(app.prisma.learningProgress.upsert).mockResolvedValueOnce({
       itemId: 'lesson-01',
       status: 'completed',
@@ -255,7 +268,7 @@ describe('/api/learn/progress', () => {
       headers: auth(),
       payload: { status: 'completed', step: 121 },
     });
-    expect(app.prisma.$transaction).not.toHaveBeenCalled();
+    expect(app.prisma.learningProgress.upsert).toHaveBeenCalledTimes(1);
     expect(app.prisma.learningProgress.createMany).not.toHaveBeenCalled();
   });
 
@@ -1019,7 +1032,7 @@ describe('/api/learn/progress', () => {
     expect(app.prisma.learningProgress.createMany).toHaveBeenCalledTimes(1); // the start's own
   });
 
-  it('PUT completed: should finish any other lesson with the upsert alone, no transaction', async () => {
+  it('PUT completed: should finish any other lesson without saving a welcome-card row', async () => {
     vi.mocked(app.prisma.learningProgress.upsert).mockResolvedValueOnce({
       itemId: 'lesson-coins',
       status: 'completed',
@@ -1032,7 +1045,7 @@ describe('/api/learn/progress', () => {
       headers: auth(),
       payload: { status: 'completed', step: 81 },
     });
-    expect(app.prisma.$transaction).not.toHaveBeenCalled();
+    expect(app.prisma.learningProgress.upsert).toHaveBeenCalledTimes(1);
     expect(app.prisma.learningProgress.createMany).not.toHaveBeenCalled();
   });
 

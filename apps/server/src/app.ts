@@ -22,6 +22,8 @@ import { reportsRoutes } from './routes/reports/index.js';
 import { adminRoutes } from './routes/admin/index.js';
 import { learnRoutes } from './routes/learn/index.js';
 import { notificationsRoutes } from './routes/notifications/index.js';
+import { profileRoutes } from './routes/profile/index.js';
+import { leaderboardRoutes } from './routes/leaderboard/index.js';
 import { testHooksRoutes } from './routes/test/index.js';
 import { errorAlertHook } from './lib/errorAlerts.js';
 
@@ -221,6 +223,8 @@ export async function buildApp() {
   await app.register(adminRoutes, { prefix: '/api/admin' });
   await app.register(learnRoutes, { prefix: '/api/learn' });
   await app.register(notificationsRoutes, { prefix: '/api/notifications' });
+  await app.register(profileRoutes, { prefix: '/api/profile' });
+  await app.register(leaderboardRoutes, { prefix: '/api/leaderboard' });
   // 🔐 Test-only (F2): not registered at all unless ENABLE_TEST_HOOKS=1, which config.ts refuses in
   //    production — the routes then don't exist (404), rather than exist and refuse
   if (config.testHooks) {

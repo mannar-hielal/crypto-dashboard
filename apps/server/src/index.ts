@@ -6,6 +6,7 @@ import { purgeOldActivity } from './services/UserActivity.js';
 import { purgeOldLearningEvents } from './services/LearningEvents.js';
 import { runRefreshTokenPurge } from './services/RefreshTokens.js';
 import { DIGEST_WINDOW_MS, startErrorDigest } from './lib/errorAlerts.js';
+import { startReminderJob } from './services/Reminders.js';
 
 type AppInstance = Awaited<ReturnType<typeof buildApp>>;
 
@@ -107,6 +108,9 @@ try {
       );
     }
   }
+
+  // Opt-in learning reminders, hourly. Safe on every machine: each mail is claimed in the database
+  startReminderJob(app);
 
   // Run the purge job only on a designated worker/instance.
   if (process.env.RUN_PURGE_JOB === 'true') {

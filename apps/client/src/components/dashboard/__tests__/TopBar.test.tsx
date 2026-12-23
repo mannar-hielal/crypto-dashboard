@@ -233,3 +233,40 @@ describe('TopBar signed in', () => {
     expect(useLessonStore.getState().completed).toEqual({});
   });
 });
+
+describe('TopBar account menu', () => {
+  const signIn = (avatarId: string | null) =>
+    useAuthStore.setState({
+      accessToken: 't',
+      user: { id: 'u1', email: 'a@b.c', username: 'alice', avatarId },
+    });
+
+  const renderSignedIn = () =>
+    render(
+      <MemoryRouter initialEntries={['/chart']}>
+        <Routes>
+          <Route path="/chart" element={<TopBar />} />
+          <Route path="/profile" element={<p>profile page</p>} />
+          <Route path="/leaderboard" element={<p>leaderboard page</p>} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+  it('should show the chosen avatar, or the letter with none', () => {
+    signIn('av-07');
+    renderSignedIn();
+    expect(document.querySelector('img[data-avatar="av-07"]')).toBeTruthy();
+    cleanup();
+    signIn(null);
+    renderSignedIn();
+    expect(screen.getByText('A')).toBeTruthy();
+  });
+
+  it.each(['Profile', 'Leaderboard'])('should open %s from the menu', (label) => {
+    signIn(null);
+    renderSignedIn();
+    fireEvent.click(document.querySelector(guideSelector('nav.user-menu'))!);
+    fireEvent.click(screen.getByRole('button', { name: label }));
+    expect(screen.getByText(`${label.toLowerCase()} page`)).toBeTruthy();
+  });
+});

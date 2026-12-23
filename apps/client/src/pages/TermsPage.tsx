@@ -12,7 +12,7 @@ export function TermsPage() {
         description="Terms of service for cryptopapertrade.com — a free crypto paper trading platform."
         path="/terms"
       />
-      <LegalLayout title="Terms of Service" lastUpdated="November 28, 2026" version="1.2">
+      <LegalLayout title="Terms of Service" lastUpdated="December 23, 2026" version="1.3">
         <section>
           <h2>1. Acceptance of Terms</h2>
           <p>
@@ -105,6 +105,19 @@ export function TermsPage() {
             platform and has <strong>no monetary value</strong>. It cannot be withdrawn,
             transferred, or converted into real currency or cryptocurrency under any circumstances.
           </p>
+
+          <h3>XP, leagues and badges</h3>
+          <p>
+            Lessons, checkpoints and daily reviews earn XP. XP, leagues, streaks and badges are for
+            learning only. They have <strong>no monetary value</strong>, cannot be bought, sold or
+            exchanged, and are not a certificate or qualification. Trading and profit never count.
+          </p>
+          <p>
+            You are on the weekly leaderboard by default. Others in your group see your initials,
+            picture, XP and place. You can leave at any time in your profile. We may correct, reset
+            or remove XP or places that were gained by cheating or by a fault, and we may change or
+            end these features.
+          </p>
         </section>
 
         <section>
@@ -188,7 +201,7 @@ export function TermsPage() {
             </li>
             <li>
               <strong>Resend</strong> — transactional email delivery (password reset, newsletter
-              confirmation)
+              confirmation, and the e-mails you opt into)
             </li>
             <li>
               <strong>Fly.io</strong> — backend hosting (EU/US regions)

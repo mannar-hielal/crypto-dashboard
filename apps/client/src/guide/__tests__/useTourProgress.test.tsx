@@ -5,11 +5,13 @@ import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 const getProgress = vi.fn();
 const setProgress = vi.fn();
 const trackEvent = vi.fn();
+const reportTime = vi.fn();
 vi.mock('@crypto-dashboard/sdk', () => ({
   learnApi: {
     getProgress: (...a: unknown[]) => getProgress(...a),
     setProgress: (...a: unknown[]) => setProgress(...a),
     trackEvent: (...a: unknown[]) => trackEvent(...a),
+    reportTime: (...a: unknown[]) => reportTime(...a),
   },
 }));
 
@@ -28,6 +30,8 @@ import { pendingDone, queueDone } from '@/learn/pendingDone';
 import { forgetSignedOutAccount } from '@/learn/signedOut';
 import { useLessonStore } from '@/guide/lessonStore';
 import { useTourStore } from '@/guide/tourStore';
+import { noteActivity, tick } from '@/learn/learningClock';
+import { useRewardStore } from '@/learn/rewardStore';
 import { usePathStore } from '@/learn/pathStore';
 
 const item = (itemId: string, status: string) => ({
@@ -57,6 +61,30 @@ describe('useTourProgress', () => {
     trackEvent.mockResolvedValue(undefined);
   });
   afterEach(() => cleanup());
+
+  it('should report the learning time before it saves a finish, and keep the XP it paid', async () => {
+    const order: string[] = [];
+    reportTime.mockReset();
+    reportTime.mockImplementation(async () => {
+      order.push('time');
+      throw new Error('offline'); // never stops the save
+    });
+    setProgress.mockImplementation(async () => {
+      order.push('save');
+      return { xpAwarded: 30 };
+    });
+    getProgress.mockResolvedValue({ items: [] });
+    renderHook(() => useTourProgress());
+    await waitFor(() => expect(useTourStore.getState().loaded).toBe(true));
+    noteActivity(Date.now());
+    tick(Date.now(), true);
+    act(() =>
+      usePathStore.getState().setProgress({ skippedTours: [], checkpoints: ['checkpoint-ch1'] })
+    );
+    await waitFor(() => expect(useRewardStore.getState().xp['checkpoint-ch1']).toBe(30));
+    expect(order).toEqual(['time', 'save']);
+    expect(reportTime).toHaveBeenCalledWith(1, 'tok');
+  });
 
   it('should load the account’s finished tours and the dismissed card', async () => {
     getProgress.mockResolvedValue({

@@ -10020,3 +10020,34 @@ progress on each changed lesson.
 - The same day, the open points that needed no new material: eight more quizzes (those lessons now
   ask up to 7), two cards cut (L42, L54), and picture labels.
 - **Left open:** fixes that need a new lesson, new drawings or chart scenes, or tour support.
+
+### 2026-12-23 — feat: profile, leagues and daily-return features
+
+Owner-approved; spec and rules in [`PROFILE_AND_LEAGUES.md`](./PROFILE_AND_LEAGUES.md).
+
+- **Owner decision:** the old "no leaderboard or XP" rule (2026-11-18, Lesson 4's entry and the
+  landing page's "We have no leaderboards") is **cancelled**. Everyone with a verified e-mail is on
+  the ladder by default, with a switch to leave. Others see initials, picture, XP and place only.
+  Nothing ever ranks profit or trading. No photo upload, paid rewards or certificates.
+- **XP** (server-awarded, once per key): lesson first finish 15, checkpoint first pass 30, daily
+  review 10 a day. No backfill. A lesson pays only if the tracked seconds are at least
+  60 x (lesson awards held + 1). The client reports time only while a lesson or checkpoint is open,
+  the tab is visible and the learner was active in the last 90 s, and reports before it saves a
+  finish. A lesson that didn't pay is not retried.
+- **Leagues:** five (Seedling, Sprout, Sapling, Oak, Summit), week from Monday 00:00 UTC, groups of
+  30, top 10 with XP move up, rank 21 and below move down in groups of 10 or more.
+- **Client:** avatar in the top bar with Profile and Leaderboard in its menu; `/profile` and
+  `/leaderboard` (signed in, `noindex`, disallowed in `robots.txt`); XP and the new badge at the end
+  of a lesson or checkpoint; daily review; streak freezes; last week's result once
+  (`cd-league-recap:<account>` in localStorage); Export My Data includes the new server data;
+  Privacy 1.9 and Terms 1.3.
+- **Rollback:** the migration (`20261223140000_profile_leagues`) only adds nullable or defaulted
+  columns and new tables, so the previous API runs on the new database, and either side can be
+  rolled back for this feature. Previous web app, new API: it ignores `xpAwarded` and `avatarId`;
+  learners stay on the ladder but have no switch until the web app is back. New web app, previous
+  API: the profile and leaderboard pages say they couldn't load, time reports fail quietly and no XP
+  or time is recorded; lessons still save. This does not lift the rollback rule of the lesson reset
+  released the same day (both sides together).
+- **Terms §16** promises an e-mail for material changes: whether this is one is the owner's call.
+- **Gates:** type-check, lint, `test:coverage`, `format:check`, `case-coverage --strict`, e2e
+  (chromium and mobile-chrome).

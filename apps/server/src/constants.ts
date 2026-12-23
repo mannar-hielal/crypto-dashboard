@@ -501,3 +501,55 @@ export const HABIT_BADGE_IDS = [
   'first-tour',
   'all-tours',
 ] as const;
+
+// ─── Profile and leagues (docs/PROFILE_AND_LEAGUES.md) ──────────────────────
+// Mirrored in the SDK (checked by `profileRules.test.ts`)
+
+export const AVATAR_IDS = [
+  'av-01',
+  'av-02',
+  'av-03',
+  'av-04',
+  'av-05',
+  'av-06',
+  'av-07',
+  'av-08',
+  'av-09',
+  'av-10',
+  'av-11',
+  'av-12',
+  'av-13',
+  'av-14',
+  'av-15',
+  'av-16',
+  'av-17',
+  'av-18',
+  'av-19',
+  'av-20',
+  'av-21',
+  'av-22',
+  'av-23',
+  'av-24',
+] as const;
+
+/** The avatars that open with a checkpoint; every other one is open from the start */
+export const AVATAR_UNLOCKS: Partial<
+  Record<(typeof AVATAR_IDS)[number], (typeof LEARN_CHECKPOINT_IDS)[number]>
+> = {
+  'av-17': 'checkpoint-ch3',
+  'av-18': 'checkpoint-ch6',
+  'av-19': 'checkpoint-ch9',
+  'av-20': 'checkpoint-ch12',
+  'av-21': 'checkpoint-ch15',
+  'av-22': 'checkpoint-ch18',
+  'av-23': 'checkpoint-ch21',
+  'av-24': 'checkpoint-ch24',
+};
+
+export const DAILY_GOAL_MINUTES = [5, 10, 15] as const;
+
+/** XP the server pays, once per key */
+export const XP_REWARDS = { lesson: 15, checkpoint: 30, review: 10 } as const;
+
+export const LEAGUE_COUNT = 5;
+export const LEAGUE_GROUP_SIZE = 30;

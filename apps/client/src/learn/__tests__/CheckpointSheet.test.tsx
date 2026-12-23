@@ -18,6 +18,7 @@ import { CheckpointSheet } from '@/learn/CheckpointSheet';
 import { getCheckpoint } from '@/learn/checkpoints';
 import { ART_LABELS, LESSONS } from '@/guide/lessons';
 import { usePathStore } from '@/learn/pathStore';
+import { useRewardStore } from '@/learn/rewardStore';
 
 const checkpoint = getCheckpoint('checkpoint-ch1');
 
@@ -47,6 +48,20 @@ describe('CheckpointSheet', () => {
     useLessonStore.getState().reset();
   });
   afterEach(() => cleanup());
+
+  it('should show the new badge and the XP paid on a first pass only', () => {
+    useRewardStore.getState().reset();
+    usePathStore.getState().startCheckpoint('checkpoint-ch1');
+    renderSheet();
+    answerAll((i) => checkpoint.questions[i].correct);
+    expect(screen.getByText('New badge')).toBeTruthy();
+    expect(screen.getByRole('img', { name: /Chapter 1 badge.*\(earned\)/ })).toBeTruthy();
+    act(() => useRewardStore.getState().paid('checkpoint-ch1', 30));
+    expect(screen.getByText('+30 XP')).toBeTruthy();
+    act(() => usePathStore.getState().startCheckpoint('checkpoint-ch1'));
+    answerAll((i) => checkpoint.questions[i].correct);
+    expect(screen.queryByText('New badge')).toBeNull();
+  });
 
   it('should render nothing when no checkpoint is being taken', () => {
     renderSheet();

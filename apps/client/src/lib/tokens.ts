@@ -289,3 +289,19 @@ export const radius = {
   button: '25px', // primary CTA / pill buttons
   card: '10px', // cards, boxes and panels inside a sheet (the radius the lesson and learn screens use)
 } as const;
+
+// ─── Chapter badges ──────────────────────────────────────────────────────────
+// The shields of the profile page (approved sample v4). Rim: [light, dark] of the metal. Faces cycle
+// by chapter, in step with the patterns in components/profile/badgeArt.ts.
+
+export const badge = {
+  rim: {
+    bronze: ['#e8a06a', '#8a4b22'],
+    silver: ['#eef1f8', '#8a93ad'],
+    gold: ['#ffd96b', '#b07a10'],
+    locked: ['#4a4768', '#2e2c4a'],
+  },
+  faces: ['#7b6cff', '#14b8a6', '#2f9bff', '#f0559f', '#f59e0b'],
+  light: '#fff',
+  shade: '#000',
+} as const;
