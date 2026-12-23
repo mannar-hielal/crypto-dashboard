@@ -544,6 +544,19 @@ const ARTS: LessonArtId[] = [
   'wayIn',
   'recordsSheet',
   'neverGoLive',
+  'peekPlanPage',
+  'scatteredNotes',
+  'planPage',
+  'zoePage',
+  'readInOut',
+  'clueList',
+  'peekBadDay',
+  'fourHardDays',
+  'peekFirstRun',
+  'runStrip',
+  'runSheet',
+  'fourRuns',
+  'lossRun',
 ];
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
@@ -1069,6 +1082,19 @@ const TELLING: LessonArtId[] = [
   'wayIn',
   'recordsSheet',
   'neverGoLive',
+  'peekPlanPage',
+  'scatteredNotes',
+  'planPage',
+  'zoePage',
+  'readInOut',
+  'clueList',
+  'peekBadDay',
+  'fourHardDays',
+  'peekFirstRun',
+  'runStrip',
+  'runSheet',
+  'fourRuns',
+  'lossRun',
 ];
 
 describe('the guides', () => {
@@ -2666,6 +2692,67 @@ describe('LessonArt', () => {
       expect(cls(id, '[class*="up"]'), id).toHaveLength(0);
       expect(cls(id, '[class*="down"]'), id).toHaveLength(0);
     }
+    // Lesson 95 (2026-12-23): eight loose notes, a card of eight numbered lines, Zoe's eight lines, three boxes, a short clue list.
+    // Amber and white only: nothing here is a gain or a loss
+    expect(words('peekPlanPage')).toMatch(
+      /One page.*for all.*Eight.*lines.*Size and.*limits.*Keep.*a copy/
+    );
+    expect(words('scatteredNotes')).toMatch(
+      /Stop idea.*Size sum.*Which coins.*Entry rule.*Exit rule.*\?.*Journal tip.*Lost one.*made up/
+    );
+    expect(cls('scatteredNotes', 'rect[class*="amber"]')).toHaveLength(1);
+    expect(words('planPage')).toMatch(
+      /one page, eight lines.*1.*clock.*2.*coins.*3.*read.*4.*in.*5.*out.*6.*size.*7.*skip.*8.*record/
+    );
+    expect(cls('planPage', 'line')).toHaveLength(8);
+    expect(words('zoePage')).toMatch(
+      /Zoe’s page.*1.*daily candles, 20 min a night.*2.*two coins, no thin hours.*3.*daily chart first.*4.*buy after a close above the zone.*5.*stop under zone, sell at 2 to 1.*6.*risk 1%, ceiling 5%, day stop 2%.*7.*no clean stack, no trade.*8.*one journal line a close.*made up, not advice/
+    );
+    expect(words('readInOut')).toMatch(
+      /lines 3 to 5 of your page.*3.*read.*one fixed order.*4.*in.*a trigger and an order.*5.*out.*a stop and a way out/
+    );
+    expect(words('clueList')).toMatch(
+      /clue list.*a place on the chart.*a candle.*a reading.*two or three, written.*each extra rule is one more to follow/
+    );
+    expect(cls('clueList', 'rect[class*="amber"]')).toHaveLength(3);
+    for (const id of ['scatteredNotes', 'planPage', 'zoePage', 'readInOut', 'clueList'] as const) {
+      expect(cls(id, '[class*="up"]'), id).toHaveLength(0);
+      expect(cls(id, '[class*="down"]'), id).toHaveLength(0);
+    }
+    // Lesson 96 (2026-12-23): the peek, and four tiles, amber and white only
+    expect(words('peekBadDay')).toMatch(
+      /Hard.*days.*Read the.*page.*Silent.*lines.*Change.*at review/
+    );
+    expect(words('fourHardDays')).toMatch(/Stop.*fires.*Jump.*past.*Day.*limit.*Target.*passed/);
+    expect(cls('fourHardDays', 'rect[class*="stroke"]')).toHaveLength(4);
+    expect(cls('fourHardDays', '[class*="up"]')).toHaveLength(0);
+    expect(cls('fourHardDays', '[class*="down"]')).toHaveLength(0);
+    // Lesson 97 (2026-12-23): the peek, 25 trades with five stops in a row, 25 rows of five boxes, four batches, three strips
+    expect(words('peekFirstRun')).toMatch(
+      /A batch.*of 25.*Score the.*following.*What 25.*can show.*Paper is.*not real/
+    );
+    expect(words('runStrip')).toMatch(
+      /25 trades, made up.*trades 14 to 18: five stops in a row.*13 wins above the line, 12 stops below/
+    );
+    expect(cls('runStrip', 'rect[class*="up"]')).toHaveLength(13);
+    expect(cls('runStrip', 'rect[class*="down"]')).toHaveLength(12);
+    expect(cls('runStrip', 'rect[class*="amber"]')).toHaveLength(1);
+    expect(words('runSheet')).toMatch(
+      /Entry.*Stop.*Size.*Target.*Exit.*one batch: 25 trades, 5 boxes each/
+    );
+    expect(cls('runSheet', 'rect[class*="white"]')).toHaveLength(125);
+    expect(words('fourRuns')).toMatch(
+      /9.*14.*neither 2.*2021–23.*11.*11.*neither 3.*2023–24.*13.*7.*neither 5.*2024.*9.*7.*neither 9.*2024–26.*three coins, one rule, our recipe/
+    );
+    expect(cls('fourRuns', 'rect[class*="up"]')).toHaveLength(4);
+    expect(cls('fourRuns', 'rect[class*="down"]')).toHaveLength(4);
+    expect(words('lossRun')).toMatch(
+      /five losses in a row, 25 trades.*60% wins.*12\.8%.*50%.*31\.2%.*40%.*56\.9%.*exact sums: a model/
+    );
+    // Three strips: 10, 12 and 15 losses of 25, each with one stretch of five outlined
+    expect(cls('lossRun', 'rect[class*="down"]')).toHaveLength(37);
+    expect(cls('lossRun', 'rect[class*="up"]')).toHaveLength(38);
+    expect(cls('lossRun', 'rect[class*="amber"]')).toHaveLength(3);
     // 5% a trade: 0.95^14 is under one half and 0.95^13 is over it
     expect([0.95 ** 13 > 0.5, 0.95 ** 14 < 0.5, (0.95 ** 14).toFixed(3)]).toEqual([
       true,

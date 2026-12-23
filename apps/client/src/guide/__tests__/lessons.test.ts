@@ -313,7 +313,10 @@ describe('lessons', () => {
           lesson.id === 'lesson-practice-vs-real' ||
           lesson.id === 'lesson-ready-check' ||
           lesson.id === 'lesson-money-rules' ||
-          lesson.id === 'lesson-platform-check'
+          lesson.id === 'lesson-platform-check' ||
+          lesson.id === 'lesson-plan-page' ||
+          lesson.id === 'lesson-bad-day' ||
+          lesson.id === 'lesson-first-run'
         ) {
           expect([lesson.tour, lesson.tryWidget, lesson.tryIntro]).toEqual([
             undefined,
@@ -494,6 +497,9 @@ describe('lessons', () => {
       ['lesson-ready-check', 92, 'A fair check of your practice log'],
       ['lesson-money-rules', 93, 'Money rules, written first'],
       ['lesson-platform-check', 94, 'Check the place before the trade'],
+      ['lesson-plan-page', 95, 'One page, eight lines'],
+      ['lesson-bad-day', 96, 'Rules for a bad day'],
+      ['lesson-first-run', 97, 'Your first run of trades'],
     ]);
   });
 
@@ -733,6 +739,9 @@ describe('lessons', () => {
       'Math: a flat cost hurts small',
       'Money out, decided early',
       'Math: what a micro-test costs',
+      'Math: fill the size line',
+      'Math: size from a far stop',
+      'Math: a batch’s score',
     ]);
   });
 
@@ -9466,6 +9475,471 @@ describe('lessons', () => {
     expect(l.recap?.title).toBe('Check the place before the trade');
     expect(l.stepBase).toBe(60);
     expect(LESSON_FIRST_STEPS['lesson-platform-check']).toBe(61);
+  });
+
+  it('should keep Lesson 95’s sums, callbacks, quizzes and reconciliation edits true (2026-12-23)', () => {
+    const l = getLesson('lesson-plan-page');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const built = (id: Parameters<typeof getLesson>[0]) => JSON.stringify(getLesson(id));
+    // The sums: Zoe's size line on a made-up 3,000.00 account (risk 1%, buy 12.00, stop 11.00)
+    const math = card('Math: fill the size line').math!;
+    expect(math.steps.map((x) => x.sum)).toEqual([
+      '3,000.00 × 0.01 = 30.00',
+      '12.00 − 11.00 = 1.00',
+      '30.00 ÷ 1.00 = 30',
+      '30 × 12.00 = 360.00',
+      '360.00 ÷ 3,000.00 = 0.12',
+      '3,000.00 × 0.05 = 150.00',
+    ]);
+    for (const step of math.steps) {
+      expect(step.label.length, step.label).toBeLessThanOrEqual(24);
+      expect(step.sum, step.sum).toMatch(/^[^=≈]+ [−+×÷] [^=≈]+ [=≈] [^=≈]+$/);
+    }
+    const risk = 3000 * 0.01;
+    expect([risk, 12 - 11, risk / (12 - 11), 30 * 12, (30 * 12) / 3000, 3000 * 0.05]).toEqual([
+      30, 1, 30, 360, 0.12, 150,
+    ]);
+    expect(math.answer).toMatch(/Line 6 gives 30 coins.*12% of the account.*about 1%.*before fees/);
+    // The fourth trade: 50 + 40 + 30 = 120 of 150, 30 left; a fourth at 60 would make 180, which is 6%
+    expect([50 + 40 + 30, 150 - (50 + 40 + 30), 50 + 40 + 30 + 60, (180 / 3000) * 100]).toEqual([
+      120, 30, 180, 6,
+    ]);
+    expect(card('The fourth trade').quiz!.explain).toMatch(
+      /120\.00 of the 150\.00 ceiling.*30\.00 is left.*180\.00, which is 6%/
+    );
+    // Callbacks said as the built lessons say them (not as the draft did)
+    expect(built('lesson-rule-sheet')).toMatch(
+      /trigger \(Lesson 61\), stop \(Lesson 65\), exit \(Lesson 66\), size \(Lesson 17\) and what you skip.*Lesson 95 grows this sheet into a page for all your trades/
+    );
+    expect(built('lesson-rule-sheet')).toMatch(/A note takes up to 500 characters/);
+    expect(built('lesson-what-to-write')).toMatch(/Export My Data/);
+    expect(built('lesson-why-journal')).toMatch(/newest 200/);
+    expect(built('lesson-total-exposure')).toMatch(/Zoe picks 5%/);
+    expect(built('lesson-spread-risk')).toMatch(
+      /a loss for the day and for the week.*2% a day and 4% a week.*the brake is your rule/
+    );
+    expect(built('lesson-trade-plan')).toMatch(/One “no” means wait/);
+    expect(built('lesson-style-fit')).toMatch(/Which speed fits your life/);
+    expect(built('lesson-price-volume')).toMatch(/One kind of line is one opinion/);
+    expect(built('lesson-confluence')).toMatch(
+      /more than one voice said twice.*A stack is a clue, not a promise/
+    );
+    expect(built('lesson-read-setup')).toMatch(/Read a chart in one fixed order.*the bigger clock/);
+    expect(built('lesson-exit-plan')).toMatch(/Four ways out/);
+    expect(built('lesson-money-rules')).toMatch(/only a written review does/);
+    // The text says what the built lessons and the app say
+    expect(card('Lines 3 to 5: read, in and out').text).toMatch(
+      /^Line 3, how you read: one fixed order, the bigger clock first \(Lesson 71\)\./
+    );
+    expect(card('Keep the clue list short').text).toMatch(
+      /Lesson 51: one kind of line is one opinion.*Lesson 70: clues of different kinds.*a stack is a clue, not a promise/
+    );
+    expect(card('Lines 6 and 7: size, limits and standing aside').text).toMatch(
+      /1%, 5%, 2% and a week limit such as 4% are examples, not advice\. The app will not stop you; the brake is your rule\.$/
+    );
+    expect(card('Line 8: record and review').text).toMatch(
+      /newest 200 lines \(Lesson 79\).*Export My Data \(Lesson 80\) and keep the file private\.$/
+    );
+    expect(card('Write your page').text).toMatch(
+      /500 characters \(Lesson 83\).*RSI, Bollinger Bands or ATR/
+    );
+    // The reconciliation edits (note 349): one clause for the export, no repeated paper-is-not-real line, no new names
+    const all = JSON.stringify(l);
+    expect(all).not.toMatch(
+      /one to one|fills, fees, slippage|Written \d|live account|real money|Tomas|Ivo|Kai|Eva|Leo|Lena|guaranteed|chapter \d|(?<![\d.])[0-9]{3}%|tilt|poker|benchmark|DSM|broker|referral|recommend|Lesson 64|Lesson 57|practice tour|write-plan-page/
+    );
+    expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect([l.tour, l.tryWidget, l.tryIntro]).toEqual([undefined, undefined, undefined]);
+    // Terms: two, on one card; one analogy that says where it stops, told by Berwyn
+    expect(l.cards.flatMap((c) => cardTermIds(c))).toEqual(['trade-plan', 'plan-page']);
+    expect(card('One page for every trade').analogy).toMatchObject({ who: 'tock' });
+    expect(card('One page for every trade').analogy!.text).toMatch(
+      /^Think of it as .* Where it stops matching/
+    );
+    // Pictures: new ones where a reused one would carry other numbers; the peek goes to Berwyn (Lesson 94's is Pulin's)
+    expect(card('What you will learn').art).toBe('peekPlanPage');
+    expect(card('What you will learn').presenter).toMatchObject({ who: 'tock', pose: 'point' });
+    expect(card('Eight notes, no page').art).toBe('scatteredNotes');
+    expect(card('One page for every trade').art).toBe('planPage');
+    expect(card('Zoe’s page').art).toBe('zoePage');
+    expect(ART_LABELS.planPage).toMatch(
+      /eight numbered ruled lines.*clock.*coins.*read.*in.*out.*size.*skip.*record/
+    );
+    expect(ART_LABELS.zoePage).toMatch(/risk 1% with a ceiling of 5% and a day stop of 2%/);
+    // Right answers: the pick; second, third, a match, second; never the longest option
+    const entry = card('Which entry line can I follow?').quiz!;
+    const fourth = card('The fourth trade').quiz!;
+    expect([entry.correct, fourth.correct, l.moment.correct]).toEqual([1, 2, 1]);
+    for (const x of [entry, fourth, l.moment]) {
+      expect(x.options[x.correct].length, x.question).toBeLessThan(
+        Math.max(...x.options.map((o) => o.length))
+      );
+    }
+    expect(l.cards.filter((c) => c.quiz).map((c) => c.quiz!.format ?? 'choice')).toEqual([
+      'pick',
+      'choice',
+      'choice',
+      'match',
+    ]);
+    const pick = card('Pick three: what a page holds').quiz!;
+    expect(pick.tiles!.filter((t) => t.right)).toHaveLength(3);
+    expect(new Set(pick.tiles!.map((t) => t.icon)).size).toBe(6);
+    const pairs = card('Match: a line and its question').quiz!.pairs!;
+    expect(pairs).toHaveLength(4);
+    expect(new Set(pairs.map((p) => p.meaning)).size).toBe(4);
+    expect(l.moment.options).toHaveLength(4);
+    // 18 screens: 15 cards, Your call after the match, the summary, the close; runs of at most three without an answer
+    expect(l.cards).toHaveLength(15);
+    expect(l.momentAfter).toBe(13);
+    expect(lessonScreens(l)).toHaveLength(18);
+    expect(l.checks).toHaveLength(0);
+    let gap = 0;
+    let longestGap = 0;
+    l.cards.forEach((c) => {
+      gap = c.quiz || c.preview ? 0 : gap + 1;
+      longestGap = Math.max(longestGap, gap);
+    });
+    expect(longestGap).toBeLessThanOrEqual(3);
+    for (const c of l.cards.filter((c) => c.text && !c.quiz)) {
+      expect(cardWords(c), c.title).toBeLessThanOrEqual(80);
+    }
+    for (const line of card('What you will learn').preview!) {
+      expect(line.split(/\s+/).length, line).toBeLessThanOrEqual(16);
+    }
+    for (const point of l.recap!.points) {
+      expect(point.text.split(/\s+/).length, point.text).toBeLessThanOrEqual(16);
+    }
+    expect(l.notePrompt).toMatch(/Which of the eight lines could I not fill yet/);
+    expect(l.canDo).toHaveLength(5);
+    expect(l.recap?.title).toBe('One page, eight lines');
+    expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 96, “Rules for a bad day”\.$/);
+    expect(l.stage).toBe('Your plan, start to finish');
+    expect(l.next).toBeUndefined();
+    expect(l.stepBase).toBe(60);
+    expect(LESSON_FIRST_STEPS['lesson-plan-page']).toBe(61);
+  });
+
+  it('should keep Lesson 96’s sums, callbacks, quizzes and reconciliation edits true (2026-12-23)', () => {
+    const l = getLesson('lesson-bad-day');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const built = (id: Parameters<typeof getLesson>[0]) => JSON.stringify(getLesson(id));
+    // The sums: Zoe's real-price buy on a made-up 10,000.00 account, 1% risk, 22 November close, stop 55,000.00
+    const math = card('Math: size from a far stop').math!;
+    expect(math.steps.map((x) => x.sum)).toEqual([
+      '10,000.00 × 0.01 = 100.00',
+      '61,273.70 − 55,000.00 = 6,273.70',
+      '100.00 ÷ 6,273.70 ≈ 0.01594 BTC',
+      '0.01594 × 61,273.70 ≈ 976.70',
+      '976.70 ÷ 10,000.00 ≈ 0.098',
+    ]);
+    for (const step of math.steps) {
+      expect(step.label.length, step.label).toBeLessThanOrEqual(24);
+      expect(step.sum, step.sum).toMatch(/^[^=≈]+ [−+×÷] [^=≈]+ [=≈] [^=≈]+$/);
+    }
+    const risk = 10000 * 0.01;
+    const dist = 61273.7 - 55000;
+    const size = risk / dist;
+    expect(Math.round(dist * 100) / 100).toBe(6273.7);
+    expect(size.toFixed(5)).toBe('0.01594');
+    expect((0.01594 * 61273.7).toFixed(2)).toBe('976.70');
+    expect((976.7 / 10000).toFixed(3)).toBe('0.098');
+    expect(((55000 - 50848) / 55000).toFixed(3)).toBe('0.075');
+    expect(55000 - 50848).toBe(4152);
+    // The worst case on card 5: a sale at the day's low, and the fees at 0.1% each way
+    const worst = (61273.7 - 50848) * 0.01594;
+    expect([worst.toFixed(2), (worst / 100).toFixed(2)]).toEqual(['166.19', '1.66']);
+    expect((976.7 * 0.001 + 0.01594 * 55000 * 0.001).toFixed(2)).toBe('1.85');
+    expect(card('What did the size do?').quiz!.explain).toMatch(
+      /166\.19 before fees, near 1\.7 times that.*about 1\.79/
+    );
+    // The real scenes: spot Bitcoin, the stop line, the buy; the fired scene ends on 3 December, never later
+    const hook = card('The stop day').chart!;
+    const fired = card('What the stop did on 3 December').chart!;
+    expect([hook.category, hook.end, hook.freezeAt, hook.planLine?.price]).toEqual([
+      'spot',
+      '2026-12-02',
+      undefined,
+      55000,
+    ]);
+    expect([fired.category, fired.end, fired.planLine?.price]).toEqual([
+      'spot',
+      '2026-12-03',
+      55000,
+    ]);
+    expect(fired.markers.map((m) => [m.date, m.text])).toEqual([
+      ['2026-11-22', 'Bought 61,273.70'],
+      ['2026-12-03', 'Low 50,848.00'],
+    ]);
+    expect(card('Math: size from a far stop').chart).toBe(fired);
+    expect([hook.fallback, fired.fallback]).toEqual(['stopTrigger', 'stopTrigger']);
+    expect(card('The stop day').text).toMatch(/22 November 2026, 61,273\.70.*Lesson 30.*Lesson 34/);
+    expect(card('What the stop did on 3 December').text).toMatch(
+      /50,848\.00 and closed at 52,851\.10.*4,152\.00 under her stop of 55,000\.00/
+    );
+    // Callbacks said as the built lessons say them (not as the draft did)
+    expect(built('lesson-read-candle')).toMatch(/21 November 2026/);
+    expect(built('lesson-hammer-star')).toMatch(/wait for a close above its high/);
+    expect(built('lesson-stop-orders')).toMatch(/stop/);
+    expect(built('lesson-after-a-loss')).toMatch(/After a loss/);
+    expect(built('lesson-steady-hands')).toMatch(/if-then rule.*A result is not your worth/);
+    expect(built('lesson-pattern-or-luck')).toMatch(/then count again/);
+    expect(built('lesson-forward-test')).toMatch(/stays frozen for a batch/);
+    expect(built('lesson-money-rules')).toMatch(/only a written review does/);
+    expect(built('lesson-rule-sheet')).toMatch(/A note takes up to 500 characters/);
+    expect(built('lesson-plan-page')).toMatch(
+      /1 Daily candles, 20 minutes each evening.*5 Stop under the zone; sell at 2 to 1, or on a close back inside\..*6 Risk 1% a trade, 5% in all, stop for the day at 2%/
+    );
+    expect(built('lesson-spread-risk')).toMatch(/the brake is your rule/);
+    // The reconciliation edits (note 349): no "when the page may change" card, the last pair is line 5, one dated line at a time
+    expect(l.cards.some((c) => c.title === 'When the page may change')).toBe(false);
+    const pairs = card('Match: a hard day and its line').quiz!.pairs!;
+    expect(pairs.map((p) => p.meaning)[3]).toBe('Sell as line 5 says: at 2 to 1');
+    expect(card('Write two silent lines').text).toMatch(/500 characters \(Lesson 83\)/);
+    expect(l.moment.explain).toMatch(/one dated line at a time \(Lessons 86 and 93\)/);
+    const all = JSON.stringify(l);
+    expect(all).not.toMatch(
+      /one to one|fills, fees, slippage|Written \d|live account|real money|Tomas|Ivo|Kai|Eva|Leo|Lena|guaranteed|chapter \d|(?<![\d.])[0-9]{3}%|tilt|poker|benchmark|DSM|broker|referral|recommend|Lesson 57|Lesson 63|Lesson 67|practice tour|plan-silent-day|hammer|\bnight\b/
+    );
+    // Worried only on the stop that fires; no practice, no tour
+    expect(l.cards.filter((c) => c.presenter?.mood === 'worried').map((c) => c.title)).toEqual([
+      'What the stop did on 3 December',
+    ]);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect([l.tour, l.tryWidget, l.tryIntro]).toEqual([undefined, undefined, undefined]);
+    // Terms: one, the stop order; no new concept; the peek goes to Pulin (Lesson 95's is Berwyn's)
+    expect(l.cards.flatMap((c) => cardTermIds(c))).toEqual(['stop-order']);
+    expect(card('What you will learn').art).toBe('peekBadDay');
+    expect(card('What you will learn').presenter).toMatchObject({ who: 'tick', pose: 'point' });
+    expect(card('Four hard days').art).toBe('fourHardDays');
+    expect(card('Zoe’s page, tested').art).toBe('zoePage');
+    // Right answers: third, a match, a pick, an order, second; never the longest option
+    const size_ = card('What did the size do?').quiz!;
+    expect([size_.correct, l.moment.correct]).toEqual([2, 1]);
+    for (const x of [size_, l.moment]) {
+      expect(x.options[x.correct].length, x.question).toBeLessThan(
+        Math.max(...x.options.map((o) => o.length))
+      );
+    }
+    expect(l.cards.filter((c) => c.quiz).map((c) => c.quiz!.format ?? 'choice')).toEqual([
+      'choice',
+      'match',
+      'pick',
+      'order',
+    ]);
+    const pick = card('Pick three: where is the page silent?').quiz!;
+    expect(pick.tiles!.filter((t) => t.right).map((t) => t.label)).toEqual([
+      'A week of small losses, none above 2% in a day',
+      'She is away for six days with a trade open',
+      'She wants to move her stop lower to give the trade room',
+    ]);
+    expect(new Set(pick.tiles!.map((t) => t.icon)).size).toBe(6);
+    expect(pairs).toHaveLength(4);
+    expect(new Set(pairs.map((p) => p.meaning)).size).toBe(4);
+    expect(card('Order: the pressure test').quiz!.steps).toHaveLength(5);
+    expect(l.moment.options).toHaveLength(4);
+    // 16 screens: 13 cards, Your call after the order, the summary, the close; runs of at most three without an answer
+    expect(l.cards).toHaveLength(13);
+    expect(l.momentAfter).toBe(11);
+    expect(lessonScreens(l)).toHaveLength(16);
+    expect(l.checks).toHaveLength(0);
+    let gap = 0;
+    let longestGap = 0;
+    l.cards.forEach((c) => {
+      gap = c.quiz || c.preview ? 0 : gap + 1;
+      longestGap = Math.max(longestGap, gap);
+    });
+    expect(longestGap).toBeLessThanOrEqual(3);
+    for (const c of l.cards.filter((c) => c.text && !c.quiz)) {
+      expect(cardWords(c), c.title).toBeLessThanOrEqual(80);
+    }
+    for (const line of card('What you will learn').preview!) {
+      expect(line.split(/\s+/).length, line).toBeLessThanOrEqual(16);
+    }
+    for (const point of l.recap!.points) {
+      expect(point.text.split(/\s+/).length, point.text).toBeLessThanOrEqual(16);
+    }
+    expect(l.canDo).toHaveLength(3);
+    expect(l.recap?.title).toBe('Rules for a bad day');
+    expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 97, “Your first run of trades”\.$/);
+    expect(l.stage).toBe('Your plan, start to finish');
+    expect(l.next).toBeUndefined();
+    expect(l.stepBase).toBe(60);
+    expect(LESSON_FIRST_STEPS['lesson-bad-day']).toBe(61);
+  });
+
+  it('should keep Lesson 97’s sums, counts, callbacks, quizzes and reconciliation edits true (2026-12-23)', () => {
+    const l = getLesson('lesson-first-run');
+    const card = (title: string) => l.cards.find((c) => c.title === title)!;
+    const built = (id: Parameters<typeof getLesson>[0]) => JSON.stringify(getLesson(id));
+    // The math card: 25 closes of five boxes, 113 ticked
+    const math = card('Math: a batch’s score').math!;
+    expect(math.steps.map((x) => x.sum)).toEqual([
+      '25 × 5 = 125',
+      '125 − 113 = 12',
+      '113 ÷ 125 = 0.904',
+      '0.904 × 100 = 90.4%',
+    ]);
+    for (const step of math.steps) {
+      expect(step.label.length, step.label).toBeLessThanOrEqual(24);
+      expect(step.sum, step.sum).toMatch(/^[^=≈]+ [−+×÷] [^=≈]+ [=≈] [^=≈]+$/);
+    }
+    expect([25 * 5, 125 - 113, (113 / 125).toFixed(3), ((113 / 125) * 100).toFixed(1)]).toEqual([
+      125,
+      12,
+      '0.904',
+      '90.4',
+    ]);
+    // Your call: 104 of 125 ticked, 21 missed, 13 of them the size box
+    expect([125 - 104, (104 / 125).toFixed(3), Math.round((104 / 125) * 100)]).toEqual([
+      21,
+      '0.832',
+      83,
+    ]);
+    expect(l.moment.context).toMatch(/83%: 21 of her 125 boxes are missed, and 13 of those 21/);
+    // Five 1% stops on a made-up 10,000.00
+    expect([(10000 * 0.99 ** 5).toFixed(2), ((1 - 0.99 ** 5) * 100).toFixed(1)]).toEqual([
+      '9509.90',
+      '4.9',
+    ]);
+    expect(l.cards.find((c) => c.title === 'After five stops')!.quiz!.explain).toMatch(
+      /about 31 of 100 batches of 25 at a 50% win rate.*9,509\.90, down 4\.9%/
+    );
+    // The exact chance of five or more losses in a row somewhere in 25 independent trades
+    const chance = (p: number) => {
+      // state: the current run of losses (0 to 4); absorbed at 5
+      let state = [1, 0, 0, 0, 0];
+      let hit = 0;
+      for (let t = 0; t < 25; t++) {
+        const next = [0, 0, 0, 0, 0];
+        for (let k = 0; k < 5; k++) {
+          next[0] += state[k] * p;
+          if (k + 1 === 5) hit += state[k] * (1 - p);
+          else next[k + 1] += state[k] * (1 - p);
+        }
+        state = next;
+      }
+      return (hit * 100).toFixed(1);
+    };
+    expect([chance(0.6), chance(0.5), chance(0.4)]).toEqual(['12.8', '31.2', '56.9']);
+    expect(card('What 25 can and cannot show').text).toMatch(
+      /31\.2% of the time at a 50% win rate.*At 60% wins it is 12\.8%, at 40% 56\.9%/
+    );
+    // Our counts: the first 100 of Lesson 62’s 124 breaks, four batches of 25 (a script over Bybit spot daily candles)
+    const batches = [
+      [9, 14, 2],
+      [11, 11, 3],
+      [13, 7, 5],
+      [9, 7, 9],
+    ];
+    for (const b of batches) expect(b[0] + b[1] + b[2]).toBe(25);
+    expect([0, 1, 2].map((i) => batches.reduce((a, b) => a + b[i], 0))).toEqual([42, 39, 19]);
+    expect(card('The same rule, four batches of 25').text).toMatch(
+      /Batch 1 hit its target 9 times and its stop 14 times; batch 4, 9 and 7.*Lesson 61’s 124 breaks \(Lesson 84 counted 195 trades\)/
+    );
+    expect(built('lesson-entry-styles')).toMatch(/167 pushes.*124 closed above it/);
+    expect(built('lesson-early-or-proof')).toMatch(
+      /50 of the 124 that did still hit the waiting buyer’s stop/
+    );
+    expect(built('lesson-backtest')).toMatch(/195/);
+    // Callbacks said as the built lessons say them (not as the draft did)
+    expect(built('lesson-forward-test')).toMatch(
+      /stays frozen for a batch.*A batch is a first look, not proof/
+    );
+    expect(built('lesson-forward-test')).toMatch(/Your doing: a rule you broke/);
+    expect(built('lesson-what-to-write')).toMatch(
+      /A \[\[plan check\|plan-check\]\] adds target and exit/
+    );
+    expect(built('lesson-what-to-write')).toMatch(/Export My Data downloads one JSON file/);
+    expect(built('lesson-pattern-or-luck')).toMatch(/Change one thing, then count again/);
+    expect(built('lesson-pattern-or-luck')).toMatch(
+      /five tails in a row.*8 times in 10 \(81\.0%\)/
+    );
+    expect(built('lesson-spread-risk')).toMatch(/2% a day and 4% a week/);
+    expect(built('lesson-money-rules')).toMatch(/only a written review does/);
+    expect(built('lesson-practice-vs-real')).toMatch(/What practice leaves out/);
+    expect(built('lesson-ready-check')).toMatch(/not yet is a fine answer/);
+    expect(built('lesson-trade-plan')).toMatch(
+      /Once a week, read your last journal lines in one go/
+    );
+    // The reconciliation edits (note 349): counting wording, Export My Data, the dated card without the fee sentence, "batch"
+    expect(card('How you count').text).toMatch(
+      /close lines in your Journal.*newest 100 closed trades and 200 journal lines \(Lesson 79\).*Export My Data \(Lesson 80\)/
+    );
+    expect(card('Paper is not the real thing').text).toMatch(/Written 23 December 2026\.$/);
+    expect(card('Paper is not the real thing').text).not.toMatch(/fees|slippage/);
+    const all = JSON.stringify(l);
+    expect(all).not.toMatch(
+      /execution gap|run of 25|Tomas|Ivo|Kai|Eva|Leo|Lena|guaranteed|chapter \d|(?<![\d.])[0-9]{3}%|tilt|poker|benchmark|DSM|broker|referral|recommend|sliding|window|practice tour|start-batch|real money/
+    );
+    // Cast: Zoe and the two guides only. Worried mood never (no scam, no live stop); no practice, no tour
+    expect(l.cards.some((c) => c.presenter?.mood === 'worried')).toBe(false);
+    expect(l.cards.some((c) => c.practice)).toBe(false);
+    expect([l.tour, l.tryWidget, l.tryIntro]).toEqual([undefined, undefined, undefined]);
+    // Terms: forward test (owned by Lesson 86) and the new follow score; the plan check is named, not linked
+    expect(l.cards.flatMap((c) => cardTermIds(c))).toEqual(['forward-test', 'follow-score']);
+    // Pictures: the peek goes to Berwyn (Lesson 96’s is Pulin’s), reused ones keep their cards
+    expect(card('What you will learn').art).toBe('peekFirstRun');
+    expect(card('What you will learn').presenter).toMatchObject({ who: 'tock', pose: 'point' });
+    expect(card('Five stops in a row').art).toBe('runStrip');
+    expect([
+      card('How you count').art,
+      card('Score the following').art,
+      card('Reading the batch').art,
+    ]).toEqual(['journalTab', 'twoReceipts', 'journalPattern']);
+    // Right answers: third, a match, first, an order, second; never the longest option
+    const q5 = card('What is the batch testing?').quiz!;
+    const q11 = card('After five stops').quiz!;
+    expect([q5.correct, q11.correct, l.moment.correct]).toEqual([2, 0, 1]);
+    for (const x of [q5, q11, l.moment]) {
+      expect(x.options[x.correct].length, x.question).toBeLessThan(
+        Math.max(...x.options.map((o) => o.length))
+      );
+    }
+    expect(l.cards.filter((c) => c.quiz).map((c) => c.quiz!.format ?? 'choice')).toEqual([
+      'choice',
+      'match',
+      'choice',
+      'order',
+    ]);
+    // The match: each close scores uniquely, 5, 4, 3 and 2 of 5
+    const pairs = card('Match: a close and its score').quiz!.pairs!;
+    expect(pairs.map((p) => p.meaning)).toEqual(['5 of 5', '4 of 5', '3 of 5', '2 of 5']);
+    expect(card('Order: the batch').quiz!.steps).toHaveLength(5);
+    expect(l.moment.options).toHaveLength(4);
+    // 18 screens: 15 cards, Your call after them, the summary and the close; at most three cards without an answer
+    expect(l.cards).toHaveLength(15);
+    expect(lessonScreens(l)).toHaveLength(18);
+    expect(l.checks).toHaveLength(0);
+    let gap = 0;
+    let longestGap = 0;
+    l.cards.forEach((c) => {
+      gap = c.quiz || c.preview ? 0 : gap + 1;
+      longestGap = Math.max(longestGap, gap);
+    });
+    expect(longestGap).toBeLessThanOrEqual(3);
+    // Caps: 80 words a card (the analogy counts), 16 a line of the peek and the recap
+    for (const c of l.cards.filter((c) => c.text && !c.quiz)) {
+      expect(cardWords(c), c.title).toBeLessThanOrEqual(80);
+    }
+    for (const line of card('What you will learn').preview!) {
+      expect(line.split(/\s+/).length, line).toBeLessThanOrEqual(16);
+    }
+    for (const point of l.recap!.points) {
+      expect(point.text.split(/\s+/).length, point.text).toBeLessThanOrEqual(16);
+    }
+    expect(l.canDo).toHaveLength(4);
+    expect(l.notePrompt).toBe(
+      'Write your number of trades and today’s date at the top of your page, or on Zoe’s page if you have none.'
+    );
+    expect(l.recap?.title).toBe('Your first run of trades');
+    expect(l.recap?.highlight?.text).toMatch(
+      /Next up: the final challenge, “Final challenge: your plan”\.$/
+    );
+    expect(l.stage).toBe('Your plan, start to finish');
+    expect(l.next).toBeUndefined();
+    expect(l.stepBase).toBe(60);
+    expect(LESSON_FIRST_STEPS['lesson-first-run']).toBe(61);
   });
 
   it('should keep every funnel step id within the server’s pattern, past each earlier version', () => {

@@ -654,6 +654,27 @@ describe('pathState', () => {
     expect(twentySix.locked).toBe(false);
   });
 
+  it('should open chapter 27 on chapter 26’s checkpoint, with Lessons 95 to 97 and the final challenge, nothing still to write (2026-12-23)', () => {
+    const upTo = (n: number) =>
+      Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
+    expect(pathState({ ...empty(), checkpoints: upTo(25) }).chapters[26].locked).toBe(true);
+    const twentySeven = pathState({ ...empty(), checkpoints: upTo(26) }).chapters[26];
+    expect(twentySeven.chapter).toMatchObject({
+      id: 'ch27',
+      number: 27,
+      title: 'Your plan, start to finish',
+      tone: 'amber',
+    });
+    expect(twentySeven.nodes.map((n) => n.key)).toEqual([
+      'lesson:lesson-plan-page',
+      'lesson:lesson-bad-day',
+      'lesson:lesson-first-run',
+      'checkpoint:checkpoint-ch27',
+    ]);
+    expect((twentySeven.chapter as Chapter & { status: 'open' }).soon).toEqual([]);
+    expect(twentySeven.locked).toBe(false);
+  });
+
   it('should count a chapter’s unwritten stops after its built ones, for the zig-zag', () => {
     const open = CHAPTERS[0] as Chapter & { status: 'open' };
     const partly: Chapter = { ...open, id: 'p', soon: [{ kind: 'lesson', title: 'Later' }] };
