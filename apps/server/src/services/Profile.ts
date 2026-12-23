@@ -4,7 +4,7 @@ import type { FastifyInstance } from 'fastify';
 import type { LeaderboardResponse, ProfileResponse } from '@crypto-dashboard/sdk';
 import { LEARN_LESSON_IDS } from '../constants.js';
 import { loadStreak } from './Habits.js';
-import { isCheckpoint, isStaleRow, lessonOf } from './LearnVersions.js';
+import { isCheckpoint, isStaleRow, lessonOf, versionRange } from './LearnVersions.js';
 import { currentLeague } from './Leagues.js';
 import { weekStartOf } from './leagueRules.js';
 import { utcDay } from './UserActivity.js';
@@ -27,9 +27,14 @@ const countsCache = new WeakMap<object, { at: number; counts: number[] }>();
 async function lessonCounts(prisma: Prisma, now: Date): Promise<number[]> {
   const cached = countsCache.get(prisma);
   if (cached && now.getTime() - cached.at < PERCENTILE_TTL_MS) return cached.counts;
+  // The same rows a profile counts as its own: current versions only, filtered in the database
+  const current = LEARN_LESSON_IDS.map((itemId) => {
+    const { from, to } = versionRange(itemId)!;
+    return { itemId, step: { gte: from, lt: to } };
+  });
   const rows = await prisma.learningProgress.groupBy({
     by: ['userId'],
-    where: { status: 'completed', itemId: { in: [...LEARN_LESSON_IDS] } },
+    where: { status: 'completed', OR: current },
     _count: { _all: true },
   });
   const counts = rows.map((r) => r._count._all);

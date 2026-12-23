@@ -6,6 +6,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { cleanDatabase, createUser, integrationPrisma } from './db.js';
 import { ensureMember, loadLeaderboard, rollOverWeek } from '../../services/Leagues.js';
+import { LESSON_FIRST_STEP } from '../../constants.js';
 import { recordTime } from '../../services/LearningTime.js';
 import { loadProfile } from '../../services/Profile.js';
 import { lockUser, payLesson, payOwedLesson, payReview } from '../../services/Xp.js';
@@ -109,6 +110,29 @@ describe('profile and leagues (Postgres)', () => {
     expect(await run(payOwedLesson, 'lesson-01')).toBe(0);
     const row = await db.leagueMember.findFirst({ where: { userId } });
     expect(row?.xp).toBe(15);
+  });
+
+  it('leaves outdated lesson rows out of everyone’s count, as it does out of your own', async () => {
+    const mine = await verified();
+    const others = await Promise.all(Array.from({ length: 50 }, () => verified()));
+    const row = (userId: string, itemId: string, step: number) => ({
+      userId,
+      itemId,
+      status: 'completed',
+      step,
+    });
+    await db.learningProgress.createMany({
+      data: [
+        row(mine, 'lesson-01', LESSON_FIRST_STEP['lesson-01']),
+        row(mine, 'lesson-02', LESSON_FIRST_STEP['lesson-02']),
+        ...others.map((id) => row(id, 'lesson-01', LESSON_FIRST_STEP['lesson-01'])),
+        // An earlier version's finish: without the filter these learners would count 2, not 1
+        ...others.map((id) => row(id, 'lesson-02', 1)),
+      ],
+    });
+    // Later than the other tests' reads, so their cached counts have expired
+    const profile = await loadProfile(prisma, mine, new Date('2027-03-01T10:00:00Z'), undefined);
+    expect(profile?.percentile).toBe(98);
   });
 
   it('keeps the clock cap across midnight UTC', async () => {
