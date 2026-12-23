@@ -227,7 +227,7 @@ describe('/api/learn/progress', () => {
   it('PUT: should refuse a step past the current version (400: the client keeps it), before any write', async () => {
     const put = (url: string, payload: unknown) =>
       app.inject({ method: 'PUT', url, headers: auth(), payload: payload as never });
-    // Lesson 1's version spans steps 101..100; a checkpoint's is its one set. A 400 (what an older
+    // Lesson 1's version spans steps 101..140; a checkpoint's is its one set. A 400 (what an older
     // API answers a newer client): the client keeps it, unlike an earlier version's 409
     expect(
       (await put('/api/learn/progress/lesson-01', { status: 'started', step: 141 })).statusCode
@@ -828,7 +828,7 @@ describe('/api/learn/progress', () => {
     expect(res.json().item.status).toBe('completed');
   });
 
-  it('PUT started: Lessons 2 to 4 take steps 141 to 180 and refuse 181 (the sneak peek card, 2026-11-22)', async () => {
+  it('PUT started: Lessons 2 to 4 take steps 141 to 180 and refuse 181 (the card moves, 2026-12-23)', async () => {
     const put = (url: string, payload: unknown) =>
       app.inject({ method: 'PUT', url, headers: auth(), payload: payload as never });
     for (const id of ['lesson-ownership', 'lesson-02', 'lesson-04']) {
