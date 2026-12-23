@@ -271,7 +271,6 @@ const ARTS: LessonArtId[] = [
   'peekCycle',
   'cycleLoop',
   'seasons',
-  'phaseBars',
   'cycleLengths',
   'peekLean',
   'leanBend',
@@ -327,7 +326,6 @@ const ARTS: LessonArtId[] = [
   'lineBars',
   'peekFibTargets',
   'extProject',
-  'extMirror',
   'targetBars',
   'scaleOut',
   'peekMomentumRsi',
@@ -810,7 +808,6 @@ const TELLING: LessonArtId[] = [
   'peekCycle',
   'cycleLoop',
   'seasons',
-  'phaseBars',
   'cycleLengths',
   'peekLean',
   'leanBend',
@@ -866,7 +863,6 @@ const TELLING: LessonArtId[] = [
   'lineBars',
   'peekFibTargets',
   'extProject',
-  'extMirror',
   'targetBars',
   'scaleOut',
   'peekMomentumRsi',
@@ -1636,7 +1632,7 @@ describe('LessonArt', () => {
     expect(words('breakRetest')).toMatch(/retest.*a return to the old level/);
     expect(words('stopsBeyond')).toMatch(/stop.*made up: stops wait past a level/);
     expect(words('countBarsBreak')).toMatch(
-      /25 of 40 false.*under 1% beyond.*20 of 55 false.*1% or more beyond.*All: 45 of 95 \(47%\).*our recipe: small, overlapping/
+      /25 of 40 false.*under 1% beyond.*20 of 55 false.*1% or more beyond.*All: 45 of 95 \(47%\).*our own test; a small sample/
     );
     expect(words('volumeBreaks')).toMatch(
       /2\.60x.*Solana.*1\.42x.*Bitcoin.*usual: 1x.*the five days before/
@@ -1662,16 +1658,13 @@ describe('LessonArt', () => {
     expect(words('seasons')).toMatch(
       /winter.*base.*spring.*climb.*summer.*stall.*autumn.*fall.*a map, not a calendar/
     );
-    expect(words('phaseBars')).toMatch(
-      /6,938.*base.*7,236.*climb.*7,308.*stall.*14,490.*fall.*drawn from real numbers.*no volume bars/
-    );
     expect(words('cycleLengths')).toMatch(
       /45.*base.*34.*climb.*37.*stall.*53 so far.*fall.*no calendar, no fixed length/
     );
     // Lesson 43: the lean's road and flip price, its three leans, the falling line and our count
     expect(words('leanBend')).toMatch(/flip price.*a lean, until the flip price/);
     expect(words('flipSteps')).toMatch(
-      /Up.*Neutral.*Down.*up to neutral.*first close under the last low.*neutral to down.*a lower high and a lower low.*down to neutral.*close over the last lower high/
+      /Up.*Neutral.*Down.*up to neutral.*first close under the last low.*neutral to down.*a lower high and a lower low.*down to neutral.*close over the last lower high.*neutral to up.*a higher high and a higher low/
     );
     expect(words('downLine')).toMatch(/first high.*second high.*two highs draw the line/);
     expect(words('countBarsLean')).toMatch(
@@ -1790,12 +1783,9 @@ describe('LessonArt', () => {
     expect(words('lineBars')).toMatch(
       /dip low within 1% of the level.*Lined up: 59 of 289.*20\.4%.*Not lined up: 53 of 360.*14\.7%.*most dips ended elsewhere:.*80% and 85%/
     );
-    // Lesson 54: the first move copied up, its mirror, our count of targets reached, coins sold in two pieces
+    // Lesson 54: the first move copied up, our count of targets reached, coins sold in two pieces
     expect(words('extProject')).toMatch(
       /1\.0.*1\.272.*1\.618.*copy.*high.*low.*dip low.*first move, copied up/
-    );
-    expect(words('extMirror')).toMatch(
-      /1\.0.*1\.272.*1\.618.*copy.*low.*high.*bounce.*first move, copied down/
     );
     expect(words('targetBars')).toMatch(
       /target before a close under the dip low.*1\.0.*48%.*1\.272.*41%.*1\.618.*32%.*white tick: a stop that sells on a touch.*of 282 dips, within 120 days.*how often reached, not a win rate/
@@ -2053,7 +2043,7 @@ describe('LessonArt', () => {
     ).toHaveLength(4);
     // Lesson 69: what the lesson covers, a zone with its wrong price and equal odds, our count near an old high
     expect(words('placeNotOdds')).toMatch(
-      /wrong price.*zone.*line.*odds: same.*at a zone.*anywhere.*SunCoin, made up/
+      /proves it wrong.*zone.*line.*odds: same.*at a zone.*anywhere.*SunCoin, made up/
     );
     expect(words('countBarsPlace')).toMatch(
       /closed lower.*near,.*divergence.*42\.9.*12 of 28.*further,.*70\.8.*17 of 24.*near, plain.*higher highs.*55\.6.*30 of 54.*any day 51\.4.*RSI, three coins, ten days later.*before fees; small sets.*no sign a place helped/
@@ -2069,7 +2059,7 @@ describe('LessonArt', () => {
       /a place.*a shape.*a candle.*a line’s reading.*a bigger clock.*plan.*five kinds of clue/
     );
     expect(words('clueCount')).toMatch(
-      /a place.*floor.*a candle.*hammer.*a line’s reading.*RSI, histogram,.*divergence.*a shape.*a bigger clock.*not counted.*three of our five counted clues.*come from one line/
+      /a place.*floor.*a candle.*hammer.*a line’s reading.*RSI, histogram,.*divergence.*a shape.*weekly chart.*not counted.*three of our five counted clues.*come from one line/
     );
     expect(words('countBarsStack')).toMatch(
       /closed higher.*no clues.*48\.9.*1,418 of.*2,901.*1 clue.*49\.8.*766 of.*1,537.*2 clues.*45\.5.*385 of.*846.*3 or more.*45\.1.*83 of.*184.*any day 48\.5.*three coins, ten days later.*before fees; our recipe.*more clues, fewer days/
@@ -2079,7 +2069,7 @@ describe('LessonArt', () => {
     ).toHaveLength(4);
     // Lesson 71: what the lesson covers, the eight steps of the reading order
     expect(words('readOrder')).toMatch(
-      /1\. bigger clock.*2\. the place.*3\. a shape.*4\. line’s two points.*5\. a candle.*6\. trigger, order.*7\. stop and room.*8\. target and size.*one fixed.*order/
+      /1\. weekly chart.*2\. the place.*3\. a shape.*4\. line’s two points.*5\. a candle.*6\. trigger, order.*7\. stop and room.*8\. target and size.*one fixed.*order/
     );
     expect(
       render(<LessonArt id="readOrder" />).container.querySelectorAll('rect[class*="panel"]')
@@ -2147,7 +2137,7 @@ describe('LessonArt', () => {
       /SunCoin: 1,000 million coins.*40%.*24%.*20%.*16%.*40% community · 24% team.*20% early backers · 16% project fund.*made up/
     );
     expect(words('arbSplit')).toMatch(
-      /DAO treasury 35\.28%.*team, contributors, advisors 26\.94%.*investors 17\.53%.*users \(airdrop\) 11\.62%.*Foundation 7\.5%.*DAOs \(airdrop\) 1\.13%.*read 22 Dec 2026.*striped: on a vesting lock.*not a coin you can trade here/
+      /vote-run fund \(DAO\) 35\.28%.*team, contributors, advisors 26\.94%.*investors 17\.53%.*users, given free 11\.62%.*Arbitrum Foundation 7\.5%.*other DAOs, free 1\.13%.*read 22 Dec 2026.*striped: on a vesting lock.*not a coin you can trade here/
     );
     expect(words('unlockSize')).toMatch(
       /500 million out.*\+ 100 million = 20% of 500 million.*4,000 million out.*\+ 100 million = 2\.5% of 4,000 million.*each long bar is the coins already out/
@@ -2191,7 +2181,7 @@ describe('LessonArt', () => {
       /RiverCoin, made up: 4,000 coins.*600 at labelled exchange addresses.*3,400 elsewhere.*600 ÷ 4,000 = 15%/
     );
     expect(words('countBarsFlow')).toMatch(
-      /higher 30 days later.*60%.*50%.*first 20.*40%.*60%.*next 20.*50%.*55%.*all 40.*amber: after a fall in the balance.*white: after a rise.*RiverCoin, made up · 40 stretches/
+      /higher 30 days later.*60%.*50%.*first 20.*40%.*60%.*next 20.*50%.*55%.*all 40.*amber: after exchanges held fewer.*white: after they held more.*RiverCoin, made up · 40 stretches/
     );
     // Lesson 77: three made-up books, two bars, a line over a mark, two scales, two rows of coins, five stretches
     expect(words('stickerBooks')).toMatch(

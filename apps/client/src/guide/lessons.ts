@@ -440,11 +440,10 @@ export type LessonArtId =
   | 'peekDips'
   | 'dipOrTurn'
   | 'countBarsBounce'
-  /** Lesson 42 (2026-12-21): the four-part map, the seasons, volume per part and the parts' lengths */
+  /** Lesson 42 (2026-12-21): the four-part map, the seasons and the parts' lengths */
   | 'peekCycle'
   | 'cycleLoop'
   | 'seasons'
-  | 'phaseBars'
   | 'cycleLengths'
   /** Lesson 43 (2026-12-21): a lean with a flip price, the three leans and the steps between, a falling line, our count */
   | 'peekLean'
@@ -509,10 +508,9 @@ export type LessonArtId =
   | 'peekLineUp'
   | 'lineUp'
   | 'lineBars'
-  /** Lesson 54 (2026-12-22, chapter 15): the first move copied up from the dip low and its mirror, our count of targets reached, coins sold in two pieces */
+  /** Lesson 54 (2026-12-22, chapter 15): the first move copied up from the dip low, our count of targets reached, coins sold in two pieces */
   | 'peekFibTargets'
   | 'extProject'
-  | 'extMirror'
   | 'targetBars'
   | 'scaleOut'
   /** Lesson 55 (2026-12-22, chapter 16): a gap over ten candles, a speedometer, a 0 to 100 dial (with its two marks), 14 real daily changes, our count after an RSI over 70 */
@@ -1217,7 +1215,7 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
   stopsBeyond:
     'A flat dashed ceiling line with several small stop tags just above it and an arrow of price pushing up through them, the next tags tipping over, with the caption made up: stops wait past a level.',
   countBarsBreak:
-    'Two bars of false breakouts, closed back under the top. Under 1% beyond the level: 25 of 40 false. 1% or more beyond: 20 of 55 false. A dashed line at all: 45 of 95 (47%), with the caption our recipe: small, overlapping.',
+    'Two bars of false breakouts, closed back under the top. Under 1% beyond the level: 25 of 40 false. 1% or more beyond: 20 of 55 false. A dashed line at all: 45 of 95 (47%), with the caption our own test; a small sample.',
   volumeBreaks:
     'Two bars, Solana on 18 September at 2.60x and Bitcoin on 13 August at 1.42x, each against one dashed line at the usual, 1x, with the caption usual = the five days before.',
   peekLevelPlan:
@@ -1238,8 +1236,6 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'A loop of four parts joined by arrows: base, climb, stall, fall. The base is lit, with the caption Bitcoin, 5 July to 18 August 2026: 61,308.80 to 66,968.50.',
   seasons:
     'Four columns tying each season to a part of the map: winter to base, spring to climb, summer to stall, autumn to fall, each with a small line of its shape, under the caption a map, not a calendar.',
-  phaseBars:
-    'Four bars of the typical daily volume in Bitcoin for each part: base 6,938, climb 7,236, stall 7,308 and fall 14,490, with the caption drawn from real numbers, the app draws no volume bars.',
   cycleLengths:
     'Four bars of how many days each part lasted: base 45, climb 34, stall 37 and fall 53 so far, with the caption no calendar, no fixed length.',
   peekLean:
@@ -1247,7 +1243,7 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
   leanBend:
     'A drawn road with one bend and a small figure leaning into it, with a dotted marker labelled flip price where the road straightens, under the caption a lean, until the flip price.',
   flipSteps:
-    'Three boxes, up, neutral and down, joined by arrows. Up to neutral: first close under the last low. Neutral to down: a lower high and a lower low. Down to neutral: a close over the last lower high.',
+    'Three boxes, up, neutral and down, joined by arrows. Up to neutral: first close under the last low. Neutral to down: a lower high and a lower low. Down to neutral: a close over the last lower high. Neutral to up: a higher high and a higher low.',
   downLine:
     'A drawn falling zigzag with a dashed line sloping down over two of its tops and a third top just under the line, with the caption two highs draw the line.',
   countBarsLean:
@@ -1348,8 +1344,6 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'The lesson’s four topics as a numbered path: copy the move, three clicks, how often reached, sell in pieces.',
   extProject:
     'A made-up climb from a low to a high and a dip, with a bracket on the first move, a bracket of the same size copied up from the dip low, and three dashed lines above the old high at 1.0, 1.272 and 1.618 times the move, with the caption first move, copied up.',
-  extMirror:
-    'The same drawing upside down: a fall from a high to a low and a bounce, with a bracket of the first move copied down from the bounce and three dashed lines at 1.0, 1.272 and 1.618 times the move, with the caption first move, copied down.',
   targetBars:
     'Three bars from our count of 282 dips: a target one first move above the dip low came before a close under the dip low 48% of the time for the 1.0 line, 41% for 1.272 and 32% for 1.618, each with a white tick for a stop that fires on a touch, at 42%, 36% and 28%.',
   scaleOut:
@@ -1381,7 +1375,7 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
   twoThermometers:
     'Two thermometers on one wall with a window between them, one reading 22 and the other 24, with the words same air and one room.',
   peekBands:
-    'The lesson’s four topics as a numbered path: an average and a gap, wide or narrow lines, not a fence, a touch is no signal.',
+    'The lesson’s four topics as a numbered path: an average and a gap, wide or narrow lines, not a fence, a close beyond is no signal.',
   distanceBars:
     'SunCoin, made up: four closes, 96, 104, 96 and 104, round a dashed average line at 100, each with a bar showing it sits 4 from the average, with the caption average 100: every close is 4 away.',
   bandLines:
@@ -1479,9 +1473,9 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
   countBarsDivergence:
     'Four bars of how often the close ten days later went the way each kind hints, in our count on the RSI: regular bullish 32.6% higher, 14 of 43; hidden bullish 50.0% higher, 35 of 70; regular bearish 55.8% lower, 29 of 52; hidden bearish 50.0% lower, 31 of 62; with dashed lines for any day, 48.5% higher and 51.4% lower, and the captions RSI, three coins, ten days later, overlapping days, before fees, a tilt, not a test.',
   peekDivergencePlaces:
-    'The lesson’s four topics as a numbered path: a place to look, zones and shapes, a place is no odds, and a wrong price.',
+    'The lesson’s four topics as a numbered path: a place to look, zones and shapes, a place is no odds, and what proves it wrong.',
   placeNotOdds:
-    'A band called zone, a dashed line above it called wrong price, a dotted line under it with an arrow turning down, and two equal bars called odds: same, at a zone and anywhere, with the caption SunCoin, made up.',
+    'A band called zone, a dashed line above it called proves it wrong, a dotted line under it with an arrow turning down, and two equal bars called odds: same, at a zone and anywhere, with the caption SunCoin, made up.',
   countBarsPlace:
     'Three bars of how often the close ten days later was lower, in our count of regular bearish divergences on the RSI: a second high near the first 42.9%, 12 of 28; a second high further away 70.8%, 17 of 24; plain higher highs near an old high 55.6%, 30 of 54; with a dashed line for any day, 51.4% lower, and the captions RSI, three coins, ten days later, before fees, small sets.',
   peekConfluence:
@@ -1489,13 +1483,13 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
   clueSources:
     'Five boxes, a place, a shape, a candle, a line’s reading and a bigger clock, each joined by a line to one arrow that points to a plan box, with the caption five kinds of clue.',
   clueCount:
-    'The same five boxes with the ones we count marked: under a place the word floor, under a candle the word hammer, and under a line’s reading RSI, histogram and divergence together; a shape and a bigger clock drawn dashed and marked not counted, with the caption three of our five counted clues come from one line.',
+    'The same five boxes with the ones we count marked: under a place the word floor, under a candle the word hammer, and under a line’s reading RSI, histogram and divergence together; a shape and the weekly chart drawn dashed and marked not counted, with the caption three of our five counted clues come from one line.',
   countBarsStack:
     'Four bars of how often the close ten days later was higher, by how many of our five clues showed: no clues 48.9%, 1,418 of 2,901; one clue 49.8%, 766 of 1,537; two clues 45.5%, 385 of 846; three or more 45.1%, 83 of 184; with a dashed line for any day, 48.5%, and the captions three coins, ten days later, before fees, our recipe, and more clues, fewer days.',
   peekReadSetup:
     'The lesson’s four topics as a numbered path: read in order, plan the entry, stop and target, and is it worth the risk.',
   readOrder:
-    'Eight boxes one under the other in a fixed order: 1 bigger clock, 2 the place, 3 a shape, 4 line’s two points, 5 a candle, 6 trigger, order, 7 stop and room, 8 target and size, with one arrow down beside them and the words one fixed order.',
+    'Eight boxes one under the other in a fixed order: 1 weekly chart, 2 the place, 3 a shape, 4 line’s two points, 5 a candle, 6 trigger, order, 7 stop and room, 8 target and size, with one arrow down beside them and the words one fixed order.',
   peekBehindPrice:
     'The lesson’s four topics as a numbered path: a price and the thing behind it, four questions, where to look, and not a signal.',
   priceAndThing:
@@ -1539,7 +1533,7 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
   splitBar:
     'A bar of 1,000 million SunCoin, made up, split four ways: community 40%, team 24%, early backers 20% and project fund 16%, each named in a line under the bar.',
   arbSplit:
-    'A bar of Arbitrum’s 10 billion starting coins, split six ways: DAO treasury 35.28%, team, contributors and advisors 26.94%, investors 17.53%, users (airdrop) 11.62%, Foundation 7.5% and DAOs (airdrop) 1.13%. The team, investors and Foundation parts are striped, meaning on a vesting lock. Captions: Arbitrum docs, read 22 Dec 2026; striped means on a vesting lock; not a coin you can trade here.',
+    'A bar of Arbitrum’s 10 billion starting coins, split six ways: a vote-run fund (DAO) 35.28%, team, contributors and advisors 26.94%, investors 17.53%, users, given free, 11.62%, the Arbitrum Foundation 7.5% and other DAOs, given free, 1.13%. The team, investors and Foundation parts are striped, meaning on a vesting lock. Captions: Arbitrum docs, read 22 Dec 2026; striped means on a vesting lock; not a coin you can trade here.',
   unlockSize:
     'Two long bars, each the coins already out: 500 million in the first and 4,000 million in the second. A short piece of 100 million sits at the end of each: a fifth of the first bar, 20%, and a sliver of the second, 2.5%. A caption says each bar is the coins already out.',
   unlockDay:
@@ -1561,7 +1555,7 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
   factSheet:
     'A one-page sheet headed each line: a date and a source, with five lines: what it does, coins out and the most, when locked coins open, how it is used: one count, and, in amber, what would change my mind.',
   peekPublicLedger:
-    'The lesson’s four topics as a numbered path: on-chain data, a block explorer, coins on exchanges and our count.',
+    'The lesson’s four topics as a numbered path: on-chain data, a block explorer, coins on exchanges and a made-up count.',
   flowPost:
     'A made-up social post, labelled made-up post, reading 7,500 coins just landed on an exchange. Dump coming? Under it three friends answer in bubbles: Sell now, Short it and Ignore it.',
   explorerPage:
@@ -1571,7 +1565,7 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
   exchangeShare:
     'One long bar for RiverCoin’s 4,000 coins, made up, with 600 of them in amber at labelled exchange addresses and 3,400 elsewhere, and the sum 600 ÷ 4,000 = 15%.',
   countBarsFlow:
-    'Three pairs of bars of how often the price was higher 30 days later, in RiverCoin’s made-up count: the first 20 stretches, 60% after a fall in the exchange balance and 50% after a rise; the next 20, 40% and 60%; all 40, 50% and 55%. Notes say amber is after a fall in the balance, white after a rise, and RiverCoin, made up, 40 stretches.',
+    'Three pairs of bars of how often the price was higher 30 days later, in RiverCoin’s made-up count: the first 20 stretches, 60% after fewer coins were held at exchanges and 50% after more; the next 20, 40% and 60%; all 40, 50% and 55%. Notes say amber is after fewer coins were held at exchanges, white after more, and RiverCoin, made up, 40 stretches.',
   peekHolderCosts:
     'The lesson’s four topics as a numbered path: realized cap, MVRV and NUPL, long-term holders and our count.',
   stickerBooks:
@@ -2457,10 +2451,10 @@ const lesson01: Lesson = {
       title: 'Going short',
       art: 'shortGame',
       presenter: { who: 'tock', mood: 'calm', pose: 'stand' },
-      text: 'Going **short**, on our USDT Perpetual market, is the mirror move: you win when the price falls.',
+      text: 'Going **short**, on our USDT Perpetual market, means you win when the price falls.',
       analogy: {
         who: 'tock',
-        text: 'Think of it as borrowing. A friend lends you a $60 game, and you sell it. Next month it’s $40: buy one, give it back, keep $20. If it hits $90, you lose $30. Here nothing is borrowed. You put up some money, called margin, and gain or lose the difference. While it is open, you pay or receive a small funding fee.',
+        text: 'Think of it as borrowing. A friend lends you a $60 game; you sell it. At $40, buy one, give it back and keep $20. At $90, you lose $30. Here nothing is borrowed: a perpetual is a contract that follows the price. You put up a deposit, called margin, and gain or lose the difference. While open, you pay or receive a small funding fee.',
       },
       practice: { tour: 'practice-short', label: 'Try a short on the real chart' },
     },
@@ -3405,6 +3399,22 @@ const lesson04: Lesson = {
       },
     },
     {
+      title: 'Which is true of both?',
+      quiz: {
+        question:
+          'A trader’s day showed about 8% and an investor’s year about 58%. What is true of both numbers?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'The bigger one shows that investing beats trading',
+          'Each was seen in hindsight, so neither is a result to count on',
+          'The smaller one shows a trader can earn that each day',
+        ],
+        correct: 1,
+        explain:
+          'Nobody knew those prices in advance, so real trades earn less and can lose. One is a day and the other a year, so they do not compare the two styles. One lucky day is not every day.',
+      },
+    },
+    {
       title: 'What it means',
       art: 'threePaths',
       presenter: { who: 'tock', mood: 'smile', pose: 'stand' },
@@ -3904,8 +3914,8 @@ const lessonWallets: Lesson = {
       presenter: { who: 'tick', mood: 'smile', pose: 'point' },
       preview: [
         'Where your crypto really lives: a wallet holds keys, not coins',
-        'Custodial or non-custodial: who holds the key',
         'How to keep a recovery phrase safe',
+        'Custodial or non-custodial: who holds the key',
         'Which wallet fits which job: hot for spending, cold for keeping',
       ],
     },
@@ -4146,12 +4156,12 @@ const lessonWallets: Lesson = {
     title: 'Wallets and keys',
     points: [
       { text: 'A wallet holds keys, not coins.' },
-      { text: 'Custodial: a company holds the key. Non-custodial: you do.' },
       { text: 'Your recovery phrase rebuilds your keys: paper, offline, never shared.' },
+      { text: 'Custodial: a company holds the key. Non-custodial: you do.' },
       { text: 'Hot for spending, cold for keeping.' },
     ],
     highlight: {
-      text: 'You can now say where your crypto really lives, what custodial and non-custodial mean, how to keep a recovery phrase safe, and choose a wallet for a job. Next up: why sending crypto costs a fee.',
+      text: 'You can now say where your crypto really lives, how to keep a recovery phrase safe, what custodial and non-custodial mean, and choose a wallet for a job. Next up: why sending crypto costs a fee.',
     },
   },
   access: FREE,
@@ -8254,6 +8264,22 @@ const lessonSpreadRisk: Lesson = {
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
       text: 'A stop-loss limits one trade. A bad day or week needs its own limit, written before you start. The ceiling is checked before you open trades. The day limit says when to stop. For example, 2% a day and 4% a week: an example, not advice. At a limit, stop and review. Our app will not stop you: the brake is your rule.',
     },
+    {
+      title: 'At the day limit',
+      quiz: {
+        question:
+          'Zoe wrote a limit of 2% a day and 4% a week. Today her losses reach 2%. What does her rule say?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'Open one more trade to win the 2% back',
+          'Carry on, because the week limit of 4% is not reached',
+          'Stop for today and review what happened',
+        ],
+        correct: 2,
+        explain:
+          'Each limit works on its own: the day limit says when to stop, even with room left in the week. Trying to win it back adds risk on a bad day. The app will not stop you, so the rule is yours to keep.',
+      },
+    },
   ],
   // Your call, after the last card: the urge to double up
   moment: {
@@ -9409,6 +9435,22 @@ const lessonReadCandle: Lesson = {
       text: 'From Lesson 1, crypto never closes, so one candle ends as the next begins. On Bybit’s daily candles, each one opened at exactly the price the last one closed at. From 1 January to 20 December 2026 that was true for all 353 pairs of days, for Bitcoin, Solana and Chainlink. So the candles form a chain. A big jump showed as a long body or a long wick, not as an empty space between candles.',
     },
     {
+      title: 'Where does a jump show?',
+      quiz: {
+        question:
+          'Price jumps a long way during the day on a Bybit daily chart. Where do the candles usually show it?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'In a long body or a long wick',
+          'In an empty space between two candles',
+          'In a missing candle, while the market waits',
+        ],
+        correct: 0,
+        explain:
+          'Crypto never closes, so one candle ends as the next begins. On Bybit’s daily candles each opened where the last one closed, so a big jump showed inside a candle, as body or wick.',
+      },
+    },
+    {
       title: 'Pick 3: what a long upper wick tells',
       quiz: {
         format: 'pick',
@@ -9777,6 +9819,22 @@ const lessonSwingsTrends: Lesson = {
       text: 'On 14 May a second lower high formed. On 15 May the day closed just under the last swing low, 79,179.80. A close (where the day ends) under a low matters more than a short dip under it, because price did not come back that day.',
     },
     {
+      title: 'A dip or a close?',
+      quiz: {
+        question:
+          'SunCoin is made up. Its last swing low is 50.00. Today’s low was 49.50 and the day closed at 50.80. Did it close under the low?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'Yes: price traded under 50.00, so the low is broken',
+          'No: it only dipped under, and closed back above',
+          'Yes: any touch under a swing low counts as a close',
+        ],
+        correct: 1,
+        explain:
+          'The close is where the day ends: 50.80, above 50.00. The 49.50 was a short dip under the low, and price came back that same day. A close under matters more than a dip.',
+      },
+    },
+    {
       title: 'Then a lower swing low',
       chart: BTC_BREAK_2026,
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
@@ -10030,6 +10088,22 @@ const lessonReadChart: Lesson = {
       chart: READ_SIGN_2026,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
       text: 'After a fall, a bounce is not a turn. Wait for [[confirmation|confirmation]]: a close above the last top that held price down. After the 60,000.00 low of 6 February, bounces topped at 72,268.80, 70,973.40, 68,705.80 and 70,000.90. On 4 March the close, 72,668.20, was above all of them, 21.1% over the low. The cost of waiting: you give up that first part.',
+    },
+    {
+      title: 'Is this the sign?',
+      quiz: {
+        question:
+          'After a fall, SunCoin (made up) bounced to a top of 70.00 and slipped back. Today it closes at 68.00, well above the low. Is this the sign?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          'Yes: it is well above the low, so the fall is over',
+          'Yes: one strong green day after a fall is enough',
+          'Not yet: there is no close above 70.00',
+        ],
+        correct: 2,
+        explain:
+          'The sign is a close above the last top that held price down, here 70.00. At 68.00 it is still a bounce, however far it sits over the low. Waiting gives up some of the first part.',
+      },
     },
     {
       title: 'A stop from the chart',
@@ -10611,12 +10685,6 @@ const lessonHammerStar: Lesson = {
       text: 'From Lesson 32, [[confirmation|confirmation]] means waiting for a sign before you act. For a hammer, one common, strict rule is to wait for a close above its high. For a shooting star, a close below its low. It is not Lesson 8’s payment confirmation, which is a block counting your transfer. A pattern can show up and fail, so you wait.',
     },
     {
-      title: 'Two hammers, two endings',
-      chart: HAMMER_TWO_ENDINGS,
-      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'Left, 15 June 2022: the next close stayed under the hammer’s high. Three days later Bitcoin had closed lower still. Right, 10 March 2023: the next close passed the high. Three days later it had closed far higher. Same shape, different endings. That is hindsight (Lesson 15): on the day, nobody knew.',
-    },
-    {
       title: 'Was it confirmed?',
       quiz: {
         question:
@@ -10631,6 +10699,12 @@ const lessonHammerStar: Lesson = {
         explain:
           'The rule asks for a close above the hammer’s high. 20,401.20 is far under 22,804.62, so there was no sign, and a plan that waited for one would not have bought. Being above the low proves little: almost any next close is above a hammer’s low, so it is no sign.',
       },
+    },
+    {
+      title: 'Two hammers, two endings',
+      chart: HAMMER_TWO_ENDINGS,
+      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
+      text: 'Left, 15 June 2022: the next close stayed under the hammer’s high. Three days later Bitcoin had closed lower still. Right, 10 March 2023: the next close passed the high. Three days later it had closed far higher. Same shape, different endings. That is hindsight (Lesson 15): on the day, nobody knew.',
     },
     {
       title: 'Where the stop goes',
@@ -10654,7 +10728,7 @@ const lessonHammerStar: Lesson = {
       title: 'We counted',
       art: 'countBars',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'Three coins, 2022 to 2026, after moves of 7% or more in five days. Next day, 8 of 19 hammers closed higher, fewer than on any day (about half). 11 of 18 shooting stars closed lower, more than half. With under 20 cases, both can be luck. We did not test waiting. Our own test, not a rule. So a hammer is a place to look. Wait, set a stop, size small.',
+      text: 'Three coins, 2022 to 2026, after moves of 7% or more in five days. Next day, 8 of 19 hammers closed higher, fewer than on an ordinary day (about half). 11 of 18 shooting stars closed lower, more than half. With under 20 cases, both can be luck. We did not test waiting. Our own test, not a rule. So a hammer is a place to look. Wait, set a stop, size small.',
     },
     {
       title: 'Put the steps in order',
@@ -10690,7 +10764,7 @@ const lessonHammerStar: Lesson = {
     ],
     correct: 0,
     explain:
-      'A hammer is a clue, not a sign. Your plan (Lesson 28) says to decide the exit first, so set the stop under today’s low now. Add nothing until a close above the high. Buying more now adds to a loss with no sign. A red candle is not the rule: the rule looks at the high and at your stop.',
+      'A hammer is a clue, not a sign. Your plan (Lesson 28) says to decide the exit first, so set the stop under today’s low now. Add nothing until a close above the high. Buying more now adds to a loss with no sign. A red candle alone is no reason to sell: your plan watches the high and your stop.',
   },
   checks: [],
   notePrompt:
@@ -12800,7 +12874,7 @@ const lessonMarketCycle: Lesson = {
   title: 'Four seasons of a market',
   stage: 'Dips, bounces and cycles',
   minutes: 11,
-  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  stepBase: 100, // the SDK's LESSON_FIRST_STEPS − 1; raised when its screens moved (2026-12-23)
   cards: [
     {
       title: 'One chart, four moods',
@@ -12918,12 +12992,6 @@ const lessonMarketCycle: Lesson = {
       },
     },
     {
-      title: 'How busy was each part?',
-      art: 'phaseBars',
-      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'From Lesson 36: volume is how much traded. Look at a typical day in each part. On that day Bybit traded 6,938 Bitcoin in the base, 7,236 in the climb, 7,308 in the stall and 14,490 in the fall, about twice the stall’s figure. Prices were lower in the fall, so in money the gap is smaller, about 1.4 times. One chart, one exchange: no rule.',
-    },
-    {
       title: 'Not on a calendar',
       art: 'cycleLengths',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
@@ -12952,7 +13020,7 @@ const lessonMarketCycle: Lesson = {
     },
   ],
   // Your call, after the last card: a quiet stretch at the top
-  momentAfter: 13,
+  momentAfter: 12,
   moment: {
     context:
       'Zoe holds some coins that climbed for weeks. For a month price has gone sideways. A friend says, “This is the top. Sell everything now.”',
@@ -14193,7 +14261,7 @@ const lessonPauseShapes: Lesson = {
       title: 'We counted: wedges',
       art: 'countBarsWedges',
       presenter: { who: 'tock', mood: 'frank', pose: 'stand' },
-      text: 'We checked wedges on three coins since 2021. Rising wedges broke down 17 times in 22. Falling wedges broke up 12 times in 18. Random days with lines just as far apart leaned the same way, only less. That difference can be luck. Our own test, not a rule.',
+      text: 'We checked wedges on three coins since 2021. Rising wedges broke down 17 times in 22. Falling wedges broke up 12 times in 18. Random days with lines just as far apart leaned the same way, only less. That difference can be luck. A wedge’s target was reached 23 of 40 times, no more than from a random day. Our own test, not a rule.',
     },
     {
       title: 'What does the count say?',
@@ -16451,7 +16519,7 @@ const lessonFibTargets: Lesson = {
   title: 'Aiming past the old high',
   stage: 'Fibonacci levels',
   minutes: 13,
-  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  stepBase: 100, // the SDK's LESSON_FIRST_STEPS − 1; raised when its screens moved (2026-12-23)
   cards: [
     {
       title: 'Sell at the old high?',
@@ -16650,15 +16718,8 @@ const lessonFibTargets: Lesson = {
           'The plan was written first, so there is nothing to guess: the first 3 coins sell at their 70.00 target, and the other 3 keep waiting for 75.44 with the stop at 47.00. Fees (0.1% each way on spot) come off. A pair does this by itself once it is set.',
       },
     },
-    {
-      title: 'The mirror in a fall',
-      art: 'extMirror',
-      presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'In a fall, copy the move down instead. Click the high, the low, then the high of the bounce: the lines mark places a falling price may pause. Our count covers climbs only, so it says nothing about falls. On spot a holder sells or stays out; selling a coin you do not own, with a perpetual contract (Lesson 1), has risks of its own. Nothing here tells you to.',
-    },
   ],
   // Your call, after the last card: a friend says 1.618 is where it always stops
-  momentAfter: 16,
   moment: {
     context:
       'A friend posts: “Every climb stops at the 1.618 line. Sell it all there.” Zoe holds 6 SunCoin (made up) with her plan from earlier: two targets and one stop.',
@@ -20784,7 +20845,7 @@ const lessonDivergence: Lesson = {
   title: 'When price and the line disagree',
   stage: 'When clues agree',
   minutes: 11,
-  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  stepBase: 100, // the SDK's LESSON_FIRST_STEPS − 1; raised when its screens moved (2026-12-23)
   cards: [
     {
       title: 'The line says tired',
@@ -20882,6 +20943,22 @@ const lessonDivergence: Lesson = {
       chart: BTC_DIV_UP,
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
       text: 'Regular: price makes a new high or low, and the line does not follow. Hidden: the line goes further than price. In a climb, price makes a higher low while the line makes a lower one: a [[hidden divergence|hidden-divergence]], bullish. Bitcoin’s lows: 20 April 73,711.30, RSI 60.3; 29 April 74,936.60, RSI 53.9. Known on 1 May, close 78,231.30. Ten days later: up 4.5%. A clue, not a promise. Books may use other names.',
+    },
+    {
+      title: 'Name this pair',
+      quiz: {
+        question:
+          'In a climb, SunCoin (made up) has lows of 50.00, then 52.00. The RSI reads 45, then 38. What is this?',
+        presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
+        options: [
+          'A regular bullish divergence',
+          'A hidden bullish divergence',
+          'No divergence: price and line both rose',
+        ],
+        correct: 1,
+        explain:
+          'Price made a higher low while the line made a lower one, so the line went further than price: hidden bullish. Regular bullish needs a lower low in price. It is a clue, not a promise.',
+      },
     },
     {
       title: 'Hidden, the other way',
@@ -23110,7 +23187,7 @@ const lessonHolderCosts: Lesson = {
   title: 'What holders paid',
   stage: 'What the chain shows',
   minutes: 12,
-  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  stepBase: 100, // the SDK's LESSON_FIRST_STEPS − 1; raised when its screens moved (2026-12-23)
   cards: [
     {
       title: 'Down 22.8% in two days',
@@ -23228,6 +23305,21 @@ const lessonHolderCosts: Lesson = {
       },
     },
     {
+      title: 'MVRV of exactly 1',
+      quiz: {
+        question: 'PineCoin is made up. Its MVRV is exactly 1. What is its NUPL?',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        options: [
+          '1: the same number on another scale',
+          '−1: every coin is under water',
+          '0: paper profit and paper loss even out',
+        ],
+        correct: 2,
+        explain:
+          'NUPL = 1 − 1 ÷ MVRV, so 1 − 1 ÷ 1 = 0. Market cap equals realized cap: taken together, no paper profit or loss. Single coins can still be ahead or under water.',
+      },
+    },
+    {
       title: 'Who holds, and for how long',
       art: 'twoGroups',
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
@@ -23294,7 +23386,7 @@ const lessonHolderCosts: Lesson = {
     },
   ],
   // Your call, after the count
-  momentAfter: 13,
+  momentAfter: 14,
   moment: {
     context:
       'MVRV has just fallen under 1 for a coin Zoe follows. A friend writes: “Every past bottom had MVRV under 1. The bottom is in. Buy with everything!” Zoe has a trade plan, but nothing written about this reading yet.',
@@ -24974,6 +25066,25 @@ const lessonBacktest: Lesson = {
       },
     },
     {
+      title: 'What is left after fees?',
+      quiz: {
+        format: 'pick',
+        question:
+          'A made-up log adds up to +2.00R before fees over 20 trades, at 0.05R a trade. Pick the two true statements.',
+        presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
+        tiles: [
+          { label: 'Fees add up to 1.00R in all', icon: 'coins', right: true },
+          { label: 'About +1.00R is left', icon: 'pie', right: true },
+          { label: 'The fee comes off once for the log', icon: 'note', right: false },
+          { label: 'Fees do not show in R', icon: 'eye', right: false },
+        ],
+        options: [],
+        correct: 0,
+        explain:
+          'Every trade pays: 20 × 0.05R = 1.00R, and 2.00R − 1.00R = 1.00R. Here fees take half of the result. A test that leaves them out looks better than the rule could have done.',
+      },
+    },
+    {
       title: 'Three coins, three answers',
       art: 'coinTally',
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
@@ -25057,7 +25168,7 @@ const lessonBacktest: Lesson = {
     },
   ],
   // Your call, after the pick
-  momentAfter: 15,
+  momentAfter: 16,
   moment: {
     context:
       'Zoe runs her sheet over old candles and logs 12 trades (made up): 9 wins, a 75% win rate. A friend says: “That is a great rule. Start.”',

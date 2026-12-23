@@ -1,4 +1,4 @@
--- Owner 2026-12-23: cards and quizzes moved, were added or were split in 50 lessons, so a stored
+-- Owner 2026-12-23: cards and quizzes moved, were added or were split in 54 lessons, so a stored
 -- funnel step would name another screen of today's lessons. Each of them starts again (`stepBase`
 -- raised by 40), begun and finished alike. Checkpoint passes are untouched. Data only.
 DELETE FROM "LearningProgress" WHERE "itemId" IN (
@@ -51,5 +51,9 @@ DELETE FROM "LearningProgress" WHERE "itemId" IN (
   'lesson-stories-we-tell',
   'lesson-practice-vs-real',
   'lesson-ready-check',
-  'lesson-platform-check'
+  'lesson-platform-check',
+  'lesson-market-cycle',
+  'lesson-fib-targets',
+  'lesson-divergence',
+  'lesson-holder-costs'
 );

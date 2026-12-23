@@ -56,6 +56,14 @@ const HYPE = [
 // Lessons that may ask more than six questions, each with the owner's date
 const QUESTION_CAP_EXCEPTIONS: Partial<Record<string, number>> = {
   'lesson-wallets': 8, // owner 2026-11-22: two persona questions and the phrase quizzes
+  'lesson-04': 7, // owner 2026-12-23: the quiz the review asked for
+  'lesson-spread-risk': 7, // owner 2026-12-23: the quiz the review asked for
+  'lesson-read-candle': 7, // owner 2026-12-23: the quiz the review asked for
+  'lesson-swings-trends': 7, // owner 2026-12-23: the quiz the review asked for
+  'lesson-read-chart': 7, // owner 2026-12-23: the quiz the review asked for
+  'lesson-divergence': 7, // owner 2026-12-23: the quiz the review asked for
+  'lesson-holder-costs': 7, // owner 2026-12-23: the quiz the review asked for
+  'lesson-backtest': 7, // owner 2026-12-23: the quiz the review asked for
 };
 
 describe('lessons', () => {
@@ -592,7 +600,7 @@ describe('lessons', () => {
     expect(short2.analogy?.text).toMatch(/borrow.*give it back.*keep \$20/);
     // Fact check 2026-11-17: where the analogy stops matching names the margin and the funding fee
     expect(short2.analogy?.text).toMatch(
-      /Here nothing is borrowed\. You put up some money, called margin, and gain or lose the difference\. While it is open, you pay or receive a small funding fee\.$/
+      /Here nothing is borrowed: a perpetual is a contract that follows the price\. You put up a deposit, called margin, and gain or lose the difference\. While open, you pay or receive a small funding fee\.$/
     );
     expect(cardWords(short2)).toBeLessThanOrEqual(80);
     expect(short2.practice?.tour).toBe('practice-short');
@@ -1016,6 +1024,7 @@ describe('lessons', () => {
       'pick',
       'choice',
       'choice',
+      'choice',
     ]);
     const habit = l.cards[l.cards.findIndex((c) => c.title === 'Two ways to study') + 1].quiz!;
     expect(habit.options[habit.correct]).toMatch(/^Studying charts/);
@@ -1065,6 +1074,13 @@ describe('lessons', () => {
     // The sneak peek card (owner 2026-11-22) moved Lessons 2 to 4 again: the versions replaced then,
     // stepBase 60 plus their screens (21, 21 and 19), now start from 100
     Object.assign(EARLIER_LAST_STEPS, { 'lesson-ownership': 81, 'lesson-02': 81, 'lesson-04': 79 });
+    // The card moves (owner 2026-12-23): the last step of each version replaced then
+    Object.assign(EARLIER_LAST_STEPS, {
+      'lesson-market-cycle': 77,
+      'lesson-fib-targets': 80,
+      'lesson-divergence': 79,
+      'lesson-holder-costs': 78,
+    });
     // The card moves (owner 2026-12-23): the last step of each version replaced then
     Object.assign(EARLIER_LAST_STEPS, {
       'lesson-01': 81,
@@ -2707,9 +2723,8 @@ describe('lessons', () => {
     expect(l.cards.some((c) => c.practice)).toBe(false);
     // The one analogy says where it stops matching; the real-number pictures carry the cards' figures
     expect(card('Think of it as seasons').analogy?.text).toMatch(/It stops matching here/);
-    expect(card('How busy was each part?').text).toMatch(
-      /6,938 Bitcoin in the base, 7,236 in the climb, 7,308 in the stall and 14,490 in the fall/
-    );
+    // The volume card was cut (owner 2026-12-23): not in the peek or the recap, never quizzed
+    expect(l.cards.some((c) => /volume/i.test(c.text ?? ''))).toBe(false);
     expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 43/);
   });
 
@@ -4234,7 +4249,7 @@ describe('lessons', () => {
     expect(tiles[0].right).toBe(false);
     expect(l.moment.correct).toBe(2);
     expect(l.moment.options).toHaveLength(3);
-    expect(l.momentAfter).toBe(l.cards.length - 1);
+    expect(l.momentAfter).toBeUndefined();
     // Two new terms, one a card; hindsight from Lesson 15 (never Lesson 3)
     expect(termIds(card('Copy the first move').text ?? '')).toEqual(['fibonacci-extension']);
     expect(termIds(card('Selling in pieces').text ?? '')).toEqual(['scale-out']);
@@ -6036,8 +6051,8 @@ describe('lessons', () => {
     expect(JSON.stringify(l)).not.toMatch(/guaranteed|chapter \d/i);
     expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 69, “Where a disagreement happens”/);
     expect(l.canDo).toHaveLength(5);
-    expect(l.stepBase).toBe(60);
-    expect(LESSON_FIRST_STEPS['lesson-divergence']).toBe(61);
+    expect(l.stepBase).toBe(100);
+    expect(LESSON_FIRST_STEPS['lesson-divergence']).toBe(101);
   });
 
   it('should keep Lesson 69’s sums, scenes, counts and callbacks true to the data and to the built lessons (2026-12-22)', () => {
@@ -6996,8 +7011,8 @@ describe('lessons', () => {
       expect(x.options[x.correct].length).toBeLessThan(Math.max(...x.options.map((o) => o.length)));
     }
     expect(q('Match: the term and what it says').pairs).toHaveLength(4);
-    // Six questions, the Your call after the count card, the last card the last question
-    expect(l.cards.filter((c) => c.quiz)).toHaveLength(5);
+    // Seven questions, the Your call after the count card, the last card the last question
+    expect(l.cards.filter((c) => c.quiz)).toHaveLength(6);
     expect(l.cards[l.momentAfter!].title).toBe('We counted: MVRV under 1');
     expect(l.cards[l.cards.length - 1].title).toBe('What did the example show?');
     expect(l.checks).toHaveLength(0);
@@ -7041,8 +7056,8 @@ describe('lessons', () => {
       /Next up: Lesson 78, “Coins, profit and value locked”/
     );
     expect(l.canDo).toHaveLength(4);
-    expect(l.stepBase).toBe(60);
-    expect(LESSON_FIRST_STEPS['lesson-holder-costs']).toBe(61);
+    expect(l.stepBase).toBe(100);
+    expect(LESSON_FIRST_STEPS['lesson-holder-costs']).toBe(101);
   });
 
   it('should keep Lesson 78’s sums, figures, quotes and quizzes true to the sources and to the built lessons (2026-12-22)', () => {
@@ -8211,6 +8226,7 @@ describe('lessons', () => {
     expect(l.cards.filter((c) => c.quiz).map((c) => c.quiz!.format ?? 'choice')).toEqual([
       'order',
       'choice',
+      'pick',
       'match',
       'choice',
       'pick',
@@ -8224,11 +8240,11 @@ describe('lessons', () => {
       'Log every trade the rule fires',
     ]);
     expect(new Set(pick.tiles!.map((t) => t.icon)).size).toBe(6);
-    // Six questions, the Your call after the pick; 20 screens; runs without a response at most three
+    // Seven questions, the Your call after the pick; 21 screens; runs without a response at most three
     expect(l.cards[l.momentAfter!].title).toBe('Pick what an honest backtest does');
     expect(l.checks).toHaveLength(0);
-    expect(l.cards).toHaveLength(17);
-    expect(lessonScreens(l)).toHaveLength(20);
+    expect(l.cards).toHaveLength(18);
+    expect(lessonScreens(l)).toHaveLength(21);
     let gap = 0;
     let longestGap = 0;
     l.cards.forEach((c, i) => {
