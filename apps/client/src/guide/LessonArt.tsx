@@ -599,6 +599,110 @@ function TwoFees() {
   );
 }
 
+/** A card's point as a short stack of named boxes (owner 2026-12-23: a text card gets a picture) */
+function Rows({
+  rows,
+}: {
+  rows: readonly (readonly [string, string, ('up' | 'down' | 'amber')?])[];
+}) {
+  const top = rows.length === 2 ? 26 : 6;
+  return (
+    <>
+      {rows.map(([head, note, tone], i) => (
+        <g key={head}>
+          <rect x="96" y={top + i * 52} width="218" height="44" rx="8" className={styles.plate} />
+          <Say x={108} y={top + 18 + i * 52} anchor="start" tone={tone ?? 'white'}>
+            {head}
+          </Say>
+          <Say x={108} y={top + 35 + i * 52} anchor="start" tone="muted">
+            {note}
+          </Say>
+        </g>
+      ))}
+    </>
+  );
+}
+
+const LiquidityParts = () => (
+  <Rows
+    rows={[
+      ['Depth', 'many coins waiting'],
+      ['Tight spread', '14.98 ↔ 15.00'],
+      ['Steady trading', 'deals all day'],
+    ]}
+  />
+);
+const PracticeFill = () => (
+  <Rows
+    rows={[
+      ['Buy', 'fills at the best ask', 'up'],
+      ['Sell', 'fills at the best bid', 'down'],
+      ['Any size', 'the price stays put here'],
+    ]}
+  />
+);
+const PartFill = () => (
+  <Rows
+    rows={[
+      ['You want 10 LINK', 'limit buy at 15.00'],
+      ['4 filled now', 'all that was on offer', 'up'],
+      ['6 still waiting', 'as a buy order', 'amber'],
+    ]}
+  />
+);
+const MakerTaker = () => (
+  <Rows
+    rows={[
+      ['Maker', 'your order waits'],
+      ['Taker', 'you trade at once'],
+      ['Practice fee', '0.1% for both', 'amber'],
+    ]}
+  />
+);
+const ShortQueue = () => (
+  <Rows
+    rows={[
+      ['4 LINK at 15.00', 'the best price, used up', 'up'],
+      ['The next level', 'costs more', 'amber'],
+      ['That gap', 'is called slippage'],
+    ]}
+  />
+);
+const LimitCap = () => (
+  <Rows
+    rows={[
+      ['4 LINK at 15.00', 'filled ✓', 'up'],
+      ['6 LINK at 15.02', 'filled ✓', 'up'],
+      ['2 LINK at 15.05', 'over your limit ✕', 'down'],
+    ]}
+  />
+);
+const TightLoose = () => (
+  <Rows
+    rows={[
+      ['Too tight', 'refused again and again', 'amber'],
+      ['Too loose', 'almost any price goes', 'down'],
+    ]}
+  />
+);
+const TwoQuestions = () => (
+  <Rows
+    rows={[
+      ['How deep is the pool?', 'small pool, it moves a lot'],
+      ['How fast is the market?', 'fast, prices jump'],
+    ]}
+  />
+);
+const PracticeSwap = () => (
+  <Rows
+    rows={[
+      ['Market order', 'only time moves the price'],
+      ['Quote', 'up to 10 seconds old'],
+      ['Swap floor', '0.5% under the quote', 'amber'],
+    ]}
+  />
+);
+
 function CheckCoin() {
   const rows = ['Who runs it?', 'Can you sell it?', 'What is promised?'];
   return (
@@ -20705,6 +20809,15 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   twoStudies: TwoStudies,
   spreadCoins: SpreadCoins,
   twoFees: TwoFees,
+  liquidityParts: LiquidityParts,
+  practiceFill: PracticeFill,
+  partFill: PartFill,
+  makerTaker: MakerTaker,
+  shortQueue: ShortQueue,
+  limitCap: LimitCap,
+  tightLoose: TightLoose,
+  twoQuestions: TwoQuestions,
+  practiceSwap: PracticeSwap,
   threePaths: ThreePaths,
   buySell: BuySellSwap,
   closeToKeep: CloseToKeep,

@@ -458,6 +458,8 @@ export function LessonSheet() {
   const run = useLessonStore((s) => s.run);
   /** Cold-open cards whose lines are all in (`lesson:screen`): Back to one doesn't replay it */
   const [revealed, setRevealed] = useState<ReadonlySet<string>>(() => new Set());
+  /** "Guess first" picks (`lesson:screen`): Back to a card shows it, not the guess again */
+  const [guesses, setGuesses] = useState<Readonly<Record<string, number>>>({});
   const accessToken = useAuthStore((s) => s.accessToken);
   /**
    * The streak screen after the close (owner's visual Q&A, 2026-11-16): the close's button pressed
@@ -580,6 +582,9 @@ export function LessonSheet() {
   // A cold open and the guides' meeting each play first
   const staged = !!screenCard?.beats || !!screenCard?.meet;
   const ready = !staged || revealed.has(beatsKey);
+  const guess = screenCard?.guess;
+  const guessed = guesses[beatsKey];
+  const guessing = !!guess && guessed === undefined;
   const reveal = () => setRevealed((r) => (r.has(beatsKey) ? r : new Set(r).add(beatsKey)));
 
   // Enter or → moves on (not from a button, an option or the note: they handle their own keys);
@@ -684,6 +689,31 @@ export function LessonSheet() {
     case 'card': {
       const card = lesson.cards[screen.index];
       heading = card.title;
+      if (guess && guessed === undefined) {
+        heading = guess.prompt;
+        body = (
+          <>
+            <p className={styles.question}>{guess.question}</p>
+            <div className={styles.options}>
+              {guess.options.map((option, i) => (
+                <button
+                  key={option}
+                  type="button"
+                  className={styles.option}
+                  onClick={() => {
+                    setGuesses((g) => ({ ...g, [beatsKey]: i }));
+                    dialogRef.current?.focus();
+                  }}
+                  {...guide('lesson.guess', String(i))}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
+          </>
+        );
+        break;
+      }
       if (card.quiz) {
         // A fresh chart per screen: back-to-back quizzes never share one's candles
         body = (
@@ -710,6 +740,12 @@ export function LessonSheet() {
         </>
       ) : (
         <>
+          {guess && (
+            <p className={styles.hint} role="status">
+              You guessed: {guess.options[guessed]}
+              {guessed === guess.correct ? ' ✓' : '. Let’s see.'}
+            </p>
+          )}
           {card.photo ? (
             <LessonPhotoView photo={card.photo} />
           ) : card.chart ? (
@@ -910,7 +946,7 @@ export function LessonSheet() {
         </div>
 
         <p className={styles.kicker}>
-          Lesson {lesson.number} · {lesson.title}
+          {guessing ? 'Guess first' : `Lesson ${lesson.number} · ${lesson.title}`}
         </p>
         {returnTo && (
           <button
@@ -940,7 +976,7 @@ export function LessonSheet() {
               key={`${screenIndex}:${ready}`}
               type="button"
               className={`${styles.primary} ${styles.nextButton}`}
-              disabled={isQuestion && !answeredRight}
+              disabled={(isQuestion && !answeredRight) || guessing}
               data-ready={ready}
               data-board={
                 question?.format === 'order' ||

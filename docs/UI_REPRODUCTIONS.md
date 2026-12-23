@@ -3885,3 +3885,10 @@ it wants (`read-candle-clocks`: pick 1h, then 1d, hover the newest candle) is **
 
 **Manual check (M).** The daily reminder e-mail (delivery and its link to the profile); last week's result, shown
 once on the first visit after a Monday. Per release touching `Reminders.ts` or `Leagues.ts`.
+
+## Lesson sheet: guess first and the pinned footer (2026-12-23)
+
+1. Open Lesson 12 ("Two queues and a price") and go to "Buy at once, then sell straight back." The kicker says "Guess first", two answers show and Continue is greyed.
+2. Tap an answer: the card "The first cost of a trade" shows, with "You guessed: …" above its picture. Back and Continue again show the card, not the guess.
+3. On a phone, open a long sum card (Lesson 12, "Walking the book") and a long quiz: Continue and Back stay at the bottom while the content scrolls.
+4. Lesson 32, "Draw the line": the chart marks 16 Apr and 29 Apr.

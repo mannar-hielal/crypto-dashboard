@@ -74,6 +74,25 @@ describe('LessonSheet', () => {
   });
   afterEach(() => cleanup());
 
+  it('should ask for a guess before a card, then show the card and keep the answer', () => {
+    const book = getLesson('lesson-order-book');
+    const card = book.cards.findIndex((c) => c.title === 'The first cost of a trade');
+    const index = lessonScreens(book).findIndex((s) => s.kind === 'card' && s.index === card);
+    at(index, 'lesson-order-book');
+    renderSheet();
+    expect(screen.getByText('Guess first')).toBeTruthy();
+    expect(screen.queryByText('The first cost of a trade')).toBeNull();
+    expect(nextBtn()!.disabled).toBe(true);
+    fireEvent.click(document.querySelector('[data-guide="lesson.guess"][data-guide-key="0"]')!);
+    expect(screen.getByRole('heading', { name: 'The first cost of a trade' })).toBeTruthy();
+    expect(screen.getByText(/You guessed: I get it all back\. Let’s see\./)).toBeTruthy();
+    expect(nextBtn()!.disabled).toBe(false);
+    // Back and forth: the card, not the guess again
+    fireEvent.click(nextBtn()!);
+    fireEvent.click(document.querySelector('[data-guide="lesson.back"]')!);
+    expect(screen.getByRole('heading', { name: 'The first cost of a trade' })).toBeTruthy();
+  });
+
   it('should show the streak after the close for a signed-in learner, then finish on Continue', async () => {
     useAuthStore.setState({ accessToken: 'token' });
     getHabits.mockResolvedValue({

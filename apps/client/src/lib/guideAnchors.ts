@@ -387,6 +387,7 @@ export const GUIDE_ANCHORS = [
   'lesson.photo',
   'lesson.meet',
   'lesson.option',
+  'lesson.guess',
   // Choose buy or sell: the Buy or Sell button (variant `buy` / `sell`)
   'lesson.side',
   // Drag and drop: a numbered slot (variant: its index), a step to place (variant: its index)

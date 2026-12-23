@@ -10462,3 +10462,36 @@ describe('lessons', () => {
     expect(getLesson('lesson-04').stepBase).toBe(140);
   });
 });
+
+describe('guess first (owner 2026-12-23)', () => {
+  const chapter3 = [
+    'lesson-first-buy',
+    'lesson-pairs',
+    'lesson-order-book',
+    'lesson-orders',
+    'lesson-slippage',
+  ] as const;
+
+  it('should keep every guess a short two-way question on a text card', () => {
+    for (const lesson of LESSONS) {
+      for (const card of lesson.cards) {
+        if (!card.guess) continue;
+        expect(card.quiz, card.title).toBeUndefined();
+        expect(card.text, card.title).toBeTruthy();
+        expect(card.guess.options, card.title).toHaveLength(2);
+        const words = `${card.guess.prompt} ${card.guess.question}`.split(/\s+/).length;
+        expect(words, card.title).toBeLessThanOrEqual(24);
+      }
+    }
+  });
+
+  it('should never leave chapter 3 with three reading cards in a row', () => {
+    for (const id of chapter3) {
+      let run = 0;
+      for (const card of getLesson(id).cards) {
+        run = card.quiz || card.guess || card.preview ? 0 : run + 1;
+        expect(run, `${id}: ${card.title}`).toBeLessThanOrEqual(2);
+      }
+    }
+  });
+});

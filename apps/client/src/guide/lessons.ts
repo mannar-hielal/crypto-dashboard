@@ -142,6 +142,15 @@ export type LessonArtId =
   | 'twoStudies'
   | 'spreadCoins'
   | 'twoFees'
+  | 'practiceSwap'
+  | 'twoQuestions'
+  | 'tightLoose'
+  | 'limitCap'
+  | 'shortQueue'
+  | 'makerTaker'
+  | 'partFill'
+  | 'practiceFill'
+  | 'liquidityParts'
   // Pictures that tell most of their card (owner 2026-11-17), each with its `ART_LABELS` line
   /** Lesson 1, Up or down: a price that climbs, one that slides, one that drifts sideways */
   | 'threePaths'
@@ -816,6 +825,18 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
   checkCoin: null,
   twoStudies: 'Two ways to study a coin: its price chart, or the project behind it.',
   spreadCoins: null,
+  practiceSwap:
+    'In practice: market orders fill in full, a quote may be 10 seconds old, a swap’s floor is 0.5% under it.',
+  twoQuestions: 'Two questions for the number: how deep is the pool, and how fast is the market?',
+  tightLoose:
+    'Too tight a tolerance refuses your swap again and again; too loose accepts almost any price.',
+  limitCap: 'A limit buy at 15.02 fills 4 and 6 LINK, and leaves the 2 at 15.05.',
+  shortQueue: 'A big buy uses up the 4 LINK at 15.00, then pays more: the gap is slippage.',
+  makerTaker: 'A maker’s order waits in the book, a taker trades at once; here both pay 0.1%.',
+  partFill: 'A partial fill: of 10 LINK wanted at 15.00, 4 fill now and 6 wait as an order.',
+  practiceFill:
+    'On the practice market a buy fills at the best ask and a sell at the best bid, whatever the size.',
+  liquidityParts: 'Three parts of liquidity: depth, a tight spread and steady trading.',
   twoFees: 'Two fees: a trading fee for an order, and a network fee for a send.',
   threePaths:
     'Three price paths: one climbs, where betting up wins; one slides, where betting down wins; one drifts sideways.',
@@ -2067,6 +2088,17 @@ export const LESSON_LABELS = {
 } as const;
 
 export interface LessonCard {
+  /**
+   * "Guess first" (owner 2026-12-23): a two-way guess before the card shows. Never scored: the card
+   * answers it. No screen of its own, so the funnel's step ids don't move
+   */
+  guess?: {
+    /** What is going on, as the screen's heading */
+    prompt: string;
+    question: string;
+    options: [string, string];
+    correct: 0 | 1;
+  };
   title: string;
   /** Pulin or Berwyn, standing in the picture and presenting it (a photo stands alone) */
   presenter?: Presenter;
@@ -4749,6 +4781,12 @@ const lessonFirstBuy: Lesson = {
     },
     {
       title: 'Stops 4 and 5: pay, then order',
+      guess: {
+        prompt: 'You want to buy bitcoin today.',
+        question: 'Do you need to buy a whole coin?',
+        options: ['Yes, one whole coin', 'No, a small slice works'],
+        correct: 1,
+      },
       art: 'payIn',
       presenter: { who: 'tick', mood: 'smile', pose: 'point' },
       text: 'Add money first, for example by bank transfer, or pay by card as you buy. Pick the coin and the amount, check the price and fees, and press Buy. That request is your order. When it is filled (done), the coin shows in your account. You do not need a whole coin: you can buy a small slice, down to a set minimum.',
@@ -4794,6 +4832,12 @@ const lessonFirstBuy: Lesson = {
     },
     {
       title: 'The way back',
+      guess: {
+        prompt: 'Your coins are in your own wallet.',
+        question: 'Can you send them straight to your bank as money?',
+        options: ['Yes, straight to the bank', 'No, through a service first'],
+        correct: 1,
+      },
       art: 'cashOut',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
       text: 'To get money for crypto, you usually sell it on an exchange, then withdraw to your bank. From your own wallet, you first send it to an exchange or cash-out service: check the address, network and fee, as a mistake can lose it. Swapping into a [[stablecoin]], as in Lesson 6, steps away from big price swings, but it is still crypto and can lose its peg. Selling or swapping may be taxed.',
@@ -4948,6 +4992,12 @@ const lessonPairs: Lesson = {
     },
     {
       title: 'What moves on Buy and Sell',
+      guess: {
+        prompt: 'You press Buy on BTC/USDT.',
+        question: 'Which one do you give?',
+        options: ['I give USDT', 'I give BTC'],
+        correct: 0,
+      },
       art: 'pairArrows',
       presenter: { who: 'tock', mood: 'smile', pose: 'point' },
       text: 'On a spot market, where you trade the coins themselves, Buy and Sell talk about the base. **Buy** BTC/USDT: you give USDT and get BTC. **Sell** BTC/USDT: you give BTC and get USDT. One market, two directions. A fee usually comes out of what you get, so you receive a little less. Before you press the button, say it: “I give this, I get that.”',
@@ -5014,6 +5064,12 @@ const lessonPairs: Lesson = {
     },
     {
       title: 'Every coin has its own story',
+      guess: {
+        prompt: 'Two coins sit on the same list.',
+        question: 'Do all coins do the same job?',
+        options: ['Yes, a coin is a coin', 'No, coins differ'],
+        correct: 1,
+      },
       art: 'tickerBadges',
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
       text: 'Lesson 5 showed that coins differ. SOL runs on its own network. LINK is a token that lives on networks others built, such as Ethereum. Some assets, the stablecoins, aim to stay steady. People get crypto for different reasons: to use a network, to hold for later, or, as in Lesson 4, to trade price moves. Before you buy, know what the base is.',
@@ -5163,6 +5219,12 @@ const lessonOrderBook: Lesson = {
     },
     {
       title: 'Bids and asks',
+      guess: {
+        prompt: 'Several people offer to sell LINK.',
+        question: 'Which price is the best ask?',
+        options: ['The lowest one', 'The highest one'],
+        correct: 0,
+      },
       art: 'bidAsk',
       presenter: { who: 'tick', mood: 'smile', pose: 'point' },
       text: 'A [[bid|bid]] is an offer to buy: the most one buyer will pay. An [[ask|ask]] is an offer to sell: the least one seller will take. The best bid is the highest bid, and the best ask is the lowest ask. Here the best bid is 14.98 for 5 LINK, and the best ask is 15.00 for 4 LINK.',
@@ -5198,6 +5260,12 @@ const lessonOrderBook: Lesson = {
     },
     {
       title: 'The first cost of a trade',
+      guess: {
+        prompt: 'Buy at once, then sell straight back.',
+        question: 'What happens to your money?',
+        options: ['I get it all back', 'I get a bit less'],
+        correct: 1,
+      },
       art: 'spreadGap',
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
       text: 'Buy a small amount right now and you pay the best ask, 15.00. Sell it straight back and you get the best bid, 14.98, if the book has not moved. You lose the spread, before any fee. With a tight spread, buying and selling back costs little. With a wide one, you start with a bigger loss.',
@@ -5227,6 +5295,12 @@ const lessonOrderBook: Lesson = {
     },
     {
       title: 'Best price first',
+      guess: {
+        prompt: 'You want more than the cheapest seller has.',
+        question: 'What happens to the rest?',
+        options: ['It moves to the next price', 'It is cancelled'],
+        correct: 0,
+      },
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
       art: 'bookWalk',
       text: 'The book fills the best prices first. A buyer meets the lowest ask first, a seller meets the highest bid first. At the same price, the offer that arrived first usually goes first. If a buyer wants more than the best ask holds, the rest moves on to the next price up.',
@@ -5270,6 +5344,13 @@ const lessonOrderBook: Lesson = {
     },
     {
       title: 'Depth is one part of liquidity',
+      art: 'liquidityParts',
+      guess: {
+        prompt: 'A coin shows a price, but few people trade it.',
+        question: 'Can you always trade a lot at that price?',
+        options: ['Yes, that is the price', 'Not always'],
+        correct: 1,
+      },
       presenter: { who: 'tick', mood: 'smile', pose: 'point' },
       text: 'Liquidity is how easily you can trade without moving the price. Depth is one part: how much is waiting near the price. Others are a tight spread and steady trading. A liquid market usually has all three. A quiet one may show a price but have little behind it.',
     },
@@ -5369,11 +5450,18 @@ const lessonOrders: Lesson = {
     },
     {
       title: 'Our practice market is simpler',
+      art: 'practiceFill',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
       text: 'A real exchange fills a market order from the book, level by level. Our practice market is simpler. It fills a market order in full at the best price: the best ask when you buy, the best bid when you sell. The size of your order does not move the price here. Real prices can change just before your order arrives, so the price you get can differ a little from the price you saw.',
     },
     {
       title: 'Limit order: your price',
+      guess: {
+        prompt: 'You set a buy price below today’s price.',
+        question: 'Will you surely get the coin?',
+        options: ['Yes, it only takes time', 'No, maybe never'],
+        correct: 1,
+      },
       art: 'limitLine',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
       text: 'A [[limit order|limit-order]] says: trade only at this price or better. For a buy, better means lower. For a sell, better means higher. You choose the price, so you give up speed. Your order waits in the order book until the price reaches your number, and you may never get a trade at all.',
@@ -5411,11 +5499,18 @@ const lessonOrders: Lesson = {
     },
     {
       title: 'Part now, part later',
+      art: 'partFill',
       presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
       text: 'On a real exchange an order can fill in pieces. With a book like ours, a limit buy for 10 LINK at 15.00 meets only 4 on offer at 15.00, so you get 4 now, and the other 6 wait as a buy order. That is a [[partial fill|partial-fill]]. Our practice market does not do this: a waiting order fills all at once, when the price reaches it.',
     },
     {
       title: 'It stays until you cancel',
+      guess: {
+        prompt: 'Your practice order has waited for days.',
+        question: 'Can it still trade?',
+        options: ['Yes, until I cancel it', 'No, it ran out'],
+        correct: 0,
+      },
       art: 'waitingOrder',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
       text: 'On our practice market a waiting order stays open until it fills or you cancel it. Days later it can still trade, even when you forgot about it, or your view of the coin has changed. So a waiting order needs a look now and then. Cancel one you no longer want: it costs nothing. Until then that money is reserved: you cannot spend it elsewhere.',
@@ -5438,6 +5533,7 @@ const lessonOrders: Lesson = {
     },
     {
       title: 'Maker and taker',
+      art: 'makerTaker',
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
       text: 'If your order waits in the book for someone else to take, you are a [[maker|maker-taker]]. If it trades at once with an order already there, you are a taker. A market order is always a taker. A limit order can be either. On our practice market both pay 0.1%, like the standard spot rate on the exchange Bybit. Some exchanges charge makers less.',
     },
@@ -5462,6 +5558,13 @@ const lessonOrders: Lesson = {
     },
     {
       title: 'A big order, a short queue',
+      art: 'shortQueue',
+      guess: {
+        prompt: 'A big buy, with only 4 LINK at the best price.',
+        question: 'On a real exchange, what do the others cost?',
+        options: ['The same price', 'More'],
+        correct: 1,
+      },
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
       text: 'Our book holds only 4 LINK at 15.00. On a real exchange, a big market buy would use up that level, then the next, and pay more as it goes. The gap between the price you saw and the price you got is [[slippage|slippage]], the subject of Lesson 14. Our practice market skips this and fills at the best price. The [[order book|order-book]] from Lesson 12 shows why it matters.',
     },
@@ -5583,6 +5686,12 @@ const lessonSlippage: Lesson = {
     },
     {
       title: 'Two causes: time and size',
+      guess: {
+        prompt: 'Your order is bigger than the best price holds.',
+        question: 'Can its size alone change your price?',
+        options: ['Yes, size counts', 'No, only time does'],
+        correct: 0,
+      },
       art: 'twoCauses',
       presenter: { who: 'tick', mood: 'smile', pose: 'point' },
       text: 'Two things can make the gap. Time: the price moves between the moment you look and the moment your order runs. Another trader’s swap can arrive first. Size: your order is bigger than the best price can fill, so it uses the next prices too. On a pool, your own swap’s size is price impact (Lesson 9). The amount the app shows before you swap already counts it. So there, only others’ swaps can surprise you.',
@@ -5633,6 +5742,7 @@ const lessonSlippage: Lesson = {
     },
     {
       title: 'A limit caps it, with a catch',
+      art: 'limitCap',
       presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
       text: 'A [[limit order|limit-order]] can stop the price from rising too far. Say you set a limit buy for 12 LINK at 15.02. It takes the 4 at 15.00 and the 6 at 15.02, but not 15.05. The last 2 LINK stay unfilled on the book: a [[partial fill|partial-fill]], from Lesson 13. So a limit guards the price. It does not promise the whole order.',
     },
@@ -5659,6 +5769,12 @@ const lessonSlippage: Lesson = {
     },
     {
       title: 'The tolerance setting',
+      guess: {
+        prompt: 'A swap would give you less than your floor.',
+        question: 'What happens?',
+        options: ['It goes through anyway', 'It is refused'],
+        correct: 1,
+      },
       art: 'toleranceBar',
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
       text: 'Swap apps let you set a [[slippage tolerance|slippage-tolerance]]: the biggest drop from the quote you accept, as a percent. It sets your floor: the least you accept. Below it, the swap is refused.',
@@ -5708,16 +5824,25 @@ const lessonSlippage: Lesson = {
     },
     {
       title: 'Too tight, too loose',
+      art: 'tightLoose',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
       text: 'Both extremes cost you. Too tight, say 0.1%, and a small move can refuse your swap again and again. Too loose, and you accept almost any price. A bot (a program) can also sandwich your swap. It buys just before you, which pushes the price up, and sells just after. You pay more. The looser your setting, the more room it has.',
     },
     {
       title: 'Choosing a number',
+      art: 'twoQuestions',
+      guess: {
+        prompt: 'You swap in a very small pool.',
+        question: 'How much does one swap move its price?',
+        options: ['A lot', 'Hardly at all'],
+        correct: 0,
+      },
       presenter: { who: 'tick', mood: 'smile', pose: 'point' },
       text: 'Ask two questions. How deep is the pool? A big pool barely moves, so a small number is enough. A small pool moves a lot, so you may need more, or a smaller swap. How fast is the market? In a calm hour a small number works. In a fast one, prices jump. Some apps choose for you, usually between about 0.1% and 5%. Start low, for example 0.5%. Raise it only when you know why the swap keeps failing.',
     },
     {
       title: 'Here, in practice',
+      art: 'practiceSwap',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
       text: 'Our practice market has no order book depth. A market order fills in full at the best price, whatever its size, so only time can move your price. The quote may be up to 10 seconds old. Our practice swap has a fixed floor, 0.5% under its quote. It is shown as “Minimum you get”, and you cannot change it. Real exchanges and pools do move the price with size.',
     },
