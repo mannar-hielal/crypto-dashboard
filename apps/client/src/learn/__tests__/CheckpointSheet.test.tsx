@@ -1240,9 +1240,9 @@ describe('chapter 17’s checkpoint (owner 2026-12-22)', () => {
     const text = (id: string) =>
       JSON.stringify(LESSONS.find((l) => l.id === id)).replace(/\\u2019|\u2019/g, '’');
     expect(text('lesson-bollinger-bands')).toMatch(/\(44\.7%\)/);
-    expect(text('lesson-bollinger-bands')).toMatch(/SMA at Length 20 is the middle line/);
+    expect(text('lesson-bollinger-bands')).toMatch(/SMA at Length 20 draws the middle line/);
     expect(text('lesson-squeeze')).toMatch(
-      /47 band squeezes on three coins\. In 35,.*very calm stretch did even better: about 8 in 10/
+      /47 band squeezes on three coins\. In 35,.*very calm stretch, the quietest 8% of days, did even better: about 8 in 10/
     );
     expect(Math.round((341 / 424) * 10)).toBe(8);
     expect(text('lesson-squeeze')).toMatch(/26 went above first and 19 below/);
@@ -1691,12 +1691,12 @@ describe('chapter 22’s checkpoint (owner 2026-12-22)', () => {
     expect(text('lesson-public-ledger')).toMatch(/the fee \(Lesson 8\)/);
     expect(text('lesson-public-ledger')).toMatch(/does not show who owns them/);
     expect(text('lesson-holder-costs')).toMatch(/market cap divided by realized cap/);
-    expect(text('lesson-holder-costs')).toMatch(/price on the day it last moved/);
+    expect(text('lesson-holder-costs')).toMatch(/price the last time it was sent on the chain/);
     expect(text('lesson-holder-costs')).toMatch(
       /market cap minus realized cap, divided by market cap/
     );
     expect(text('lesson-holder-costs')).toMatch(/about 155 days/);
-    expect(text('lesson-holder-costs')).toMatch(/a convention, not a law/);
+    expect(text('lesson-holder-costs')).toMatch(/one firm’s line, not a law/);
     expect(text('lesson-coin-profit')).toMatch(
       /what was it worth when spent.*divides the first by the second/
     );
@@ -2111,9 +2111,9 @@ describe('chapter 26’s checkpoint (owner 2026-12-22)', () => {
     const text = (id: string) =>
       JSON.stringify(LESSONS.find((l) => l.id === id)).replace(/\\u2019|\u2019/g, '’');
     expect(text('lesson-practice-vs-real')).toMatch(
-      /A waiting order fills all at once when the last price reaches it, with no line of orders ahead \(Lesson 13\)/
+      /A waiting order fills all at once, as if nobody were ahead of you \(Lesson 13\)/
     );
-    expect(text('lesson-practice-vs-real')).toMatch(/with no line of orders ahead/);
+    expect(text('lesson-practice-vs-real')).toMatch(/as if nobody were ahead of you/);
     expect(text('lesson-ready-check')).toMatch(/What counts is what the weeks held/);
     expect(text('lesson-money-rules')).toMatch(/or keep you awake/);
     expect(text('lesson-platform-check')).toMatch(/This course does not ask you to place one/);
@@ -2220,7 +2220,7 @@ describe('chapter 27’s checkpoint, the final challenge (owner 2026-12-23)', ()
     expect(right(8)).toBe('In about 31 of 100 such batches');
     const text = (id: string) =>
       JSON.stringify(LESSONS.find((l) => l.id === id)).replace(/\\u2019|\u2019/g, '’');
-    expect(text('lesson-plan-page')).toMatch(/Risk 1% a trade, 5% in all, stop for the day at 2%/);
+    expect(text('lesson-plan-page')).toMatch(/Risk 1% a trade, 5% in all, day limit 2%/);
     expect(text('lesson-plan-page')).toMatch(
       /The journal keeps only the newest 200 lines \(Lesson 79\)/
     );

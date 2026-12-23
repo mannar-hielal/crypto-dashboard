@@ -9990,3 +9990,17 @@ detail removed. Lesson 59's order quiz no longer puts the stop on the floor or c
 - **Lesson 44:** the flip price and the stop are two prices; the stop sits a little beyond.
 - **Lesson 62:** the two-piece sum now shows where 20 coins comes from. A changed sum, fact checked.
 - Lesson 59's was fixed with the previous entry. No card added or moved, so no progress reset.
+
+### 2026-12-23 — The rest of the learning review, fixed in place
+
+A text pass over all 97 lessons on the review's remaining findings (owner: finish the issues, then one
+PR).
+
+- Quizzes and "Your call": wrong options are now real beginner mistakes, about as long as the right
+  one. Order, count and the right answer's place are unchanged.
+- Shorter sentences, one word for one thing, and lost caveats or unclear wording fixed.
+- Every change was checked against the original by a second reader; 88 problems found there were
+  fixed. Lesson tests assert the new wording.
+- No card, quiz or step was added, removed or moved, so no progress is reset.
+- **Left open:** findings that need cards moved or added, new pictures or app support. Listed in the
+  git-ignored notes (361).
