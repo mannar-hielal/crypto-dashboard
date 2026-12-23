@@ -1,7 +1,8 @@
 /**
- * The weekly ladder on the database. There is no scheduled job: the first request of a new week
- * enrols every eligible user in one transaction, which the insert into `LeagueWeek` (its primary
- * key) lets exactly one caller run. Someone who becomes eligible later joins on their next request.
+ * The weekly ladder on the database. A job (`startLeagueJob`) enrols every eligible user when a new
+ * week starts, in one transaction, which the insert into `LeagueWeek` (its primary key) lets exactly
+ * one machine run. No request ever does that work: until it is done, nobody joins. Someone who
+ * becomes eligible later joins on their next request.
  */
 
 import type { FastifyInstance } from 'fastify';
@@ -134,11 +135,34 @@ async function enrolEveryone(tx: Tx, weekStart: Date): Promise<void> {
     users.map((u) => ({ userId: u.id, league: leagues.get(u.id) ?? 0 })),
     weekStart.toISOString().slice(0, 10)
   );
-  await tx.leagueMember.createMany({
-    data: plan.map((p) => ({ ...p, weekStart, ...(started.get(p.userId) ?? { xp: 0 }) })),
-    skipDuplicates: true,
-  });
+  const rows = plan.map((p) => ({ ...p, weekStart, ...(started.get(p.userId) ?? { xp: 0 }) }));
+  for (let i = 0; i < rows.length; i += ENROL_BATCH) {
+    await tx.leagueMember.createMany({
+      data: rows.slice(i, i + ENROL_BATCH),
+      skipDuplicates: true,
+    });
+  }
 }
+
+/** XP paid while the enrolment ran found no ladder row to add to: set those rows right */
+async function catchUp(prisma: Prisma, weekStart: Date): Promise<void> {
+  const earners = await prisma.xpEvent.groupBy({
+    by: ['userId'],
+    where: { createdAt: { gte: weekStart }, amount: { gt: 0 } },
+  });
+  for (const { userId } of earners) {
+    await prisma.$transaction(async (tx) => {
+      // 🔐 An award can't slip between the sum and the write
+      await lockUser(tx, userId);
+      const now = (await weekXp(tx, weekStart, userId)).get(userId);
+      if (now) await tx.leagueMember.updateMany({ where: { userId, weekStart }, data: now });
+    });
+  }
+}
+
+const ENROL_BATCH = 5_000;
+/** Far past what the enrolment should need: it runs in the background, where no one waits on it */
+const ROLLOVER_TIMEOUT_MS = 10 * 60_000;
 
 /** One rollover at a time in this process (the database guards the other machines) */
 const rolling = new Map<number, Promise<void>>();
@@ -151,17 +175,33 @@ export async function rollOverWeek(prisma: Prisma, weekStart: Date): Promise<voi
     if (await prisma.leagueWeek.findUnique({ where: { weekStart } })) return;
     await prisma.$transaction((tx) => enrolEveryone(tx, weekStart), {
       maxWait: 10_000,
-      timeout: 60_000,
+      timeout: ROLLOVER_TIMEOUT_MS,
     });
+    await catchUp(prisma, weekStart);
   })().finally(() => rolling.delete(key));
   rolling.set(key, run);
   return run;
 }
 
-/** Makes sure this user has this week's ladder row, if they are eligible */
+const ROLLOVER_CHECK_MS = 60_000;
+
+/**
+ * Starts the week when it turns (and at boot, for a week that began while the server was down).
+ * Safe on every machine; a failed run is logged and tried again a minute later
+ */
+export function startLeagueJob(app: Pick<FastifyInstance, 'prisma' | 'log'>): void {
+  const run = () =>
+    rollOverWeek(app.prisma, weekStartOf(new Date())).catch((err: unknown) => {
+      app.log.error({ err, service: 'Leagues' }, 'Could not start this week’s ladder');
+    });
+  void run();
+  setInterval(() => void run(), ROLLOVER_CHECK_MS).unref();
+}
+
+/** Makes sure this user has this week's ladder row, if they are eligible and the week has started */
 export async function ensureMember(prisma: Prisma, userId: string, now: Date): Promise<void> {
   const weekStart = weekStartOf(now);
-  await rollOverWeek(prisma, weekStart);
+  if (!(await prisma.leagueWeek.findUnique({ where: { weekStart } }))) return;
   const id = { userId_weekStart: { userId, weekStart } };
   if (await prisma.leagueMember.findUnique({ where: id, select: { userId: true } })) return;
   if (

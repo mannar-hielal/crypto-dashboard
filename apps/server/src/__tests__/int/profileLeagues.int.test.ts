@@ -37,6 +37,13 @@ describe('profile and leagues (Postgres)', () => {
   it('enrols everyone once, then the late joiner, and promotes the earners', async () => {
     const [a, b] = [await verified(), await verified()];
     await createUser(db); // unverified: never enrolled
+    // A request never starts the week: before the job has, nobody joins
+    await ensureMember(prisma, a, WEEK_1);
+    expect(await db.leagueMember.count()).toBe(0);
+    await Promise.all([
+      rollOverWeek(prisma, weekStartOf(WEEK_1)),
+      rollOverWeek(prisma, weekStartOf(WEEK_1)),
+    ]);
     await Promise.all([ensureMember(prisma, a, WEEK_1), ensureMember(prisma, b, WEEK_1)]);
     expect(await db.leagueMember.count()).toBe(2);
     expect(await db.leagueWeek.count()).toBe(1);
@@ -71,6 +78,7 @@ describe('profile and leagues (Postgres)', () => {
     await db.learningProgress.create({
       data: { userId, itemId: 'lesson-01', status: 'completed', step: 101 },
     });
+    await rollOverWeek(prisma, weekStartOf(WEEK_1));
     await ensureMember(prisma, userId, WEEK_1);
     const paid = await Promise.all([
       payReview(prisma, userId, WEEK_1),
@@ -95,6 +103,7 @@ describe('profile and leagues (Postgres)', () => {
 
   it('pays a refused lesson on a later replay, once, and never one that was not refused', async () => {
     const userId = await verified();
+    await rollOverWeek(prisma, weekStartOf(WEEK_1));
     await ensureMember(prisma, userId, WEEK_1);
     const run = (pay: typeof payLesson, lesson: string) =>
       prisma.$transaction(async (tx) => {
@@ -135,6 +144,16 @@ describe('profile and leagues (Postgres)', () => {
     expect(profile?.percentile).toBe(98);
   });
 
+  it('counts XP paid while the week was being started', async () => {
+    const userId = await verified();
+    await db.xpEvent.create({
+      data: { userId, key: 'review:2026-12-21', amount: 10, createdAt: WEEK_1 },
+    });
+    await rollOverWeek(prisma, weekStartOf(WEEK_1));
+    const row = await db.leagueMember.findFirst({ where: { userId } });
+    expect(row?.xp).toBe(10);
+  });
+
   it('keeps the clock cap across midnight UTC', async () => {
     const userId = await verified();
     await recordTime(prisma, userId, 60, new Date('2026-12-23T23:59:59Z'));
@@ -147,6 +166,7 @@ describe('profile and leagues (Postgres)', () => {
     await recordTime(prisma, userId, 60, WEEK_1);
     const again = await recordTime(prisma, userId, 60, new Date(WEEK_1.getTime() + 20_000));
     expect(again).toEqual({ todaySeconds: 80, totalSeconds: 80 });
+    await rollOverWeek(prisma, weekStartOf(WEEK_1));
     await ensureMember(prisma, userId, WEEK_1);
     await db.xpEvent.create({ data: { userId, key: 'checkpoint:checkpoint-ch1', amount: 30 } });
 
