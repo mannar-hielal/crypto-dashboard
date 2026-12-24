@@ -23765,7 +23765,7 @@ const lessonBreakEven: Lesson = {
   stage: 'Learn from your own trades',
   minutes: 7,
   stepBase: 100, // the SDK’s LESSON_FIRST_STEPS − 1; the second half of a split lesson (2026-12-24)
-  // Your call follows the pick (index 8)
+  // Your call follows the pick (index 9)
   momentAfter: 9,
   cards: [
     {
