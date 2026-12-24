@@ -2065,6 +2065,10 @@ right answers at positions 2 0 3 1 2 0 3 1 0 2 (0 x3, 1 x2, 2 x3, 3 x2). Text fr
 
 - Swept the 136 "Let's do the math" cards after the owner could not tell where Lesson 1's 2.657 came from. Sums that used a number worked out off screen now show the step, percents stay percents (`× 3%`, not `× 0.03`), figures from an earlier card are repeated on the card that uses them, and rounded results use `≈`. A new test in `lessons.test.ts` holds it. No screen added or removed, so no progress reset.
 
+### 2026-12-24 — The lesson footer fades only while there is more to scroll
+
+- The 20 px fade above the pinned Continue was always drawn and washed out the last buttons of a screen that fitted. It now shows only while content is hidden below (`data-more` on the sheet).
+
 ### 2026-12-24 — Lesson review: beginner friction points fixed
 
 - A review of the 24 trimmed and split lessons listed 60 places where a beginner would stumble. Fixed with wording, card order, one-tap guesses and pictures; the few declined points are not changed. Lesson 84 has one new opening card (14 screens).
