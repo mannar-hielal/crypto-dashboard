@@ -10130,3 +10130,11 @@ Owner-approved layout and rules.
   e-mail (legitimate interest), deleted after 180 days or with the account, included in Export My Data.
   Privacy 2.0 (24 December 2026). §13 promises an e-mail for material changes: whether this is one is the
   owner's call.
+
+### 2026-12-25 — fix: the daily purge job is switched on in production
+
+`fly.toml` sets `RUN_PURGE_JOB = "true"`. Without it `startPurgeJob` never started, so the retention periods
+in the privacy policy (account deletion after 30 days, activity, learning events, lesson feedback) and the
+refresh-token clean-up depend on it. Owner-approved. The first run after the release permanently deletes every
+account whose deletion was requested more than 30 days ago and e-mails them; accounts at 23 to 30 days get
+the warning.
