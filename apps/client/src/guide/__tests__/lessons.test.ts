@@ -1109,7 +1109,8 @@ describe('lessons', () => {
       'lesson-dapps': 82,
       'lesson-first-buy': 76,
       'lesson-pairs': 78,
-      'lesson-slippage': 79,
+      'lesson-slippage': 120,
+      'lesson-order-book': 81,
       'lesson-quiet-hours': 79,
       'lesson-chain-reaction': 79,
       'lesson-order-plan': 78,
@@ -1822,7 +1823,7 @@ describe('lessons', () => {
     expect(l.next).toBeUndefined();
   });
 
-  it('should have Lessons 11 and 14 check what their sums and limits teach, where they are taught', () => {
+  it('should have Lessons 11 and 14 check what their sums and floors teach, where they are taught', () => {
     const after = (id: 'lesson-pairs' | 'lesson-slippage', title: string) => {
       const l = getLesson(id);
       return l.cards[l.cards.findIndex((c) => c.title === title) + 1].quiz!;
@@ -1830,9 +1831,10 @@ describe('lessons', () => {
     // Converting: quote to base divides (300 ÷ 150)
     const convert = after('lesson-pairs', 'How much is that?');
     expect(convert.options[convert.correct]).toBe(`${300 / 150} SOL`);
-    // A limit buy at 15.00 takes only the 4 offered there
-    const limit = after('lesson-slippage', 'A limit caps it, with a catch');
-    expect(limit.options[limit.correct]).toBe('You buy 4 at 15.00, and the other 4 wait');
+    // Above the floor the swap goes through at what the pool gives, not at the floor
+    const floor = after('lesson-slippage', 'Math: the least you accept');
+    expect(floor.options[floor.correct]).toBe('The swap is completed and you receive 0.09852 ETH');
+    expect(floor.explain).toMatch(/0\.09426.*refused.*network fee/);
     for (const id of ['lesson-pairs', 'lesson-slippage'] as const) {
       const l = getLesson(id);
       expect(l.cards[l.momentAfter!].title, id).toBe(

@@ -150,7 +150,6 @@ export type LessonArtId =
   | 'makerTaker'
   | 'partFill'
   | 'practiceFill'
-  | 'liquidityParts'
   // Pictures that tell most of their card (owner 2026-11-17), each with its `ART_LABELS` line
   /** Lesson 1, Up or down: a price that climbs, one that slides, one that drifts sideways */
   | 'threePaths'
@@ -251,9 +250,7 @@ export type LessonArtId =
   | 'bidAsk'
   | 'spreadGap'
   | 'matchMeet'
-  | 'lastDeal'
   | 'bookWalk'
-  | 'twoBooks'
   // Chapter 3, Lesson 13 (visual Q&A answered by the UX role 2026-12-19): market and limit orders
   | 'marketNow'
   | 'limitLine'
@@ -261,13 +258,10 @@ export type LessonArtId =
   | 'roundTrip'
   | 'chartOrders'
   // Chapter 3, Lesson 14 (visual Q&A answered by the UX role 2026-12-19): slippage and tolerance
-  | 'twoJarsAgain'
   | 'quoteVsGot'
   | 'twoCauses'
   | 'bookLink'
-  | 'quoteThenSwap'
   | 'toleranceBar'
-  | 'jarsMoved'
   // Chapter 4, Lesson 15 (visual Q&A answered by the UX role 2026-12-19): the hype trap and six checks
   | 'hypeSurge'
   | 'crowdLast'
@@ -836,7 +830,6 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
   partFill: 'A partial fill: of 10 LINK wanted at 15.00, 4 fill now and 6 wait as an order.',
   practiceFill:
     'On the practice market a buy fills at the best ask and a sell at the best bid, whatever the size.',
-  liquidityParts: 'Three parts of liquidity: depth, a tight spread and steady trading.',
   twoFees: 'Two fees: a trading fee for an order, and a network fee for a send.',
   threePaths:
     'Three price paths: one climbs, where betting up wins; one slides, where betting down wins; one drifts sideways.',
@@ -961,10 +954,7 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
   spreadGap:
     'A best bid of 14.98 and a best ask of 15.00 with an arrow between them: the 0.02 gap is the spread.',
   matchMeet: 'A new Buy order meets the best ask at 15.00: they meet, and that is a deal.',
-  lastDeal:
-    'Three deals in a row at 15.00, 15.02 and 15.01: the last one is the price on the chart.',
   bookWalk: 'A buy of 12 uses up the 15.00 asks, then the 15.02 asks, then part of the 15.05 asks.',
-  twoBooks: 'Two exchanges, each with its own book: the same coin has a different queue on each.',
   marketNow:
     'A Buy now button points at the best ask, 15.00: the order trades right away at that price.',
   limitLine:
@@ -977,20 +967,14 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'The trading screen: a chart with a labelled line for a waiting limit order, and an order panel with Market and Limit tabs.',
   peekBook:
     'The lesson’s four topics as a numbered path: what the book shows, the spread, offers meet, big orders cost more.',
-  twoJarsAgain:
-    'The two jars of a pool, with their coins mixed: each swap moves coins between them, so the price you see is a snapshot.',
   quoteVsGot:
     'A price expected, 15.00, beside the price got, 15.02: the gap of 0.02 between them is slippage.',
   twoCauses:
     'Two causes of slippage side by side: time, the price moves while you wait, and size, a big order uses more than the best price.',
   bookLink:
     'A buy of 12 uses up the 15.00 asks, then the 15.02 asks, then part of the 15.05 asks: 180.22 paid, not 180.00.',
-  quoteThenSwap:
-    'A swap in three steps: you see a quote, other swaps land, then your swap runs at the price of that moment.',
   toleranceBar:
     'A number line for a swap: the quote 0.09901 ETH on the right, the floor 0.09802 ETH to its left. A swap that gives at least the floor goes through; below it, the swap is refused.',
-  jarsMoved:
-    'The pool before and after another trader’s 500 USDC swap: 9.76 ETH and 20,500 USDC left, so your swap gives less.',
   peekSlippage:
     'The lesson’s four topics as a numbered path: why the price differs, measuring it on a book, tolerance on a swap, setting it with care.',
   hypeSurge:
@@ -5181,14 +5165,14 @@ const lessonOrderBook: Lesson = {
   number: 12,
   title: 'Two queues and a price',
   stage: 'From money to order',
-  minutes: 9,
-  stepBase: 60, // the SDK's LESSON_FIRST_STEPS − 1 (see the note above Lesson 1)
+  minutes: 7,
+  stepBase: 100, // the SDK's LESSON_FIRST_STEPS − 1; raised when its screens moved (2026-12-24)
   // Try it: sell into a busy queue and a thin one (the order book widget from Lesson 3's article)
   tryWidget: 'eat-the-queue',
   tryIntro:
     'Your turn: slide the size of a sell order and watch it eat the offers to buy, best price first. Then compare a busy queue with a thin one.',
-  // Your call follows "Same coin, different queues" (index 15)
-  momentAfter: 15,
+  // Your call follows "How deep is the queue?" (index 10)
+  momentAfter: 10,
   cards: [
     {
       title: 'What you will learn',
@@ -5202,26 +5186,20 @@ const lessonOrderBook: Lesson = {
       ],
     },
     {
-      title: 'Someone in the middle',
-      art: 'cexMiddle',
-      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'On an exchange, buyers and sellers rarely meet face to face. Each posts an offer, usually a price and an amount. The exchange is the venue: it keeps every open offer in two sorted lists and matches them, but it is not the other side of your trade. Those lists are the order book. This lesson reads one, using a made-up book for LINK/USDT.',
-    },
-    {
       title: 'The order book',
       art: 'bookSides',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'An order book is a live list of open offers to buy and to sell, sorted by price. Buyers wait on one side, sellers on the other, with a gap between them.',
+      text: 'On an exchange, buyers and sellers each post an offer: a price and an amount. The exchange keeps the offers in two sorted lists and matches them; it does not buy from you or sell to you. Those lists are the order book. Our example book is made up, for LINK/USDT.',
       analogy: {
         who: 'tock',
-        text: 'Think of it as two queues at a market stall: one of people who want to buy, one of people who want to sell, each naming a price. One difference: these queues change all the time, as people join, trade or leave.',
+        text: 'Think of it as two queues at a market stall: buyers in one, sellers in the other, each naming a price. One difference: these queues change all the time.',
       },
     },
     {
       title: 'Bids and asks',
       guess: {
         prompt: 'Several people offer to sell LINK.',
-        question: 'Which price is the best ask?',
+        question: 'Which price is best for a buyer?',
         options: ['The lowest one', 'The highest one'],
         correct: 0,
       },
@@ -5241,7 +5219,7 @@ const lessonOrderBook: Lesson = {
         ],
         correct: 1,
         explain:
-          'An offer to sell is an ask. At 15.10 it would join as a new level above 15.05, behind the cheaper sellers. Nothing matches it until buyers reach that price.',
+          'An offer to sell is an ask. At 15.10 it waits behind the cheaper sellers. Nothing matches it until buyers are ready to pay 15.10.',
       },
     },
     {
@@ -5282,16 +5260,10 @@ const lessonOrderBook: Lesson = {
       },
     },
     {
-      title: 'When two offers meet',
+      title: 'Two offers meet',
       art: 'matchMeet',
       presenter: { who: 'tock', mood: 'smile', pose: 'point' },
-      text: 'A trade happens when a buyer and a seller agree on a price. A new buy order that reaches the best ask trades at once, at the seller’s price, up to the amount on offer. A new offer that does not reach the other side joins its queue and waits. So the book changes all the time: offers arrive, match or are cancelled.',
-    },
-    {
-      title: 'The last deal is the price',
-      art: 'lastDeal',
-      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
-      text: 'The price on your chart is usually the price of the **last** trade. It is not a fixed number: each match sets a new one. When buyers keep paying more, the last price climbs. When sellers accept less, it falls. Buyers and sellers finding it, deal by deal, is [[price discovery|price-discovery]]. The last price is not a price you can count on getting.',
+      text: 'A new buy order that reaches the best ask trades at once, at the seller’s price. One that does not reach it waits. The price on your chart is usually that of the **last** trade, so each new match can move it. Finding the price this way, deal by deal, is [[price discovery|price-discovery]]. The last price is not one you can count on getting.',
     },
     {
       title: 'Best price first',
@@ -5306,28 +5278,9 @@ const lessonOrderBook: Lesson = {
       text: 'The book fills the best prices first. A buyer meets the lowest ask first, a seller meets the highest bid first. At the same price, the offer that arrived first usually goes first. If a buyer wants more than the best ask holds, the rest moves on to the next price up.',
     },
     {
-      title: 'Which offer goes first?',
-      quiz: {
-        format: 'order',
-        question:
-          'Bob buys 12 LINK with a market order: buy now, at the sellers’ asks. Put the asks in the order he meets them.',
-        steps: ['15.00 for 4 LINK', '15.02 for 6 LINK', '15.05 for 10 LINK'],
-        options: [],
-        correct: 0,
-        explain:
-          'A buyer starts at the lowest ask and works upward. Each price level is used up before the next one is used.',
-      },
-    },
-    {
-      title: 'How deep is the queue?',
-      art: 'deepThin',
-      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: '[[Market depth|market-depth]] is how much is on offer near the price. A deep book has plenty of coins at each price, so a big order, a buy or a sell, barely moves it. A thin book has few. In our book only 20 LINK are for sale near the price. A buy of 50 LINK would use up every offer shown and go on up.',
-    },
-    {
       title: 'Walking the book',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'You buy 12 LINK with a market order. Walk up the asks.',
+      text: 'You buy 12 LINK right now, at whatever prices sellers ask. Walk up the asks.',
       math: {
         who: 'tock',
         steps: [
@@ -5343,22 +5296,16 @@ const lessonOrderBook: Lesson = {
       },
     },
     {
-      title: 'Depth is one part of liquidity',
-      art: 'liquidityParts',
+      title: 'How deep is the queue?',
       guess: {
         prompt: 'A coin shows a price, but few people trade it.',
         question: 'Can you always trade a lot at that price?',
         options: ['Yes, that is the price', 'Not always'],
         correct: 1,
       },
-      presenter: { who: 'tick', mood: 'smile', pose: 'point' },
-      text: 'Liquidity is how easily you can trade without moving the price. Depth is one part: how much is waiting near the price. Others are a tight spread and steady trading. A liquid market usually has all three. A quiet one may show a price but have little behind it.',
-    },
-    {
-      title: 'Same coin, different queues',
-      art: 'twoBooks',
-      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Each exchange keeps its own order book, so the same coin can be deeper on one and thinner on another. Our practice market is simpler. It fills a market order in full at the best price, as long as you have the money or coins, and our trading screen has no depth panel. On a real exchange, a big order walks the book, as yours just did.',
+      art: 'deepThin',
+      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
+      text: '[[Market depth|market-depth]] is how much is on offer near the price. A big order barely moves a deep book, but moves a thin one a lot. Our book offers only 20 LINK, so a buy of 50 would take them all and still need 30 more. Depth is one part of liquidity, how easily you trade without moving the price. A tight spread and steady trading are others.',
     },
     {
       title: 'Signs of a thin market',
@@ -5380,20 +5327,20 @@ const lessonOrderBook: Lesson = {
       },
     },
   ],
-  // Your call, after the same-coin card: a big buy into a thin book
+  // Your call, after the depth card: a big buy into a thin book
   moment: {
     context:
       'You want to buy 3,000 USDT of a small coin. The book shows only about 400 USDT for sale near the price, and the spread is wide.',
     question: 'What do you do?',
     presenter: { who: 'tock', mood: 'thinking' },
     options: [
-      'Press market buy: the price on screen is what you pay',
+      'Buy it all now: the price on screen is what you pay',
       'Look at the depth first, then buy a smaller amount',
-      'Wait until the spread closes, then buy it all',
+      'Wait until the spread gets small, then buy it all',
     ],
     correct: 1,
     explain:
-      'A market order would walk far up a thin book and pay much more than the screen price. Checking the depth first, and buying less, keeps the cost in your hands. A tight spread does not add depth.',
+      'Buying it all at once would walk far up a thin book and pay much more than the screen price. Checking the depth first, and buying less, keeps your cost under control. A tight spread does not add depth.',
   },
   checks: [],
   notePrompt:
@@ -5652,10 +5599,10 @@ const lessonSlippage: Lesson = {
   number: 14,
   title: 'The price you saw, the price you got',
   stage: 'From money to order',
-  minutes: 10,
-  stepBase: 100, // the SDK's LESSON_FIRST_STEPS − 1; raised when its screens moved (2026-12-23)
-  // Your call follows "Here, in practice" (index 15); the last pick quiz comes after it
-  momentAfter: 15,
+  minutes: 8,
+  stepBase: 140, // the SDK's LESSON_FIRST_STEPS − 1; raised when its screens moved (2026-12-24)
+  // Your call follows "Here, in practice" (index 11); the last pick quiz comes after it
+  momentAfter: 11,
   cards: [
     {
       title: 'What you will learn',
@@ -5669,20 +5616,14 @@ const lessonSlippage: Lesson = {
       ],
     },
     {
-      title: 'Back to the two jars',
-      art: 'twoJarsAgain',
-      presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'Remember the two jars from Lesson 9? A swap scoops one coin out and pours the other in, so the pool’s price shifts a little with every swap. That makes the price you see a snapshot.',
-      analogy: {
-        who: 'tock',
-        text: 'Think of it as a photo of a price tag. The tag may have changed by the time you reach the checkout. One difference: a shop tag changes only when someone decides. A jar changes with every scoop.',
-      },
-    },
-    {
       title: 'Expected, then received',
       art: 'quoteVsGot',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Before you trade, you see a price. When the trade is done, you got a price. The gap between them is [[slippage|slippage]], first met in Lesson 1. Often the gap is small, or zero. It can hurt you or, sometimes, help you: you may get a better price than you expected. Slippage is a difference in price, not a fee.',
+      text: 'Before you trade, you see a price. After, you got one. The gap is [[slippage|slippage]], first met in Lesson 1. It can hurt you or, sometimes, help you, and it is not a fee. In Lesson 9’s jars, every swap shifts the price, so what you see is a snapshot.',
+      analogy: {
+        who: 'tock',
+        text: 'Think of it as a photo of a price tag: the tag may change before you pay. One difference: a pool’s price changes with every swap.',
+      },
     },
     {
       title: 'Two causes: time and size',
@@ -5704,7 +5645,7 @@ const lessonSlippage: Lesson = {
         pairs: [
           {
             term: '“The price on my screen was a few seconds old when my order ran”',
-            meaning: 'Time: the quote went stale',
+            meaning: 'Time: your price was old',
           },
           {
             term: '“My order was bigger than the best offer, so it used the next ones”',
@@ -5725,7 +5666,7 @@ const lessonSlippage: Lesson = {
       title: 'Math: on an order book',
       art: 'bookLink',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'You buy 12 LINK with a [[market order|market-order]], from Lesson 13, on a real exchange. Our book offers 4 at 15.00, 6 at 15.02 and 10 at 15.05. At 15.00 alone, all 12 would cost 180.00. Fees left out to keep it clear.',
+      text: 'Imagine our made-up book is on a real exchange. You buy 12 LINK with a [[market order|market-order]], from Lesson 13. It offers 4 at 15.00, 6 at 15.02 and 10 at 15.05. At 15.00 alone, all 12 would cost 180.00. Fees left out to keep it clear.',
       math: {
         who: 'tock',
         steps: [
@@ -5737,50 +5678,29 @@ const lessonSlippage: Lesson = {
           { label: 'Extra 0.22 as a share', sum: '0.22 ÷ 180.00 ≈ 0.12%' },
         ],
         answer:
-          'You pay **180.22 USDT**, which is **0.22 USDT** more than the 180.00 the best ask showed: about **0.12%** slippage from size. On our practice market this buy would cost 180.00 before the fee, because it has no depth.',
+          'You pay **180.22 USDT**, which is **0.22 USDT** more than the 180.00 the best ask showed: about **0.12%** slippage from size. On our practice market, this buy would cost 180.00 before the fee: order size does not change the price there.',
       },
     },
     {
       title: 'A limit caps it, with a catch',
       art: 'limitCap',
       presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
-      text: 'A [[limit order|limit-order]] can stop the price from rising too far. Say you set a limit buy for 12 LINK at 15.02. It takes the 4 at 15.00 and the 6 at 15.02, but not 15.05. The last 2 LINK stay unfilled on the book: a [[partial fill|partial-fill]], from Lesson 13. So a limit guards the price. It does not promise the whole order.',
-    },
-    {
-      title: 'Does the limit fill it?',
-      quiz: {
-        question:
-          'You set a limit buy for 8 LINK at 15.00. Our book offers 4 at 15.00 and 6 at 15.02. What happens?',
-        options: [
-          'You buy all 8: 4 at 15.00 and 4 at 15.02',
-          'You buy nothing, as 15.00 cannot fill all 8',
-          'You buy 4 at 15.00, and the other 4 wait',
-        ],
-        correct: 2,
-        explain:
-          'A limit buy never pays more than your price. It takes the 4 offered at 15.00, and the other 4 stay unfilled on the book: a partial fill.',
-      },
-    },
-    {
-      title: 'On a swap: in the quote or after it',
-      art: 'quoteThenSwap',
-      presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'When you swap in a pool, the app first shows a quote: how much you would receive. (Not the “quote” coin of a pair, from Lesson 11.) Then you sign, which means you confirm in your wallet, and the swap runs a moment later. In between, other people’s swaps may arrive. Your swap uses the pool as it is then. The quote is an estimate for one moment. Your swap happens at another.',
+      text: 'A [[limit order|limit-order]] can stop you from paying too much. Say you set a limit buy for 12 LINK at 15.02. It takes the 4 at 15.00 and the 6 at 15.02, but not 15.05. The last 2 LINK stay unfilled on the book: a [[partial fill|partial-fill]], from Lesson 13. So a limit guards the price. It does not promise the whole order.',
     },
     {
       title: 'The tolerance setting',
       guess: {
-        prompt: 'A swap would give you less than your floor.',
+        prompt: 'A swap would give you less than the least you accept.',
         question: 'What happens?',
         options: ['It goes through anyway', 'It is refused'],
         correct: 1,
       },
       art: 'toleranceBar',
       presenter: { who: 'tick', mood: 'curious', pose: 'point' },
-      text: 'Swap apps let you set a [[slippage tolerance|slippage-tolerance]]: the biggest drop from the quote you accept, as a percent. It sets your floor: the least you accept. Below it, the swap is refused.',
+      text: 'A swap app first shows a quote: what you would receive. (Not the “quote” coin of Lesson 11.) Other swaps can arrive before yours runs. A [[slippage tolerance|slippage-tolerance]] is the biggest drop from the quote you accept. It sets your floor. Below it, the swap is refused.',
       analogy: {
         who: 'tick',
-        text: 'Think of it as telling a taxi driver: “If the fare goes above this, stop and let me out.” One difference: a taxi can stop mid-trip. A swap is checked at the moment it runs, and it happens all at once or not at all.',
+        text: 'Think of it as telling a taxi driver: “Above this fare, stop.” One difference: a swap happens all at once or not at all.',
       },
     },
     {
@@ -5813,20 +5733,14 @@ const lessonSlippage: Lesson = {
         ],
         correct: 2,
         explain:
-          'The floor is a minimum, not a target. 0.09852 is above 0.09802, so the swap is completed and you get what the pool gives at that moment: 0.09852. It is less than the quote, and that gap is slippage you accepted. It would be refused only below the floor.',
+          'The floor is a minimum, not a target. 0.09852 is above 0.09802, so you get 0.09852. Below the floor, say 0.09426 after a bigger swap, it would be refused: you keep your coins, but on a real blockchain usually still pay the network fee.',
       },
-    },
-    {
-      title: 'Someone swaps first',
-      art: 'jarsMoved',
-      presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
-      text: 'Say another trader swaps just before you. If they swap 50 USDC, your 200 USDC gets 0.09852 ETH. That is above your floor, so the swap is completed. If they swap 500 USDC first, you would get only 0.09426 ETH. That is below the floor, so the swap is refused. You keep your coins, but a refused swap on a real blockchain usually still pays the network fee. The network fee goes to the network, not to the app.',
     },
     {
       title: 'Too tight, too loose',
       art: 'tightLoose',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'Both extremes cost you. Too tight, say 0.1%, and a small move can refuse your swap again and again. Too loose, and you accept almost any price. A bot (a program) can also sandwich your swap. It buys just before you, which pushes the price up, and sells just after. You pay more. The looser your setting, the more room it has.',
+      text: 'Both extremes cost you. Too tight, say 0.1%, and a small move can refuse your swap again and again. Too loose, and you accept almost any price. A bot (a program) can also sandwich your swap. It buys just before you, which pushes the price up, and sells just after. You get less. The looser your setting, the more room it has.',
     },
     {
       title: 'Choosing a number',
@@ -5844,7 +5758,7 @@ const lessonSlippage: Lesson = {
       title: 'Here, in practice',
       art: 'practiceSwap',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Our practice market has no order book depth. A market order fills in full at the best price, whatever its size, so only time can move your price. The quote may be up to 10 seconds old. Our practice swap has a fixed floor, 0.5% under its quote. It is shown as “Minimum you get”, and you cannot change it. Real exchanges and pools do move the price with size.',
+      text: 'Our practice market does not use order book depth. A market order fills in full at the best price, whatever its size, so only time can move your price. The price used may be up to 10 seconds old. Our practice swap has a fixed floor, 0.5% under its quote. It is shown as “Minimum you get”, and you cannot change it. Real exchanges and pools do move the price with size.',
     },
     {
       title: 'What makes it bigger?',

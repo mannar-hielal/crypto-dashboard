@@ -602,19 +602,18 @@ wallet, chain or paper account is touched. At 390, 820 and 1280 px. Since 2026-1
 trade. Since 2026-12-03.
 
 1. Open the map → Expect chapter 3 with Lesson 12 open after Lesson 11 and three stops "coming soon" (Lesson 13 follows it). [learn.card.start]
-   it → Expect screen 1 of 21, **What you will learn**: a path of four stops (The book shows, Work out the spread,
+   it → Expect screen 1 of 16, **What you will learn**: a path of four stops (The book shows, Work out the spread,
    Offers meet, Big orders cost more), Berwyn pointing, four numbered lines.
-2. **Someone in the middle**, **The order book** (two columns: green bids, red asks, best price on top; Berwyn's
-   two-queues analogy), **Bids and asks** (_bid_ and _ask_ tappable; the best bid and best ask ringed),
-   **Which side is Berwyn on?** → **Among the asks**.
+2. **The order book** (two columns: green bids, red asks, best price on top; Berwyn's two-queues analogy), **Bids and
+   asks** (_bid_ and _ask_ tappable; the best bid and best ask ringed), **Which side is Berwyn on?** → **Among the
+   asks**.
 3. **The spread** (15.00 − 14.98 = 0.02; 0.02 ÷ 15.00 ≈ 0.00133), **The first cost of a trade**, **Work out the gap** →
    **20 USDT**.
-4. **When two offers meet**, **The last deal is the price** (_price discovery_), **Best price first** (the asks greyed
-   out for a buy of 12), **Which offer goes first?** (Drag and drop: 15.00, 15.02, 15.05).
-5. **How deep is the queue?** (_market depth_), **Walking the book** (Berwyn's six steps ending 180.22 ÷ 12 ≈ 15.018),
-   **Depth is one part of liquidity**, **Same coin, different queues**.
-6. **Your call** → **Look at the depth first, then use a smaller order or a limit price**; **Signs of a thin market**
-   (Pick, six tiles: a wide spread, few coins near the price, big jumps between levels).
+4. **Two offers meet** (_price discovery_), **Best price first** (the asks greyed out for a buy of 12), **Walking the
+   book** (Berwyn's six steps ending 180.22 ÷ 12 ≈ 15.018).
+5. **How deep is the queue?** (_market depth_), then **Your call** → **Look at the depth first, then buy a smaller
+   amount**.
+6. **Signs of a thin market** (Pick, six tiles: a wide spread, few coins near the price, big jumps between levels).
 7. **Try it** → Slide the sell size from 1 to 10: the thin queue is eaten down to 94 at 6 coins, and the figure
    reads "slippage −3.17%" (the average, not the worst deal), the busy queue "0.00%" (no minus when it rounds to zero). The summary and the journal
    line follow.
@@ -651,27 +650,22 @@ trade. Since 2026-12-03.
 `http://localhost:5173`. No practice trade. Since 2026-12-19.
 
 1. Open the map → Expect chapter 3 with Lesson 14 open after Lesson 13 and two stops "coming soon". [learn.card.start]
-   it → Expect screen 1 of 20, **What you will learn**: a path of four stops (Why differs, On a book, Tolerance on a
+   it → Expect screen 1 of 16, **What you will learn**: a path of four stops (Why differs, On a book, Tolerance on a
    swap, Set it with care), Berwyn pointing, four numbered lines.
-2. **Back to the two jars** (the ETH and USDC jars, 10 and 20,000; Berwyn's photo-of-a-price-tag analogy), **Expected,
-   then received** (_slippage_ tappable; 15.00 beside 15.02 and the amber "the gap: slippage" pill), **Two causes: time
-   and size** (a Time panel and a Size panel).
-3. **Which cause?** (Match boxes: three stories to "Time: the price moved", "Size: it used the next prices", "Time:
-   someone swapped first").
-4. **Math: on an order book** (_market order_ tappable; the book with the buy of 12 marked; Berwyn's six steps, 4 × 15.00
+2. **Expected, then received** (_slippage_ tappable; 15.00 beside 15.02 and the amber "the gap: slippage" pill; a
+   photo-of-a-price-tag analogy), **Two causes: time and size** (a Time panel and a Size panel).
+3. **Which cause?** (Match boxes: three stories to "Time: your price was old", "Size: it used the next prices", "Time:
+   another swap went first").
+4. **Math: on an order book** (_market order_ tappable; the book with the buy of 12 marked; six steps, 4 × 15.00
    = 60.00 to 0.22 ÷ 180.00 ≈ 0.12%, the answer 180.22), **A limit caps it, with a catch** (_limit order_
-   and _partial fill_ tappable), then **Does the limit fill it?** → **You buy 4 at 15.00, and the other 4 wait**.
-5. **On a swap: in the quote or after it** (quote, others, yours), **The tolerance setting** (_slippage tolerance_
-   tappable; the number line with the floor 0.09802 under the quote 0.09901; Pulin's taxi-driver analogy), **Math: the
-   least you accept** (six steps, from 10 × 20,000 = 200,000 to 0.09901 × 0.99 ≈ 0.09802).
-6. **Does it go through?** → **The swap is completed and you receive 0.09852 ETH**, then **Someone swaps first** (the pool
-   before and after a 500 USDC swap).
-7. **Too tight, too loose**, **Choosing a number**, **Here, in practice**, then **Your call** → **Keep a small number,
-   and make the swap smaller or wait for a calmer moment**.
-8. **What makes it bigger?** (Pick three: a small pool, a busy, fast-moving market, a bigger swap), the summary and the
+   and _partial fill_ tappable).
+5. **The tolerance setting** (_slippage tolerance_ tappable; the number line with the floor 0.09802 under the quote
+   0.09901; Pulin's taxi-driver analogy), **Math: the least you accept** (six steps, from 10 × 20,000 = 200,000 to
+   0.09901 × 0.99 ≈ 0.09802), **Does it go through?** → **The swap is completed and you receive 0.09852 ETH**.
+6. **Too tight, too loose**, **Choosing a number**, **Here, in practice**, **Your call** → **Keep a small number, and
+   make the swap smaller or wait for a calmer moment**, **What makes it bigger?** (Pick three), the summary and the
    journal line.
-9. Phone (390 px): no sideways scroll; the pictures sit inside the picture box.
-10. Signed out, the landing page's path walk → Expect "Chapter 3 · 5 of 7 done" and two locked stops.
+7. Phone (390 px): no sideways scroll; the pictures sit inside the picture box.
 
 ### Learning path — Chapter 3, practical stop "Name your price" (14.6.11–14.6.17)
 

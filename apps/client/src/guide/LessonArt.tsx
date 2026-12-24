@@ -623,15 +623,6 @@ function Rows({
   );
 }
 
-const LiquidityParts = () => (
-  <Rows
-    rows={[
-      ['Depth', 'many coins waiting'],
-      ['Tight spread', '14.98 ↔ 15.00'],
-      ['Steady trading', 'deals all day'],
-    ]}
-  />
-);
 const PracticeFill = () => (
   <Rows
     rows={[
@@ -3333,60 +3324,6 @@ function MatchMeet() {
   );
 }
 
-/** Each deal sets a new price; the last one is the price on the chart */
-function LastDeal() {
-  const deals = [
-    { x: 96, price: '15.00' },
-    { x: 176, price: '15.02' },
-    { x: 256, price: '15.01' },
-  ];
-  return (
-    <>
-      {deals.map(({ x, price }, i) => (
-        <g key={price}>
-          <rect
-            x={x}
-            y="46"
-            width="60"
-            height="34"
-            rx="17"
-            className={i === 2 ? styles.amberFill : styles.panel}
-          />
-          <text
-            x={x + 30}
-            y="68"
-            textAnchor="middle"
-            className={i === 2 ? styles.tagText : `${styles.chipText} ${styles.white}`}
-          >
-            {price}
-          </text>
-          {i < 2 && (
-            <PathArrow
-              points={[
-                [x + 64, 63],
-                [x + 76, 63],
-              ]}
-              className={styles.muted}
-            />
-          )}
-        </g>
-      ))}
-      <Say x={126} y={96} tone="muted">
-        deal
-      </Say>
-      <Say x={206} y={96} tone="muted">
-        deal
-      </Say>
-      <Say x={286} y={96} tone="amber">
-        last deal
-      </Say>
-      <Say x={202} y={130} tone="muted">
-        the last deal is the price on the chart
-      </Say>
-    </>
-  );
-}
-
 /** A buy of 12 uses up the cheapest asks, then the next, then part of the third */
 function BookWalk() {
   return (
@@ -3394,55 +3331,6 @@ function BookWalk() {
       <BookCols eaten={12} />
       <Say x={202} y={130} tone="amber">
         buy 12: three prices used
-      </Say>
-    </>
-  );
-}
-
-/** Two exchanges, two books: the same coin, a different queue on each */
-function TwoBooks() {
-  const books = [
-    { x: 96, name: 'Exchange A', bids: [16, 22], asks: [14, 20] },
-    { x: 208, name: 'Exchange B', bids: [6, 8], asks: [5, 9] },
-  ];
-  return (
-    <>
-      {books.map(({ x, name, bids, asks }) => (
-        <g key={name}>
-          <rect x={x - 4} y="30" width="108" height="84" rx="10" className={styles.panel} />
-          <Say x={x + 50} y={46} tone="white">
-            {name}
-          </Say>
-          <g className={styles.up}>
-            {bids.map((w, i) => (
-              <rect
-                key={`bid-${w}`}
-                x={x + 46 - w}
-                y={58 + i * 22}
-                width={w}
-                height="12"
-                rx="3"
-                fill="currentColor"
-              />
-            ))}
-          </g>
-          <g className={styles.down}>
-            {asks.map((w, i) => (
-              <rect
-                key={`ask-${w}`}
-                x={x + 54}
-                y={58 + i * 22}
-                width={w}
-                height="12"
-                rx="3"
-                fill="currentColor"
-              />
-            ))}
-          </g>
-        </g>
-      ))}
-      <Say x={202} y={140} tone="muted">
-        the same coin, a different book
       </Say>
     </>
   );
@@ -3828,36 +3716,6 @@ const PeekOrders = peek([
 // The same flat style: the Lesson 9 jars and the Lesson 12 book are drawn again with the same
 // numbers. Amber marks the gap and the floor, white the quote; green and red stay with bids and asks.
 
-/** A pool's two jars again: each swap moves coins between them, so the price you see is a snapshot */
-function TwoJarsAgain() {
-  return (
-    <>
-      <CoinJar x={120} y={26} symbol="ETH" amount="10" />
-      <CoinJar x={216} y={26} symbol="USDC" amount="20,000" />
-      <PathArrow
-        points={[
-          [96, 40],
-          [118, 54],
-        ]}
-        className={styles.amber}
-      />
-      <PathArrow
-        points={[
-          [280, 54],
-          [304, 40],
-        ]}
-        className={styles.muted}
-      />
-      <Say x={198} y={118} tone="muted">
-        every swap moves the coins
-      </Say>
-      <Say x={198} y={136} tone="amber">
-        so the price you see is a snapshot
-      </Say>
-    </>
-  );
-}
-
 /** The price expected beside the price got: the gap between them is slippage */
 function QuoteVsGot() {
   return (
@@ -3936,54 +3794,6 @@ function BookLink() {
   );
 }
 
-/** A swap's three moments: you see a quote, other swaps land, yours runs */
-function QuoteThenSwap() {
-  const steps = [
-    { x: 96, chip: 'quote', note: 'you look' },
-    { x: 176, chip: 'others', note: 'swaps land' },
-    { x: 256, chip: 'yours', note: 'it runs' },
-  ];
-  return (
-    <>
-      {steps.map(({ x, chip, note }, i) => (
-        <g key={chip}>
-          <rect
-            x={x}
-            y="40"
-            width="60"
-            height="34"
-            rx="17"
-            className={i === 2 ? styles.amberFill : styles.panel}
-          />
-          <text
-            x={x + 30}
-            y="62"
-            textAnchor="middle"
-            className={i === 2 ? styles.tagText : `${styles.chipText} ${styles.white}`}
-          >
-            {chip}
-          </text>
-          {i < 2 && (
-            <PathArrow
-              points={[
-                [x + 64, 57],
-                [x + 76, 57],
-              ]}
-              className={styles.muted}
-            />
-          )}
-          <Say x={x + 30} y={92} tone={i === 2 ? 'amber' : 'muted'}>
-            {note}
-          </Say>
-        </g>
-      ))}
-      <Say x={202} y={130} tone="muted">
-        the quote is for one moment
-      </Say>
-    </>
-  );
-}
-
 /** A number line for a swap: the quote, and the floor under it; below the floor the swap is refused */
 function ToleranceBar() {
   return (
@@ -4012,37 +3822,6 @@ function ToleranceBar() {
       </Say>
       <Say x={202} y={134} tone="muted">
         the least you accept, in ETH
-      </Say>
-    </>
-  );
-}
-
-/** The pool before and after another trader’s 500 USDC swap: your 200 USDC now buys less */
-function JarsMoved() {
-  return (
-    <>
-      <Say x={134} y={18} tone="muted">
-        before
-      </Say>
-      <CoinJar x={80} y={30} width={52} symbol="ETH" amount="10" />
-      <CoinJar x={136} y={30} width={52} symbol="USDC" amount="20,000" />
-      <PathArrow
-        points={[
-          [192, 70],
-          [204, 70],
-        ]}
-        className={styles.muted}
-      />
-      <Say x={262} y={18} tone="muted">
-        after their 500 USDC
-      </Say>
-      <CoinJar x={208} y={30} width={52} symbol="ETH" amount="9.76" />
-      <CoinJar x={264} y={30} width={52} symbol="USDC" amount="20,500" />
-      <Say x={198} y={128}>
-        your 200 USDC now buys less ETH
-      </Say>
-      <Say x={198} y={144} tone="amber">
-        below the floor: refused
       </Say>
     </>
   );
@@ -20809,7 +20588,6 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   twoStudies: TwoStudies,
   spreadCoins: SpreadCoins,
   twoFees: TwoFees,
-  liquidityParts: LiquidityParts,
   practiceFill: PracticeFill,
   partFill: PartFill,
   makerTaker: MakerTaker,
@@ -20908,9 +20686,7 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   bidAsk: BidAsk,
   spreadGap: SpreadGap,
   matchMeet: MatchMeet,
-  lastDeal: LastDeal,
   bookWalk: BookWalk,
-  twoBooks: TwoBooks,
   peekBook: PeekBook,
   marketNow: MarketNow,
   limitLine: LimitLine,
@@ -20918,13 +20694,10 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   roundTrip: RoundTrip,
   chartOrders: ChartOrders,
   peekOrders: PeekOrders,
-  twoJarsAgain: TwoJarsAgain,
   quoteVsGot: QuoteVsGot,
   twoCauses: TwoCauses,
   bookLink: BookLink,
-  quoteThenSwap: QuoteThenSwap,
   toleranceBar: ToleranceBar,
-  jarsMoved: JarsMoved,
   peekSlippage: PeekSlippage,
   hypeSurge: HypeSurge,
   crowdLast: CrowdLast,
