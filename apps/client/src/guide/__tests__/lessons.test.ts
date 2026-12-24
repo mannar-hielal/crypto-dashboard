@@ -563,8 +563,7 @@ describe('lessons', () => {
       '73,079 − 27,500 = 45,579',
       '45,579 ÷ 27,500 = 1.657',
       '1.657 × 100 = 165.7%',
-      '$1,000 × 1.657 = $1,657',
-      '$1,000 + $1,657 = $2,657',
+      '$1,000 × 2.657 = $2,657',
       '$2,657 × 0.998 ≈ $2,652',
     ]);
     expect(long.math?.answer).toMatch(/about 166%.*\$2,652.*\$1,652 profit/);
@@ -575,29 +574,28 @@ describe('lessons', () => {
     );
     // The catch: the short's numbers match the chart's markers
     const caught = card('A real short, and the catch');
-    expect(caught.text).toMatch(/0\.01 BTC at \$64,894.*\$18,965/);
+    expect(caught.text).toMatch(/^The catch:.*0\.01 BTC at \$64,894.*\$18,965/);
     expect(caught.math?.steps.map((x) => x.sum)).toEqual([
       '0.01 × 64,894 = $648.94',
       '0.01 × 18,965 = $189.65',
       '$648.94 − $189.65 = $459.29',
-      '459.29 ÷ 648.94 = 0.708',
-      '0.708 × 100 = 70.8%',
     ]);
-    expect(caught.lines?.[0].text).toMatch(/^Now the catch/);
+    // The catch is read before the sum, not under it
+    expect(caught.lines).toBeUndefined();
     // One phrase for closing a position, as the practice reviews say it (fact check 2026-11-17)
     expect(card('Close it to keep it').text).toContain(
       'In our app that’s the ✕ (Close) at the end of your position row.'
     );
     // Fact check 2026-11-17: liquidation comes before the margin runs out, and the margin is lost
-    expect(caught.lines?.[0].text).toContain(
-      'the exchange closes a losing short before your margin runs out. That is liquidation, and the margin is lost.'
+    expect(caught.text).toContain(
+      'The exchange closes a losing perpetual short before your margin runs out: that is liquidation, and the margin is lost.'
     );
     // Going short: the borrowing analogy, by one guide, in place of the guides' exchange
     const short2 = card('Going short');
     expect(short2.analogy?.text).toMatch(/borrow.*give it back.*keep \$20/);
-    // Fact check 2026-11-17: where the analogy stops matching names the margin and the funding fee
+    // Fact check 2026-11-17: where the analogy stops matching names the margin
     expect(short2.analogy?.text).toMatch(
-      /Here nothing is borrowed\. You hold a perpetual, a deal that follows the price\. You put down a deposit, called margin\. While it is open, you pay or get a small funding fee\.$/
+      /Here nothing is borrowed\. You hold a perpetual, a deal that follows the price\. You put down a deposit, called margin\.$/
     );
     expect(cardWords(short2)).toBeLessThanOrEqual(80);
     expect(short2.practice?.tour).toBe('practice-short');
@@ -717,6 +715,7 @@ describe('lessons', () => {
       'Math: win rate and sizes',
       'Math: three trades in R',
       'Math: expectancy',
+      'How often you must win',
       'Math: the range',
       'Math: the fall',
       'Math: the trade in R',
@@ -1006,7 +1005,7 @@ describe('lessons', () => {
     ]);
     // Each marker's price is the figure its card quotes
     expect(day.chart?.markers.map((m) => m.text)).toEqual(['High $94,000.00', 'Low $87,013.60']);
-    expect(year.chart?.markers.map((m) => m.text)).toEqual(['$69,495.50', '$110,046.00']);
+    expect(year.chart?.markers.map((m) => m.text)).toEqual(['Buy', 'Sell']);
   });
 
   it('should have Lesson 4 teach trading and investing, with Zoe on the friends’ quiz (trimmed 2026-12-24)', () => {
@@ -1542,8 +1541,8 @@ describe('lessons', () => {
       'Cold wallets',
       'Which wallet for which job?',
       'Lena: a long-term holder',
-      'Zoe: trades every week',
       'A purse and a safe',
+      'Zoe: trades every week',
     ]);
     // 14 screens: 11 cards, Your call, the summary and the close
     expect(lessonScreens(holders)).toHaveLength(14);
@@ -1677,12 +1676,12 @@ describe('lessons', () => {
       'Who fills the jars?',
       'What a swap costs',
       'Is that the whole cost?',
-      'Who does what?',
       'Same app, other chains',
+      'Who does what?',
       'No help desk',
       'Read before you sign',
-      'Signatures and revoking',
       'What should make you stop?',
+      'Signatures and revoking',
     ]);
     // 15 screens: 12 cards, Your call, the summary and the close; 13 in the second half
     expect(lessonScreens(l)).toHaveLength(15);
@@ -2972,9 +2971,11 @@ describe('lessons', () => {
     expect(card('Where the stop goes').math!.steps.map((x) => x.sum)).toEqual([
       '93,444.20 − 88,773.50 = 4,670.70',
       '9,602.80 ÷ 4,670.70 ≈ 2.06',
+      '93,444.20 − 74,500.00 = 18,944.20',
+      '9,602.80 ÷ 18,944.20 ≈ 0.51',
     ]);
     // The far stop is said in words: 9,602.80 ÷ 18,944.20 ≈ 0.51, about 1 for every 2
-    expect(card('Where the stop goes').text).toMatch(/only 1 for every 2 risked/);
+    expect(card('Where the stop goes').math!.answer).toMatch(/only about 1 for every 2/);
     expect([
       r(93_444.2 - 74_500),
       r(103_047 - 93_444.2),
@@ -3057,7 +3058,10 @@ describe('lessons', () => {
     expect(card('Math: the SOL target').math!.answer).toMatch(/hindsight \(Lesson 17\)/);
     // Callbacks name the lessons that teach them: the stop (32), size (35), reward against risk (22), the plan (28)
     const near = card('Where the stop goes');
-    expect(near.text).toMatch(/Lesson 34’s stop, under the 74,500\.00 low, is far wider/);
+    expect(near.math!.steps[2]).toEqual({
+      label: 'Lesson 34’s far stop',
+      sum: '93,444.20 − 74,500.00 = 18,944.20',
+    });
     expect(near.text).toMatch(/Lesson 30 asks for the price that proves the plan wrong/);
     expect(near.math!.answer).toMatch(/stop’s place sets what a shape pays.*Lesson 41/);
     // Built text of those lessons backs each callback
@@ -4318,10 +4322,9 @@ describe('lessons', () => {
     expect(two.steps.map((x) => x.sum)).toEqual([
       '80,246.60 − 64,533.20 = 15,713.40',
       '81,264.60 − 78,986.40 = 2,278.20',
-      '81,264.60 − 80,246.60 = 1,018.00',
       '15,713.40 − 2,278.20 = 13,435.20',
     ]);
-    expect(two.answer).toMatch(/1,018\.00.*higher.*13,435\.20.*smaller/);
+    expect(two.answer).toMatch(/higher \(81,264\.60 against 80,246\.60\).*13,435\.20.*smaller/);
     // The 14 changes: seven ups, seven downs, the share, and the RSI the picture and the chart read
     const ups = [595.6, 40.1, 2.6, 45.9, 1632.7, 192.8, 4612.4];
     const downs = [334.6, 55.1, 929.1, 376.7, 112.3, 446.3, 184.6];
@@ -4337,13 +4340,13 @@ describe('lessons', () => {
     expect(r(69_338.4 - 64_655, 2)).toBe(r(up - down));
     const bars = card('Math: 14 days of Bitcoin').math!;
     expect(bars.steps.map((x) => x.sum)).toEqual([
-      '595.60 + 40.10 + 2.60 + 45.90 + 1,632.70 + 192.80 + 4,612.40 = 7,122.10',
-      '334.60 + 55.10 + 929.10 + 376.70 + 112.30 + 446.30 + 184.60 = 2,438.70',
       '7,122.10 + 2,438.70 = 9,560.80',
       '7,122.10 ÷ 9,560.80 = 0.7449',
       '0.7449 × 100 = 74.5',
     ]);
     expect(bars.answer).toMatch(/74\.5.*73\.5/);
+    // The two totals are said in words; the 14 changes are on the picture
+    expect(card('Math: 14 days of Bitcoin').text).toMatch(/7,122\.10.*2,438\.70/);
     for (const step of [...two.steps, ...bars.steps]) {
       expect(step.label.length).toBeLessThanOrEqual(24);
       expect(step.sum).toMatch(/^[^=≈]+ [−+×÷] [^=≈]+ [=≈] [^=≈]+$/);
@@ -4383,7 +4386,8 @@ describe('lessons', () => {
     const push = card('A higher price, a weaker push').chart!;
     expect(push.panes).toEqual([{ kind: 'momentum' }]);
     expect(push.bars).toBe(days('2026-07-31', '2026-09-10'));
-    expect(card('Math: two days, one coin').chart).toBe(push);
+    // The sum's card carries no second copy of the hook's chart
+    expect(card('Math: two days, one coin').chart).toBeUndefined();
     expect(push.fallback).toBe('pushGauge');
     expect(push.markers.map((m) => m.date)).toEqual(['2026-08-27', '2026-09-03']);
     const stretch = card('Stretched, and still going').chart!;
@@ -4459,7 +4463,7 @@ describe('lessons', () => {
       /Add up the last 14 daily ranges and divide by 14/
     );
     expect(built('lesson-chart-ideas')).toMatch(
-      /a tendency is what often happens, with no promise/
+      /a tendency \(what often happens, with no promise\)/
     );
     expect(built('lesson-swings-trends')).toMatch(/The 6 May swing high was 82,853\.00/);
     expect(built('lesson-hype-trap')).toMatch(/\[\[hindsight\]\]/);
@@ -5489,7 +5493,7 @@ describe('lessons', () => {
     );
     expect(built('lesson-breakouts')).toMatch(/closes back under the top/);
     expect(built('lesson-stop-orders')).toMatch(/The Stop tab is on USDT Perpetual only/);
-    expect(built('lesson-order-plan')).toMatch(/On a buy, that is the whole purchase/);
+    expect(built('lesson-order-plan')).toMatch(/all the coins you bought/);
     expect(built('lesson-fib-targets')).toMatch(/Selling in pieces/);
     expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 65, “From a way to an order”/);
     expect(l.canDo).toHaveLength(4);
@@ -5974,19 +5978,11 @@ describe('lessons', () => {
       from: { date: '2026-07-21', price: 8.758 },
       to: { date: '2026-07-27', price: 8.914 },
     });
+    // One readable chart, Solana's; Bitcoin's ending is told in words
     const mirror = card('The mirror, with two endings').chart!;
-    expect([mirror.end, mirror.bars, mirror.freezeAt, mirror.markers.map((m) => m.date)]).toEqual([
-      '2026-07-20',
-      37,
-      undefined,
-      ['2026-06-25', '2026-07-01'],
-    ]);
-    expect([mirror.beside!.symbol, mirror.beside!.end, mirror.beside!.bars]).toEqual([
-      'SOLUSDT',
-      '2026-12-10',
-      33,
-    ]);
-    expect(mirror.beside!.markers.map((m) => [m.date, m.text])).toEqual([
+    expect(mirror.beside).toBeUndefined();
+    expect([mirror.symbol, mirror.end, mirror.bars]).toEqual(['SOLUSDT', '2026-12-10', 33]);
+    expect(mirror.markers.map((m) => [m.date, m.text])).toEqual([
       ['2026-11-15', ''],
       ['2026-11-21', ''],
       ['2026-12-04', '51.99'],
@@ -5999,7 +5995,7 @@ describe('lessons', () => {
       '2026-04-29',
     ]);
     // The MACD line is still named, for Lessons 72 and 73 (its card was trimmed 2026-12-24)
-    expect(card('Fix the pair before you look').text).toMatch(/MACD line \(Lesson 58\)/);
+    expect(JSON.stringify(getLesson('lesson-divergence'))).toMatch(/MACD line \(Lesson 58\)/);
     expect(card('The pair changes the answer').chart!.markers.map((m) => [m.date, m.text])).toEqual(
       [
         ['2026-08-27', '82.0'],
@@ -6430,7 +6426,7 @@ describe('lessons', () => {
     expect(built('lesson-ownership')).toMatch(/never be more than 21 million bitcoin/);
     expect(built('lesson-04')).toMatch(/Investors lean on fundamental analysis/);
     expect(built('lesson-hype-trap')).toMatch(/1\.00 to 10\.00 USDT: ten times the price/);
-    expect(built('lesson-hype-trap')).toMatch(/A slide deck is not a product/);
+    expect(built('lesson-hype-trap')).toMatch(/A plan on slides is not a product/);
     expect(built('lesson-hype-trap')).toMatch(/One: what is the coin for\?/);
     expect(built('lesson-bigger-picture')).toMatch(/a second source you reach yourself/);
     expect(built('lesson-chart-ideas')).toMatch(/Priced in is a tendency, not a rule/);
@@ -6689,7 +6685,7 @@ describe('lessons', () => {
     expect(built('lesson-hype-trap')).toMatch(
       /A lock stops creators taking pool money until a set date/
     );
-    expect(built('lesson-hype-trap')).toMatch(/not selling their own coins/);
+    expect(built('lesson-hype-trap')).toMatch(/does not stop them selling their own coins/);
     expect(built('lesson-chart-ideas')).toMatch(/Priced in is a tendency, not a rule/);
     expect(built('lesson-chart-ideas')).toMatch(/hindsight is from Lesson 17/);
     expect(built('lesson-trade-plan')).toBeTruthy();
@@ -6804,7 +6800,7 @@ describe('lessons', () => {
     expect(built('lesson-fees')).toMatch(/network fee/);
     expect(built('lesson-hype-trap')).toMatch(/One: what is the coin for\?/);
     expect(built('lesson-hype-trap')).toMatch(/Three: does it work today/);
-    expect(built('lesson-hype-trap')).toMatch(/a slide deck is not a product/i);
+    expect(built('lesson-hype-trap')).toMatch(/a plan on slides is not a product/i);
     expect(built('lesson-chart-ideas')).toMatch(/hindsight/);
     expect(built('lesson-behind-the-price')).toMatch(/primary source/);
     expect(built('lesson-supply-rules')).toMatch(/circulating supply/i);
@@ -7497,8 +7493,10 @@ describe('lessons', () => {
     expect(Math.round((22.75 / 68.63) * 100)).toBe(33);
     // The card shows the check at 33 in 100: 33 wins pay about what the 67 losses cost
     expect([Math.round(33 * 45.88), Math.round(67 * 22.75)]).toEqual([1514, 1524]);
-    expect(card('How often you must win').text).toMatch(
-      /33 × 45\.88 is about 1,514.*67 × 22\.75 is about 1,524.*about 33 wins in 100 breaks even\. She won 40\. Those extra 7 are where her profit came from/
+    const often = card('How often you must win').math!;
+    expect(often.steps.map((x) => x.sum)).toEqual(['33 × 45.88 ≈ 1,514', '67 × 22.75 ≈ 1,524']);
+    expect(often.answer).toMatch(
+      /about \*\*33 wins in 100\*\* breaks even\. She won 40\. Those extra 7 are where her profit came from/
     );
     // Lena’s eight: 6 × 12.00 − 2 × 45.00 = −18.00, 75 wins in 100
     expect([6 * 12, 2 * 45, 6 * 12 - 2 * 45, (6 / 8) * 100]).toEqual([72, 90, -18, 75]);
@@ -7595,8 +7593,9 @@ describe('lessons', () => {
     expect(card('A high win rate can still lose').art).toBe('winRateTrap');
     expect(card('Size the result in R').art).toBe('rLadder');
     expect(card('Math: three trades in R').art).toBe('rLadder');
-    expect(card('The average per trade').art).toBe('expectancyBars');
-    expect(card('Math: expectancy').art).toBe('expectancyBars');
+    // The row of trades summed first; the break-even line only where it is taught
+    expect(card('The average per trade').art).toBe('twentyTrades');
+    expect(card('Math: expectancy').art).toBeUndefined();
     expect(card('How often you must win').art).toBe('expectancyBars');
     expect(ART_LABELS.winRateTrap).toMatch(/Account A won 6 of 8 trades, 75%, and is 18\.00 down/);
     // Callbacks name the lessons that own them, and the built lessons say so
@@ -8112,8 +8111,9 @@ describe('lessons', () => {
     expect([r2(13.82 / 63), r2(10.65 / 63), r2(-12 / 69), r2(-15.44 / 69), r2(9.62 / 195)]).toEqual(
       ['0.22', '0.17', '-0.17', '-0.22', '0.05']
     );
+    // The card says it in words; the figures are on its picture
     expect(card('Three coins, three answers').text).toMatch(
-      /63 trades, 42\.9% wins, \+0\.12R a trade before fees and \+0\.07R after\. Solana made money: \+0\.22R a trade before fees\. Chainlink lost: −0\.17R a trade over 69 trades\. All 195 trades made \+0\.05R a trade before fees, about 0\.00R after: roughly break even\..*not a signal/
+      /Bitcoin and Solana made money and Chainlink lost\. All 195 trades together came to about break even after fees\..*not a signal/
     );
     // The after-fee figures of each coin are on the picture of the same card
     expect(ART_LABELS.coinTally).toMatch(/plus 0\.17.*minus 0\.22/);
@@ -8152,13 +8152,14 @@ describe('lessons', () => {
       Math.round(solve((p) => tail(k, n, p, true), 0.025, false) * 100),
     ];
     expect(range(9, 12)).toEqual([43, 95]);
-    expect(card('A fall in the log').text).toMatch(
-      /any 25 Bitcoin trades in a row.*−0\.05R to \+0\.44R before fees\..*flat or like a clear winner/
+    expect(card('A fall in the log').text).toMatch(/flat or like a clear winner/);
+    expect(card('What does this log show?').quiz!.explain).toMatch(
+      /any 25 Bitcoin trades in a row.*−0\.05R to \+0\.44R before fees\./
     );
     // The fall: 3.00 − (−3.36) = 6.36 over 14 trades; Chainlink's 12 losses, about 31 in 100
     expect([r2(3 - -3.36), 17 - 3]).toEqual(['6.36', 14]);
     expect(card('A fall in the log').text).toMatch(
-      /total fell from \+3\.00R to −3\.36R by trade 17, a 6\.36R drawdown, yet ended at \+7\.80R before fees\..*Chainlink’s log had 12 losses in a row/
+      /total fell from \+3\.00R to −3\.36R by trade 17, a 6\.36R drawdown \(a fall from a high point, Lesson 85\), yet ended at \+7\.80R before fees\..*Chainlink’s log had 12 losses in a row/
     );
     expect(ART_LABELS.logCurve).toMatch(/9 August 2021.*16 December 2022/);
     // The four rows and the real stop
@@ -8171,25 +8172,15 @@ describe('lessons', () => {
       '112120.80',
     ]);
     expect(2 - 1 - 1 - 1).toBe(-1);
-    // The hook: two real trades beside each other, Mia and Zoe, the same figures as Lesson 86’s scene
-    const scene = card('Two trades, one rule').chart!;
-    expect([scene.symbol, scene.end, scene.bars, scene.fallback]).toEqual([
-      'BTCUSDT',
-      '2025-07-25',
-      31,
+    // The hook: the two real trades drawn side by side (two half charts were unreadable on a phone)
+    expect([card('Two trades, one rule').art, card('Two trades, one rule').chart]).toEqual([
       'twoTrades',
+      undefined,
     ]);
-    expect([scene.beside!.symbol, scene.beside!.end, scene.beside!.bars]).toEqual([
-      'BTCUSDT',
-      '2025-09-30',
-      30,
-    ]);
-    expect(scene.beside!.levels!.map((x) => x.price)).toEqual([126_135.9, 116_749.3, 112_120.8]);
     expect(r2(116_792.5 * 1.08)).toBe('126135.90');
-    expect(scene.beside!.markers.map((m) => [m.date, m.text])).toEqual([
-      ['2025-09-17', 'Buy'],
-      ['2025-09-22', 'Stop hit'],
-    ]);
+    expect(ART_LABELS.twoTrades).toMatch(
+      /10 July 2025.*120,156\.80.*111,256\.30.*106,806\.05.*17 September 2025.*126,135\.90.*116,792\.50.*112,120\.80/
+    );
     expect(card('Two trades, one rule').text).toMatch(
       /^Mia trusts the rule from Lesson 86.*Zoe.*10 July 2025.*target: \+2\.00R.*17 September.*stop: −1\.00R.*hindsight, Lesson 17/
     );

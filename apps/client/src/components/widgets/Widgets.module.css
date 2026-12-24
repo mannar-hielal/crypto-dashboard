@@ -546,6 +546,16 @@
   .tile > :not(svg) {
     grid-column: 2;
   }
+
+  /* The two queues stay side by side: the thin one is the point, and must not sit below the fold */
+  .queues.tilesTwo {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .queues .tile {
+    display: flex;
+    padding: 8px 6px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
