@@ -660,11 +660,11 @@ const nameYourPrice: Tour = {
     {
       kind: 'click',
       anchor: 'trade.submit',
-      text: 'Place the order. It does not buy yet: it waits for your price. The form empties when the order is accepted.',
+      text: 'Place the order. It does not buy yet: it waits for your price.',
       doneWhenEmpty: 'trade.amount',
       placesOrder: true,
       liveNote:
-        'The form empties, or on a small screen it closes. If it shows a message, read it. Not enough USDT? Press Skip tour, free some, and start again.',
+        'When the form empties or closes, your order is in. If you see a message instead, read it. Not enough USDT? Press Skip tour, free some, and start again.',
       missingHint: FORM_HINT,
     },
   ]),

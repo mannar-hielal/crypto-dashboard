@@ -141,7 +141,8 @@ function useTracked(step: TourStep, orderId: string | null, alts: Target[] | nul
 
   useEffect(() => {
     let raf = 0;
-    let scrolled = false;
+    // Per control, not per step: the other route's controls appear later and need it too
+    let scrolledTo: HTMLElement | null = null;
     const list = selectorList ? selectorList.split('|') : [];
     const tick = () => {
       // The first control of the list that is on screen; else the first (missing)
@@ -162,8 +163,8 @@ function useTracked(step: TourStep, orderId: string | null, alts: Target[] | nul
         // Zero-size = present but hidden (the order form is mounted while closed)
         if (r.width > 0 && r.height > 0) {
           rect = { top: r.top, left: r.left, width: r.width, height: r.height };
-          if (!scrolled) {
-            scrolled = true;
+          if (el !== scrolledTo) {
+            scrolledTo = el;
             // Only when it can't be seen: off the screen, or clipped by a box that scrolls (the
             // account summary on a phone, the practice wallet's list); a step already in view
             // never moves the page
