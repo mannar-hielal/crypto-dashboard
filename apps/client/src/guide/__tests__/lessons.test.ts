@@ -10413,7 +10413,7 @@ describe('lessons', () => {
     const at = l.cards.findIndex((c) => c.title === 'Isolated or cross margin');
     expect(l.cards[at - 1].title).toBe('When the exchange closes you');
     expect(l.cards[at - 1].text).not.toMatch(/cross|isolated/i);
-    expect(l.cards[at].art).toBe('marginBar');
+    expect(l.cards[at].art).toBe('twoMargins');
     expect(l.cards[at].text).toMatch(
       /Cross margin risks all your USDT.*starts in cross margin.*use isolated margin/
     );

@@ -623,6 +623,23 @@ function Rows({
   );
 }
 
+const CloseLine = () => (
+  <Rows
+    rows={[
+      ['Your line', 'liquidation price'],
+      ['Mark price', 'the price watched'],
+      ['They meet', 'position closed', 'down'],
+    ]}
+  />
+);
+const TwoMargins = () => (
+  <Rows
+    rows={[
+      ['Isolated', 'this trade’s margin'],
+      ['Cross', 'all your USDT', 'down'],
+    ]}
+  />
+);
 const PracticeFill = () => (
   <Rows
     rows={[
@@ -20729,6 +20746,8 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   twoRanges: TwoRanges,
   peekQuiet: PeekQuiet,
   marginBar: MarginBar,
+  closeLine: CloseLine,
+  twoMargins: TwoMargins,
   forcedSell: ForcedSell,
   cascadeLoop: CascadeLoop,
   twoLeverageSizes: TwoLeverageSizes,

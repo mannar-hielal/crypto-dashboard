@@ -404,12 +404,7 @@ const checkpointCh3: Checkpoint = {
     {
       question:
         'On a real exchange, a LINK book offers asks of 4 at 15.00, 6 at 15.02 and 10 at 15.05. You buy 8 LINK with a market order. What does it cost (fees left out)?',
-      options: [
-        '120.00 USDT, 8 × 15.00',
-        '119.84 USDT, 8 × 14.98',
-        '120.08 USDT',
-        '120.16 USDT, 8 × 15.02',
-      ],
+      options: ['120.00 USDT', '119.84 USDT', '120.08 USDT', '120.16 USDT'],
       correct: 2,
       explain:
         'You meet the lowest ask first and the rest moves up: 4 × 15.00 + 4 × 15.02 = 60.00 + 60.08 = 120.08, an average of 15.01, a little above the best ask. The 15.05 level is not reached.',

@@ -319,6 +319,8 @@ export type LessonArtId =
   | 'peekQuiet'
   /** Lesson 20 (2026-12-19): a margin under a position, a forced sell down the queue, the loop, two leverages */
   | 'marginBar'
+  | 'closeLine'
+  | 'twoMargins'
   | 'forcedSell'
   | 'cascadeLoop'
   | 'twoLeverageSizes'
@@ -1029,6 +1031,8 @@ export const ART_LABELS: Record<LessonArtId, string | null> = {
     'Two bars for the same day: Bitcoin’s range was about 3.9% of its close and Dogecoin’s about 6.7%.',
   peekQuiet:
     'The lesson’s four topics as a numbered path: busy and quiet hours, thin queues, a day’s range, costs that add up.',
+  closeLine: 'The mark price meets your liquidation price, and the position is closed.',
+  twoMargins: 'Isolated margin risks one trade’s margin; cross margin risks all your USDT.',
   marginBar:
     'A 10x position of $1,000 drawn as a wide bar, with its $100 margin, a tenth of it, as a small bar under it: the cushion that losses come out of first.',
   forcedSell:
@@ -4737,7 +4741,7 @@ const lessonFirstBuy: Lesson = {
       title: 'Stop 1: who holds the key?',
       art: 'walletJobs',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Remember Lesson 7. With a custodial account, a company holds your key: that is [[custody|custody]]. It can usually reset a lost password. With your own wallet, you hold the key. If you lose your device, you need your recovery phrase or another backup to get back in. Easier is not the same as safer: in a custodial account, your coins depend on that company. Many people buy on an exchange first, then move coins to their wallet, for a fee.',
+      text: 'Remember Lesson 7. With a custodial account, a company keeps your key: that is [[custody|custody]]. It can usually reset a lost password. With your own wallet, you hold the key. Lose your device, and you need your recovery phrase or a backup. Easier is not the same as safer: in a custodial account, your coins depend on that company. Many people buy on an exchange first, then move coins to their wallet, for a fee.',
     },
     {
       title: 'A lost password',
@@ -4796,7 +4800,7 @@ const lessonFirstBuy: Lesson = {
       title: 'The other door: a swap app',
       art: 'swapSteps',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'A DEX, the swap [[DApp|dapp]] from Lesson 9, trades one token for another. So you first need a token to give, and usually the network’s coin for the fee. Many people buy these on an exchange and send them over on the right network. If you use a DEX: open the real site, check the fees and the minimum you will get, approve only what you understand, and sign.',
+      text: 'A DEX, from Lesson 9, is a swap [[DApp|dapp]]: an app with no company in the middle that trades one token for another. So you first need a token to give, and usually the network’s coin for the fee. Many people buy these on an exchange and send them over on the right network. If you use a DEX: open the real site, check the fees and the minimum you will get, approve only what you understand, and sign.',
     },
     {
       title: 'Read the last screen',
@@ -4991,11 +4995,11 @@ const lessonPairs: Lesson = {
     {
       title: 'Which way does it go?',
       quiz: {
-        question: 'Berwyn sells 2 LINK on the spot LINK/USDT market. What does Berwyn get?',
-        options: ['More LINK, because LINK is named first', 'Money in a bank account', 'USDT'],
+        question: 'Berwyn sells 2 BTC on the spot BTC/USDT market. What does Berwyn get?',
+        options: ['More BTC, because BTC is named first', 'Money in a bank account', 'USDT'],
         correct: 2,
         explain:
-          'Selling gives the base, LINK, and gets the quote, USDT. USDT is still crypto: for money in a bank, you sell it for ordinary money, then withdraw, as in Lesson 10.',
+          'Selling gives the base, BTC, and gets the quote, USDT. USDT is still crypto: for money in a bank, you sell it for ordinary money, then withdraw, as in Lesson 10.',
       },
     },
     {
@@ -5125,7 +5129,7 @@ const lessonPairs: Lesson = {
   ],
   // Your call, after the match: the one-tap swap that says "no fee"
   moment: {
-    art: 'pairArrows',
+    art: 'twoHops',
     context:
       'A swap screen says: “ADA to LINK in one tap. No fee!” You have not checked any prices yet.',
     question: 'What do you do?',
@@ -5282,7 +5286,7 @@ const lessonOrderBook: Lesson = {
     {
       title: 'Walking the book',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'You buy 12 LINK right now, at whatever prices sellers ask. Walk up the asks.',
+      text: 'You buy 12 LINK right now. The sellers offer 4 at 15.00, 6 at 15.02 and 10 at 15.05. Walk up the asks.',
       math: {
         who: 'tock',
         steps: [
@@ -5490,7 +5494,7 @@ const lessonOrders: Lesson = {
       title: 'Math: there and back',
       art: 'roundTrip',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'Spend 200 USDT on LINK with a market order and sell it straight back. The price does not move. Use our book.',
+      text: 'Spend 200 USDT on LINK with a market order and sell it straight back. The price does not move. Use our book’s prices, 15.00 and 14.98, on our practice market.',
       math: {
         who: 'tock',
         steps: [
@@ -5713,7 +5717,7 @@ const lessonSlippage: Lesson = {
         who: 'tock',
         steps: [
           { label: 'Pool USDC after', sum: '20,000 + 200 = 20,200' },
-          { label: 'Jars multiplied', sum: '10 × 20,000 = 200,000' },
+          { label: 'ETH times USDC', sum: '10 × 20,000 = 200,000' },
           { label: 'ETH left in pool', sum: '200,000 ÷ 20,200 ≈ 9.90099' },
           { label: 'Quote', sum: '10 − 9.90099 = 0.09901' },
           { label: 'Share you accept', sum: '1 − 0.01 = 0.99' },
@@ -5770,10 +5774,10 @@ const lessonSlippage: Lesson = {
         tiles: [
           { label: 'A small pool', icon: 'coins', right: true },
           { label: 'A coin that costs less', icon: 'coins', right: false },
-          { label: 'A busy, fast-moving market', icon: 'lightning', right: true },
           { label: 'A higher swap fee', icon: 'gear', right: false },
-          { label: 'A big order, thin book', icon: 'pie', right: true },
+          { label: 'A busy, fast-moving market', icon: 'lightning', right: true },
           { label: 'Swapping in a big pool when prices are steady', icon: 'calm', right: false },
+          { label: 'A big order, thin book', icon: 'pie', right: true },
         ],
         options: [],
         correct: 0,
@@ -5908,7 +5912,7 @@ const lessonHypeTrap: Lesson = {
     {
       title: 'Pump-and-dump or rug pull?',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Two tricks, one result: late buyers lose. In a [[rug pull|rug-pull]], from Lessons 1 and 3, insiders take the money out of the pool or make selling impossible, so you cannot get out. In a pump-and-dump, insiders sell their own coins into the buzz. You can still sell, but far below what you paid. The two overlap, and some schemes do both. Ask: where did the money go, and could I still sell?',
+      text: 'Two tricks, one result: late buyers lose. In a [[rug pull|rug-pull]], from Lessons 1 and 3, insiders take the money out of the pool (the shared pot people trade against) or make selling impossible, so you cannot get out. In a pump-and-dump, insiders sell their own coins into the buzz. You can still sell, but far below what you paid. The two overlap, and some schemes do both. Ask: where did the money go, and could I still sell?',
     },
     {
       title: 'It has happened for real',
@@ -6854,7 +6858,7 @@ const lessonQuietHours: Lesson = {
     },
     {
       title: 'Thin queue: a bigger jump, a wider gap',
-      art: 'deepThin',
+      art: 'bookWalk',
       presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
       text: 'Lesson 12 showed a thin queue (a thin book): few coins on offer near the price. In a thin hour, one buy can use up the nearest offers and go on to the next price, so you pay more per coin. The [[spread|spread]] is often wider too: buyers and sellers stand further apart. That is how a real exchange works. Our practice market fills at the best price. It does not show how many coins wait at each price.',
     },
@@ -7088,7 +7092,7 @@ const lessonChainReaction: Lesson = {
     },
     {
       title: 'When the exchange closes you',
-      art: 'marginBar',
+      art: 'closeLine',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
       text: 'The exchange sets a line, your liquidation price. It watches a fair price, the mark price. If the mark price reaches your line, your position is closed: [[liquidation|liquidation]].',
       analogy: {
@@ -7098,7 +7102,7 @@ const lessonChainReaction: Lesson = {
     },
     {
       title: 'Isolated or cross margin',
-      art: 'marginBar',
+      art: 'twoMargins',
       presenter: { who: 'tick', mood: 'frank', pose: 'point' },
       text: 'There are two ways to back a position. Isolated margin risks only this trade’s margin. Cross margin risks all your USDT: the line sits further out, but by then you can lose far more. Our practice account starts in cross margin. The examples in this lesson use isolated margin.',
     },
@@ -7358,7 +7362,7 @@ const lessonStopOrders: Lesson = {
       title: 'Where to find it here',
       art: 'stopWhere',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'There are two places on Spot. Buying now? Open Exits, switch on Enable stop loss and type a price. Already hold the coin? In your Assets list, press TP/SL (Take profit / Stop loss) and fill in “Stop loss, price”. Take profit is a sell higher up (Lesson 22). The Stop tab is on USDT Perpetual only.',
+      text: 'There are two places on Spot. Buying now? Open Exits, switch on Enable stop loss and type a price. Already hold the coin? In your Assets list, press TP/SL (Take profit / Stop loss) and fill in “Stop loss, price”. The Stop tab is on USDT Perpetual only.',
       practice: { tour: 'practice-stop', label: 'Try a buy with a stop-loss' },
     },
     {
@@ -7642,7 +7646,7 @@ const lessonOrderPlan: Lesson = {
       text: 'Zoe’s two exits are placed together as [[linked exits|oco-pair]], called OCO: one cancels the other. If the target sells her coins, the stop is cancelled. If the stop sells them, the target is cancelled. Only one can ever fire.',
       analogy: {
         who: 'tock',
-        text: 'Think of it as one parcel and two doors: once one door gets it, nothing is left for the other. One difference: a courier picks the door, here the price does.',
+        text: 'Think of it as one cake promised to two friends: whoever comes first takes it, and the other gets nothing. One difference: here the price decides who comes first.',
       },
     },
     {
