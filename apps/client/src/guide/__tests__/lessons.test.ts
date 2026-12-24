@@ -216,6 +216,52 @@ describe('lessons', () => {
         }
       });
 
+      it('should show where every number in a sum comes from (owner 2026-12-24)', () => {
+        const words = [
+          'one',
+          'two',
+          'three',
+          'four',
+          'five',
+          'six',
+          'seven',
+          'eight',
+          'nine',
+          'ten',
+        ];
+        const numbers = (text: string) => [
+          ...(text.match(/\d[\d,]*(\.\d+)?/g) ?? []).map((n) => Number(n.replace(/,/g, ''))),
+          ...words.flatMap((w, i) => (new RegExp(`\\b${w}\\b`, 'i').test(text) ? [i + 1] : [])),
+          ...(/half|double|twice|coin flip/i.test(text) ? [2] : []),
+          ...(/million/i.test(text)
+            ? [...text.matchAll(/([\d,]+) million/g)].map(
+                (m) => Number(m[1].replace(/,/g, '')) * 1e6
+              )
+            : []),
+        ];
+        // Sums that add up a column of market data: the figures are the data itself
+        const columns = [
+          'Math: how many times its usual',
+          'Math: one day’s line',
+          'Math: five days of the running total',
+          'Math: how big was the first big day?',
+        ];
+        for (const card of lesson.cards) {
+          if (!card.math || columns.includes(card.title)) continue;
+          const { chart, math, ...rest } = card;
+          const shown = numbers(
+            JSON.stringify([rest, chart?.markers, chart?.levels, math.steps.map((s) => s.label)])
+          );
+          for (const step of math.steps) {
+            const [left, ...right] = step.sum.split(/ [=≈] /);
+            for (const n of numbers(left)) {
+              if (n !== 100 && n !== 1) expect(shown, `${card.title}: ${step.sum}`).toContain(n);
+            }
+            shown.push(...numbers(right.join(' ')));
+          }
+        }
+      });
+
       it('should tell an analogy by one guide, on a card without the guides’ chit-chat (owner 2026-11-17)', () => {
         for (const card of lesson.cards) {
           if (!card.analogy) continue;
@@ -561,10 +607,11 @@ describe('lessons', () => {
     expect(long.chart?.markers.map((m) => m.text)).toEqual(['Buy $27,500', 'Sell $73,079']);
     expect(long.math?.steps.map((x) => x.sum)).toEqual([
       '73,079 − 27,500 = 45,579',
-      '45,579 ÷ 27,500 = 1.657',
+      '45,579 ÷ 27,500 ≈ 1.657',
       '1.657 × 100 = 165.7%',
-      '$1,000 × 2.657 = $2,657',
-      '$2,657 × 0.998 ≈ $2,652',
+      '$1,000 × 1.657 = $1,657',
+      '$1,000 + $1,657 = $2,657',
+      '$2,657 × 99.8% ≈ $2,652',
     ]);
     expect(long.math?.answer).toMatch(/about 166%.*\$2,652.*\$1,652 profit/);
     // Every other scene stays on the perpetual
@@ -994,13 +1041,13 @@ describe('lessons', () => {
     const day = l.cards.find((c) => c.title === 'A trader’s day')!;
     expect(day.math?.steps.map((s) => s.sum)).toEqual([
       '94,000.00 − 87,013.60 = 6,986.40',
-      '6,986.40 ÷ 87,013.60 = 0.0803',
+      '6,986.40 ÷ 87,013.60 ≈ 0.0803',
       '0.0803 × 100 = 8.03%',
     ]);
     const year = l.cards.find((c) => c.title === 'An investor’s year')!;
     expect(year.math?.steps.map((s) => s.sum)).toEqual([
       '110,046.00 − 69,495.50 = 40,550.50',
-      '40,550.50 ÷ 69,495.50 = 0.5835',
+      '40,550.50 ÷ 69,495.50 ≈ 0.5835',
       '0.5835 × 100 = 58.35%',
     ]);
     // Each marker's price is the figure its card quotes
@@ -1444,7 +1491,7 @@ describe('lessons', () => {
       const decimals = from > 1000 ? 1 : 3;
       expected.push(
         `${fmt(to, decimals)} − ${fmt(from, decimals)} = ${fmt(change, decimals)}`,
-        `${fmt(change, decimals)} ÷ ${fmt(from, decimals)} = ${fmt(ratio, 3)}`,
+        `${fmt(change, decimals)} ÷ ${fmt(from, decimals)} ≈ ${fmt(ratio, 3)}`,
         `${fmt(ratio, 3)} × 100 = ${fmt(Number((ratio * 100).toFixed(1)), 1)}%`
       );
     }
@@ -1859,9 +1906,9 @@ describe('lessons', () => {
     const tradeFee = Math.round(left * tradeRate * 100) / 100;
     const spent = left - tradeFee;
     expect(math.steps.map((s) => s.sum)).toEqual([
-      `${paid} × ${cardRate} = ${cardFee}`,
+      `${paid} × ${cardRate * 100}% = ${cardFee}`,
       `${paid} − ${cardFee} = ${left}`,
-      `${left} × ${tradeRate} ≈ ${tradeFee}`,
+      `${left} × ${tradeRate * 100}% ≈ ${tradeFee}`,
       `${left} − ${tradeFee} = ${spent}`,
       `${spent} ÷ 60,000 ≈ ${(spent / price).toFixed(5)}`,
     ]);
@@ -3873,9 +3920,9 @@ describe('lessons', () => {
     const ladder = card('Math: the ladder').math!;
     expect(ladder.steps.map((x) => x.sum)).toEqual([
       '60.00 − 40.00 = 20.00',
-      '20.00 × 0.382 = 7.64',
+      '20.00 × 38.2% = 7.64',
       '60.00 − 7.64 = 52.36',
-      '20.00 × 0.5 = 10.00',
+      '20.00 × 50% = 10.00',
       '60.00 − 10.00 = 50.00',
     ]);
     expect([r(60 - 40), r(20 * 0.382), r(60 - 7.64), r(20 * 0.5), r(60 - 10)]).toEqual([
@@ -4341,8 +4388,8 @@ describe('lessons', () => {
     const bars = card('Math: 14 days of Bitcoin').math!;
     expect(bars.steps.map((x) => x.sum)).toEqual([
       '7,122.10 + 2,438.70 = 9,560.80',
-      '7,122.10 ÷ 9,560.80 = 0.7449',
-      '0.7449 × 100 = 74.5',
+      '7,122.10 ÷ 9,560.80 ≈ 0.7449',
+      '0.7449 × 100 ≈ 74.5',
     ]);
     expect(bars.answer).toMatch(/74\.5.*73\.5/);
     // The two totals are said in words; the 14 changes are on the picture
@@ -4991,7 +5038,7 @@ describe('lessons', () => {
       '70,059.30 − 64,164.00 = 5,895.30',
       '1,152.70 + 831.90 + … + 1,027.60 = 14,534.10',
       '14,534.10 ÷ 14 = 1,038.15',
-      '5,895.30 ÷ 1,038.15 = 5.68',
+      '5,895.30 ÷ 1,038.15 ≈ 5.68',
     ]);
     for (const step of math.steps) {
       expect(step.label.length).toBeLessThanOrEqual(24);
@@ -5181,7 +5228,7 @@ describe('lessons', () => {
     expect(math.steps.map((x) => x.sum)).toEqual([
       '2,765.59 × 13 = 35,952.67',
       '35,952.67 + 8,800.40 = 44,753.07',
-      '44,753.07 ÷ 14 = 3,196.65',
+      '44,753.07 ÷ 14 ≈ 3,196.65',
     ]);
     expect([
       r(59_648.4 - 50_848.0),
@@ -5777,9 +5824,9 @@ describe('lessons', () => {
       '142.42 − 145.52 = −3.10',
       '139.70 − 145.52 = −5.82',
       '127.43 − 145.52 = −18.09',
-      '−3.10 ÷ 145.52 = −0.021',
-      '−5.82 ÷ 145.52 = −0.040',
-      '−18.09 ÷ 145.52 = −0.124',
+      '−3.10 ÷ 145.52 ≈ −0.021',
+      '−5.82 ÷ 145.52 ≈ −0.040',
+      '−18.09 ÷ 145.52 ≈ −0.124',
     ]);
     // The real figures, recomputed from Bybit's spot daily candles on 2026-12-22
     expect(+(142.42 - 145.52).toFixed(2)).toBe(-3.1);
@@ -5864,10 +5911,10 @@ describe('lessons', () => {
     expect(raise.tiles!.find((t) => t.label.startsWith('Cost nothing'))!.right).toBe(false);
     expect(raise.explain).toMatch(/Even at your entry price it is not free.*about 1\.00/);
     expect(card('Math: the cost of the entry stop').math!.steps.map((x) => x.sum)).toEqual([
-      '500.00 × 0.001 = 0.50',
+      '500.00 × 0.1% = 0.50',
       '5 × 100.00 = 500.00',
       '500.00 − 500.00 = 0.00',
-      '500.00 × 0.001 = 0.50',
+      '500.00 × 0.1% = 0.50',
       '0.50 + 0.50 = 1.00',
       '0.00 − 1.00 = −1.00',
     ]);
@@ -7056,7 +7103,7 @@ describe('lessons', () => {
     expect(sums('Math: three coins')).toEqual([
       '12.00 + 15.00 + 10.00 = 37.00',
       '10.00 + 20.00 + 8.00 = 38.00',
-      '37.00 ÷ 38.00 = 0.97',
+      '37.00 ÷ 38.00 ≈ 0.97',
     ]);
     expect([12 + 15 + 10, 10 + 20 + 8, Math.round((37 / 38) * 100) / 100]).toEqual([37, 38, 0.97]);
     // 1 − 37 ÷ 38 = 2.6%, said "about 3%"; the hook's coins sum to 25 on both sides: 1.00
@@ -7468,8 +7515,8 @@ describe('lessons', () => {
     expect(94 / 20).toBe(4.7);
     expect(Math.round((4.7 / 25) * 1000) / 1000).toBe(0.188);
     expect(sums('Math: expectancy')).toEqual([
-      '0.40 × 45.875 = 18.35',
-      '0.60 × 22.75 = 13.65',
+      '40% × 45.875 = 18.35',
+      '60% × 22.75 = 13.65',
       '18.35 − 13.65 = 4.70',
       '94.00 ÷ 20 = 4.70',
       '4.70 ÷ 25.00 = 0.188',
@@ -7901,10 +7948,10 @@ describe('lessons', () => {
     const r2 = (n: number) => (Math.round(n * 100) / 100).toFixed(2);
     // The one real trade: Bybit spot daily, entry at the 10 Jul 2025 open = the 9 Jul close, a 4% stop and an 8% target
     expect(sums('Math: the trade in R')).toEqual([
-      '111,256.30 × 0.96 = 106,806.05',
-      '111,256.30 × 1.08 = 120,156.80',
-      '111,256.30 − 106,806.05 = 4,450.25',
-      '120,156.80 − 111,256.30 = 8,900.50',
+      '111,256.30 × 4% ≈ 4,450.25',
+      '111,256.30 − 4,450.25 = 106,806.05',
+      '111,256.30 × 8% ≈ 8,900.50',
+      '111,256.30 + 8,900.50 = 120,156.80',
       '8,900.50 ÷ 4,450.25 = 2.00',
     ]);
     expect([r2(111_256.3 * 0.96), r2(111_256.3 * 1.08), r2(111_256.3 - 106_806.05)]).toEqual([
@@ -8081,7 +8128,7 @@ describe('lessons', () => {
       '0.2 ÷ 4 = 0.05',
       '63 × 0.05 = 3.15',
       '7.80 − 3.15 = 4.65',
-      '3.15 ÷ 7.80 = 0.404',
+      '3.15 ÷ 7.80 ≈ 0.404',
     ]);
     // The exact total after fees is 4.6449, which rounds to 4.64 (the card says so)
     expect(card('Math: fees in R').math!.answer).toMatch(/4\.64R \(4\.6449:/);
@@ -8547,11 +8594,11 @@ describe('lessons', () => {
     const sums = (title: string) => card(title).math!.steps.map((x) => x.sum);
     // The coin-flip bet: win 100 or lose 80, half each; a loss that weighs double is a round number, not a measure
     expect(sums('Math: a bet that feels bad')).toEqual([
-      '100 × 0.5 = 50',
-      '80 × 0.5 = 40',
+      '100 ÷ 2 = 50',
+      '80 ÷ 2 = 40',
       '50 − 40 = 10',
       '80 × 2 = 160',
-      '160 × 0.5 = 80',
+      '160 ÷ 2 = 80',
       '50 − 80 = −30',
     ]);
     expect([100 * 0.5, 80 * 0.5, 50 - 40, 80 * 2, 160 * 0.5, 50 - 80]).toEqual([
@@ -8715,8 +8762,8 @@ describe('lessons', () => {
     expect(sums('Math: a busy week’s fees')).toEqual([
       '4 × 2 = 8',
       '8 × 5 = 40',
-      '40 × 0.1 = 4.0%',
-      '2 × 0.1 = 0.2%',
+      '40 × 0.1% = 4.0%',
+      '2 × 0.1% = 0.2%',
     ]);
     expect([4 * 2, 8 * 5, 40 * 0.1, 2 * 0.1]).toEqual([8, 40, 4, 0.2]);
     expect(((1 - 0.999 ** 40) * 100).toFixed(1)).toBe('3.9');
@@ -9006,8 +9053,7 @@ describe('lessons', () => {
     const built = (id: Parameters<typeof getLesson>[0]) => JSON.stringify(getLesson(id));
     // The day's line from Lesson 27's 2%: 1% of 10,000 is 100, 2% is 200, two full stops fit, 9,800 is left
     expect(card('Math: a day’s line').math!.steps.map((x) => x.sum)).toEqual([
-      '10,000 × 0.01 = 100',
-      '10,000 × 0.02 = 200',
+      '10,000 × 2% = 200',
       '200 ÷ 100 = 2',
       '10,000 − 200 = 9,800',
     ]);
@@ -9573,10 +9619,10 @@ describe('lessons', () => {
     // The sums, with exact decimals scaled to cents (all made up)
     const two = card('Math: one rule, two sizes').math!;
     expect(two.steps.map((x) => x.sum)).toEqual([
-      '10,000.00 × 0.01 = 100.00',
-      '100.00 ÷ 0.04 = 2,500.00',
-      '750.00 × 0.01 = 7.50',
-      '7.50 ÷ 0.04 = 187.50',
+      '10,000.00 × 1% = 100.00',
+      '100.00 ÷ 4% = 2,500.00',
+      '750.00 × 1% = 7.50',
+      '7.50 ÷ 4% = 187.50',
     ]);
     expect([10000 * 0.01, 100 / 0.04, 750 * 0.01, 7.5 / 0.04]).toEqual([100, 2500, 7.5, 187.5]);
     expect(Math.round(2500 / 187.5)).toBe(13);
@@ -9597,10 +9643,7 @@ describe('lessons', () => {
       /1% of the small amount and 0\.05% of the large one: 20 times.*0\.1% trade fee of Lesson 28, takes the same share at any size/
     );
     const out = card('Money out, decided early').math!;
-    expect(out.steps.map((x) => x.sum)).toEqual([
-      '120.00 × 0.25 = 30.00',
-      '120.00 − 30.00 = 90.00',
-    ]);
+    expect(out.steps.map((x) => x.sum)).toEqual(['120.00 × 25% = 30.00', '120.00 − 30.00 = 90.00']);
     expect([120 * 0.25, 120 - 30]).toEqual([30, 90]);
     // The share is only in the math: the learner text names no recommended share
     expect(card('Money out, decided early').text).not.toMatch(/take out a quarter|take out a/i);
@@ -9720,8 +9763,8 @@ describe('lessons', () => {
     // The sums: a made-up 10.00 buy and sell at 0.1% each way (Lesson 28), 0.2% in all
     const math = card('Math: what a micro-test costs').math!;
     expect(math.steps.map((x) => x.sum)).toEqual([
-      '10.00 × 0.001 = 0.01',
-      '10.00 × 0.001 = 0.01',
+      '10.00 × 0.1% = 0.01',
+      '10.00 × 0.1% = 0.01',
       '0.01 + 0.01 = 0.02',
       '0.02 ÷ 10.00 = 0.002',
     ]);
@@ -9865,12 +9908,12 @@ describe('lessons', () => {
     // The sums: Zoe's size line on a made-up 3,000.00 account (risk 1%, buy 12.00, stop 11.00)
     const math = card('Math: fill the size line').math!;
     expect(math.steps.map((x) => x.sum)).toEqual([
-      '3,000.00 × 0.01 = 30.00',
+      '3,000.00 × 1% = 30.00',
       '12.00 − 11.00 = 1.00',
       '30.00 ÷ 1.00 = 30',
       '30 × 12.00 = 360.00',
       '360.00 ÷ 3,000.00 = 0.12',
-      '3,000.00 × 0.05 = 150.00',
+      '3,000.00 × 5% = 150.00',
     ]);
     for (const step of math.steps) {
       expect(step.label.length, step.label).toBeLessThanOrEqual(24);
@@ -10008,7 +10051,7 @@ describe('lessons', () => {
     // The sums: Zoe's real-price buy on a made-up 10,000.00 account, 1% risk, 22 November close, stop 55,000.00
     const math = card('Math: size from a far stop').math!;
     expect(math.steps.map((x) => x.sum)).toEqual([
-      '10,000.00 × 0.01 = 100.00',
+      '10,000.00 × 1% = 100.00',
       '61,273.70 − 55,000.00 = 6,273.70',
       '100.00 ÷ 6,273.70 ≈ 0.01594 BTC',
       '0.01594 × 61,273.70 ≈ 976.70',

@@ -592,7 +592,7 @@ describe('LessonSheet', () => {
     expect(math.textContent).toContain('Let’s do the math.');
     expect(math.querySelector('[data-guide-who="tick"] [data-glasses]')).not.toBeNull();
     const steps = [...math.querySelectorAll('ol li')].map((li) => li.textContent);
-    expect(steps).toHaveLength(5);
+    expect(steps).toHaveLength(6);
     expect(steps[0]).toBe('1.Price rise73,079 − 27,500 = 45,579');
     const answer = document.querySelector('[data-guide="lesson.math.answer"]')!;
     expect(answer.querySelectorAll('strong')).toHaveLength(2);
