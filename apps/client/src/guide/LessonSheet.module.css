@@ -384,8 +384,9 @@
   background: var(--color-bg-panel); /* bg.panel */
 }
 
-/* What runs under the pinned footer fades out, so there is visibly more to scroll to */
-.footStack::before {
+/* What runs under the pinned footer fades out, so there is visibly more to scroll to. Only while
+   there is (`data-more`): otherwise the fade would wash out the last buttons on the screen */
+.sheet[data-more] .footStack::before {
   content: '';
   position: absolute;
   right: 0;

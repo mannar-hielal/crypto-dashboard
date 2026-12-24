@@ -74,6 +74,22 @@ describe('LessonSheet', () => {
   });
   afterEach(() => cleanup());
 
+  it('should fade above the footer only while there is more to scroll to', () => {
+    renderSheet();
+    at(0);
+    const sheet = document.querySelector<HTMLElement>('[data-guide="lesson.sheet"]')!;
+    expect(sheet.hasAttribute('data-more')).toBe(false);
+
+    Object.defineProperty(sheet, 'scrollHeight', { configurable: true, value: 900 });
+    Object.defineProperty(sheet, 'clientHeight', { configurable: true, value: 600 });
+    fireEvent.scroll(sheet);
+    expect(sheet.hasAttribute('data-more')).toBe(true);
+
+    sheet.scrollTop = 300;
+    fireEvent.scroll(sheet);
+    expect(sheet.hasAttribute('data-more')).toBe(false);
+  });
+
   it('should ask for a guess before a card, then show the card and keep the answer', () => {
     const book = getLesson('lesson-order-book');
     const card = book.cards.findIndex((c) => c.title === 'The first cost of a trade');
