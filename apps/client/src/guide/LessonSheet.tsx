@@ -28,6 +28,7 @@ import { usePaperStore } from '@/store/paperStore';
 import { GuideFigure } from './art/Guide';
 import { CardBeats } from './CardBeats';
 import { FinishLine } from './FinishLine';
+import { usePathView } from '@/learn/usePathView';
 import { GuidesMeet } from './GuidesMeet';
 import { GuideSays, MathBreakdownView } from './GuideSays';
 import { GuideAvatar, LessonArt } from './LessonArt';
@@ -364,6 +365,12 @@ function LessonPhotoView({ photo }: { photo: LessonPhoto }) {
 
 /** The summary before the end: the lesson's recap, or what the learner can now do */
 function SummaryView({ lesson }: { lesson: Lesson }) {
+  // Its checkpoint already passed: the summary doesn't send the learner to it as what comes next
+  const checkpointPassed = usePathView().chapters.some(
+    (c) =>
+      c.nodes.some((n) => n.node.id === lesson.id) &&
+      c.nodes.some((n) => n.node.kind === 'checkpoint' && n.state === 'done')
+  );
   const recap = lesson.recap;
   if (!recap) {
     return (
@@ -379,7 +386,13 @@ function SummaryView({ lesson }: { lesson: Lesson }) {
   }
   const highlight = recap.highlight && (
     <p className={styles.highlight} {...guide('lesson.highlight')}>
-      <RichText text={recap.highlight.text} />
+      <RichText
+        text={
+          checkpointPassed
+            ? recap.highlight.text.replace(/\s*Next up: [^]*checkpoint[^]*$/, '')
+            : recap.highlight.text
+        }
+      />
     </p>
   );
   return (
@@ -1041,8 +1054,8 @@ export function LessonSheet() {
               onClick={viaStreak(offerNext ? startNext : finish)}
               {...guide(offerNext ? 'lesson.next-lesson' : 'lesson.finish')}
             >
-              {/* No way on: the one button says Finish lesson (owner 2026-11-17) */}
-              {offerNext ? nextLabel : LESSON_LABELS.finish}
+              {/* No way on: the summary's button just said Finish lesson, so this one says Done */}
+              {offerNext ? nextLabel : LESSON_LABELS.done}
             </button>
             {offerNext && !returnTo && (
               <button

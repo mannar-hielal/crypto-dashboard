@@ -1207,7 +1207,12 @@ describe('lessons', () => {
     for (const l of LESSONS) {
       for (const card of l.cards) expect(Object.keys(card), card.title).not.toContain('nextLabel');
     }
-    expect(LESSON_LABELS).toEqual({ next: 'Continue', back: 'Back', finish: 'Finish lesson' });
+    expect(LESSON_LABELS).toEqual({
+      next: 'Continue',
+      back: 'Back',
+      finish: 'Finish lesson',
+      done: 'Done',
+    });
   });
 
   it('should say "Lesson N" wherever a lesson reuses a term an earlier lesson taught', () => {

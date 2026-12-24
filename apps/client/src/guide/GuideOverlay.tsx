@@ -233,6 +233,7 @@ function StepView({ stepIndex }: { stepIndex: number }) {
       step={step}
       index={stepIndex}
       total={steps.length}
+      chains={!!tour.next}
       quizAnswer={quizAnswer}
       onNext={next}
       onBack={back}
@@ -248,6 +249,8 @@ interface BubbleProps {
   step: TourStep;
   index: number;
   total: number;
+  /** Another chapter follows this one */
+  chains: boolean;
   quizAnswer: number | null;
   onNext: () => void;
   onBack: () => void;
@@ -262,6 +265,7 @@ function TourBubble({
   step,
   index,
   total,
+  chains,
   quizAnswer,
   onNext,
   onBack,
@@ -530,7 +534,9 @@ function TourBubble({
     (step.kind === 'quiz' && quizAnswer !== null);
   const isLast = index === total - 1;
   const nextLabel =
-    step.kind === 'quiz' ? 'Finish' : (step.nextLabel ?? (isLast ? 'Finish' : 'Next →'));
+    // "Finish" only when nothing follows: a chapter that chains on says Next, so the walkthrough
+    // doesn't seem over before it is
+    step.kind === 'quiz' ? 'Finish' : (step.nextLabel ?? (isLast && !chains ? 'Finish' : 'Next →'));
 
   // The learner has to act on this step (click, type or point), not just read it
   const isAction =

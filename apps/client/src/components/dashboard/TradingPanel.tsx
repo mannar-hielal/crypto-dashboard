@@ -706,7 +706,7 @@ export function TradingPanel({
 
   return (
     <aside
-      className="flex h-full w-full shrink-0 flex-col border-l border-white/6 overflow-hidden lg:h-auto lg:w-64"
+      className="flex h-full w-full shrink-0 flex-col border-l border-white/6 overflow-hidden lg:w-64"
       style={{ background: bg.panel }}
     >
       {/* ── Header ──────────────────────────────────────────────────────── */}

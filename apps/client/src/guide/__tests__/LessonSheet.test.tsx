@@ -428,7 +428,7 @@ describe('LessonSheet', () => {
     expect(document.querySelector('[data-guide="lesson.note"]')).not.toBeNull();
     // Lesson 3 offers no way on: one Finish lesson (the one label set, owner 2026-11-17), and the
     // path shows what comes next
-    expect(finishBtn().textContent).toBe('Finish lesson');
+    expect(finishBtn().textContent).toBe('Done');
     expect(document.querySelector('[data-guide="lesson.next-lesson"]')).toBeNull();
     expect(document.querySelector('[data-guide="lesson.teaser"]')).toBeNull();
 

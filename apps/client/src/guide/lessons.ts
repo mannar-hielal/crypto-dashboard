@@ -2069,6 +2069,8 @@ export const LESSON_LABELS = {
   next: 'Continue',
   back: 'Back',
   finish: 'Finish lesson',
+  /** The close of a chapter's last lesson (2026-12-24: two "Finish lesson" presses in a row read as a fault) */
+  done: 'Done',
 } as const;
 
 export interface LessonCard {

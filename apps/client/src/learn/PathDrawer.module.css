@@ -353,7 +353,8 @@
 }
 
 .open {
-  background: color-mix(in srgb, var(--tone) 55%, var(--color-bg-panel));
+  /* Near full colour: at 55% a stop open after a skip read as locked (beginner tests) */
+  background: color-mix(in srgb, var(--tone) 82%, var(--color-bg-panel));
 }
 
 /* Skipped on a phone: a hollow ring, to do on a computer */
