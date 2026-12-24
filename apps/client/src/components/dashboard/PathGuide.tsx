@@ -1,7 +1,8 @@
 /**
  * The guide who always sits beside the learning-path icon, so the path is easy to find (owner
- * 2026-12-23): in glasses, waving, pushing them up, waving again. Pulin and Berwyn take turns,
- * one visit each. Decoration only: the button around it carries the name.
+ * 2026-12-23), seen close up, head and shoulders (2026-12-24): in glasses, they wave, point at the
+ * icon, then push the glasses up. Pulin and Berwyn take turns, one visit each. Decoration only: the
+ * button around it carries the name.
  */
 import { GuideFigure } from '@/guide/art/Guide';
 import type { Speaker } from '@/guide/lessons';
@@ -24,5 +25,7 @@ let thisVisit: Speaker | null = null;
 
 export function PathGuide() {
   thisVisit ??= nextGuide();
-  return <GuideFigure who={thisVisit} mood="smile" pose="greet" glasses className="h-8 w-6" />;
+  return (
+    <GuideFigure who={thisVisit} mood="smile" pose="greet" glasses closeUp className="h-8 w-12" />
+  );
 }

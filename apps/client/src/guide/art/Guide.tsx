@@ -17,6 +17,9 @@ const BODY_X = 16;
 const BODY_W = 32;
 const CX = BODY_X + BODY_W / 2;
 
+/** A close-up's window: from just above the head to just under the mouth, room for the right arm */
+const CLOSE_UP = { x: 10, above: 4, width: 58, height: 40 };
+
 /** Eyes and mouth for each mood, drawn around (CX, top) — `top` is the face's eye line */
 function Face({ mood, top }: { mood: Mood; top: number }): JSX.Element {
   const L = CX - 6;
@@ -170,21 +173,36 @@ function Arms({ pose, shoulder }: { pose: Pose; shoulder: number }) {
     );
   }
   if (pose === 'greet') {
-    // Two right arms, one showing at a time: wave, push the glasses up, wave again
+    // Three right arms, one showing at a time: wave, point to what is beside them, push the glasses up
     const eyes = shoulder - 10;
     return (
       <>
-        {left}
         <g className={styles.greetWave} style={{ transformOrigin: `${rx}px ${shoulder}px` }}>
           <path d={`M${rx} ${shoulder} L${rx + 6} ${shoulder - 18}`} className={styles.arm} />
           <circle cx={rx + 6} cy={shoulder - 21} r="3.6" className={styles.body} />
         </g>
+        {/* Toward the path icon on their right, with a nudge that invites a tap */}
+        <g className={styles.greetPoint}>
+          <path d={`M${rx} ${shoulder} L${rx + 7} ${shoulder - 11}`} className={styles.arm} />
+          <circle cx={rx + 7} cy={shoulder - 11} r="3.6" className={styles.body} />
+          {/* The pointing finger, clear of the hand */}
+          <path
+            d={`M${rx + 8} ${shoulder - 12} L${rx + 15} ${shoulder - 12}`}
+            className={styles.finger}
+          />
+        </g>
         <g className={styles.greetAdjust}>
           <path
-            d={`M${rx} ${shoulder} L${rx + 8} ${shoulder - 2} L${CX + 6 + LENS + 2} ${eyes + 3}`}
+            d={`M${rx} ${shoulder + 5} L${rx + 12} ${shoulder - 4} L${CX + 6 + LENS + 2} ${eyes + 2}`}
             className={styles.arm}
           />
-          <circle cx={CX + 6 + LENS + 1} cy={eyes + 2} r="3.4" className={styles.body} />
+          {/* Outlined, or the hand vanishes against the body */}
+          <circle
+            cx={CX + 6 + LENS + 1}
+            cy={eyes + 2}
+            r="3.6"
+            className={`${styles.body} ${styles.greetHand}`}
+          />
         </g>
       </>
     );
@@ -218,6 +236,8 @@ interface GuideProps {
   scale?: number;
 }
 
+const bodyTopOf = (who: Speaker) => (who === 'tick' ? 22 : 14);
+
 export function Guide({
   who,
   mood,
@@ -228,7 +248,7 @@ export function Guide({
   scale = 1,
 }: GuideProps) {
   const tick = who === 'tick';
-  const bodyTop = tick ? 22 : 14;
+  const bodyTop = bodyTopOf(who);
   const bodyH = 52;
   return (
     <g
@@ -263,17 +283,24 @@ export function GuideFigure({
   mood,
   pose,
   glasses,
+  closeUp = false,
   className,
 }: {
   who: Speaker;
   mood: Mood;
   pose?: Pose;
   glasses?: boolean;
+  /** Head and shoulders only, so the face reads at a small size */
+  closeUp?: boolean;
   className?: string;
 }) {
   return (
     <svg
-      viewBox={`0 0 ${GUIDE_WIDTH} ${GUIDE_HEIGHT}`}
+      viewBox={
+        closeUp
+          ? `${CLOSE_UP.x} ${bodyTopOf(who) - CLOSE_UP.above} ${CLOSE_UP.width} ${CLOSE_UP.height}`
+          : `0 0 ${GUIDE_WIDTH} ${GUIDE_HEIGHT}`
+      }
       className={className ?? styles.avatar}
       aria-hidden="true"
       focusable="false"
