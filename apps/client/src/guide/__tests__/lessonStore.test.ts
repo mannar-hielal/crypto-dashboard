@@ -71,34 +71,34 @@ describe('lessonStore', () => {
 
   it('should hide for the tour and carry on with the next screen when the tour ends', () => {
     s().start('lesson-01');
-    useLessonStore.setState({ screen: 19 }); // try it
+    useLessonStore.setState({ screen: 14 }); // try it
     s().enterTour('buy-first-coin');
     expect(s().inTour).toBe(true);
     s().leaveTour();
     expect(s().inTour).toBe(false);
-    expect(s().screen).toBe(20);
+    expect(s().screen).toBe(15);
     s().leaveTour(); // not in a tour: nothing moves
-    expect(s().screen).toBe(20);
+    expect(s().screen).toBe(15);
   });
 
   it('should move on from a card only when its own practice trade ends (owner 2026-11-16)', () => {
-    s().start('lesson-01', 3); // Buy and Sell: practice-buy
+    s().start('lesson-01', 2); // Buy and Sell: practice-buy
     s().enterTour('practice-buy');
     s().leaveTour();
-    expect(s().screen).toBe(4);
+    expect(s().screen).toBe(3);
     // Another tour handed over from the same card (an article's practice link): back on the card
-    s().start('lesson-01', 3);
+    s().start('lesson-01', 2);
     s().enterTour('buy-first-coin');
     s().leaveTour();
-    expect(s()).toMatchObject({ screen: 3, inTour: false, tourFrom: null });
+    expect(s()).toMatchObject({ screen: 2, inTour: false, tourFrom: null });
   });
 
   it('should stay on the screen when the app closed the tour (a rotation), not the learner', () => {
     s().start('lesson-01');
-    useLessonStore.setState({ screen: 19 }); // try it
+    useLessonStore.setState({ screen: 14 }); // try it
     s().enterTour('buy-first-coin');
     s().leaveTour(false);
-    expect(s()).toMatchObject({ screen: 19, inTour: false, tourFrom: null });
+    expect(s()).toMatchObject({ screen: 14, inTour: false, tourFrom: null });
   });
 
   it('should not show a finish the server refused as done again when the lesson is left', () => {
@@ -111,19 +111,19 @@ describe('lessonStore', () => {
 
   it('should clear a wrong answer when the same lesson is opened at another screen', () => {
     s().start('lesson-01');
-    useLessonStore.setState({ screen: 5 });
+    useLessonStore.setState({ screen: 3 });
     s().answer(-1); // wrong
-    s().start('lesson-01', 3); // an article's link to one of its cards
-    expect(s().answers[5]).toBeUndefined();
+    s().start('lesson-01', 2); // an article's link to one of its cards
+    expect(s().answers[3]).toBeUndefined();
   });
 
   it('should clear a wrong answer when a look back returns home at another screen', () => {
     s().start('lesson-01');
-    useLessonStore.setState({ screen: 5 }); // Your call: a question
+    useLessonStore.setState({ screen: 11 }); // Your call: a question
     s().answer(-1); // wrong
     s().visit('lesson-ownership', 0); // a look back
     s().start('lesson-01', 3); // home again, at another card
-    expect(s().answers[5]).toBeUndefined();
+    expect(s().answers[11]).toBeUndefined();
     expect(s().screen).toBe(3);
   });
 

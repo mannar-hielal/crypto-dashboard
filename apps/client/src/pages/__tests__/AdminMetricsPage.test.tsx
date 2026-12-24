@@ -59,7 +59,7 @@ function metrics(over: Partial<RetentionMetricsResponse> = {}): RetentionMetrics
         itemId: 'lesson-02',
         started: 6,
         completed: 5,
-        steps: [{ stepId: 'lesson-02.163', viewers: 5, closedHere: 1 }],
+        steps: [{ stepId: 'lesson-02.195', viewers: 5, closedHere: 1 }],
         rating: { count: 3, average: 4.3 },
       },
       {
@@ -153,11 +153,11 @@ describe('AdminMetricsPage', () => {
         screen.getByText('Lesson 3: News, swings and traps (totals and rating: all versions)')
       ).not.toBeNull()
     );
-    expect(screen.getByText('23. Try it on the real screen')).not.toBeNull();
+    expect(screen.getByText('15. Try it on the real screen')).not.toBeNull();
     expect(screen.getByText(/rated 4.3 \/ 5 by 3/)).not.toBeNull();
   });
 
-  it('should name Lesson 1’s steps from 101 on as today’s screens, and earlier ones as an earlier version', async () => {
+  it('should name Lesson 1’s steps from 141 on as today’s screens, and earlier ones as an earlier version', async () => {
     mockGetMetrics.mockResolvedValue(
       metrics({
         tourFunnel: [
@@ -167,7 +167,7 @@ describe('AdminMetricsPage', () => {
             completed: 1,
             steps: [
               { stepId: 'lesson-01.6', viewers: 2, closedHere: 0 },
-              { stepId: 'lesson-01.101', viewers: 3, closedHere: 0 },
+              { stepId: 'lesson-01.141', viewers: 3, closedHere: 0 },
             ],
           },
         ],

@@ -166,7 +166,7 @@ describe('PathDrawer', () => {
       renderDrawer();
       const stop = screen.getByText('A lesson to come').closest('li')!;
       expect(stop.textContent).toContain('(coming soon)');
-      expect(screen.getByText(/Chapter 2 · 0 of 9 done/)).toBeTruthy();
+      expect(screen.getByText(/Chapter 2 · 0 of 11 done/)).toBeTruthy();
     });
   });
 
@@ -181,7 +181,7 @@ describe('PathDrawer', () => {
   it('should show chapter 2 whole, ending on its checkpoint', () => {
     useTourStore.setState({ panelOpen: true });
     renderDrawer();
-    expect(screen.getByText(/Chapter 2 · 0 of 8 done/)).toBeTruthy();
+    expect(screen.getByText(/Chapter 2 · 0 of 10 done/)).toBeTruthy();
     expect(nodeButton('checkpoint:checkpoint-ch2').getAttribute('aria-label')).toContain(
       'Checkpoint: wallets, fees and the networks'
     );

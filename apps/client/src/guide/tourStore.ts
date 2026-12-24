@@ -185,6 +185,8 @@ export const useTourStore = create<TourState>()((set, get) => ({
       passed: [],
       // The stop is over with its last chapter: its order is forgotten (it stays waiting, or was cancelled)
       tourOrder: following ? s.tourOrder : null,
+      // "Name your price" ends on the account table: back to the path for the next stop
+      panelOpen: activeId === 'name-your-price-cancel' ? true : s.panelOpen,
     }));
   },
 

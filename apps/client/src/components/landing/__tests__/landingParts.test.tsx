@@ -321,6 +321,9 @@ describe('the lesson and chapter facts on the pages', () => {
       'Ninety-five',
       'Ninety-six',
       'Ninety-seven',
+      'Ninety-eight',
+      'Ninety-nine',
+      'One hundred',
     ];
     expect(answer).toContain(
       `${words[LESSONS.length - 1]} lessons in ${words[built - 1].toLowerCase()} chapters`

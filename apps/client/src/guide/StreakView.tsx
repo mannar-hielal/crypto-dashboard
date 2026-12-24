@@ -97,7 +97,7 @@ export function StreakView({
       )}
       {xp !== undefined && (
         <p className={styles.xp} role="status" {...guide('lesson.xp')}>
-          +{xp} XP
+          +{xp} XP for your weekly league
         </p>
       )}
       <button

@@ -623,12 +623,38 @@ function Rows({
   );
 }
 
-const LiquidityParts = () => (
+const ChecksFirst = () => (
   <Rows
     rows={[
-      ['Depth', 'many coins waiting'],
-      ['Tight spread', '14.98 ↔ 15.00'],
-      ['Steady trading', 'deals all day'],
+      ['Check 1', 'what is it for?'],
+      ['Check 2', 'who is behind it?'],
+      ['Check 3', 'does it work today?'],
+    ]}
+  />
+);
+const ChecksLast = () => (
+  <Rows
+    rows={[
+      ['Check 4', 'who holds the coins?'],
+      ['Check 5', 'is the pool locked?'],
+      ['Check 6', 'do they answer?'],
+    ]}
+  />
+);
+const CloseLine = () => (
+  <Rows
+    rows={[
+      ['Your line', 'liquidation price'],
+      ['Mark price', 'the price watched'],
+      ['They meet', 'position closed', 'down'],
+    ]}
+  />
+);
+const TwoMargins = () => (
+  <Rows
+    rows={[
+      ['Isolated', 'this trade’s margin'],
+      ['Cross', 'all your USDT', 'down'],
     ]}
   />
 );
@@ -1171,27 +1197,6 @@ function Road({ x1, x2, y }: { x1: number; x2: number; y: number }) {
   );
 }
 
-/** Lesson 5's cold open: two roads, one all its own and one that a token shares */
-function TwoRoads() {
-  return (
-    <>
-      <Road x1={84} x2={312} y={44} />
-      <circle cx="244" cy="44" r="16" className={styles.coin} />
-      <text x="244" y="48" textAnchor="middle" className={styles.hashText}>
-        coin
-      </text>
-      <text x="198" y="22" textAnchor="middle" className={`${styles.chipText} ${styles.white}`}>
-        Its own road
-      </text>
-      <Road x1={84} x2={312} y={112} />
-      <Storefront weight={DUO} x={226} y={70} size={34} className={styles.amber} />
-      <text x="198" y="146" textAnchor="middle" className={`${styles.chipText} ${styles.white}`}>
-        Someone else’s road
-      </text>
-    </>
-  );
-}
-
 /** A coin on its own road, with the signpost naming the blockchain */
 function CoinRoad() {
   return (
@@ -1370,28 +1375,6 @@ function StopCoin() {
 // The cloakroom ticket: hand in a dollar, get a ticket. One flat counter, a different vault behind
 // it for each kind of stablecoin. The de-peg is drawn, never a real chart (a stablecoin priced in
 // another stablecoin would confuse a beginner).
-
-/** The cold open: a coin that swings beside one that sits still */
-function WobbleSteady() {
-  return (
-    <>
-      <polyline
-        points="96,96 112,60 128,112 144,54 160,118 176,70 192,104"
-        className={`${styles.stroke} ${styles.down}`}
-      />
-      <text x="144" y="142" textAnchor="middle" className={`${styles.small} ${styles.down}`}>
-        my coin
-      </text>
-      <polyline
-        points="226,82 246,80 266,83 286,81 306,82"
-        className={`${styles.stroke} ${styles.up}`}
-      />
-      <text x="266" y="142" textAnchor="middle" className={`${styles.small} ${styles.up}`}>
-        built to sit still
-      </text>
-    </>
-  );
-}
 
 /** A stablecoin's line stays on the $1.00 guide */
 function SteadyPeg() {
@@ -1649,21 +1632,6 @@ function Tag({
         className={cool ? styles.badgeText : styles.tagText}
       >
         {children}
-      </text>
-    </>
-  );
-}
-
-/** The cold open: a wall of mailboxes and one key */
-function MailboxWall() {
-  return (
-    <>
-      <Mailbox weight={DUO} x={100} y={64} size={44} className={styles.muted} />
-      <Mailbox weight={DUO} x={156} y={64} size={44} className={styles.white} />
-      <Mailbox weight={DUO} x={212} y={64} size={44} className={styles.muted} />
-      <Key weight={DUO} x={160} y={14} size={40} className={styles.amber} />
-      <text x="178" y="130" textAnchor="middle" className={`${styles.small} ${styles.white}`}>
-        one key opens one mailbox
       </text>
     </>
   );
@@ -1995,7 +1963,7 @@ function PurseSafe() {
   );
 }
 
-// ─── Chapter 2, Lesson 8: why sending crypto costs a fee ───
+// ─── Chapter 2, Lesson 9: why sending crypto costs a fee ───
 // One metaphor from Lesson 5's toll booth, carried on: a block is a bus with limited seats, and the
 // fee is what you offer for a seat. The spike is drawn from reported averages (never a chart).
 
@@ -2051,43 +2019,6 @@ function BusBlock() {
   );
 }
 
-/** Payments wait in line; the ones offering more board first */
-function WaitingLine() {
-  const line = [
-    { x: 94, label: 'high' },
-    { x: 138, label: 'mid' },
-    { x: 182, label: 'low' },
-    { x: 226, label: 'low' },
-  ] as const;
-  return (
-    <>
-      {line.map(({ x, label }) => (
-        <g key={x}>
-          <rect x={x} y={52} width="38" height="44" rx="5" className={styles.panel} />
-          <Package weight={DUO} x={x + 7} y={54} size={24} className={styles.white} />
-          <text x={x + 19} y={91} textAnchor="middle" className={`${styles.small} ${styles.amber}`}>
-            {label}
-          </text>
-        </g>
-      ))}
-      <PathArrow
-        points={[
-          [268, 70],
-          [286, 70],
-        ]}
-        className={styles.muted}
-      />
-      <Bus weight={DUO} x={284} y={50} size={34} className={styles.white} />
-      <text x="188" y="40" textAnchor="middle" className={`${styles.small} ${styles.white}`}>
-        payments waiting, with the fee each offers
-      </text>
-      <text x="196" y="112" textAnchor="middle" className={`${styles.small} ${styles.white}`}>
-        higher fees board first
-      </text>
-    </>
-  );
-}
-
 /** A busier network: the bids rise */
 function FeeBids() {
   const bars = [14, 20, 34, 52, 76];
@@ -2135,30 +2066,6 @@ function FeeSpike() {
       </text>
       <text x="190" y="150" textAnchor="middle" className={`${styles.small} ${styles.muted}`}>
         drawn from reported averages, not to scale
-      </text>
-    </>
-  );
-}
-
-/** Some chains are built cheap; others get pricey when busy */
-function ChainsCompare() {
-  return (
-    <>
-      <rect x="94" y="28" width="104" height="86" rx="8" className={styles.panel} />
-      <Coins weight={DUO} x={124} y={36} size={36} className={styles.up} />
-      <text x="146" y="92" textAnchor="middle" className={`${styles.chipText} ${styles.white}`}>
-        a cheap chain
-      </text>
-      <text x="146" y="106" textAnchor="middle" className={`${styles.small} ${styles.up}`}>
-        often cents
-      </text>
-      <rect x="210" y="28" width="104" height="86" rx="8" className={styles.panel} />
-      <Coins weight={DUO} x={240} y={36} size={36} className={styles.amber} />
-      <text x="262" y="92" textAnchor="middle" className={`${styles.chipText} ${styles.white}`}>
-        a pricier chain
-      </text>
-      <text x="262" y="106" textAnchor="middle" className={`${styles.small} ${styles.amber}`}>
-        dollars when busy
       </text>
     </>
   );
@@ -2225,8 +2132,8 @@ function FeeCheck() {
   );
 }
 
-// ─── Chapter 2, Lesson 9: DApps and pools ───
-// Flat shapes in the Lesson 7 and 8 style (owner 2026-11-28: build now, review later). One metaphor:
+// ─── Chapter 2, Lessons 10 and 11: DApps and pools ───
+// Flat shapes in the Lessons 7 to 9 style (owner 2026-11-28: build now, review later). One metaphor:
 // a smart contract is a vending machine, and a pool is two jars. The coins in the jars are the real
 // ETH and USDC logos (cryptocurrency-icons, CC0). The web addresses use the reserved .example ending,
 // so neither can be a real site; no app, wallet or brand is named.
@@ -2711,7 +2618,7 @@ function ApproveAsk() {
   );
 }
 
-// ─── Chapter 3, Lesson 10: your first buy ───
+// ─── Chapter 3, Lesson 12: your first buy ───
 // The same flat style (owner's visual Q&A 2026-11-30). No exchange, bank or card brand is drawn, and
 // the order summary's figures are the math card's own.
 
@@ -2890,7 +2797,7 @@ function HurryTrap() {
   );
 }
 
-// ─── Lesson 10's neighbour, Lesson 11: reading a trading pair (owner's visual Q&A 2026-11-30) ───
+// ─── Lesson 12's neighbour, Lesson 13: reading a trading pair (owner's visual Q&A 2026-11-30) ───
 
 /** One big pair tag: the first name is the base, the second the quote */
 function PairParts() {
@@ -3115,7 +3022,7 @@ function QuoteTabs() {
   );
 }
 
-// ─── Chapter 3, Lesson 12: the order book (owner's visual Q&A 2026-12-03: side-by-side columns) ───
+// ─── Chapter 3, Lesson 14: the order book (owner's visual Q&A 2026-12-03: side-by-side columns) ───
 
 /** The made-up LINK/USDT book every card of the lesson uses: best price first */
 const BOOK_BIDS = [
@@ -3333,60 +3240,6 @@ function MatchMeet() {
   );
 }
 
-/** Each deal sets a new price; the last one is the price on the chart */
-function LastDeal() {
-  const deals = [
-    { x: 96, price: '15.00' },
-    { x: 176, price: '15.02' },
-    { x: 256, price: '15.01' },
-  ];
-  return (
-    <>
-      {deals.map(({ x, price }, i) => (
-        <g key={price}>
-          <rect
-            x={x}
-            y="46"
-            width="60"
-            height="34"
-            rx="17"
-            className={i === 2 ? styles.amberFill : styles.panel}
-          />
-          <text
-            x={x + 30}
-            y="68"
-            textAnchor="middle"
-            className={i === 2 ? styles.tagText : `${styles.chipText} ${styles.white}`}
-          >
-            {price}
-          </text>
-          {i < 2 && (
-            <PathArrow
-              points={[
-                [x + 64, 63],
-                [x + 76, 63],
-              ]}
-              className={styles.muted}
-            />
-          )}
-        </g>
-      ))}
-      <Say x={126} y={96} tone="muted">
-        deal
-      </Say>
-      <Say x={206} y={96} tone="muted">
-        deal
-      </Say>
-      <Say x={286} y={96} tone="amber">
-        last deal
-      </Say>
-      <Say x={202} y={130} tone="muted">
-        the last deal is the price on the chart
-      </Say>
-    </>
-  );
-}
-
 /** A buy of 12 uses up the cheapest asks, then the next, then part of the third */
 function BookWalk() {
   return (
@@ -3394,55 +3247,6 @@ function BookWalk() {
       <BookCols eaten={12} />
       <Say x={202} y={130} tone="amber">
         buy 12: three prices used
-      </Say>
-    </>
-  );
-}
-
-/** Two exchanges, two books: the same coin, a different queue on each */
-function TwoBooks() {
-  const books = [
-    { x: 96, name: 'Exchange A', bids: [16, 22], asks: [14, 20] },
-    { x: 208, name: 'Exchange B', bids: [6, 8], asks: [5, 9] },
-  ];
-  return (
-    <>
-      {books.map(({ x, name, bids, asks }) => (
-        <g key={name}>
-          <rect x={x - 4} y="30" width="108" height="84" rx="10" className={styles.panel} />
-          <Say x={x + 50} y={46} tone="white">
-            {name}
-          </Say>
-          <g className={styles.up}>
-            {bids.map((w, i) => (
-              <rect
-                key={`bid-${w}`}
-                x={x + 46 - w}
-                y={58 + i * 22}
-                width={w}
-                height="12"
-                rx="3"
-                fill="currentColor"
-              />
-            ))}
-          </g>
-          <g className={styles.down}>
-            {asks.map((w, i) => (
-              <rect
-                key={`ask-${w}`}
-                x={x + 54}
-                y={58 + i * 22}
-                width={w}
-                height="12"
-                rx="3"
-                fill="currentColor"
-              />
-            ))}
-          </g>
-        </g>
-      ))}
-      <Say x={202} y={140} tone="muted">
-        the same coin, a different book
       </Say>
     </>
   );
@@ -3533,9 +3337,13 @@ const PeekStable = peek([
 ]);
 const PeekWallets = peek([
   { Icon: Key, line1: 'Keys, not', line2: 'coins' },
-  { Icon: Bank, line1: 'Who holds', line2: 'the key' },
+  { Icon: Bank, line1: 'Address and', line2: 'private key' },
   { Icon: Note, line1: 'Recovery', line2: 'phrase' },
-  { Icon: LockKey, line1: 'Hot and', line2: 'cold' },
+]);
+const PeekHotCold = peek([
+  { Icon: Bank, line1: 'Who holds', line2: 'the key' },
+  { Icon: LockKey, line1: 'No reset', line2: 'button' },
+  { Icon: DeviceMobile, line1: 'Hot and', line2: 'cold' },
 ]);
 const PeekFees = peek([
   { Icon: Bus, line1: 'Send to', line2: 'confirmed' },
@@ -3547,7 +3355,11 @@ const PeekDapps = peek([
   { Icon: Bank, line1: 'Using an', line2: 'exchange' },
   { Icon: PlugsConnected, line1: 'DApps and', line2: 'swaps' },
   { Icon: Jar, line1: 'Pools set', line2: 'prices' },
-  { Icon: ShieldCheck, line1: 'Stay', line2: 'safe' },
+]);
+const PeekDappSafety = peek([
+  { Icon: Jar, line1: 'Filling', line2: 'a pool' },
+  { Icon: Coins, line1: 'What a swap', line2: 'costs' },
+  { Icon: ShieldCheck, line1: 'Check before', line2: 'you sign' },
 ]);
 
 const PeekPairs = peek([
@@ -3564,8 +3376,8 @@ const PeekBook = peek([
   { Icon: Coins, line1: 'Big orders', line2: 'cost more' },
 ]);
 
-// ─── Chapter 3, Lesson 13: market and limit orders (2026-12-19, UX role) ───
-// Flat shapes in the Lesson 12 style: the same LINK/USDT book numbers, a real-looking price chart
+// ─── Chapter 3, Lesson 15: market and limit orders (2026-12-19, UX role) ───
+// Flat shapes in the Lesson 14 style: the same LINK/USDT book numbers, a real-looking price chart
 // (candles, a white line for the price now, a dashed amber line for a waiting order) and the order
 // panel's own tabs. Buy is green and sell red only where they mean a bid and an ask.
 
@@ -3824,39 +3636,9 @@ const PeekOrders = peek([
   { Icon: CursorClick, line1: 'Try it', line2: 'on chart' },
 ]);
 
-// ─── Chapter 3, Lesson 14: slippage and tolerance (2026-12-19, UX role) ───
-// The same flat style: the Lesson 9 jars and the Lesson 12 book are drawn again with the same
+// ─── Chapter 3, Lesson 16: slippage and tolerance (2026-12-19, UX role) ───
+// The same flat style: the Lesson 10 jars and the Lesson 14 book are drawn again with the same
 // numbers. Amber marks the gap and the floor, white the quote; green and red stay with bids and asks.
-
-/** A pool's two jars again: each swap moves coins between them, so the price you see is a snapshot */
-function TwoJarsAgain() {
-  return (
-    <>
-      <CoinJar x={120} y={26} symbol="ETH" amount="10" />
-      <CoinJar x={216} y={26} symbol="USDC" amount="20,000" />
-      <PathArrow
-        points={[
-          [96, 40],
-          [118, 54],
-        ]}
-        className={styles.amber}
-      />
-      <PathArrow
-        points={[
-          [280, 54],
-          [304, 40],
-        ]}
-        className={styles.muted}
-      />
-      <Say x={198} y={118} tone="muted">
-        every swap moves the coins
-      </Say>
-      <Say x={198} y={136} tone="amber">
-        so the price you see is a snapshot
-      </Say>
-    </>
-  );
-}
 
 /** The price expected beside the price got: the gap between them is slippage */
 function QuoteVsGot() {
@@ -3924,61 +3706,13 @@ function TwoCauses() {
   );
 }
 
-/** The Lesson 12 book, a buy of 12: three prices used, 180.22 paid for what 180.00 would have bought */
+/** The Lesson 14 book, a buy of 12: three prices used, 180.22 paid for what 180.00 would have bought */
 function BookLink() {
   return (
     <>
       <BookCols eaten={12} />
       <Say x={202} y={130} tone="amber">
         buy 12: 180.22 paid, not 180.00
-      </Say>
-    </>
-  );
-}
-
-/** A swap's three moments: you see a quote, other swaps land, yours runs */
-function QuoteThenSwap() {
-  const steps = [
-    { x: 96, chip: 'quote', note: 'you look' },
-    { x: 176, chip: 'others', note: 'swaps land' },
-    { x: 256, chip: 'yours', note: 'it runs' },
-  ];
-  return (
-    <>
-      {steps.map(({ x, chip, note }, i) => (
-        <g key={chip}>
-          <rect
-            x={x}
-            y="40"
-            width="60"
-            height="34"
-            rx="17"
-            className={i === 2 ? styles.amberFill : styles.panel}
-          />
-          <text
-            x={x + 30}
-            y="62"
-            textAnchor="middle"
-            className={i === 2 ? styles.tagText : `${styles.chipText} ${styles.white}`}
-          >
-            {chip}
-          </text>
-          {i < 2 && (
-            <PathArrow
-              points={[
-                [x + 64, 57],
-                [x + 76, 57],
-              ]}
-              className={styles.muted}
-            />
-          )}
-          <Say x={x + 30} y={92} tone={i === 2 ? 'amber' : 'muted'}>
-            {note}
-          </Say>
-        </g>
-      ))}
-      <Say x={202} y={130} tone="muted">
-        the quote is for one moment
       </Say>
     </>
   );
@@ -4017,37 +3751,6 @@ function ToleranceBar() {
   );
 }
 
-/** The pool before and after another trader’s 500 USDC swap: your 200 USDC now buys less */
-function JarsMoved() {
-  return (
-    <>
-      <Say x={134} y={18} tone="muted">
-        before
-      </Say>
-      <CoinJar x={80} y={30} width={52} symbol="ETH" amount="10" />
-      <CoinJar x={136} y={30} width={52} symbol="USDC" amount="20,000" />
-      <PathArrow
-        points={[
-          [192, 70],
-          [204, 70],
-        ]}
-        className={styles.muted}
-      />
-      <Say x={262} y={18} tone="muted">
-        after their 500 USDC
-      </Say>
-      <CoinJar x={208} y={30} width={52} symbol="ETH" amount="9.76" />
-      <CoinJar x={264} y={30} width={52} symbol="USDC" amount="20,500" />
-      <Say x={198} y={128}>
-        your 200 USDC now buys less ETH
-      </Say>
-      <Say x={198} y={144} tone="amber">
-        below the floor: refused
-      </Say>
-    </>
-  );
-}
-
 const PeekSlippage = peek([
   { Icon: Camera, line1: 'Why', line2: 'differs' },
   { Icon: Stack, line1: 'On a', line2: 'book' },
@@ -4062,7 +3765,7 @@ const PeekFirstBuy = peek([
   { Icon: Clock, line1: 'No', line2: 'hurry' },
 ]);
 
-// ─── Chapter 4, Lesson 15: the hype trap (2026-12-19, UX role) ───
+// ─── Chapter 4, Lesson 17: the hype trap (2026-12-19, UX role) ───
 // The same flat style. SunCoin is made up: no logo, labelled "made-up example". Green and red keep
 // to up and down; amber marks the crowd, the group and the warning.
 
@@ -4189,86 +3892,6 @@ function FallClimb() {
   );
 }
 
-/** The six checks as tiles, with the one this card asks lit */
-function CheckTile({ lit }: { lit: number }) {
-  const tiles = [1, 2, 3, 4, 5, 6];
-  return (
-    <>
-      {tiles.map((n, i) => {
-        const x = 100 + (i % 3) * 74;
-        const y = 22 + Math.floor(i / 3) * 52;
-        return (
-          <g key={n}>
-            <rect
-              x={x}
-              y={y}
-              width="66"
-              height="44"
-              rx="10"
-              className={n === lit ? styles.amberFill : styles.panel}
-            />
-            <circle cx={x + 33} cy={y + 22} r="12" className={styles.badge} />
-            <text x={x + 33} y={y + 26} textAnchor="middle" className={styles.badgeText}>
-              {n}
-            </text>
-          </g>
-        );
-      })}
-      <Say x={202} y={140} tone="amber">
-        six checks, one at a time
-      </Say>
-      <Say x={202} y={154} tone="muted">
-        {`now: check ${lit}`}
-      </Say>
-    </>
-  );
-}
-
-const CheckTile1 = () => <CheckTile lit={1} />;
-const CheckTile2 = () => <CheckTile lit={2} />;
-const CheckTile3 = () => <CheckTile lit={3} />;
-const CheckTile5 = () => <CheckTile lit={5} />;
-const CheckTile6 = () => <CheckTile lit={6} />;
-
-/** Three wallets that hold 80% of the coins: if one sells, the price can crash */
-function HoldersBar() {
-  return (
-    <>
-      <Say x={202} y={18} tone="muted">
-        who holds all the coins
-      </Say>
-      <rect x="96" y="30" width="60" height="36" className={styles.amberFill} />
-      <rect x="158" y="30" width="60" height="36" className={styles.amberFill} />
-      <rect x="220" y="30" width="40" height="36" className={styles.amberFill} />
-      <rect x="262" y="30" width="40" height="36" rx="3" className={styles.panel} />
-      <text x="126" y="53" textAnchor="middle" className={styles.tagText}>
-        30%
-      </text>
-      <text x="188" y="53" textAnchor="middle" className={styles.tagText}>
-        30%
-      </text>
-      <text x="240" y="53" textAnchor="middle" className={styles.tagText}>
-        20%
-      </text>
-      <Say x={282} y={53} tone="white">
-        20%
-      </Say>
-      <Say x={176} y={90} tone="amber">
-        3 wallets hold 80%
-      </Say>
-      <Say x={282} y={90} tone="muted">
-        the rest
-      </Say>
-      <Say x={202} y={124} tone="muted">
-        if one of them sells,
-      </Say>
-      <Say x={202} y={138} tone="muted">
-        the price can crash
-      </Say>
-    </>
-  );
-}
-
 const PeekHype = peek([
   { Icon: Warning, line1: 'Surge', line2: 'warning' },
   { Icon: Megaphone, line1: 'Pump and', line2: 'dump' },
@@ -4276,7 +3899,7 @@ const PeekHype = peek([
   { Icon: Prohibit, line1: 'Still', line2: 'no proof' },
 ]);
 
-// ─── Chapter 4, Lesson 16: ten coins, no plan (2026-12-19, UX role) ───
+// ─── Chapter 4, Lesson 18: ten coins, no plan (2026-12-19, UX role) ───
 // The same flat style. The coins are letters (made up, no logos). Green and red keep to up and down.
 
 /** A watchlist of ten made-up coins, one pair of eyes */
@@ -4437,7 +4060,7 @@ const PeekFocus = peek([
   { Icon: ListChecks, line1: 'A plan', line2: 'of three' },
 ]);
 
-// ─── Chapter 4, Lesson 17: how much to put in (2026-12-19, UX role) ───
+// ─── Chapter 4, Lesson 19: how much to put in (2026-12-19, UX role) ───
 // The same flat style. Accounts and sums are made up; the fall is Bybit's BTCUSDT daily closes of
 // 7 and 9 Nov 2022 (as Lesson 3). Green and red keep to up and down; amber marks the sizes.
 
@@ -4470,40 +4093,6 @@ function SameDrop() {
       </Say>
       <Say x={202} y={152} tone="amber">
         same percent, ten times the money
-      </Say>
-    </>
-  );
-}
-
-/** Five losses of 10% in a row, each on what is left: 100 shrinks to about 59 */
-function BadRun() {
-  const left = [100, 90, 81, 73, 66, 59];
-  return (
-    <>
-      <Say x={202} y={16} tone="muted">
-        five losses of 10% in a row
-      </Say>
-      {left.map((v, i) => {
-        const h = Math.round(v * 0.8);
-        const x = 100 + i * 34;
-        return (
-          <g key={v}>
-            <rect
-              x={x}
-              y={124 - h}
-              width="24"
-              height={h}
-              rx="3"
-              className={i === left.length - 1 ? styles.amberFill : styles.panel}
-            />
-            <Say x={x + 12} y={138} tone="white">
-              {String(v)}
-            </Say>
-          </g>
-        );
-      })}
-      <Say x={202} y={154} tone="amber">
-        back to 100 needs +69%
       </Say>
     </>
   );
@@ -4552,7 +4141,7 @@ const PeekSize = peek([
   { Icon: HandPalm, line1: 'Size from', line2: 'exit' },
 ]);
 
-// ─── Chapter 4, Lesson 18: one chart is not the whole story (2026-12-19, UX role) ───
+// ─── Chapter 4, Lesson 20: one chart is not the whole story (2026-12-19, UX role) ───
 // The same flat style. The post is generic: no logo, no real name. The two lines are drawn, not data;
 // the real candles are the lesson's chart scene (`twoCharts`), this is its fallback.
 
@@ -4618,7 +4207,7 @@ const PeekPicture = peek([
   { Icon: Newspaper, line1: 'Lasting', line2: 'news' },
 ]);
 
-// ─── Chapter 5, Lesson 19: when the crowd goes home (2026-12-19, UX role) ───
+// ─── Chapter 5, Lesson 21: when the crowd goes home (2026-12-19, UX role) ───
 // The same flat style. The figures are Bybit's spot BTCUSDT (public v5 kline API, UTC, November 2025;
 // fact check note 82). Amber marks what the card points at; green and red keep to up and down.
 
@@ -4784,7 +4373,7 @@ const PeekQuiet = peek([
   { Icon: Receipt, line1: 'Costs', line2: 'add up' },
 ]);
 
-// ─── Chapter 5, Lesson 20: when selling feeds selling (2026-12-19, UX role) ───
+// ─── Chapter 5, Lesson 22: when selling feeds selling (2026-12-19, UX role) ───
 // The same flat style, made-up accounts (a $100 margin). Red is a sale (a forced sell, a loss) and
 // amber what the card points at. Fact check note 83.
 
@@ -4808,56 +4397,6 @@ function MarginBar() {
       </Say>
       <Say x={202} y={150} tone="amber">
         10x: $100 holds $1,000
-      </Say>
-    </>
-  );
-}
-
-/** A forced sell meets the buyers waiting, best price first, and the price slips down the queue */
-function ForcedSell() {
-  const bids = [
-    { y: 34, w: 84, eaten: true },
-    { y: 54, w: 72, eaten: true },
-    { y: 74, w: 60, eaten: false },
-    { y: 94, w: 48, eaten: false },
-  ];
-  return (
-    <>
-      <Say x={202} y={16} tone="muted">
-        buyers waiting, best price first
-      </Say>
-      {bids.map((b) => (
-        <rect
-          key={b.y}
-          x="112"
-          y={b.y}
-          width={b.w}
-          height="14"
-          rx="3"
-          className={b.eaten ? styles.eaten : styles.offer}
-        />
-      ))}
-      <PathArrow
-        points={[
-          [292, 52],
-          [214, 52],
-        ]}
-        className={styles.down}
-      />
-      <Say x={256} y={42} tone="down">
-        forced sell
-      </Say>
-      <Say x={256} y={78} tone="white">
-        takes them
-      </Say>
-      <Say x={256} y={92} tone="white">
-        one by one
-      </Say>
-      <Say x={202} y={130} tone="muted">
-        dashed: already taken
-      </Say>
-      <Say x={202} y={150} tone="amber">
-        the price slips down the queue
       </Say>
     </>
   );
@@ -4954,7 +4493,7 @@ const PeekChain = peek([
   { Icon: ShieldCheck, line1: 'Your', line2: 'limits' },
 ]);
 
-// ─── Chapter 6, Lesson 21: a trigger, not a price (2026-12-19, UX role) ───
+// ─── Chapter 6, Lesson 23: a trigger, not a price (2026-12-19, UX role) ───
 // The same flat style. One made-up coin, SunCoin at 80.00. Amber marks the stop line and what the card
 // points at; red is a sale or a fall. Fact check note 84. The one real figure set is the 8 Nov 2022
 // hour of Bybit's BTCUSDT perpetual, drawn (the lesson charts read daily candles only).
@@ -5011,56 +4550,6 @@ function StopTrigger() {
       </Say>
       <Say x={202} y={152} tone="amber">
         it wakes at a price
-      </Say>
-    </>
-  );
-}
-
-/** A woken stop becomes a market order: it trades at the best bid, not at a set price */
-function StopToMarket() {
-  const boxes = [
-    { x: 96, a: 'Stop sell', b: 'waits' },
-    { x: 170, a: 'Price hits', b: '76.00' },
-    { x: 244, a: 'Market', b: 'sale' },
-  ];
-  return (
-    <>
-      <Say x={202} y={16} tone="muted">
-        a plain stop order
-      </Say>
-      {boxes.map((b) => (
-        <g key={b.a}>
-          <rect x={b.x} y="32" width="60" height="44" rx="6" className={styles.panel} />
-          <Say x={b.x + 30} y={52} tone="white">
-            {b.a}
-          </Say>
-          <Say x={b.x + 30} y={67} tone="white">
-            {b.b}
-          </Say>
-        </g>
-      ))}
-      <PathArrow
-        points={[
-          [158, 54],
-          [168, 54],
-        ]}
-        className={styles.amber}
-      />
-      <PathArrow
-        points={[
-          [232, 54],
-          [242, 54],
-        ]}
-        className={styles.amber}
-      />
-      <Say x={202} y={104} tone="white">
-        it trades at once, at the best bid
-      </Say>
-      <Say x={202} y={124} tone="muted">
-        usually near 76.00, often a little below
-      </Say>
-      <Say x={202} y={150} tone="amber">
-        a trigger, not a price
       </Say>
     </>
   );
@@ -5218,85 +4707,6 @@ function StopGap() {
   );
 }
 
-/** The one hour of 8 Nov 2022 (Bybit's BTCUSDT perpetual): open 18,591.5, high 18,712.5, low 16,800, close 18,250.5 */
-function GapCandle() {
-  return (
-    <>
-      <Say x={202} y={14} tone="muted">
-        perpetual, 8 Nov 2022, 19:00 UTC
-      </Say>
-      <g className={styles.amber}>
-        <line x1="96" x2="310" y1="61" y2="61" className={`${styles.stroke} ${styles.dashed}`} />
-      </g>
-      <g className={styles.down}>
-        <line x1="202" x2="202" y1="30" y2="112" className={styles.stroke} />
-        <rect x="190" y="35" width="24" height="15" rx="2" fill="currentColor" />
-      </g>
-      <Say x={140} y={40} tone="white">
-        open 18,591.5
-      </Say>
-      <Say x={268} y={32} tone="white">
-        high 18,712.5
-      </Say>
-      <Say x={268} y={48} tone="white">
-        close 18,250.5
-      </Say>
-      <Say x={140} y={76} tone="amber">
-        a stop at 18,000
-      </Say>
-      <Say x={202} y={126} tone="down">
-        low 16,800
-      </Say>
-      <Say x={202} y={150} tone="amber">
-        about 9.6% under the open, in one hour
-      </Say>
-    </>
-  );
-}
-
-/** A trigger forks: a stop-market order fills at once, a stop-limit may never fill */
-function StopLimitFork() {
-  return (
-    <>
-      <rect x="96" y="46" width="52" height="34" rx="6" className={styles.panel} />
-      <Say x={122} y={67} tone="white">
-        trigger
-      </Say>
-      <PathArrow
-        points={[
-          [150, 56],
-          [178, 44],
-        ]}
-        className={styles.amber}
-      />
-      <PathArrow
-        points={[
-          [150, 70],
-          [178, 94],
-        ]}
-        className={styles.amber}
-      />
-      <rect x="182" y="24" width="130" height="40" rx="6" className={styles.panel} />
-      <Say x={247} y={41} tone="white">
-        Stop (market)
-      </Say>
-      <Say x={247} y={56} tone="muted">
-        fills, price not fixed
-      </Say>
-      <rect x="182" y="76" width="130" height="40" rx="6" className={styles.panel} />
-      <Say x={247} y={93} tone="white">
-        Stop-limit
-      </Say>
-      <Say x={247} y={108} tone="muted">
-        your price or no fill
-      </Say>
-      <Say x={202} y={140} tone="amber">
-        not available here
-      </Say>
-    </>
-  );
-}
-
 const PeekStops = peek([
   { Icon: Clock, line1: 'Trigger', line2: 'not price' },
   { Icon: ShieldCheck, line1: 'Stop', line2: 'loss' },
@@ -5304,7 +4714,7 @@ const PeekStops = peek([
   { Icon: MagnifyingGlass, line1: 'Where to', line2: 'find it' },
 ]);
 
-// ─── Chapter 6, Lesson 22: in, out with a gain, out with a loss (2026-12-19, UX role) ───
+// ─── Chapter 6, Lesson 24: in, out with a gain, out with a loss (2026-12-19, UX role) ───
 // The same flat style and the same made-up SunCoin at 80.00. Amber marks the exit lines and what the
 // card points at; green is a gain, red a loss. Fact check note 85. No real chart: no market data.
 
@@ -5377,12 +4787,12 @@ function TakeProfitLine() {
   );
 }
 
-/** The size comes from the loss you accept and the stop distance (Lesson 17); picture only */
+/** The size comes from the loss you accept and the stop distance (Lesson 19); picture only */
 function SizeFromRisk() {
   return (
     <>
       <Say x={202} y={16} tone="muted">
-        from Lesson 17
+        from Lesson 19
       </Say>
       <rect x="96" y="30" width="84" height="44" rx="6" className={styles.panel} />
       <Say x={138} y={49} tone="white">
@@ -5600,9 +5010,9 @@ const PeekOrderPlan = peek([
   { Icon: CursorClick, line1: 'Plan', line2: 'and buy' },
 ]);
 
-// ─── Chapter 7, Lesson 23: several trades, one account (2026-12-19, UX role) ───
+// ─── Chapter 7, Lesson 25: several trades, one account (2026-12-19, UX role) ───
 // Zoe's three trades at $20 each on $2,000, and SunCoin at 80.00 (made up) with its stop and its
-// liquidation line. Flat shapes in the Lesson 21 style; amber marks the stop and what the card points at.
+// liquidation line. Flat shapes in the Lesson 23 style; amber marks the stop and what the card points at.
 
 /** Three open trades of $20 each: the account feels all three at once */
 function ThreeTrades() {
@@ -5675,9 +5085,9 @@ const PeekExposure = peek([
   { Icon: ListChecks, line1: 'Cut', line2: 'back' },
 ]);
 
-// ─── Chapter 7, Lesson 24: wild coins, smaller bets (2026-12-19, UX role) ───
+// ─── Chapter 7, Lesson 26: wild coins, smaller bets (2026-12-19, UX role) ───
 // Two made-up coins at 100 (CalmCoin, StormCoin) and Bitcoin's real daily ranges from Bybit spot (14
-// full UTC days, 5 to 18 December 2026, drawn to scale). Flat shapes in the Lesson 23 style; amber marks
+// full UTC days, 5 to 18 December 2026, drawn to scale). Flat shapes in the Lesson 25 style; amber marks
 // the stop and what the card points at.
 
 /** Two weeks of daily bands for two made-up coins at 100: about 3 tall against about 9 tall */
@@ -5845,10 +5255,10 @@ const PeekWildCoins = peek([
   { Icon: Eye, line1: 'Re-check', line2: 'it' },
 ]);
 
-// ─── Chapter 7, Lesson 25: many bets, one storm (2026-12-19, UX role) ───
+// ─── Chapter 7, Lesson 27: many bets, one storm (2026-12-19, UX role) ───
 // The red week of 29 July to 5 August 2024 (all nine of our markets, Bybit spot daily closes, drawn to
 // scale), two ways two coins can move, Zoe's 50 / 30 / 20 mix (made up) and the same mix after one coin
-// doubled. Flat shapes in the Lesson 24 style; amber marks what the card points at.
+// doubled. Flat shapes in the Lesson 26 style; amber marks what the card points at.
 
 /** Nine bars, one per market, every one down: the change from 29 July to 5 August 2024 */
 function SameWeek() {
@@ -6028,9 +5438,9 @@ const PeekSpreadRisk = peek([
   { Icon: HandPalm, line1: 'Brakes', line2: 'for a week' },
 ]);
 
-// ─── Chapter 8, Lesson 26: four speeds of trading (2026-12-19, UX role) ───
+// ─── Chapter 8, Lesson 28: four speeds of trading (2026-12-19, UX role) ───
 // One price line seen through four nested windows (a drawn picture, not candles: the real charts sit on the
-// cards before it) and a row of bus tickets for the fares analogy. Flat shapes in the Lesson 25 style;
+// cards before it) and a row of bus tickets for the fares analogy. Flat shapes in the Lesson 27 style;
 // amber marks the windows and what the card points at.
 
 /** One price line, four windows from months down to minutes, the same coin through each */
@@ -6124,9 +5534,9 @@ const PeekSpeeds = peek([
   { Icon: Warning, line1: 'Risks', line2: 'of time' },
 ]);
 
-// ─── Chapter 8, Lesson 27: which speed fits your life (2026-12-19, UX role) ───
+// ─── Chapter 8, Lesson 29: which speed fits your life (2026-12-19, UX role) ───
 // Two blank weeks (made-up Lena and Zoe), a pot on the stove, the same 2% on two account sizes, a desk, and
-// four questions. Flat shapes in the Lesson 26 style; amber marks free time and what the card points at.
+// four questions. Flat shapes in the Lesson 28 style; amber marks free time and what the card points at.
 
 /** Two weeks as grids: seven days across, four parts of the day down; dark is busy, amber is free */
 function WeekGrids() {
@@ -6320,7 +5730,7 @@ const PeekFit = peek([
   { Icon: Note, line1: 'Test', line2: 'on paper' },
 ]);
 
-// ─── Chapter 8, Lesson 28: plan the trade, then trade the plan (2026-12-19, UX role) ───
+// ─── Chapter 8, Lesson 30: plan the trade, then trade the plan (2026-12-19, UX role) ───
 // The same flat style, our tokens only. Prices are made up (LINK at 15.00); amber marks the plan.
 
 /** Two receipts that look alike: Mia wrote a plan first, Leo bought on a feeling */
@@ -6508,7 +5918,7 @@ const PeekTradePlan = peek([
   { Icon: Stack, line1: 'Few', line2: 'trades' },
 ]);
 
-// ─── Chapter 9, Lesson 29 (2026-12-21): what a chart can and cannot tell you ───
+// ─── Chapter 9, Lesson 31 (2026-12-21): what a chart can and cannot tell you ───
 // Drawn shapes for the story, not data: a ledger page of candles, footprints in sand, a calendar date the
 // price has already moved for, three people leaning the same way, and a candle with three faded tags.
 
@@ -6536,46 +5946,6 @@ const PeekChartIdeas = peek([
   { Icon: Compass, line1: 'Trends', line2: 'carry on' },
   { Icon: Prohibit, line1: 'Not a', line2: 'promise' },
 ]);
-
-/** Footprints in sand: where someone walked and which way they head, and a "?" where they stop */
-function Footprints() {
-  const prints = Array.from({ length: 8 }, (_, i) => ({
-    x: 112 + i * 20,
-    y: i % 2 === 0 ? 70 : 84,
-    o: 1 - i * 0.1,
-  }));
-  return (
-    <>
-      <rect x="92" y="38" width="224" height="68" rx="10" className={styles.panel} />
-      <Say x={204} y={28} tone="white">
-        footprints in sand
-      </Say>
-      <g className={styles.muted}>
-        {prints.map((f) => (
-          <ellipse
-            key={f.x}
-            cx={f.x}
-            cy={f.y}
-            rx="7"
-            ry="4"
-            fill="currentColor"
-            fillOpacity={f.o}
-          />
-        ))}
-      </g>
-      <circle cx={288} cy={77} r="11" className={styles.badge} />
-      <text x="288" y="81" textAnchor="middle" className={styles.badgeText}>
-        ?
-      </text>
-      <Say x={204} y={128} tone="muted">
-        where it went and which way
-      </Say>
-      <Say x={204} y={146} tone="amber">
-        not where it will stop
-      </Say>
-    </>
-  );
-}
 
 /** A date everyone knows: the price has already bent toward it, then barely moves on the day */
 function KnownNews() {
@@ -6617,44 +5987,6 @@ function ChartStudy() {
       </Say>
       <Say x={204} y={157} tone="amber">
         what price did, not what it will do
-      </Say>
-    </>
-  );
-}
-
-/** A plan's four decisions, made before the click; the chart helps most with the stop */
-function PlanFour() {
-  const boxes = [
-    { a: 'Entry', b: 'buy at' },
-    { a: 'Stop', b: 'wrong at' },
-    { a: 'Target', b: 'sell at' },
-    { a: 'Size', b: 'how much' },
-  ];
-  return (
-    <>
-      <Say x={204} y={18} tone="muted">
-        a plan, before the click
-      </Say>
-      {boxes.map((box, i) => {
-        const x = 96 + i * 55;
-        const lit = box.a === 'Stop';
-        return (
-          <g key={box.a}>
-            <rect x={x} y="32" width="51" height="56" rx="6" className={styles.panel} />
-            <Say x={x + 25.5} y={56} tone={lit ? 'amber' : 'white'}>
-              {box.a}
-            </Say>
-            <Say x={x + 25.5} y={75} tone={lit ? 'amber' : 'muted'}>
-              {box.b}
-            </Say>
-          </g>
-        );
-      })}
-      <Say x={204} y={118} tone="amber">
-        a chart helps most with the stop
-      </Say>
-      <Say x={204} y={140} tone="white">
-        the choice is still yours
       </Say>
     </>
   );
@@ -6721,7 +6053,7 @@ function ChartCannot() {
   );
 }
 
-// ─── Chapter 9, Lesson 30 (2026-12-21): reading one candle ───
+// ─── Chapter 9, Lesson 32 (2026-12-21): reading one candle ───
 // Real candles from Bybit's spot market (BTCUSDT, UTC, fetched 2026-12-21). Each is drawn to its own
 // high-to-low range, except the hours and the day they make, which share one scale.
 
@@ -6967,7 +6299,7 @@ function CandleChain() {
   );
 }
 
-// ─── Chapter 9, Lesson 31 (2026-12-21): highs, lows and which way it is going ───
+// ─── Chapter 9, Lesson 33 (2026-12-21): highs, lows and which way it is going ───
 // A made-up zigzag, five real highs (Bybit spot BTCUSDT, 15 to 19 Apr 2026) and two made-up SunCoin steps.
 
 const PeekSwingPoints = peek([
@@ -7073,51 +6405,7 @@ function SwingLate() {
   );
 }
 
-/** Two small staircases of made-up SunCoin prices: highs 70.00 to 74.00, lows 62.00 to 65.00 */
-function Stairs() {
-  const stair = (
-    x: number,
-    low: number,
-    high: number,
-    up: string,
-    lowText: string,
-    highText: string
-  ) => (
-    <g>
-      <path
-        d={`M${x} ${low} L${x + 40} ${low} L${x + 40} ${high} L${x + 92} ${high}`}
-        className={`${styles.stroke} ${styles.white}`}
-      />
-      <Say x={x + 20} y={low + 14} tone="muted">
-        {lowText}
-      </Say>
-      <Say x={x + 66} y={high - 6} tone="muted">
-        {highText}
-      </Say>
-      <Say x={x + 46} y={(low + high) / 2 + 4} tone="amber" anchor="start">
-        {`+${up}`}
-      </Say>
-    </g>
-  );
-  return (
-    <>
-      <rect x="92" y="8" width="224" height="132" rx="10" className={styles.panel} />
-      <Say x={146} y={24} tone="white">
-        swing highs
-      </Say>
-      <Say x={256} y={24} tone="white">
-        swing lows
-      </Say>
-      {stair(100, 90, 50, '4.00', '70.00', '74.00')}
-      {stair(208, 112, 82, '3.00', '62.00', '65.00')}
-      <Say x={204} y={152} tone="amber">
-        each step is above zero
-      </Say>
-    </>
-  );
-}
-
-// ─── Chapter 9, Lesson 32 (2026-12-21): read first, then act ───
+// ─── Chapter 9, Lesson 34 (2026-12-21): read first, then act ───
 // A ramp under two real lows (Bybit spot BTCUSDT, 16 and 29 Apr 2026), a made-up SunCoin stop, five steps.
 
 const PeekReadChart = peek([
@@ -7210,7 +6498,7 @@ function StopFromLow() {
   );
 }
 
-/** Lesson 52's sum: bought at the 50% line of a 40.00 to 60.00 climb, the stop just under the swing low */
+/** Lesson 54's sum: bought at the 50% line of a 40.00 to 60.00 climb, the stop just under the swing low */
 function StopUnderClimb() {
   const lines: [number, string, 'muted' | 'white' | 'amber', string][] = [
     [30, 'old high 60.00', 'muted', `${styles.muted} ${styles.dashed}`],
@@ -7285,7 +6573,7 @@ function FiveSteps() {
   );
 }
 
-// ─── Chapter 10, Lesson 33 (2026-12-21): when a candle stands still ───
+// ─── Chapter 10, Lesson 35 (2026-12-21): when a candle stands still ───
 // Made-up shapes only (no data): a rope with a flag, the three doji shapes, one candle at three moments.
 
 const PeekDoji = peek([
@@ -7396,7 +6684,7 @@ function Forming() {
   );
 }
 
-// ─── Chapter 10, Lesson 34 (2026-12-21): long tails at a turn ───
+// ─── Chapter 10, Lesson 36 (2026-12-21): long tails at a turn ───
 // Made-up shapes only (the real days are on the chart cards). Candle colours are the candle's own; the
 // bars of the count are amber and grey, never green or red (they are not a profit or a loss).
 
@@ -7687,7 +6975,7 @@ function CountBars() {
   );
 }
 
-// ─── Chapter 10, Lesson 35 (2026-12-21): two candles, one story ───
+// ─── Chapter 10, Lesson 37 (2026-12-21): two candles, one story ───
 // Made-up shapes only (the real pairs are on the chart cards). Candle colours are the candle's own; the
 // stop and the lines are amber, never green or red (they are not a profit or a loss).
 
@@ -7836,7 +7124,7 @@ function CountBarsEngulf() {
   );
 }
 
-// ─── Chapter 10, Lesson 36 (2026-12-21): did the crowd show up? ───
+// ─── Chapter 10, Lesson 38 (2026-12-21): did the crowd show up? ───
 // Drawn from real numbers (Bybit spot, BTCUSDT daily volume in BTC, UTC, 3 to 14 March 2023) or made up
 // where the card says so. The app draws no volume bars, so these pictures say so. A bar is green or red only
 // as its candle is (up or down); everything else is white, muted or amber.
@@ -8166,7 +7454,7 @@ function SymbolBarStat() {
   );
 }
 
-// ─── Lesson 37 — Where price keeps turning back (chapter 11, 2026-12-21) ───
+// ─── Lesson 39 — Where price keeps turning back (chapter 11, 2026-12-21) ───
 // Made-up drawings only (the real candles are on the card's chart): a price bouncing between a floor and a
 // ceiling, and the orders that wait at the price people remember. Colours: white, muted and amber, never
 // green or red (neither is a candle or a profit here).
@@ -8286,7 +7574,7 @@ function MemoryOrders() {
   );
 }
 
-// ─── Lesson 38 — A level is a band, not a line (chapter 11, 2026-12-21) ───
+// ─── Lesson 40 — A level is a band, not a line (chapter 11, 2026-12-21) ───
 // Made-up drawings only (the real candles are on the cards' charts; the counts' numbers are the card text's).
 // Colours: white, muted and amber, plus a candle's own colour; never green or red for anything else.
 
@@ -8497,7 +7785,7 @@ function CountBarsHold() {
   );
 }
 
-// ─── Lesson 39 — Through the level, or back again? (chapter 11, 2026-12-21) ───
+// ─── Lesson 41 — Through the level, or back again? (chapter 11, 2026-12-21) ───
 // Made-up drawings only (the real candles are on the cards' charts; the count's numbers are the card text's).
 // Colours: white, muted and amber; never green or red (neither is a candle or a profit here).
 
@@ -8769,7 +8057,7 @@ function VolumeBreaks() {
   );
 }
 
-// ─── Lesson 40 — A plan built on a level (chapter 11, 2026-12-21) ───
+// ─── Lesson 42 — A plan built on a level (chapter 11, 2026-12-21) ───
 // Made-up drawings only (the real candles are on the cards' charts). Colours: white, muted and amber, never
 // green or red (neither is a candle or a profit here).
 
@@ -8853,7 +8141,7 @@ function SlopingFloor() {
   );
 }
 
-// ─── Lesson 41 — Dips in a climb, bounces in a fall (chapter 12, 2026-12-21) ───
+// ─── Lesson 43 — Dips in a climb, bounces in a fall (chapter 12, 2026-12-21) ───
 // Made-up drawings only (the real candles are on the cards' charts; the count's numbers are the card text's).
 // Colours: white, muted and amber; never green or red (neither is a candle or a profit here).
 
@@ -8985,7 +8273,7 @@ function CountBarsBounce() {
   );
 }
 
-// ─── Lesson 42 — Four seasons of a market (chapter 12, 2026-12-21) ───
+// ─── Lesson 44 — Four seasons of a market (chapter 12, 2026-12-21) ───
 // Made-up drawings, and two bars drawn from the real numbers on the cards. White, muted and amber only: green and
 // red stay for up and down candles and for profit and loss.
 
@@ -9140,7 +8428,7 @@ function CycleLengths() {
   );
 }
 
-// ─── Lesson 43 — Which way do you lean? (chapter 12, 2026-12-21) ───
+// ─── Lesson 45 — Which way do you lean? (chapter 12, 2026-12-21) ───
 // Made-up drawings, and two pairs of bars drawn from our count (the card's numbers). White, muted and amber only:
 // green and red stay for up and down candles and for profit and loss.
 
@@ -9364,7 +8652,7 @@ function CountBarsLean() {
   );
 }
 
-// ─── Lesson 44 — Three charts, one read (chapter 12, 2026-12-21) ───
+// ─── Lesson 46 — Three charts, one read (chapter 12, 2026-12-21) ───
 // Made-up drawings: three small charts and the three questions the chapter added. White, muted and amber only:
 // green and red stay for up and down candles and for profit and loss.
 
@@ -9484,7 +8772,7 @@ function AddedThree() {
   );
 }
 
-// ─── Lesson 45 — Tops, bottoms and shoulders (chapter 13, 2026-12-21) ───
+// ─── Lesson 47 — Tops, bottoms and shoulders (chapter 13, 2026-12-21) ───
 // Made-up drawings (SunCoin, made up) and one count drawn from the card's own numbers. White, muted and amber only:
 // green and red stay for up and down candles and for profit and loss.
 
@@ -9662,7 +8950,7 @@ function CountBarsNecklines() {
   );
 }
 
-// ─── Lesson 46 — Boxes and wedges: a pause in the move (chapter 13, 2026-12-21) ───
+// ─── Lesson 48 — Boxes and wedges: a pause in the move (chapter 13, 2026-12-21) ───
 // Made-up drawings (SunCoin, made up) and two counts drawn from their cards' own numbers. White, muted and amber
 // only: green and red stay for up and down candles and for profit and loss.
 
@@ -9890,7 +9178,7 @@ function CountBarsWedges() {
   );
 }
 
-// ─── Lesson 47 — Squeezed between two lines (chapter 13, 2026-12-21) ───
+// ─── Lesson 49 — Squeezed between two lines (chapter 13, 2026-12-21) ───
 // Made-up drawings (SunCoin, made up) and one count drawn from its card's own numbers. White, muted and amber
 // only: green and red stay for up and down candles and for profit and loss.
 
@@ -9998,19 +9286,19 @@ function TriangleLines() {
         floor or ceiling
       </Say>
       <Say x={170} y={41} tone="muted">
-        Lessons 37 and 38
+        Lessons 39 and 40
       </Say>
       <Say x={150} y={128} tone="white">
         trend line
       </Say>
       <Say x={150} y={141} tone="muted">
-        Lesson 32
+        Lesson 34
       </Say>
       <Say x={268} y={90} tone="white">
         a close beyond
       </Say>
       <Say x={268} y={103} tone="muted">
-        Lesson 39
+        Lesson 41
       </Say>
     </>
   );
@@ -10070,7 +9358,7 @@ function CountBarsTriangles() {
   );
 }
 
-// ─── Lesson 48 (chapter 13, 2026-12-21): when a shape does not play out ───
+// ─── Lesson 50 (chapter 13, 2026-12-21): when a shape does not play out ───
 
 const PeekPatternFails = peek([
   { Icon: ArrowUUpLeft, line1: 'Back', line2: 'inside' },
@@ -10203,7 +9491,7 @@ function CloudFaces() {
   );
 }
 
-// ─── Lesson 49 (chapter 14, 2026-12-22): lines worked out from the chart ───
+// ─── Lesson 51 (chapter 14, 2026-12-22): lines worked out from the chart ───
 // Made-up shapes only (the real line is on the chart cards). Candle colours are the candle's own; the line, the
 // tags and the captions are amber, white or grey, never green or red (they are not a profit or a loss).
 
@@ -10444,7 +9732,7 @@ function CountBarsCross() {
   );
 }
 
-// ─── Lesson 50 (chapter 14, 2026-12-22): early, late or noisy ───
+// ─── Lesson 52 (chapter 14, 2026-12-22): early, late or noisy ───
 // Made-up shapes and the lesson's own counted figures (Bitcoin spot daily candles, our count). Amber, white or
 // grey for lines and tags, never green or red (they are not a profit or a loss).
 
@@ -10648,7 +9936,7 @@ function LagBars() {
   );
 }
 
-// ─── Lesson 51 (chapter 14, 2026-12-22): price and the crowd, together ───
+// ─── Lesson 53 (chapter 14, 2026-12-22): price and the crowd, together ───
 // Real figures are Bybit spot daily candles (v5 kline, re-fetched 2026-12-22); the shapes are drawn from them, because
 // the chart draws no volume bars. Lines, tags and captions are amber, white or grey, never green or red (they are not
 // a profit or a loss).
@@ -11142,7 +10430,7 @@ function CountBarsCrowd() {
   );
 }
 
-// ─── Lesson 52 (chapter 15, 2026-12-22): how deep was the dip? ───
+// ─── Lesson 54 (chapter 15, 2026-12-22): how deep was the dip? ───
 // The ladder and the Fibonacci row are made up or plain arithmetic; the two bars are drawn from our count (Bitcoin,
 // Solana and Chainlink, Bybit spot daily candles, closed days to 20 Dec 2026). Marks are amber, the count white or grey,
 // never green or red (they are not a profit or a loss).
@@ -11407,7 +10695,7 @@ function DipDepths() {
   );
 }
 
-// ─── Lesson 53 (chapter 15, 2026-12-22): when a level lines up ───
+// ─── Lesson 55 (chapter 15, 2026-12-22): when a level lines up ───
 // The band and lines are made up; the two bars are drawn from our count (Bitcoin, Solana and Chainlink, Bybit spot
 // daily candles, closed days to 20 Dec 2026). Amber and grey, never green or red (not a profit or a loss).
 
@@ -11512,7 +10800,7 @@ function LineBars() {
   );
 }
 
-// ─── Lesson 54 (chapter 15, 2026-12-22): aiming past the old high ───
+// ─── Lesson 56 (chapter 15, 2026-12-22): aiming past the old high ───
 // The projection and the coins are made up; the bars are drawn from our count (Bitcoin, Solana and Chainlink, Bybit
 // spot daily candles, closed days to 20 Dec 2026). Amber and white, never green or red (not a profit or a loss).
 
@@ -11699,7 +10987,7 @@ function ScaleOut() {
   );
 }
 
-// ─── Lesson 55 (chapter 16, 2026-12-22): how hard is price pushing? ───
+// ─── Lesson 57 (chapter 16, 2026-12-22): how hard is price pushing? ───
 // The candles, the dial and the road are made up; the 14 bars are Bitcoin's real daily changes (Bybit spot, 5 to 19
 // August 2026) and the three pairs of bars are drawn from our count (Bitcoin, Solana and Chainlink, Bybit spot daily
 // candles, closed days to 20 Dec 2026). Green and red only for an up or a down day; amber and white elsewhere.
@@ -12034,7 +11322,7 @@ function CountBarsRsi() {
   );
 }
 
-// ─── Lesson 56 (chapter 16, 2026-12-22): two averages and the gap between them ───
+// ─── Lesson 58 (chapter 16, 2026-12-22): two averages and the gap between them ───
 // The two lines, the track and the runners are made up (no figures in them); the three bars are drawn from our count
 // of Bitcoin's daily signal crosses (Bybit spot, closed days to 20 Dec 2026). Amber and white; green and red only
 // for an up or a down day, so none here.
@@ -12255,7 +11543,7 @@ function CountBarsMacd() {
   );
 }
 
-// ─── Lesson 57 (chapter 16, 2026-12-22): speed lines in a plan ───
+// ─── Lesson 59 (chapter 16, 2026-12-22): speed lines in a plan ───
 // The candles, the thermometers and the panes are made up (no figures but the two readings the caption names, which are
 // Bitcoin's on 22 August 2026); the nine bars are drawn from our count of Bitcoin, Solana and LINK (Bybit spot daily
 // candles, closed days to 20 Dec 2026). Amber and white; green and red only for an up or a down candle.
@@ -12453,7 +11741,7 @@ function CountBarsAgree() {
   );
 }
 
-// ─── Lesson 58 (chapter 17, 2026-12-22): two lines round the average ───
+// ─── Lesson 60 (chapter 17, 2026-12-22): two lines round the average ───
 // The closes, the candles and the lines are made up (SunCoin; no real figures in them); the two bar pictures are
 // drawn from our counts of Bitcoin, Solana and LINK (Bybit spot daily candles, closed days to 20 Dec 2026). Amber
 // and white; green and red only for an up or a down candle.
@@ -12639,7 +11927,7 @@ function CountBarsBands() {
   );
 }
 
-// ─── Lesson 59 (chapter 17, 2026-12-22): after the calm ───
+// ─── Lesson 61 (chapter 17, 2026-12-22): after the calm ───
 // The candles and the lines are made up (no real figures in them); the two bar pictures are drawn from our counts of
 // Bitcoin, Solana and LINK (Bybit spot daily candles, closed days to 20 Dec 2026). Amber and white; green and red only
 // for an up or a down candle.
@@ -12803,7 +12091,7 @@ function SqueezeExits() {
   );
 }
 
-// ─── Lesson 60 (chapter 17, 2026-12-22): how far a day usually travels ───
+// ─── Lesson 62 (chapter 17, 2026-12-22): how far a day usually travels ───
 // The candles and the SunCoin sums are made up; the bar pictures are drawn from our counts of Bitcoin, Solana and LINK
 // (Bybit spot daily candles, closed days to 20 Dec 2026), and `atrBars` from Bitcoin's real days of 1 to 6 December
 // 2026. Amber and white; green and red only for an up or a down candle.
@@ -13160,7 +12448,7 @@ function AtrBars() {
   );
 }
 
-// ─── Lesson 61 (chapter 18, 2026-12-22): four ways to get in ───
+// ─── Lesson 63 (chapter 18, 2026-12-22): four ways to get in ───
 // The candles are made up; the two bars are drawn from our count of Bitcoin, Solana and LINK (Bybit spot daily
 // candles, closed days to 20 Dec 2026). Amber and white; green and red only for an up or a down candle.
 
@@ -13261,7 +12549,7 @@ function CountBarsReturn() {
   );
 }
 
-// ─── Lesson 62 (chapter 18, 2026-12-22): go early, or wait for proof ───
+// ─── Lesson 64 (chapter 18, 2026-12-22): go early, or wait for proof ───
 // The candle and the coins are made up; the two bars are drawn from our count of Bitcoin, Solana and LINK (Bybit spot
 // daily candles, closed days to 20 Dec 2026). Amber and white; green only for the up candle.
 
@@ -13419,7 +12707,7 @@ function SplitEntry() {
   );
 }
 
-// ─── Lesson 63 (chapter 18, 2026-12-22): from a way to an order ───
+// ─── Lesson 65 (chapter 18, 2026-12-22): from a way to an order ───
 // The map and the day boxes are drawn; the strip is a magnified piece of Solana's 20 September 2026 candle (Bybit spot
 // daily, low 107.42), the gap enlarged. Amber and white; red only for the down candle.
 
@@ -13551,7 +12839,7 @@ function CancelRule() {
   );
 }
 
-// ─── Lesson 64 (chapter 18, 2026-12-22): traps at the door ───
+// ─── Lesson 66 (chapter 18, 2026-12-22): traps at the door ───
 // The bars are drawn from our counts of Bitcoin, Solana and LINK (Bybit spot daily, 4-hour and hourly candles, closed
 // periods to 20 Dec 2026); the map's candles are made up. Amber and white; green and red only for an up or a down candle.
 
@@ -13787,7 +13075,7 @@ function CountBarsMap() {
   );
 }
 
-// ─── Lesson 65 (chapter 19, 2026-12-22): room behind the stop ───
+// ─── Lesson 67 (chapter 19, 2026-12-22): room behind the stop ───
 // The candles are made up; the four bars are drawn from our count of 125 breaks on Bitcoin, Solana and LINK (Bybit
 // spot daily candles, closed days to 20 Dec 2026). Amber and white; green and red only for an up or a down candle.
 
@@ -13892,7 +13180,7 @@ function CountBarsRoom() {
   );
 }
 
-// ─── Lesson 66 (chapter 19, 2026-12-22): four ways out ───
+// ─── Lesson 68 (chapter 19, 2026-12-22): four ways out ───
 // Drawn, no chart. The four bars are drawn from our count of 125 breaks on Bitcoin, Solana and LINK (Bybit spot daily
 // candles, closed days to 20 Dec 2026). Amber and white; green and red only for a loss (the worst trade).
 
@@ -14044,7 +13332,7 @@ function CountBarsExits() {
   );
 }
 
-// ─── Lesson 67 (chapter 19, 2026-12-22): moving the stop up ───
+// ─── Lesson 69 (chapter 19, 2026-12-22): moving the stop up ───
 // Drawn, no chart. The bars are drawn from our count of 125 buys on Bitcoin, Solana and LINK (Bybit spot daily
 // candles, closed days to 20 Dec 2026, 30 days each, a 4% stop to start, daily lows, before fees). Amber and white;
 // green and red only for a loss (the result tag of the entry stop).
@@ -14373,7 +13661,7 @@ function MoveStop() {
 
 const RsiMarks = () => <RsiGauge marks />;
 
-// ─── Lesson 68 (chapter 20, 2026-12-22): when price and the line disagree ───
+// ─── Lesson 70 (chapter 20, 2026-12-22): when price and the line disagree ───
 // Drawn, no chart. The four small pictures are shapes, not data (price on top in white, the line under it in amber); the bars are
 // drawn from our count of the RSI on Bitcoin, Solana and LINK (Bybit spot daily candles, closed days to 20 Dec 2026,
 // the close ten days after the signal day against the signal day). Amber and white only.
@@ -14612,7 +13900,7 @@ function CountBarsDivergence() {
   );
 }
 
-// ─── Lesson 69 (chapter 20, 2026-12-22): where a disagreement happens ───
+// ─── Lesson 71 (chapter 20, 2026-12-22): where a disagreement happens ───
 // Drawn, no chart. `placeNotOdds` is made-up SunCoin and carries no number but the label "same"; `countBarsPlace`
 // is drawn from our count of the RSI's regular bearish divergences on Bitcoin, Solana and LINK (Bybit spot daily
 // candles, closed days to 20 Dec 2026, the close ten days after the signal day against the signal day).
@@ -14754,7 +14042,7 @@ function CountBarsPlace() {
   );
 }
 
-// ─── Lesson 70 (chapter 20, 2026-12-22): stacking clues ───
+// ─── Lesson 72 (chapter 20, 2026-12-22): stacking clues ───
 // Drawn, no chart. `clueSources` is the five kinds of clue; `clueCount` the same five with the ones our count uses (three
 // of them read one line); `countBarsStack` is drawn from our count of five bullish clues on Bitcoin, Solana and LINK
 // (Bybit spot daily candles, closed days to 20 Dec 2026, the close ten days after the day against the day).
@@ -14931,7 +14219,7 @@ function CountBarsStack() {
   );
 }
 
-// ─── Lesson 71 (chapter 20, 2026-12-22): reading a whole chart ───
+// ─── Lesson 73 (chapter 20, 2026-12-22): reading a whole chart ───
 // Drawn, no chart. `readOrder` is the eight steps of the reading order, top to bottom, with one arrow beside them.
 
 const PeekReadSetup = peek([
@@ -14981,7 +14269,7 @@ function ReadOrder() {
   );
 }
 
-// ─── Lesson 72 (chapter 21, 2026-12-22): what sits behind a price ───
+// ─── Lesson 74 (chapter 21, 2026-12-22): what sits behind a price ───
 // Drawn, no chart data. Made-up BrightCoin and PlumCoin carry no number; `factNote` is the note the card asks for.
 
 const PeekBehindPrice = peek([
@@ -15198,7 +14486,7 @@ function FactNote() {
   );
 }
 
-// ─── Lesson 73 (chapter 21, 2026-12-22): how many coins exist ───
+// ─── Lesson 75 (chapter 21, 2026-12-22): how many coins exist ───
 // Drawn, no chart data. MintCoin, OakCoin and SunCoin are made up; every figure is the card's own (Bitcoin's 210,000-block steps).
 
 const PeekSupply = peek([
@@ -15534,7 +14822,7 @@ function HalfOut() {
   );
 }
 
-// ─── Lesson 74 (chapter 21, 2026-12-22): locked coins and the day they open ───
+// ─── Lesson 76 (chapter 21, 2026-12-22): locked coins and the day they open ───
 // Drawn, no chart data. SunCoin is made up. Arbitrum's split is the Foundation docs' (read 22 December 2026) and the
 // closes are Bybit's spot daily closes (UTC), 12 to 25 March 2024. Green and red are not used.
 
@@ -15891,7 +15179,7 @@ function UnlockAfter() {
   );
 }
 
-// ─── Lesson 75 (chapter 21, 2026-12-22): is anyone using it? ───
+// ─── Lesson 77 (chapter 21, 2026-12-22): is anyone using it? ───
 // Drawn, no chart data. AppCoin and SunCoin are made up. `sixBlocks` is Bitcoin blocks 981,087 to 981,092 (mempool.space and
 // blockstream.info, read 21 December 2026): the counts are each block's transaction count, reward transaction included.
 
@@ -16133,7 +15421,7 @@ function FactSheet() {
   );
 }
 
-// ─── Lesson 76 (chapter 22, 2026-12-22): what anyone can look up ───
+// ─── Lesson 78 (chapter 22, 2026-12-22): what anyone can look up ───
 // Drawn, no chart data. RiverCoin and the post are made up; the explorer page's values are made up (0.3000 + 0.1990 + 0.0010 =
 // 0.5000). Neutral colours only: a flow in or out is not a gain or a loss, so green and red stay out.
 
@@ -16343,7 +15631,7 @@ function CountBarsFlow() {
   );
 }
 
-// ─── Lesson 77 (chapter 22, 2026-12-22): what holders paid ───
+// ─── Lesson 79 (chapter 22, 2026-12-22): what holders paid ───
 // Drawn, no chart data. PineCoin is made up (piles of 100 coins at 8.00, 12.00 and 20.00; 15.00 today: 800 + 1,200 + 2,000 = 4,000
 // and 300 × 15.00 = 4,500). The rulers are exact: NUPL = 1 − 1 ÷ MVRV. Neutral colours only: a coin under water is not a candle
 // that closed lower, so green and red stay out.
@@ -16615,7 +15903,7 @@ function StretchBars() {
   );
 }
 
-// ─── Lesson 78 (chapter 22, 2026-12-22): coins, profit and value locked ───
+// ─── Lesson 80 (chapter 22, 2026-12-22): coins, profit and value locked ───
 // Drawn, no chart data. SunCoin is made up (three coins 6.00 to 9.00, 14.00 to 11.00 and 5.00 to 5.00; a till of 37.00 over 38.00).
 // The one real pair is DefiLlama's all-chains total, 3 and 5 December 2026 (66.10 and 57.25 billion dollars, read 2026-12-22). Green
 // and red mark only the coins that gained and lost, with the words beside them; a falling total of dollars is amber.
@@ -16939,7 +16227,7 @@ function TvlBars() {
   );
 }
 
-// ─── Lesson 79 (chapter 23, 2026-12-22): what memory forgets ───
+// ─── Lesson 81 (chapter 23, 2026-12-22): what memory forgets ───
 // Drawn, no chart data. Zoe's twelve SunCoin results are made up, after fees: wins 96.00, 18.50 and 22.00, nine losses
 // (21.00, 14.50, 18.00, 12.00, 25.50, 16.00, 19.50, 13.00, 20.50). Green and red mark only a win and a loss, with words beside them.
 
@@ -17135,7 +16423,7 @@ function LoopFour() {
   );
 }
 
-// ─── Lesson 80 (chapter 23, 2026-12-22): what to write down ───
+// ─── Lesson 82 (chapter 23, 2026-12-22): what to write down ───
 // Drawn, no chart data. Every figure is made up (SunCoin): in at 8.20, stop 8.00, target 8.60, 100 coins, a loss accepted of 20.00,
 // sold by hand at 8.06 for -15.61 after fees (the engine's spot rule: the buy fee comes off the coins). No green or red: a yes is
 // white and a no is amber, so the colours keep their meaning of a win and a loss.
@@ -17345,15 +16633,19 @@ function MarkedChart() {
   );
 }
 
-// ─── Lesson 81 (chapter 23, 2026-12-22): your numbers ───
+// ─── Lessons 83 and 84 (chapter 23, 2026-12-22): your numbers ───
 // Drawn, no chart data. Every figure is made up. Lena: 6 wins of 12.00 and 2 losses of 45.00 (75% won, 18.00 down). Zoe's twenty SunCoin
 // results, after fees: eight wins adding to 367.00, twelve losses to 273.00, net +94.00; average win 45.875, average loss 22.75, win side
 // 18.35, loss side 13.65, 4.70 a trade; break even at about 33 wins in 100, she won 40. Green and red mark only a win and a loss, with words.
 
 const PeekYourNumbers = peek([
   { Icon: Target, line1: 'How often', line2: 'you win' },
+  { Icon: Note, line1: 'A high rate', line2: 'can lose' },
   { Icon: Ruler, line1: 'Results', line2: 'in R' },
-  { Icon: Gauge, line1: 'Average', line2: 'per trade' },
+]);
+const PeekBreakEven = peek([
+  { Icon: Gauge, line1: 'The average', line2: 'per trade' },
+  { Icon: Target, line1: 'Wins to', line2: 'break even' },
   { Icon: Note, line1: 'Paper is', line2: 'not real' },
 ]);
 
@@ -17631,11 +16923,11 @@ function ExpectancyBars() {
   );
 }
 
-// ─── Lesson 82 (chapter 23, 2026-12-22): pattern or luck ───
+// ─── Lesson 85 (chapter 23, 2026-12-22): pattern or luck ───
 // Drawn, no chart data. Every figure is made up or counted exactly. A fair flipper's ranges (at least 95 in 100 lists): 10 trades 2 to 8
 // wins, 20 trades 6 to 14, 50 trades 18 to 32, 100 trades 40 to 60, 400 trades 180 to 220; the rates a list cannot rule out (exact 95%
 // range): 9 of 20 about 23% to 68%, 90 of 200 about 38% to 52%; streaks in 100 trades: 5 in a row at 50% wins 81.0%, 7 in a row 31.8%, 5
-// in a row at 40% wins 97.6%. Lesson 81's 20 results on a 1,000.00 account: the line below. Zoe's tags: 5 of 6 against 7 of 18, then 25 of
+// in a row at 40% wins 97.6%. Lesson 83's 20 results on a 1,000.00 account: the line below. Zoe's tags: 5 of 6 against 7 of 18, then 25 of
 // 30 against 35 of 90. Green and red only mark lost trades (red); no id is used, so no useId.
 
 const PeekPatternLuck = peek([
@@ -17806,7 +17098,7 @@ function LossRunBars() {
   );
 }
 
-/** Lesson 81's 20 results on a 1,000.00 account: the peak after trade 4, the low after trade 9, the fall between them */
+/** Lesson 83's 20 results on a 1,000.00 account: the peak after trade 4, the low after trade 9, the fall between them */
 function PeakAndLow() {
   const line = [
     1000, 1038, 1013, 990.5, 1041.5, 1016.5, 998.5, 1026, 1001, 977, 1047, 1022, 1084.5, 1064.5,
@@ -17941,7 +17233,7 @@ function TagTable() {
   );
 }
 
-// ─── Lesson 83 (chapter 24, 2026-12-22): rules you can count ───
+// ─── Lesson 86 (chapter 24, 2026-12-22): rules you can count ───
 // Drawn. Made-up candles and SunCoin results; the July 2025 Bitcoin trade's prices are real (Bybit spot daily, read 2026-12-22): entry
 // 111,256.30, stop 4% under = 106,806.05, target 8% over = 120,156.80, the target twice as far as the stop. Ten made-up trades in R:
 // -1, +2, -1, -1, +2, -1, +1.5, -1, -1, +2 (wins +7.5R, losses -6.0R, total +1.5R). Green and red only mark wins and losses; no id is
@@ -18006,10 +17298,10 @@ function RuleOrFeel() {
 /** A sheet of five ruled lines, each with the lesson it comes from, and two people who read it the same way */
 function RuleSheet() {
   const lines = [
-    '1 Trigger (Lesson 61)',
-    '2 Stop (Lesson 65)',
-    '3 Exit (Lesson 66)',
-    '4 Size (Lesson 17)',
+    '1 Trigger (Lesson 63)',
+    '2 Stop (Lesson 67)',
+    '3 Exit (Lesson 68)',
+    '4 Size (Lesson 19)',
     '5 What I skip',
   ];
   return (
@@ -18148,7 +17440,7 @@ function JulyTrade() {
   );
 }
 
-// ─── Lesson 84 (chapter 24, 2026-12-22): test it on the past ───
+// ─── Lesson 87 (chapter 24, 2026-12-22): test it on the past ───
 // Drawn. Real figures from Bybit's spot daily candles (read 2026-12-22): the 10 July and 17 September 2025 trades, the four log rows,
 // the 9 July close 735.50 (0.67%) over the 20-day high, and the Bitcoin log of 63 trades from 5 July 2021 to 20 December 2026 (27 up,
 // 36 down, total +7.80R, peak +3.00R after trade 3, low −3.36R after trade 17). Green and red only mark wins and losses; no id is
@@ -18337,42 +17629,6 @@ const BT_RS = [
 /** The running total after each of the 63 trades */
 const BT_TOTALS = BT_RS.reduce<number[]>((all, r) => [...all, (all[all.length - 1] ?? 0) + r], []);
 
-function BtTally() {
-  const unit = 6;
-  const base = 104;
-  const x = (i: number) => 107 + i * 3.1;
-  const pts = BT_TOTALS.map((t, i) => `${i === 0 ? 'M' : 'L'} ${x(i)} ${base - t * unit}`);
-  return (
-    <>
-      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
-      <Say x={206} y={19} tone="muted">
-        Bitcoin, 5 Jul 2021 to 20 Dec 2026
-      </Say>
-      <line x1="104" x2="308" y1={base} y2={base} className={`${styles.stroke} ${styles.muted}`} />
-      {BT_RS.map((r, i) => (
-        <rect
-          key={i}
-          x={x(i) - 1.1}
-          y={r > 0 ? base - r * unit : base}
-          width="2.2"
-          height={Math.abs(r) * unit}
-          className={`${styles.body} ${r > 0 ? styles.up : styles.down}`}
-        />
-      ))}
-      <path d={pts.join(' ')} className={`${styles.stroke} ${styles.white}`} />
-      <Say x={300} y={42} anchor="end" tone="amber">
-        +7.80R
-      </Say>
-      <Say x={206} y={140}>
-        63 trades: 27 up, 36 down
-      </Say>
-      <Say x={206} y={152} tone="muted">
-        line: the running total, our recipe
-      </Say>
-    </>
-  );
-}
-
 /** Average R a trade before fees (solid) and after fees (faded): Bitcoin, Solana, Chainlink and all 195 together */
 function CoinTally() {
   const groups: [string, number, number][] = [
@@ -18429,79 +17685,6 @@ function CoinTally() {
       })}
       <Say x={206} y={150} tone="muted">
         solid: before fees · faded: after fees
-      </Say>
-    </>
-  );
-}
-
-/** How far a result can swing: a win rate's exact range, and the ranges of 25-trade windows of the same log */
-function WindowRange() {
-  const px = (pct: number) => 110 + (pct - 25) * 5.4;
-  const rx = (r: number) => 110 + (r + 0.1) * 316;
-  const ticks = [30, 40, 50, 60];
-  return (
-    <>
-      <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />
-      <Say x={206} y={19} tone="muted">
-        Bitcoin log, how far it swings
-      </Say>
-      <Say x={110} y={38} anchor="start">
-        63 trades: win rate 30% to 56%
-      </Say>
-      <rect
-        x={px(30.46)}
-        y="43"
-        width={px(55.95) - px(30.46)}
-        height="8"
-        rx="2"
-        className={`${styles.body} ${styles.amber}`}
-      />
-      <circle cx={px(42.9)} cy="47" r="3" className={`${styles.body} ${styles.white}`} />
-      <Say x={110} y={72} anchor="start">
-        windows of 25: win rate 36% to 52%
-      </Say>
-      <rect
-        x={px(36)}
-        y="77"
-        width={px(52) - px(36)}
-        height="8"
-        rx="2"
-        className={`${styles.body} ${styles.amber}`}
-      />
-      {ticks.map((t) => (
-        <text
-          key={t}
-          x={px(t)}
-          y="97"
-          textAnchor="middle"
-          className={`${styles.tiny} ${styles.muted}`}
-        >
-          {`${t}%`}
-        </text>
-      ))}
-      <Say x={110} y={116} anchor="start">
-        windows of 25: R −0.05 to +0.44
-      </Say>
-      <rect
-        x={rx(-0.05)}
-        y="121"
-        width={rx(0.44) - rx(-0.05)}
-        height="8"
-        rx="2"
-        className={`${styles.body} ${styles.amber}`}
-      />
-      <line
-        x1={rx(0)}
-        x2={rx(0)}
-        y1="118"
-        y2="133"
-        className={`${styles.guideLine} ${styles.muted} ${styles.stroke}`}
-      />
-      <text x={rx(0)} y="143" textAnchor="middle" className={`${styles.tiny} ${styles.muted}`}>
-        0 R
-      </text>
-      <Say x={206} y={153} tone="muted">
-        one rule, 39 overlapping windows
       </Say>
     </>
   );
@@ -18569,7 +17752,7 @@ function LogCurve() {
   );
 }
 
-// ─── Lesson 85 (chapter 24, 2026-12-22): will it hold up? ───
+// ─── Lesson 88 (chapter 24, 2026-12-22): will it hold up? ───
 // Drawn. Made-up figures: the best of 200 no-edge systems (+0.62R on 30 trades, then +0.00R) and the ruin chances of a made-up system
 // (about 0%, 0.1%, 14%, 50%). Real figures from Bybit's spot daily candles (read 2026-12-22, after fees): the stop sweep (-0.17, -0.08,
 // 0.00, +0.10, +0.19, +0.09 on 237, 218, 195, 178, 169, 159 trades), the 504-setting split (best ten +0.24 then +0.14, the very best
@@ -18932,7 +18115,7 @@ function RuinBars() {
   );
 }
 
-// ─── Lesson 86 (chapter 24, 2026-12-22): paper first, rules fixed ───
+// ─── Lesson 89 (chapter 24, 2026-12-22): paper first, rules fixed ───
 // Drawn. Every figure is made up and rounded, fees in: eight trades (one +2R, seven -1R, total -5R) and Zoe's 25 (six +2.0R,
 // three +1.5R, 16 -1.0R; the running total lows at -3.0R after trades 6 and 20 and ends at +0.5R). Green and red only mark profit
 // and loss; no id is used, so no useId.
@@ -19045,7 +18228,7 @@ function BatchBars() {
   );
 }
 
-// ─── Lesson 87 (chapter 25, 2026-12-22): after a loss ───
+// ─── Lesson 90 (chapter 25, 2026-12-22): after a loss ───
 // Drawn. Every figure is made up: a loss of 12.00; a coin of +100 against a coin of -100; the risks 100, 200, 400 and 800 on a
 // 10,000 account (1,500 in all, 15%; four flat 1% bets, 400, 4%). Green and red mark profit and loss only (+100, -100, the 12.00 and
 // the four losses); the urge's Buy button is amber, not green. No id is used, so no useId.
@@ -19178,7 +18361,7 @@ function DoubleBars() {
   );
 }
 
-// ─── Lesson 88 (chapter 25, 2026-12-22): too sure, too busy ───
+// ─── Lesson 91 (chapter 25, 2026-12-22): too sure, too busy ───
 // Drawn. Every figure is made up: a list of 20 trades (nine wins up in green, eleven losses down in red, one run of three wins ringed:
 // trades 5 to 7). Green and red mark up and down only. The door has no text (decorative): a queue of people at a door, the first
 // of them wondering. Ids: none, so no useId.
@@ -19265,7 +18448,7 @@ function FomoDoor() {
   );
 }
 
-// ─── Lesson 89 (chapter 25, 2026-12-22): stories we tell ourselves ───
+// ─── Lesson 92 (chapter 25, 2026-12-22): stories we tell ourselves ───
 // Drawn. Every figure is made up: 1,000 traders in a coin-flip game, 16 of them green six months in a row (15.625 rounded; 984 are
 // not on the list); SunCoin bought at 10.00 and now 7.00, down 30%. The lit dots are amber, not green: they mark who is on the list,
 // not a profit. Red only for the loss. No id is used, so no useId.
@@ -19349,9 +18532,9 @@ function SunkTag() {
   );
 }
 
-// ─── Lesson 90 (chapter 25, 2026-12-22): staying steady ───
+// ─── Lesson 93 (chapter 25, 2026-12-22): staying steady ───
 // Drawn. Every figure is made up: one tall red candle (a fall) over a Close button; an if-then card, "down 2% today" then "stop for
-// the day" (the 2% a day example of Lesson 25), with a seat-belt strap along its bottom edge. Red marks only the falling candle; the
+// the day" (the 2% a day example of Lesson 27), with a seat-belt strap along its bottom edge. Red marks only the falling candle; the
 // tick, the arrow and the buckle are amber and white. No id is used, so no useId.
 
 const PeekSteady = peek([
@@ -19478,7 +18661,7 @@ function IfThenCard() {
   );
 }
 
-// ─── Lesson 91 (chapter 26, 2026-12-22): practice money, real money ───
+// ─── Lesson 94 (chapter 26, 2026-12-22): practice money, real money ───
 // Drawn. Two rooms with the same coin, Practice and Real (no figures); four bars for the real daily closes of 2 to 5 December 2026
 // (Bybit v5 kline, BTCUSDT spot, UTC), each bar as tall as its close above a 30,000 floor, so the heights are in proportion; the first bar
 // is the buy day (white), the three lower closes are the fall (red, a loss). No id is used, so no useId.
@@ -19569,7 +18752,7 @@ function BtcFallBars() {
   );
 }
 
-// ─── Lesson 92 (chapter 26, 2026-12-22): a fair check of your practice log ───
+// ─── Lesson 95 (chapter 26, 2026-12-22): a fair check of your practice log ───
 // Drawn. Made up: two accounts of six monthly results in percent, added, not compounded (Lena +2.0, +1.5, −0.5, +1.0, +1.8, +0.2;
 // Zoe +8.0, −5.0, +7.0, −6.0, +4.0, −2.0, both +6.0); 24 trades of one account (9 wins of 32.00 = 288.00, 15 losses of 10.00 = 150.00,
 // net 138.00); a pattern of lit dots, the same share on a short list and on a longer one (no figure). Real, as the fallback of the two
@@ -19813,7 +18996,7 @@ function HalfFallBars() {
   );
 }
 
-// ─── Lesson 93 (chapter 26, 2026-12-22): money rules, written first ───
+// ─── Lesson 96 (chapter 26, 2026-12-22): money rules, written first ───
 // Drawn, all made up. `twoSizes`: 1% of a 10,000.00 account (100.00) against 1% of a 750.00 account (7.50), two bars in proportion
 // (the second is 13.3 times shorter); `flatCostBars`: the same flat 1.00 as 1% of 100.00 and 0.05% of 2,000.00, two bars in proportion
 // (20 times); an envelope; a month with one circled day; a ladder of three steps; a jar with a coin sliding out (120.00 gain, 30.00 out,
@@ -20053,7 +19236,7 @@ function MoneyOut() {
   );
 }
 
-// ─── Lesson 94 (chapter 26, 2026-12-22): check the place before the trade ───
+// ─── Lesson 97 (chapter 26, 2026-12-22): check the place before the trade ───
 // Drawn, all made up. `loginLocked` has no text; `placeChecklist` three checks that cost nothing; `lockCodes` a password and a code
 // opening a lock, recovery codes kept on paper; `microTest` a coin, a fee slip and a stop line; `testFeeBars` the sums of card 8
 // (10.00 at 0.1% each way: 0.01, 0.01, 0.02, 0.2%), words only, no bars, so nothing to be out of scale; `wayIn` four second ways in;
@@ -20342,7 +19525,7 @@ function NeverGoLive() {
   );
 }
 
-// ─── Lesson 95 (chapter 27, 2026-12-23): one page, eight lines ───
+// ─── Lesson 98 (chapter 27, 2026-12-23): one page, eight lines ───
 // Drawn, all made up, amber and white only (nothing here is a gain or a loss, so no green or red). `scatteredNotes` eight loose notes,
 // one holding only a question mark; `planPage` a card of eight numbered lines with two-word labels; `zoePage` the same card with Zoe's
 // words (card 4, short forms of its text); `readInOut` lines 3 to 5 as three boxes; `clueList` two or three clues written, not a
@@ -20546,7 +19729,7 @@ function ClueList() {
   );
 }
 
-// ─── Lesson 96 (chapter 27, 2026-12-23): rules for a bad day ───
+// ─── Lesson 99 (chapter 27, 2026-12-23): rules for a bad day ───
 // Drawn, made up, amber and white only (nothing here is a gain or a loss, so no green or red): `fourHardDays` is four tiles, one icon
 // and a two-line caption each. No number is a price, and no id is used, so no useId.
 
@@ -20595,7 +19778,7 @@ function FourHardDays() {
   );
 }
 
-// ─── Lesson 97 (chapter 27, 2026-12-23): your first batch of trades ───
+// ─── Lesson 100 (chapter 27, 2026-12-23): your first batch of trades ───
 // Drawn, all made up except `fourRuns` (our counts of one rule on Bybit spot daily candles, three coins). Wins and targets hit first
 // stand above a line in green, stops and losses below it in red (up is gain, down is loss); nothing else is green or red. No id is
 // used, so no useId. `runStrip` 25 trades with five stops in a row outlined; `runSheet` 25 rows of five empty boxes; `fourRuns` four
@@ -20809,7 +19992,6 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   twoStudies: TwoStudies,
   spreadCoins: SpreadCoins,
   twoFees: TwoFees,
-  liquidityParts: LiquidityParts,
   practiceFill: PracticeFill,
   partFill: PartFill,
   makerTaker: MakerTaker,
@@ -20825,7 +20007,6 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   alwaysOpen: AlwaysOpen,
   hashChain: HashChain,
   sealBroken: SealBroken,
-  twoRoads: TwoRoads,
   coinRoad: CoinRoad,
   tollBooth: TollBooth,
   tickerBadges: TickerBadges,
@@ -20835,7 +20016,6 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   ballotBox: BallotBox,
   calmStormy: CalmStormy,
   stopCoin: StopCoin,
-  wobbleSteady: WobbleSteady,
   steadyPeg: SteadyPeg,
   cloakroom: Cloakroom,
   vaultDollar: VaultDollar,
@@ -20846,7 +20026,6 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   parkProfit: ParkProfit,
   pegDip: PegDip,
   tooSweet: TooSweet,
-  mailboxWall: MailboxWall,
   keyRing: KeyRing,
   slotAndKey: SlotAndKey,
   walletJobs: WalletJobs,
@@ -20863,10 +20042,8 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   purseSafe: PurseSafe,
   sendFee: SendFee,
   busBlock: BusBlock,
-  waitingLine: WaitingLine,
   feeBids: FeeBids,
   feeSpike: FeeSpike,
-  chainsCompare: ChainsCompare,
   simpleComplex: SimpleComplex,
   feeCheck: FeeCheck,
   cexMiddle: CexMiddle,
@@ -20888,8 +20065,10 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   peekCoins: PeekCoins,
   peekStable: PeekStable,
   peekWallets: PeekWallets,
+  peekHotCold: PeekHotCold,
   peekFees: PeekFees,
   peekDapps: PeekDapps,
+  peekDappSafety: PeekDappSafety,
   buyRoute: BuyRoute,
   idCheck: IdCheck,
   payIn: PayIn,
@@ -20908,9 +20087,7 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   bidAsk: BidAsk,
   spreadGap: SpreadGap,
   matchMeet: MatchMeet,
-  lastDeal: LastDeal,
   bookWalk: BookWalk,
-  twoBooks: TwoBooks,
   peekBook: PeekBook,
   marketNow: MarketNow,
   limitLine: LimitLine,
@@ -20918,24 +20095,15 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   roundTrip: RoundTrip,
   chartOrders: ChartOrders,
   peekOrders: PeekOrders,
-  twoJarsAgain: TwoJarsAgain,
   quoteVsGot: QuoteVsGot,
   twoCauses: TwoCauses,
   bookLink: BookLink,
-  quoteThenSwap: QuoteThenSwap,
   toleranceBar: ToleranceBar,
-  jarsMoved: JarsMoved,
   peekSlippage: PeekSlippage,
   hypeSurge: HypeSurge,
   crowdLast: CrowdLast,
   pumpPlot: PumpPlot,
   fallClimb: FallClimb,
-  checkTile1: CheckTile1,
-  checkTile2: CheckTile2,
-  checkTile3: CheckTile3,
-  checkTile5: CheckTile5,
-  checkTile6: CheckTile6,
-  holdersBar: HoldersBar,
   peekHype: PeekHype,
   watchlist: Watchlist,
   feesStack: FeesStack,
@@ -20943,7 +20111,6 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   planCardThree: PlanCardThree,
   peekFocus: PeekFocus,
   sameDrop: SameDrop,
-  badRun: BadRun,
   exitLine: ExitLine,
   peekSize: PeekSize,
   twoCharts: TwoCharts,
@@ -20956,19 +20123,19 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   twoRanges: TwoRanges,
   peekQuiet: PeekQuiet,
   marginBar: MarginBar,
-  forcedSell: ForcedSell,
+  closeLine: CloseLine,
+  checksFirst: ChecksFirst,
+  checksLast: ChecksLast,
+  twoMargins: TwoMargins,
   cascadeLoop: CascadeLoop,
   twoLeverageSizes: TwoLeverageSizes,
   peekChain: PeekChain,
   stopNight: StopNight,
   stopTrigger: StopTrigger,
-  stopToMarket: StopToMarket,
   stopLossLine: StopLossLine,
   stopWhere: StopWhere,
   limitVsStop: LimitVsStop,
   stopGap: StopGap,
-  gapCandle: GapCandle,
-  stopLimitFork: StopLimitFork,
   peekStops: PeekStops,
   planThree: PlanThree,
   takeProfitLine: TakeProfitLine,
@@ -21009,11 +20176,9 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   peekTradePlan: PeekTradePlan,
   chartRecord: ChartRecord,
   peekChartIdeas: PeekChartIdeas,
-  footprints: Footprints,
   knownNews: KnownNews,
   crowdSame: CrowdSame,
   chartStudy: ChartStudy,
-  planFour: PlanFour,
   chartCannot: ChartCannot,
   peekReadCandle: PeekReadCandle,
   twoCandles: TwoCandles,
@@ -21024,7 +20189,6 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   peekSwingPoints: PeekSwingPoints,
   zigzag: Zigzag,
   swingLate: SwingLate,
-  stairs: Stairs,
   peekReadChart: PeekReadChart,
   trendRamp: TrendRamp,
   stopFromLow: StopFromLow,
@@ -21280,6 +20444,7 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   halfJournal: HalfJournal,
   markedChart: MarkedChart,
   peekYourNumbers: PeekYourNumbers,
+  peekBreakEven: PeekBreakEven,
   threeInFour: ThreeInFour,
   twentyTrades: TwentyTrades,
   winRateTrap: WinRateTrap,
@@ -21300,9 +20465,7 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   twoTrades: TwoTrades,
   tradeLog: TradeLog,
   levelGap: LevelGap,
-  btTally: BtTally,
   coinTally: CoinTally,
-  windowRange: WindowRange,
   logCurve: LogCurve,
   peekHoldUp: PeekHoldUp,
   bestOfMany: BestOfMany,
@@ -21330,14 +20493,14 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   peekPracticeLive: PeekPracticeLive,
   twoRooms: TwoRooms,
   btcFallBars: BtcFallBars,
-  // Lesson 92 (2026-12-22)
+  // Lesson 95 (2026-12-22)
   peekReadyCheck: PeekReadyCheck,
   monthBars: MonthBars,
   sampleDots: SampleDots,
   winLossBlocks: WinLossBlocks,
   twoStretchBars: TwoStretchBars,
   halfFallBars: HalfFallBars,
-  // Lesson 93 (2026-12-22)
+  // Lesson 96 (2026-12-22)
   peekMoneyRules: PeekMoneyRules,
   twoSizes: TwoSizes,
   riskEnvelope: RiskEnvelope,
@@ -21345,7 +20508,7 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   reviewCalendar: ReviewCalendar,
   sizeSteps: SizeSteps,
   moneyOut: MoneyOut,
-  // Lesson 94 (2026-12-22)
+  // Lesson 97 (2026-12-22)
   peekPlatformCheck: PeekPlatformCheck,
   loginLocked: LoginLocked,
   placeChecklist: PlaceChecklist,
@@ -21355,17 +20518,17 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   wayIn: WayIn,
   recordsSheet: RecordsSheet,
   neverGoLive: NeverGoLive,
-  // Lesson 95 (2026-12-23)
+  // Lesson 98 (2026-12-23)
   peekPlanPage: PeekPlanPage,
   scatteredNotes: ScatteredNotes,
   planPage: PlanPage,
   zoePage: ZoePage,
   readInOut: ReadInOut,
   clueList: ClueList,
-  // Lesson 96 (2026-12-23)
+  // Lesson 99 (2026-12-23)
   peekBadDay: PeekBadDay,
   fourHardDays: FourHardDays,
-  // Lesson 97 (2026-12-23)
+  // Lesson 100 (2026-12-23)
   peekFirstRun: PeekFirstRun,
   runStrip: RunStrip,
   runSheet: RunSheet,

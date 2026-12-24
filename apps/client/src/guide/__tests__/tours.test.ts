@@ -122,7 +122,7 @@ describe('tours', () => {
     // Spot's fee is taken in the coin bought: 0.1% of $100 is about 10 cents
     expect(steps[2].text).toMatch(/taken in the coin: 0\.1%.*about 10 cents/);
     // The contrast: a network fee moves crypto on a blockchain, which a practice order never does
-    expect(steps[3].text).toMatch(/network fee, from Lesson 8.*moved nothing on a blockchain/);
+    expect(steps[3].text).toMatch(/network fee, from Lesson 9.*moved nothing on a blockchain/);
     // Fact check 2026-11-28: a taker took a waiting offer; the exchange sets its own withdrawal fee
     expect(steps[2].text).toMatch(/Taker means your order took an offer already waiting/);
     const quiz = steps[4].quiz!;
@@ -425,7 +425,7 @@ describe('tours', () => {
     // Fact check 2026-11-17: the fee in the coin and in Avg cost; PnL before the selling fee
     const buy = getTour('review-buy').steps.map((st) => st.text);
     expect(buy[1]).toBe(
-      'This row is your Bitcoin. You paid $100; you hold a hair less (about $99.90 of Bitcoin) because Spot’s 0.1% fee is taken in the coin. Avg cost is what you paid per coin, fee included, so a hair above the price you bought at.'
+      'This row is your Bitcoin. You paid $100; you hold a little less (about $99.90 of Bitcoin) because Spot’s 0.1% fee is taken in the coin. Avg cost is what you paid per coin, fee included, so a little above the price you bought at.'
     );
     expect(buy[2]).toMatch(
       /^Unrealized PnL is what you’d gain or lose if you sold right now, before the selling fee\. It changes/

@@ -56,7 +56,12 @@ describe('profile and leagues (Postgres)', () => {
       data: { userId: a, itemId: 'primer', status: 'completed' },
     });
     await db.learningProgress.create({
-      data: { userId: a, itemId: 'lesson-01', status: 'completed', step: 101 },
+      data: {
+        userId: a,
+        itemId: 'lesson-01',
+        status: 'completed',
+        step: LESSON_FIRST_STEP['lesson-01'],
+      },
     });
     expect(await payReview(prisma, a, WEEK_1)).toBe(10);
 
@@ -76,7 +81,12 @@ describe('profile and leagues (Postgres)', () => {
   it('pays a review once when two requests arrive together', async () => {
     const userId = await verified();
     await db.learningProgress.create({
-      data: { userId, itemId: 'lesson-01', status: 'completed', step: 101 },
+      data: {
+        userId,
+        itemId: 'lesson-01',
+        status: 'completed',
+        step: LESSON_FIRST_STEP['lesson-01'],
+      },
     });
     await rollOverWeek(prisma, weekStartOf(WEEK_1));
     await ensureMember(prisma, userId, WEEK_1);

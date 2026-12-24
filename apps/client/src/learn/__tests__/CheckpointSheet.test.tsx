@@ -226,7 +226,7 @@ describe('chapter 2’s checkpoint (owner 2026-11-28)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, from the chapter’s five lessons, in version 1', () => {
+  it('should ask ten questions, pass at eight, from the chapter’s seven lessons, in version 1', () => {
     expect(two.title).toBe('Checkpoint: wallets, fees and the networks');
     expect([two.questions.length, two.pass, two.version]).toEqual([10, 8, 1]);
     const taught = two.questions.map((q) => q.taughtIn.id);
@@ -235,9 +235,10 @@ describe('chapter 2’s checkpoint (owner 2026-11-28)', () => {
       count('lesson-coins'),
       count('lesson-stablecoins'),
       count('lesson-wallets'),
+      count('lesson-hot-cold'),
       count('lesson-fees'),
-      count('lesson-dapps'),
-    ]).toEqual([3, 2, 2, 1, 2]);
+      count('lesson-dapp-safety'),
+    ]).toEqual([3, 2, 1, 1, 1, 2]);
   });
 
   it('should give each question three different options, a why, and no one position for the answer', () => {
@@ -275,8 +276,8 @@ describe('chapter 2’s checkpoint (owner 2026-11-28)', () => {
     answerTwo(3);
     expect(screen.getByText('Not yet')).toBeTruthy();
     expect(usePathStore.getState().checkpoints).toEqual({});
-    // The three missed: Lesson 5 (coins), Lesson 7 (wallets) and Lesson 6 (stablecoins)
-    for (const id of ['lesson-coins', 'lesson-wallets', 'lesson-stablecoins'])
+    // The three missed: Lesson 5 (coins), Lesson 8 (who holds the key) and Lesson 6 (stablecoins)
+    for (const id of ['lesson-coins', 'lesson-hot-cold', 'lesson-stablecoins'])
       expect(document.querySelector(guideSelector('checkpoint.review', id)), id).not.toBeNull();
   });
 });
@@ -299,7 +300,7 @@ describe('chapter 3’s checkpoint (owner 2026-12-19)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, two from each of Lessons 10 to 14, in version 1', () => {
+  it('should ask ten questions, pass at eight, two from each of Lessons 12 to 16, in version 1', () => {
     expect(three.title).toBe('Checkpoint: pairs, orders and prices');
     expect([three.questions.length, three.pass, three.version]).toEqual([10, 8, 1]);
     const taught = three.questions.map((q) => q.taughtIn.id);
@@ -369,7 +370,7 @@ describe('chapter 4’s checkpoint (owner 2026-12-19)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 15 to 18', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 17 to 20', () => {
     expect(four.title).toBe('Checkpoint: beginner traps');
     expect([four.questions.length, four.pass, four.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => four.questions.filter((q) => q.taughtIn.id === id).length;
@@ -432,7 +433,7 @@ describe('chapter 5’s checkpoint (owner 2026-12-19)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 19 and 20', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 21 and 22', () => {
     expect(five.title).toBe('Checkpoint: quiet hours and chain reactions');
     expect([five.questions.length, five.pass, five.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => five.questions.filter((q) => q.taughtIn.id === id).length;
@@ -493,7 +494,7 @@ describe('chapter 6’s checkpoint (owner 2026-12-19)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 21 and 22', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 23 and 24', () => {
     expect(six.title).toBe('Checkpoint: orders and plans');
     expect([six.questions.length, six.pass, six.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => six.questions.filter((q) => q.taughtIn.id === id).length;
@@ -554,7 +555,7 @@ describe('chapter 7’s checkpoint (owner 2026-12-19)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 23 to 25', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 25 to 27', () => {
     expect(seven.title).toBe('Checkpoint: risk and your account');
     expect([seven.questions.length, seven.pass, seven.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => seven.questions.filter((q) => q.taughtIn.id === id).length;
@@ -616,7 +617,7 @@ describe('chapter 8’s checkpoint (owner 2026-12-19)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 26 to 28', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 28 to 30', () => {
     expect(eight.title).toBe('Checkpoint: trading styles and planning');
     expect([eight.questions.length, eight.pass, eight.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => eight.questions.filter((q) => q.taughtIn.id === id).length;
@@ -678,7 +679,7 @@ describe('chapter 9’s checkpoint (owner 2026-12-21)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 29 to 32', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 31 to 34', () => {
     expect(nine.title).toBe('Checkpoint: reading the chart');
     expect([nine.questions.length, nine.pass, nine.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => nine.questions.filter((q) => q.taughtIn.id === id).length;
@@ -741,7 +742,7 @@ describe('chapter 10’s checkpoint (owner 2026-12-21)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 33 to 36', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 35 to 38', () => {
     expect(ten.title).toBe('Checkpoint: candle patterns');
     expect([ten.questions.length, ten.pass, ten.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => ten.questions.filter((q) => q.taughtIn.id === id).length;
@@ -804,7 +805,7 @@ describe('chapter 11’s checkpoint (owner 2026-12-21)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 37 to 40', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 39 to 42', () => {
     expect(eleven.title).toBe('Checkpoint: floors and ceilings');
     expect([eleven.questions.length, eleven.pass, eleven.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => eleven.questions.filter((q) => q.taughtIn.id === id).length;
@@ -868,7 +869,7 @@ describe('chapter 12’s checkpoint (owner 2026-12-21)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 41 to 44', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 43 to 46', () => {
     expect(twelve.title).toBe('Checkpoint: dips, bounces and cycles');
     expect([twelve.questions.length, twelve.pass, twelve.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => twelve.questions.filter((q) => q.taughtIn.id === id).length;
@@ -932,7 +933,7 @@ describe('chapter 13’s checkpoint (owner 2026-12-21)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 45 to 48', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 47 to 50', () => {
     expect(thirteen.title).toBe('Checkpoint: chart patterns');
     expect([thirteen.questions.length, thirteen.pass, thirteen.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => thirteen.questions.filter((q) => q.taughtIn.id === id).length;
@@ -996,7 +997,7 @@ describe('chapter 14’s checkpoint (owner 2026-12-22)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 49 to 51', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 51 to 53', () => {
     expect(fourteen.title).toBe('Checkpoint: indicators in plain words');
     expect([fourteen.questions.length, fourteen.pass, fourteen.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => fourteen.questions.filter((q) => q.taughtIn.id === id).length;
@@ -1059,7 +1060,7 @@ describe('chapter 15’s checkpoint (owner 2026-12-22)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 52 to 54', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 54 to 56', () => {
     expect(fifteen.title).toBe('Checkpoint: Fibonacci levels');
     expect([fifteen.questions.length, fifteen.pass, fifteen.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => fifteen.questions.filter((q) => q.taughtIn.id === id).length;
@@ -1122,7 +1123,7 @@ describe('chapter 16’s checkpoint (owner 2026-12-22)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 55 to 57', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 57 to 59', () => {
     expect(sixteen.title).toBe('Checkpoint: how fast is price moving?');
     expect([sixteen.questions.length, sixteen.pass, sixteen.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => sixteen.questions.filter((q) => q.taughtIn.id === id).length;
@@ -1210,7 +1211,7 @@ describe('chapter 17’s checkpoint (owner 2026-12-22)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 58 to 60', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 60 to 62', () => {
     expect(seventeen.title).toBe('Checkpoint: how wide are the swings?');
     expect([seventeen.questions.length, seventeen.pass, seventeen.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => seventeen.questions.filter((q) => q.taughtIn.id === id).length;
@@ -1302,7 +1303,7 @@ describe('chapter 18’s checkpoint (owner 2026-12-22)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 61 to 64', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 63 to 66', () => {
     expect(eighteen.title).toBe('Checkpoint: choosing your entry');
     expect([eighteen.questions.length, eighteen.pass, eighteen.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => eighteen.questions.filter((q) => q.taughtIn.id === id).length;
@@ -1390,7 +1391,7 @@ describe('chapter 19’s checkpoint (owner 2026-12-22)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 65 to 67', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 67 to 69', () => {
     expect(nineteen.title).toBe('Checkpoint: choosing your exit');
     expect([nineteen.questions.length, nineteen.pass, nineteen.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => nineteen.questions.filter((q) => q.taughtIn.id === id).length;
@@ -1430,7 +1431,7 @@ describe('chapter 19’s checkpoint (owner 2026-12-22)', () => {
     expect(text('lesson-stop-room')).toMatch(/74%, 61%, 44%, 26%|two ranges under 26 times in 100/);
     expect(text('lesson-exit-plan')).toMatch(/\+1\.7%.*33\.5%/);
     expect(text('lesson-trailing-stop')).toMatch(/54% to 97%.*\+0\.4% and \+1\.1%/);
-    expect(text('lesson-trailing-stop')).toMatch(/the fees are still lost \(Lesson 26\)/);
+    expect(text('lesson-trailing-stop')).toMatch(/the fees are still lost \(Lesson 28\)/);
     expect(text('lesson-trailing-stop')).toMatch(
       /place new exits with TP\/SL \(take profit and stop loss\) in your Assets list/
     );
@@ -1473,7 +1474,7 @@ describe('chapter 20’s checkpoint (owner 2026-12-22)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 68 to 71', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 70 to 73', () => {
     expect(twenty.title).toBe('Checkpoint: when clues agree');
     expect([twenty.questions.length, twenty.pass, twenty.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => twenty.questions.filter((q) => q.taughtIn.id === id).length;
@@ -1564,7 +1565,7 @@ describe('chapter 21’s checkpoint (owner 2026-12-22)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 72 to 75', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 74 to 77', () => {
     expect(twentyOne.title).toBe('Checkpoint: what sits behind the price');
     expect([twentyOne.questions.length, twentyOne.pass, twentyOne.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => twentyOne.questions.filter((q) => q.taughtIn.id === id).length;
@@ -1654,7 +1655,7 @@ describe('chapter 22’s checkpoint (owner 2026-12-22)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 76 to 78', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 78 to 80', () => {
     expect(twentyTwo.title).toBe('Checkpoint: what the chain shows');
     expect([twentyTwo.questions.length, twentyTwo.pass, twentyTwo.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => twentyTwo.questions.filter((q) => q.taughtIn.id === id).length;
@@ -1703,7 +1704,7 @@ describe('chapter 22’s checkpoint (owner 2026-12-22)', () => {
     expect(right(9)).toBe('Falls from 10,000 to 6,000');
     const text = (id: string) =>
       JSON.stringify(LESSONS.find((l) => l.id === id)).replace(/\\u2019|\u2019/g, '’');
-    expect(text('lesson-public-ledger')).toMatch(/the fee \(Lesson 8\)/);
+    expect(text('lesson-public-ledger')).toMatch(/the fee \(Lesson 9\)/);
     expect(text('lesson-public-ledger')).toMatch(/does not show who owns them/);
     expect(text('lesson-holder-costs')).toMatch(/market cap divided by realized cap/);
     expect(text('lesson-holder-costs')).toMatch(/price the last time it was sent on the chain/);
@@ -1756,7 +1757,7 @@ describe('chapter 23’s checkpoint (owner 2026-12-22)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 79 to 82', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 81 to 85', () => {
     expect(twentyThree.title).toBe('Checkpoint: learn from your own trades');
     expect([twentyThree.questions.length, twentyThree.pass, twentyThree.version]).toEqual([
       10, 8, 1,
@@ -1766,8 +1767,9 @@ describe('chapter 23’s checkpoint (owner 2026-12-22)', () => {
       taught('lesson-why-journal'),
       taught('lesson-what-to-write'),
       taught('lesson-your-numbers'),
+      taught('lesson-break-even'),
       taught('lesson-pattern-or-luck'),
-    ]).toEqual([2, 3, 3, 2]);
+    ]).toEqual([2, 3, 2, 1, 2]);
   });
 
   it('should give each question four different options, a why of at most 80 words, and the right answer in at least three places', () => {
@@ -1827,7 +1829,7 @@ describe('chapter 23’s checkpoint (owner 2026-12-22)', () => {
     expect(text('lesson-your-numbers')).toMatch(
       /divided by the loss you planned|units of the loss you planned/
     );
-    expect(text('lesson-your-numbers')).toMatch(/share of wins times the average win/);
+    expect(text('lesson-break-even')).toMatch(/share of wins times the average win/);
     expect(text('lesson-pattern-or-luck')).toMatch(
       /With 400 trades, at least 95 would win 180 to 220/
     );
@@ -1873,7 +1875,7 @@ describe('chapter 24’s checkpoint (owner 2026-12-22)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 83 to 86', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 86 to 89', () => {
     expect(twentyFour.title).toBe('Checkpoint: your rules, tested');
     expect([twentyFour.questions.length, twentyFour.pass, twentyFour.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => twentyFour.questions.filter((q) => q.taughtIn.id === id).length;
@@ -1929,7 +1931,7 @@ describe('chapter 24’s checkpoint (owner 2026-12-22)', () => {
     );
     expect(text('lesson-rule-sheet')).toMatch(/the 20-day high/);
     expect(text('lesson-backtest')).toMatch(/look-ahead/);
-    expect(text('lesson-backtest')).toMatch(/Lessons 32 and 39/);
+    expect(text('lesson-backtest')).toMatch(/Lessons 34 and 41/);
     expect(text('lesson-hold-up')).toMatch(/504 settings/);
     expect(text('lesson-hold-up')).toMatch(/\+0\.25R/);
     expect(text('lesson-hold-up')).toMatch(/Change one setting at a time/);
@@ -1975,7 +1977,7 @@ describe('chapter 25’s checkpoint (owner 2026-12-22)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 87 to 90', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 90 to 93', () => {
     expect(twentyFive.title).toBe('Checkpoint: your feelings and your trades');
     expect([twentyFive.questions.length, twentyFive.pass, twentyFive.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => twentyFive.questions.filter((q) => q.taughtIn.id === id).length;
@@ -2033,7 +2035,7 @@ describe('chapter 25’s checkpoint (owner 2026-12-22)', () => {
     expect(text('lesson-stories-we-tell')).toMatch(/would I buy it now, at this price, by my plan/);
     expect(text('lesson-stories-we-tell')).toMatch(/Brown and others, 1992/);
     expect(text('lesson-steady-hands')).toMatch(/2% a day as an example/);
-    expect(text('lesson-steady-hands')).toMatch(/Lesson 81/);
+    expect(text('lesson-steady-hands')).toMatch(/Lesson 84/);
     // Made up people, from the built cast only
     expect(JSON.stringify(q)).not.toMatch(/Ivo|Kai|Tomas|Eva|Leo/);
     for (const k of q) expect(LESSONS.some((l) => l.id === k.taughtIn.id)).toBe(true);
@@ -2075,7 +2077,7 @@ describe('chapter 26’s checkpoint (owner 2026-12-22)', () => {
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 91 to 94', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 94 to 97', () => {
     expect(twentySix.title).toBe('Checkpoint: before real money');
     expect([twentySix.questions.length, twentySix.pass, twentySix.version]).toEqual([10, 8, 1]);
     const taught = (id: string) => twentySix.questions.filter((q) => q.taughtIn.id === id).length;
@@ -2126,7 +2128,7 @@ describe('chapter 26’s checkpoint (owner 2026-12-22)', () => {
     const text = (id: string) =>
       JSON.stringify(LESSONS.find((l) => l.id === id)).replace(/\\u2019|\u2019/g, '’');
     expect(text('lesson-practice-vs-real')).toMatch(
-      /A waiting order fills all at once, as if nobody were ahead of you \(Lesson 13\)/
+      /A waiting order fills all at once, as if nobody were ahead of you \(Lesson 15\)/
     );
     expect(text('lesson-practice-vs-real')).toMatch(/as if nobody were ahead of you/);
     expect(text('lesson-ready-check')).toMatch(/What counts is what the weeks held/);
@@ -2173,7 +2175,7 @@ describe('chapter 27’s checkpoint, the final challenge (owner 2026-12-23)', ()
     });
   };
 
-  it('should ask ten questions, pass at eight, in version 1, from Lessons 95 to 97', () => {
+  it('should ask ten questions, pass at eight, in version 1, from Lessons 98 to 100', () => {
     expect(twentySeven.title).toBe('Final challenge: your plan');
     expect([twentySeven.questions.length, twentySeven.pass, twentySeven.version]).toEqual([
       10, 8, 1,
@@ -2237,21 +2239,21 @@ describe('chapter 27’s checkpoint, the final challenge (owner 2026-12-23)', ()
       JSON.stringify(LESSONS.find((l) => l.id === id)).replace(/\\u2019|\u2019/g, '’');
     expect(text('lesson-plan-page')).toMatch(/Risk 1% a trade, 5% in all, day limit 2%/);
     expect(text('lesson-plan-page')).toMatch(
-      /The journal keeps only the newest 200 lines \(Lesson 79\)/
+      /The journal keeps only the newest 200 lines \(Lesson 81\)/
     );
-    expect(text('lesson-plan-page')).toMatch(/A note holds 500 characters \(Lesson 83\)/);
+    expect(text('lesson-plan-page')).toMatch(/A note holds 500 characters \(Lesson 86\)/);
     expect(text('lesson-bad-day')).toMatch(
       /Walking your page through a hard day on a calm evening/
     );
     expect(text('lesson-bad-day')).toMatch(/one line at a time, at a review/);
-    expect(text('lesson-first-run')).toMatch(/five boxes of Lesson 80’s plan check/);
+    expect(text('lesson-first-run')).toMatch(/five boxes of Lesson 82’s plan check/);
     expect(text('lesson-first-run')).toMatch(/A profit never ticks a box/);
     expect(text('lesson-first-run')).toMatch(
       /About 3 in 10 batches of 25 have five losses in a row/
     );
     expect(text('lesson-first-run')).toMatch(/about 31 of 100 batches of 25 at a 50% win rate/);
     expect(text('lesson-first-run')).toMatch(
-      /paper results do not carry over one to one \(Lesson 81\)/
+      /paper results do not carry over one to one \(Lesson 84\)/
     );
     // The built cast only, and no push toward a real step
     expect(JSON.stringify(q)).not.toMatch(/Ivo|Kai|Tomas|Eva|Leo|guaranteed|broker/);

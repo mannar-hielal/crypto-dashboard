@@ -3,7 +3,7 @@
  * fixed shuffle. Drag a step into a slot, or tap a step then tap a slot (keyboard: Tab to a step,
  * Enter to pick it, Tab to a slot, Enter to place it). Tapping a filled slot sends its step back.
  * "Check" grades once every slot is filled: each slot gets ✓ or ✕, then "Right." / "Not quite." and
- * the Why; after a "Not quite.", "Try again" empties the slots for another go (owner 2026-11-17).
+ * the Why; after a "Not quite.", "Try again" keeps the right steps and empties the other slots (owner 2026-11-17, 2026-12-24).
  * Coming back to a rightly answered question shows the right order.
  */
 
@@ -109,9 +109,18 @@ export function OrderQuiz({
       </ol>
       {!answered && (
         <div className={styles.pool}>
-          {pool
-            .filter((step) => !placed.has(step))
-            .map((step) => (
+          {pool.map((step) =>
+            placed.has(step) ? (
+              // A placed step keeps its room, so the others don't move under a finger
+              <span
+                key={steps[step]}
+                className={styles.card}
+                style={{ visibility: 'hidden' }}
+                aria-hidden="true"
+              >
+                {steps[step]}
+              </span>
+            ) : (
               <button
                 key={steps[step]}
                 type="button"
@@ -124,7 +133,8 @@ export function OrderQuiz({
               >
                 {steps[step]}
               </button>
-            ))}
+            )
+          )}
         </div>
       )}
       <BoardFooter
@@ -137,7 +147,7 @@ export function OrderQuiz({
         onRetry={
           onRetry &&
           (() => {
-            setSlots(steps.map(() => null));
+            setSlots((cur) => cur.map((x, i) => (x === i ? x : null)));
             setPicked(null);
             onRetry();
           })

@@ -202,6 +202,11 @@ export function SiteNav() {
               {l.label}
             </Link>
           ))}
+          {visitor && (
+            <Link to="/login" className={styles.row} onClick={closeMenu} {...guide('nav.login')}>
+              Log in
+            </Link>
+          )}
         </nav>
       )}
     </div>

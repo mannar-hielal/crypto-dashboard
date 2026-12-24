@@ -100,6 +100,21 @@ describe('GuideOverlay', () => {
     expect(scroll).toHaveBeenCalledWith({ block: 'nearest', inline: 'nearest' });
   });
 
+  it('should scroll to a control that replaces the one it first found', async () => {
+    const first = addControl('symbolbar.price');
+    useTourStore.getState().start('primer');
+    render(<GuideOverlay />);
+    await frame();
+    first.remove();
+    const next = addControl('symbolbar.price');
+    const scroll = vi.fn();
+    next.scrollIntoView = scroll;
+    next.getBoundingClientRect = () => new DOMRect(10, -100, 40, 20);
+    await frame();
+    await frame();
+    expect(scroll).toHaveBeenCalledWith({ block: 'nearest', inline: 'nearest' });
+  });
+
   it('should render nothing while no tour runs', () => {
     render(<GuideOverlay />);
     expect(document.querySelector('[data-guide="tour.bubble"]')).toBeNull();

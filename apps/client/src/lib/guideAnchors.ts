@@ -70,6 +70,7 @@ export const GUIDE_ANCHORS = [
   'nav.about',
   'nav.support',
   'nav.menu',
+  'nav.login',
   'nav.menu.sheet',
   // The Blog (owner 2026-11-18): the card list, a card (key: the article), the back link, a "More
   // articles" card, and the About / Support placeholder (key: which)

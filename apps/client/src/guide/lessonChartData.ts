@@ -67,7 +67,7 @@ export function pricePrecision(top: number): number {
   return Math.min(8, Math.ceil(-Math.log10(top)) + 3);
 }
 
-/** The most moving-average lines one scene draws (Lesson 49 draws two, Lesson 50's first scene three) */
+/** The most moving-average lines one scene draws (Lesson 51 draws two, Lesson 52's first scene three) */
 export const MAX_SCENE_LINES = 3;
 
 /** One moving-average line, ready to draw: a point for each shown candle that has a full window */
@@ -78,7 +78,7 @@ export interface SceneLine {
 
 /**
  * The scene's moving-average lines from candles that begin `length - 1` days before its first bar
- * (Lesson 49): each is the app's own `simpleMovingAverage` of the closes, with only the last
+ * (Lesson 51): each is the app's own `simpleMovingAverage` of the closes, with only the last
  * `scene.bars` days kept. A day with fewer than `length` candles behind it has no point, as in the
  * Indicators menu.
  */
@@ -109,7 +109,7 @@ export function sceneLineCandles(scene: ChartScene): number {
   return Math.min(1000, scene.bars + longest - 1);
 }
 
-// ─── Lines under the candles (Lesson 55, 2026-12-22) ─────────────────────────────
+// ─── Lines under the candles (Lesson 57, 2026-12-22) ─────────────────────────────
 
 /** The most panes one scene draws under its candles */
 export const MAX_SCENE_PANES = 2;
@@ -118,7 +118,7 @@ export const MAX_SCENE_PANES = 2;
 export const MOMENTUM_LENGTH = 10;
 export const RSI_LENGTH = 14;
 
-/** The Indicators menu's MACD defaults: Fast, Slow and Signal length (Lesson 56) */
+/** The Indicators menu's MACD defaults: Fast, Slow and Signal length (Lesson 58) */
 export const MACD_INPUTS = {
   fast: 12,
   slow: 26,
@@ -159,7 +159,7 @@ export function calcRsi(closes: number[], length = RSI_LENGTH): (number | undefi
   return out;
 }
 
-/** Wilder's ATR period (Lesson 60) */
+/** Wilder's ATR period (Lesson 62) */
 export const ATR_LENGTH = 14;
 
 /**
@@ -197,10 +197,10 @@ export interface ScenePane {
   /** The pane's legend title */
   label: string;
   points: { time: number; value: number }[];
-  /** MACD only (Lesson 56): the signal line, and the gap bars each with the app's own colour */
+  /** MACD only (Lesson 58): the signal line, and the gap bars each with the app's own colour */
   signal?: { time: number; value: number }[];
   histogram?: { time: number; value: number; color: string }[];
-  /** ATR only (Lesson 60): decimals on the pane's scale, whole coins for a price in the hundreds or more */
+  /** ATR only (Lesson 62): decimals on the pane's scale, whole coins for a price in the hundreds or more */
   precision?: number;
 }
 
@@ -255,7 +255,7 @@ export function scenePanes(
       return lines;
     }
     if (kind === 'atr') {
-      // Wilder's ATR (14) from the highs, lows and closes (Lesson 60); a candle with no high or low counts as flat
+      // Wilder's ATR (14) from the highs, lows and closes (Lesson 62); a candle with no high or low counts as flat
       const values = calcAtr(
         candles.map((c) => ({ high: c.high ?? c.close, low: c.low ?? c.close, close: c.close }))
       );
@@ -297,7 +297,7 @@ export function scenePanes(
   });
 }
 
-// ─── Bollinger Bands over the candles (Lesson 58, 2026-12-22) ─────────────────────
+// ─── Bollinger Bands over the candles (Lesson 60, 2026-12-22) ─────────────────────
 
 /** The only band setting a lesson draws: the middle line is the 20-day SMA, the outer ones two usual gaps either side */
 export const BAND_LENGTH = 20;

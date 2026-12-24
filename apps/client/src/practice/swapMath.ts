@@ -1,6 +1,6 @@
 /**
- * The numbers of the practice swap (chapter 2's practical stop after Lesson 9, owner 2026-11-28): all
- * made up, in memory, nothing on any chain. The pool is Lesson 9's (10 ETH and 20,000 USDC under the
+ * The numbers of the practice swap (chapter 2's practical stop after Lesson 11, owner 2026-11-28): all
+ * made up, in memory, nothing on any chain. The pool is Lesson 10's (10 ETH and 20,000 USDC under the
  * constant-product rule), the pool fee 0.3% taken from what is put in, and every wallet request costs
  * the same small pretend network fee. Pure: no React, no store.
  */

@@ -2061,12 +2061,32 @@ right answers at positions 2 0 3 1 2 0 3 1 0 2 (0 x3, 1 x2, 2 x3, 3 x2). Text fr
 - **Practice tour pending** (unchanged): `read-the-fill`, `count-your-trades`, `live-size-practice` and `first-check-practice` do not exist in `tours.ts`; the checkpoint has no practice stop.
 - **Ids:** `checkpoint-ch26` in the client's `CHECKPOINT_IDS`, the map, the landing walk, the server's `LEARN_ITEM_IDS`, `LEARN_CHECKPOINT_IDS` and `CHECKPOINT_VERSION`, and the SDK's `LEARN_ITEM_IDS` and `CHECKPOINT_VERSIONS`. No migration.
 
+### 2026-12-24 — Three long lessons split in two (100 lessons)
+
+- **Split** (owner): no card cut. Lesson 7 → "Your wallet, your keys" and `lesson-hot-cold` (Lesson 8); Lesson 9 → DApps and pools (now 10) and `lesson-dapp-safety` (11); Lesson 81 → "Your numbers: win rate and R" (now 83) and `lesson-break-even` (84). Each half has 13 to 15 screens. Later lessons moved up by one, two or three; "Lesson N" references follow. Older entries in this log keep the numbers of their day.
+- **New writing:** two Your calls (Emi's large swap, Zoe's −1.50R stop), two quizzes (the whole cost of a swap, what 40% says), new peek lines and graphics, recaps and journal prompts. No new facts.
+- **Progress:** the three old ids are reset (`stepBase` +40, migration `20261224150000_reset_split_lessons`). Checkpoint passes stay.
+- **Unlocking:** finished later stops stay done. In a chapter without a passed checkpoint, the first unfinished half is next and stops not yet done after it stay locked until both halves are done; a passed checkpoint keeps the chapter open.
+
+### 2026-12-24 — Sixteen more lessons trimmed, and the beginner-test fixes
+
+- **Trim** (owner): Lessons 1, 2, 3, 4, 8, 15, 17, 20, 21, 22, 29, 31, 45, 55, 68 and 84 are down to about 17 screens. Repeated cards are merged, a second worked example and side topics are gone (NFTs, programs that run on a chain, insurance funds, a second chart outcome), and unused pictures are deleted. Ideas a later lesson or checkpoint relies on were kept.
+- **Progress** on all sixteen is reset (`stepBase` +40, migration `20261224120000_reset_more_trimmed_lessons`); checkpoint passes stay.
+- **Beginner tests:** words, amounts and pictures that readers tripped on are fixed in Lessons 10–15, 20–22 and checkpoint 3; an emptied price field stays empty; Buy stays on screen at 1366×650; the last step of a chained tour says "Next"; the close of the last lesson says "Done"; phone visitors get "Log in" in the menu.
+- **Path guide:** shown close up, waving, pointing at the path and fixing its glasses.
+
+### 2026-12-24 — Lessons 12 and 14 trimmed to 16 screens
+
+- **Trim** (owner): cards that said the same thing twice are merged or gone (Lesson 12 from 21 screens, Lesson 14 from 20). Lesson 12 lost its ordering quiz (the walked sum shows the same thing) and the "each exchange has its own book" card; Lesson 14 lost the limit quiz (Lesson 13 checks partial fills) and "Someone swaps first" (its refused case is now in the quiz's answer). Six unused pictures were deleted.
+- **Progress** on both is reset (`stepBase` +40, migration `20261224090000_reset_trimmed_lessons`); checkpoint passes stay.
+- Fact checked by a technical-writer agent; its wording fixes are in (words used before they were taught, an unclear limit-order claim).
+
 ### 2026-12-23 — Guess first in chapter 3, a pinned Continue, and repaired pictures
 
 - **Guess first** (owner): a `guess` on a lesson card asks a two-way question before the card shows. It is not scored and adds no screen, so step ids and saved progress don't move. Lessons 10–14 have 14 of them, built from each card's own text, and no run of three reading cards is left there (a lesson rules test holds it). Nine text-only cards of those lessons got a picture.
 - **Pinned footer:** Continue and Back stay at the bottom of the lesson sheet; longer content scrolls under a fade, and a quiz answer scrolls into view. An order, match, pick or draw card shows no greyed Continue beside its own Check.
 - **Broken pictures** (from the UX sweep, `lesson-review` check 6): overlapping and clipped labels, pale boxes under white text, three cards with a picture about something else, and draw cards that didn't mark their two dates. A phone no longer shows the steps of a "Try it" that needs a larger screen.
-- Still open from the sweep: trimming the long lessons (screens move, so progress on them resets).
+- Still open from the sweep: trimming the other long lessons (screens move, so progress on them resets).
 
 ### 2026-12-23 — Chapter 26 second fact check and review applied (notes 356 and 357; Lessons 91 to 94 and `checkpoint-ch26`)
 

@@ -138,6 +138,7 @@ export function LeaderboardPage() {
                 </h2>
                 <p className={styles.muted}>{timeLeft(board.endsAt, now)} this week</p>
                 <p className={styles.muted}>Only learning counts. Never trading or profit.</p>
+                <p className={styles.muted}>Earn XP from lessons, checkpoints and reviews.</p>
               </div>
             </div>
             {!board.visible ? (
@@ -165,6 +166,11 @@ export function LeaderboardPage() {
                   ];
                 })}
               </ol>
+            )}
+            {board.visible && (
+              <Link to="/profile" className={styles.link}>
+                Leave the leaderboard in your profile →
+              </Link>
             )}
           </>
         )}
