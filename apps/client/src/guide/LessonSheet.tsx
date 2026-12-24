@@ -621,6 +621,28 @@ export function LessonSheet() {
     return () => window.removeEventListener('keydown', onKey);
   }, [activeId, inTour, mapOpen, ready, beatsKey]);
 
+  // The fade above the pinned footer shows only while something is hidden under it: at the end of
+  // the scroll, or on a screen that fits, it would wash out the last buttons. No dependencies: a new
+  // screen brings new children to watch.
+  useEffect(() => {
+    const sheet = dialogRef.current;
+    if (!sheet) return;
+    const update = () =>
+      sheet.toggleAttribute(
+        'data-more',
+        sheet.scrollHeight - sheet.clientHeight - sheet.scrollTop > 1
+      );
+    update();
+    sheet.addEventListener('scroll', update, { passive: true });
+    // Content that grows after the render: a Why, a chart that just loaded
+    const sizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
+    for (const el of [sheet, ...sheet.children]) sizes?.observe(el);
+    return () => {
+      sheet.removeEventListener('scroll', update);
+      sizes?.disconnect();
+    };
+  });
+
   // The lesson waits, hidden, while its tour runs
   if (!lesson || inTour) return null;
 
