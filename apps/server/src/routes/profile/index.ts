@@ -63,7 +63,7 @@ const profileResponse = {
 const nullableString = { type: ['string', 'null'] };
 const exportResponse = {
   type: 'object',
-  required: ['settings', 'learningTime', 'xp', 'leagueWeeks'],
+  required: ['settings', 'learningTime', 'xp', 'leagueWeeks', 'lessonFeedback'],
   properties: {
     settings: {
       type: 'object',
@@ -108,6 +108,20 @@ const exportResponse = {
           groupNo: { type: 'integer' },
           xp: { type: 'integer' },
           xpAt: nullableString,
+        },
+      },
+    },
+    lessonFeedback: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          lessonId: { type: 'string' },
+          lessonNumber: { type: 'integer' },
+          text: { type: 'string' },
+          tags: { type: 'array', items: { type: 'string' } },
+          rating: { type: ['integer', 'null'] },
+          createdAt: { type: 'string' },
         },
       },
     },

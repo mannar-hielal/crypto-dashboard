@@ -16,6 +16,7 @@ Disallow: /dashboard
 Disallow: /path
 Disallow: /profile
 Disallow: /leaderboard
+Disallow: /admin/
 Disallow: /unverified
 Disallow: /verify-email
 Disallow: /verify-email-change

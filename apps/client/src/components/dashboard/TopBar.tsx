@@ -10,6 +10,7 @@ import {
   Settings,
   ShieldCheck,
   BarChart3,
+  MessageSquare,
   Route,
   User,
   Trophy,
@@ -319,6 +320,23 @@ export function TopBar({ marketing = false }: TopBarProps) {
                       >
                         <BarChart3 className="h-3.5 w-3.5" />
                         Metrics
+                      </motion.button>
+                    )}
+                    {isAdminEmail(user?.email) && (
+                      <motion.button
+                        onClick={() => {
+                          setMenuOpen(false);
+                          navigate('/admin/feedback');
+                        }}
+                        whileHover={{ background: bg.surface }}
+                        className="flex w-full items-center gap-2 px-3 py-2.5 text-xs transition-colors hover:text-white"
+                        style={{
+                          color: color.muted,
+                          borderBottom: `1px solid color-mix(in srgb, ${color.white} 5%, transparent)`,
+                        }}
+                      >
+                        <MessageSquare className="h-3.5 w-3.5" />
+                        Feedback
                       </motion.button>
                     )}
                     <motion.button

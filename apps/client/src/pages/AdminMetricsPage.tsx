@@ -119,7 +119,7 @@ function screenName(lesson: Lesson, sc: LessonScreen): string {
     case 'summary':
       return 'Summary';
     case 'close':
-      return 'Journal line and rating';
+      return 'Rating and feedback';
   }
 }
 

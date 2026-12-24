@@ -14,18 +14,13 @@ vi.mock('react-router', async (importOriginal) => ({
 // The history cards' mini charts: no network in tests (they fall back to the drawn picture)
 const getCandles = vi.fn();
 const getHabits = vi.fn();
-vi.mock('@crypto-dashboard/sdk', () => ({
+const sendLessonFeedback = vi.fn();
+vi.mock('@crypto-dashboard/sdk', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@crypto-dashboard/sdk')>()),
   marketApi: { getCandles: (...a: unknown[]) => getCandles(...a) },
   learnApi: { getHabits: (...a: unknown[]) => getHabits(...a) },
+  sendLessonFeedback: (...a: unknown[]) => sendLessonFeedback(...a),
 }));
-
-const addJournalNote = vi.fn();
-vi.mock('@/store/paperStore', () => {
-  const state = { addJournalNote: (text: string) => addJournalNote(text) };
-  const usePaperStore = (selector: (s: typeof state) => unknown) => selector(state);
-  usePaperStore.getState = () => state;
-  return { usePaperStore };
-});
 
 import { clearLessonChartCache } from '@/guide/lessonChartLoader';
 import { LessonSheet } from '@/guide/LessonSheet';
@@ -50,6 +45,26 @@ const renderSheet = () =>
     </MemoryRouter>
   );
 
+const comment = () =>
+  document.querySelector<HTMLTextAreaElement>('[data-guide="lesson.feedback"]')!;
+const sendBtn = () =>
+  document.querySelector<HTMLButtonElement>('[data-guide="lesson.feedback.send"]')!;
+const tag = (key: string) =>
+  document.querySelector<HTMLButtonElement>(
+    `[data-guide="lesson.feedback.tag"][data-guide-key="${key}"]`
+  )!;
+const type = (value: string) => fireEvent.change(comment(), { target: { value } });
+/** Feedback goes with the account's token, and a signed-in finish shows the streak first */
+const signIn = () => {
+  useAuthStore.setState({ accessToken: 'token' });
+  getHabits.mockResolvedValue({
+    badges: [],
+    learningDays: 1,
+    streakDays: 1,
+    thisWeek: [true, false, false, false, false, false, false],
+  });
+};
+
 /** Jump straight to a screen of a lesson (Lesson 3 by default) */
 const at = (screen: number, id: LessonId = 'lesson-02') => {
   act(() => {
@@ -62,7 +77,8 @@ describe('LessonSheet', () => {
   beforeEach(() => {
     desktop = true;
     navigate.mockReset();
-    addJournalNote.mockReset();
+    sendLessonFeedback.mockReset();
+    sendLessonFeedback.mockResolvedValue({});
     getCandles.mockReset();
     getCandles.mockRejectedValue(new Error('offline'));
     clearLessonChartCache();
@@ -158,7 +174,7 @@ describe('LessonSheet', () => {
     expect(finishBtn()).toBeTruthy();
   });
 
-  it('should still show the streak when Finish is pressed again after a journal line failed to save', async () => {
+  it('should still show the streak when Finish is pressed again after the feedback failed to send', async () => {
     useAuthStore.setState({ accessToken: 'token' });
     getHabits.mockResolvedValue({
       badges: [],
@@ -166,14 +182,12 @@ describe('LessonSheet', () => {
       streakDays: 1,
       thisWeek: [true, false, false, false, false, false, false],
     });
-    addJournalNote.mockResolvedValueOnce('Network error');
+    sendLessonFeedback.mockRejectedValueOnce(new Error('Network error'));
     at(lessonScreens(lesson).length - 1);
     renderSheet();
-    fireEvent.change(document.querySelector('[data-guide="lesson.note"]')!, {
-      target: { value: 'A line' },
-    });
+    type('A line');
     fireEvent.click(finishBtn());
-    await waitFor(() => expect(sheet()!.textContent).toContain('Could not save'));
+    await waitFor(() => expect(sheet()!.textContent).toContain('Could not send'));
     // Pressed again: the finish goes through, and its streak shows
     fireEvent.click(finishBtn());
     await waitFor(() => expect(screen.getByText('1-day streak')).toBeTruthy());
@@ -220,21 +234,21 @@ describe('LessonSheet', () => {
     expect(getHabits).not.toHaveBeenCalled();
   });
 
-  it('should take a first Esc while typing the journal line as leaving the field, the next as closing', async () => {
-    at(lessonScreens(lesson).length - 1); // the close screen, with the journal line
+  it('should take a first Esc while typing feedback as leaving the field, the next as closing', async () => {
+    signIn();
+    at(lessonScreens(lesson).length - 1); // the close screen, with the feedback box
     renderSheet();
-    const note = document.querySelector<HTMLTextAreaElement>('[data-guide="lesson.note"]')!;
-    note.focus();
-    fireEvent.change(note, { target: { value: 'Sized for the fall' } });
-    fireEvent.keyDown(note, { key: 'Escape' });
-    // Still open, the line kept, the field left
+    comment().focus();
+    type('Sized for the fall');
+    fireEvent.keyDown(comment(), { key: 'Escape' });
+    // Still open, the text kept, the field left
     expect(useLessonStore.getState().activeId).toBe('lesson-02');
-    expect(note.value).toBe('Sized for the fall');
-    expect(document.activeElement).not.toBe(note);
-    // The next Esc closes, once the line typed is saved
-    addJournalNote.mockResolvedValue(null);
+    expect(comment().value).toBe('Sized for the fall');
+    expect(document.activeElement).not.toBe(comment());
+    // The next Esc closes at once, and what was typed is discarded (owner 2026-12-24)
     fireEvent.keyDown(window, { key: 'Escape' });
     await waitFor(() => expect(useLessonStore.getState().activeId).toBeNull());
+    expect(sendLessonFeedback).not.toHaveBeenCalled();
   });
 
   it('should only close, never finish, when an earlier screen is left with ✕', async () => {
@@ -374,74 +388,106 @@ describe('LessonSheet', () => {
     expect(useLessonStore.getState().screen).toBe(15);
   });
 
-  it('should save the note to the journal on the last screen, and say so', async () => {
-    addJournalNote.mockResolvedValue(null);
+  it('should toggle the tags, and offer Send only once there is something to send', () => {
     at(16);
     renderSheet();
-    const save = screen.getByText('Save to journal') as HTMLButtonElement;
-    expect(save.disabled).toBe(true);
+    expect(sendBtn().disabled).toBe(true);
+    fireEvent.click(tag('confusing'));
+    expect(tag('confusing').getAttribute('aria-pressed')).toBe('true');
+    expect(tag('mistake').getAttribute('aria-pressed')).toBe('false');
+    expect(sendBtn().disabled).toBe(false);
+    fireEvent.click(tag('confusing'));
+    expect(tag('confusing').getAttribute('aria-pressed')).toBe('false');
+    expect(sendBtn().disabled).toBe(true);
+    type('   ');
+    expect(sendBtn().disabled).toBe(true);
+  });
 
-    fireEvent.change(document.querySelector('[data-guide="lesson.note"]')!, {
-      target: { value: '  How fees work  ' },
-    });
-    fireEvent.click(save);
+  it('should send the feedback with the tags and the rating, say so, and lock it', async () => {
+    signIn();
+    at(16);
+    renderSheet();
+    fireEvent.click(screen.getByLabelText('4 of 5'));
+    fireEvent.click(tag('too_long'));
+    fireEvent.click(tag('mistake'));
+    type('  How fees work  ');
+    fireEvent.click(sendBtn());
     await waitFor(() =>
-      expect(screen.getByRole('status').textContent).toBe('✓ Saved to your journal')
+      expect(screen.getByRole('status').textContent).toBe('✓ Thank you, feedback sent')
     );
-    expect(addJournalNote).toHaveBeenCalledWith('How fees work');
+    expect(sendLessonFeedback).toHaveBeenCalledWith(
+      {
+        lessonId: 'lesson-02',
+        lessonNumber: lesson.number,
+        text: 'How fees work',
+        tags: ['too_long', 'mistake'],
+        rating: 4,
+      },
+      'token'
+    );
+    expect(comment().readOnly).toBe(true);
+    expect(tag('too_long').disabled).toBe(true);
     // The lesson stays on its last screen: the way on is the learner's choice
     expect(useLessonStore.getState().screen).toBe(16);
-  });
-
-  it('should say so when the note cannot be saved, and still let the learner go on', async () => {
-    addJournalNote.mockResolvedValue('Network error');
-    at(16);
-    renderSheet();
-    fireEvent.change(document.querySelector('[data-guide="lesson.note"]')!, {
-      target: { value: 'x' },
-    });
-    fireEvent.click(screen.getByText('Save to journal'));
-    await waitFor(() => expect(sheet()!.textContent).toContain('Could not save'));
-    expect(screen.queryByText('Skip')).toBeNull();
+    // Sent once: Finish doesn't send it again
     fireEvent.click(finishBtn());
     await waitFor(() => expect(useLessonStore.getState().completed['lesson-02']).toBe(true));
-    // the failed line isn't sent again on the way out
-    expect(addJournalNote).toHaveBeenCalledTimes(1);
+    expect(sendLessonFeedback).toHaveBeenCalledTimes(1);
   });
 
-  it('should save a journal line typed but not saved when the learner goes on', async () => {
-    addJournalNote.mockResolvedValue(null);
+  it('should say so when the feedback cannot be sent, and still let the learner go on', async () => {
+    signIn();
+    sendLessonFeedback.mockRejectedValue(new Error('Network error'));
     at(16);
     renderSheet();
-    fireEvent.change(document.querySelector('[data-guide="lesson.note"]')!, {
-      target: { value: ' Fees come off the top ' },
-    });
+    type('x');
+    fireEvent.click(sendBtn());
+    await waitFor(() => expect(sheet()!.textContent).toContain('Could not send'));
     fireEvent.click(finishBtn());
-    expect(addJournalNote).toHaveBeenCalledWith('Fees come off the top');
     await waitFor(() => expect(useLessonStore.getState().completed['lesson-02']).toBe(true));
+    // the failed feedback isn't sent again on the way out
+    expect(sendLessonFeedback).toHaveBeenCalledTimes(1);
   });
 
-  it('should not save a journal line twice', async () => {
-    addJournalNote.mockResolvedValue(null);
+  it('should send unsent feedback on Finish', async () => {
+    signIn();
     at(16);
     renderSheet();
-    fireEvent.change(document.querySelector('[data-guide="lesson.note"]')!, {
-      target: { value: 'Once' },
-    });
-    fireEvent.click(screen.getByText('Save to journal'));
-    await waitFor(() =>
-      expect(screen.getByRole('status').textContent).toBe('✓ Saved to your journal')
+    fireEvent.click(tag('confusing'));
+    fireEvent.click(finishBtn());
+    expect(sendLessonFeedback).toHaveBeenCalledWith(
+      { lessonId: 'lesson-02', lessonNumber: lesson.number, text: '', tags: ['confusing'] },
+      'token'
     );
-    fireEvent.click(finishBtn());
     await waitFor(() => expect(useLessonStore.getState().completed['lesson-02']).toBe(true));
-    expect(addJournalNote).toHaveBeenCalledTimes(1);
   });
 
-  it('should end on the ribbon, the journal and an optional rating, and finish', () => {
+  it('should send unsent feedback on the way to the next lesson', async () => {
+    signIn();
+    at(lessonScreens(getLesson('lesson-01')).length - 1, 'lesson-01');
+    renderSheet();
+    type('Good');
+    fireEvent.click(document.querySelector('[data-guide="lesson.next-lesson"]')!);
+    expect(sendLessonFeedback).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(useLessonStore.getState().completed['lesson-01']).toBe(true));
+  });
+
+  it('should discard unsent feedback when the last screen is closed with ✕', async () => {
+    signIn();
+    at(16);
+    renderSheet();
+    fireEvent.click(tag('mistake'));
+    type('Never mind');
+    fireEvent.click(document.querySelector('[data-guide="lesson.close"]')!);
+    await waitFor(() => expect(useLessonStore.getState().activeId).toBeNull());
+    expect(sendLessonFeedback).not.toHaveBeenCalled();
+  });
+
+  it('should end on the ribbon, an optional rating and feedback, and finish', () => {
     at(16);
     renderSheet();
     expect(document.querySelector('[data-guide="lesson.finish-line"]')).not.toBeNull();
-    expect(document.querySelector('[data-guide="lesson.note"]')).not.toBeNull();
+    expect(document.querySelector('[data-guide="lesson.feedback"]')).not.toBeNull();
     // Lesson 3 offers no way on: one Finish lesson (the one label set, owner 2026-11-17), and the
     // path shows what comes next
     expect(finishBtn().textContent).toBe('Done');
@@ -890,13 +936,13 @@ describe('LessonSheet', () => {
     expect(nextBtn()!.textContent).toBe('Finish lesson');
   });
 
-  it('should end Lesson 1 on the ribbon, the journal, the rating and the way to Lesson 2', () => {
+  it('should end Lesson 1 on the ribbon, the rating, feedback and the way to Lesson 2', () => {
     at(15, 'lesson-01');
     renderSheet();
     fireEvent.click(nextBtn()!);
     expect(useLessonStore.getState().screen).toBe(16);
     expect(document.querySelector('[data-guide="lesson.finish-line"]')).not.toBeNull();
-    expect(document.querySelector('[data-guide="lesson.note"]')).not.toBeNull();
+    expect(document.querySelector('[data-guide="lesson.feedback"]')).not.toBeNull();
     expect(document.querySelectorAll('[data-guide="lesson.rating"]')).toHaveLength(5);
     // The way on comes last on the screen, first in its stack; finishing for now under it
     const next = document.querySelector('[data-guide="lesson.next-lesson"]')!;
@@ -948,8 +994,8 @@ describe('LessonSheet', () => {
     expect(document.querySelector('[data-guide="lesson.peek.from"]')).toBeNull();
   });
 
-  it('should save a journal line typed on a look back’s last screen when Esc leads back', async () => {
-    addJournalNote.mockResolvedValue(null);
+  it('should discard feedback typed on a look back’s last screen when Esc leads back', async () => {
+    signIn();
     at(3, 'lesson-ownership');
     renderSheet();
     act(() => {
@@ -957,14 +1003,12 @@ describe('LessonSheet', () => {
         .getState()
         .visit('lesson-01', lessonScreens(getLesson('lesson-01')).length - 1);
     });
-    fireEvent.change(document.querySelector('[data-guide="lesson.note"]')!, {
-      target: { value: 'One keeper' },
-    });
+    type('One keeper');
     fireEvent.keyDown(window, { key: 'Escape' });
-    expect(addJournalNote).toHaveBeenCalledWith('One keeper');
     await waitFor(() =>
       expect(useLessonStore.getState()).toMatchObject({ activeId: 'lesson-ownership', screen: 3 })
     );
+    expect(sendLessonFeedback).not.toHaveBeenCalled();
   });
 
   it('should close only a term’s peek on Esc, and the lesson on the next Esc', () => {
@@ -978,13 +1022,13 @@ describe('LessonSheet', () => {
     expect(useLessonStore.getState().activeId).toBeNull();
   });
 
-  it('should keep the journal line on a last screen with no Back, terms or Read more', () => {
-    // afterNote.ts relies on it: every way off this screen saves the line first
+  it('should keep the feedback box on a last screen with no Back, terms or Read more', () => {
+    // afterFeedback.ts relies on it: feedback is only written on a screen whose ways off all go through it
     for (const id of ['lesson-01', 'lesson-ownership', 'lesson-02'] as const) {
       cleanup();
       at(lessonScreens(getLesson(id)).length - 1, id);
       renderSheet();
-      expect(document.querySelector('[data-guide="lesson.note"]')).not.toBeNull();
+      expect(document.querySelector('[data-guide="lesson.feedback"]')).not.toBeNull();
       for (const anchor of [
         'lesson.back',
         'lesson.term',
@@ -998,31 +1042,27 @@ describe('LessonSheet', () => {
     }
   });
 
-  it('should hold every way out while a journal save is on its way, then do the first one asked', async () => {
-    let land: (v: null) => void = () => undefined;
-    addJournalNote.mockImplementation(() => new Promise<null>((resolve) => (land = resolve)));
+  it('should hold every way out while feedback is on its way, then finish', async () => {
+    signIn();
+    let land: (v: object) => void = () => undefined;
+    sendLessonFeedback.mockImplementation(() => new Promise((resolve) => (land = resolve)));
     at(16);
     renderSheet();
-    fireEvent.change(document.querySelector('[data-guide="lesson.note"]')!, {
-      target: { value: 'Slow line' },
-    });
+    type('Slow line');
     fireEvent.click(finishBtn());
-    expect(useLessonStore.getState().noteStatus).toBe('saving');
-    expect(document.querySelector('[data-guide="lesson.note.save"]')!.textContent).toBe(
-      'Saving your line…'
-    );
-    // The line itself is locked: what's saved is what the learner sees
-    expect(
-      document.querySelector<HTMLTextAreaElement>('[data-guide="lesson.note"]')!.readOnly
-    ).toBe(true);
+    expect(useLessonStore.getState().feedbackStatus).toBe('sending');
+    expect(sendBtn().textContent).toBe('Sending…');
+    // Locked: what's sent is what the learner sees
+    expect(comment().readOnly).toBe(true);
+    expect(tag('confusing').disabled).toBe(true);
     // ✕ and Esc wait with it (enabled, so the focus never falls out), and don't undo the Finish
     fireEvent.click(document.querySelector('[data-guide="lesson.close"]')!);
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(useLessonStore.getState().activeId).toBe('lesson-02');
 
-    await act(async () => land(null));
+    await act(async () => land({}));
     expect(useLessonStore.getState().completed['lesson-02']).toBe(true);
-    expect(addJournalNote).toHaveBeenCalledTimes(1);
+    expect(sendLessonFeedback).toHaveBeenCalledTimes(1);
   });
 
   it('should keep Tab inside the sheet, and leave Esc to the map when it’s open over it', () => {

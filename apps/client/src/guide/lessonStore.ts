@@ -9,18 +9,19 @@
  * Finish and the way on all lead back, and the funnel skips it.
  */
 
+import type { LessonFeedbackRequest, LessonFeedbackTag } from '@crypto-dashboard/sdk';
 import type { TourId } from './tours';
 import { create } from 'zustand';
 import { useRewardStore } from '@/learn/rewardStore';
 import { getLesson, lessonScreens, type LessonId, screenQuestion, screenTour } from './lessons';
 
-/** The journal line on the last screen: typed, on its way, or in the journal */
-export type NoteStatus = 'draft' | 'saving' | 'saved';
+/** The feedback on the last screen: being written, on its way, or sent */
+export type FeedbackStatus = 'draft' | 'sending' | 'sent';
 
-/** Writes a line to the journal (`paperStore.addJournalNote`): an error message, or null */
-export type JournalWrite = (text: string) => Promise<string | null>;
+/** Sends the feedback to the site owner: an error message, or null */
+export type FeedbackWrite = (feedback: LessonFeedbackRequest) => Promise<string | null>;
 
-const NOTE_ERROR = 'Could not save the note right now. You can carry on without it.';
+const FEEDBACK_ERROR = 'Could not send your feedback right now. You can carry on without it.';
 
 /** Everything that belongs to one run of one lesson, and starts afresh with each */
 interface LessonRun {
@@ -35,16 +36,17 @@ interface LessonRun {
   tourFrom: TourId | null;
   /** The rating given on the last screen, if any */
   rating: number | null;
-  /** The journal line typed on the last screen */
-  note: string;
-  noteStatus: NoteStatus;
-  /** The last save failed: said under the note, and the buttons go on without it */
-  noteError: string | null;
+  /** The comment typed on the last screen, and the tags tapped there */
+  feedback: string;
+  feedbackTags: LessonFeedbackTag[];
+  feedbackStatus: FeedbackStatus;
+  /** The last send failed: said under the box, and the buttons go on without it */
+  feedbackError: string | null;
 }
 
 /**
- * A lesson the learner left for a look back, as they left it. No journal line: one is typed only on
- * the last screen, which has no terms to look back from (see `afterNote.ts`)
+ * A lesson the learner left for a look back, as they left it. No feedback: it is written only on
+ * the last screen, which has no terms to look back from (see `afterFeedback.ts`)
  */
 type ReturnPlace = Pick<LessonRun, 'screen' | 'answers' | 'rating'> & { lesson: LessonId };
 
@@ -99,13 +101,14 @@ interface LessonState extends LessonRun {
   /** `moveOn` false: the tour was closed by the app (a rotation), not done: stay on the screen */
   leaveTour: (moveOn?: boolean) => void;
   rate: (rating: number) => void;
-  setNote: (text: string) => void;
+  setFeedback: (text: string) => void;
+  toggleFeedbackTag: (tag: LessonFeedbackTag) => void;
   /**
-   * Send the journal line, if there is one not yet sent. True when the learner may go on: nothing
-   * to save, saved, or a save already failed once (the note says they can carry on without it).
-   * `retry` ("Save to journal") tries again after a failure
+   * Send the feedback, if there is any not yet sent. True when the learner may go on: nothing to
+   * send, sent, or a send already failed once (the box says they can carry on without it).
+   * `retry` ("Send feedback") tries again after a failure
    */
-  saveNote: (write: JournalWrite, retry?: boolean) => Promise<boolean>;
+  sendFeedback: (write: FeedbackWrite, retry?: boolean) => Promise<boolean>;
   /** The last screen's Finish: the lesson is done (during a look back: back to the lesson) */
   finish: () => void;
   /**
@@ -123,9 +126,12 @@ interface LessonState extends LessonRun {
   reset: () => void;
 }
 
-/** Whether leaving the last screen must save the journal line first: typed, not saved, not failed */
-export function noteToSave(s: Pick<LessonRun, 'note' | 'noteStatus' | 'noteError'>): boolean {
-  return s.noteStatus === 'draft' && s.note.trim() !== '' && !s.noteError;
+/** Whether there is feedback to send on Finish: a tag or some text, not sent, not failed */
+export function feedbackToSend(
+  s: Pick<LessonRun, 'feedback' | 'feedbackTags' | 'feedbackStatus' | 'feedbackError'>
+): boolean {
+  const written = s.feedback.trim() !== '' || s.feedbackTags.length > 0;
+  return s.feedbackStatus === 'draft' && written && !s.feedbackError;
 }
 
 /** The answers without this screen's, when that one is wrong (a right one stands) */
@@ -164,9 +170,10 @@ function freshRun(id: LessonId | null, screen = 0): LessonRun {
     inTour: false,
     tourFrom: null,
     rating: null,
-    note: '',
-    noteStatus: 'draft',
-    noteError: null,
+    feedback: '',
+    feedbackTags: [],
+    feedbackStatus: 'draft',
+    feedbackError: null,
   };
 }
 
@@ -312,18 +319,38 @@ export const useLessonStore = create<LessonState>()((set, get) => ({
 
   rate: (rating) => set({ rating }),
 
-  // An edit after a failed save is worth another try on the way out
-  setNote: (note) => set({ note, noteError: null }),
+  // An edit after a failed send is worth another try on the way out
+  setFeedback: (feedback) => set({ feedback, feedbackError: null }),
 
-  saveNote: async (write, retry = false) => {
-    // One save at a time: `afterNote.saveJournalLine`, its only caller, keeps the one on its way
-    const { note, noteStatus, noteError, run } = get();
-    if (noteStatus === 'saved' || note.trim() === '' || (noteError && !retry)) return true;
-    set({ noteStatus: 'saving', noteError: null });
-    const err = await write(note.trim());
+  toggleFeedbackTag: (tag) =>
+    set((s) => ({
+      feedbackTags: s.feedbackTags.includes(tag)
+        ? s.feedbackTags.filter((t) => t !== tag)
+        : [...s.feedbackTags, tag],
+      feedbackError: null,
+    })),
+
+  sendFeedback: async (write, retry = false) => {
+    // One send at a time: `afterFeedback.sendFeedbackNow`, its only caller, keeps the one on its way
+    const state = get();
+    const { activeId, feedbackStatus, feedbackError, rating, run } = state;
+    const text = state.feedback.trim();
+    const tags = state.feedbackTags;
+    if (!activeId || feedbackStatus === 'sent' || (!text && tags.length === 0)) return true;
+    if (feedbackError && !retry) return true;
+    set({ feedbackStatus: 'sending', feedbackError: null });
+    const err = await write({
+      lessonId: activeId,
+      lessonNumber: getLesson(activeId).number,
+      text,
+      tags,
+      ...(rating === null ? {} : { rating }),
+    });
     // The learner left the lesson meanwhile (✕, Esc): the answer belongs to no run on screen
     if (get().run !== run) return false;
-    set(err ? { noteStatus: 'draft', noteError: NOTE_ERROR } : { noteStatus: 'saved' });
+    set(
+      err ? { feedbackStatus: 'draft', feedbackError: FEEDBACK_ERROR } : { feedbackStatus: 'sent' }
+    );
     return !err;
   },
 

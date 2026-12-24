@@ -418,8 +418,10 @@ export const GUIDE_ANCHORS = [
   // A card's practice trade button (variant: its practice tour id)
   'lesson.practice',
   'lesson.try',
-  'lesson.note',
-  'lesson.note.save',
+  // The close's feedback: the comment, its tags (variant: the tag) and Send
+  'lesson.feedback',
+  'lesson.feedback.tag',
+  'lesson.feedback.send',
   'lesson.recap',
   'lesson.preview',
   /** The close's line on what the next lesson brings */

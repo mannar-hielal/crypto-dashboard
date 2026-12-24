@@ -1,6 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act } from '@testing-library/react';
-import { afterNote, setJournalWrite, startLesson, startTour } from '@/guide/afterNote';
+import {
+  afterFeedback,
+  sendFeedbackNow,
+  setFeedbackWrite,
+  startLesson,
+  startTour,
+} from '@/guide/afterFeedback';
 import { useLessonStore } from '@/guide/lessonStore';
 import { getLesson, lessonScreens } from '@/guide/lessons';
 import { useTourStore } from '@/guide/tourStore';
@@ -8,32 +14,43 @@ import { useTourStore } from '@/guide/tourStore';
 const s = () => useLessonStore.getState();
 const lastScreen = (id: Parameters<typeof getLesson>[0]) => lessonScreens(getLesson(id)).length - 1;
 
-describe('afterNote', () => {
+describe('afterFeedback', () => {
   beforeEach(() => {
     s().reset();
     useTourStore.getState().reset();
   });
-  afterEach(() => setJournalWrite(null));
+  afterEach(() => setFeedbackWrite(null));
 
-  it('should go on at once with no journal line to save', () => {
+  it('should go on at once with no feedback to send', () => {
     const go = vi.fn();
-    afterNote(go);
+    afterFeedback(go);
     expect(go).toHaveBeenCalledTimes(1);
   });
 
-  it('should save a typed line first, go on once it is in, and ignore a press while it saves', async () => {
+  it('should send written feedback before a finishing move, and ignore a press while it sends', async () => {
     let land: (v: null) => void = () => undefined;
     const write = vi.fn(() => new Promise<null>((resolve) => (land = resolve)));
-    setJournalWrite(write);
+    setFeedbackWrite(write);
     s().start('lesson-02', lastScreen('lesson-02'));
-    s().setNote('A line');
+    s().setFeedback('A line');
     const go = vi.fn();
-    afterNote(go);
-    afterNote(go); // a second press while it saves: ignored
+    afterFeedback(go, { finishing: true });
+    afterFeedback(go, { finishing: true }); // a second press while it sends: ignored
     expect(write).toHaveBeenCalledTimes(1);
     expect(go).not.toHaveBeenCalled();
     land(null);
     await vi.waitFor(() => expect(go).toHaveBeenCalledTimes(1));
+  });
+
+  it('should go on at once, sending nothing, on a closing move', () => {
+    const write = vi.fn().mockResolvedValue(null);
+    setFeedbackWrite(write);
+    s().start('lesson-02', lastScreen('lesson-02'));
+    s().setFeedback('A line');
+    const go = vi.fn();
+    afterFeedback(go);
+    expect(go).toHaveBeenCalledTimes(1);
+    expect(write).not.toHaveBeenCalled();
   });
 
   it('should hand the lesson’s own tour over, the lesson waiting where it is', () => {
@@ -76,21 +93,22 @@ describe('afterNote', () => {
     expect(useTourStore.getState().activeId).toBeNull();
   });
 
-  it('should let a Finish win over a ✕ or Esc pressed while a save is on its way, either order', async () => {
+  it('should let a Finish win over a ✕ or Esc pressed while a send is on its way, either order', async () => {
     for (const finishFirst of [true, false]) {
       let land: (v: null) => void = () => undefined;
-      setJournalWrite(() => new Promise<null>((resolve) => (land = resolve)));
+      setFeedbackWrite(() => new Promise<null>((resolve) => (land = resolve)));
       s().reset();
       s().start('lesson-02', lastScreen('lesson-02'));
-      s().setNote('A line');
+      s().setFeedback('A line');
+      void sendFeedbackNow(); // "Send feedback"
       const finish = vi.fn();
       const close = vi.fn();
       if (finishFirst) {
-        afterNote(finish, { finishing: true });
-        afterNote(close);
+        afterFeedback(finish, { finishing: true });
+        afterFeedback(close);
       } else {
-        afterNote(close);
-        afterNote(finish, { finishing: true });
+        afterFeedback(close);
+        afterFeedback(finish, { finishing: true });
       }
       land(null);
       await vi.waitFor(() => expect(finish).toHaveBeenCalledTimes(1));
@@ -112,15 +130,16 @@ describe('afterNote', () => {
     });
   });
 
-  it('should run only the first move asked while a save is on its way', async () => {
+  it('should run only the first move asked while a send is on its way', async () => {
     let land: (v: null) => void = () => undefined;
-    setJournalWrite(() => new Promise<null>((resolve) => (land = resolve)));
+    setFeedbackWrite(() => new Promise<null>((resolve) => (land = resolve)));
     s().start('lesson-02', lastScreen('lesson-02'));
-    s().setNote('A line');
+    s().setFeedback('A line');
+    void sendFeedbackNow();
     const first = vi.fn();
     const last = vi.fn();
-    afterNote(first);
-    afterNote(last);
+    afterFeedback(first);
+    afterFeedback(last);
     land(null);
     await vi.waitFor(() => expect(first).toHaveBeenCalledTimes(1));
     expect(last).not.toHaveBeenCalled();

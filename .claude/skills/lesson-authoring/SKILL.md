@@ -184,7 +184,7 @@ guided-learning-topics/
   finding. A removed card's chart moves to the card that keeps the point. Delete pictures, charts and test
   lines nothing uses any more.
 - **A split:** the first half keeps the old id; the second gets a new one. Each half has its own title,
-  peek (and `peek…` art), "Your call", at least three quizzes, recap, close and journal line. The new id
+  peek (and `peek…` art), "Your call", at least three quizzes, recap and close. The new id
   goes everywhere ids are listed (see "Plan the screens"), and every later "Lesson N" is renumbered.
 - **Progress resets** (see "Tests and docs"): `stepBase` +40, the SDK's and server's first steps,
   `EARLIER_LAST_STEPS`, a data migration deleting those lessons' `LearningProgress` rows (never checkpoint
@@ -635,7 +635,7 @@ with paper money, and then picks up where it left off.
   last step's button says "Back to the lesson"; the review has no `next`, so the chain ends back in
   the lesson. A chain keeps each chapter to five steps. A new practice tour gets its entry there,
   built with the `practice()` helper (with its review) and the shared step builders (`steps.ts`).
-- **Handing over and resuming:** `startTour` (`afterNote.ts`) treats a card's practice tour as the
+- **Handing over and resuming:** `startTour` (`afterFeedback.ts`) treats a card's practice tour as the
   lesson's own (`own()`), so the lesson waits. `LessonSheet` resumes when **no tour runs any
   more** (a chain such as `buy-first-coin → review-first-coin` included), and `lessonStore.leaveTour()`
   moves on from the Try screen or from the card that offered the practice.

@@ -1173,8 +1173,72 @@ export interface LeaderboardResponse {
   } | null;
 }
 
+// ─── Lesson feedback ───────────────────────────────────────────────────────
+
+export const LESSON_FEEDBACK_TAGS = ['too_long', 'confusing', 'mistake'] as const;
+export type LessonFeedbackTag = (typeof LESSON_FEEDBACK_TAGS)[number];
+export const LESSON_FEEDBACK_STATUSES = ['new', 'done', 'dismissed'] as const;
+export type LessonFeedbackStatus = (typeof LESSON_FEEDBACK_STATUSES)[number];
+export const LESSON_FEEDBACK_TEXT_MAX = 500;
+
+/** At least one tag or some text */
+export interface LessonFeedbackRequest {
+  lessonId: string;
+  /** The number the learner saw when sending */
+  lessonNumber: number;
+  text: string;
+  tags: LessonFeedbackTag[];
+  /** The stars given on the same screen, 1 to 5 */
+  rating?: number;
+}
+
+export interface LessonFeedbackResponse {
+  id: string;
+}
+
+export interface AdminLessonFeedback {
+  id: string;
+  lessonId: string;
+  lessonNumber: number;
+  text: string;
+  tags: LessonFeedbackTag[];
+  rating: number | null;
+  status: LessonFeedbackStatus;
+  createdAt: string;
+  username: string;
+  email: string;
+}
+
+export interface AdminLessonFeedbackQuery {
+  lessonNumber?: number;
+  status?: LessonFeedbackStatus;
+  tag?: LessonFeedbackTag;
+  rating?: number;
+  /** Searches the comment, username and email */
+  q?: string;
+  sort?: 'createdAt' | 'lesson' | 'rating';
+  order?: 'asc' | 'desc';
+  page?: number;
+  pageSize?: number;
+}
+
+export interface AdminLessonFeedbackPage {
+  items: AdminLessonFeedback[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
 /** What the profile feature stores about the account (for Export My Data) */
 export interface ProfileExport {
+  lessonFeedback: {
+    lessonId: string;
+    lessonNumber: number;
+    text: string;
+    tags: string[];
+    rating: number | null;
+    createdAt: string;
+  }[];
   settings: {
     avatarId: string | null;
     dailyGoalMinutes: number;

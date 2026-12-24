@@ -27,6 +27,7 @@ import {
   paperApi,
   profileApi,
   reportBug,
+  sendLessonFeedback,
 } from '@crypto-dashboard/sdk';
 
 // The route schemas are all this needs: Prisma is never reached
@@ -476,7 +477,44 @@ const CALLS: Call[] = [
     status: 200,
     response: f.messageResponse,
   },
+  // feedback
+  {
+    name: 'sendLessonFeedback',
+    run: () => sendLessonFeedback(f.minLessonFeedback, T),
+    status: 201,
+    response: f.lessonFeedbackResponse,
+  },
+  {
+    name: 'sendLessonFeedback (every field)',
+    run: () => sendLessonFeedback(f.fullLessonFeedback, T),
+    status: 201,
+    response: f.lessonFeedbackResponse,
+  },
   // admin
+  {
+    name: 'adminApi.listLessonFeedback',
+    run: () => adminApi.listLessonFeedback({}, T),
+    status: 200,
+    response: f.adminFeedbackPage,
+  },
+  {
+    name: 'adminApi.listLessonFeedback (every field)',
+    run: () => adminApi.listLessonFeedback(f.fullFeedbackQuery, T),
+    status: 200,
+    response: f.adminFeedbackPage,
+  },
+  {
+    name: 'adminApi.setLessonFeedbackStatus',
+    run: () => adminApi.setLessonFeedbackStatus('f1', 'done', T),
+    status: 200,
+    response: { id: 'f1' },
+  },
+  {
+    name: 'adminApi.deleteLessonFeedback',
+    run: () => adminApi.deleteLessonFeedback('f1', T),
+    status: 200,
+    response: { id: 'f1' },
+  },
   {
     name: 'adminApi.getRetentionMetrics',
     run: () => adminApi.getRetentionMetrics(T),

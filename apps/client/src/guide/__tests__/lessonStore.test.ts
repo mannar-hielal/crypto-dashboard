@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { noteToSave, useLessonStore } from '@/guide/lessonStore';
+import { feedbackToSend, useLessonStore } from '@/guide/lessonStore';
 import { getLesson, lessonScreens } from '@/guide/lessons';
 
 const s = () => useLessonStore.getState();
@@ -153,14 +153,16 @@ describe('lessonStore', () => {
     s().start('lesson-ownership', 4);
     s().answer(1);
     s().rate(3);
-    s().setNote('Keys, not coins');
+    s().setFeedback('Keys, not coins');
+    s().toggleFeedbackTag('confusing');
     s().visit('lesson-01', 2);
     expect(s()).toMatchObject({
       activeId: 'lesson-01',
       screen: 2,
       answers: {},
       rating: null,
-      note: '',
+      feedback: '',
+      feedbackTags: [],
     });
     expect(s().returnTo?.lesson).toBe('lesson-ownership');
 
@@ -190,43 +192,67 @@ describe('lessonStore', () => {
     expect(s().completed).toEqual({});
   });
 
-  it('should save the journal line once, and keep a failure from stopping the learner twice', async () => {
+  it('should toggle a feedback tag on and off', () => {
+    s().start('lesson-01');
+    s().toggleFeedbackTag('too_long');
+    s().toggleFeedbackTag('mistake');
+    expect(s().feedbackTags).toEqual(['too_long', 'mistake']);
+    s().toggleFeedbackTag('too_long');
+    expect(s().feedbackTags).toEqual(['mistake']);
+    expect(feedbackToSend(s())).toBe(true);
+    s().toggleFeedbackTag('mistake');
+    expect(feedbackToSend(s())).toBe(false);
+  });
+
+  it('should send the feedback once, and keep a failure from stopping the learner twice', async () => {
     const write = vi.fn().mockResolvedValueOnce('Network error').mockResolvedValue(null);
     s().start('lesson-01');
-    expect(noteToSave(s())).toBe(false);
-    expect(await s().saveNote(write)).toBe(true); // nothing typed: nothing to save
-    s().setNote(' One pen ');
-    expect(noteToSave(s())).toBe(true);
+    expect(feedbackToSend(s())).toBe(false);
+    expect(await s().sendFeedback(write)).toBe(true); // nothing written: nothing to send
+    expect(write).not.toHaveBeenCalled();
+    s().setFeedback(' One pen ');
+    s().rate(2);
+    expect(feedbackToSend(s())).toBe(true);
 
-    expect(await s().saveNote(write)).toBe(false);
+    expect(await s().sendFeedback(write)).toBe(false);
     expect(s()).toMatchObject({
-      noteStatus: 'draft',
-      noteError: expect.stringContaining('carry on'),
+      feedbackStatus: 'draft',
+      feedbackError: expect.stringContaining('carry on'),
     });
-    // The way on, after a failure, goes on without another try; Save to journal tries again
-    expect(noteToSave(s())).toBe(false);
-    expect(await s().saveNote(write)).toBe(true);
+    // The way on, after a failure, goes on without another try; Send feedback tries again
+    expect(feedbackToSend(s())).toBe(false);
+    expect(await s().sendFeedback(write)).toBe(true);
     expect(write).toHaveBeenCalledTimes(1);
-    expect(await s().saveNote(write, true)).toBe(true);
-    expect(write).toHaveBeenLastCalledWith('One pen');
-    expect(s().noteStatus).toBe('saved');
-    expect(await s().saveNote(write)).toBe(true);
+    expect(await s().sendFeedback(write, true)).toBe(true);
+    expect(write).toHaveBeenLastCalledWith({
+      lessonId: 'lesson-01',
+      lessonNumber: getLesson('lesson-01').number,
+      text: 'One pen',
+      tags: [],
+      rating: 2,
+    });
+    expect(s().feedbackStatus).toBe('sent');
+    expect(await s().sendFeedback(write)).toBe(true);
     expect(write).toHaveBeenCalledTimes(2);
   });
 
-  it('should not let a save that lands after the learner left mark the next lesson’s line', async () => {
+  it('should not let a send that lands after the learner left mark the next lesson’s feedback', async () => {
     let land: (v: null) => void = () => undefined;
     const write = () => new Promise<null>((resolve) => (land = resolve));
     s().start('lesson-01');
-    s().setNote('Slow');
-    const saving = s().saveNote(write);
-    expect(s().noteStatus).toBe('saving');
+    s().setFeedback('Slow');
+    const sending = s().sendFeedback(write);
+    expect(s().feedbackStatus).toBe('sending');
 
     s().close();
     s().start('lesson-ownership');
     land(null);
-    expect(await saving).toBe(false);
-    expect(s()).toMatchObject({ activeId: 'lesson-ownership', note: '', noteStatus: 'draft' });
+    expect(await sending).toBe(false);
+    expect(s()).toMatchObject({
+      activeId: 'lesson-ownership',
+      feedback: '',
+      feedbackStatus: 'draft',
+    });
   });
 
   it('should go home from a look back when its lesson is started, carry on in its own, and start any other afresh', () => {

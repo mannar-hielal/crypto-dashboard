@@ -89,6 +89,9 @@ const AdminNewsletterPage = lazy(() =>
 const AdminMetricsPage = lazy(() =>
   import('@/pages/AdminMetricsPage').then((m) => ({ default: m.AdminMetricsPage }))
 );
+const AdminFeedbackPage = lazy(() =>
+  import('@/pages/AdminFeedbackPage').then((m) => ({ default: m.AdminFeedbackPage }))
+);
 
 // 🔐 Module-level flag — unlike useRef, this survives React StrictMode's
 // simulated mount → unmount → remount cycle, so only ONE /refresh fires
@@ -166,6 +169,7 @@ export default function App() {
               <Route path="/leaderboard" element={<LeaderboardPage />} />
               <Route path="/admin/newsletter" element={<AdminNewsletterPage />} />
               <Route path="/admin/metrics" element={<AdminMetricsPage />} />
+              <Route path="/admin/feedback" element={<AdminFeedbackPage />} />
             </Route>
 
             {/* Catch-all — redirect to landing */}

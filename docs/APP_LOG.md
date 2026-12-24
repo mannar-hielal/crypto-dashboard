@@ -10111,3 +10111,22 @@ Owner-approved; spec and rules in [`PROFILE_AND_LEAGUES.md`](./PROFILE_AND_LEAGU
 - **Terms §16** promises an e-mail for material changes: whether this is one is the owner's call.
 - **Gates:** type-check, lint, `test:coverage`, `format:check`, `case-coverage --strict`, e2e
   (chromium and mobile-chrome).
+
+### 2026-12-24 — feat: lesson feedback, and its admin page `/admin/feedback`
+
+Owner-approved layout and rules.
+
+- **Problem:** a lesson's closing screen asked for a journal line. The owner wants feedback on the lesson
+  there instead, and one place to read, sort and filter it.
+- **What the learner sends** (signed in only): tags ("Too long", "Confusing", "Mistake"), text (at most
+  500 characters) or both, plus the stars given on the same screen. Lesson closing screens no longer write
+  journal notes. `POST /api/feedback/lesson`.
+- **Admin page** (`/admin/feedback`, UI only; the server answers 403 to anyone but the admin): filters for
+  lesson, status, tag, stars and a search over comment, username and e-mail; sorting by date (newest first
+  by default), lesson and stars; a status (new / done / dismissed) and a delete with an in-page
+  confirmation per row; pages. Filters, sort and page live in the URL. Linked from the admin's user menu
+  ("Feedback"). `noindex`; `robots.txt` now disallows `/admin/`.
+- **Data and privacy:** stored with the account, read by the site owner with the sender's username and
+  e-mail (legitimate interest), deleted after 180 days or with the account, included in Export My Data.
+  Privacy 2.0 (24 December 2026). §13 promises an e-mail for material changes: whether this is one is the
+  owner's call.
