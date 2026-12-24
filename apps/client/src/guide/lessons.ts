@@ -2403,10 +2403,11 @@ const lesson01: Lesson = {
         who: 'tick',
         steps: [
           { label: 'Price rise', sum: '73,079 − 27,500 = 45,579' },
-          { label: 'Divide by the start', sum: '45,579 ÷ 27,500 = 1.657' },
+          { label: 'Divide by the start', sum: '45,579 ÷ 27,500 ≈ 1.657' },
           { label: 'As a percent', sum: '1.657 × 100 = 165.7%' },
-          { label: 'Your $1,000 grows', sum: '$1,000 × 2.657 = $2,657' },
-          { label: 'Keep 99.8% after fees', sum: '$2,657 × 0.998 ≈ $2,652' },
+          { label: 'Your gain', sum: '$1,000 × 1.657 = $1,657' },
+          { label: 'Add your $1,000 back', sum: '$1,000 + $1,657 = $2,657' },
+          { label: 'Keep 99.8% after fees', sum: '$2,657 × 99.8% ≈ $2,652' },
         ],
         answer: 'Bitcoin rose about 166%. After fees: about **$2,652**, so **$1,652 profit**.',
       },
@@ -2502,7 +2503,7 @@ const lesson01: Lesson = {
         who: 'tick',
         steps: [
           { label: 'Price fall', sum: '182.57 − 129.70 = 52.87' },
-          { label: 'Divide by the start', sum: '52.87 ÷ 182.57 = 0.290' },
+          { label: 'Divide by the start', sum: '52.87 ÷ 182.57 ≈ 0.290' },
           { label: 'As a percent', sum: '0.290 × 100 = 29.0%' },
         ],
         answer:
@@ -2876,7 +2877,7 @@ const lesson02: Lesson = {
         who: 'tock',
         steps: [
           { label: 'Price fall', sum: '42,900 − 28,800 = 14,100' },
-          { label: 'Divide by the start', sum: '14,100 ÷ 42,900 = 0.329' },
+          { label: 'Divide by the start', sum: '14,100 ÷ 42,900 ≈ 0.329' },
           { label: 'As a percent', sum: '0.329 × 100 = 32.9%' },
         ],
         answer: 'At its low that day, Bitcoin was down about **33%**: a third.',
@@ -3178,7 +3179,7 @@ const lesson04: Lesson = {
         who: 'tick',
         steps: [
           { label: 'The rise', sum: '94,000.00 − 87,013.60 = 6,986.40' },
-          { label: 'Divide by the low', sum: '6,986.40 ÷ 87,013.60 = 0.0803' },
+          { label: 'Divide by the low', sum: '6,986.40 ÷ 87,013.60 ≈ 0.0803' },
           { label: 'As a percent', sum: '0.0803 × 100 = 8.03%' },
         ],
         answer: 'About **8%** in one day, seen in hindsight.',
@@ -3193,7 +3194,7 @@ const lesson04: Lesson = {
         who: 'tock',
         steps: [
           { label: 'The rise', sum: '110,046.00 − 69,495.50 = 40,550.50' },
-          { label: 'Divide by the start', sum: '40,550.50 ÷ 69,495.50 = 0.5835' },
+          { label: 'Divide by the start', sum: '40,550.50 ÷ 69,495.50 ≈ 0.5835' },
           { label: 'As a percent', sum: '0.5835 × 100 = 58.35%' },
         ],
         answer: 'About **58%** in one year, seen in hindsight.',
@@ -3401,15 +3402,15 @@ const lessonCoins: Lesson = {
       title: 'Two assets, one week',
       chart: LINK_2024,
       presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
-      text: 'Same week, bitcoin and LINK. We compare their closing prices in USDT, from the perpetual market, on 29 July and 5 August 2024. The chart shows LINK. Be careful when anyone promises fast gains.',
+      text: 'Same week, bitcoin and LINK. We compare their closing prices in USDT, from the perpetual market, on 29 July and 5 August 2024. Bitcoin closed at 66,757.7, then 53,988.2. LINK: 13.524, then 9.475. The chart shows LINK. Be careful when anyone promises fast gains.',
       math: {
         who: 'tick',
         steps: [
           { label: 'Bitcoin: the change', sum: '53,988.2 − 66,757.7 = −12,769.5' },
-          { label: 'Bitcoin: divide', sum: '−12,769.5 ÷ 66,757.7 = −0.191' },
+          { label: 'Bitcoin: divide', sum: '−12,769.5 ÷ 66,757.7 ≈ −0.191' },
           { label: 'Bitcoin: as a percent', sum: '−0.191 × 100 = −19.1%' },
           { label: 'LINK: the change', sum: '9.475 − 13.524 = −4.049' },
-          { label: 'LINK: divide', sum: '−4.049 ÷ 13.524 = −0.299' },
+          { label: 'LINK: divide', sum: '−4.049 ÷ 13.524 ≈ −0.299' },
           { label: 'LINK: as a percent', sum: '−0.299 × 100 = −29.9%' },
         ],
         answer:
@@ -4086,7 +4087,7 @@ const lessonFees: Lesson = {
     {
       title: 'Is it worth it?',
       presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
-      text: 'You want to send $200. How much of it would the fee take?',
+      text: 'You want to send $200. What share would the quiet day’s $4 fee take, and the spike’s $128?',
       math: {
         who: 'tick',
         steps: [
@@ -4624,9 +4625,9 @@ const lessonFirstBuy: Lesson = {
       math: {
         who: 'tick',
         steps: [
-          { label: 'Card fee', sum: '200 × 0.03 = 6' },
+          { label: 'Card fee', sum: '200 × 3% = 6' },
           { label: 'Money left', sum: '200 − 6 = 194' },
-          { label: 'Trading fee', sum: '194 × 0.001 ≈ 0.19' },
+          { label: 'Trading fee', sum: '194 × 0.1% ≈ 0.19' },
           { label: 'Spent on bitcoin', sum: '194 − 0.19 = 193.81' },
           { label: 'Bitcoin you get', sum: '193.81 ÷ 60,000 ≈ 0.00323' },
         ],
@@ -4891,9 +4892,9 @@ const lessonPairs: Lesson = {
       math: {
         who: 'tick',
         steps: [
-          { label: 'First fee', sum: '200 × 0.001 = 0.20' },
+          { label: 'First fee', sum: '200 × 0.1% = 0.20' },
           { label: 'USDT after it', sum: '200 − 0.20 = 199.80' },
-          { label: 'Second fee', sum: '199.80 × 0.001 ≈ 0.20' },
+          { label: 'Second fee', sum: '199.80 × 0.1% ≈ 0.20' },
           { label: 'Worth of LINK', sum: '199.80 − 0.20 = 199.60' },
         ],
         answer:
@@ -5045,7 +5046,7 @@ const lessonOrderBook: Lesson = {
     {
       title: 'The spread',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'The gap between the best bid and the best ask is the spread. Use our book.',
+      text: 'The gap between the best bid and the best ask is the spread. Use our book: best bid 14.98, best ask 15.00.',
       math: {
         who: 'tock',
         steps: [
@@ -5100,7 +5101,7 @@ const lessonOrderBook: Lesson = {
     {
       title: 'Walking the book',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'You buy 12 LINK right now. The sellers offer 4 at 15.00, 6 at 15.02 and 10 at 15.05. Walk up the asks.',
+      text: 'You buy 12 LINK right now. The sellers offer 4 at 15.00, 6 at 15.02 and 10 at 15.05. Walk up the asks: 4, then 6, then your last 2.',
       math: {
         who: 'tock',
         steps: [
@@ -5308,14 +5309,14 @@ const lessonOrders: Lesson = {
       title: 'Math: there and back',
       art: 'roundTrip',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'Spend 200 USDT on LINK with a market order and sell it straight back. The price does not move. Use our book’s prices, 15.00 and 14.98, on our practice market.',
+      text: 'Spend 200 USDT on LINK with a market order and sell it straight back. The price does not move. Use our book’s prices, 15.00 and 14.98, on our practice market, with a 0.1% fee on each of the two orders.',
       math: {
         who: 'tock',
         steps: [
           { label: 'Buy at the best ask', sum: '200 ÷ 15.00 ≈ 13.333 LINK' },
           { label: 'Sell at the best bid', sum: '13.333 × 14.98 ≈ 199.73' },
           { label: 'Lost to the spread', sum: '200 − 199.73 = 0.27' },
-          { label: 'Fee on the buy', sum: '200 × 0.001 = 0.20' },
+          { label: 'Fee on the buy', sum: '200 × 0.1% = 0.20' },
           { label: 'Both fees, 0.20 each', sum: '0.20 × 2 = 0.40' },
           { label: 'Total cost', sum: '0.27 + 0.40 = 0.67' },
         ],
@@ -5530,8 +5531,8 @@ const lessonSlippage: Lesson = {
           { label: 'ETH times USDC', sum: '10 × 20,000 = 200,000' },
           { label: 'ETH left in pool', sum: '200,000 ÷ 20,200 ≈ 9.90099' },
           { label: 'Quote', sum: '10 − 9.90099 = 0.09901' },
-          { label: 'Share you accept', sum: '1 − 0.01 = 0.99' },
-          { label: 'Floor: least you accept', sum: '0.09901 × 0.99 ≈ 0.09802' },
+          { label: 'Share you accept', sum: '100% − 1% = 99%' },
+          { label: 'Floor: least you accept', sum: '0.09901 × 99% ≈ 0.09802' },
         ],
         answer:
           'The quote is **0.09901 ETH**. With 1% tolerance, the swap is completed only if you would get at least **0.09802 ETH**.',
@@ -5923,9 +5924,9 @@ const lessonTooManyCoins: Lesson = {
       math: {
         who: 'tock',
         steps: [
-          { label: '$500, one side', sum: '500 × 0.001 = 0.50' },
+          { label: '$500, one side', sum: '500 × 0.1% = 0.50' },
           { label: '$500, in and out', sum: '0.50 + 0.50 = 1.00' },
-          { label: '$100, one side', sum: '100 × 0.001 = 0.10' },
+          { label: '$100, one side', sum: '100 × 0.1% = 0.10' },
           { label: '$100, in and out', sum: '0.10 + 0.10 = 0.20' },
           { label: 'Five coins', sum: '0.20 × 5 = 1.00' },
         ],
@@ -6105,7 +6106,7 @@ const lessonPositionSize: Lesson = {
       title: 'Same move, two sizes',
       art: 'sameDrop',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'Let us put numbers on it. Lena and Zoe faced the same fall.',
+      text: 'Let us put numbers on it. Bitcoin fell from 20,583 to 15,892. Lena held $200, Zoe $2,000.',
       math: {
         who: 'tock',
         steps: [
@@ -6254,9 +6255,10 @@ const lessonPositionSize: Lesson = {
       math: {
         who: 'tock',
         steps: [
-          { label: 'Fee on the buy', sum: '200 × 0.001 = 0.20' },
-          { label: 'Value at the stop', sum: '200 × 0.95 = 190' },
-          { label: 'Fee on the sell', sum: '190 × 0.001 = 0.19' },
+          { label: 'Fee on the buy', sum: '200 × 0.1% = 0.20' },
+          { label: 'Loss, 5% lower', sum: '200 × 5% = 10' },
+          { label: 'Value at the stop', sum: '200 − 10 = 190' },
+          { label: 'Fee on the sell', sum: '190 × 0.1% = 0.19' },
           { label: 'Both fees', sum: '0.20 + 0.19 = 0.39' },
         ],
         answer:
@@ -6383,7 +6385,7 @@ const lessonBiggerPicture: Lesson = {
       title: 'Which fell more?',
       art: 'twoCharts',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'Same dates, two coins. Which fell more, in percent? Closes from our two charts, with their decimals.',
+      text: 'Same dates, two coins. Which fell more, in percent? Bitcoin closed at 124,662.3, then 110,630.7. Solana: 232.39, then 177.58.',
       math: {
         who: 'tock',
         steps: [
@@ -6696,7 +6698,7 @@ const lessonQuietHours: Lesson = {
       title: 'Math: ten round trips',
       art: 'roundTrip',
       presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
-      text: 'Same made-up prices as Lesson 15: buy at 15.00, sell at 14.98. 200 USDT each trip, and the price does not move. Ten quick round trips.',
+      text: 'Same made-up prices as Lesson 15: buy at 15.00, sell at 14.98. 200 USDT each trip, and the price does not move. Ten quick round trips. Each lost 0.27 to the spread and 0.40 to fees.',
       math: {
         who: 'tick',
         steps: [
@@ -6945,9 +6947,9 @@ const lessonChainReaction: Lesson = {
         who: 'tick',
         steps: [
           { label: 'Position at 2x', sum: '100 × 2 = 200' },
-          { label: 'Loss at 2x', sum: '200 × 0.06 = 12' },
+          { label: 'Loss at 2x', sum: '200 × 6% = 12' },
           { label: 'Position at 10x', sum: '100 × 10 = 1,000' },
-          { label: 'Loss at 10x', sum: '1,000 × 0.06 = 60' },
+          { label: 'Loss at 10x', sum: '1,000 × 6% = 60' },
           { label: 'Share of margin at 10x', sum: '60 ÷ 100 = 0.6' },
         ],
         answer:
@@ -7292,7 +7294,7 @@ const lessonOrderPlan: Lesson = {
       title: 'Math: 2 to 1',
       art: 'rewardRisk',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'Let us measure Zoe’s plan: entry 80.00, stop 76.00, target 88.00. Fees left out.',
+      text: 'Let us measure Zoe’s plan: entry 80.00, stop 76.00, target 88.00. She buys 2.5 coins. Fees left out.',
       math: {
         who: 'tock',
         steps: [
@@ -7700,7 +7702,7 @@ const lessonVolatilitySizing: Lesson = {
       title: 'Math: the two sizes',
       art: 'twoCoinSizes',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'Both coins are bought at 100 with a stop below, risking $20. Fees left out.',
+      text: 'Both coins are bought at 100 with stops at 96 and 88, risking $20. Fees left out.',
       math: {
         who: 'tock',
         steps: [
@@ -7918,11 +7920,11 @@ const lessonSpreadRisk: Lesson = {
       math: {
         who: 'tock',
         steps: [
-          { label: 'Large coin part', sum: '0.50 × 0.10 = 0.05' },
-          { label: 'Smaller coin part', sum: '0.30 × 0.20 = 0.06' },
-          { label: 'Stablecoin part', sum: '0.20 × 0 = 0' },
-          { label: 'Add the parts', sum: '0.05 + 0.06 + 0 = 0.11' },
-          { label: 'Loss in dollars', sum: '1,000 × 0.11 = 110' },
+          { label: 'Large coin part', sum: '50% × 10% = 5%' },
+          { label: 'Smaller coin part', sum: '30% × 20% = 6%' },
+          { label: 'Stablecoin part', sum: '20% × 0% = 0%' },
+          { label: 'Add the parts', sum: '5% + 6% + 0% = 11%' },
+          { label: 'Loss in dollars', sum: '1,000 × 11% = 110' },
         ],
         answer:
           'The mix lost **11%**, which is **$110**. Each coin counts by its share, so the plain average of the three moves (10%) is not the answer.',
@@ -8205,7 +8207,7 @@ const lessonTradingSpeeds: Lesson = {
       math: {
         who: 'tick',
         steps: [
-          { label: 'One order on $1,000', sum: '1,000 × 0.00055 = 0.55' },
+          { label: 'One order on $1,000', sum: '1,000 × 0.055% = 0.55' },
           { label: 'In and out, two orders', sum: '0.55 × 2 = 1.10' },
         ],
         answer:
@@ -8816,7 +8818,7 @@ const lessonChartIdeas: Lesson = {
           { label: 'Rise before the day', sum: '80.00 − 70.00 = 10.00' },
           { label: 'Share of the start', sum: '10.00 ÷ 70.00 ≈ 0.143' },
           { label: 'As a percent', sum: '0.143 × 100 ≈ 14.3' },
-          { label: 'A 10% surprise fall', sum: '80.40 × 0.10 = 8.04' },
+          { label: 'A 10% surprise fall', sum: '80.40 × 10% = 8.04' },
           { label: 'New price', sum: '80.40 − 8.04 = 72.36' },
         ],
         answer:
@@ -9095,7 +9097,7 @@ const lessonReadCandle: Lesson = {
       title: 'Math: the wick as a share',
       art: 'candleShapes',
       presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
-      text: 'How much of 21 November’s range was the lower wick? Real figures, Bybit spot.',
+      text: 'How much of 21 November’s range was the lower wick? Open 58,951.60, low 55,120.00, high 61,000.00. Bybit spot.',
       math: {
         who: 'tick',
         steps: [
@@ -10261,7 +10263,7 @@ const lessonHammerStar: Lesson = {
       title: 'Math: is the tail long enough?',
       chart: BTC_MAR_2023,
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'Let us measure a real one: Bitcoin on 10 March 2023. A red candle’s body runs from the open down to the close, so its lower wick runs from the close down to the low. On a green candle, it runs from the open down to the low.',
+      text: 'Let us measure a real one: Bitcoin on 10 March 2023: open 20,365.80, close 20,150.39, low 19,555.00. A red candle’s body runs from the open down to the close, so its lower wick runs from the close down to the low. On a green candle, it runs from the open down to the low.',
       math: {
         who: 'tock',
         steps: [
@@ -10597,7 +10599,7 @@ const lessonEngulfing: Lesson = {
       title: 'Math: how much bigger',
       chart: BTC_JUL_2022,
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'Let’s do the math. How much bigger was the green body than the red one? A big cover looks striking, but we did not test whether size matters.',
+      text: 'Let’s do the math. How much bigger was the green body than the red one? Red: 21,312.66 to 21,248.22. Green: 21,248.22 to 22,950.43. A big cover looks striking, but we did not test whether size matters.',
       math: {
         who: 'tock',
         steps: [
@@ -11222,7 +11224,7 @@ const lessonFloorsCeilings: Lesson = {
       title: 'Math: how much room',
       chart: BTC_ROOM_2025,
       presenter: { who: 'tick', mood: 'smile', pose: 'point' },
-      text: 'How much space did that room have? Take the ceiling’s top (the 17 July high, the highest of the three) and the floor’s bottom (the 25 July low). Both are candles you have seen.',
+      text: 'How much space did that room have? Take the ceiling’s top (the 17 July high, the highest of the three) and the floor’s bottom (the 25 July low). They are 120,957.70 and 114,711.90.',
       math: {
         who: 'tick',
         steps: [
@@ -11779,7 +11781,7 @@ const lessonBreakouts: Lesson = {
       title: 'Math: how far, and back',
       chart: BTC_FALSE_2025,
       presenter: { who: 'tick', mood: 'smile', pose: 'point' },
-      text: 'Let’s do the math: how far over the top was the 13 August close, and how far back was the next one?',
+      text: 'Let’s do the math: how far over the top, 120,957.70, was the 13 August close, and how far back was the next one?',
       math: {
         who: 'tick',
         steps: [
@@ -12029,7 +12031,7 @@ const lessonLevelPlan: Lesson = {
       title: 'Math: floor against middle',
       art: 'rewardRiskZone',
       presenter: { who: 'tock', mood: 'smile', pose: 'point' },
-      text: 'Same chart, same stop, same target. Only the entry changes: 116,000.00 at the floor, or 117,500.00, about where 21 July closed. Fees (0.1% each way on Spot) and a worse fill are left out. Size (Lesson 19): at the floor, risking $20 means about 0.0133 BTC, about $1,550 of coin.',
+      text: 'Same chart, same stop 114,500.00, same target 119,500.00. Only the entry changes: 116,000.00 at the floor, or 117,500.00, about where 21 July closed. Fees (0.1% each way on Spot) and a worse fill are left out. Size (Lesson 19): at the floor, risking $20 means about 0.0133 BTC, about $1,550 of coin.',
       math: {
         who: 'tock',
         steps: [
@@ -12854,7 +12856,7 @@ const lessonLean: Lesson = {
       title: 'Math: how far under',
       chart: BTC_REAL_2021,
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'Let’s do the math. The same sum on both closes. How far under its last swing low did each one fall?',
+      text: 'Let’s do the math. The same sum on both closes. How far under its last swing low did each close? 2021: swing low 62,304.06, close 60,104.47. 2024: swing low 62,676.36, close 60,812.41.',
       math: {
         who: 'tock',
         steps: [
@@ -13223,7 +13225,7 @@ const lessonThreeCharts: Lesson = {
       title: 'Case 3: what came next',
       chart: LINK_FALSE_2026,
       presenter: { who: 'tock', mood: 'frank', pose: 'point' },
-      text: 'What came next. By 3 August a lower high and a lower low were known (swing points show only after later candles). So our rule turned down then, and it was wrong. On 22 August LINK’s high was 12.61, about 54% over the 31 July close. We name no cause. A rule can be wrong, and a plan is for that.',
+      text: 'What came next. By 3 August a lower high and a lower low were known (swing points show only after later candles). So our rule turned down then, and it was wrong. On 22 August LINK’s high was 12.61, about 54% over the 31 July close, about 8.17. We name no cause. A rule can be wrong, and a plan is for that.',
       math: {
         who: 'tick',
         steps: [
@@ -13773,7 +13775,7 @@ const lessonPauseShapes: Lesson = {
       title: 'The way out, and a measure',
       chart: BTC_BOX_BREAK_2026,
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'On 19 August Bitcoin closed at 69,338.40, over the ceiling: a close, not a wick (Lesson 41). It broke up, though the box came after a fall of about 29% (Lesson 44). The [[measured move|measured-move]] rule from Lesson 47 measures the box’s height again, from the broken line. The next day’s high passed the target, but that is [[hindsight|hindsight]], from Lesson 17: one box, and the name does not say which way.',
+      text: 'On 19 August Bitcoin closed at 69,338.40, over the ceiling: a close, not a wick (Lesson 41). It broke up, though the box came after a fall of about 29% (Lesson 44). The [[measured move|measured-move]] rule from Lesson 47 measures the box’s height again, from the broken line: ceiling 66,968.50, floor 61,308.80. The next day’s high passed the target, but that is [[hindsight|hindsight]], from Lesson 17: one box, and the name does not say which way.',
       math: {
         who: 'tick',
         steps: [
@@ -14079,7 +14081,7 @@ const lessonTriangles: Lesson = {
       title: 'The way out, and a target',
       chart: BTC_TRI_BREAK_2023,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'On 1 December 2023 Bitcoin closed at 38,685.00, over the ceiling: a [[breakout|breakout]] (Lesson 41). But only 0.56% over, a thin one, and Lesson 41’s count found thin breaks came back more often. For a target, use the [[measured move|measured-move]] (Lesson 47): the triangle’s height at its widest, added to the ceiling. A break down measures the same height down from the lower line.',
+      text: 'On 1 December 2023 Bitcoin closed at 38,685.00, over the ceiling: a [[breakout|breakout]] (Lesson 41). But only 0.56% over, a thin one, and Lesson 41’s count found thin breaks came back more often. For a target, use the [[measured move|measured-move]] (Lesson 47): the triangle’s height at its widest, added to the ceiling. It runs from 34,601.00 up to the ceiling, 38,470.71. A break down measures the same height down from the lower line.',
       math: {
         who: 'tick',
         steps: [
@@ -15552,9 +15554,9 @@ const lessonFibRetracement: Lesson = {
         who: 'tock',
         steps: [
           { label: 'The climb', sum: '60.00 − 40.00 = 20.00' },
-          { label: '38.2% of it', sum: '20.00 × 0.382 = 7.64' },
+          { label: '38.2% of it', sum: '20.00 × 38.2% = 7.64' },
           { label: 'The 38.2% line', sum: '60.00 − 7.64 = 52.36' },
-          { label: '50% of it', sum: '20.00 × 0.5 = 10.00' },
+          { label: '50% of it', sum: '20.00 × 50% = 10.00' },
           { label: 'The 50% line', sum: '60.00 − 10.00 = 50.00' },
         ],
         answer:
@@ -16486,7 +16488,7 @@ const lessonMomentumRsi: Lesson = {
     {
       title: 'Math: two days, one coin',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'Let’s do the math. Real Bitcoin closes on Bybit spot. On the Spot market’s 1d chart (normal candles), a Momentum line with Length 10 shows these two figures. Let’s compare 27 August with 3 September 2026.',
+      text: 'Let’s do the math. Real Bitcoin closes on Bybit spot. On the Spot market’s 1d chart (normal candles), a Momentum line with Length 10 shows these two figures. Closes: 27 August 80,246.60, ten days before 64,533.20. 3 September 2026 81,264.60, ten before 78,986.40.',
       math: {
         who: 'tick',
         steps: [
@@ -16537,8 +16539,8 @@ const lessonMomentumRsi: Lesson = {
         who: 'tock',
         steps: [
           { label: 'Add both', sum: '7,122.10 + 2,438.70 = 9,560.80' },
-          { label: 'Up share', sum: '7,122.10 ÷ 9,560.80 = 0.7449' },
-          { label: 'Out of 100', sum: '0.7449 × 100 = 74.5' },
+          { label: 'Up share', sum: '7,122.10 ÷ 9,560.80 ≈ 0.7449' },
+          { label: 'Out of 100', sum: '0.7449 × 100 ≈ 74.5' },
         ],
         answer:
           'About **74.5**: nearly three quarters of the movement was up. The full RSI line read **73.5** that day, because it weighs the newest days a little more.',
@@ -16802,7 +16804,7 @@ const lessonMacd: Lesson = {
       title: 'Math: fast minus slow',
       chart: BTC_MACD_MAY_2026,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Let’s do the math. Real Bitcoin on Bybit spot, 12 May 2026. Worked from the daily closes, the 12-day EMA is about 80,131.66 and the 26-day EMA about 78,269.26. On the Spot 1d chart, with the Candles chart type, MACD with its defaults shows their gap on that day.',
+      text: 'Let’s do the math. Real Bitcoin on Bybit spot, 12 May 2026. Worked from the daily closes, the 12-day EMA is about 80,131.66 and the 26-day EMA about 78,269.26. On the Spot 1d chart, with the Candles chart type, MACD with its defaults shows their gap. That day closed at 80,496.40.',
       math: {
         who: 'tock',
         steps: [
@@ -17737,14 +17739,14 @@ const lessonSqueeze: Lesson = {
       title: 'Math: how big was the first big day?',
       chart: BTC_SQUEEZE_RANGE_2026,
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'From Lesson 26, the [[average range|average-range]] is how far a coin usually travels in a day. On 19 August Bitcoin left its quiet. Compare that day with the 14 days before it, 5 to 18 August.',
+      text: 'From Lesson 26, the [[average range|average-range]] is how far a coin usually travels in a day. On 19 August, high 70,059.30 and low 64,164.00, Bitcoin left its quiet. Compare that day with the 14 days before it, 5 to 18 August.',
       math: {
         who: 'tick',
         steps: [
           { label: 'Range of 19 August', sum: '70,059.30 − 64,164.00 = 5,895.30' },
           { label: 'Add the 14 ranges', sum: '1,152.70 + 831.90 + … + 1,027.60 = 14,534.10' },
           { label: 'Divide by 14', sum: '14,534.10 ÷ 14 = 1,038.15' },
-          { label: 'How many times bigger', sum: '5,895.30 ÷ 1,038.15 = 5.68' },
+          { label: 'How many times bigger', sum: '5,895.30 ÷ 1,038.15 ≈ 5.68' },
         ],
         answer:
           'The first big day was about **5.7 times** the usual swing of the 14 days before it.',
@@ -18000,13 +18002,13 @@ const lessonAtr: Lesson = {
       title: 'Math: one day moves the line',
       chart: BTC_ATR_BUILD_2026,
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'Real Bitcoin, picked afterwards (Lesson 17). The ATR on 2 December 2026 was 2,765.59. On 3 December the high was 59,648.40 and the low 50,848.00, a true range of 8,800.40.',
+      text: 'Real Bitcoin, picked afterwards (Lesson 17). To update it: old ATR × 13, plus today’s range, then divide by 14. The ATR on 2 December 2026 was 2,765.59. On 3 December the high was 59,648.40 and the low 50,848.00, a true range of 8,800.40.',
       math: {
         who: 'tock',
         steps: [
           { label: 'Old ATR times 13', sum: '2,765.59 × 13 = 35,952.67' },
           { label: 'Add today’s range', sum: '35,952.67 + 8,800.40 = 44,753.07' },
-          { label: 'Divide by 14', sum: '44,753.07 ÷ 14 = 3,196.65' },
+          { label: 'Divide by 14', sum: '44,753.07 ÷ 14 ≈ 3,196.65' },
         ],
         answer:
           'One wild day lifted the ATR from 2,765.59 to **3,196.65**, about 16%. The next day, 4 December, lifts it again to 3,811.08.',
@@ -18325,7 +18327,7 @@ const lessonEntryStyles: Lesson = {
       title: 'Math: a closer stop',
       chart: SOL_ENTRY_RETURN_2026,
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'Let’s do the math. Zoe accepts losing 14.00 USDT (made up) on either entry, with the same stop, 105.50. Size is that loss divided by the stop distance (Lesson 19). At the return, the stop is only 2.00 away, under half of Solana’s usual day, 4.2: Lesson 26 calls that too tight. We use it to show the sum. Fees are left out.',
+      text: 'Let’s do the math. The break entry was 112.74, the return entry 107.50. Zoe accepts losing 14.00 USDT (made up) on either entry, with the same stop, 105.50. Size is that loss divided by the stop distance (Lesson 19). At the return, the stop is only 2.00 away, under half of Solana’s usual day, 4.2: Lesson 26 calls that too tight. We use it to show the sum. Fees are left out.',
       math: {
         who: 'tick',
         steps: [
@@ -18613,7 +18615,7 @@ const lessonEarlyOrProof: Lesson = {
       title: 'Math: the price of waiting',
       chart: SOL_PROOF_2026,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Let’s do the math: how much more did the waiting buyer pay, compared with a buyer at the zone’s top?',
+      text: 'Let’s do the math: how much more did the waiting buyer pay, compared with a buyer at the zone’s top? She paid the close, 112.74; the zone’s top was 107.37.',
       math: {
         who: 'tock',
         steps: [
@@ -19766,16 +19768,16 @@ const lessonExitPlan: Lesson = {
       title: 'Math: three exits, one trade',
       chart: SOL_EXIT_2026,
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'Real Solana prices, 13 to 23 January 2026. Bought at the 145.52 close, over the 6 January high of 143.46. Three exits, each on its own: the sign (the first close back under 143.46), a stop 4% under the entry (139.70) and a clock (day 10). Let’s do the math.',
+      text: 'Real Solana prices, 13 to 23 January 2026. Bought at the 145.52 close, over the 6 January high of 143.46. Three exits, each on its own: the sign (the first close back under 143.46), a stop 4% under the entry (139.70) and a clock (day 10). The sign sold at 142.42, day 10 at 127.43. Let’s do the math.',
       math: {
         who: 'tock',
         steps: [
           { label: 'Sell on the sign', sum: '142.42 − 145.52 = −3.10' },
           { label: 'Sell at the stop', sum: '139.70 − 145.52 = −5.82' },
           { label: 'Sell on the clock', sum: '127.43 − 145.52 = −18.09' },
-          { label: 'Sign, as a share', sum: '−3.10 ÷ 145.52 = −0.021' },
-          { label: 'Stop, as a share', sum: '−5.82 ÷ 145.52 = −0.040' },
-          { label: 'Clock, as a share', sum: '−18.09 ÷ 145.52 = −0.124' },
+          { label: 'Sign, as a share', sum: '−3.10 ÷ 145.52 ≈ −0.021' },
+          { label: 'Stop, as a share', sum: '−5.82 ÷ 145.52 ≈ −0.040' },
+          { label: 'Clock, as a share', sum: '−18.09 ÷ 145.52 ≈ −0.124' },
         ],
         answer:
           'The sign sold at about **−2.1%** (15 January), the 4% stop at **−4.0%** (touched 18 January) and the clock at **−12.4%** (23 January). Before fees. A real stop can fill lower than its price (Lesson 23).',
@@ -20124,10 +20126,10 @@ const lessonTrailingStop: Lesson = {
       math: {
         who: 'tick',
         steps: [
-          { label: 'Fee on the buy', sum: '500.00 × 0.001 = 0.50' },
+          { label: 'Fee on the buy', sum: '500.00 × 0.1% = 0.50' },
           { label: 'Sale at the entry price', sum: '5 × 100.00 = 500.00' },
           { label: 'Price result', sum: '500.00 − 500.00 = 0.00' },
-          { label: 'Fee on the sell', sum: '500.00 × 0.001 = 0.50' },
+          { label: 'Fee on the sell', sum: '500.00 × 0.1% = 0.50' },
           { label: 'Both fees', sum: '0.50 + 0.50 = 1.00' },
           { label: 'Result after fees', sum: '0.00 − 1.00 = −1.00' },
         ],
@@ -21364,7 +21366,7 @@ const lessonReadSetup: Lesson = {
       title: 'Math: the stop, the reward, the ratio',
       chart: BTC_READ_FIRED,
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'On 2 July Bitcoin closed at 61,557.60, over the trigger: the trigger has fired. One check is left before the click: what the plan risks and what it can win (Lesson 24’s ratio, Lesson 55’s wins needed). Real prices, before fees and any worse fill. Let’s do the math.',
+      text: 'On 2 July Bitcoin closed at 61,557.60, over the trigger: the trigger has fired. One check is left before the click: what the plan risks and what it can win (Lesson 24’s ratio, Lesson 55’s wins needed). Floor 57,802.20, one average range 2,271.35, target 65,624.70. Real prices, before fees and any worse fill. Let’s do the math.',
       math: {
         who: 'tick',
         steps: [
@@ -22948,7 +22950,7 @@ const lessonCoinProfit: Lesson = {
         steps: [
           { label: 'Value spent', sum: '12.00 + 15.00 + 10.00 = 37.00' },
           { label: 'Value before', sum: '10.00 + 20.00 + 8.00 = 38.00' },
-          { label: 'SOPR', sum: '37.00 ÷ 38.00 = 0.97' },
+          { label: 'SOPR', sum: '37.00 ÷ 38.00 ≈ 0.97' },
         ],
         answer:
           '**0.97**: just under break even. It is a ratio, so 1 is level for any size. These coins were spent for about 3% less than their last price. Now the first card’s coins, A, B and C. Today: 9.00 + 11.00 + 5.00 = 25.00. Stickers: 6.00 + 14.00 + 5.00 = 25.00. So 1.00: level, with one winner and one loser. Fees left out.',
@@ -23793,12 +23795,12 @@ const lessonBreakEven: Lesson = {
     {
       title: 'Math: expectancy',
       presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
-      text: 'Her 20 trades from Lesson 83: won 367.00, lost 273.00, net 94.00. So 40% wins, an average win of 45.875 and an average loss of 22.75. R (Lesson 83) is her planned loss, 25.00. Let’s do the math.',
+      text: 'Her 20 trades from Lesson 83: won 367.00, lost 273.00, net 94.00. So 40% wins and 60% losses, an average win of 45.875 and an average loss of 22.75. R (Lesson 83) is her planned loss, 25.00. Let’s do the math.',
       math: {
         who: 'tick',
         steps: [
-          { label: 'Win side', sum: '0.40 × 45.875 = 18.35' },
-          { label: 'Loss side', sum: '0.60 × 22.75 = 13.65' },
+          { label: 'Win side', sum: '40% × 45.875 = 18.35' },
+          { label: 'Loss side', sum: '60% × 22.75 = 13.65' },
           { label: 'Expectancy', sum: '18.35 − 13.65 = 4.70' },
           { label: 'Check by net', sum: '94.00 ÷ 20 = 4.70' },
           { label: 'In R', sum: '4.70 ÷ 25.00 = 0.188' },
@@ -24308,10 +24310,10 @@ const lessonRuleSheet: Lesson = {
       math: {
         who: 'tock',
         steps: [
-          { label: 'Stop, 4% under', sum: '111,256.30 × 0.96 = 106,806.05' },
-          { label: 'Target, 8% over', sum: '111,256.30 × 1.08 = 120,156.80' },
-          { label: 'Risk per coin', sum: '111,256.30 − 106,806.05 = 4,450.25' },
-          { label: 'Gain per coin', sum: '120,156.80 − 111,256.30 = 8,900.50' },
+          { label: 'Risk a coin, 4%', sum: '111,256.30 × 4% ≈ 4,450.25' },
+          { label: 'Stop price', sum: '111,256.30 − 4,450.25 = 106,806.05' },
+          { label: 'Gain a coin, 8%', sum: '111,256.30 × 8% ≈ 8,900.50' },
+          { label: 'Target price', sum: '111,256.30 + 8,900.50 = 120,156.80' },
           { label: 'Gain in R', sum: '8,900.50 ÷ 4,450.25 = 2.00' },
         ],
         answer: 'The target pays **+2.00R** and a stop costs **−1.00R**, before fees.',
@@ -24574,7 +24576,7 @@ const lessonBacktest: Lesson = {
           { label: 'Fee a trade, in R', sum: '0.2 ÷ 4 = 0.05' },
           { label: 'Fees on 63 trades', sum: '63 × 0.05 = 3.15' },
           { label: 'R after fees', sum: '7.80 − 3.15 = 4.65' },
-          { label: 'Share taken by fees', sum: '3.15 ÷ 7.80 = 0.404' },
+          { label: 'Share taken by fees', sum: '3.15 ÷ 7.80 ≈ 0.404' },
         ],
         answer:
           'Fees take about 3.15R of the 7.80R, about **40%**. The exact total after fees is 4.64R (4.6449: each trade’s exit fee follows its exit price, so 0.05R is a close average).',
@@ -25215,11 +25217,11 @@ const lessonAfterLoss: Lesson = {
       math: {
         who: 'tock',
         steps: [
-          { label: 'Win, counted half', sum: '100 × 0.5 = 50' },
-          { label: 'Loss, counted half', sum: '80 × 0.5 = 40' },
+          { label: 'Win, counted half', sum: '100 ÷ 2 = 50' },
+          { label: 'Loss, counted half', sum: '80 ÷ 2 = 40' },
           { label: 'Average result', sum: '50 − 40 = 10' },
           { label: 'Loss, doubled', sum: '80 × 2 = 160' },
-          { label: 'Doubled, counted half', sum: '160 × 0.5 = 80' },
+          { label: 'Doubled, counted half', sum: '160 ÷ 2 = 80' },
           { label: 'How it may feel', sum: '50 − 80 = −30' },
         ],
         answer:
@@ -25264,7 +25266,7 @@ const lessonAfterLoss: Lesson = {
       title: 'Math: doubling after each loss',
       art: 'doubleBars',
       presenter: { who: 'tock', mood: 'thinking', pose: 'point' },
-      text: 'Zoe has 10,000 and risks 1%, which is 100 (Lesson 19). After each loss she doubles the risk, and every stop is hit. Made up, fees left out, an example, not advice. Let’s do the math.',
+      text: 'Zoe has 10,000 and risks 1%, which is 100 (Lesson 19). After each loss she doubles the risk (100, 200, 400, 800), and every stop is hit. Made up, fees left out, an example, not advice. Let’s do the math.',
       math: {
         who: 'tock',
         steps: [
@@ -25476,14 +25478,14 @@ const lessonTooSure: Lesson = {
       title: 'Math: a busy week’s fees',
       art: 'fares',
       presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
-      text: 'From Lesson 28, every ticket has a fare. Lena makes 4 round trips a day, 5 days a week, with all her money each time. A round trip is a buy and a sell, and each fill costs our spot fee of 0.1%. Let’s do the math.',
+      text: 'From Lesson 28, every ticket has a fare. Lena makes 4 round trips a day, 5 days a week, with all her money each time. A round trip is two fills, a buy and a sell, and each fill costs our spot fee of 0.1%. Let’s do the math.',
       math: {
         who: 'tick',
         steps: [
           { label: 'Fills a day', sum: '4 × 2 = 8' },
           { label: 'Fills a week', sum: '8 × 5 = 40' },
-          { label: 'Fees added up, in %', sum: '40 × 0.1 = 4.0%' },
-          { label: 'One round trip a week', sum: '2 × 0.1 = 0.2%' },
+          { label: 'Fees added up, in %', sum: '40 × 0.1% = 4.0%' },
+          { label: 'One round trip a week', sum: '2 × 0.1% = 0.2%' },
         ],
         answer:
           'About **4%** of the money goes to fees in one week (3.9% exactly, since each fee comes off a slightly smaller amount), before spread and slippage (Lessons 14 and 16). One round trip a week costs about **0.2%**.',
@@ -25645,7 +25647,7 @@ const lessonStoriesWeTell: Lesson = {
       title: 'Math: luck makes a list',
       art: 'leaderboard',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'A made-up game: 1,000 traders, each month up or down like a coin flip. How many are green six months in a row by luck alone? And twelve? Let’s do the math.',
+      text: 'A made-up game: 1,000 traders, each month up or down like a coin flip: a 0.5 chance of each. How many are green six months in a row by luck alone? And twelve? Let’s do the math.',
       math: {
         who: 'tock',
         steps: [
@@ -25884,8 +25886,7 @@ const lessonSteadyHands: Lesson = {
       math: {
         who: 'tock',
         steps: [
-          { label: 'Risk per trade', sum: '10,000 × 0.01 = 100' },
-          { label: 'Day limit', sum: '10,000 × 0.02 = 200' },
+          { label: 'Day limit', sum: '10,000 × 2% = 200' },
           { label: 'Stops that fit', sum: '200 ÷ 100 = 2' },
           { label: 'Account at the line', sum: '10,000 − 200 = 9,800' },
         ],
@@ -26618,14 +26619,14 @@ const lessonMoneyRules: Lesson = {
       title: 'Math: one rule, two sizes',
       art: 'sizeFromRisk',
       presenter: { who: 'tock', mood: 'smile', pose: 'point' },
-      text: 'From Lesson 19, size is the loss you accept divided by the stop distance. Here size means how many USDT you buy. From Lesson 29, the rule stays at any account size. Made up: a 4% stop, a 1% rule, two accounts. Let’s do the math.',
+      text: 'From Lesson 19, size is the loss you accept divided by the stop distance. Here size means how many USDT you buy. From Lesson 29, the rule stays at any account size. Made up: a 4% stop, a 1% rule, accounts of 10,000.00 and 750.00. Let’s do the math.',
       math: {
         who: 'tock',
         steps: [
-          { label: 'Practice risk', sum: '10,000.00 × 0.01 = 100.00' },
-          { label: 'Practice size, 4% stop', sum: '100.00 ÷ 0.04 = 2,500.00' },
-          { label: 'Small account risk', sum: '750.00 × 0.01 = 7.50' },
-          { label: 'Small account size', sum: '7.50 ÷ 0.04 = 187.50' },
+          { label: 'Practice risk', sum: '10,000.00 × 1% = 100.00' },
+          { label: 'Practice size, 4% stop', sum: '100.00 ÷ 4% = 2,500.00' },
+          { label: 'Small account risk', sum: '750.00 × 1% = 7.50' },
+          { label: 'Small account size', sum: '7.50 ÷ 4% = 187.50' },
         ],
         answer:
           '**The same 1% rule and the same 4% stop give a size of 187.50 instead of 2,500.00, about 13 times smaller.** The rule stays the same; how the money feels changes. The question is whether you could watch the account fall and still follow your plan. Made up, not advice.',
@@ -26635,7 +26636,7 @@ const lessonMoneyRules: Lesson = {
       title: 'Math: a flat cost hurts small',
       art: 'flatCostBars',
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'A percent fee takes the same share at any size (Lesson 29: the dollars change, the percent does not). A flat cost does not. A network fee does not depend on the amount you send (Lesson 9). Made up: a flat fee of 1.00 to send money out, on a small amount and on a large one. A real exchange’s fees and minimums are its own: check yours.',
+      text: 'A percent fee takes the same share at any size (Lesson 29: the dollars change, the percent does not). A flat cost does not. A network fee does not depend on the amount you send (Lesson 9). Made up: a flat fee of 1.00 to send money out, on 100.00 and on 2,000.00. A real exchange’s fees and minimums are its own: check yours.',
       math: {
         who: 'tick',
         steps: [
@@ -26681,11 +26682,11 @@ const lessonMoneyRules: Lesson = {
       title: 'Money out, decided early',
       art: 'moneyOut',
       presenter: { who: 'tock', mood: 'calm', pose: 'point' },
-      text: 'A money-out rule is decided before the gain exists. The share is yours: the sums below use a made-up quarter of a made-up gain, not advice. Money taken out is no longer at risk in the account. Selling to take money out may be taxed (Lesson 12). This app has no withdrawals: practice money cannot leave it.',
+      text: 'A money-out rule is decided before the gain exists. The share is yours: the sums below use a made-up quarter (25%) of a made-up gain of 120.00, not advice. Money taken out is no longer at risk in the account. Selling to take money out may be taxed (Lesson 12). This app has no withdrawals: practice money cannot leave it.',
       math: {
         who: 'tock',
         steps: [
-          { label: 'Take out a quarter', sum: '120.00 × 0.25 = 30.00' },
+          { label: 'Take out a quarter', sum: '120.00 × 25% = 30.00' },
           { label: 'What stays', sum: '120.00 − 30.00 = 90.00' },
         ],
         answer:
@@ -26919,8 +26920,8 @@ const lessonPlatformCheck: Lesson = {
       math: {
         who: 'tock',
         steps: [
-          { label: 'Fee on the buy', sum: '10.00 × 0.001 = 0.01' },
-          { label: 'Fee on the sell', sum: '10.00 × 0.001 = 0.01' },
+          { label: 'Fee on the buy', sum: '10.00 × 0.1% = 0.01' },
+          { label: 'Fee on the sell', sum: '10.00 × 0.1% = 0.01' },
           { label: 'Both fees', sum: '0.01 + 0.01 = 0.02' },
           { label: 'As a share', sum: '0.02 ÷ 10.00 = 0.002' },
         ],
@@ -27188,12 +27189,12 @@ const lessonPlanPage: Lesson = {
       math: {
         who: 'tick',
         steps: [
-          { label: 'Risk in money', sum: '3,000.00 × 0.01 = 30.00' },
+          { label: 'Risk in money', sum: '3,000.00 × 1% = 30.00' },
           { label: 'Stop distance', sum: '12.00 − 11.00 = 1.00' },
           { label: 'Size', sum: '30.00 ÷ 1.00 = 30' },
           { label: 'Cost of the trade', sum: '30 × 12.00 = 360.00' },
           { label: 'Cost as a share', sum: '360.00 ÷ 3,000.00 = 0.12' },
-          { label: 'Room in all, at 5%', sum: '3,000.00 × 0.05 = 150.00' },
+          { label: 'Room in all, at 5%', sum: '3,000.00 × 5% = 150.00' },
         ],
         answer:
           '**Line 6 gives 30 coins.** They cost 12% of the account, yet a hit stop loses about 1%, the 30.00 accepted. A 5% ceiling is 150.00, room for five such risks at once, before fees.',
@@ -27373,11 +27374,11 @@ const lessonBadDay: Lesson = {
       title: 'Math: size from a far stop',
       chart: BTC_STOP_FIRED_2026,
       presenter: { who: 'tick', mood: 'calm', pose: 'point' },
-      text: 'Zoe’s account is made up: 10,000.00. The prices are real, and she buys at the close. She risks 1%. Fees left out. Let’s do the math.',
+      text: 'Zoe’s account is made up: 10,000.00. The prices are real, and she buys at the close. She risks 1%. She pays 61,273.70; her stop is 55,000.00. Fees left out. Let’s do the math.',
       math: {
         who: 'tick',
         steps: [
-          { label: 'Risk accepted', sum: '10,000.00 × 0.01 = 100.00' },
+          { label: 'Risk accepted', sum: '10,000.00 × 1% = 100.00' },
           { label: 'Stop distance', sum: '61,273.70 − 55,000.00 = 6,273.70' },
           { label: 'Size', sum: '100.00 ÷ 6,273.70 ≈ 0.01594 BTC' },
           { label: 'Position value', sum: '0.01594 × 61,273.70 ≈ 976.70' },

@@ -413,6 +413,11 @@ rewritten, and to quizzes, Whys, summaries and titles.
 
   - Every figure comes from the card's own data (the dated candles beside it, noted in a code
     comment), recomputed when written; the same numbers on every card that uses them.
+  - **Every number must be on the screen** (owner 2026-12-24, "where does 2.657 come from?"): each
+    figure in a sum is in the card's text, picture or chart labels, in a step label, or is an earlier
+    step's result (`100` and `1` aside). Don't work one out off screen (`1 + 1.657`, `100% − 40%`), and
+    keep a percent a percent (`× 3%`, never `× 0.03`). A figure from the previous card is repeated on
+    this one. A rounded result uses `≈`. `lessons.test.ts` checks the numbers.
   - 2–6 steps, a short label, one operation (`a − b = c`, `≈` when rounded); the lesson rules test
     checks the shape. The sums don't count toward the 80 words.
   - Our numbers only, never an example from the benchmark course or an owner's illustration of the

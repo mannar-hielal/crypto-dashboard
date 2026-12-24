@@ -2061,6 +2061,10 @@ right answers at positions 2 0 3 1 2 0 3 1 0 2 (0 x3, 1 x2, 2 x3, 3 x2). Text fr
 - **Practice tour pending** (unchanged): `read-the-fill`, `count-your-trades`, `live-size-practice` and `first-check-practice` do not exist in `tours.ts`; the checkpoint has no practice stop.
 - **Ids:** `checkpoint-ch26` in the client's `CHECKPOINT_IDS`, the map, the landing walk, the server's `LEARN_ITEM_IDS`, `LEARN_CHECKPOINT_IDS` and `CHECKPOINT_VERSION`, and the SDK's `LEARN_ITEM_IDS` and `CHECKPOINT_VERSIONS`. No migration.
 
+### 2026-12-24 — Every number in a lesson's sum is on the screen
+
+- Swept the 136 "Let's do the math" cards after the owner could not tell where Lesson 1's 2.657 came from. Sums that used a number worked out off screen now show the step, percents stay percents (`× 3%`, not `× 0.03`), figures from an earlier card are repeated on the card that uses them, and rounded results use `≈`. A new test in `lessons.test.ts` holds it. No screen added or removed, so no progress reset.
+
 ### 2026-12-24 — The lesson footer fades only while there is more to scroll
 
 - The 20 px fade above the pinned Continue was always drawn and washed out the last buttons of a screen that fitted. It now shows only while content is hidden below (`data-more` on the sheet).
