@@ -36,7 +36,6 @@ const ARTS: LessonArtId[] = [
   'friends',
   'lena',
   'zoe',
-  'twoRoads',
   'coinRoad',
   'tollBooth',
   'tickerBadges',
@@ -46,7 +45,6 @@ const ARTS: LessonArtId[] = [
   'ballotBox',
   'calmStormy',
   'stopCoin',
-  'wobbleSteady',
   'steadyPeg',
   'cloakroom',
   'vaultDollar',
@@ -57,7 +55,6 @@ const ARTS: LessonArtId[] = [
   'parkProfit',
   'pegDip',
   'tooSweet',
-  'mailboxWall',
   'keyRing',
   'slotAndKey',
   'walletJobs',
@@ -74,10 +71,8 @@ const ARTS: LessonArtId[] = [
   'purseSafe',
   'sendFee',
   'busBlock',
-  'waitingLine',
   'feeBids',
   'feeSpike',
-  'chainsCompare',
   'simpleComplex',
   'feeCheck',
   'cexMiddle',
@@ -136,18 +131,11 @@ const ARTS: LessonArtId[] = [
   'crowdLast',
   'pumpPlot',
   'fallClimb',
-  'checkTile1',
-  'checkTile2',
-  'checkTile3',
-  'checkTile5',
-  'checkTile6',
   'chartStudy',
-  'planFour',
   'rewardRiskZone',
   'rewardRiskLineUp',
   'stopUnderClimb',
   'macdSignal',
-  'holdersBar',
   'peekHype',
   'watchlist',
   'feesStack',
@@ -155,7 +143,6 @@ const ARTS: LessonArtId[] = [
   'planCardThree',
   'peekFocus',
   'sameDrop',
-  'badRun',
   'exitLine',
   'peekSize',
   'twoCharts',
@@ -169,20 +156,18 @@ const ARTS: LessonArtId[] = [
   'peekQuiet',
   'marginBar',
   'closeLine',
+  'checksFirst',
+  'checksLast',
   'twoMargins',
-  'forcedSell',
   'cascadeLoop',
   'twoLeverageSizes',
   'peekChain',
   'stopNight',
   'stopTrigger',
-  'stopToMarket',
   'stopLossLine',
   'stopWhere',
   'limitVsStop',
   'stopGap',
-  'gapCandle',
-  'stopLimitFork',
   'peekStops',
   'planThree',
   'takeProfitLine',
@@ -221,7 +206,6 @@ const ARTS: LessonArtId[] = [
   'peekTradePlan',
   'chartRecord',
   'peekChartIdeas',
-  'footprints',
   'knownNews',
   'crowdSame',
   'chartCannot',
@@ -234,7 +218,6 @@ const ARTS: LessonArtId[] = [
   'peekSwingPoints',
   'zigzag',
   'swingLate',
-  'stairs',
   'peekReadChart',
   'trendRamp',
   'stopFromLow',
@@ -508,9 +491,7 @@ const ARTS: LessonArtId[] = [
   'twoTrades',
   'tradeLog',
   'levelGap',
-  'btTally',
   'coinTally',
-  'windowRange',
   'logCurve',
   'peekHoldUp',
   'bestOfMany',
@@ -599,13 +580,11 @@ const TELLING: LessonArtId[] = [
   'friends',
   'lena',
   'zoe',
-  'twoRoads',
   'coinRoad',
   'tollBooth',
   'tickerBadges',
   'shopRoad',
   'calmStormy',
-  'wobbleSteady',
   'steadyPeg',
   'cloakroom',
   'vaultDollar',
@@ -628,10 +607,8 @@ const TELLING: LessonArtId[] = [
   'purseSafe',
   'sendFee',
   'busBlock',
-  'waitingLine',
   'feeBids',
   'feeSpike',
-  'chainsCompare',
   'simpleComplex',
   'feeCheck',
   'cexMiddle',
@@ -690,18 +667,11 @@ const TELLING: LessonArtId[] = [
   'crowdLast',
   'pumpPlot',
   'fallClimb',
-  'checkTile1',
-  'checkTile2',
-  'checkTile3',
-  'checkTile5',
-  'checkTile6',
   'chartStudy',
-  'planFour',
   'rewardRiskZone',
   'rewardRiskLineUp',
   'stopUnderClimb',
   'macdSignal',
-  'holdersBar',
   'peekHype',
   'watchlist',
   'feesStack',
@@ -709,7 +679,6 @@ const TELLING: LessonArtId[] = [
   'planCardThree',
   'peekFocus',
   'sameDrop',
-  'badRun',
   'exitLine',
   'peekSize',
   'twoCharts',
@@ -723,20 +692,18 @@ const TELLING: LessonArtId[] = [
   'peekQuiet',
   'marginBar',
   'closeLine',
+  'checksFirst',
+  'checksLast',
   'twoMargins',
-  'forcedSell',
   'cascadeLoop',
   'twoLeverageSizes',
   'peekChain',
   'stopNight',
   'stopTrigger',
-  'stopToMarket',
   'stopLossLine',
   'stopWhere',
   'limitVsStop',
   'stopGap',
-  'gapCandle',
-  'stopLimitFork',
   'peekStops',
   'planThree',
   'takeProfitLine',
@@ -775,7 +742,6 @@ const TELLING: LessonArtId[] = [
   'peekTradePlan',
   'chartRecord',
   'peekChartIdeas',
-  'footprints',
   'knownNews',
   'crowdSame',
   'chartCannot',
@@ -788,7 +754,6 @@ const TELLING: LessonArtId[] = [
   'peekSwingPoints',
   'zigzag',
   'swingLate',
-  'stairs',
   'peekReadChart',
   'trendRamp',
   'stopFromLow',
@@ -1062,9 +1027,7 @@ const TELLING: LessonArtId[] = [
   'twoTrades',
   'tradeLog',
   'levelGap',
-  'btTally',
   'coinTally',
-  'windowRange',
   'logCurve',
   'peekHoldUp',
   'bestOfMany',
@@ -1228,7 +1191,6 @@ describe('LessonArt', () => {
     expect(words('shortGame')).toMatch(/\$60.*\$40.*keep \$20/);
     expect(words('alwaysOpen')).toMatch(/Shop.*Crypto.*open 24\/7/);
     // Chapter 2, Lesson 5: the road scenes say who has their own road, and LINK is set apart
-    expect(words('twoRoads')).toMatch(/Its own road.*Someone else’s road/);
     expect(words('coinRoad')).toMatch(/Its blockchain/);
     expect(words('tollBooth')).toMatch(/Fee.*paid in the coin/);
     expect(words('shopRoad')).toMatch(/Token.*house.*rules/);
@@ -1258,13 +1220,9 @@ describe('LessonArt', () => {
     // Chapter 2, Lesson 8: the fee scenes carry their cards
     expect(words('sendFee')).toMatch(/\+ fee.*a small fee rides along/);
     expect(words('busBlock')).toMatch(/a block.*1 seat left.*limited seats/);
-    expect(words('waitingLine')).toMatch(/high.*mid.*low.*low.*higher fees board first/);
     expect(words('feeBids')).toMatch(/quiet.*busy.*the fee people offer/);
     expect(words('feeSpike')).toMatch(
       /20 Apr ≈ \$128.*early April ≈ \$4.*21 Apr ≈ \$35.*drawn from reported averages/
-    );
-    expect(words('chainsCompare')).toMatch(
-      /a cheap chain.*often cents.*a pricier chain.*dollars when busy/
     );
     expect(words('simpleComplex')).toMatch(/a plain send.*lower fee.*a swap.*higher fee/);
     expect(words('feeCheck')).toMatch(/\$40.*\$12.*look at the fee before you confirm/);
@@ -1416,21 +1374,14 @@ describe('LessonArt', () => {
     expect(words('crowdLast')).toMatch(/early buyers.*the crowd.*arrives last/);
     expect(words('pumpPlot')).toMatch(/quiet buying.*buzz.*group sells.*crash/);
     expect(words('fallClimb')).toMatch(/8\.00.*1\.00.*87\.5%.*700%/);
-    for (const n of [1, 2, 3, 5, 6] as const) {
-      expect(words(`checkTile${n}`)).toMatch(
-        new RegExp(`six checks, one at a time.*now: check ${n}`)
-      );
-    }
     // The pictures that carry their card's own numbers (2026-12-23)
     expect(words('rewardRiskZone')).toMatch(/119,500.*116,000.*114,500.*3,500.*1,500.*2\.33 to 1/);
     expect(words('rewardRiskLineUp')).toMatch(/57\.00.*50\.00.*47\.00.*7\.00.*3\.00.*2\.33 to 1/);
     expect(words('stopUnderClimb')).toMatch(/60\.00.*50\.00.*40\.00.*39\.00/);
-    expect(words('planFour')).toMatch(/Entry.*Stop.*Target.*Size/);
     expect(words('chartStudy')).toMatch(/past prices.*what price did/);
     expect(words('macdSignal')).toMatch(
       /MACD line.*signal line.*a cross.*bars = MACD line minus signal/
     );
-    expect(words('holdersBar')).toMatch(/30%.*30%.*20%.*3 wallets hold 80%.*the rest/);
     // Lesson 16: the watchlist, the fee that follows the money, the eggs, the plan card
     expect(words('watchlist')).toMatch(/ten.*made-up coins.*one pair of eyes/);
     expect(words('feesStack')).toMatch(
@@ -1440,11 +1391,10 @@ describe('LessonArt', () => {
     expect(words('planCardThree')).toMatch(
       /my plan.*why I buy.*what makes me sell.*how much I put in/
     );
-    // Lesson 17: the same fall on two sizes, the bad run, the stop and the size it gives
+    // Lesson 17: the same fall on two sizes, the stop and the size it gives
     expect(words('sameDrop')).toMatch(
       /same fall.*22\.8%.*Lena.*\$200.*lost \$45\.60.*Zoe.*\$2,000.*lost \$456.*ten times the money/
     );
-    expect(words('badRun')).toMatch(/five losses of 10%.*100.*90.*81.*73.*66.*59.*needs \+69%/);
     expect(words('exitLine')).toMatch(/buy at 100.*stop at 95.*5%.*\$10 ÷ 0\.05 = \$200/);
     // Lesson 18: two coins over the same days, and a post that was not true
     expect(words('twoCharts')).toMatch(
@@ -1461,9 +1411,8 @@ describe('LessonArt', () => {
     );
     expect(words('rangeBox')).toMatch(/6 Nov 2025.*high 104,205.*range 3,916.*low 100,289/);
     expect(words('twoRanges')).toMatch(/3\.9%.*Bitcoin.*6\.7%.*Dogecoin.*never always/);
-    // Lesson 20: the margin, the forced sell, the loop, two leverages
+    // Lesson 20: the margin, the loop, two leverages
     expect(words('marginBar')).toMatch(/10x.*\$1,000.*\$100.*cushion/);
-    expect(words('forcedSell')).toMatch(/buyers waiting.*one by one.*slips down the queue/);
     expect(words('cascadeLoop')).toMatch(
       /price falls.*liquidations.*forced sells.*price slips.*round again/
     );
@@ -1472,9 +1421,6 @@ describe('LessonArt', () => {
     expect(words('stopNight')).toMatch(/overnight.*the price slides.*no one is watching/);
     expect(words('stopTrigger')).toMatch(
       /now 80\.00.*stop 76\.00.*nothing happens.*it wakes at a price/
-    );
-    expect(words('stopToMarket')).toMatch(
-      /Stop sell.*waits.*Price hits.*76\.00.*Market.*sale.*at once, at the best bid.*a trigger, not a price/
     );
     expect(words('stopLossLine')).toMatch(
       /SunCoin 80\.00.*stop-loss sell 76\.00.*5%.*limits a loss, it does not remove one/
@@ -1487,12 +1433,6 @@ describe('LessonArt', () => {
     );
     expect(words('stopGap')).toMatch(
       /made-up numbers.*stop 76\.00.*sold at 75\.60.*not a promised price/
-    );
-    expect(words('gapCandle')).toMatch(
-      /8 Nov 2022.*19:00 UTC.*open 18,591\.5.*high 18,712\.5.*close 18,250\.5.*a stop at 18,000.*low 16,800.*9\.6% under the open/
-    );
-    expect(words('stopLimitFork')).toMatch(
-      /trigger.*Stop \(market\).*price not fixed.*Stop-limit.*your price or no fill.*not available here/
     );
     // Lesson 22: the note, the take-profit, the size, reward against risk, the pair, the stale pair
     expect(words('planThree')).toMatch(
@@ -1569,9 +1509,6 @@ describe('LessonArt', () => {
     expect(words('journalPattern')).toMatch(/bought above my price.*read what repeats/);
     // Lesson 29: a record of candles, footprints, a known date, three people, what a candle cannot show
     expect(words('chartRecord')).toMatch(/\?.*a record, not a crystal ball/);
-    expect(words('footprints')).toMatch(
-      /footprints in sand.*\?.*where it went and which way.*not where it will stop/
-    );
     expect(words('knownNews')).toMatch(
       /the day.*weeks of buying.*a known date is mostly priced in/
     );
@@ -1592,9 +1529,6 @@ describe('LessonArt', () => {
     // Lesson 31: a zigzag, five real highs, two steps of made-up prices
     expect(words('zigzag')).toMatch(/tops and bottoms both climb/);
     expect(words('swingLate')).toMatch(/swing high.*stay lower.*Today:.*not yet.*two days later/);
-    expect(words('stairs')).toMatch(
-      /swing highs.*swing lows.*70.00.*74.00.*\+4.00.*62.00.*65.00.*\+3.00.*above zero/
-    );
     // Lesson 32: a ramp under two lows, a stop under a swing low, the five steps
     expect(words('trendRamp')).toMatch(/16 Apr low.*29 Apr low.*two lows draw the line/);
     expect(words('stopFromLow')).toMatch(
@@ -2393,31 +2327,9 @@ describe('LessonArt', () => {
     expect(words('coinTally')).toMatch(
       /Bitcoin.*Solana.*Chainlink.*all 195.*solid: before fees · faded: after fees/
     );
-    expect(words('windowRange')).toMatch(
-      /63 trades: win rate 30% to 56%.*windows of 25: win rate 36% to 52%.*windows of 25: R −0\.05 to \+0\.44.*39 overlapping windows/
-    );
     expect(words('logCurve')).toMatch(
       /High \+3\.00R, trade 3.*9 Aug 2021.*Low −3\.36R, trade 17.*16 Dec 2022.*End \+7\.80R.*fall 6\.36R/
     );
-    expect(words('btTally')).toMatch(
-      /5 Jul 2021 to 20 Dec 2026.*\+7\.80R.*63 trades: 27 up, 36 down/
-    );
-    // The 63 bars: 27 green, 36 red; the running total ends at 7.80 R (104 − 7.8 × 6 = 57.2) and the 63 results add to it
-    const bt = Array.from(
-      render(<LessonArt id="btTally" />).container.querySelectorAll('rect[class*="body"]')
-    );
-    expect(bt.filter((r) => /up/.test(r.getAttribute('class') ?? ''))).toHaveLength(27);
-    expect(bt.filter((r) => /down/.test(r.getAttribute('class') ?? ''))).toHaveLength(36);
-    expect(
-      Number(
-        render(<LessonArt id="btTally" />)
-          .container.querySelector('path')!
-          .getAttribute('d')!
-          .split(' L ')
-          .pop()!
-          .split(' ')[1]
-      )
-    ).toBeCloseTo(57.2, 6);
     // The log curve's last point is the same +7.80R, at 100 − 7.8 × 6.2
     expect(
       Number(

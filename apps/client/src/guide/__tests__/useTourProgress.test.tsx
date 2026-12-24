@@ -40,8 +40,8 @@ const item = (itemId: string, status: string) => ({
   updatedAt: '2026-10-11T00:00:00Z',
 });
 
-/** Lesson 1's last screen as its funnel step: `stepBase` (100) + its screens */
-const LESSON_01_LAST_STEP = 100 + lessonScreens(getLesson('lesson-01')).length;
+/** Lesson 1's last screen as its funnel step: `stepBase` (140) + its screens */
+const LESSON_01_LAST_STEP = 140 + lessonScreens(getLesson('lesson-01')).length;
 
 describe('useTourProgress', () => {
   beforeEach(() => {
@@ -672,7 +672,7 @@ describe('useTourProgress', () => {
       setProgress.mockClear();
       rerender();
       await waitFor(() =>
-        expect(setProgress).toHaveBeenCalledWith('lesson-01', 'started', 'tok2', 101 + 4)
+        expect(setProgress).toHaveBeenCalledWith('lesson-01', 'started', 'tok2', 141 + 4)
       );
     });
 
@@ -789,7 +789,7 @@ describe('useTourProgress', () => {
     it('should load how far each begun lesson got, ignoring a step from an earlier version', async () => {
       await loaded([
         { ...item('lesson-coins', 'started'), step: 66 },
-        // Lesson 1's steps 1–100 were its earlier versions': no screen today
+        // Lesson 1's steps 1–140 were its earlier versions': no screen today
         { ...item('lesson-01', 'started'), step: 5 },
       ]);
       expect(useLessonStore.getState().reached).toEqual({ 'lesson-coins': 5 });
@@ -848,15 +848,15 @@ describe('useTourProgress', () => {
       act(() => useLessonStore.getState().close());
       expect(calls()).toEqual([
         { name: 'tour_started', itemId: 'lesson-01' },
-        // Lesson 1's screens count from 101 (`stepBase`): 1–100 are its earlier versions'
-        { name: 'tour_step', itemId: 'lesson-01', stepId: 'lesson-01.101' },
-        { name: 'tour_step', itemId: 'lesson-01', stepId: 'lesson-01.102' },
-        { name: 'tour_closed', itemId: 'lesson-01', stepId: 'lesson-01.102' },
+        // Lesson 1's screens count from 141 (`stepBase`): 1–140 are its earlier versions'
+        { name: 'tour_step', itemId: 'lesson-01', stepId: 'lesson-01.141' },
+        { name: 'tour_step', itemId: 'lesson-01', stepId: 'lesson-01.142' },
+        { name: 'tour_closed', itemId: 'lesson-01', stepId: 'lesson-01.142' },
       ]);
       // How far it got, once per new furthest screen (the map's ring, 2026-11-12); no finish
       expect(setProgress.mock.calls).toEqual([
-        ['lesson-01', 'started', 'tok', 101],
-        ['lesson-01', 'started', 'tok', 102],
+        ['lesson-01', 'started', 'tok', 141],
+        ['lesson-01', 'started', 'tok', 142],
       ]);
       setProgress.mockClear();
 
