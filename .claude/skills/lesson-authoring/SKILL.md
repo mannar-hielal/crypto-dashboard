@@ -70,12 +70,11 @@ The benchmark course is a **coverage and format benchmark**, not a source text.
      instruction. **This drives the work.** Rows with an empty instruction are not started: list them
      and ask.
 2. The tone: the beginner tone in "Writing the cards" below (owner 2026-11-16).
-3. The lessons: `apps/client/src/guide/lessons.ts`. Ids in code: `lesson-01` (Lesson 1),
-   `lesson-ownership` (Lesson 2), `lesson-02` (Lesson 3), `lesson-04` (Lesson 4), `lesson-coins` (Lesson 5,
-   chapter 2's first lesson), `lesson-stablecoins` (Lesson 6), `lesson-wallets` (Lesson 7), `lesson-fees` (Lesson 8), `lesson-dapps` (Lesson 9), `lesson-first-buy` (Lesson 10, chapter 3's first lesson), `lesson-pairs` (Lesson 11), `lesson-order-book` (Lesson 12), `lesson-orders` (Lesson 13). The chapter's
-   checkpoints are in `learn/checkpoints.ts` (`checkpoint-ch1` version 3, `checkpoint-ch2` version 1: ten questions, pass at eight):
-   a new chapter gets its own, with its question-set version in `CHECKPOINT_VERSIONS` (SDK) and
-   `CHECKPOINT_VERSION` (server).
+3. The lessons: `apps/client/src/guide/lessons.ts` (100 lessons since 2026-12-24). A lesson's number is
+   not in its id (`lesson-02` is Lesson 3, `lesson-hot-cold` Lesson 8): read `number` and `id` there, and
+   the order from `learn/path.ts`; never keep a copy of the list here. Each chapter has a checkpoint in
+   `learn/checkpoints.ts` (ten questions, pass at eight); its question-set version is in
+   `CHECKPOINT_VERSIONS` (SDK) and `CHECKPOINT_VERSION` (server).
 
 ## Benchmark screenshots: where they live (owner 2026-11-14)
 
@@ -121,9 +120,10 @@ guided-learning-topics/
    - which concepts each screen covers (every _take_ concept appears at least once).
    - the practice trades offered: each card whose concept is a buy, sell, long or short, and the
      tour it starts (see "Practise it for real" below).
-   - **Length vs the current caps.** `lessons.test.ts` allows at most 16 teaching cards of at most
-     80 words, up to six questions (at most three of them `checks`; Lesson 7 asks eight, owner 2026-11-22, a named exception in the lesson rules test), at most two `[[terms]]` a card
-     (raised by the owner, 2026-11-16, to fit a benchmark-length lesson of ~23–25 screens).
+   - **Length** (owner 2026-12-24): aim for **13–17 screens**. Beginners found 20 or more too long.
+     `lessons.test.ts` allows at most 16 teaching cards of at most 80 words, up to six questions (at most
+     three of them `checks`), and at most two `[[terms]]` a card. A topic that needs more than 17 screens is
+     summarised first and, if it can't be, split in two (see "Shortening or splitting a released lesson").
      **Beyond that:** don't silently go past the caps: offer the owner the choice for that lesson
      — raise them, or split the topic into two lessons. A new lesson id must be added everywhere
      that checks it, in the same change: `LESSON_IDS` (client), the path (`learn/path.ts`), the
@@ -168,6 +168,31 @@ guided-learning-topics/
 9. **Coverage check before the PR:** go down the step-1 checklist; every _take_ concept is ticked
    with the screen that teaches it. Report any gap. It comes last so that the fixes from steps 7 and 8
    can't drop a concept unnoticed.
+
+## Shortening or splitting a released lesson (owner 2026-12-24)
+
+- **Order of choice:** merge cards that say the same thing, keep one worked example instead of two, drop
+  side topics; only then split.
+- **Before cutting a card, look for who relies on it:** later lessons that quote it or say "Lesson N",
+  checkpoint questions (`taughtIn`), "Your call", the recap and the peek, and any term first linked there.
+- **Keep what the removed card did quietly:** the bridge to the next idea, a "not comparable" or "on a real
+  exchange" caveat, the explanation of a term the merged card only names, and whatever a later quiz asks.
+  A quiz must never be the first place an idea is taught.
+- **A merged card is still one idea.** Don't stack a paragraph, a chart and a six-step sum on one screen;
+  check it at 390 px for content below the pinned footer. Never three reading cards in a row.
+- **Its picture must show what the merged card says.** A picture of one item on a card about three is a
+  finding. A removed card's chart moves to the card that keeps the point. Delete pictures, charts and test
+  lines nothing uses any more.
+- **A split:** the first half keeps the old id; the second gets a new one. Each half has its own title,
+  peek (and `peek…` art), "Your call", at least three quizzes, recap, close and journal line. The new id
+  goes everywhere ids are listed (see "Plan the screens"), and every later "Lesson N" is renumbered.
+- **Progress resets** (see "Tests and docs"): `stepBase` +40, the SDK's and server's first steps,
+  `EARLIER_LAST_STEPS`, a data migration deleting those lessons' `LearningProgress` rows (never checkpoint
+  passes), and the server tests that write step numbers by hand, the `int` ones too (they run in CI only, or
+  locally against a throwaway `_int` database).
+- **Say what a learner who was further on sees:** finished lessons stay done; without that chapter's
+  checkpoint passed, unfinished later stops wait until the reset lessons are done again.
+- New wording gets the fact check; the result gets `lesson-review`.
 
 ## Who decides what: don't wait for the owner (owner 2026-12-19)
 
@@ -361,6 +386,12 @@ rewritten, and to quizzes, Whys, summaries and titles.
   introduces one, or when the text talks about them. The sheet shows a chat line with the avatar
   alone (no bold name; the name stays as screen-reader text), owner 2026-11-20.
 - Short: one idea per card.
+- **Guess first** (owner 2026-12-23): a card may carry a `guess`, a two-way question asked before the card
+  shows. It is never scored and adds no screen. Build it from the card's own text, and use it to break up
+  reading cards. After the pick, the card says which answer was right.
+- **Show it before asking about it** (beginner tests 2026-12-24): a quiz, sum or "Your call" uses only
+  words, coins and amounts already on screen; an order-book amount the learner must add is shown.
+  A quiz's right answers don't sit in one column or stand out by their form.
 - **One label set** (owner 2026-11-17): the main button always says **Continue**, the back link
   **← Back**, and the summary's button (the last screen that teaches) **Finish lesson**, in every
   lesson (`LESSON_LABELS` in `lessons.ts`). A card has no label of its own (no `nextLabel`: the lesson
