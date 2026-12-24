@@ -285,20 +285,15 @@ charts need the real Bybit feed, the fake feed draws its own candles) or product
      [account.tab `positions`], the [positions.row `linear:BTCUSDT`] row: "…Unrealized P&L moves with the Mark
      Price. It becomes real when you close the position with the ✕ (Close) at the end of the row.", **Back to the
      lesson**), **A real long** (spot candles since 2026-11-17: markers "Buy $27,500" 2 Oct 2023, "Sell $73,079" 13
-     Mar 2024; the text ends "What did you make?", then [lesson.math]: Pulin in round glasses says "Let's do the math.", six
-     numbered steps ("1. Price rise 73,079 − 27,500 = 45,579" … "6. Keep 99.8% after fees $2,657 × 0.998 ≈ $2,652")
-     and [lesson.math.answer] "➜ Bitcoin rose about 166%. After fees, your $1,000 became about **$2,652**: about
-     **$1,652 profit**." (no hindsight line)), **Close it to keep it** ("…the ✕ (Close) at the end of your position
+     Mar 2024; the text ends "What did you make?", then [lesson.math]: Pulin in round glasses says "Let's do the math.", five numbered steps ("1. Price rise 73,079 − 27,500 = 45,579" … "5. Keep 99.8% after fees $2,657 × 0.998 ≈ $2,652")
+     and [lesson.math.answer] "➜ Bitcoin rose about 166%. After fees: about **$2,652**, so **$1,652 profit**." (no hindsight line)), **Close it to keep it** ("…the ✕ (Close) at the end of your position
      row."; the picture: "open: on paper" +$120? over a dashed wobble, **Close** →, "closed: real" +$120 framed in
      green with a lock), **Going short** (the picture: a price falling from "1. sell the borrowed game: $60" to "2. buy
      one back: $40, return it", the gap "you keep $20"): the text, then [lesson.analogy] Berwyn in glasses ("Think of it as borrowing. A friend
      lends you a $60 game…", with "Here nothing is borrowed: a perpetual is a contract that follows the price. You put up a deposit,
-     called margin…", ending "While open, you pay or receive a small funding fee."), no exchange between the guides, then practice-short on `/dashboard/usdt/ETHUSDT` (the
+     called margin…", ending "You put down a deposit, called margin.", with no funding fee), no exchange between the guides, then practice-short on `/dashboard/usdt/ETHUSDT` (the
      form's Sell / Short, a phone's **Sell / Short**; then **What just happened** on [positions.row
-     `linear:ETHUSDT`], "…close it with the ✕ (Close) at the end of the row."), screen 9 **Quick check** (what opens a trade that wins if the price falls) → **Sell, which opens a short**, **A real short, and the catch** (10 Nov 2021 → 18 Jun 2022): Berwyn in glasses works out
-     the 0.01 BTC short in five steps ($648.94 → $189.65, $459.29, 70.8%), "➜ Bitcoin fell about 71%…", then
-     Berwyn's line "Now the catch: …" (no ceiling; the exchange closes a losing short before your margin runs out
-     (liquidation), and that margin is lost).
+     `linear:ETHUSDT`], "…close it with the ✕ (Close) at the end of the row."), screen 9 **Quick check** (what opens a trade that wins if the price falls) → **Sell, which opens a short**, **A real short, and the catch** (10 Nov 2021 → 18 Jun 2022): the text opens with "The catch: …" (no ceiling; the exchange closes a losing perpetual short before your margin runs out (liquidation), and that margin is lost), then Berwyn in glasses works out the 0.01 BTC short in three steps ($648.94 → $189.65, $459.29), "➜ Your short made about **$459**, before costs."
    - Screen 11: **Quick check** (long, short or stay out) → "Stay out for now" is right; screen 12: **Your call**.
    - Screens 13–14: **The market never sleeps** (the picture: a moon, a week of day bars, the shop's filled only by
      day and empty on Sunday, crypto's full every day, "crypto: open 24/7"; Berwyn's line: [lesson.term `slippage`] is a button that opens
@@ -330,10 +325,8 @@ charts need the real Bybit feed, the fake feed draws its own candles) or product
    - Screen 13, **Quick check** (Match boxes): two columns; tap [lesson.match-term `0`] then a meaning → both show
      ①; tap a paired box → the pair undone. [lesson.check] → ✓ / ✕ per pair and the Why; not quite →
      [lesson.retry] **Try again** undoes every pair (2026-11-17).
-   - **No one in charge** (screen 12), then screen 14, the features **Quick
-     check** (Match boxes: Decentralized, Fixed supply, Open to check, Borderless).
-   - Screen 15, **Try it** (any screen size): the blockchain piece in the sheet; [article.chain.change] → the later
-     blocks break, [article.chain.reset] mends them; [lesson.try] Continue.
+   - **No one in charge** (screen 12), then screen 14, the features **Quick check** (Match boxes: Decentralized, Fixed supply, Open to check, Borderless; **No one in charge** names the last three in bold).
+   - Screen 15, **Try it** (any screen size): the blockchain piece in the sheet; [article.chain.change] (above the blocks) → the later blocks break, [article.chain.reset] mends them; [lesson.try] Continue.
    - Screen 16, **Why Bitcoin exists**: four plain numbered lines, the first "Bitcoin was made so people
      can pay each other online without trusting a bank in the middle.", the last "No one is
      in charge: the network agrees." (no Read more since 2026-11-18), shown at once (no story, no Bitcoin
@@ -354,8 +347,7 @@ charts need the real Bybit feed, the fake feed draws its own candles) or product
    - Then **The power of hype** (Berwyn worried: a warning), **Thousands of deals, one candle** (the body, open and close, green or red, the wicks), **Quick check** (opened $100, reached $120, closed $90) → **Red: it closed below where it opened**, **A market shock**
      (FTX: "FTX in trouble" 8 Nov 2022, "$15,892"; no math since 2026-11-17: the text gives the 23%), **Quick check** (a shock after you bought with a plan) → **Get out where your plan said you would**, **Thin or deep** (Read more → `exchange-price#liquidity`), **The $8,200 moment**.
    - **Quick check** (Match boxes: four situations to what usually happens), **Check before you trust** (a _rug pull_ named as a scam; Read more → `spot-a-scam#checklist`).
-   - Desktop: **Try it** → [lesson.try] Show me → the primer's three tasks, then the summary. A phone gets Continue
-     and "needs a larger screen" (the primer's hover steps).
+   - Desktop: **Try it** → [lesson.try] Show me → the primer's three tasks, then the summary. A phone gets Continue and "The hands-on tour needs a larger screen … find it on the learning path later." (the primer's hover steps).
    - **What moves a price**: four plain lines and "Your plan decides, not the headline."; the close with no
      teaser and one button, [lesson.finish] **Finish lesson** (2026-11-17; the map's practice stops, buy then sell, come next).
 5. [nav.learn] (the Route icon beside the avatar) → Expect two tabs, **Path** and **Habits** (the old Library tab
@@ -425,7 +417,7 @@ trade: nothing here starts a tour. Split from the longer wallet lesson on 2026-1
    private key, Recovery phrase), Pulin pointing, and three numbered lines.
 2. **A wallet holds keys, not coins** (a key ring beside mailboxes; the word _wallet_ a tappable term; Berwyn in glasses: "Think of it
    as a key ring…"), **Address and private key** (an address panel and a private key panel), **Who is who?** (Match boxes, four pairs).
-3. **What a wallet is for** (see, receive, sign), **Mira and Sneaky Sam** (Sam behind glass: 2 BTC and a lock), **The phone in the sea** (ending "Next: how a backup could have saved her.").
+3. **What a wallet is for** (see, receive, sign), **Mira and Sneaky Sam** (Sam behind glass: 2 BTC and a lock), **The phone in the sea** (first a one-tap guess "What is lost?" → "Her key, the only copy"; ending "Next: how a backup could have saved her.").
 4. **The recovery phrase** (twelve numbered slots, no words), **Three rules for the phrase** (a camera, a cloud and an envelope crossed
    out; the guide looks worried), then **Your call** (a "wallet support" asking for 12 words) → **Never share them: no real support
    asks**. Then **Where would you keep it?** (Pick, six tiles, pick three) and **Setting up safely, in order** (Drag and drop, five
@@ -443,8 +435,7 @@ trade: nothing here starts a tour. Split from the longer wallet lesson on 2026-1
    **Non-custodial**, **Control, privacy, no reset button**. Then **Your call** (two people forgot their login) → **Only the exchange
    user**.
 3. **Hot wallets** (a phone with signal bars, tagged _online_), **Cold wallets** (a generic hardware wallet, tagged _offline_; a
-   tappable _hardware wallet_ term), **Which wallet for which job?** (Match boxes, three pairs), **Lena** → **A hardware wallet, with
-   the recovery phrase written on paper**, **Zoe** → **An exchange account holding only what she trades**, **A purse and a safe**.
+   tappable _hardware wallet_ term), **Which wallet for which job?** (Match boxes, three pairs), **Lena** → **A hardware wallet, with the recovery phrase written on paper**, **A purse and a safe**, **Zoe** → **An exchange account holding only what she trades**. **Custodial** opens with "Lesson 7: the key is what spends your coins."
 4. The summary ("Who holds the key"; "Next up: why sending crypto costs a fee."), the journal line and the rating. Phone (390 px): no
    sideways scroll.
 
@@ -454,8 +445,7 @@ trade: nothing here starts a tour. Split from the longer wallet lesson on 2026-1
 
 1. Open the map → Expect Lesson 9 next after Lesson 8.
    [learn.card.start] it → Expect screen 1 of 17, **What you will learn**: a numbered path of four stops (Send to confirmed, Why fees move, A real fee spike, Check the fee), Berwyn pointing, and four numbered lines.
-2. **Sending has a price** (coins to a mailbox with a "+ fee" tag; the words _network fee_ a tappable term), **A block is a bus** (a bus
-   with six seats, five taken; the words _validator_ and _miners_ tappable; Berwyn in glasses: "Think of it as a bus with limited seats…"), **From send to confirmed** (Drag and
+2. **Sending has a price** (coins to a mailbox with a "+ fee" tag; the words _network fee_ a tappable term), **A block is a bus** (payments wait in line, and one is confirmed once its block joins the chain; a bus with six seats, five taken; the words _validator_ and _miners_ tappable; Berwyn in glasses: "Think of it as a bus with limited seats…"), **From send to confirmed** (Drag and
    drop, four steps).
 3. **Why a fee exists** (the toll booth again), **Why the fee moves** (five rising bars, "quiet" to "busy"), **Who is who?** (Match boxes,
    four pairs).
@@ -463,7 +453,7 @@ trade: nothing here starts a tour. Split from the longer wallet lesson on 2026-1
    (Pulin in glasses, four steps: 4 ÷ 200 = 0.02, 0.02 × 100 = 2%, 128 ÷ 200 = 0.64, 0.64 × 100 = 64%).
 5. **What else changes the fee** (a plain send beside a swap), **What makes a fee higher?**
    (Pick, six tiles, pick three: many people sending, a swap or complex action, asking to be faster).
-6. **Plan before you send** (a $40 send with a $12 fee and a magnifying glass), then **Your call** → **Check whether waiting, or a cheaper
+6. **Plan before you send** (a $40 send with a $12 fee and a magnifying glass; "Your coin must already be on that chain, and chains differ in safety."), then **Your call** → **Check whether waiting, or a cheaper
    chain, would cost less**. **Two different fees**, **Which costs the most?** → **A swap, sent in a busy hour**. Then the
    summary, the journal line and the rating.
 7. After three wrong tries on any question the right answer is shown. Phone (390 px): no sideways scroll; the pictures sit inside
@@ -499,7 +489,7 @@ Lesson 10 opens after them). No practice trade. Since 2026-11-28; split in two o
    numbered lines.
 2. **The exchange in the middle**, **What you hand over** (the word _custody_ tappable), **Withdrawals paused** → **No: the company
    holds the keys, so she cannot for now**.
-3. **A machine with no shopkeeper** (_smart contract_ tappable), **What is a DApp?** (_DApp_ and _wallet_ tappable), **Web2 and
+3. **A machine with no shopkeeper** (_smart contract_ tappable), **What is a DApp?** (first a one-tap guess "Do you need an account first?"; _DApp_ and _wallet_ tappable), **Web2 and
    Web3**, **A swap with no order desk** (its text says "more in the next lesson"), **Your swap, in order** (Drag and drop, four
    steps).
 4. **Two jars instead of a queue** (_liquidity pool_ tappable), **Scoop a token, move the price** (Pulin's four steps:
@@ -515,12 +505,8 @@ Lesson 10 opens after them). No practice trade. Since 2026-11-28; split in two o
 
 1. Open the map → Expect Lesson 11 next after Lesson 10. [learn.card.start] it → Expect screen 1 of 13, **What you will learn**: a
    numbered path of three stops (Filling a pool, What a swap costs, Check before you sign), Berwyn pointing, and three numbered lines.
-2. **Who fills the jars?** (_liquidity provider_ tappable), **What a swap costs**, **Is that the whole cost?** → **No: the network
-   fee and price impact count too**, **Who does what?** (Match boxes, four pairs).
-3. **Same app, other chains**, **No help desk** (swapdesk.example ✓ and swapdesc.example ✕; the guide looks worried), **Read before
-   you sign**, **Signatures and revoking**. Then **Your call** → **Close it, and check on the project's official site**, **What
-   should make you stop?** (Pick, six tiles, pick three).
-4. The summary ("Costs and safety"; "Next up: try a swap with a practice wallet."), the journal line and the rating. Phone (390 px):
+2. **Who fills the jars?** (first a one-tap guess; _liquidity provider_ tappable), **What a swap costs** (the receipt lists five costs), **Is that the whole cost?** → **No: the network fee and price impact count too**. 3. **Same app, other chains**, **Who does what?** (Match boxes, four pairs), **No help desk** (swapdesk.example ✓ and swapdesc.example ✕; the guide looks worried), **Read before you sign**, **What should make you stop?** (Pick, six tiles, pick three), **Signatures and revoking**. Then **Your call** → **Close it, and check on the project's official site**.
+3. The summary ("Costs and safety"; "Next up: try a swap with a practice wallet."), the journal line and the rating. Phone (390 px):
    no sideways scroll.
 
 ### Learning path — Chapter 2, practical stop "Try a swap with a practice wallet" (no Part B rows yet)
@@ -664,8 +650,7 @@ trade. Since 2026-12-03.
    photo-of-a-price-tag analogy), **Two causes: time and size** (a Time panel and a Size panel).
 3. **Which cause?** (Match boxes: three stories to "Time: your price was old", "Size: it used the next prices", "Time:
    another swap went first").
-4. **Math: on an order book** (_market order_ tappable; the book with the buy of 12 marked; six steps, 4 × 15.00
-   = 60.00 to 0.22 ÷ 180.00 ≈ 0.12%, the answer 180.22), **A limit caps it, with a catch** (_limit order_
+4. **Math: on an order book** (_market order_ tappable; the book with the buy of 12 marked; "In Lesson 14 … cost 180.22 USDT", two steps, 180.22 − 180.00 = 0.22 and 0.22 ÷ 180.00 ≈ 0.12%), **A limit caps it, with a catch** (_limit order_
    and _partial fill_ tappable).
 5. **The tolerance setting** (_slippage tolerance_ tappable; the number line with the floor 0.09802 under the quote
    0.09901; Pulin's taxi-driver analogy), **Math: the least you accept** (six steps, from 10 × 20,000 = 200,000 to
@@ -727,7 +712,7 @@ trade. Since 2026-12-19.
    (Surge warning, Pump and dump, Six checks, Still no proof), Pulin pointing, four numbered lines.
 2. **Up ten times in a week** (SunCoin, "made-up example", no logo), **Rising is not value** (Berwyn's auction analogy),
    **Pump-and-dump** (_pump-and-dump_ tappable; the plot in four beats).
-3. **Put the plot in order** (Drag and drop, six steps), **What a late buyer loses** (Pulin's five steps, 8.00 − 1.00 =
+3. **Put the plot in order** (Drag and drop, five steps), **What a late buyer loses** (Pulin's five steps, 8.00 − 1.00 =
    7.00 to 7.00 × 100 = 700%; the answer 87.5% lost and 700% to win back).
 4. **Pump-and-dump or rug pull?** (_rug pull_ tappable), **Which trick is this?** → **A pump-and-dump**.
 5. **Checks 1 to 3: use, team, product**, **Which checks does it fail?** → **Checks 2 and 3**.
@@ -772,7 +757,7 @@ practice trade. Since 2026-12-19.
    most of the account, keeps checking the price and loses sleep.
 4. **Decide the loss first** (_risk per trade_ tappable; Berwyn's two steps,
    1 ÷ 100 = 0.01 and 1,000 × 0.01 = 10), **Risk or size?** → **The most you accept to lose if the trade fails**.
-5. **Where the exit goes** (_stop-loss_ tappable; the dashed buy and stop lines; ends "Lesson 23 lets you place one"), **Size from your risk** (10 ÷ 0.05 = 200;
+5. **Where the exit goes** (_stop-loss_ tappable; the dashed buy and stop lines, no sum under them; ends "Lesson 23 lets you place one"), **Size from your risk** (the same lines with "risk $10 ÷ 0.05 = $200"; 10 ÷ 0.05 = 200;
    the answer says $200 and $10), **Wider stop, smaller size** (Match boxes, three pairs), **Which size?** → **$500**.
 6. **Fees come on top** (Berwyn's four steps; the answer says about $10.40), then **Your call** → **Keep the size the plan
    gives you**, the summary and the journal line asking for the loss, the exit and the size of the next trade.
@@ -842,8 +827,7 @@ No practice trade. Since 2026-12-19.
 1. Open the map → Expect chapter 5 with Lessons 21 and 22 open and one stop "coming soon" (Checkpoint: quiet hours and chain
    reactions). [learn.card.start] Lesson 22 → Expect screen 1 of 16, **What you will learn**: a path of four stops (Big size, small
    margin; Forced close; Chain reaction; Your limits), Pulin pointing.
-2. **Bigger size, thin cushion** (a $1,000 position bar over a $100 margin bar), **When the exchange closes you** (_liquidation_ tappable, Berwyn's rental-deposit analogy), **Isolated or cross margin** (isolated risks this trade's margin, cross all your USDT; the practice account starts in cross; the lesson's examples use isolated), **A real day** (the chart of Bitcoin's perpetual from 23 Sep to 12 Oct 2025 with the marker "10 Oct"; the text gives $121,603, $101,046 and $112,733 and CoinGlass's total, no cause named), **Math: how far can it fall?** (Pulin's three steps, 100 × 10 = 1,000, 10%, the
-   answer names about 9.7% on Bitcoin in isolated margin; cross sits further out) → then **At 5x, about how far?** (a long at 5x in isolated margin) → **About 20%**.
+2. **Bigger size, thin cushion** (a $1,000 position bar over a $100 margin bar), **When the exchange closes you** (_liquidation_ tappable, Berwyn's rental-deposit analogy), **Isolated or cross margin** (first a one-tap guess; isolated risks this trade's margin, cross all your USDT; the practice account starts in cross; the lesson's examples use isolated), **A real day** (the chart of Bitcoin's perpetual from 23 Sep to 12 Oct 2025 with the marker "10 Oct"; the text gives $121,603, $101,046 and $112,733 and CoinGlass's total, no cause named), **Math: how far can it fall?** (Pulin's three steps, 100 × 10 = 1,000, 10%, the answer names about 9.7% on Bitcoin in isolated margin, where you are closed, settled at 10% on our practice market; cross sits further out) → then **At 5x, about how far?** (a long at 5x in isolated margin) → **About 20%**.
 3. **A forced sale, then the next** (_forced sell_ tappable; the four-box loop), **Put the chain in order** (five steps) → drag into order.
 4. **Match: term to meaning** (four pairs, the last one Cross margin).
 5. **Math: same fall, two sizes** ($100 of isolated margin each; Pulin's five steps, $12 against $60, 60%), **What you control**.
@@ -1480,11 +1464,10 @@ No practice trade (the `practice-stop-loss` tour is pending). Since 2026-12-19.
 2. **A plan for when you are away** (a moon and a sliding price), **A trigger, then a market order** (_stop order_ and _trigger price_
    tappable, Berwyn's alarm-clock analogy) → then **Does it wake up?** → **Nothing yet: the
    price has not reached 76.00**.
-3. **Stop-loss: the one you will use most** (_stop-loss_ tappable, "Lesson 19"), **Where to find it here** (Exits and Enable stop
-   loss on a Spot buy, the TP/SL button in Assets, the Stop tab on USDT Perpetual), **Math: where a 5% stop sits** (Berwyn's three
-   steps, 5 ÷ 100 = 0.05, 4.00, 76.00) → then **Which side of the price?** → **Sell**.
+3. **Stop-loss: the one you will use most** (_stop-loss_ tappable, "Lesson 19"), **Math: where a 5% stop sits** (Berwyn's three
+   steps, 5 ÷ 100 = 0.05, 4.00, 76.00) → then **Which side of the price?** → **Sell**, then **Where to find it here** (Exits and Enable stop loss on a Spot buy, the TP/SL button in Assets, the Stop tab on USDT Perpetual).
 4. **Limit against stop**, then **Match: the order for the job** (four pairs: market, limit, stop sell, stop buy on Perpetual).
-5. **What our practice market does** (live bid, the spread, a sudden drop can fill far lower; _stop-limit_ tappable, "is not offered here") → then **Why can the fill be lower?** → **The price fell fast, so the sale met only lower bids**.
+5. **What our practice market does** ("The fill." live bid, the spread, a sudden drop can fill far lower; "Locked coins."; _stop-limit_ tappable, "is not offered here") → then **Why can the fill be lower?** → **The price fell fast, so the sale met only lower bids**.
 6. **Math: a real-exchange case** (Pulin's three steps, 190.00, 189.00, 1.00, made-up; "A stop is not a promise").
 7. **Your call: how will you cover the night?** → **Set a stop-loss at the level your plan gave you**. The summary ("Next up:
    Lesson 24") and the journal line about a coin held overnight. No "Try it" screen.
@@ -1505,7 +1488,7 @@ Since 2026-12-19.
    ("Lesson 19", 10 ÷ 4 = 2.5 coins, estimates leave fees out) → then **Put the plan in order**
    (drag five steps: the way in, the stop, the amount, the take-profit with the estimates, place the order).
 3. **Reward against risk** (_reward against risk_
-   tappable), **Math: 2 to 1** (Berwyn's five steps: 4.00, 8.00, 2, 10.00, 20.00; the answer "2 to 1", $20 for each $10 risked, before fees) → then **Is it worth it?** → **It aims for half of what it risks, so it needs more wins than losses**.
+   tappable), **Math: 2 to 1** (Berwyn's five steps: 4.00, 8.00, 2, 10.00, 20.00; the answer "2 to 1", $20 for each $10 risked, before fees, and "one win pays for two losses") → then **Is it worth it?** → **It aims for half of what it risks, so it needs more wins than losses**.
 4. **Two exits, one coin** (_linked exits_ tappable, Berwyn's parcel-and-two-doors analogy), **Our exits attach to the buy**
    (its button starts a guided $100 buy with both exits on practice money, then comes back) → then **Which exit fired?** → **It is cancelled, because the pair is linked and the coins are gone**.
 5. **A waiting order does not retire** → **Your call: the report is in 20 minutes** →
@@ -1714,7 +1697,7 @@ No practice trade (no offer). Since 2026-12-21.
    chart). [learn.card.start] Lesson 31 → Expect screen 1 of 17, **A record, not a crystal ball** (a page of candles and a "?" tag),
    then **What you will learn**: a path of four stops (Chart/reading, Known/news, Trends/carry on, Not a/promise), Pulin pointing.
 2. **Reading what price did** (_technical analysis_ tappable) → **What does it study?** → "The past prices on a chart".
-3. **Idea 1: known news is in the price** (_priced in_ tappable), **Math: expected, then a surprise** (made-up SunCoin, five steps,
+3. **Idea 1: known news is in the price** (_priced in_ tappable), **Math: expected, then a surprise** (no picture; made-up SunCoin, five steps,
    0.5% and 10%) → **What does a quiet day say?** → "Many people expected it, so it was mostly in the price already".
 4. **Idea 2: trends tend to carry on** (real Solana spot candles, 18 August to 27 September 2026, markers $77.05 and $121.99; _trend_
    tappable) → **Which sentence is honest?** → the first, **Trends end too** (the same coin to 20 November, marker $68.87; _hindsight_
@@ -1761,14 +1744,13 @@ No practice trade (no offer). Since 2026-12-21.
 3. **Higher highs, higher lows: an uptrend** (10 April to 10 May, six High/Low markers; _uptrend_ tappable, Berwyn's staircase
    analogy) → **Label the points** (numbers 1 to 4) → the second option.
 4. **Lower highs, lower lows: a downtrend** (12 January to 2 February 2026; _downtrend_ tappable), **Level highs and lows: sideways**
-   (5 July to 16 August; _sideways_ tappable) → **Match: pattern to name** (four pairs).
-5. **The first sign: a lower high** (to 12 May), **The break** (to 20 May, so the 18 May swing low has two later candles; markers "Lower high" and "Lower swing low"; the labels are kept apart so none overlaps) → **A dip or a close?** (SunCoin, made up: last swing low 50.00, low 49.50, close 50.80) → "No: it only dipped
+   (5 July to 16 August; _sideways_ tappable) 5. **The first sign: a lower high** (to 12 May) → **Match: pattern to name** (four pairs), then **The break** (to 20 May, so the 18 May swing low has two later candles; markers "Lower high" and "Lower swing low", an unlabelled arrow on 15 May and a dashed "Swing low" line at 79,179.80; the labels are kept apart so none overlaps) → **A dip or a close?** (SunCoin, made up: last swing low 50.00, low 49.50, close 50.80) → "No: it only dipped
    under, and closed back above" →
    **Put the warnings in order** (drag and drop: climb, lower high, close under, lower swing low).
-6. **Your call: the first lower high** → "Keep the plan and watch: your sell sign has not come". The summary ("Next up: Lesson 34") and the one-line note
+5. **Your call: the first lower high** → "Keep the plan and watch: your sell sign has not come". The summary ("Next up: Lesson 34") and the one-line note
    sheet. No "Try it" screen.
-7. Phone (390 px): no sideways scroll; the pictures sit inside the picture box, the charts fit the card.
-8. Signed out, the landing page's path walk → Expect the ninth row's card "Chapter 9 · 3 of 5 done" with two locked stops; the FAQ
+6. Phone (390 px): no sideways scroll; the pictures sit inside the picture box, the charts fit the card.
+7. Signed out, the landing page's path walk → Expect the ninth row's card "Chapter 9 · 3 of 5 done" with two locked stops; the FAQ
    says "Thirty-one lessons in nine chapters".
 
 ### Learning path — Chapter 9, Lesson 34 "Read first, then act" (no Part B rows yet)
@@ -2783,11 +2765,11 @@ indicator, so the draft's "add the Momentum line" card is left out; RSI is not i
    September 2026 with a second pane under them titled "Momentum (10)" and a dashed zero line, arrows "Close 80,246.60" (27 August) and "Close 81,264.60" (3 September); the text never says RSI; "How can both be true?"
 2. **What you will learn** (four stops: Speed / of price · RSI / 0 to 100 · 70 and / 30 · Weaker / push; the four lines "What momentum shows about a move" to "What a higher price with a weaker push says") →
    **How far, in how many days** (eleven drawn candles, a dashed line at the oldest close, a bracket "gap" and "now minus 10 ago"; _Momentum_ tappable; "From Lesson 51", "Length 10 to start", "ROC (rate of change)",
-   "Like the lines of Lesson 52").
+   "Like the lines of Lesson 52", "Like a speedometer, it shows speed now").
 3. **What does a smaller number say?** (SunCoin 12.00 then 3.00; options "The price fell over the last ten days", "The price is still higher than ten candles ago, but by less than before", "The climb is over for good",
    "The line is broken"; pick the second → "Right." and the Why "Plus 3.00 means today's close is 3.00 above"; any other → "Not quite." and **Try again**).
-4. **Math: two days, one coin** (the chart of step 1 again; four steps: 80,246.60 − 64,533.20 = 15,713.40; 81,264.60 − 78,986.40 = 2,278.20; 81,264.60 − 80,246.60 = 1,018.00; 15,713.40 − 2,278.20 = 13,435.20; ends
-   "the price was **1,018.00** higher, yet its 10-day push was **13,435.20** smaller"). In the app, on the Spot 1d chart with normal candles, the Indicators menu's Momentum (Length 10) reads 15,713.40 on 27 August and
+4. **Math: two days, one coin** (no chart; three steps: 80,246.60 − 64,533.20 = 15,713.40; 81,264.60 − 78,986.40 = 2,278.20; 15,713.40 − 2,278.20 = 13,435.20; ends
+   "the price was higher (81,264.60 against 80,246.60), yet its 10-day push was **13,435.20** smaller"). In the app, on the Spot 1d chart with normal candles, the Indicators menu's Momentum (Length 10) reads 15,713.40 on 27 August and
    2,278.20 on 3 September when hovered; Heikin Ashi candles would compute on their own prices and differ.
 5. **Squeezed into 0 to 100** (the drawn half-dial, needle at 50, "all down", "even", "all up", "0 = all down, 100 = all up"; _RSI_ tappable; "RSI is not in the Indicators menu: here you work it out and see it in pictures";
    "Lesson 26 also looked back 14 days") → **The marks at 70 and 30** (the same dial with 0 to 30 and 70 to 100 in amber, labelled 30 and 70; _Overbought_ and _Oversold_ tappable; "a habit set by the line's inventor, not a
@@ -3279,15 +3261,15 @@ it wants (`read-candle-clocks`: pick 1h, then 1d, hover the newest candle) is **
 
 1. Open the map → Expect chapter 20 "When clues agree" with Lessons 70 to 72 built and two locked titles (Reading a whole chart, Checkpoint: when clues agree). [learn.card.start] Lesson 70 "When price and the line disagree" → Expect screen 1 of 17, **The line says tired**: Chainlink's daily candles from 6 to 29 July 2026 with the 14-day RSI under them, the arrows "8.758" (21 July) and "8.914" (27 July), both above; the text says "8.914", "1.8% over its high of 21 July", "63.9 on 21 July and only 52.6 on 27 July" and ends "Which friend reads it better?".
 2. **What you will learn** (four stops: Price / vs line · Four / kinds · Pick the / pair · Not a / forecast; the four lines "What it means when price and a line move apart" to "What our count found, and why it is only a clue") → **Price and a line can disagree** (a drawing: a price line with two marked points over a line under it, "price", "the line", "higher high, lower line"; _divergence_ tappable; Berwyn in glasses: "Think of it as a runner still gaining ground ... a price owes nothing.").
-3. **Which coin disagrees?** (three made-up coins in the options, four options; pick the second, "Coin B: price 50.00 then 52.00, line 66 then 58" → "Right." and the Why "In Coin B the price rose while the line fell"; any other → "Not quite.") → **Fix the pair before you look** (LINK again, the same two arrows and a green line joining the two highs; "latest swing high (Lesson 33)", "5 to 40 days apart", "this reads on 29 July").
-4. **The mirror, with two endings** (Bitcoin 14 June to 20 July beside Solana 8 November to 10 December, RSI panes; arrows "58,112.00" and "57,802.20" on Bitcoin, "67.41", "64.87" and "51.99" on Solana, all below; "known 3 July", "until 20 November", "19.9% under 64.87", "Same signal on two coins", "Lesson 17").
-5. **Which kind is this chart?** (Chainlink, stopped on 1 November, arrows "11.24" and "10.266"; four options; pick the first, "A regular bullish divergence" → "Right." and the chart plays on to 11 November with the Why "10.191, 10.5% under the 1 November close of 11.392"; any other → "Not quite.") → **Hidden: the line goes further** (Bitcoin 10 April to 10 May with the RSI, arrows "73,711.30" and "74,936.60" below; _hidden divergence_ tappable; "Regular: price makes a new high or low, and the line does not follow. Hidden: the line goes further than price.", RSI "60.3 then 53.9", "A clue, not a promise") → **Name this pair** (SunCoin, made up: lows 50.00 then 52.00, RSI 45 then 38; pick "A hidden bullish divergence").
+3. **Which coin disagrees?** (three made-up coins in the options, four options; pick the second, "Coin B: price 50.00 then 52.00, line 66 then 58" → "Right." and the Why "In Coin B the price rose while the line fell"; any other → "Not quite.") → **Fix the pair before you look** (LINK again, the same two arrows and a green line joining the two highs; "latest swing high (Lesson 33)", "5 to 40 days apart", "Regular means", "on 29 July you can first see this one").
+4. **The mirror, with two endings** (one chart, Solana 8 November to 10 December with its RSI pane, arrows on 15 and 21 November and "51.99", all below; Bitcoin's ending in words: "until 20 November"; "about 20% under it", "Lesson 17").
+5. **Which kind is this chart?** (Chainlink, stopped on 1 November, arrows "11.24" and "10.266"; four options; pick the first, "A regular bullish divergence" → "Right." and the chart plays on to 11 November with the Why "10.191, 10.5% under the 1 November close of 11.392"; any other → "Not quite.") → **Hidden: the line goes further** (Bitcoin 10 April to 10 May with the RSI, arrows "73,711.30" and "74,936.60" below; _hidden divergence_ tappable; "Hidden: the line goes further than price.", RSI "60.3 then 53.9", "A clue, not a promise", "the MACD line (Lesson 58)"; hidden bearish is in the next question's Why) → **Name this pair** (SunCoin, made up: lows 50.00 then 52.00, RSI 45 then 38; pick "A hidden bullish divergence").
 6. **Match: the pair to its name** (the four kinds drawn without names above four boxes; match "Higher high, lower line" to "Regular bearish", "Lower low, higher line" to "Regular bullish", "Higher low, lower line" to "Hidden bullish", "Lower high, higher line" to "Hidden bearish"; a wrong match → "Not quite." and **Try again**).
 7. **The pair changes the answer** (Bitcoin 31 July to 22 September with the RSI pane and arrows "82.0" below 27 August, "70.8" above 28 August, and on 3 September an unlabelled one above and "73.0" below).
 8. **Pick three: what a divergence says** (six tiles; the right three are "Price and a line moved in different ways over two points", "Another pair of points can give another answer", "It is a reason to look closer and wait for a close"; "Price must turn next", "It only appears at tops", "It takes the place of your stop" → "Not quite.") → **We counted** (a drawing: four amber bars 32.6 "14 of 43" regular bullish, 50.0 "35 of 70" hidden bullish, 55.8 "29 of 52" regular bearish, 50.0 "31 of 62" hidden bearish, two dashed white lines "any day 48.5" and "any day 51.4", "RSI, three coins, ten days later", "overlapping days"; the text says "No kind clearly beat an ordinary day", "higher 48.5%", "lower 51.4%", "a tilt, not a test").
 9. **What does the count say?** (four options; pick the fourth, "No kind clearly beat an ordinary day" → "Right." and the Why "14 of 43 higher, against 48.5%", "about 60 looks"; any other → "Not quite.").
 10. **Your call** (a friend writes "The line says sell it all now" about 10 SunCoin with a plan and a stop; three options; pick the third, "Write what proves it wrong, wait for a close, keep the plan" → "Right." and the Why "A divergence is a clue, not a forecast"; any other → "Not quite.") → the summary ("When price and the line disagree", four lines; "Next up: Lesson 71, “Where a disagreement happens”.") and the close (five can-dos; the note "Add MACD to a 1d chart (Indicators menu). Find the last two swing highs and write whether the MACD line and the price moved the same way between them.").
-11. Phone (390 px): no sideways scroll; the four new pictures sit inside the picture box with every caption inside its frame; the two charts side by side on "The mirror, with two endings" keep their labels apart; the four small pictures of the kinds stay apart.
+11. Phone (390 px): no sideways scroll; the four new pictures sit inside the picture box with every caption inside its frame; the one chart on "The mirror, with two endings" keeps its labels apart; the four small pictures of the kinds stay apart.
 12. Chart offline (or the history request failing) → each chart shows the drawn picture "divergenceOne" or "divergenceKinds" instead.
 13. Signed out, the landing page's path walk → Expect "Chapter 20 · 3 of 5 done" with two locked stops (Lessons 71 and 72 added on 2026-12-22); the FAQ says "Seventy lessons in twenty chapters" and its list includes "what it means when price and a line made from it disagree".
 
@@ -3538,14 +3520,12 @@ it screen. Since 2026-12-22; split in two on 2026-12-24.
 
 **UI reproduction** — as for Lesson 83, with it done. No practice trade. Since 2026-12-24.
 
-1. Open the map → Expect Lesson 84 next after Lesson 83. [learn.card.start] it → Expect screen 1 of 13, **What you will learn**
-   (three stops: The average per trade · Wins to break even · Paper is not real).
-2. **The average per trade** (_expectancy_ tappable), **Math: expectancy** (five steps ending 4.70 ÷ 25.00 = 0.188), **Read a list**
+1. Open the map → Expect Lesson 84 next after Lesson 83. [learn.card.start] it → Expect screen 1 of 14, **Is 40 in 100 enough?** (twenty bars), then **What you will learn** (three stops: The average per trade · Wins to break even · Paper is not real). 2. **The average per trade** (_expectancy_ tappable; the twenty bars), **Math: expectancy** (no picture; five steps ending 4.70 ÷ 25.00 = 0.188), **Read a list**
    → **On these 20 trades, the average one paid 4.70**.
-3. **How often you must win**, **Match: wins needed** (50, 33, 25 and 67 in 100), **Edge, said carefully** (_edge_ tappable),
+2. **How often you must win** (two steps, 33 × 45.88 and 67 × 22.75), **Match: wins needed** (50, 33, 25 and 67 in 100), **Edge, said carefully** (_edge_ tappable),
    **Paper is not the real thing**, **Pick three: say it carefully**. Then **Your call** (Sam's 70% win rate) → **Ask for his average
    win, loss and trade count**.
-4. **Count your own** (the Win Rate box, Balance History and Closed P&L; no app figure for expectancy or R), the summary ("The
+3. **Count your own** (the Win Rate box, Balance History and Closed P&L; no app figure for expectancy or R), the summary ("The
    average per trade"; "Next up: Lesson 85, “Pattern or luck?”"), the close (three can-dos) and the journal line. Phone (390 px): no
    sideways scroll.
 
@@ -3596,15 +3576,15 @@ it screen. Since 2026-12-22; split in two on 2026-12-24.
 
 **UI reproduction** — a new account with chapters 1 to 23's checkpoints passed, on `http://localhost:5173/dashboard/spot/BTC/USDT`. No practice trade: no tour for a backtest or the Long Position box exists (practice tour pending: `practice-position-box`), so the Try it card is text and no button is offered. The app has no backtest, replay or R: the lesson says so. Since 2026-12-22.
 
-1. Open the map → Expect chapter 24 "Your rules, tested" with Lesson 86 and Lesson 87 built (until Lesson 88) and three locked titles. [learn.card.start] Lesson 87 "Test it on the past" → Expect screen 1 of 17, **Two trades, one rule**: two real Bitcoin daily charts side by side, headed "Bitcoin, to 25 July" and "Bitcoin, to 30 September" (or, if the history cannot load, the drawn fallback of two panels: 10 Jul 2025 with Target 120,156.80, Buy 111,256.30, Stop 106,806.05 and "target hit: +2.00R", and 17 Sep 2025 with Target 126,135.90, Buy 116,792.50, Stop 112,120.80 and "stop hit: −1.00R"); markers "Close", "Buy" and "Target hit" on the left, "Buy" and "Stop hit" on the right (no close marker there: it covered the stop-hit label; short on purpose: the prices sat on the dashed lines); the text starts "Mia trusts the rule from Lesson 86." and ends "What would Zoe want to know before she trusts the rule?"
+1. Open the map → Expect chapter 24 "Your rules, tested" with Lesson 86 and Lesson 87 built (until Lesson 88) and three locked titles. [learn.card.start] Lesson 87 "Test it on the past" → Expect screen 1 of 17, **Two trades, one rule**: a drawing of two panels, 10 Jul 2025 with Target 120,156.80, Buy 111,256.30, Stop 106,806.05 and "target hit: +2.00R", and 17 Sep 2025 with Target 126,135.90, Buy 116,792.50, Stop 112,120.80 and "stop hit: −1.00R"; the text starts "Mia trusts the rule from Lesson 86." and ends "What would Zoe want to know before she trusts the rule?"
 2. **What you will learn** (four stops: Test / the past · Log / each trade · Next / open · Read / the log; four lines "What a backtest is, and what it is not" to "How to read a log with the tools of Lessons 83 to 85") → **What a backtest is** (the Lesson 86 sheet of five lines; _backtest_ tappable; "The app has no backtester: you do it by hand."; Pulin in glasses tells "Think of it as a flight simulator: your controls, flown through old weather. Where it stops matching: tomorrow’s weather is not in the record.").
 3. **Put a backtest in order** (five steps, shown shuffled; drag them to "Write the rules down and do not change them", "Walk the candles one at a time", "Log every trade with its R", "Take the fees off the whole log", "Read the log with Lessons 84 and 85"; all right → "Right."; a wrong order → "Not quite.") → **The rule we test** (the sheet; "sell at the close of the tenth day, the buy day counting as day one"; "A candle that reaches both counts the stop first: we cannot tell which came first.") → **The log, four rows** (a table of four rows: 10 Jul 111,256.30 14 Jul target +2.00; 14 Aug 123,319.00 14 Aug stop −1.00; 17 Sep 116,792.50 22 Sep stop −1.00; 2 Oct 118,584.00 10 Oct stop −1.00; "Net, one win in four" −1.00; the text says 102,329.50 against the 113,840.64 stop and "The full log has 63 trades.").
 4. **Next open, not the level** (a flat dashed line "Level 110,520.80", a close "Close 111,256.30 = next open" above it with "735.50" and "0.67%"; _look-ahead_ tappable; the text says a level fill "buys only on days that later closed over it", "+0.12R a trade became +0.46R", "−0.17R became +0.48R" and that the level fill flatters) → **Which price may a backtest use?** (four options; pick the first, "The next candle’s open" → "Right." and the Why ending "The +0.46R appears only when a test buys the level on the days that later closed over."; the other three → "Not quite.").
-5. **Math: fees in R** (no picture; the text starts "How much did fees take from Bitcoin’s run, 5 July 2021 to 20 December 2026?"; four steps "Fee a trade, in R | 0.2 ÷ 4 = 0.05", "Fees on 63 trades | 63 × 0.05 = 3.15", "R after fees | 7.80 − 3.15 = 4.65", "Share taken by fees | 3.15 ÷ 7.80 = 0.404"; the answer says about 40% and 4.64R, "4.6449") → **Three coins, three answers** (four pairs of bars: Bitcoin +0.12 and +0.07, Solana +0.22 and +0.17, Chainlink −0.17 and −0.22, all 195 +0.05 and 0.00; "solid: before fees · faded: after fees"; the text gives Bitcoin’s 63 trades and 42.9% wins).
-6. **A fall in the log** (a running-total line with "High +3.00R, trade 3, 9 Aug 2021", "Low −3.36R, trade 17, 16 Dec 2022", "fall 6.36R", "End +7.80R"; the text names the 6.36R drawdown, Chainlink’s 12 losses in a row and, over any 25 Bitcoin trades in a row, −0.05R to +0.44R before fees).
+5. **Math: fees in R** (no picture; the text starts "How much did fees take from Bitcoin’s run, 5 July 2021 to 20 December 2026?"; four steps "Fee a trade, in R | 0.2 ÷ 4 = 0.05", "Fees on 63 trades | 63 × 0.05 = 3.15", "R after fees | 7.80 − 3.15 = 4.65", "Share taken by fees | 3.15 ÷ 7.80 = 0.404"; the answer says about 40% and 4.64R, "4.6449") → **Three coins, three answers** (four pairs of bars: Bitcoin +0.12 and +0.07, Solana +0.22 and +0.17, Chainlink −0.17 and −0.22, all 195 +0.05 and 0.00; "solid: before fees · faded: after fees"; the text says in words that two coins made money, one lost, and all 195 together came to about break even).
+6. **A fall in the log** (a running-total line with "High +3.00R, trade 3, 9 Aug 2021", "Low −3.36R, trade 17, 16 Dec 2022", "fall 6.36R", "End +7.80R"; the text names the 6.36R drawdown and Chainlink’s 12 losses in a row).
 7. **What does this log show?** (four options; pick the third, "A log can dip far and still recover, so a short read can mislead" → "Right."; the other three → "Not quite.") → **Pick what an honest backtest does** (six tiles; the right three are "Fill at the next open", "Take the fees off" and "Log every trade the rule fires"; "Skip the trades I would not have taken", "Fill at the level" and "Keep only the coin that did best" → "Not quite.").
 8. **Your call** (the context "Zoe runs her sheet over old candles and logs 12 trades (made up): 9 wins, a 75% win rate. A friend says: “That is a great rule. Start.”"; four options; pick the second, "Log more trades first, as 12 are too few to trust" → "Right." and the Why naming Lessons 85 and 83; the other three → "Not quite.") → **Try it: mark a past trade** (the Journal tab picture from Lesson 30; no practice button; the text says "Work out the trade’s R by hand: the gain ÷ the risk" before "On a computer, the Long Position tool in the left toolbar’s Forecast & Measure group"). On a computer, scroll a chart back, open the Forecast & Measure group in the left toolbar and draw a Long Position → Expect a box with entry, stop and target and a "Risk/reward ratio" line. Then open the bottom panel, the Journal tab, and add a note → Expect a line with your text, newest first; no R, log or backtest anywhere. Then the summary ("A test, honestly run", four lines; "Next up: Lesson 88, “Will it hold up?”.") and the close (four can-dos; the note "Take the rule I wrote in Lesson 86. What would the first row of its log say: the day, the buy, the exit and the R?").
-9. Phone (390 px): no sideways scroll; the six new pictures sit inside the picture box with every caption inside its frame; the two charts of the hook stay readable side by side (the Long Position tool is a computer step).
+9. Phone (390 px): no sideways scroll; the six new pictures sit inside the picture box with every caption inside its frame; the hook's two panels stay readable (the Long Position tool is a computer step).
 10. Signed out, the landing page's path walk → Expect "Chapter 24 · 2 of 5 done" (until Lesson 88) with three locked stops, the card not ticked; the FAQ says "Eighty-four lessons in twenty-four chapters, by title:" (until Lesson 88).
 
 ### Learning path — Chapter 24, Lesson 88 "Will it hold up?" (no Part B rows yet)

@@ -316,10 +316,10 @@ describe('LessonArt center', () => {
     const getBBox = vi.fn(() => ({ x: 100, y: 0, width: 200, height: 100 }));
     Object.defineProperty(SVGElement.prototype, 'getBBox', { configurable: true, value: getBBox });
     try {
-      const { container } = render(<LessonArt id="threePaths" center />);
+      const { container } = render(<LessonArt id="longHold" center />);
       expect(container.querySelector('svg')?.getAttribute('viewBox')).toBe('40 0 320 160');
       cleanup();
-      const plain = render(<LessonArt id="threePaths" />);
+      const plain = render(<LessonArt id="longHold" />);
       expect(plain.container.querySelector('svg')?.getAttribute('viewBox')).toBe('0 0 320 160');
     } finally {
       Reflect.deleteProperty(SVGElement.prototype, 'getBBox');

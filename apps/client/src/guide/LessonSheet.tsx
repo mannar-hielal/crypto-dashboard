@@ -876,8 +876,8 @@ export function LessonSheet() {
           ) : (
             // No instructions for what this screen can't do
             <p className={styles.text}>
-              This part needs a larger screen (a laptop or tablet). You can skip it for now and come
-              back to it from the learning path.
+              The hands-on tour needs a larger screen (a laptop or tablet), so nothing is missing
+              here: carry on, and find it on the learning path later.
             </p>
           )}
         </>

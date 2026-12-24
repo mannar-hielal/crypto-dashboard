@@ -2061,6 +2061,13 @@ right answers at positions 2 0 3 1 2 0 3 1 0 2 (0 x3, 1 x2, 2 x3, 3 x2). Text fr
 - **Practice tour pending** (unchanged): `read-the-fill`, `count-your-trades`, `live-size-practice` and `first-check-practice` do not exist in `tours.ts`; the checkpoint has no practice stop.
 - **Ids:** `checkpoint-ch26` in the client's `CHECKPOINT_IDS`, the map, the landing walk, the server's `LEARN_ITEM_IDS`, `LEARN_CHECKPOINT_IDS` and `CHECKPOINT_VERSION`, and the SDK's `LEARN_ITEM_IDS` and `CHECKPOINT_VERSIONS`. No migration.
 
+### 2026-12-24 — Lesson review: beginner friction points fixed
+
+- A review of the 24 trimmed and split lessons listed 60 places where a beginner would stumble. Fixed with wording, card order, one-tap guesses and pictures; the few declined points are not changed. Lesson 84 has one new opening card (14 screens).
+- Phones: the two order-book queues stay side by side, and the blockchain button sits above the blocks. The text shown where a tour needs a larger screen is reworded.
+- Pictures: new "long hold", "two styles" and "exit with the sum"; the three-paths drawing and three unused chart scenes are gone.
+- No new facts, and no progress reset (these versions are not released yet).
+
 ### 2026-12-24 — Three long lessons split in two (100 lessons)
 
 - **Split** (owner): no card cut. Lesson 7 → "Your wallet, your keys" and `lesson-hot-cold` (Lesson 8); Lesson 9 → DApps and pools (now 10) and `lesson-dapp-safety` (11); Lesson 81 → "Your numbers: win rate and R" (now 83) and `lesson-break-even` (84). Each half has 13 to 15 screens. Later lessons moved up by one, two or three; "Lesson N" references follow. Older entries in this log keep the numbers of their day.

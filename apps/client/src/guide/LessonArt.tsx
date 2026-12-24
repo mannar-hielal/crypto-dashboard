@@ -777,35 +777,61 @@ function PathArrow({ points, className }: { points: readonly Point[]; className:
   );
 }
 
-/** "Up or down, you can win": a price that climbs, one that slides, one that drifts sideways */
-function ThreePaths() {
-  const wave: readonly Point[] = [
-    [-28, 30],
-    [-18, 18],
-    [-9, 24],
-    [2, 4],
-    [10, 10],
-    [26, -24],
-  ];
-  const paths = [
-    { cx: 118, name: 'climbs', result: '▲ up wins', tone: styles.up, dy: (y: number) => y },
-    { cx: 196, name: 'slides', result: '▼ down wins', tone: styles.down, dy: (y: number) => -y },
-    { cx: 274, name: 'sideways', result: '≈ flat', tone: styles.muted, dy: (y: number) => y / 6 },
-  ];
+/** A long hold: a bumpy line that ends higher over three years */
+function LongHold() {
   return (
     <>
-      {paths.map((p) => (
-        <g key={p.name}>
-          <rect x={p.cx - 36} y="12" width="72" height="84" rx="6" className={styles.panel} />
-          <PathArrow points={wave.map(([x, y]) => [p.cx + x, 54 + p.dy(y)])} className={p.tone} />
-          <Label x={p.cx} y={114}>
-            {p.name}
-          </Label>
-          <text x={p.cx} y="132" textAnchor="middle" className={`${styles.chipText} ${p.tone}`}>
-            {p.result}
-          </text>
-        </g>
+      <rect x="92" y="8" width="224" height="146" rx="10" className={styles.panel} />
+      <PathArrow
+        points={[
+          [108, 108],
+          [126, 84],
+          [142, 100],
+          [164, 66],
+          [184, 112],
+          [208, 76],
+          [228, 90],
+          [250, 52],
+          [270, 68],
+          [298, 40],
+        ]}
+        className={styles.amber}
+      />
+      {['year 1', 'year 2', 'year 3'].map((year, i) => (
+        <Say key={year} x={136 + i * 68} y={130} tone="muted">
+          {year}
+        </Say>
       ))}
+      <Say x={204} y={24}>
+        bumps on the way
+      </Say>
+      <Say x={204} y={147} tone="amber">
+        no gain is certain
+      </Say>
+    </>
+  );
+}
+
+/** The two styles side by side, no winner: quick moves, or a long hold */
+function TwoStyles() {
+  return (
+    <>
+      <rect x="94" y="28" width="104" height="104" rx="8" className={styles.panel} />
+      <Lightning weight={DUO} x={124} y={40} size={44} className={styles.amber} />
+      <Say x={146} y={104}>
+        trading
+      </Say>
+      <Say x={146} y={120} tone="muted">
+        fast, timing
+      </Say>
+      <rect x="208" y="28" width="104" height="104" rx="8" className={styles.panel} />
+      <CalendarBlank weight={DUO} x={238} y={40} size={44} className={styles.white} />
+      <Say x={260} y={104}>
+        investing
+      </Say>
+      <Say x={260} y={120} tone="muted">
+        patient, years
+      </Say>
     </>
   );
 }
@@ -1164,6 +1190,12 @@ function Friends() {
     <g>
       <Friend url={lenaUrl} x={84} halo={styles.haloGreen} />
       <Friend url={zoeUrl} x={206} halo={styles.haloAmber} />
+      <Say x={136} y={158}>
+        Lena
+      </Say>
+      <Say x={258} y={158}>
+        Zoe
+      </Say>
     </g>
   );
 }
@@ -2498,9 +2530,11 @@ function JarFillers() {
 /** A swap's costs, as a receipt */
 function SwapCosts() {
   const rows = [
-    { y: 52, cost: 'pool fee', to: 'mostly to providers' },
-    { y: 76, cost: 'network fee', to: 'to the network' },
-    { y: 100, cost: 'price impact', to: 'worse price' },
+    { y: 47, cost: 'pool fee', to: 'mostly to providers' },
+    { y: 62, cost: 'network fee', to: 'to the network' },
+    { y: 77, cost: 'app fee', to: 'to the app' },
+    { y: 92, cost: 'price impact', to: 'worse price' },
+    { y: 107, cost: 'slippage', to: 'price moved' },
   ] as const;
   return (
     <>
@@ -4099,7 +4133,7 @@ function SameDrop() {
 }
 
 /** The exit sets the distance: buy at 100, stop at 95, so the stop is 5% away */
-function ExitLine() {
+function ExitDrawing({ sum = false }: { sum?: boolean }) {
   return (
     <>
       <g className={styles.muted}>
@@ -4127,11 +4161,21 @@ function ExitLine() {
       <Say x={300} y={78} tone="white">
         5%
       </Say>
-      <Say x={202} y={146} tone="amber">
-        risk $10 ÷ 0.05 = $200
-      </Say>
+      {sum && (
+        <Say x={202} y={146} tone="amber">
+          risk $10 ÷ 0.05 = $200
+        </Say>
+      )}
     </>
   );
+}
+
+function ExitLine() {
+  return <ExitDrawing />;
+}
+
+function ExitSize() {
+  return <ExitDrawing sum />;
 }
 
 const PeekSize = peek([
@@ -8910,8 +8954,6 @@ function CountBarsNecklines() {
   const bars: [number, number, string, string, boolean][] = [
     [122, 55.3, '47 of 85', 'ours', true],
     [168, 56, '56%', 'random', false],
-    [248, 48.2, '41 of 85', 'ours', true],
-    [294, 50, '50%', 'any day', false],
   ];
   return (
     <>
@@ -8939,12 +8981,6 @@ function CountBarsNecklines() {
       ))}
       <Say x={145} y={base + 28} tone="muted">
         reached the target
-      </Say>
-      <Say x={271} y={base + 28} tone="muted">
-        20 days later
-      </Say>
-      <Say x={204} y={148} tone="amber">
-        our recipe: small, overlapping
       </Say>
     </>
   );
@@ -17745,7 +17781,7 @@ function LogCurve() {
         y2={zero + 3.36 * unit}
         className={`${styles.guideLine} ${styles.amber} ${styles.stroke}`}
       />
-      <Say x={x(16) + 16} y={92} anchor="start" tone="amber">
+      <Say x={x(16) + 16} y={118} anchor="start" tone="amber">
         fall 6.36R
       </Say>
     </>
@@ -20000,7 +20036,8 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   tightLoose: TightLoose,
   twoQuestions: TwoQuestions,
   practiceSwap: PracticeSwap,
-  threePaths: ThreePaths,
+  longHold: LongHold,
+  twoStyles: TwoStyles,
   buySell: BuySellSwap,
   closeToKeep: CloseToKeep,
   shortGame: ShortGame,
@@ -20112,6 +20149,7 @@ const ART: Record<LessonArtId, () => JSX.Element> = {
   peekFocus: PeekFocus,
   sameDrop: SameDrop,
   exitLine: ExitLine,
+  exitSize: ExitSize,
   peekSize: PeekSize,
   twoCharts: TwoCharts,
   fakeHeadline: FakeHeadline,

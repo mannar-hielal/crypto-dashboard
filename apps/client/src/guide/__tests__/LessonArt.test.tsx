@@ -26,7 +26,8 @@ const ARTS: LessonArtId[] = [
   'twoStudies',
   'spreadCoins',
   'twoFees',
-  'threePaths',
+  'longHold',
+  'twoStyles',
   'buySell',
   'closeToKeep',
   'shortGame',
@@ -146,6 +147,7 @@ const ARTS: LessonArtId[] = [
   'peekFocus',
   'sameDrop',
   'exitLine',
+  'exitSize',
   'peekSize',
   'twoCharts',
   'fakeHeadline',
@@ -573,7 +575,8 @@ const TELLING: LessonArtId[] = [
   'twoFees',
   'staircase',
   'deepThin',
-  'threePaths',
+  'longHold',
+  'twoStyles',
   'buySell',
   'closeToKeep',
   'shortGame',
@@ -685,6 +688,7 @@ const TELLING: LessonArtId[] = [
   'peekFocus',
   'sameDrop',
   'exitLine',
+  'exitSize',
   'peekSize',
   'twoCharts',
   'fakeHeadline',
@@ -1191,7 +1195,8 @@ describe('LessonArt', () => {
     for (const id of TELLING) expect(ART_LABELS[id]?.length ?? 0, id).toBeGreaterThan(40);
     // The pictures' own words, so the drawing alone carries the card
     const words = (id: LessonArtId) => render(<LessonArt id={id} />).container.textContent ?? '';
-    expect(words('threePaths')).toMatch(/climbs.*up wins.*slides.*down wins.*sideways/);
+    expect(words('longHold')).toMatch(/year 1.*year 3.*bumps on the way.*no gain is certain/);
+    expect(words('twoStyles')).toMatch(/trading.*fast, timing.*investing.*patient, years/);
     expect(words('buySell')).toMatch(/Buy: pay \$, get coin.*Sell: hand coin, get \$/);
     expect(words('closeToKeep')).toMatch(/on paper.*\+\$120\?.*Close.*\+\$120.*yours to keep/);
     expect(words('shortGame')).toMatch(/\$60.*\$40.*keep \$20/);
@@ -1409,7 +1414,7 @@ describe('LessonArt', () => {
     expect(words('sameDrop')).toMatch(
       /same fall.*22\.8%.*Lena.*\$200.*lost \$45\.60.*Zoe.*\$2,000.*lost \$456.*ten times the money/
     );
-    expect(words('exitLine')).toMatch(/buy at 100.*stop at 95.*5%.*\$10 ÷ 0\.05 = \$200/);
+    expect(words('exitSize')).toMatch(/buy at 100.*stop at 95.*5%.*\$10 ÷ 0\.05 = \$200/);
     // Lesson 20: two coins over the same days, and a post that was not true
     expect(words('twoCharts')).toMatch(
       /Bitcoin.*6 Oct to 11 Oct.*Solana.*6 Oct to 11 Oct.*the same days/
@@ -1676,7 +1681,7 @@ describe('LessonArt', () => {
       /left shoulder.*head.*right shoulder.*neckline.*SunCoin, made up/
     );
     expect(words('countBarsNecklines')).toMatch(
-      /85 closes beyond a neckline.*47 of 85.*ours.*56%.*random.*41 of 85.*ours.*50%.*any day.*reached the target.*20 days later.*our recipe: small, overlapping/
+      /85 closes beyond a neckline.*47 of 85.*ours.*56%.*random.*reached the target/
     );
     // Lesson 48: the box and two wedges, channel and flag, and our two counts
     expect(words('pauseShapes')).toMatch(/box.*rising\s*wedge.*falling\s*wedge.*SunCoin, made up/);
