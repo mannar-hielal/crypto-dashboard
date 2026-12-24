@@ -1006,7 +1006,7 @@ function boughtSteps(id: 'review-buy' | 'review-first-coin', last?: string): Tou
       kind: 'observe',
       anchor: 'assets.row',
       key: 'BTC',
-      text: 'This row is your Bitcoin. You paid $100; you hold a hair less (about $99.90 of Bitcoin) because Spot’s 0.1% fee is taken in the coin. Avg cost is what you paid per coin, fee included, so a hair above the price you bought at.',
+      text: 'This row is your Bitcoin. You paid $100; you hold a little less (about $99.90 of Bitcoin) because Spot’s 0.1% fee is taken in the coin. Avg cost is what you paid per coin, fee included, so a little above the price you bought at.',
       missingHint: 'Open the Assets tab to find your Bitcoin.',
     },
     {

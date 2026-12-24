@@ -214,9 +214,12 @@ export function TradingPanel({
   );
   const [qtyMode, setQtyMode] = useState<QtyMode>(initialPrefill ? 'units' : 'usd');
   const [qtyInput, setQtyInput] = useState(initialPrefill ? initialPrefill.qty.toString() : '');
-  // Empty on every key-reset mount — displayPrice (below) falls back to latestPrice
-  // so the field always reflects the new symbol's live price without useEffect.
-  const [priceInput, setPriceInput] = useState(() => prefillPrice(initialLimit?.price));
+  // null until typed in (every key-reset mount): displayPrice (below) then follows the live price,
+  // so the field reflects a new symbol without useEffect. '' is a field the user emptied: it stays
+  // empty, or typed digits would be added after the market price that came back.
+  const [priceInput, setPriceInput] = useState<string | null>(
+    () => prefillPrice(initialLimit?.price) || null
+  );
   const [tpEnabled, setTpEnabled] = useState(!!initialLimit?.takeProfit);
   const [slEnabled, setSlEnabled] = useState(!!initialLimit?.stopLoss);
   const [tpInput, setTpInput] = useState(() => prefillPrice(initialLimit?.takeProfit));
@@ -258,7 +261,7 @@ export function TradingPanel({
       // TP and SL, which are exactly what this request fills in
       setTab('limit');
       onTabChange?.('limit');
-      setPriceInput(prefillPrice(r.price));
+      setPriceInput(prefillPrice(r.price) || null);
       setTpEnabled(!!r.takeProfit);
       setTpInput(prefillPrice(r.takeProfit));
       setSlEnabled(!!r.stopLoss);
@@ -273,7 +276,7 @@ export function TradingPanel({
 
   /**
    * The price shown and used for Limit/Stop orders.
-   * While the user hasn't typed anything (priceInput === ''), we compute a
+   * While the user hasn't typed anything (priceInput === null), we compute a
    * default that mirrors TVP's behaviour: always start slightly on the
    * "pending" side of the market so the order queues rather than fills immediately.
    *
@@ -283,7 +286,7 @@ export function TradingPanel({
    * Once the user types, their value takes over.
    */
   const displayPrice: string = (() => {
-    if (priceInput !== '') return priceInput;
+    if (priceInput !== null) return priceInput;
     if (tab === 'market' || latestPrice === null) return '';
     // Determine which side of the market this order should sit on when pending.
     const wantBelow = (tab === 'limit' && side === 'buy') || (tab === 'stop' && side === 'sell');
@@ -474,7 +477,7 @@ export function TradingPanel({
     setSltpConfirmPending(false);
     setSltpConfirmBypassed(false);
     // Reset typed price so the new default (bid for Buy, ask for Sell) takes over.
-    setPriceInput('');
+    setPriceInput(null);
     setTpInput('');
     setSlInput('');
   }
@@ -488,7 +491,7 @@ export function TradingPanel({
     setSltpConfirmBypassed(false);
     // Clear any manually typed price so displayPrice falls back to latestPrice
     // for the new tab — giving the user the current live price as the starting point.
-    setPriceInput('');
+    setPriceInput(null);
   }
 
   function handleQtyMode(next: QtyMode) {
@@ -678,7 +681,7 @@ export function TradingPanel({
     }
 
     setQtyInput('');
-    setPriceInput('');
+    setPriceInput(null);
     setTpInput('');
     setSlInput('');
     setTpEnabled(false);

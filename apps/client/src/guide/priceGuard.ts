@@ -99,7 +99,7 @@ export function guardMessage(reason: PriceGuardReason | null): string | null {
     case 'not-below':
       return 'That is not under the market price, so it would buy at once. Type a lower one.';
     case 'too-close':
-      return 'That is only a hair under the market price, so it may buy at once. Type a lower one.';
+      return 'That is very close to the market price, so it may buy at once. Type a lower one.';
     case 'too-far':
       return 'Too far below: the order may never fill. Try about 3% under.';
     case 'stop-not-below':
@@ -107,7 +107,7 @@ export function guardMessage(reason: PriceGuardReason | null): string | null {
     case 'target-not-above':
       return 'A take-profit on a buy goes over the price. Type a higher one.';
     case 'exit-too-close':
-      return 'That is only a hair from the price, so it may fire at once. Move it further away.';
+      return 'That is very close to the price, so it may fire at once. Move it further away.';
     case 'exit-too-far':
       return 'That is very far from the price. Try about 3% away.';
     default:

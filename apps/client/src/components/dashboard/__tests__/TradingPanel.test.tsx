@@ -446,6 +446,19 @@ describe('Section 2 — Limit Orders (T2 · RTL)', () => {
   // ── 2.1 Limit Buy below market ──────────────────────────────────────────────
 
   describe('2.1 Limit Buy below market', () => {
+    it('2.1.1b: an emptied price stays empty, so a new one can be typed', () => {
+      renderPanel();
+      fireEvent.click(screen.getByRole('tab', { name: /limit/i }));
+
+      fireEvent.change(getPriceInput(), { target: { value: '' } });
+      expect(getPriceInput().value).toBe('');
+      act(() => paneStores[0].setState({ bid: PRICE - 20 }));
+      expect(getPriceInput().value).toBe('');
+
+      fireEvent.change(getPriceInput(), { target: { value: '45000' } });
+      expect(getPriceInput().value).toBe('45000');
+    });
+
     it('2.1.1: switching to Limit tab shows a Price input pre-filled with live price', () => {
       renderPanel();
       // Click the "Limit" tab

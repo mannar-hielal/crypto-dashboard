@@ -85,7 +85,9 @@ describe('LessonSheet', () => {
     expect(nextBtn()!.disabled).toBe(true);
     fireEvent.click(document.querySelector('[data-guide="lesson.guess"][data-guide-key="0"]')!);
     expect(screen.getByRole('heading', { name: 'The first cost of a trade' })).toBeTruthy();
-    expect(screen.getByText(/You guessed: I get it all back\. Let’s see\./)).toBeTruthy();
+    expect(
+      screen.getByText(/You guessed: I get it all back\. Answer: I get a bit less/)
+    ).toBeTruthy();
     expect(nextBtn()!.disabled).toBe(false);
     // Back and forth: the card, not the guess again
     fireEvent.click(nextBtn()!);

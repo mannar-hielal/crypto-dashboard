@@ -743,7 +743,7 @@ export function LessonSheet() {
           {guess && (
             <p className={styles.hint} role="status">
               You guessed: {guess.options[guessed]}
-              {guessed === guess.correct ? ' ✓' : '. Let’s see.'}
+              {guessed === guess.correct ? ' ✓' : `. Answer: ${guess.options[guess.correct]}`}
             </p>
           )}
           {card.photo ? (

@@ -7565,7 +7565,7 @@ const lessonOrderPlan: Lesson = {
       title: 'Put the plan in order',
       quiz: {
         format: 'order',
-        question: 'Zoe builds her plan. Drag the steps into the order she does them.',
+        question: 'Zoe builds her plan. Put the steps into the order she does them.',
         steps: [
           'Pick the way in',
           'Set the stop-loss',
@@ -7824,7 +7824,7 @@ const lessonTotalExposure: Lesson = {
       title: 'Put the steps in order',
       quiz: {
         format: 'order',
-        question: 'Zoe checks her account. Drag the steps into the order she does them.',
+        question: 'Zoe checks her account. Put the steps into the order she does them.',
         steps: [
           'List your open trades',
           'Add up what each one risks',
@@ -8059,7 +8059,7 @@ const lessonVolatilitySizing: Lesson = {
       title: 'Put the steps in order',
       quiz: {
         format: 'order',
-        question: 'Drag the steps into the order you do them.',
+        question: 'Put the steps into the order you do them.',
         steps: [
           'Average the daily range over about two weeks',
           'Put the stop past that average',
@@ -8945,7 +8945,7 @@ const lessonTradePlan: Lesson = {
       title: 'The order of things',
       quiz: {
         format: 'order',
-        question: 'Zoe prepares one trade. Drag the steps into the order she does them.',
+        question: 'Zoe prepares one trade. Put the steps into the order she does them.',
         steps: [
           'Look at the bigger picture',
           'Write the entry and the stop',
@@ -10245,7 +10245,7 @@ const lessonReadChart: Lesson = {
       title: 'Put the steps in order',
       quiz: {
         format: 'order',
-        question: 'Drag the five steps of a read into the order you do them.',
+        question: 'Put the five steps of a read into the order you do them.',
         presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
         steps: [
           'Pick the clock',
@@ -11102,7 +11102,7 @@ const lessonEngulfing: Lesson = {
       title: 'Put the steps in order',
       quiz: {
         format: 'order',
-        question: 'Zoe sees a possible engulfing. Drag her steps into the order she takes them.',
+        question: 'Zoe sees a possible engulfing. Put her steps into the order she takes them.',
         presenter: { who: 'tick', mood: 'curious', pose: 'point' },
         steps: [
           'See a small candle after a clear run',
@@ -12561,7 +12561,7 @@ const lessonLevelPlan: Lesson = {
       title: 'Put the plan together',
       quiz: {
         format: 'order',
-        question: 'Drag the five steps of a level plan into the order you do them.',
+        question: 'Put the five steps of a level plan into the order you do them.',
         presenter: { who: 'tick', mood: 'thinking', pose: 'point' },
         steps: [
           'Find the level',
@@ -24028,7 +24028,7 @@ const lessonWhatToWrite: Lesson = {
       quiz: {
         format: 'order',
         question:
-          'Zoe writes about one trade from start to finish. Drag the five steps into the order she does them.',
+          'Zoe writes about one trade from start to finish. Put the five steps into the order she does them.',
         presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
         steps: [
           'The plan, before the order',
@@ -25604,7 +25604,7 @@ const lessonForwardTest: Lesson = {
       title: 'Order: a forward test',
       quiz: {
         format: 'order',
-        question: 'Zoe starts a forward test. Drag the steps into the order she does them.',
+        question: 'Zoe starts a forward test. Put the steps into the order she does them.',
         presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
         steps: [
           'Write the sheet and freeze it for the batch',
@@ -26483,7 +26483,7 @@ const lessonSteadyHands: Lesson = {
       title: 'Order: the pause',
       quiz: {
         format: 'order',
-        question: 'A red candle hits and your hand goes to the button. Drag the steps into order.',
+        question: 'A red candle hits and your hand goes to the button. Put the steps into order.',
         presenter: { who: 'tock', mood: 'thinking', pose: 'stand' },
         steps: [
           'Notice the feeling',
@@ -28355,7 +28355,7 @@ const lessonFirstRun: Lesson = {
       title: 'Order: the batch',
       quiz: {
         format: 'order',
-        question: 'Zoe plans a batch. Drag the steps into the order she does them.',
+        question: 'Zoe plans a batch. Put the steps into the order she does them.',
         presenter: { who: 'tick', mood: 'thinking', pose: 'stand' },
         steps: [
           'Write the page, the number of trades and the date',
