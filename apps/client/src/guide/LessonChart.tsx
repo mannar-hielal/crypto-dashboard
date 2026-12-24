@@ -61,17 +61,17 @@ const MAX_LEVELS = 6;
 /** The most sloped lines one scene draws (chapter 13's wedges and triangles use two) */
 const MAX_TREND_LINES = 2;
 
-/** The moving-average lines' colours, in order: the app's own indicator tokens (Lesson 49; a third from Lesson 50) */
+/** The moving-average lines' colours, in order: the app's own indicator tokens (Lesson 51; a third from Lesson 52) */
 const LINE_COLORS = [chartColors.ema20, chartColors.vwap, chartColors.ema200] as const;
 
-/** The series one pane draws: its line, and for MACD the signal line and the gap bars (Lesson 56) */
+/** The series one pane draws: its line, and for MACD the signal line and the gap bars (Lesson 58) */
 interface PaneSeries {
   line: ISeriesApi<'Line'>;
   signal?: ISeriesApi<'Line'>;
   bars?: ISeriesApi<'Histogram'>;
 }
 
-/** An RSI pane's three dashed lines: the two marks and the even split (Lesson 55) */
+/** An RSI pane's three dashed lines: the two marks and the even split (Lesson 57) */
 const RSI_LINES = [30, 50, 70] as const;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -113,7 +113,7 @@ interface LessonChartProps {
   fallback: ReactNode;
 }
 
-/** The coin's name under a pair's chart (Lesson 18's two charts, 2026-12-19) */
+/** The coin's name under a pair's chart (Lesson 20's two charts, 2026-12-19) */
 const COIN_NAMES: Record<ChartScene['symbol'], string> = {
   BTCUSDT: 'Bitcoin',
   SOLUSDT: 'Solana',
@@ -127,7 +127,7 @@ function dayLabel(date: string): string {
 }
 
 /**
- * The name under a pair's chart: the coin, and for two charts of one coin (Lesson 58's quiet and wild
+ * The name under a pair's chart: the coin, and for two charts of one coin (Lesson 60's quiet and wild
  * month) the day each ends on, so the two are told apart
  */
 function pairCaption(scene: ChartScene, a: ChartScene, b: ChartScene): string {
@@ -136,7 +136,7 @@ function pairCaption(scene: ChartScene, a: ChartScene, b: ChartScene): string {
 }
 
 /**
- * A scene with a `beside` shows two charts side by side, each with its coin's name (Lesson 18, owner's
+ * A scene with a `beside` shows two charts side by side, each with its coin's name (Lesson 20, owner's
  * visual Q&A answered by the UX role 2026-12-19). If either history can't load, the card keeps its
  * drawn picture, as with one chart.
  */
@@ -205,7 +205,7 @@ function SingleChart({
     Promise.all([
       loadScene(scene),
       scene.lines?.length ? loadSceneLines(scene) : [],
-      // An ATR pane that cannot be loaded leaves the candles and their markers, which carry its figures (Lesson 60);
+      // An ATR pane that cannot be loaded leaves the candles and their markers, which carry its figures (Lesson 62);
       // any other pane still sends the card to its drawn picture
       scene.panes?.length
         ? loadScenePanes(scene).catch((err: unknown) => {
@@ -213,7 +213,7 @@ function SingleChart({
             throw err;
           })
         : [],
-      // The same request as the candles (Lesson 58): both load or both fail
+      // The same request as the candles (Lesson 60): both load or both fail
       scene.bands ? loadSceneBands(scene).then((r) => r.bands) : null,
     ])
       .then(([loaded, lines, panes, bands]) => {
@@ -334,14 +334,14 @@ function SingleChart({
     };
   }, [ready, planPrice, planLabel]);
 
-  // ── Flat levels across the candles (Lesson 38, 2026-12-21): dashed lines, two make a band ──
+  // ── Flat levels across the candles (Lesson 40, 2026-12-21): dashed lines, two make a band ──
   const levelsKey = scene.levels ? JSON.stringify(scene.levels.slice(0, MAX_LEVELS)) : '';
   useEffect(() => {
     const series = seriesRef.current;
     if (!ready || !series || levelsKey === '') return;
     const levels = JSON.parse(levelsKey) as { price: number; label: string }[];
     // A line is only seen if the scale holds it: price lines never move the autoscale themselves, so a level beyond
-    // the candles (Lesson 54's far targets, 2026-12-22) widens the range here
+    // the candles (Lesson 56's far targets, 2026-12-22) widens the range here
     const prices = levels.map((l) => l.price);
     series.applyOptions({
       autoscaleInfoProvider: (base: () => AutoscaleInfo | null) => {
@@ -379,7 +379,7 @@ function SingleChart({
     };
   }, [ready, levelsKey, half]);
 
-  // ── Trend lines over the candles (Lesson 32, 2026-12-21; two of them from chapter 13, 2026-12-21): two dated
+  // ── Trend lines over the candles (Lesson 34, 2026-12-21; two of them from chapter 13, 2026-12-21): two dated
   // prices each, drawn straight. `trendLine` is the single one; `trendLines` adds more, at most two in all ──
   const trendKey = JSON.stringify(
     [...(scene.trendLine ? [scene.trendLine] : []), ...(scene.trendLines ?? [])].slice(
@@ -411,7 +411,7 @@ function SingleChart({
     };
   }, [ready, trendKey]);
 
-  // ── Moving-average lines over the candles (Lesson 49, 2026-12-22): the app's own SMA of the closes ──
+  // ── Moving-average lines over the candles (Lesson 51, 2026-12-22): the app's own SMA of the closes ──
   const linesRef = useRef<ISeriesApi<'Line'>[]>([]);
   useEffect(() => {
     const chart = chartRef.current;
@@ -434,7 +434,7 @@ function SingleChart({
     };
   }, [ready, lineData]);
 
-  // ── Bollinger Bands over the candles (Lesson 58, 2026-12-22): the middle line and the two outer ones, each its own series ──
+  // ── Bollinger Bands over the candles (Lesson 60, 2026-12-22): the middle line and the two outer ones, each its own series ──
   const bandsRef = useRef<ISeriesApi<'Line'>[]>([]);
   useEffect(() => {
     const chart = chartRef.current;
@@ -463,7 +463,7 @@ function SingleChart({
     };
   }, [ready, bandData, half, precision]);
 
-  // ── Lines in panes under the candles (Lesson 55, 2026-12-22): Momentum, RSI or MACD, each in a pane of its own ──
+  // ── Lines in panes under the candles (Lesson 57, 2026-12-22): Momentum, RSI or MACD, each in a pane of its own ──
   const panesRef = useRef<PaneSeries[]>([]);
   useEffect(() => {
     const chart = chartRef.current;
@@ -478,7 +478,7 @@ function SingleChart({
         title: '',
       });
     const drawn: PaneSeries[] = paneData.map((pane, i) => {
-      // MACD: the gap bars first so both lines draw over them (Lesson 56, 2026-12-22)
+      // MACD: the gap bars first so both lines draw over them (Lesson 58, 2026-12-22)
       const bars =
         pane.kind === 'macd'
           ? chart.addSeries(

@@ -456,7 +456,7 @@ const sellAndReview: Tour = {
 
 /**
  * One job: a $100 practice buy, then the walkthrough of its Commission in Order History, set beside
- * the network fee of Lesson 8 (a practice order moves nothing on a blockchain, so it has none)
+ * the network fee of Lesson 9 (a practice order moves nothing on a blockchain, so it has none)
  */
 const findTheFee: Tour = {
   id: 'find-the-fee',
@@ -1205,7 +1205,7 @@ const reviewFee: Tour = {
     },
     {
       kind: 'observe',
-      text: 'A real exchange charges a fee like this for matching your order; here it is simulated. A network fee, from Lesson 8, is different: it is the cost of using a blockchain, for example when you send crypto. Your practice buy moved nothing on a blockchain, so it has none.',
+      text: 'A real exchange charges a fee like this for matching your order; here it is simulated. A network fee, from Lesson 9, is different: it is the cost of using a blockchain, for example when you send crypto. Your practice buy moved nothing on a blockchain, so it has none.',
       nextLabel: 'One quick question',
     },
     {
@@ -1428,7 +1428,7 @@ const reviewLimit = chapter('review-limit', 'Cancel it', [
   },
 ]);
 
-/** Lesson 49: the 20-day simple line, added from the Indicators menu on a 1d chart */
+/** Lesson 51: the 20-day simple line, added from the Indicators menu on a 1d chart */
 const practiceIndicator = chapter('practice-indicator', 'Practice: add a line', [
   {
     kind: 'click',
@@ -1464,7 +1464,7 @@ const practiceIndicator = chapter('practice-indicator', 'Practice: add a line', 
   },
 ]);
 
-/** Lessons 28 and 80: one line of the learner's own in the Journal tab */
+/** Lessons 30 and 82: one line of the learner's own in the Journal tab */
 const practiceJournal = chapter('practice-journal', 'Practice: write a note', [
   fromDraft(openTab('journal', { explain: 'Open the Journal tab.' }), {
     missingHint: `${PANEL_HINT} Use the up arrow on its header, then its Journal tab.`,
@@ -1491,7 +1491,7 @@ const practiceJournal = chapter('practice-journal', 'Practice: write a note', [
   },
 ]);
 
-/** Lesson 52: the Fib Retracement tool, two clicks on the chart */
+/** Lesson 54: the Fib Retracement tool, two clicks on the chart */
 const practiceFib = chapter('practice-fib', 'Practice: two clicks', [
   {
     kind: 'click',

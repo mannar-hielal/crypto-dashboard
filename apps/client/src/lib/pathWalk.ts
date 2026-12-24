@@ -49,10 +49,12 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     stops: [
       { kind: 'lesson', title: 'Coins and tokens: who has their own road' },
       { kind: 'lesson', title: 'Stablecoins: the coins that try to sit still' },
-      { kind: 'lesson', title: 'Your wallet, your keys: who holds them?' },
+      { kind: 'lesson', title: 'Your wallet, your keys' },
+      { kind: 'lesson', title: 'Who holds the key? Hot and cold wallets' },
       { kind: 'lesson', title: 'Why sending crypto costs a fee' },
       { kind: 'practice', title: 'Find the fee on your trade' },
       { kind: 'lesson', title: 'Trading without a middleman: DApps and pools' },
+      { kind: 'lesson', title: 'Before you sign: swap costs and safety' },
       { kind: 'practice', title: 'Try a swap with a practice wallet' },
       { kind: 'checkpoint', title: 'Checkpoint: wallets, fees and the networks' },
     ],
@@ -315,7 +317,8 @@ export const PATH_WALK_CHAPTERS: readonly WalkChapter[] = [
     stops: [
       { kind: 'lesson', title: 'What memory forgets' },
       { kind: 'lesson', title: 'What to write down' },
-      { kind: 'lesson', title: 'Your numbers' },
+      { kind: 'lesson', title: 'Your numbers: win rate and R' },
+      { kind: 'lesson', title: 'The average per trade' },
       { kind: 'lesson', title: 'Pattern or luck?' },
       { kind: 'checkpoint', title: 'Checkpoint: learn from your own trades' },
     ],

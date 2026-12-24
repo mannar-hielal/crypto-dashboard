@@ -50,9 +50,9 @@ describe('layoutWalk', () => {
     const ch1 = l.nodes.filter((n) => n.chapter === 0);
     const ch2 = l.nodes.filter((n) => n.chapter === 1);
     expect(ch1).toHaveLength(7);
-    expect(ch2).toHaveLength(8);
+    expect(ch2).toHaveLength(10);
     expect(ch1[6].x).toBeGreaterThan(ch1[0].x);
-    expect(ch2[7].x).toBeLessThan(ch2[0].x);
+    expect(ch2[9].x).toBeLessThan(ch2[0].x);
     expect(ch2[0].y).toBeGreaterThan(ch1[0].y + STOP_R * 2);
   });
 
@@ -406,32 +406,32 @@ describe('PathRun', () => {
   it('should end a chapter at its last open stop', () => {
     expect(chapterEnds()).toEqual({
       6: 0,
-      14: 1,
-      21: 2,
-      26: 3,
-      29: 4,
-      32: 5,
-      36: 6,
-      40: 7,
-      45: 8,
-      50: 9,
-      55: 10,
-      60: 11,
-      65: 12,
-      69: 13,
-      73: 14,
-      77: 15,
-      81: 16,
-      86: 17,
-      90: 18,
-      95: 19,
-      100: 20,
-      104: 21,
-      109: 22,
-      114: 23,
-      119: 24,
-      124: 25,
-      128: 26,
+      16: 1,
+      23: 2,
+      28: 3,
+      31: 4,
+      34: 5,
+      38: 6,
+      42: 7,
+      47: 8,
+      52: 9,
+      57: 10,
+      62: 11,
+      67: 12,
+      71: 13,
+      75: 14,
+      79: 15,
+      83: 16,
+      88: 17,
+      92: 18,
+      97: 19,
+      102: 20,
+      106: 21,
+      112: 22,
+      117: 23,
+      122: 24,
+      127: 25,
+      131: 26,
     });
   });
 });

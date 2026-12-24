@@ -408,13 +408,13 @@
 
 .hollow {
   fill: none;
-  stroke: var(--color-brand-muted); /* color.muted: a fall with no trade open (Lesson 85) */
+  stroke: var(--color-brand-muted); /* color.muted: a fall with no trade open (Lesson 88) */
   stroke-width: 1.5;
 }
 
 .tiny {
   fill: currentColor;
-  font-size: 9px; /* the 14 bars' dollar figures (Lesson 55), too many for the usual 11 px */
+  font-size: 9px; /* the 14 bars' dollar figures (Lesson 57), too many for the usual 11 px */
 }
 
 .bigNumber {

@@ -48,278 +48,278 @@ export const CONCEPT_IDS = [
   'wallet',
   'recovery-phrase',
   'hardware-wallet',
-  // Chapter 2, Lesson 8 (2026-11-22)
+  // Chapter 2, Lesson 9 (2026-11-22)
   'validator',
   'network-fee',
-  // Chapter 2, Lesson 9 (2026-11-28)
+  // Chapter 2, Lesson 10 (2026-11-28)
   'smart-contract',
   'dapp',
   'liquidity-pool',
   'liquidity-provider',
-  // Chapter 3, Lesson 11 (2026-11-30)
+  // Chapter 3, Lesson 13 (2026-11-30)
   'trading-pair',
   'base-currency',
   'quote-currency',
-  // Chapter 3, Lesson 12 (2026-12-03)
+  // Chapter 3, Lesson 14 (2026-12-03)
   'bid',
   'ask',
   'market-depth',
   'price-discovery',
-  // Chapter 3, Lesson 13 (2026-12-19)
+  // Chapter 3, Lesson 15 (2026-12-19)
   'market-order',
   'limit-order',
   'partial-fill',
   'maker-taker',
-  // Chapter 3, Lesson 14 (2026-12-19)
+  // Chapter 3, Lesson 16 (2026-12-19)
   'slippage-tolerance',
-  // Chapter 4, Lesson 15 (2026-12-19)
-  'pump-and-dump',
-  // Chapter 4, Lesson 16 (2026-12-19)
-  'diversification',
   // Chapter 4, Lesson 17 (2026-12-19)
+  'pump-and-dump',
+  // Chapter 4, Lesson 18 (2026-12-19)
+  'diversification',
+  // Chapter 4, Lesson 19 (2026-12-19)
   'position-size',
   'risk-per-trade',
   'stop-loss',
-  // Chapter 4, Lesson 18 (2026-12-19)
+  // Chapter 4, Lesson 20 (2026-12-19)
   'fear-and-greed',
-  // Chapter 5, Lesson 19 (2026-12-19)
+  // Chapter 5, Lesson 21 (2026-12-19)
   'thin-hours',
   'daily-range',
-  // Chapter 5, Lesson 20 (2026-12-19)
+  // Chapter 5, Lesson 22 (2026-12-19)
   'liquidation',
   'forced-sell',
-  // Chapter 6, Lesson 21 (2026-12-19)
+  // Chapter 6, Lesson 23 (2026-12-19)
   'stop-order',
   'trigger-price',
   'stop-limit',
-  // Chapter 6, Lesson 22 (2026-12-19)
+  // Chapter 6, Lesson 24 (2026-12-19)
   'take-profit',
   'risk-reward',
   'oco-pair',
-  // Chapter 7, Lesson 23 (2026-12-19)
-  'total-exposure',
-  // Chapter 7, Lesson 24 (2026-12-19)
-  'average-range',
   // Chapter 7, Lesson 25 (2026-12-19)
+  'total-exposure',
+  // Chapter 7, Lesson 26 (2026-12-19)
+  'average-range',
+  // Chapter 7, Lesson 27 (2026-12-19)
   'correlation',
   'rebalancing',
-  // Chapter 8, Lesson 26 (2026-12-19)
+  // Chapter 8, Lesson 28 (2026-12-19)
   'time-frame',
   'position-trading',
   'swing-trading',
   'day-trading',
   'scalping',
   'break-even',
-  // Chapter 8, Lesson 27 (2026-12-19)
+  // Chapter 8, Lesson 29 (2026-12-19)
   'risk-tolerance',
   'account-size',
-  // Chapter 8, Lesson 28 (2026-12-19)
+  // Chapter 8, Lesson 30 (2026-12-19)
   'trade-plan',
   'pre-trade-checklist',
   'trade-journal',
-  // Chapter 9, Lesson 29 (2026-12-21)
+  // Chapter 9, Lesson 31 (2026-12-21)
   'technical-analysis',
   'priced-in',
   'trend',
-  // Chapter 9, Lesson 30 (2026-12-21)
+  // Chapter 9, Lesson 32 (2026-12-21)
   'candle-body',
   'wick',
-  // Chapter 9, Lesson 31 (2026-12-21)
+  // Chapter 9, Lesson 33 (2026-12-21)
   'swing-high',
   'swing-low',
   'uptrend',
   'downtrend',
   'sideways',
-  // Chapter 9, Lesson 32 (2026-12-21)
+  // Chapter 9, Lesson 34 (2026-12-21)
   'trend-line',
   'confirmation',
-  // Chapter 10, Lesson 33 (2026-12-21)
+  // Chapter 10, Lesson 35 (2026-12-21)
   'indecision',
   'doji',
   'closed-candle',
-  // Chapter 10, Lesson 34 (2026-12-21)
+  // Chapter 10, Lesson 36 (2026-12-21)
   'hammer',
   'shooting-star',
-  // Chapter 10, Lesson 35 (2026-12-21)
+  // Chapter 10, Lesson 37 (2026-12-21)
   'engulfing',
-  // Chapter 10, Lesson 36 (2026-12-21)
+  // Chapter 10, Lesson 38 (2026-12-21)
   'volume',
   'relative-volume',
-  // Chapter 11, Lesson 37 (2026-12-21)
+  // Chapter 11, Lesson 39 (2026-12-21)
   'resistance',
   'support',
-  // Chapter 11, Lesson 38 (2026-12-21)
+  // Chapter 11, Lesson 40 (2026-12-21)
   'price-zone',
   'role-flip',
   'round-number',
-  // Chapter 11, Lesson 39 (2026-12-21)
+  // Chapter 11, Lesson 41 (2026-12-21)
   'breakout',
   'false-breakout',
   'retest',
-  // Chapter 12, Lesson 41 (2026-12-21)
+  // Chapter 12, Lesson 43 (2026-12-21)
   'pullback',
   'relief-rally',
-  // Chapter 12, Lesson 42 (2026-12-21)
+  // Chapter 12, Lesson 44 (2026-12-21)
   'market-cycle',
   'accumulation',
   'markup',
   'distribution',
   'markdown',
-  // Chapter 12, Lesson 43 (2026-12-21)
+  // Chapter 12, Lesson 45 (2026-12-21)
   'bias',
-  // Chapter 13, Lesson 45 (2026-12-21)
+  // Chapter 13, Lesson 47 (2026-12-21)
   'double-top',
   'double-bottom',
   'neckline',
   'head-and-shoulders',
   'measured-move',
-  // Chapter 13, Lesson 46 (2026-12-21)
+  // Chapter 13, Lesson 48 (2026-12-21)
   'rectangle',
   'rising-wedge',
   'falling-wedge',
-  // Chapter 13, Lesson 47 (2026-12-21)
+  // Chapter 13, Lesson 49 (2026-12-21)
   'ascending-triangle',
   'descending-triangle',
   'symmetrical-triangle',
-  // Chapter 14, Lesson 49 (2026-12-22)
+  // Chapter 14, Lesson 51 (2026-12-22)
   'indicator',
   'moving-average',
   'crossover',
-  // Chapter 14, Lesson 50 (2026-12-22)
+  // Chapter 14, Lesson 52 (2026-12-22)
   'lagging-indicator',
   'leading-indicator',
   'exponential-moving-average',
   'whipsaw',
-  // Chapter 14, Lesson 51 (2026-12-22)
+  // Chapter 14, Lesson 53 (2026-12-22)
   'on-balance-volume',
   'vwap',
-  // Chapter 15, Lesson 52 (2026-12-22)
-  'fibonacci-retracement',
   // Chapter 15, Lesson 54 (2026-12-22)
+  'fibonacci-retracement',
+  // Chapter 15, Lesson 56 (2026-12-22)
   'fibonacci-extension',
   'scale-out',
-  // Chapter 16, Lesson 55 (2026-12-22)
+  // Chapter 16, Lesson 57 (2026-12-22)
   'momentum',
   'rsi',
   'overbought',
   'oversold',
-  // Chapter 16, Lesson 56 (2026-12-22)
+  // Chapter 16, Lesson 58 (2026-12-22)
   'macd',
   'signal-line',
   'macd-histogram',
-  // Chapter 17, Lesson 58 (2026-12-22)
+  // Chapter 17, Lesson 60 (2026-12-22)
   'standard-deviation',
   'bollinger-bands',
   'bandwidth',
   'band-walk',
-  // Chapter 17, Lesson 59 (2026-12-22)
+  // Chapter 17, Lesson 61 (2026-12-22)
   'band-squeeze',
-  // Chapter 17, Lesson 60 (2026-12-22)
+  // Chapter 17, Lesson 62 (2026-12-22)
   'true-range',
   'atr',
-  // Chapter 18, Lesson 61 (2026-12-22)
+  // Chapter 18, Lesson 63 (2026-12-22)
   'entry-trigger',
-  // Chapter 18, Lesson 62 (2026-12-22)
+  // Chapter 18, Lesson 64 (2026-12-22)
   'early-entry',
   'scale-in',
-  // Chapter 18, Lesson 64 (2026-12-22)
+  // Chapter 18, Lesson 66 (2026-12-22)
   'chasing',
   'top-down',
-  // Chapter 19, Lesson 65 (2026-12-22)
+  // Chapter 19, Lesson 67 (2026-12-22)
   'stop-buffer',
-  // Chapter 19, Lesson 66 (2026-12-22)
+  // Chapter 19, Lesson 68 (2026-12-22)
   'exit-trigger',
   'time-stop',
-  // Chapter 19, Lesson 67 (2026-12-22)
+  // Chapter 19, Lesson 69 (2026-12-22)
   'trailing-stop',
-  // Chapter 20, Lesson 68 (2026-12-22)
+  // Chapter 20, Lesson 70 (2026-12-22)
   'divergence',
   'hidden-divergence',
-  // Chapter 20, Lesson 70 (2026-12-22)
+  // Chapter 20, Lesson 72 (2026-12-22)
   'confluence',
-  // Chapter 21, Lesson 72 (2026-12-22)
+  // Chapter 21, Lesson 74 (2026-12-22)
   'fundamental-analysis',
   'primary-source',
-  // Chapter 21, Lesson 73 (2026-12-22)
+  // Chapter 21, Lesson 75 (2026-12-22)
   'circulating-supply',
   'max-supply',
   'issuance',
   'burn',
   'market-cap',
   'fully-diluted-value',
-  // Chapter 21, Lesson 74 (2026-12-22)
+  // Chapter 21, Lesson 76 (2026-12-22)
   'vesting',
   'cliff',
   'token-unlock',
-  // Chapter 21, Lesson 75 (2026-12-22)
+  // Chapter 21, Lesson 77 (2026-12-22)
   'usage-count',
   'fact-sheet',
-  // Chapter 22, Lesson 76 (2026-12-22)
+  // Chapter 22, Lesson 78 (2026-12-22)
   'on-chain-data',
   'block-explorer',
   'exchange-flow',
-  // Chapter 22, Lesson 77 (2026-12-22)
+  // Chapter 22, Lesson 79 (2026-12-22)
   'realized-cap',
   'mvrv',
   'nupl',
   'long-term-holder',
-  // Chapter 22, Lesson 78 (2026-12-22)
+  // Chapter 22, Lesson 80 (2026-12-22)
   'sopr',
   'tvl',
-  // Chapter 23, Lesson 79 (2026-12-22)
+  // Chapter 23, Lesson 81 (2026-12-22)
   'selective-memory',
   'feedback-loop',
-  // Chapter 23, Lesson 80 (2026-12-22)
+  // Chapter 23, Lesson 82 (2026-12-22)
   'journal-tag',
   'plan-check',
-  // Chapter 23, Lesson 81 (2026-12-22)
+  // Chapter 23, Lessons 83 and 84 (2026-12-22)
   'win-rate',
   'r-multiple',
   'expectancy',
   'edge',
-  // Chapter 23, Lesson 82 (2026-12-22)
+  // Chapter 23, Lesson 85 (2026-12-22)
   'sample-size',
   'losing-streak',
   'drawdown',
-  // Chapter 24, Lesson 83 (2026-12-22)
+  // Chapter 24, Lesson 86 (2026-12-22)
   'trading-system',
   'profit-factor',
-  // Chapter 24, Lesson 84 (2026-12-22)
+  // Chapter 24, Lesson 87 (2026-12-22)
   'backtest',
   'look-ahead',
-  // Chapter 24, Lesson 85 (2026-12-22)
+  // Chapter 24, Lesson 88 (2026-12-22)
   'overfitting',
   'out-of-sample',
   'stress-test',
   'risk-of-ruin',
-  // Chapter 24, Lesson 86 (2026-12-22)
+  // Chapter 24, Lesson 89 (2026-12-22)
   'forward-test',
-  // Chapter 25, Lesson 87 (2026-12-22)
+  // Chapter 25, Lesson 90 (2026-12-22)
   'loss-aversion',
   'revenge-trading',
-  // Chapter 25, Lesson 88 (2026-12-22)
+  // Chapter 25, Lesson 91 (2026-12-22)
   'overconfidence',
   'overtrading',
   'fomo',
-  // Chapter 25, Lesson 89 (2026-12-22)
+  // Chapter 25, Lesson 92 (2026-12-22)
   'confirmation-bias',
   'survivorship-bias',
   'sunk-cost',
-  // Chapter 25, Lesson 90 (2026-12-22)
+  // Chapter 25, Lesson 93 (2026-12-22)
   'if-then-rule',
-  // Chapter 26, Lesson 91 (2026-12-22)
+  // Chapter 26, Lesson 94 (2026-12-22)
   'paper-trading',
-  // Chapter 26, Lesson 92 (2026-12-22)
+  // Chapter 26, Lesson 95 (2026-12-22)
   'readiness-check',
-  // Chapter 26, Lesson 93 (2026-12-22)
+  // Chapter 26, Lesson 96 (2026-12-22)
   'risk-capital',
   'size-step',
-  // Chapter 26, Lesson 94 (2026-12-22)
+  // Chapter 26, Lesson 97 (2026-12-22)
   'two-step-login',
   'micro-test',
-  // Chapter 27, Lesson 95 (2026-12-23)
+  // Chapter 27, Lesson 98 (2026-12-23)
   'plan-page',
-  // Chapter 27, Lesson 97 (2026-12-23)
+  // Chapter 27, Lesson 100 (2026-12-23)
   'follow-score',
 ] as const;
 
@@ -1212,7 +1212,7 @@ export const CONCEPTS: readonly Concept[] = [
   {
     id: 'rectangle',
     term: 'Rectangle',
-    peek: 'A sideways stretch once its floor and ceiling are drawn as two flat lines. Its height is the gap between them. From Lessons 31 and 37; here it gets a name and a measure.',
+    peek: 'A sideways stretch once its floor and ceiling are drawn as two flat lines. Its height is the gap between them. From Lessons 33 and 39; here it gets a name and a measure.',
     think: 'a window frame: price moves inside it until a close lands outside.',
     access: FREE,
   },
@@ -1251,7 +1251,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a spring pressed from both sides.',
     access: FREE,
   },
-  // Chapter 14, Lesson 49 (2026-12-22)
+  // Chapter 14, Lesson 51 (2026-12-22)
   {
     id: 'indicator',
     term: 'Indicator',
@@ -1274,7 +1274,7 @@ export const CONCEPTS: readonly Concept[] = [
       'a runner stepping over a line on the track: you know where they are now, not where they will stop.',
     access: FREE,
   },
-  // Chapter 14, Lesson 50 (2026-12-22)
+  // Chapter 14, Lesson 52 (2026-12-22)
   {
     id: 'lagging-indicator',
     term: 'Lagging indicator',
@@ -1303,7 +1303,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a saw: forward, then back.',
     access: FREE,
   },
-  // Chapter 14, Lesson 51 (2026-12-22)
+  // Chapter 14, Lesson 53 (2026-12-22)
   {
     id: 'on-balance-volume',
     term: 'On-balance volume',
@@ -1320,7 +1320,7 @@ export const CONCEPTS: readonly Concept[] = [
       'an average where each basket counts by its size: a big basket pulls the average more than a small one.',
     access: FREE,
   },
-  // Chapter 15, Lesson 52 (2026-12-22)
+  // Chapter 15, Lesson 54 (2026-12-22)
   {
     id: 'fibonacci-retracement',
     term: 'Fibonacci retracement',
@@ -1329,7 +1329,7 @@ export const CONCEPTS: readonly Concept[] = [
       'pencil marks on a door frame: they show where a height falls, they do not make anyone grow.',
     access: FREE,
   },
-  // Chapter 15, Lesson 54 (2026-12-22)
+  // Chapter 15, Lesson 56 (2026-12-22)
   {
     id: 'fibonacci-extension',
     term: 'Fibonacci extension',
@@ -1345,7 +1345,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'picking half the fruit today and leaving half to ripen.',
     access: FREE,
   },
-  // Chapter 16, Lesson 55 (2026-12-22)
+  // Chapter 16, Lesson 57 (2026-12-22)
   {
     id: 'momentum',
     term: 'Momentum',
@@ -1374,7 +1374,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a deep dip on a road: you are down low, but the road may keep falling.',
     access: FREE,
   },
-  // Chapter 16, Lesson 56 (2026-12-22)
+  // Chapter 16, Lesson 58 (2026-12-22)
   {
     id: 'macd',
     term: 'MACD',
@@ -1396,7 +1396,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'the distance between a runner and its shadow, drawn as bars.',
     access: FREE,
   },
-  // Chapter 17, Lesson 58 (2026-12-22)
+  // Chapter 17, Lesson 60 (2026-12-22)
   {
     id: 'standard-deviation',
     term: 'Standard deviation',
@@ -1426,7 +1426,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a hiker following a fence line for miles, not one who touched it and turned back.',
     access: FREE,
   },
-  // Chapter 17, Lesson 59 (2026-12-22)
+  // Chapter 17, Lesson 61 (2026-12-22)
   {
     id: 'band-squeeze',
     term: 'Band squeeze',
@@ -1434,7 +1434,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a long quiet in a classroom: someone may speak, but the quiet cannot say who.',
     access: FREE,
   },
-  // Chapter 17, Lesson 60 (2026-12-22)
+  // Chapter 17, Lesson 62 (2026-12-22)
   {
     id: 'true-range',
     term: 'True range',
@@ -1449,7 +1449,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a river’s usual width.',
     access: FREE,
   },
-  // Chapter 18, Lesson 61 (2026-12-22)
+  // Chapter 18, Lesson 63 (2026-12-22)
   {
     id: 'entry-trigger',
     term: 'Entry trigger',
@@ -1457,7 +1457,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a starting gun: runners go at the shot, not when they feel ready.',
     access: FREE,
   },
-  // Chapter 18, Lesson 62 (2026-12-22)
+  // Chapter 18, Lesson 64 (2026-12-22)
   {
     id: 'early-entry',
     term: 'Early entry',
@@ -1472,7 +1472,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'filling a bucket in two pours.',
     access: FREE,
   },
-  // Chapter 18, Lesson 64 (2026-12-22). The word first appears in Lesson 13's Why; this entry owns it
+  // Chapter 18, Lesson 66 (2026-12-22). The word first appears in Lesson 15's Why; this entry owns it
   {
     id: 'chasing',
     term: 'Chasing',
@@ -1487,7 +1487,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a map before a street view.',
     access: FREE,
   },
-  // Chapter 19, Lesson 65 (2026-12-22)
+  // Chapter 19, Lesson 67 (2026-12-22)
   {
     id: 'stop-buffer',
     term: 'Stop buffer',
@@ -1495,7 +1495,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a picture hung a hand’s width past a door’s swing: a usual swing never touches it.',
     access: FREE,
   },
-  // Chapter 19, Lesson 66 (2026-12-22)
+  // Chapter 19, Lesson 68 (2026-12-22)
   {
     id: 'exit-trigger',
     term: 'Exit trigger',
@@ -1510,7 +1510,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a parking meter that runs out at a time you chose.',
     access: FREE,
   },
-  // Chapter 19, Lesson 67 (2026-12-22)
+  // Chapter 19, Lesson 69 (2026-12-22)
   {
     id: 'trailing-stop',
     term: 'Trailing stop',
@@ -1518,7 +1518,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a ratchet that only turns one way.',
     access: FREE,
   },
-  // Chapter 20, Lesson 68 (2026-12-22)
+  // Chapter 20, Lesson 70 (2026-12-22)
   {
     id: 'divergence',
     term: 'Divergence',
@@ -1533,7 +1533,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a hiker’s dip that hurt the legs more than the map shows.',
     access: FREE,
   },
-  // Chapter 20, Lesson 70 (2026-12-22)
+  // Chapter 20, Lesson 72 (2026-12-22)
   {
     id: 'confluence',
     term: 'Confluence',
@@ -1542,7 +1542,7 @@ export const CONCEPTS: readonly Concept[] = [
       'three witnesses who each saw something different and tell one story. Where it stops matching: they watched one price, so they can all be wrong together.',
     access: FREE,
   },
-  // Chapter 21, Lesson 72 (2026-12-22)
+  // Chapter 21, Lesson 74 (2026-12-22)
   {
     id: 'fundamental-analysis',
     term: 'Fundamental analysis',
@@ -1559,7 +1559,7 @@ export const CONCEPTS: readonly Concept[] = [
       'a recipe from the cook’s own kitchen, not a friend retelling it. Where it stops matching: a cook can be wrong too, so a primary source is where to start, not proof.',
     access: FREE,
   },
-  // Chapter 21, Lesson 73 (2026-12-22)
+  // Chapter 21, Lesson 75 (2026-12-22)
   {
     id: 'circulating-supply',
     term: 'Circulating supply',
@@ -1602,7 +1602,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'the orchard’s value if every tree had already borne fruit.',
     access: FREE,
   },
-  // Chapter 21, Lesson 74 (2026-12-22)
+  // Chapter 21, Lesson 76 (2026-12-22)
   {
     id: 'vesting',
     term: 'Vesting',
@@ -1624,7 +1624,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a door that opens, not a sale.',
     access: FREE,
   },
-  // Chapter 21, Lesson 75 (2026-12-22)
+  // Chapter 21, Lesson 77 (2026-12-22)
   {
     id: 'usage-count',
     term: 'Usage count',
@@ -1641,7 +1641,7 @@ export const CONCEPTS: readonly Concept[] = [
       'a car’s service record: it lists what is known, and does not say whether to buy the car.',
     access: FREE,
   },
-  // Chapter 22, Lesson 76 (2026-12-22)
+  // Chapter 22, Lesson 78 (2026-12-22)
   {
     id: 'on-chain-data',
     term: 'On-chain data',
@@ -1663,7 +1663,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a counter at a shop door: it tallies who walks in and out, not why.',
     access: FREE,
   },
-  // Chapter 22, Lesson 77 (2026-12-22)
+  // Chapter 22, Lesson 79 (2026-12-22)
   {
     id: 'realized-cap',
     term: 'Realized cap',
@@ -1692,7 +1692,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'books that have sat on the shelf so long they rarely sell.',
     access: FREE,
   },
-  // Chapter 22, Lesson 78 (2026-12-22)
+  // Chapter 22, Lesson 80 (2026-12-22)
   {
     id: 'sopr',
     term: 'SOPR',
@@ -1708,7 +1708,7 @@ export const CONCEPTS: readonly Concept[] = [
       'the goods on a self-service shop’s shelves, priced in dollars: when prices drop the shelves are worth less, though nobody took anything.',
     access: FREE,
   },
-  // Chapter 23, Lesson 79 (2026-12-22)
+  // Chapter 23, Lesson 81 (2026-12-22)
   {
     id: 'selective-memory',
     term: 'Selective memory',
@@ -1724,7 +1724,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a fuel log in a car: a page of fill-ups shows the car’s real thirst.',
     access: FREE,
   },
-  // Chapter 23, Lesson 80 (2026-12-22)
+  // Chapter 23, Lesson 82 (2026-12-22)
   {
     id: 'journal-tag',
     term: 'Journal tag',
@@ -1739,7 +1739,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a teacher marking the method, not only the answer.',
     access: FREE,
   },
-  // Chapter 23, Lesson 81 (2026-12-22)
+  // Chapter 23, Lessons 83 and 84 (2026-12-22)
   {
     id: 'win-rate',
     term: 'Win rate',
@@ -1769,7 +1769,7 @@ export const CONCEPTS: readonly Concept[] = [
       'a coin that lands your way a little more than half the time, which only tens of thousands of throws can show.',
     access: FREE,
   },
-  // Chapter 23, Lesson 82 (2026-12-22)
+  // Chapter 23, Lesson 85 (2026-12-22)
   {
     id: 'sample-size',
     term: 'Sample size',
@@ -1792,11 +1792,11 @@ export const CONCEPTS: readonly Concept[] = [
       'the drop from a hilltop to the next valley floor, measured from the highest point you stood on.',
     access: FREE,
   },
-  // Chapter 24, Lesson 83 (2026-12-22)
+  // Chapter 24, Lesson 86 (2026-12-22)
   {
     id: 'trading-system',
     term: 'Trading system',
-    peek: 'Your rules on one sheet, clear enough that two people get the same trades from the same chart. A trade plan (Lesson 28) covers one trade; a sheet covers every trade.',
+    peek: 'Your rules on one sheet, clear enough that two people get the same trades from the same chart. A trade plan (Lesson 30) covers one trade; a sheet covers every trade.',
     think: 'a recipe with grams, not “a pinch”.',
     access: FREE,
   },
@@ -1807,7 +1807,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a scoreboard: points for, over points against.',
     access: FREE,
   },
-  // Chapter 24, Lesson 84 (2026-12-22)
+  // Chapter 24, Lesson 87 (2026-12-22)
   {
     id: 'backtest',
     term: 'Backtest',
@@ -1822,7 +1822,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a peek at tomorrow’s newspaper.',
     access: FREE,
   },
-  // Chapter 24, Lesson 85 (2026-12-22)
+  // Chapter 24, Lesson 88 (2026-12-22)
   {
     id: 'overfitting',
     term: 'Overfitting',
@@ -1852,7 +1852,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a rope bridge: the same bridge holds one walker and not a crowd.',
     access: FREE,
   },
-  // Chapter 24, Lesson 86 (2026-12-22)
+  // Chapter 24, Lesson 89 (2026-12-22)
   {
     id: 'forward-test',
     term: 'Forward test',
@@ -1860,7 +1860,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a dress rehearsal on the real stage.',
     access: FREE,
   },
-  // Chapter 25, Lesson 87 (2026-12-22)
+  // Chapter 25, Lesson 90 (2026-12-22)
   {
     id: 'loss-aversion',
     term: 'Loss aversion',
@@ -1877,7 +1877,7 @@ export const CONCEPTS: readonly Concept[] = [
       'raising the stakes at a card table to win back a loss. The cards do not owe you the win.',
     access: FREE,
   },
-  // Chapter 25, Lesson 88 (2026-12-22)
+  // Chapter 25, Lesson 91 (2026-12-22)
   {
     id: 'overconfidence',
     term: 'Overconfidence',
@@ -1899,7 +1899,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a queue that looks like proof: people line up because others are lined up.',
     access: FREE,
   },
-  // Chapter 25, Lesson 89 (2026-12-22)
+  // Chapter 25, Lesson 92 (2026-12-22)
   {
     id: 'confirmation-bias',
     term: 'Confirmation bias',
@@ -1924,7 +1924,7 @@ export const CONCEPTS: readonly Concept[] = [
       'a ticket for a film you no longer want to see: the price is gone whether you stay or leave.',
     access: FREE,
   },
-  // Chapter 25, Lesson 90 (2026-12-22)
+  // Chapter 25, Lesson 93 (2026-12-22)
   {
     id: 'if-then-rule',
     term: 'If-then rule',
@@ -1932,7 +1932,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'buckling the seat belt before the drive.',
     access: FREE,
   },
-  // Chapter 26, Lesson 91 (2026-12-22)
+  // Chapter 26, Lesson 94 (2026-12-22)
   {
     id: 'paper-trading',
     term: 'Paper trading',
@@ -1940,7 +1940,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'practising a speech in an empty room: the words are the same, the room is not.',
     access: FREE,
   },
-  // Chapter 26, Lesson 92 (2026-12-22)
+  // Chapter 26, Lesson 95 (2026-12-22)
   {
     id: 'readiness-check',
     term: 'Readiness check',
@@ -1948,7 +1948,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a pilot’s list before take-off, written on a calm day.',
     access: FREE,
   },
-  // Chapter 26, Lesson 93 (2026-12-22)
+  // Chapter 26, Lesson 96 (2026-12-22)
   {
     id: 'risk-capital',
     term: 'Risk capital',
@@ -1963,7 +1963,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a ladder with set rungs, not a jump.',
     access: FREE,
   },
-  // Chapter 26, Lesson 94 (2026-12-22)
+  // Chapter 26, Lesson 97 (2026-12-22)
   {
     id: 'two-step-login',
     term: 'Two-step login',
@@ -1978,7 +1978,7 @@ export const CONCEPTS: readonly Concept[] = [
     think: 'a test drive on a tiny budget.',
     access: FREE,
   },
-  // Chapter 27, Lesson 95 (2026-12-23)
+  // Chapter 27, Lesson 98 (2026-12-23)
   {
     id: 'plan-page',
     term: 'Plan page',
@@ -1987,7 +1987,7 @@ export const CONCEPTS: readonly Concept[] = [
       'a recipe card taped inside a cupboard: you choose on a calm evening and read it with flour on your hands.',
     access: FREE,
   },
-  // Chapter 27, Lesson 97 (2026-12-23)
+  // Chapter 27, Lesson 100 (2026-12-23)
   {
     id: 'follow-score',
     term: 'Follow score',

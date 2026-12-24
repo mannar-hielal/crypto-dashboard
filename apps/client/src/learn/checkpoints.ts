@@ -200,8 +200,8 @@ const checkpointCh1: Checkpoint = {
 };
 
 // Chapter 2's checkpoint (owner 2026-11-28, the comparison's row T22): ten multiple-choice questions
-// across Lessons 5 to 9, in our own order, words and situations; pass at eight, as chapter 1's. Fact
-// checked with Lesson 9 (the draft, then the built text); PlantPoint is made up.
+// across Lessons 5 to 11, in our own order, words and situations; pass at eight, as chapter 1's. Fact
+// checked with Lesson 10 (the draft, then the built text); PlantPoint is made up.
 const checkpointCh2: Checkpoint = {
   id: 'checkpoint-ch2',
   title: 'Checkpoint: wallets, fees and the networks',
@@ -231,7 +231,7 @@ const checkpointCh2: Checkpoint = {
       correct: 1,
       explain:
         'The exchange holds the keys, so your access depends on the company. FTX customers found that out in 2022.',
-      taughtIn: { kind: 'lesson', id: 'lesson-wallets' },
+      taughtIn: { kind: 'lesson', id: 'lesson-hot-cold' },
     },
     {
       question: 'What is a stablecoin built to do?',
@@ -291,7 +291,7 @@ const checkpointCh2: Checkpoint = {
       correct: 1,
       explain:
         'Providers put tokens into the pool, and other people swap with it. Providers earn from fees, and can also lose value.',
-      taughtIn: { kind: 'lesson', id: 'lesson-dapps' },
+      taughtIn: { kind: 'lesson', id: 'lesson-dapp-safety' },
     },
     {
       question: 'Which of these is a utility token?',
@@ -327,13 +327,13 @@ const checkpointCh2: Checkpoint = {
       correct: 1,
       explain:
         'A real app’s look is easy to copy. Do not connect or sign on a doubtful address: leave, and open the app from the project’s official link.',
-      taughtIn: { kind: 'lesson', id: 'lesson-dapps' },
+      taughtIn: { kind: 'lesson', id: 'lesson-dapp-safety' },
     },
   ],
 };
 
 // Chapter 3's checkpoint (owner 2026-12-19, note 69 of the topic notes, fact checked): ten
-// multiple-choice questions across Lessons 10 to 14, our own situations (Mia, Zoe, LINK, ETH/USDT);
+// multiple-choice questions across Lessons 12 to 16, our own situations (Mia, Zoe, LINK, ETH/USDT);
 // pass at eight, as the others. Each question stands alone, a few say "on a real exchange" or "on our
 // practice market" where the two differ.
 const checkpointCh3: Checkpoint = {
@@ -470,7 +470,7 @@ const checkpointCh3: Checkpoint = {
 };
 
 // Chapter 4's checkpoint (owner 2026-12-19, note 98 of the topic notes, fact checked): ten
-// multiple-choice questions across Lessons 15 to 18, our own situations (Zoe, a made-up token, a
+// multiple-choice questions across Lessons 17 to 20, our own situations (Zoe, a made-up token, a
 // $3,000 account); pass at eight, as the others. Each question stands alone.
 const checkpointCh4: Checkpoint = {
   id: 'checkpoint-ch4',
@@ -615,7 +615,7 @@ const checkpointCh4: Checkpoint = {
 };
 
 // Chapter 5's checkpoint (owner 2026-12-19, note 107 of the topic notes, fact checked): ten
-// multiple-choice questions across Lessons 19 and 20, our own numbers and made-up books; pass at
+// multiple-choice questions across Lessons 21 and 22, our own numbers and made-up books; pass at
 // eight, as the others. Each question stands alone.
 const checkpointCh5: Checkpoint = {
   id: 'checkpoint-ch5',
@@ -750,7 +750,7 @@ const checkpointCh5: Checkpoint = {
 };
 
 // Chapter 6's checkpoint (owner 2026-12-19, note 110 of the topic notes, fact checked): ten
-// multiple-choice questions across Lessons 21 and 22; pass at eight, as the others. Each question
+// multiple-choice questions across Lessons 23 and 24; pass at eight, as the others. Each question
 // stands alone.
 const checkpointCh6: Checkpoint = {
   id: 'checkpoint-ch6',
@@ -797,7 +797,7 @@ const checkpointCh6: Checkpoint = {
       ],
       correct: 0,
       explain:
-        'A plain stop turns into a market order, as in Lesson 13: it trades at once at the best price on offer, usually near the stop and often a little below.',
+        'A plain stop turns into a market order, as in Lesson 15: it trades at once at the best price on offer, usually near the stop and often a little below.',
       taughtIn: { kind: 'lesson', id: 'lesson-stop-orders' },
     },
     {
@@ -885,7 +885,7 @@ const checkpointCh6: Checkpoint = {
 };
 
 // Chapter 7's checkpoint (owner 2026-12-19, note 113 of the topic notes, fact checked): ten
-// multiple-choice questions across Lessons 23 to 25; pass at eight, as the others. Each question
+// multiple-choice questions across Lessons 25 to 27; pass at eight, as the others. Each question
 // stands alone.
 const checkpointCh7: Checkpoint = {
   id: 'checkpoint-ch7',
@@ -1027,7 +1027,7 @@ const checkpointCh7: Checkpoint = {
 };
 
 // Chapter 8's checkpoint (owner 2026-12-19, note 116 of the topic notes, fact checked): ten
-// multiple-choice questions across Lessons 26 to 28; pass at eight, as the others. Each question
+// multiple-choice questions across Lessons 28 to 30; pass at eight, as the others. Each question
 // stands alone.
 const checkpointCh8: Checkpoint = {
   id: 'checkpoint-ch8',
@@ -1111,7 +1111,7 @@ const checkpointCh8: Checkpoint = {
       ],
       correct: 0,
       explain:
-        '$500 on $1,000 is 50% a month, 500 ÷ 1,000 = 0.5. A goal is a wish about the result; risk is a limit on the loss, and the size rule of Lesson 17 does not read the goal.',
+        '$500 on $1,000 is 50% a month, 500 ÷ 1,000 = 0.5. A goal is a wish about the result; risk is a limit on the loss, and the size rule of Lesson 19 does not read the goal.',
       taughtIn: { kind: 'lesson', id: 'lesson-style-fit' },
     },
     {
@@ -1154,7 +1154,7 @@ const checkpointCh8: Checkpoint = {
 };
 
 // Chapter 9's checkpoint (owner 2026-12-21, note 140 of the topic notes, fact checked): ten
-// multiple-choice questions across Lessons 29 to 32; pass at eight, as the others. Each question
+// multiple-choice questions across Lessons 31 to 34; pass at eight, as the others. Each question
 // stands alone, with made-up numbers.
 const checkpointCh9: Checkpoint = {
   id: 'checkpoint-ch9',
@@ -1282,14 +1282,14 @@ const checkpointCh9: Checkpoint = {
       options: ['0.5', '11', '22', '2'],
       correct: 3,
       explain:
-        'The stop is 150.00 − 1.00 = 149.00, so the distance is 160.00 − 149.00 = 11.00, and 22.00 ÷ 11.00 = 2 coins (Lesson 17). 0.5 turns the division over, 11 is the distance, and 22 is the loss.',
+        'The stop is 150.00 − 1.00 = 149.00, so the distance is 160.00 − 149.00 = 11.00, and 22.00 ÷ 11.00 = 2 coins (Lesson 19). 0.5 turns the division over, 11 is the distance, and 22 is the loss.',
       taughtIn: { kind: 'lesson', id: 'lesson-read-chart' },
     },
   ],
 };
 
 // Chapter 10's checkpoint (owner 2026-12-21, note 141 of the topic notes, fact checked): ten
-// multiple-choice questions across Lessons 33 to 36; pass at eight, as the others. Each question
+// multiple-choice questions across Lessons 35 to 38; pass at eight, as the others. Each question
 // stands alone, with made-up numbers.
 const checkpointCh10: Checkpoint = {
   id: 'checkpoint-ch10',
@@ -1331,7 +1331,7 @@ const checkpointCh10: Checkpoint = {
       ],
       correct: 0,
       explain:
-        'Until its time ends, a candle’s close is only the latest price. A 1-hour candle closes every hour (Lesson 26), so this one ends at 14:00 UTC. Midnight is for daily candles.',
+        'Until its time ends, a candle’s close is only the latest price. A 1-hour candle closes every hour (Lesson 28), so this one ends at 14:00 UTC. Midnight is for daily candles.',
       taughtIn: { kind: 'lesson', id: 'lesson-doji-pause' },
     },
     {
@@ -1344,7 +1344,7 @@ const checkpointCh10: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'A hammer is a small body near the top, a wick below at least twice the body and little wick above, after a run of falls. The second option is its mirror, the shooting star; the last is a doji (Lesson 33).',
+        'A hammer is a small body near the top, a wick below at least twice the body and little wick above, after a run of falls. The second option is its mirror, the shooting star; the last is a doji (Lesson 35).',
       taughtIn: { kind: 'lesson', id: 'lesson-hammer-star' },
     },
     {
@@ -1385,7 +1385,7 @@ const checkpointCh10: Checkpoint = {
       options: ['$1', '$4', '$400', '$4,000'],
       correct: 2,
       explain:
-        'Size is the loss you accept divided by the stop distance: 20 ÷ 0.05 = 400, and 5% of $400 is the $20 (Lesson 17). $1 multiplies instead, $4 divides by 5, $4,000 slips a decimal. The farther the stop, the smaller the size.',
+        'Size is the loss you accept divided by the stop distance: 20 ÷ 0.05 = 400, and 5% of $400 is the $20 (Lesson 19). $1 multiplies instead, $4 divides by 5, $4,000 slips a decimal. The farther the stop, the smaller the size.',
       taughtIn: { kind: 'lesson', id: 'lesson-engulfing' },
     },
     {
@@ -1415,7 +1415,7 @@ const checkpointCh10: Checkpoint = {
 };
 
 // Chapter 11's checkpoint (owner 2026-12-21, note 164 of the topic notes, fact checked against the
-// built Lessons 37 to 40): ten multiple-choice questions; pass at eight, as the others. Each question
+// built Lessons 39 to 42): ten multiple-choice questions; pass at eight, as the others. Each question
 // stands alone, with made-up numbers.
 const checkpointCh11: Checkpoint = {
   id: 'checkpoint-ch11',
@@ -1543,7 +1543,7 @@ const checkpointCh11: Checkpoint = {
 };
 
 // Chapter 12's checkpoint (owner 2026-12-21, note 165 of the topic notes, fact checked against the
-// built Lessons 41 to 44): ten multiple-choice questions; pass at eight, as the others. Each question
+// built Lessons 43 to 46): ten multiple-choice questions; pass at eight, as the others. Each question
 // stands alone, with made-up numbers.
 const checkpointCh12: Checkpoint = {
   id: 'checkpoint-ch12',
@@ -1613,7 +1613,7 @@ const checkpointCh12: Checkpoint = {
       options: ['Down', 'Up', 'Neutral', 'The chart cannot say'],
       correct: 0,
       explain:
-        'Each swing high and each swing low is under the one before, a downtrend (Lesson 31), so the lean is down. Neutral is for mixed or level swing points. A lean is a way of looking, not a forecast.',
+        'Each swing high and each swing low is under the one before, a downtrend (Lesson 33), so the lean is down. Neutral is for mixed or level swing points. A lean is a way of looking, not a forecast.',
       taughtIn: { kind: 'lesson', id: 'lesson-lean' },
     },
     {
@@ -1635,7 +1635,7 @@ const checkpointCh12: Checkpoint = {
       taughtIn: { kind: 'lesson', id: 'lesson-lean' },
     },
     {
-      question: 'Lesson 44 adds three questions to the chart read. Which of these is one of them?',
+      question: 'Lesson 46 adds three questions to the chart read. Which of these is one of them?',
       options: [
         'Who is buying right now?',
         'Where will the price be in a week?',
@@ -1665,7 +1665,7 @@ const checkpointCh12: Checkpoint = {
 };
 
 // Chapter 13's checkpoint (owner 2026-12-21, note 190 of the topic notes, fact checked against the
-// built Lessons 45 to 48): ten multiple-choice questions; pass at eight, as the others. Each question
+// built Lessons 47 to 50): ten multiple-choice questions; pass at eight, as the others. Each question
 // stands alone, with made-up numbers (none repeats a lesson's sums).
 const checkpointCh13: Checkpoint = {
   id: 'checkpoint-ch13',
@@ -1690,7 +1690,7 @@ const checkpointCh13: Checkpoint = {
     },
     {
       question:
-        'Made-up case: a double top has both tops at 30.00 and a neckline at 25.00. A day closes at 24.00. Using Lesson 45’s rule, where is the measured target?',
+        'Made-up case: a double top has both tops at 30.00 and a neckline at 25.00. A day closes at 24.00. Using Lesson 47’s rule, where is the measured target?',
       options: ['15.00', '20.00', '30.00', '35.00'],
       correct: 1,
       explain:
@@ -1721,7 +1721,7 @@ const checkpointCh13: Checkpoint = {
     },
     {
       question:
-        'In Lesson 46’s count of pauses that came after a move of 10% or more, how often did the break go the same way as that move?',
+        'In Lesson 48’s count of pauses that came after a move of 10% or more, how often did the break go the same way as that move?',
       options: ['Almost always', 'Rarely', 'Never', 'About half the time'],
       correct: 3,
       explain:
@@ -1757,7 +1757,7 @@ const checkpointCh13: Checkpoint = {
     },
     {
       question:
-        'Made-up case: a coin’s triangle is 4.00 tall at its widest, its flat top is at 24.00, and a day closes at 25.00. Using Lesson 47’s rule, where is the measured target?',
+        'Made-up case: a coin’s triangle is 4.00 tall at its widest, its flat top is at 24.00, and a day closes at 25.00. Using Lesson 49’s rule, where is the measured target?',
       options: ['20.00', '25.00', '29.00', '28.00'],
       correct: 3,
       explain:
@@ -1766,7 +1766,7 @@ const checkpointCh13: Checkpoint = {
     },
     {
       question:
-        'A made-up coin closes just under its neckline. Two days later it closes back over it. In Lesson 39’s rule, what is that called?',
+        'A made-up coin closes just under its neckline. Two days later it closes back over it. In Lesson 41’s rule, what is that called?',
       options: ['A retest', 'A double bottom', 'A false breakout', 'A confirmation'],
       correct: 2,
       explain:
@@ -1783,14 +1783,14 @@ const checkpointCh13: Checkpoint = {
       ],
       correct: 0,
       explain:
-        'The price that proves the shape wrong goes down before you look at the next candle (Lesson 28), and its distance sets the size (Lesson 17). Buying early treats a guess as a signal, a friend’s agreement is not on the chart, and the plan is the part that stays.',
+        'The price that proves the shape wrong goes down before you look at the next candle (Lesson 30), and its distance sets the size (Lesson 19). Buying early treats a guess as a signal, a friend’s agreement is not on the chart, and the plan is the part that stays.',
       taughtIn: { kind: 'lesson', id: 'lesson-pattern-fails' },
     },
   ],
 };
 
 // Chapter 14's checkpoint (owner 2026-12-22, note 191 of the topic notes, fact checked against the
-// built Lessons 49 to 51): ten multiple-choice questions; pass at eight, as the others. Each question
+// built Lessons 51 to 53): ten multiple-choice questions; pass at eight, as the others. Each question
 // stands alone, with made-up numbers (none repeats a lesson's sums).
 const checkpointCh14: Checkpoint = {
   id: 'checkpoint-ch14',
@@ -1924,7 +1924,7 @@ const checkpointCh14: Checkpoint = {
 };
 
 // Chapter 15's checkpoint (owner 2026-12-22, note 208 of the topic notes, fact checked against the
-// built Lessons 52 to 54): ten multiple-choice questions; pass at eight, as the others. Each question
+// built Lessons 54 to 56): ten multiple-choice questions; pass at eight, as the others. Each question
 // stands alone, with made-up numbers (none repeats a lesson's sums).
 const checkpointCh15: Checkpoint = {
   id: 'checkpoint-ch15',
@@ -1979,7 +1979,7 @@ const checkpointCh15: Checkpoint = {
       ],
       correct: 1,
       explain:
-        'If many traders mark the same prices, orders may gather there. That is an idea (a level is a band, Lesson 38), and our count of dip depths found no sign that dips favour the marks. No exchange or regulator sets the lines.',
+        'If many traders mark the same prices, orders may gather there. That is an idea (a level is a band, Lesson 40), and our count of dip depths found no sign that dips favour the marks. No exchange or regulator sets the lines.',
       taughtIn: { kind: 'lesson', id: 'lesson-fib-retracement' },
     },
     {
@@ -2059,7 +2059,7 @@ const checkpointCh15: Checkpoint = {
 };
 
 // Chapter 16's checkpoint (owner 2026-12-22, note 209 of the topic notes, fact checked against the
-// built Lessons 55 to 57): ten multiple-choice questions; pass at eight, as the others. Each question
+// built Lessons 57 to 59): ten multiple-choice questions; pass at eight, as the others. Each question
 // stands alone, with made-up numbers (none repeats a lesson's sums).
 const checkpointCh16: Checkpoint = {
   id: 'checkpoint-ch16',
@@ -2101,7 +2101,7 @@ const checkpointCh16: Checkpoint = {
     },
     {
       question:
-        'In our Lesson 55 count of Bitcoin, Solana and LINK, how did the close 10 days after a day with RSI over 70 compare with the close 10 days after any day?',
+        'In our Lesson 57 count of Bitcoin, Solana and LINK, how did the close 10 days after a day with RSI over 70 compare with the close 10 days after any day?',
       options: [
         'Lower far more often, so a reading over 70 was a sell',
         'Higher more often on all three coins, as a tendency',
@@ -2177,7 +2177,7 @@ const checkpointCh16: Checkpoint = {
       ],
       correct: 3,
       explain:
-        'RSI under 50 leans down and MACD over its signal leans up, a clash in Lesson 57’s words. Neither settles it, since both are made of the same closes. Reading your plan and stop is a plan choice, not a finding of ours.',
+        'RSI under 50 leans down and MACD over its signal leans up, a clash in Lesson 59’s words. Neither settles it, since both are made of the same closes. Reading your plan and stop is a plan choice, not a finding of ours.',
       taughtIn: { kind: 'lesson', id: 'lesson-speed-together' },
     },
     {
@@ -2193,7 +2193,7 @@ const checkpointCh16: Checkpoint = {
 };
 
 // Chapter 17's checkpoint (owner 2026-12-22, note 230 of the topic notes, fact checked against the
-// built Lessons 58 to 60): ten multiple-choice questions; pass at eight, as the others. Each question
+// built Lessons 60 to 62): ten multiple-choice questions; pass at eight, as the others. Each question
 // stands alone, with made-up numbers (none repeats a lesson's sums).
 const checkpointCh17: Checkpoint = {
   id: 'checkpoint-ch17',
@@ -2248,7 +2248,7 @@ const checkpointCh17: Checkpoint = {
       ],
       correct: 1,
       explain:
-        'Bandwidth is the width of the lines as a share of the middle line, so 6% against 18% means the closes stayed much closer to their average: smaller swings lately. It is not a price change and it holds no direction (Lesson 58).',
+        'Bandwidth is the width of the lines as a share of the middle line, so 6% against 18% means the closes stayed much closer to their average: smaller swings lately. It is not a price change and it holds no direction (Lesson 60).',
       taughtIn: { kind: 'lesson', id: 'lesson-bollinger-bands' },
     },
     {
@@ -2289,7 +2289,7 @@ const checkpointCh17: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'The bands are made from closes, so count a close beyond one, not a wick poking out (Lesson 32). A close of 79 is inside the line of 80. A poke is not a reason to sell either: a plan decides, not a pattern.',
+        'The bands are made from closes, so count a close beyond one, not a wick poking out (Lesson 34). A close of 79 is inside the line of 80. A poke is not a reason to sell either: a plan decides, not a pattern.',
       taughtIn: { kind: 'lesson', id: 'lesson-squeeze' },
     },
     {
@@ -2307,7 +2307,7 @@ const checkpointCh17: Checkpoint = {
       options: ['0.375', '2.5', '12', '6'],
       correct: 3,
       explain:
-        'The stop distance is 2 × 2.50 = 5.00. The size is the loss you accept divided by that distance: 30.00 ÷ 5.00 = 6 coins (Lesson 17). 12 uses one ATR, 0.375 divides by the price, and 2.5 is the ATR itself.',
+        'The stop distance is 2 × 2.50 = 5.00. The size is the loss you accept divided by that distance: 30.00 ÷ 5.00 = 6 coins (Lesson 19). 12 uses one ATR, 0.375 divides by the price, and 2.5 is the ATR itself.',
       taughtIn: { kind: 'lesson', id: 'lesson-atr' },
     },
     {
@@ -2321,14 +2321,14 @@ const checkpointCh17: Checkpoint = {
       ],
       correct: 0,
       explain:
-        'ATR adds up distances, never directions, so a doubling of ATR as a share of price says days travel about twice as far, not that the price moved. A wider usual swing calls for a wider stop and a smaller size (Lesson 60), and no stop is safe on every day.',
+        'ATR adds up distances, never directions, so a doubling of ATR as a share of price says days travel about twice as far, not that the price moved. A wider usual swing calls for a wider stop and a smaller size (Lesson 62), and no stop is safe on every day.',
       taughtIn: { kind: 'lesson', id: 'lesson-atr' },
     },
   ],
 };
 
 // Chapter 18's checkpoint (owner 2026-12-22, note 231 of the topic notes, fact checked against the
-// built Lessons 61 to 64): ten multiple-choice questions; pass at eight, as the others. Each question
+// built Lessons 63 to 66): ten multiple-choice questions; pass at eight, as the others. Each question
 // stands alone, with made-up numbers (none repeats a lesson's sums).
 const checkpointCh18: Checkpoint = {
   id: 'checkpoint-ch18',
@@ -2371,7 +2371,7 @@ const checkpointCh18: Checkpoint = {
       ],
       correct: 0,
       explain:
-        'The turn’s stop sits just under the hammer’s low, the price that proves the idea wrong. A stop at the entry or just under it fires on any dip, and a hammer is only a clue (Lesson 34), never a promise.',
+        'The turn’s stop sits just under the hammer’s low, the price that proves the idea wrong. A stop at the entry or just under it fires on any dip, and a hammer is only a clue (Lesson 36), never a promise.',
       taughtIn: { kind: 'lesson', id: 'lesson-entry-styles' },
     },
     {
@@ -2380,7 +2380,7 @@ const checkpointCh18: Checkpoint = {
       options: ['16', '4', '2', '0.5'],
       correct: 2,
       explain:
-        'The size is the loss accepted divided by the distance to the stop (Lesson 17): 78.00 − 70.00 = 8.00, then 16.00 ÷ 8.00 = 2 coins. 4 is what a buyer at 74.00 could hold (distance 4.00), 16 is the loss itself, and 0.5 turns the division round. Waiting put the stop farther away, so fewer coins fit.',
+        'The size is the loss accepted divided by the distance to the stop (Lesson 19): 78.00 − 70.00 = 8.00, then 16.00 ÷ 8.00 = 2 coins. 4 is what a buyer at 74.00 could hold (distance 4.00), 16 is the loss itself, and 0.5 turns the division round. Waiting put the stop farther away, so fewer coins fit.',
       taughtIn: { kind: 'lesson', id: 'lesson-early-or-proof' },
     },
     {
@@ -2417,7 +2417,7 @@ const checkpointCh18: Checkpoint = {
       ],
       correct: 3,
       explain:
-        'Spot has a Market tab and a Limit tab and no Stop tab: a stop buy lives on Perpetual only (Lesson 21). A limit buy above the price fills at once at the market price (Lesson 13), and a stop loss in Exits is a sell. So she watches the price and presses the market buy herself.',
+        'Spot has a Market tab and a Limit tab and no Stop tab: a stop buy lives on Perpetual only (Lesson 23). A limit buy above the price fills at once at the market price (Lesson 15), and a stop loss in Exits is a sell. So she watches the price and presses the market buy herself.',
       taughtIn: { kind: 'lesson', id: 'lesson-style-to-order' },
     },
     {
@@ -2431,7 +2431,7 @@ const checkpointCh18: Checkpoint = {
       ],
       correct: 1,
       explain:
-        'The price never reached 50.00 (0.04 short), so the order keeps waiting and its money stays reserved until she cancels it (Lesson 13). A limit buy never fills above its price, and it does not cancel itself. A limit a little higher, such as 50.10, would have filled.',
+        'The price never reached 50.00 (0.04 short), so the order keeps waiting and its money stays reserved until she cancels it (Lesson 15). A limit buy never fills above its price, and it does not cancel itself. A limit a little higher, such as 50.10, would have filled.',
       taughtIn: { kind: 'lesson', id: 'lesson-style-to-order' },
     },
     {
@@ -2466,7 +2466,7 @@ const checkpointCh18: Checkpoint = {
 };
 
 // Chapter 19's checkpoint (owner 2026-12-22, note 252 of the topic notes, fact checked against the
-// built Lessons 65 to 67): ten multiple-choice questions; pass at eight, as the others. Each question
+// built Lessons 67 to 69): ten multiple-choice questions; pass at eight, as the others. Each question
 // stands alone, with made-up numbers (none repeats a lesson's sums).
 const checkpointCh19: Checkpoint = {
   id: 'checkpoint-ch19',
@@ -2485,7 +2485,7 @@ const checkpointCh19: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'A buffer is room past the level, so an ordinary wick through it does not sell her (Lesson 65). It cannot make a stop safe: in our count a stop two ranges under was still reached 26 times in 100. Room puts the stop farther away, so the same loss buys fewer coins, not more (Lesson 17).',
+        'A buffer is room past the level, so an ordinary wick through it does not sell her (Lesson 67). It cannot make a stop safe: in our count a stop two ranges under was still reached 26 times in 100. Room puts the stop farther away, so the same loss buys fewer coins, not more (Lesson 19).',
       taughtIn: { kind: 'lesson', id: 'lesson-stop-room' },
     },
     {
@@ -2494,7 +2494,7 @@ const checkpointCh19: Checkpoint = {
       options: ['56.00', '60.00', '58.00', '52.00'],
       correct: 0,
       explain:
-        'One average range under 60.00 is 60.00 − 4.00 = 56.00. 60.00 is the level itself, with no room; 58.00 is only half a range; 52.00 is two ranges, more room than she asked for, and a smaller size (Lessons 24 and 65).',
+        'One average range under 60.00 is 60.00 − 4.00 = 56.00. 60.00 is the level itself, with no room; 58.00 is only half a range; 52.00 is two ranges, more room than she asked for, and a smaller size (Lessons 26 and 67).',
       taughtIn: { kind: 'lesson', id: 'lesson-stop-room' },
     },
     {
@@ -2503,7 +2503,7 @@ const checkpointCh19: Checkpoint = {
       options: ['0.2', '6', '10', '5'],
       correct: 3,
       explain:
-        'Size is the loss accepted divided by the distance to the stop (Lesson 17): 45.00 − 39.00 = 6.00, then 30.00 ÷ 6.00 = 5 coins. 6 is the distance itself, 10 is the size for a stop only 3.00 away, and 0.2 turns the division round.',
+        'Size is the loss accepted divided by the distance to the stop (Lesson 19): 45.00 − 39.00 = 6.00, then 30.00 ÷ 6.00 = 5 coins. 6 is the distance itself, 10 is the size for a stop only 3.00 away, and 0.2 turns the division round.',
       taughtIn: { kind: 'lesson', id: 'lesson-stop-room' },
     },
     {
@@ -2517,7 +2517,7 @@ const checkpointCh19: Checkpoint = {
       ],
       correct: 1,
       explain:
-        'A trigger is one event you can check on a chart or a calendar, written before: a price, a close or a day (Lesson 66). Day 10 is a clock. News, a wish and a feeling change by the hour and name no price, close or day.',
+        'A trigger is one event you can check on a chart or a calendar, written before: a price, a close or a day (Lesson 68). Day 10 is a clock. News, a wish and a feeling change by the hour and name no price, close or day.',
       taughtIn: { kind: 'lesson', id: 'lesson-exit-plan' },
     },
     {
@@ -2531,7 +2531,7 @@ const checkpointCh19: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'A clock is not an order in this app, so she sells herself (Lesson 66). A waiting stop and target lock her coins (Lesson 22), so she cancels both first. The exchange never sells on a date, and moving the stop up changes the plan she wrote.',
+        'A clock is not an order in this app, so she sells herself (Lesson 68). A waiting stop and target lock her coins (Lesson 24), so she cancels both first. The exchange never sells on a date, and moving the stop up changes the plan she wrote.',
       taughtIn: { kind: 'lesson', id: 'lesson-exit-plan' },
     },
     {
@@ -2545,7 +2545,7 @@ const checkpointCh19: Checkpoint = {
       ],
       correct: 0,
       explain:
-        'The clock-only way had the best average (about +1.7% a trade) and the worst trade (−33.5%), while a stop kept every trade near −4.0% at worst (Lesson 66). The averages sat close enough to be luck, so an average alone does not make a way safe, or a promise.',
+        'The clock-only way had the best average (about +1.7% a trade) and the worst trade (−33.5%), while a stop kept every trade near −4.0% at worst (Lesson 68). The averages sat close enough to be luck, so an average alone does not make a way safe, or a promise.',
       taughtIn: { kind: 'lesson', id: 'lesson-exit-plan' },
     },
     {
@@ -2558,7 +2558,7 @@ const checkpointCh19: Checkpoint = {
       ],
       correct: 3,
       explain:
-        'A trailing stop is raised under each new swing low and never lowered, and here you do it by hand: this app has no trailing order (Lesson 67). Lowering it would grow the loss you accepted (Lesson 17).',
+        'A trailing stop is raised under each new swing low and never lowered, and here you do it by hand: this app has no trailing order (Lesson 69). Lowering it would grow the loss you accepted (Lesson 19).',
       taughtIn: { kind: 'lesson', id: 'lesson-trailing-stop' },
     },
     {
@@ -2572,7 +2572,7 @@ const checkpointCh19: Checkpoint = {
       ],
       correct: 1,
       explain:
-        'On Spot, for coins you hold, she cancels both waiting sells in the Orders tab, then places new exits with TP/SL in her Assets list (Lessons 21 and 67). The Stop tab is Perpetual only, and the app has no trailing order.',
+        'On Spot, for coins you hold, she cancels both waiting sells in the Orders tab, then places new exits with TP/SL in her Assets list (Lessons 23 and 69). The Stop tab is Perpetual only, and the app has no trailing order.',
       taughtIn: { kind: 'lesson', id: 'lesson-trailing-stop' },
     },
     {
@@ -2585,7 +2585,7 @@ const checkpointCh19: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'A stop at the entry price is not free: both fees can still come out, about 0.2% on Spot (Lesson 26), and a fast fall can fill below the stop (Lesson 21). The fees are hers, and no gain is certain.',
+        'A stop at the entry price is not free: both fees can still come out, about 0.2% on Spot (Lesson 28), and a fast fall can fill below the stop (Lesson 23). The fees are hers, and no gain is certain.',
       taughtIn: { kind: 'lesson', id: 'lesson-trailing-stop' },
     },
     {
@@ -2599,14 +2599,14 @@ const checkpointCh19: Checkpoint = {
       ],
       correct: 0,
       explain:
-        'Five runs of 54% to 97% lifted every average; without them every way sits between +0.4% and +1.1% (Lesson 67). A few big runs carried the count, and nobody can pick them in advance.',
+        'Five runs of 54% to 97% lifted every average; without them every way sits between +0.4% and +1.1% (Lesson 69). A few big runs carried the count, and nobody can pick them in advance.',
       taughtIn: { kind: 'lesson', id: 'lesson-trailing-stop' },
     },
   ],
 };
 
 // Chapter 20's checkpoint (owner 2026-12-22, note 253 of the topic notes, fact checked against the
-// built Lessons 68 to 71): ten multiple-choice questions; pass at eight, as the others. Each question
+// built Lessons 70 to 73): ten multiple-choice questions; pass at eight, as the others. Each question
 // stands alone, with made-up numbers (none repeats a lesson's sums).
 const checkpointCh20: Checkpoint = {
   id: 'checkpoint-ch20',
@@ -2620,7 +2620,7 @@ const checkpointCh20: Checkpoint = {
       options: ['Hidden bullish', 'Regular bullish', 'Hidden bearish', 'Regular bearish'],
       correct: 3,
       explain:
-        'A higher high in price with a lower high in the line is a regular bearish divergence: price makes a new extreme and the line does not follow (Lesson 68). The bullish kinds are about lows, and the hidden kinds turn the picture round inside a move already going on. It describes a weaker push, not a fall to come.',
+        'A higher high in price with a lower high in the line is a regular bearish divergence: price makes a new extreme and the line does not follow (Lesson 70). The bullish kinds are about lows, and the hidden kinds turn the picture round inside a move already going on. It describes a weaker push, not a fall to come.',
       taughtIn: { kind: 'lesson', id: 'lesson-divergence' },
     },
     {
@@ -2629,7 +2629,7 @@ const checkpointCh20: Checkpoint = {
       options: ['Regular bullish', 'Hidden bullish', 'Regular bearish', 'No divergence'],
       correct: 1,
       explain:
-        'Price made a higher low (42.00 over 40.00) and the line a lower one (38 under 45), inside a climb: a hidden bullish divergence (Lesson 68). A regular bullish one needs a lower low in price, and regular bearish is about highs. Price and line disagree, so it is not "no divergence". It is a clue, not a promise.',
+        'Price made a higher low (42.00 over 40.00) and the line a lower one (38 under 45), inside a climb: a hidden bullish divergence (Lesson 70). A regular bullish one needs a lower low in price, and regular bearish is about highs. Price and line disagree, so it is not "no divergence". It is a clue, not a promise.',
       taughtIn: { kind: 'lesson', id: 'lesson-divergence' },
     },
     {
@@ -2643,7 +2643,7 @@ const checkpointCh20: Checkpoint = {
       ],
       correct: 0,
       explain:
-        'A different pair of points can give a different answer, so the rule for the pair is written first, as part of the plan (Lessons 28 and 68). A pair picked after looking can be picked to fit. Neither the line nor "highs over closes" is wrong in general, and the same idea works on the MACD line too.',
+        'A different pair of points can give a different answer, so the rule for the pair is written first, as part of the plan (Lessons 30 and 70). A pair picked after looking can be picked to fit. Neither the line nor "highs over closes" is wrong in general, and the same idea works on the MACD line too.',
       taughtIn: { kind: 'lesson', id: 'lesson-divergence' },
     },
     {
@@ -2657,7 +2657,7 @@ const checkpointCh20: Checkpoint = {
       ],
       correct: 3,
       explain:
-        'The zone gives the plan a price to watch: a close beyond its top is a break and proves the bearish reading wrong (Lessons 28 and 39). It is not extra proof, it never lets you skip the close (Lesson 32), and our count found no better odds near an old high (Lesson 69).',
+        'The zone gives the plan a price to watch: a close beyond its top is a break and proves the bearish reading wrong (Lessons 30 and 41). It is not extra proof, it never lets you skip the close (Lesson 34), and our count found no better odds near an old high (Lesson 71).',
       taughtIn: { kind: 'lesson', id: 'lesson-divergence-places' },
     },
     {
@@ -2671,7 +2671,7 @@ const checkpointCh20: Checkpoint = {
       ],
       correct: 1,
       explain:
-        '12 of 28 is 43%, under half and under an ordinary day, so there is no sign the place helped. But the sets are small, and the far set (17 of 24) is not all of them: the MACD line’s far set was 12 of 20. The count cannot show "useless" or "every time" either (Lesson 69). A place is for the plan’s price, not for better odds.',
+        '12 of 28 is 43%, under half and under an ordinary day, so there is no sign the place helped. But the sets are small, and the far set (17 of 24) is not all of them: the MACD line’s far set was 12 of 20. The count cannot show "useless" or "every time" either (Lesson 71). A place is for the plan’s price, not for better odds.',
       taughtIn: { kind: 'lesson', id: 'lesson-divergence-places' },
     },
     {
@@ -2680,7 +2680,7 @@ const checkpointCh20: Checkpoint = {
       options: ['1 kind', '2 kinds', '3 kinds', '4 kinds'],
       correct: 2,
       explain:
-        'The floor is a place and the hammer is a candle. The RSI and the MACD divergence are both readings of a line made from the same closes: one kind. So three kinds, not four looks. Two clues that share their closes overlap (Lessons 57 and 70), so a count of four would be one opinion said twice.',
+        'The floor is a place and the hammer is a candle. The RSI and the MACD divergence are both readings of a line made from the same closes: one kind. So three kinds, not four looks. Two clues that share their closes overlap (Lessons 59 and 72), so a count of four would be one opinion said twice.',
       taughtIn: { kind: 'lesson', id: 'lesson-confluence' },
     },
     {
@@ -2694,7 +2694,7 @@ const checkpointCh20: Checkpoint = {
       ],
       correct: 0,
       explain:
-        'Days with three or more clues were few (3.4% of days), and the close ten days later was higher about as often as after any day, or a little less (45.1% against 48.5%). More clues meant fewer days, not better odds. The sets are small and overlap, so "always" says more than we know. A stack is a clue, not a promise (Lesson 70).',
+        'Days with three or more clues were few (3.4% of days), and the close ten days later was higher about as often as after any day, or a little less (45.1% against 48.5%). More clues meant fewer days, not better odds. The sets are small and overlap, so "always" says more than we know. A stack is a clue, not a promise (Lesson 72).',
       taughtIn: { kind: 'lesson', id: 'lesson-confluence' },
     },
     {
@@ -2708,7 +2708,7 @@ const checkpointCh20: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'The list was fixed before the chart, so a day without a clean stack is left alone and she does not talk herself in afterwards (Lesson 70). Counting one kind twice is the slip of Lesson 51. Leaving a day alone may miss a move: our count does not show a stack wins, the rule only keeps her honest.',
+        'The list was fixed before the chart, so a day without a clean stack is left alone and she does not talk herself in afterwards (Lesson 72). Counting one kind twice is the slip of Lesson 53. Leaving a day alone may miss a move: our count does not show a stack wins, the rule only keeps her honest.',
       taughtIn: { kind: 'lesson', id: 'lesson-confluence' },
     },
     {
@@ -2722,7 +2722,7 @@ const checkpointCh20: Checkpoint = {
       ],
       correct: 1,
       explain:
-        'The order starts with the bigger clock (Lesson 64), then the place, a shape, the line’s pair, a candle, the trigger, the stop with room, and last the target and the size (Lesson 71). A fixed order means no clue hides another and no mood picks the order. The stop and the size come last: they are measured from the entry.',
+        'The order starts with the bigger clock (Lesson 66), then the place, a shape, the line’s pair, a candle, the trigger, the stop with room, and last the target and the size (Lesson 73). A fixed order means no clue hides another and no mood picks the order. The stop and the size come last: they are measured from the entry.',
       taughtIn: { kind: 'lesson', id: 'lesson-read-setup' },
     },
     {
@@ -2731,16 +2731,16 @@ const checkpointCh20: Checkpoint = {
       options: ['1.5', '0.67', '4.00', '6.00'],
       correct: 0,
       explain:
-        'Risk is 20.00 − 16.00 = 4.00. Reward is 26.00 − 20.00 = 6.00. 6.00 ÷ 4.00 = 1.5 (Lesson 22). 0.67 turns the division round, 4.00 is the risk alone and 6.00 the reward alone. It is counted before the click, so the plan passes a bar of 1.00 (Lesson 71); clues never change this sum.',
+        'Risk is 20.00 − 16.00 = 4.00. Reward is 26.00 − 20.00 = 6.00. 6.00 ÷ 4.00 = 1.5 (Lesson 24). 0.67 turns the division round, 4.00 is the risk alone and 6.00 the reward alone. It is counted before the click, so the plan passes a bar of 1.00 (Lesson 73); clues never change this sum.',
       taughtIn: { kind: 'lesson', id: 'lesson-read-setup' },
     },
   ],
 };
 
 // Chapter 21's checkpoint (owner 2026-12-22, note 272 of the topic notes, fact checked against the built
-// Lessons 72 to 75): ten multiple-choice questions; pass at eight, as the others. Each question stands
+// Lessons 74 to 77): ten multiple-choice questions; pass at eight, as the others. Each question stands
 // alone, with made-up numbers; the only dated facts are the halving of 20 April 2024 and the closes
-// Lessons 72 and 73 print. No live figure and no price is asked, so nothing goes stale.
+// Lessons 74 and 75 print. No live figure and no price is asked, so nothing goes stale.
 const checkpointCh21: Checkpoint = {
   id: 'checkpoint-ch21',
   title: 'Checkpoint: what sits behind the price',
@@ -2759,7 +2759,7 @@ const checkpointCh21: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'The halving of 20 April 2024 cut the reward from 6.25 to 3.125, so a page not updated since before it shows the old figure. Pages go out of date, which is why you write the date you read a fact (Lessons 72 and 73). 12.5 was the reward before the 6.25 step, not the one after.',
+        'The halving of 20 April 2024 cut the reward from 6.25 to 3.125, so a page not updated since before it shows the old figure. Pages go out of date, which is why you write the date you read a fact (Lessons 74 and 75). 12.5 was the reward before the 6.25 step, not the one after.',
       taughtIn: { kind: 'lesson', id: 'lesson-behind-the-price' },
     },
     {
@@ -2772,7 +2772,7 @@ const checkpointCh21: Checkpoint = {
       ],
       correct: 0,
       explain:
-        'A fact you cannot find again is hard to trust, so it carries the date you read it and where you read it, and a line on what would change your mind. A price target is a prediction, likes are a crowd (Lesson 18), and a pattern and a size belong to the plan (Lessons 17 and 28).',
+        'A fact you cannot find again is hard to trust, so it carries the date you read it and where you read it, and a line on what would change your mind. A price target is a prediction, likes are a crowd (Lesson 20), and a pattern and a size belong to the plan (Lessons 19 and 30).',
       taughtIn: { kind: 'lesson', id: 'lesson-behind-the-price' },
     },
     {
@@ -2786,7 +2786,7 @@ const checkpointCh21: Checkpoint = {
       ],
       correct: 3,
       explain:
-        'The fact was true and certain, yet after the 19 April close of 63,775 Bitcoin fell to 58,299 by 1 May and rose to 71,437 by 20 May: it did not tell which way the price would go. A date everyone can read may already be in the price (Lesson 29). This is not a prediction either way.',
+        'The fact was true and certain, yet after the 19 April close of 63,775 Bitcoin fell to 58,299 by 1 May and rose to 71,437 by 20 May: it did not tell which way the price would go. A date everyone can read may already be in the price (Lesson 31). This is not a prediction either way.',
       taughtIn: { kind: 'lesson', id: 'lesson-behind-the-price' },
     },
     {
@@ -2822,7 +2822,7 @@ const checkpointCh21: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'A cap says how many coins can exist, never how much people will pay: Bitcoin’s cap did not change while its price fell about 71% between the 10 November 2021 and 18 June 2022 closes (Lesson 1). A rare coin still needs buyers (Lesson 15). A cap is not a prediction.',
+        'A cap says how many coins can exist, never how much people will pay: Bitcoin’s cap did not change while its price fell about 71% between the 10 November 2021 and 18 June 2022 closes (Lesson 1). A rare coin still needs buyers (Lesson 17). A cap is not a prediction.',
       taughtIn: { kind: 'lesson', id: 'lesson-supply-rules' },
     },
     {
@@ -2873,7 +2873,7 @@ const checkpointCh21: Checkpoint = {
   ],
 };
 
-// Chapter 22's checkpoint (owner 2026-12-22, note 273 of the topic notes, fact checked against the built Lessons 76 to 78):
+// Chapter 22's checkpoint (owner 2026-12-22, note 273 of the topic notes, fact checked against the built Lessons 78 to 80):
 // ten multiple-choice questions; pass at eight, as the others. Every figure is a made-up SunCoin sum, so no live
 // number and no date is asked and nothing goes stale. The app has no on-chain feature and no question says it has.
 const checkpointCh22: Checkpoint = {
@@ -2894,7 +2894,7 @@ const checkpointCh22: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'A chain records which coins moved, to which addresses, the amount, the fee (Lesson 8) and the block’s time stamp. It does not record who is behind an address, the reason for a payment, or what the sender does next. An explorer only shows what the chain holds.',
+        'A chain records which coins moved, to which addresses, the amount, the fee (Lesson 9) and the block’s time stamp. It does not record who is behind an address, the reason for a payment, or what the sender does next. An explorer only shows what the chain holds.',
       taughtIn: { kind: 'lesson', id: 'lesson-public-ledger' },
     },
     {
@@ -2908,7 +2908,7 @@ const checkpointCh22: Checkpoint = {
       ],
       correct: 0,
       explain:
-        'The chain shows coins reaching a labelled address, nothing more. They may be sold, lent, traded or just moved, and trades inside an exchange never touch the chain (Lesson 12). A sale, a fall and a buyer are all guesses added to the fact.',
+        'The chain shows coins reaching a labelled address, nothing more. They may be sold, lent, traded or just moved, and trades inside an exchange never touch the chain (Lesson 14). A sale, a fall and a buyer are all guesses added to the fact.',
       taughtIn: { kind: 'lesson', id: 'lesson-public-ledger' },
     },
     {
@@ -2939,7 +2939,7 @@ const checkpointCh22: Checkpoint = {
       ],
       correct: 0,
       explain:
-        'Realized cap prices each coin at its sticker, the price on the day it last moved, and adds them up. Every coin at today’s price is market cap (Lesson 73). Neither the creation price nor exchange-held coins is what it counts.',
+        'Realized cap prices each coin at its sticker, the price on the day it last moved, and adds them up. Every coin at today’s price is market cap (Lesson 75). Neither the creation price nor exchange-held coins is what it counts.',
       taughtIn: { kind: 'lesson', id: 'lesson-holder-costs' },
     },
     {
@@ -2988,7 +2988,7 @@ const checkpointCh22: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'A reading is one clue: write what it counts, what it cannot show, its date and its source, then set it beside your plan (Lesson 28) and the chart. The made-up counts in these lessons showed small tilts, one of which flipped, so it is not a forecast, not a size signal (Lesson 17) and not proof of anything.',
+        'A reading is one clue: write what it counts, what it cannot show, its date and its source, then set it beside your plan (Lesson 30) and the chart. The made-up counts in these lessons showed small tilts, one of which flipped, so it is not a forecast, not a size signal (Lesson 19) and not proof of anything.',
       taughtIn: { kind: 'lesson', id: 'lesson-coin-profit' },
     },
     {
@@ -3008,7 +3008,7 @@ const checkpointCh22: Checkpoint = {
   ],
 };
 
-// Chapter 23's checkpoint (owner 2026-12-22, note 324 of the topic notes, fact checked against the built Lessons 79 to 82):
+// Chapter 23's checkpoint (owner 2026-12-22, note 324 of the topic notes, fact checked against the built Lessons 81 to 85):
 // ten multiple-choice questions; pass at eight, as the others. Every figure is made up (Max, Ana, Zoe), so no live
 // number and no date is asked and nothing goes stale. The app has no tag field, R or expectancy view and no question says it has.
 const checkpointCh23: Checkpoint = {
@@ -3024,7 +3024,7 @@ const checkpointCh23: Checkpoint = {
       options: ['Yes, by 30.00', 'No, he is 7.00 down', 'Yes, by 7.00', 'No, he is 45.00 down'],
       correct: 1,
       explain:
-        'The wins add to 30.00 + 8.00 = 38.00 and the losses to 10.00 + 12.00 + 14.00 + 9.00 = 45.00, so 38.00 − 45.00 = −7.00. 30.00 is the one win he remembers, 45.00 counts only the losses, and +7.00 gets the sign wrong. A feeling is not a sum (Lesson 79): add every line.',
+        'The wins add to 30.00 + 8.00 = 38.00 and the losses to 10.00 + 12.00 + 14.00 + 9.00 = 45.00, so 38.00 − 45.00 = −7.00. 30.00 is the one win he remembers, 45.00 counts only the losses, and +7.00 gets the sign wrong. A feeling is not a sum (Lesson 81): add every line.',
       taughtIn: { kind: 'lesson', id: 'lesson-why-journal' },
     },
     {
@@ -3037,7 +3037,7 @@ const checkpointCh23: Checkpoint = {
       ],
       correct: 3,
       explain:
-        'Hindsight (Lesson 15) makes an ending feel obvious: in 1975 experiments, people told how an event ended judged it more likely (Fischhoff). A line written at the time keeps what you meant. The app takes notes at any time, length does not make a note better, and a note predicts nothing.',
+        'Hindsight (Lesson 17) makes an ending feel obvious: in 1975 experiments, people told how an event ended judged it more likely (Fischhoff). A line written at the time keeps what you meant. The app takes notes at any time, length does not make a note better, and a note predicts nothing.',
       taughtIn: { kind: 'lesson', id: 'lesson-why-journal' },
     },
     {
@@ -3050,7 +3050,7 @@ const checkpointCh23: Checkpoint = {
       ],
       correct: 0,
       explain:
-        'The app writes what happened to your orders: fills, stops and targets placed or moved, and closes with the result (Lesson 80). It cannot know your reason, your feeling or whether you kept the plan. Only you write those.',
+        'The app writes what happened to your orders: fills, stops and targets placed or moved, and closes with the result (Lesson 82). It cannot know your reason, your feeling or whether you kept the plan. Only you write those.',
       taughtIn: { kind: 'lesson', id: 'lesson-what-to-write' },
     },
     {
@@ -3064,7 +3064,7 @@ const checkpointCh23: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'A plan check gives each of the five a yes or no, and the plan is scored first, the result second (Lessons 28 and 80). One no names what to look at; the gain says what the price did, not what she did. It is no verdict on her: the next lines show whether the same no returns.',
+        'A plan check gives each of the five a yes or no, and the plan is scored first, the result second (Lessons 30 and 82). One no names what to look at; the gain says what the price did, not what she did. It is no verdict on her: the next lines show whether the same no returns.',
       taughtIn: { kind: 'lesson', id: 'lesson-what-to-write' },
     },
     {
@@ -3078,7 +3078,7 @@ const checkpointCh23: Checkpoint = {
       ],
       correct: 3,
       explain:
-        'A tag is useful because lines can be counted: use the same word every time (Lesson 80). Two spellings give two small counts instead of one bigger one. The app has no tag field: a tag is just a word in your note, so it has no rules of its own.',
+        'A tag is useful because lines can be counted: use the same word every time (Lesson 82). Two spellings give two small counts instead of one bigger one. The app has no tag field: a tag is just a word in your note, so it has no rules of its own.',
       taughtIn: { kind: 'lesson', id: 'lesson-what-to-write' },
     },
     {
@@ -3087,7 +3087,7 @@ const checkpointCh23: Checkpoint = {
       options: ['20.00 down', '70.00 up', '90.00 down', '20.00 up'],
       correct: 0,
       explain:
-        'The wins add to 7 × 10.00 = 70.00 and the losses to 3 × 30.00 = 90.00, so 70.00 − 90.00 = −20.00. 70 in 100 is a high win rate, and it still loses: the win rate says how often, not how much (Lesson 81). Ten trades also show only the arithmetic, not who Ana is as a trader.',
+        'The wins add to 7 × 10.00 = 70.00 and the losses to 3 × 30.00 = 90.00, so 70.00 − 90.00 = −20.00. 70 in 100 is a high win rate, and it still loses: the win rate says how often, not how much (Lesson 83). Ten trades also show only the arithmetic, not who Ana is as a trader.',
       taughtIn: { kind: 'lesson', id: 'lesson-your-numbers' },
     },
     {
@@ -3096,7 +3096,7 @@ const checkpointCh23: Checkpoint = {
       options: ['+1.33R', '+0.75R', '−0.75R', '+0.25R'],
       correct: 1,
       explain:
-        'R divides the result by the loss you planned (Lesson 81): 30.00 ÷ 40.00 = 0.75, so +0.75R. +1.33R turns the division round (40.00 ÷ 30.00), −0.75R gets the sign wrong, and +0.25R is the 10.00 gap over 40.00, not the result over the plan.',
+        'R divides the result by the loss you planned (Lesson 83): 30.00 ÷ 40.00 = 0.75, so +0.75R. +1.33R turns the division round (40.00 ÷ 30.00), −0.75R gets the sign wrong, and +0.25R is the 10.00 gap over 40.00, not the result over the plan.',
       taughtIn: { kind: 'lesson', id: 'lesson-your-numbers' },
     },
     {
@@ -3105,8 +3105,8 @@ const checkpointCh23: Checkpoint = {
       options: ['35.00 up', '4.50 down', '4.50 up', '10.50 up'],
       correct: 2,
       explain:
-        'Expectancy is the share of wins times the average win, minus the share of losses times the average loss: 0.30 × 50.00 = 15.00, 0.70 × 15.00 = 10.50, 15.00 − 10.50 = +4.50. 35.00 is the two averages subtracted, 10.50 the loss side alone, and 4.50 down the wrong sign. It describes that list, not the next trades (Lesson 81).',
-      taughtIn: { kind: 'lesson', id: 'lesson-your-numbers' },
+        'Expectancy is the share of wins times the average win, minus the share of losses times the average loss: 0.30 × 50.00 = 15.00, 0.70 × 15.00 = 10.50, 15.00 − 10.50 = +4.50. 35.00 is the two averages subtracted, 10.50 the loss side alone, and 4.50 down the wrong sign. It describes that list, not the next trades (Lesson 84).',
+      taughtIn: { kind: 'lesson', id: 'lesson-break-even' },
     },
     {
       question:
@@ -3119,7 +3119,7 @@ const checkpointCh23: Checkpoint = {
       ],
       correct: 1,
       explain:
-        'Counting exact flips, 230 or more wins in 400 turns up in about 0.16 lists in 100 (0.31 in 100 for a gap that size either way), so luck alone rarely does it. That makes it a lead, not a proof: the model is only a model, trades may lean or depend on each other, and one list is one list (Lesson 82).',
+        'Counting exact flips, 230 or more wins in 400 turns up in about 0.16 lists in 100 (0.31 in 100 for a gap that size either way), so luck alone rarely does it. That makes it a lead, not a proof: the model is only a model, trades may lean or depend on each other, and one list is one list (Lesson 85).',
       taughtIn: { kind: 'lesson', id: 'lesson-pattern-or-luck' },
     },
     {
@@ -3132,14 +3132,14 @@ const checkpointCh23: Checkpoint = {
       ],
       correct: 3,
       explain:
-        'The fall is 800.00 − 600.00 = 200.00, and 200.00 ÷ 800.00 = 0.25, or 25% of the peak. The climb back is measured from the low: 200.00 ÷ 600.00 = 0.333, about 33%. A bigger fall needs a bigger climb (Lessons 15, 17 and 82).',
+        'The fall is 800.00 − 600.00 = 200.00, and 200.00 ÷ 800.00 = 0.25, or 25% of the peak. The climb back is measured from the low: 200.00 ÷ 600.00 = 0.333, about 33%. A bigger fall needs a bigger climb (Lessons 17, 19 and 85).',
       taughtIn: { kind: 'lesson', id: 'lesson-pattern-or-luck' },
     },
   ],
 };
 
 // Chapter 24's checkpoint (owner 2026-12-22, note 325 of the topic notes, reconciled in note 349 and fact checked against the
-// built Lessons 83 to 86): ten multiple-choice questions; pass at eight, as the others. Every figure is made up (SunCoin, Zoe, Mia),
+// built Lessons 86 to 89): ten multiple-choice questions; pass at eight, as the others. Every figure is made up (SunCoin, Zoe, Mia),
 // so no live number and no date is asked and nothing goes stale. The app has no backtest, R or profit-factor view and no question says it has.
 const checkpointCh24: Checkpoint = {
   id: 'checkpoint-ch24',
@@ -3158,7 +3158,7 @@ const checkpointCh24: Checkpoint = {
       ],
       correct: 1,
       explain:
-        'The second line is a yes or no on a closed candle (Lessons 32 and 39) and names a price to buy at. The 10-day high is a number the chart gives. “Ready to run”, “upbeat” and “a good low” change from person to person, so two people would not place the same trades (Lesson 83).',
+        'The second line is a yes or no on a closed candle (Lessons 34 and 41) and names a price to buy at. The 10-day high is a number the chart gives. “Ready to run”, “upbeat” and “a good low” change from person to person, so two people would not place the same trades (Lesson 86).',
       taughtIn: { kind: 'lesson', id: 'lesson-rule-sheet' },
     },
     {
@@ -3167,7 +3167,7 @@ const checkpointCh24: Checkpoint = {
       options: ['0.78', '0.30', '1.29', '2.00'],
       correct: 2,
       explain:
-        'The profit factor is the R the wins brought divided by the R the losses cost: 9 ÷ 7 = 1.29, so the wins outweigh the losses (Lesson 83). 0.78 turns the division round (7 ÷ 9), 0.30 is the win rate (3 of 10), and 2.00 is the net R (9 − 7).',
+        'The profit factor is the R the wins brought divided by the R the losses cost: 9 ÷ 7 = 1.29, so the wins outweigh the losses (Lesson 86). 0.78 turns the division round (7 ÷ 9), 0.30 is the win rate (3 of 10), and 2.00 is the net R (9 − 7).',
       taughtIn: { kind: 'lesson', id: 'lesson-rule-sheet' },
     },
     {
@@ -3176,7 +3176,7 @@ const checkpointCh24: Checkpoint = {
       options: ['0.04R', '0.4R', '0.02R', '25R'],
       correct: 0,
       explain:
-        'Costs in R are the cost divided by the stop distance: 0.2 ÷ 5 = 0.04R a trade (Lesson 83, after the break-even of Lesson 26). 0.4R slips the decimal point, 0.02R counts one leg only (0.1%), and 25R turns the division round (5 ÷ 0.2).',
+        'Costs in R are the cost divided by the stop distance: 0.2 ÷ 5 = 0.04R a trade (Lesson 86, after the break-even of Lesson 28). 0.4R slips the decimal point, 0.02R counts one leg only (0.1%), and 25R turns the division round (5 ÷ 0.2).',
       taughtIn: { kind: 'lesson', id: 'lesson-rule-sheet' },
     },
     {
@@ -3189,7 +3189,7 @@ const checkpointCh24: Checkpoint = {
       ],
       correct: 3,
       explain:
-        'Look-ahead is using something the day had not yet shown, such as buying at the level before the close confirmed it. It makes a test look better than the rule could be (Lesson 84). Waiting a day or reading the log late is not look-ahead: the next open is the honest price.',
+        'Look-ahead is using something the day had not yet shown, such as buying at the level before the close confirmed it. It makes a test look better than the rule could be (Lesson 87). Waiting a day or reading the log late is not look-ahead: the next open is the honest price.',
       taughtIn: { kind: 'lesson', id: 'lesson-backtest' },
     },
     {
@@ -3198,7 +3198,7 @@ const checkpointCh24: Checkpoint = {
       options: ['+0.20R', '+0.50R', '+0.25R', '+0.80R'],
       correct: 1,
       explain:
-        'What is left: 16R from the wins, 8R lost, so +8R over 16 trades = +0.50R, against +0.20R for the full log (4 ÷ 20). The rule fires those trades, so deleting them flatters it; an honest log keeps every trade (Lesson 84). +0.25R is 4 ÷ 16, and +0.80R is the wins alone (16 ÷ 20).',
+        'What is left: 16R from the wins, 8R lost, so +8R over 16 trades = +0.50R, against +0.20R for the full log (4 ÷ 20). The rule fires those trades, so deleting them flatters it; an honest log keeps every trade (Lesson 87). +0.25R is 4 ÷ 16, and +0.80R is the wins alone (16 ÷ 20).',
       taughtIn: { kind: 'lesson', id: 'lesson-backtest' },
     },
     {
@@ -3212,7 +3212,7 @@ const checkpointCh24: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'A drawdown can sit inside a log that later recovered (Lesson 84), so a short read can judge a rule wrongly either way. The recovery says nothing about the next log. Twelve trades are too few to judge (Lesson 82).',
+        'A drawdown can sit inside a log that later recovered (Lesson 87), so a short read can judge a rule wrongly either way. The recovery says nothing about the next log. Twelve trades are too few to judge (Lesson 85).',
       taughtIn: { kind: 'lesson', id: 'lesson-backtest' },
     },
     {
@@ -3225,7 +3225,7 @@ const checkpointCh24: Checkpoint = {
       ],
       correct: 0,
       explain:
-        'The best of many was chosen for its score, so some of that score is luck: overfitting (Lesson 85). On a stretch kept aside, the best of 504 settings fell from +0.25R to +0.07R, and the later number is the fairer one. The other three are not what Lesson 85 shows.',
+        'The best of many was chosen for its score, so some of that score is luck: overfitting (Lesson 88). On a stretch kept aside, the best of 504 settings fell from +0.25R to +0.07R, and the later number is the fairer one. The other three are not what Lesson 88 shows.',
       taughtIn: { kind: 'lesson', id: 'lesson-hold-up' },
     },
     {
@@ -3239,7 +3239,7 @@ const checkpointCh24: Checkpoint = {
       ],
       correct: 3,
       explain:
-        'With two changes at once, the gain cannot be traced to either. Change one setting at a time (Lesson 82’s one change, applied in Lesson 85). The best of several tries is also flattered, so even a one-change gain wants a check on a stretch kept aside.',
+        'With two changes at once, the gain cannot be traced to either. Change one setting at a time (Lesson 85’s one change, applied in Lesson 88). The best of several tries is also flattered, so even a one-change gain wants a check on a stretch kept aside.',
       taughtIn: { kind: 'lesson', id: 'lesson-hold-up' },
     },
     {
@@ -3248,7 +3248,7 @@ const checkpointCh24: Checkpoint = {
       options: ['700', '729', '900', '271'],
       correct: 1,
       explain:
-        'Each stop keeps 0.90 of what is left: 1,000 × 0.90 = 900, × 0.90 = 810, × 0.90 = 729. 700 takes a flat 100 each time, but each 10% comes off a smaller account. 900 is one stop, and 271 is the part lost. A bigger size shrinks an account faster (Lessons 17 and 85).',
+        'Each stop keeps 0.90 of what is left: 1,000 × 0.90 = 900, × 0.90 = 810, × 0.90 = 729. 700 takes a flat 100 each time, but each 10% comes off a smaller account. 900 is one stop, and 271 is the part lost. A bigger size shrinks an account faster (Lessons 19 and 88).',
       taughtIn: { kind: 'lesson', id: 'lesson-hold-up' },
     },
     {
@@ -3262,14 +3262,14 @@ const checkpointCh24: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'A trade that broke the sheet did not test the sheet, so the gap may be follow-through, not the rule (Lessons 28 and 86). Check what you did before you blame the rule, then run another batch with the sheet frozen. Moving the stop again mid-batch only ends the test.',
+        'A trade that broke the sheet did not test the sheet, so the gap may be follow-through, not the rule (Lessons 30 and 89). Check what you did before you blame the rule, then run another batch with the sheet frozen. Moving the stop again mid-batch only ends the test.',
       taughtIn: { kind: 'lesson', id: 'lesson-forward-test' },
     },
   ],
 };
 
 // Chapter 25's checkpoint (owner 2026-12-22, note 326 of the topic notes, reconciled in note 349 and fact checked against the
-// built Lessons 87 to 90): ten multiple-choice questions; pass at eight, as the others. Every figure is made up (SunCoin, Zoe, Lena),
+// built Lessons 90 to 93): ten multiple-choice questions; pass at eight, as the others. Every figure is made up (SunCoin, Zoe, Lena),
 // so no live number and no date is asked and nothing goes stale. No question says the app has an alert, a cooldown or a mood field.
 const checkpointCh25: Checkpoint = {
   id: 'checkpoint-ch25',
@@ -3284,7 +3284,7 @@ const checkpointCh25: Checkpoint = {
       options: ['Loss aversion', 'Revenge trading', 'FOMO', 'Survivorship bias'],
       correct: 1,
       explain:
-        'A trade placed to win a loss back, not because the plan says so, is revenge trading (Lesson 87): a habit that shows in your records, not a diagnosis. Loss aversion is a loss weighing more than an equal gain, FOMO is the rush to join a move under way, and survivorship bias is a list missing the ones that quit.',
+        'A trade placed to win a loss back, not because the plan says so, is revenge trading (Lesson 90): a habit that shows in your records, not a diagnosis. Loss aversion is a loss weighing more than an equal gain, FOMO is the rush to join a move under way, and survivorship bias is a list missing the ones that quit.',
       taughtIn: { kind: 'lesson', id: 'lesson-after-a-loss' },
     },
     {
@@ -3293,7 +3293,7 @@ const checkpointCh25: Checkpoint = {
       options: ['160', '120', '320', '280'],
       correct: 3,
       explain:
-        '40 + 80 + 160 = 280, which is 7% of 4,000. Three flat 1% losses cost 120 (3%). 160 is the third loss alone and 320 is the fourth bet, not yet lost. Doubling after losses lets the losses choose the size (Lessons 17 and 87). Fees left out. An example, not advice.',
+        '40 + 80 + 160 = 280, which is 7% of 4,000. Three flat 1% losses cost 120 (3%). 160 is the third loss alone and 320 is the fourth bet, not yet lost. Doubling after losses lets the losses choose the size (Lessons 19 and 90). Fees left out. An example, not advice.',
       taughtIn: { kind: 'lesson', id: 'lesson-after-a-loss' },
     },
     {
@@ -3302,7 +3302,7 @@ const checkpointCh25: Checkpoint = {
       options: ['−20', '+5', '+30', '−50'],
       correct: 0,
       explain:
-        'Win, as felt: 60 × 0.5 = 30. Loss, as felt: 50 × 2 × 0.5 = 50. Net: 30 − 50 = −20, while the plain average is +5 (30 − 25). So a bet with a positive average can feel like a bad one. The “double” is a model, not a measure: studies disagree on the size (Lesson 87).',
+        'Win, as felt: 60 × 0.5 = 30. Loss, as felt: 50 × 2 × 0.5 = 50. Net: 30 − 50 = −20, while the plain average is +5 (30 − 25). So a bet with a positive average can feel like a bad one. The “double” is a model, not a measure: studies disagree on the size (Lesson 90).',
       taughtIn: { kind: 'lesson', id: 'lesson-after-a-loss' },
     },
     {
@@ -3311,7 +3311,7 @@ const checkpointCh25: Checkpoint = {
       options: ['12.5%', '25%', '6.25%', '50%'],
       correct: 2,
       explain:
-        '0.5 × 0.5 × 0.5 × 0.5 = 0.0625, which is 6.25%. 12.5% is three wins, 25% two, 50% one. Chance alone makes runs, so a short run proves little and the size still comes from the plan (Lessons 17 and 88). A model, not real traders.',
+        '0.5 × 0.5 × 0.5 × 0.5 = 0.0625, which is 6.25%. 12.5% is three wins, 25% two, 50% one. Chance alone makes runs, so a short run proves little and the size still comes from the plan (Lessons 19 and 91). A model, not real traders.',
       taughtIn: { kind: 'lesson', id: 'lesson-too-sure-too-busy' },
     },
     {
@@ -3320,7 +3320,7 @@ const checkpointCh25: Checkpoint = {
       options: ['FOMO', 'Sunk cost', 'House money', 'Overconfidence'],
       correct: 0,
       explain:
-        'FOMO, fear of missing out, is the rush to join a move already under way (Lesson 88). Sunk cost counts what you already paid, house money is extra risk after a gain, and overconfidence is trusting yourself more than your record supports. A later rise would not make the rush right (hindsight, Lesson 15).',
+        'FOMO, fear of missing out, is the rush to join a move already under way (Lesson 91). Sunk cost counts what you already paid, house money is extra risk after a gain, and overconfidence is trusting yourself more than your record supports. A later rise would not make the rush right (hindsight, Lesson 17).',
       taughtIn: { kind: 'lesson', id: 'lesson-too-sure-too-busy' },
     },
     {
@@ -3329,7 +3329,7 @@ const checkpointCh25: Checkpoint = {
       options: ['30%', '45%', '85%', '55%'],
       correct: 3,
       explain:
-        '11 ÷ 20 = 0.55, which is 55%. The 6 she wrote are 30%; 45% is the days that do not go against her (9 of 20); 85% adds agree and disagree. She counted one group, which is confirmation bias (Lesson 89). Twenty days is still few (Lesson 82).',
+        '11 ÷ 20 = 0.55, which is 55%. The 6 she wrote are 30%; 45% is the days that do not go against her (9 of 20); 85% adds agree and disagree. She counted one group, which is confirmation bias (Lesson 92). Twenty days is still few (Lesson 85).',
       taughtIn: { kind: 'lesson', id: 'lesson-stories-we-tell' },
     },
     {
@@ -3343,7 +3343,7 @@ const checkpointCh25: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'Leaving out the ones that quit makes the ones still here look better than the whole field: survivorship bias (Lesson 89, after a classic mutual-fund study). The missing groups matter because they are where the losers went, and a list of survivors cannot show who was skilled and who was lucky.',
+        'Leaving out the ones that quit makes the ones still here look better than the whole field: survivorship bias (Lesson 92, after a classic mutual-fund study). The missing groups matter because they are where the losers went, and a list of survivors cannot show who was skilled and who was lucky.',
       taughtIn: { kind: 'lesson', id: 'lesson-stories-we-tell' },
     },
     {
@@ -3357,16 +3357,16 @@ const checkpointCh25: Checkpoint = {
       ],
       correct: 1,
       explain:
-        'The 20.00 is spent either way. Asking “would I buy it now, by my plan?” lets the plan decide, not the price paid: that is the way out of sunk cost thinking (Lesson 89), a common fix, not a proven cure. The other three keep looking back at the price paid, the loss so far or someone else.',
+        'The 20.00 is spent either way. Asking “would I buy it now, by my plan?” lets the plan decide, not the price paid: that is the way out of sunk cost thinking (Lesson 92), a common fix, not a proven cure. The other three keep looking back at the price paid, the loss so far or someone else.',
       taughtIn: { kind: 'lesson', id: 'lesson-stories-we-tell' },
     },
     {
       question:
-        'Lena’s account is 5,000 (made up). She risks 0.5% a trade and uses a day limit of 2% (Lesson 25’s example, not advice). How many stop-loss exits fit under the limit?',
+        'Lena’s account is 5,000 (made up). She risks 0.5% a trade and uses a day limit of 2% (Lesson 27’s example, not advice). How many stop-loss exits fit under the limit?',
       options: ['2', '8', '25', '4'],
       correct: 3,
       explain:
-        'Risk per trade: 5,000 × 0.005 = 25. Day limit: 5,000 × 0.02 = 100. Stops that fit: 100 ÷ 25 = 4. Two would be a 1% risk, 8 a 4% line (the week of Lesson 25) and 25 is the risk itself. The app will not lock her out: the line is hers to keep (Lessons 25 and 90).',
+        'Risk per trade: 5,000 × 0.005 = 25. Day limit: 5,000 × 0.02 = 100. Stops that fit: 100 ÷ 25 = 4. Two would be a 1% risk, 8 a 4% line (the week of Lesson 27) and 25 is the risk itself. The app will not lock her out: the line is hers to keep (Lessons 27 and 93).',
       taughtIn: { kind: 'lesson', id: 'lesson-steady-hands' },
     },
     {
@@ -3380,14 +3380,14 @@ const checkpointCh25: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'Practice results do not carry over one to one (Lessons 81 and 90): fills, fees and slippage can differ, and so can your feelings when money is at stake, so the calm may not hold. The course never urges a real step.',
+        'Practice results do not carry over one to one (Lessons 84 and 93): fills, fees and slippage can differ, and so can your feelings when money is at stake, so the calm may not hold. The course never urges a real step.',
       taughtIn: { kind: 'lesson', id: 'lesson-steady-hands' },
     },
   ],
 };
 
 // Chapter 26's checkpoint (owner 2026-12-22, note 327 of the topic notes, reconciled in note 349 and fact checked against the
-// built Lessons 91 to 94): ten multiple-choice questions; pass at eight, as the others. Every figure is made up (Zoe, Sam), so no live
+// built Lessons 94 to 97): ten multiple-choice questions; pass at eight, as the others. Every figure is made up (Zoe, Sam), so no live
 // number and no date is asked and nothing goes stale. No question says the app has a backtest, an alert or a withdrawal, and none urges a
 // real step: the micro-test question asks what one shows (note 349, C31).
 const checkpointCh26: Checkpoint = {
@@ -3408,7 +3408,7 @@ const checkpointCh26: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'Our practice market fills a waiting order all at once (Lesson 13) when the last price reaches it, with no line of orders ahead of yours (Lesson 91). A real exchange may fill in pieces or have orders ahead, so a paper fill can look kinder than a real one.',
+        'Our practice market fills a waiting order all at once (Lesson 15) when the last price reaches it, with no line of orders ahead of yours (Lesson 94). A real exchange may fill in pieces or have orders ahead, so a paper fill can look kinder than a real one.',
       taughtIn: { kind: 'lesson', id: 'lesson-practice-vs-real' },
     },
     {
@@ -3417,7 +3417,7 @@ const checkpointCh26: Checkpoint = {
       options: ['50.00', '20.00', '200.00', '5.00'],
       correct: 0,
       explain:
-        '250.00 × 0.20 = 50.00. 200.00 is what is left (250.00 × 0.80), 20.00 reads the percent as dollars, and 5.00 slips a decimal. The sum is the same on paper and for real (Lesson 91), though the weight may not be.',
+        '250.00 × 0.20 = 50.00. 200.00 is what is left (250.00 × 0.80), 20.00 reads the percent as dollars, and 5.00 slips a decimal. The sum is the same on paper and for real (Lesson 94), though the weight may not be.',
       taughtIn: { kind: 'lesson', id: 'lesson-practice-vs-real' },
     },
     {
@@ -3431,7 +3431,7 @@ const checkpointCh26: Checkpoint = {
       ],
       correct: 3,
       explain:
-        'A paper month can show plan, size and forms, because those are things you do. It cannot show how a real fall feels, how a deep order book fills you or which fee tier you would pay (Lesson 91). Paper results do not carry over one to one (Lesson 81).',
+        'A paper month can show plan, size and forms, because those are things you do. It cannot show how a real fall feels, how a deep order book fills you or which fee tier you would pay (Lesson 94). Paper results do not carry over one to one (Lesson 84).',
       taughtIn: { kind: 'lesson', id: 'lesson-practice-vs-real' },
     },
     {
@@ -3445,7 +3445,7 @@ const checkpointCh26: Checkpoint = {
       ],
       correct: 1,
       explain:
-        'Time is not the test: what the weeks held is (Lesson 92). A log from a quiet stretch never met a fast one, so it says nothing yet about it. A log with a fast fall shows whether the plan was kept when it hurt.',
+        'Time is not the test: what the weeks held is (Lesson 95). A log from a quiet stretch never met a fast one, so it says nothing yet about it. A log with a fast fall shows whether the plan was kept when it hurt.',
       taughtIn: { kind: 'lesson', id: 'lesson-ready-check' },
     },
     {
@@ -3454,7 +3454,7 @@ const checkpointCh26: Checkpoint = {
       options: ['60.00', '12.00', '6.00', '−6.00'],
       correct: 2,
       explain:
-        '4 × 30.00 = 120.00 and 6 × 10.00 = 60.00, so 120.00 − 60.00 = 60.00, and 60.00 ÷ 10 = 6.00 (Lesson 81’s sum, as in Lesson 92). 60.00 is the total, not one trade; 12.00 forgets the losses; −6.00 swaps wins and losses. Ten trades are a small lean, not a promise.',
+        '4 × 30.00 = 120.00 and 6 × 10.00 = 60.00, so 120.00 − 60.00 = 60.00, and 60.00 ÷ 10 = 6.00 (Lesson 84’s sum, as in Lesson 95). 60.00 is the total, not one trade; 12.00 forgets the losses; −6.00 swaps wins and losses. Ten trades are a small lean, not a promise.',
       taughtIn: { kind: 'lesson', id: 'lesson-ready-check' },
     },
     {
@@ -3462,7 +3462,7 @@ const checkpointCh26: Checkpoint = {
       options: ['20%', '25%', '10%', '80%'],
       correct: 0,
       explain:
-        'A drawdown is the fall from the highest value so far to the next low (Lesson 82), taken over that high: 1,000.00 ÷ 5,000.00 = 0.20. 25% is the climb back (1,000.00 ÷ 4,000.00), 10% halves the fall and 80% is what is left.',
+        'A drawdown is the fall from the highest value so far to the next low (Lesson 85), taken over that high: 1,000.00 ÷ 5,000.00 = 0.20. 25% is the climb back (1,000.00 ÷ 4,000.00), 10% halves the fall and 80% is what is left.',
       taughtIn: { kind: 'lesson', id: 'lesson-ready-check' },
     },
     {
@@ -3476,7 +3476,7 @@ const checkpointCh26: Checkpoint = {
       ],
       correct: 3,
       explain:
-        'Risk capital is money whose loss would not touch your rent, food, bills or debts, or keep you awake (Lesson 93). Rent money and a loan have a job to do, and size or hope does not make money spare. No amount is right for everyone: the test is what a loss would touch.',
+        'Risk capital is money whose loss would not touch your rent, food, bills or debts, or keep you awake (Lesson 96). Rent money and a loan have a job to do, and size or hope does not make money spare. No amount is right for everyone: the test is what a loss would touch.',
       taughtIn: { kind: 'lesson', id: 'lesson-money-rules' },
     },
     {
@@ -3485,7 +3485,7 @@ const checkpointCh26: Checkpoint = {
       options: ['8.00', '160.00', '40.00', '800.00'],
       correct: 1,
       explain:
-        'The loss you accept is 800.00 × 0.01 = 8.00. Size is the loss you accept divided by the stop distance: 8.00 ÷ 0.05 = 160.00 (Lessons 17 and 93). 8.00 is the loss itself, 40.00 is 800.00 × 0.05 and 800.00 is the whole account. An example, not advice.',
+        'The loss you accept is 800.00 × 0.01 = 8.00. Size is the loss you accept divided by the stop distance: 8.00 ÷ 0.05 = 160.00 (Lessons 19 and 96). 8.00 is the loss itself, 40.00 is 800.00 × 0.05 and 800.00 is the whole account. An example, not advice.',
       taughtIn: { kind: 'lesson', id: 'lesson-money-rules' },
     },
     {
@@ -3498,7 +3498,7 @@ const checkpointCh26: Checkpoint = {
       ],
       correct: 0,
       explain:
-        'A micro-test is a very small order made only to watch a place: its fee line, the fill and a stop that waits and can be cancelled (Lesson 94). This course does not ask you to place one. It proves no strategy and earns nothing worth counting.',
+        'A micro-test is a very small order made only to watch a place: its fee line, the fill and a stop that waits and can be cancelled (Lesson 97). This course does not ask you to place one. It proves no strategy and earns nothing worth counting.',
       taughtIn: { kind: 'lesson', id: 'lesson-platform-check' },
     },
     {
@@ -3512,16 +3512,16 @@ const checkpointCh26: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'A link in a message can lead to a copied page, and hurry stops you from checking (Lesson 94, Lesson 10). Open the place yourself, from a bookmark, and look there. A login code is the second proof of two-step login, so it is not for sharing.',
+        'A link in a message can lead to a copied page, and hurry stops you from checking (Lesson 97, Lesson 12). Open the place yourself, from a bookmark, and look there. A login code is the second proof of two-step login, so it is not for sharing.',
       taughtIn: { kind: 'lesson', id: 'lesson-platform-check' },
     },
   ],
 };
 
 // Chapter 27's checkpoint, the path's last (owner 2026-12-23, note 328 of the topic notes, reconciled in note 349 and fact checked against the
-// built Lessons 95 to 97): ten multiple-choice questions; pass at eight, as the others. Every figure is made up (Zoe, SunCoin), so no live
+// built Lessons 98 to 100): ten multiple-choice questions; pass at eight, as the others. Every figure is made up (Zoe, SunCoin), so no live
 // number and no date is asked and nothing goes stale. No question says the app has a backtest, an alert, a follow score or a page checker, and none
-// urges a real step. The body says "batch" for 25 trades, as Lessons 86 and 97 do (note 349, C20).
+// urges a real step. The body says "batch" for 25 trades, as Lessons 89 and 100 do (note 349, C20).
 const checkpointCh27: Checkpoint = {
   id: 'checkpoint-ch27',
   title: 'Final challenge: your plan',
@@ -3540,7 +3540,7 @@ const checkpointCh27: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'A trade plan (Lesson 28) is for one trade. A plan page is for all of them: your Lesson 83 rule sheet plus your clock, coins, limits and record, written once and read before each trade (Lesson 95). A journal line is written after a close, and a weekly read looks back.',
+        'A trade plan (Lesson 30) is for one trade. A plan page is for all of them: your Lesson 86 rule sheet plus your clock, coins, limits and record, written once and read before each trade (Lesson 98). A journal line is written after a close, and a weekly read looks back.',
       taughtIn: { kind: 'lesson', id: 'lesson-plan-page' },
     },
     {
@@ -3563,7 +3563,7 @@ const checkpointCh27: Checkpoint = {
       options: ['50 coins', '125 coins', '1.25 coins', '25 coins'],
       correct: 3,
       explain:
-        'Risk in money: 5,000.00 × 0.01 = 50.00. Stop distance: 40.00 − 38.00 = 2.00. Size: 50.00 ÷ 2.00 = 25 coins (Lesson 17). 50 is the money at risk, 125 is the account over the price, and 1.25 is the risk over the price, each skipping the stop distance.',
+        'Risk in money: 5,000.00 × 0.01 = 50.00. Stop distance: 40.00 − 38.00 = 2.00. Size: 50.00 ÷ 2.00 = 25 coins (Lesson 19). 50 is the money at risk, 125 is the account over the price, and 1.25 is the risk over the price, each skipping the stop distance.',
       taughtIn: { kind: 'lesson', id: 'lesson-plan-page' },
     },
     {
@@ -3577,7 +3577,7 @@ const checkpointCh27: Checkpoint = {
       ],
       correct: 1,
       explain:
-        'The journal keeps the newest 200 lines (Lesson 79), so an old note can scroll away, and a notebook copy keeps the page. A note you wrote can be edited, nothing deletes it after a week, and a note holds up to 500 characters (Lesson 83), enough for eight short lines.',
+        'The journal keeps the newest 200 lines (Lesson 81), so an old note can scroll away, and a notebook copy keeps the page. A note you wrote can be edited, nothing deletes it after a week, and a note holds up to 500 characters (Lesson 86), enough for eight short lines.',
       taughtIn: { kind: 'lesson', id: 'lesson-plan-page' },
     },
     {
@@ -3591,7 +3591,7 @@ const checkpointCh27: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'A stop that fires is the plan doing what it says. Her size came from the stop (Lesson 17), so the loss lands near the one accepted, a worse fill aside (Lesson 96). Nobody could know the day in advance: hindsight (Lesson 15). A page changes at a review, not the evening after a loss.',
+        'A stop that fires is the plan doing what it says. Her size came from the stop (Lesson 19), so the loss lands near the one accepted, a worse fill aside (Lesson 99). Nobody could know the day in advance: hindsight (Lesson 17). A page changes at a review, not the evening after a loss.',
       taughtIn: { kind: 'lesson', id: 'lesson-bad-day' },
     },
     {
@@ -3604,7 +3604,7 @@ const checkpointCh27: Checkpoint = {
       ],
       correct: 0,
       explain:
-        'You walk the page through hard days on a calm evening, ask what it says, and write a short line where it says nothing: something you can see and one action (Lesson 90). It forecasts nothing, cannot cover every day, and takes no larger trade.',
+        'You walk the page through hard days on a calm evening, ask what it says, and write a short line where it says nothing: something you can see and one action (Lesson 93). It forecasts nothing, cannot cover every day, and takes no larger trade.',
       taughtIn: { kind: 'lesson', id: 'lesson-bad-day' },
     },
     {
@@ -3617,7 +3617,7 @@ const checkpointCh27: Checkpoint = {
       ],
       correct: 1,
       explain:
-        'A line written mid-day is written under pressure, and a page changed mid-batch means the trades did not test one page (Lesson 86). One line at a time, with the date, shows what changed (Lesson 82: change one thing, then count again). Rewriting all eight throws away what the page already answers.',
+        'A line written mid-day is written under pressure, and a page changed mid-batch means the trades did not test one page (Lesson 89). One line at a time, with the date, shows what changed (Lesson 85: change one thing, then count again). Rewriting all eight throws away what the page already answers.',
       taughtIn: { kind: 'lesson', id: 'lesson-bad-day' },
     },
     {
@@ -3626,7 +3626,7 @@ const checkpointCh27: Checkpoint = {
       options: ['5 of 5, because it won', '1 of 5, because only size broke', '3 of 5', '4 of 5'],
       correct: 3,
       explain:
-        'The plan check has five yes-or-no boxes: entry, stop, size, target, exit, each as written (Lesson 80). Only the size broke, so four are ticked. A profit ticks nothing, and one break unticks one box, not four.',
+        'The plan check has five yes-or-no boxes: entry, stop, size, target, exit, each as written (Lesson 82). Only the size broke, so four are ticked. A profit ticks nothing, and one break unticks one box, not four.',
       taughtIn: { kind: 'lesson', id: 'lesson-first-run' },
     },
     {
@@ -3640,7 +3640,7 @@ const checkpointCh27: Checkpoint = {
       ],
       correct: 0,
       explain:
-        'Exact sums give 31.2% at 50% (12.8% at 60%, 56.9% at 40%). So five stops do not say a page is broken, and a good batch does not say it works: both need more trades (Lesson 82). It is a model with independent trades, a first look and not proof.',
+        'Exact sums give 31.2% at 50% (12.8% at 60%, 56.9% at 40%). So five stops do not say a page is broken, and a good batch does not say it works: both need more trades (Lesson 85). It is a model with independent trades, a first look and not proof.',
       taughtIn: { kind: 'lesson', id: 'lesson-first-run' },
     },
     {
@@ -3654,7 +3654,7 @@ const checkpointCh27: Checkpoint = {
       ],
       correct: 2,
       explain:
-        'The score counts following, not profit, so it says she kept to the page. 25 trades are a first look (Lessons 82 and 86). Paper results do not carry over one to one (Lesson 81): fills, fees, slippage and nerves differ (Lesson 91). A size change waits for a review (Lesson 93).',
+        'The score counts following, not profit, so it says she kept to the page. 25 trades are a first look (Lessons 85 and 89). Paper results do not carry over one to one (Lesson 84): fills, fees, slippage and nerves differ (Lesson 94). A size change waits for a review (Lesson 96).',
       taughtIn: { kind: 'lesson', id: 'lesson-first-run' },
     },
   ],

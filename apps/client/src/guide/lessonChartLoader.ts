@@ -28,7 +28,7 @@ const CACHE_MAX = 16;
 const cache = new Map<string, Promise<LessonBar[]>>();
 
 export function loadScene(scene: ChartScene): Promise<LessonBar[]> {
-  // A scene with bands asks once, for its bars and the window before them (Lesson 58): the candles and the
+  // A scene with bands asks once, for its bars and the window before them (Lesson 60): the candles and the
   // three lines then fail or load together, so the card never loses its chart because only a line failed
   if (scene.bands) return loadSceneBands(scene).then((r) => r.bars);
   // A scene reads the USDT perpetual unless it asks for spot (its text quotes spot prices)
@@ -51,7 +51,7 @@ export function loadScene(scene: ChartScene): Promise<LessonBar[]> {
 const bandCache = new Map<string, Promise<{ bars: LessonBar[]; bands: SceneBands }>>();
 
 /**
- * A scene's candles and its three Bollinger lines (Lesson 58, 2026-12-22) from one request: the bars and
+ * A scene's candles and its three Bollinger lines (Lesson 60, 2026-12-22) from one request: the bars and
  * the window before them, cached the same way. A failed load is forgotten.
  */
 export function loadSceneBands(
@@ -77,7 +77,7 @@ export function loadSceneBands(
 const lineCache = new Map<string, Promise<SceneLine[]>>();
 
 /**
- * A scene's moving-average lines (Lesson 49, 2026-12-22): the same request as the candles, with the
+ * A scene's moving-average lines (Lesson 51, 2026-12-22): the same request as the candles, with the
  * longest line's window before the first bar, cached the same way. A failed load is forgotten.
  */
 export function loadSceneLines(scene: ChartScene): Promise<SceneLine[]> {
@@ -101,7 +101,7 @@ export function loadSceneLines(scene: ChartScene): Promise<SceneLine[]> {
 const paneCache = new Map<string, Promise<ScenePane[]>>();
 
 /**
- * A scene's panes (Lesson 55, 2026-12-22): the same request as the candles with the warm-up before the
+ * A scene's panes (Lesson 57, 2026-12-22): the same request as the candles with the warm-up before the
  * first bar, cached the same way. A failed load is forgotten.
  */
 export function loadScenePanes(scene: ChartScene): Promise<ScenePane[]> {

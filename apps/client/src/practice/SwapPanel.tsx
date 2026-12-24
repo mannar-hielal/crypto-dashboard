@@ -1,5 +1,5 @@
 /**
- * The practice wallet and swap (chapter 2's practical stop after Lesson 9; owner's visual Q&A
+ * The practice wallet and swap (chapter 2's practical stop after Lesson 11; owner's visual Q&A
  * 2026-11-28): docked where the order form sits (full screen on a phone), two tabs, App and Wallet,
  * and the wallet's request as a sheet rising over the dimmed panel. The tour's ring and bubble walk
  * the learner through it (guide/tours.ts).

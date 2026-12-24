@@ -75,7 +75,7 @@ describe('lessonChartData', () => {
   });
 });
 
-describe('sceneLines (Lesson 49, 2026-12-22)', () => {
+describe('sceneLines (Lesson 51, 2026-12-22)', () => {
   const day = 86_400_000;
   const candles = (closes: number[]) =>
     closes.map((close, i) => ({ timestamp: Date.UTC(2024, 0, 1) + i * day, close }));
@@ -124,7 +124,7 @@ describe('sceneLines (Lesson 49, 2026-12-22)', () => {
   });
 });
 
-describe('calcRsi and scenePanes (Lesson 55, 2026-12-22)', () => {
+describe('calcRsi and scenePanes (Lesson 57, 2026-12-22)', () => {
   const day = 86_400_000;
   const candles = (closes: number[]) =>
     closes.map((close, i) => ({ timestamp: Date.UTC(2024, 0, 1) + i * day, close }));
@@ -184,7 +184,7 @@ describe('calcRsi and scenePanes (Lesson 55, 2026-12-22)', () => {
   });
 });
 
-describe('the MACD pane (Lesson 56, 2026-12-22)', () => {
+describe('the MACD pane (Lesson 58, 2026-12-22)', () => {
   const day = 86_400_000;
   const closes = Array.from({ length: 80 }, (_, i) => 100 + Math.sin(i / 4) * 8 + i * 0.3);
   const candles = closes.map((close, i) => ({ timestamp: Date.UTC(2024, 0, 1) + i * day, close }));
@@ -227,7 +227,7 @@ describe('the MACD pane (Lesson 56, 2026-12-22)', () => {
   });
 });
 
-describe('Bollinger Bands (Lesson 58, 2026-12-22)', () => {
+describe('Bollinger Bands (Lesson 60, 2026-12-22)', () => {
   // Bitcoin's 20 closes from 27 July to 15 August 2026 (Bybit spot): they add up to 1,277,764.50
   const august = [
     63_753.2, 63_930.0, 63_978.1, 64_780.2, 62_885.8, 62_823.3, 63_571.0, 63_529.1, 64_105.5,
@@ -300,7 +300,7 @@ describe('Bollinger Bands (Lesson 58, 2026-12-22)', () => {
   });
 });
 
-describe('the band figures of Lesson 59 (2026-12-22)', () => {
+describe('the band figures of Lesson 61 (2026-12-22)', () => {
   const bandwidth = (v: { middle: number; upper: number; lower: number } | undefined) =>
     v ? ((v.upper - v.lower) / v.middle) * 100 : NaN;
 
@@ -337,7 +337,7 @@ describe('the band figures of Lesson 59 (2026-12-22)', () => {
   });
 });
 
-describe('the ATR pane (Lesson 60, 2026-12-22)', () => {
+describe('the ATR pane (Lesson 62, 2026-12-22)', () => {
   const day = 86_400_000;
   /** Made-up days: the last one gaps far over yesterday's close, so its true range is not high minus low */
   const days = Array.from({ length: 20 }, (_, i) => ({

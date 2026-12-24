@@ -2061,6 +2061,13 @@ right answers at positions 2 0 3 1 2 0 3 1 0 2 (0 x3, 1 x2, 2 x3, 3 x2). Text fr
 - **Practice tour pending** (unchanged): `read-the-fill`, `count-your-trades`, `live-size-practice` and `first-check-practice` do not exist in `tours.ts`; the checkpoint has no practice stop.
 - **Ids:** `checkpoint-ch26` in the client's `CHECKPOINT_IDS`, the map, the landing walk, the server's `LEARN_ITEM_IDS`, `LEARN_CHECKPOINT_IDS` and `CHECKPOINT_VERSION`, and the SDK's `LEARN_ITEM_IDS` and `CHECKPOINT_VERSIONS`. No migration.
 
+### 2026-12-24 — Three long lessons split in two (100 lessons)
+
+- **Split** (owner): no card cut. Lesson 7 → "Your wallet, your keys" and `lesson-hot-cold` (Lesson 8); Lesson 9 → DApps and pools (now 10) and `lesson-dapp-safety` (11); Lesson 81 → "Your numbers: win rate and R" (now 83) and `lesson-break-even` (84). Each half has 13 to 15 screens. Later lessons moved up by one, two or three; "Lesson N" references follow. Older entries in this log keep the numbers of their day.
+- **New writing:** two Your calls (Emi's large swap, Zoe's −1.50R stop), two quizzes (the whole cost of a swap, what 40% says), new peek lines and graphics, recaps and journal prompts. No new facts.
+- **Progress:** the three old ids are reset (`stepBase` +40, migration `20261224150000_reset_split_lessons`). Checkpoint passes stay.
+- **Unlocking:** finished later stops stay done. In a chapter without a passed checkpoint, the first unfinished half is next and stops not yet done after it stay locked until both halves are done; a passed checkpoint keeps the chapter open.
+
 ### 2026-12-24 — Sixteen more lessons trimmed, and the beginner-test fixes
 
 - **Trim** (owner): Lessons 1, 2, 3, 4, 8, 15, 17, 20, 21, 22, 29, 31, 45, 55, 68 and 84 are down to about 17 screens. Repeated cards are merged, a second worked example and side topics are gone (NFTs, programs that run on a chain, insurance funds, a second chart outcome), and unused pictures are deleted. Ideas a later lesson or checkpoint relies on were kept.
