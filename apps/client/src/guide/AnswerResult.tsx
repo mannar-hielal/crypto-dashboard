@@ -31,9 +31,12 @@ export function AnswerResult({
   revealed?: boolean;
 }) {
   const result = useRef<HTMLParagraphElement>(null);
-  // The answer can appear under the fold, behind the sheet's pinned footer: bring it into view
+  const tryAgain = useRef<HTMLButtonElement>(null);
+  // The answer can appear under the fold, behind the sheet's pinned footer: bring it into view.
+  // "Try again" sits below the Why and is the only way on, so it is what has to clear the footer
+  // (the sheet's scroll-padding-bottom keeps it above).
   useEffect(() => {
-    result.current?.scrollIntoView?.({ block: 'nearest' });
+    (tryAgain.current ?? result.current)?.scrollIntoView?.({ block: 'nearest' });
   }, []);
   return (
     <>
@@ -44,7 +47,13 @@ export function AnswerResult({
         <RichText text={explain} />
       </p>
       {!right && !revealed && onRetry && (
-        <button type="button" className={styles.check} onClick={onRetry} {...guide('lesson.retry')}>
+        <button
+          ref={tryAgain}
+          type="button"
+          className={styles.check}
+          onClick={onRetry}
+          {...guide('lesson.retry')}
+        >
           Try again
         </button>
       )}
