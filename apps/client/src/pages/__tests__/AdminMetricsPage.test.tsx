@@ -82,6 +82,19 @@ function metrics(over: Partial<RetentionMetricsResponse> = {}): RetentionMetrics
   };
 }
 
+/** Opens every collapsed lesson and tour row */
+async function openRows() {
+  await waitFor(() => expect(document.querySelector('[aria-expanded="false"]')).not.toBeNull());
+  document.querySelectorAll('[aria-expanded="false"]').forEach((b) => fireEvent.click(b));
+}
+
+/** The lesson and tour rows' titles, top to bottom */
+const rowTitles = () =>
+  [...document.querySelectorAll('tbody tr td:first-child')]
+    .map((td) => td.textContent ?? '')
+    .filter((x) => /^(▸|▾)?(Lesson \d|What|Buy your)/.test(x))
+    .map((x) => x.replace(/^[▸▾]/, ''));
+
 const renderPage = () =>
   render(React.createElement(MemoryRouter, null, React.createElement(AdminMetricsPage)));
 
@@ -135,6 +148,7 @@ describe('AdminMetricsPage', () => {
   it('shows the tours’ funnel: who saw each step and where they left', async () => {
     mockGetMetrics.mockResolvedValue(metrics());
     renderPage();
+    await openRows();
 
     await waitFor(() => expect(screen.getByText('What you’re looking at')).not.toBeNull());
     expect(screen.getByText('4 / 10')).not.toBeNull();
@@ -146,6 +160,7 @@ describe('AdminMetricsPage', () => {
   it('shows a lesson by its name, its screens by what they are, and its rating', async () => {
     mockGetMetrics.mockResolvedValue(metrics());
     renderPage();
+    await openRows();
 
     await waitFor(() =>
       // Its totals and rating count the old Lesson 3 too (the events carry no step); its screens don't
@@ -154,7 +169,7 @@ describe('AdminMetricsPage', () => {
       ).not.toBeNull()
     );
     expect(screen.getByText('15. Try it on the real screen')).not.toBeNull();
-    expect(screen.getByText(/rated 4.3 \/ 5 by 3/)).not.toBeNull();
+    expect(screen.getByText('4.3 / 5')).not.toBeNull();
   });
 
   it('should name Lesson 1’s steps from 141 on as today’s screens, and earlier ones as an earlier version', async () => {
@@ -174,6 +189,7 @@ describe('AdminMetricsPage', () => {
       })
     );
     renderPage();
+    await openRows();
 
     await waitFor(() => expect(screen.getByText('1. Card: Two pizzas')).not.toBeNull());
     expect(screen.getByText('Screen 6 (an earlier version of the lesson)')).not.toBeNull();
@@ -197,6 +213,7 @@ describe('AdminMetricsPage', () => {
       })
     );
     renderPage();
+    await openRows();
     await waitFor(() => expect(screen.getByText(/^51\. Tap Buy \/ Long/)).not.toBeNull());
     const rows = [...document.querySelectorAll('tr')].map((r) => r.textContent ?? '');
     const phone = rows.findIndex((t) => t.startsWith('51.'));
@@ -205,6 +222,60 @@ describe('AdminMetricsPage', () => {
     expect(phone).toBeLessThan(first);
     expect(rows[phone]).toContain('(phone only)');
     expect(rows[first]).toContain('(desktop only)');
+  });
+
+  it('should keep steps hidden until a row is opened', async () => {
+    mockGetMetrics.mockResolvedValue(metrics());
+    renderPage();
+
+    await waitFor(() => expect(document.querySelector('[aria-expanded="false"]')).not.toBeNull());
+    expect(screen.queryByText('1 closed here')).toBeNull();
+    await openRows();
+    expect(screen.getAllByText('1 closed here').length).toBeGreaterThan(0);
+  });
+
+  it('should filter by type and sort by the chosen measure', async () => {
+    mockGetMetrics.mockResolvedValue(metrics());
+    renderPage();
+    await waitFor(() => expect(rowTitles()).toHaveLength(3));
+
+    // Lowest finish rate first; the tour nobody started goes last
+    expect(rowTitles()[0]).toMatch(/^What/);
+    expect(rowTitles()[2]).toBe('Buy your first coin');
+
+    fireEvent.change(screen.getByLabelText('Sort'), { target: { value: 'path' } });
+    expect(rowTitles()[0]).toMatch(/^Lesson 3/);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Lessons' }));
+    expect(rowTitles()).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Tours' }));
+    expect(rowTitles()).toHaveLength(2);
+  });
+
+  it('should rank the worst screens by share closed, ignoring those below the minimum', async () => {
+    mockGetMetrics.mockResolvedValue(metrics());
+    renderPage();
+    const items = () => [...document.querySelectorAll('ol li')].map((li) => li.textContent);
+
+    await waitFor(() => expect(items()).toHaveLength(3));
+    expect(items()[0]).toContain('3 of 7 closed here · 43%');
+    expect(items()[1]).toContain('1 of 5 closed here · 20%');
+
+    fireEvent.change(screen.getByLabelText('Min people'), { target: { value: '10' } });
+    expect(items()).toHaveLength(1);
+    expect(items()[0]).toContain('1 of 10 closed here · 10%');
+  });
+
+  it('should hide weeks without signups when asked', async () => {
+    mockGetMetrics.mockResolvedValue(
+      metrics({ cohorts: [cohort(), cohort({ weekStart: '2026-08-03', signups: 0 })] })
+    );
+    renderPage();
+    await waitFor(() => expect(screen.getByText('03 Aug')).not.toBeNull());
+
+    fireEvent.click(screen.getByLabelText('Hide empty weeks'));
+    expect(screen.queryByText('03 Aug')).toBeNull();
+    expect(screen.getByText('05 Oct')).not.toBeNull();
   });
 
   it('says so when sign-in days are not recorded yet', async () => {

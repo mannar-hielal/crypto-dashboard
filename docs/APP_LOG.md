@@ -10138,3 +10138,11 @@ in the privacy policy (account deletion after 30 days, activity, learning events
 refresh-token clean-up depend on it. Owner-approved. The first run after the release permanently deletes every
 account whose deletion was requested more than 30 days ago and e-mails them; accounts at 23 to 30 days get
 the warning.
+
+### 2026-12-25 — feat: filters and sorting on the admin metrics page
+
+Page only, no server or SDK change (owner approved the layout in chat). "Lessons and tours": All / Lessons / Tours,
+sort (lowest finish rate by default, most started, lowest rating, path order), a minimum-people setting (default 5:
+rows below it sort last, screens below it are left out of the list), a "Worst screens" top 5 by the share of viewers
+who closed there (today's screens only), and rows that open to show their steps. Also: one plain sentence under each
+top figure, "Hide empty weeks", and the note that wrongly said tour steps can't be seen.
