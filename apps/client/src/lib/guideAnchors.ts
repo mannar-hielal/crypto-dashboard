@@ -78,7 +78,8 @@ export const GUIDE_ANCHORS = [
   'blog.card',
   'blog.back',
   'blog.more',
-  'page.coming-soon',
+  'support.email',
+  'support.report-bug',
   // settings
   'settings.username.input',
   'settings.username.save',

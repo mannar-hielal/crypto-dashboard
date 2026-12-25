@@ -3,6 +3,7 @@ User-agent: *
 Allow: /
 Allow: /how-it-works
 Allow: /chart
+Allow: /support
 Allow: /login
 Allow: /register
 Allow: /forgot-password

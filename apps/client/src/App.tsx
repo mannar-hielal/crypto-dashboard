@@ -46,8 +46,8 @@ const BlogPostPage = lazy(() =>
   import('@/pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage }))
 );
 const AboutPage = lazy(() => import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage })));
-const ComingSoonPage = lazy(() =>
-  import('@/pages/ComingSoonPage').then((m) => ({ default: m.ComingSoonPage }))
+const SupportPage = lazy(() =>
+  import('@/pages/SupportPage').then((m) => ({ default: m.SupportPage }))
 );
 const HowItWorksPage = lazy(() =>
   import('@/pages/HowItWorksPage').then((m) => ({ default: m.HowItWorksPage }))
@@ -136,7 +136,7 @@ export default function App() {
             <Route path="/blog" element={<BlogIndexPage />} />
             <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/about" element={<AboutPage />} />
-            <Route path="/support" element={<ComingSoonPage page="support" />} />
+            <Route path="/support" element={<SupportPage />} />
 
             {/* Public routes */}
             <Route path="/login" element={<LoginPage />} />

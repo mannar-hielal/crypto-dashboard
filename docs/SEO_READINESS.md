@@ -2,11 +2,11 @@
 
 ## Tier 1 — Blocking (must do before public launch)
 
-- [x] **robots.txt + sitemap.xml** — Place in `apps/client/public/`. Sitemap lists 18 public addresses (the pages, the Blog and its articles; `/login` is left out, 2026-11-26). Excludes `/dashboard`, `/unverified`, verify routes.
+- [x] **robots.txt + sitemap.xml** — Place in `apps/client/public/`. Sitemap lists 19 public addresses (the pages, the Blog and its articles; `/login` is left out, 2026-11-26). Excludes `/dashboard`, `/unverified`, verify routes.
 - [x] **Install `react-helmet-async`** — Set unique `<title>` + `<meta name="description">` on every public page component.
 - [x] **OG + Twitter Card meta tags** — Default values in `index.html`, per-page overrides via react-helmet-async. `og-image.svg` (1200×630) placeholder created.
 - [x] **`<link rel="canonical">`** — One per page, written by `SeoHead` only: `index.html` answers every address, so it names none (2026-11-26).
-- [x] **Per-page meta titles** — Unique titles set on all 15 public pages (see `SeoHead.tsx` for full list).
+- [x] **Per-page meta titles** — Unique titles set on all 16 public pages (see `SeoHead.tsx` for full list).
 
 ## Tier 2 — Trust & conversion
 

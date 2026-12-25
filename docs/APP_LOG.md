@@ -10146,3 +10146,11 @@ sort (lowest finish rate by default, most started, lowest rating, path order), a
 rows below it sort last, screens below it are left out of the list), a "Worst screens" top 5 by the share of viewers
 who closed there (today's screens only), and rows that open to show their steps. Also: one plain sentence under each
 top figure, "Hide empty weeks", and the note that wrongly said tour steps can't be seen.
+
+### 2026-12-25 — feat: the Support page ✅
+
+Replaces the "coming soon" placeholder (owner approved the plan; the design was delegated). Quick fixes, thirteen
+questions in three groups (with FAQ structured data), e-mail contact at info@cryptopapertrade.com ("as soon as we
+can"), a never-ask-for-your-password line, the bug button for signed-in users, and legal links. Now indexable, in the
+sitemap and in every footer. No server change and no data collected, so the privacy policy is unchanged. A contact
+form stays a later option. `ComingSoonPage` is deleted.
