@@ -10154,3 +10154,16 @@ questions in three groups (with FAQ structured data), e-mail contact at info@cry
 can"), a never-ask-for-your-password line, the bug button for signed-in users, and legal links. Now indexable, in the
 sitemap and in every footer. No server change and no data collected, so the privacy policy is unchanged. A contact
 form stays a later option. `ComingSoonPage` is deleted.
+
+### feat: static head tags per route, real 404s, PNG share image (2026-12-25) ✅
+
+**Problem:** every address answered with the homepage's head tags, the share image was an SVG
+(social sites don't draw it) and unknown addresses answered 200.
+
+**Changes:** the build writes one HTML file per route (`src/lib/prerender.ts`; page texts in
+`src/lib/seo.ts`, which the pages' `SeoHead` uses too) and `404.html`. With a `404.html`, Cloudflare
+Pages drops its single-page fallback, so every route needs its file (`PAGE_SEO` or `NOINDEX_PATHS`;
+a test reads `App.tsx`); `/dashboard/*` is the one rewrite. The old `/* /index.html 200` line was
+ignored by Pages as a loop and is gone. No new dependency; CSP and `_headers` unchanged.
+
+**Rollback:** the web app alone is safe to roll back (no API change).
