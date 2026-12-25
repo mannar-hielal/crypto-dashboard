@@ -51,11 +51,8 @@ describe('SupportPage', () => {
     expect(button.getAttribute('aria-expanded')).toBe('true');
   });
 
-  it('should link the quick fixes and the e-mail address', () => {
+  it('should link the e-mail address', () => {
     renderPage();
-    expect(screen.getByRole('link', { name: /Reset your password/ }).getAttribute('href')).toBe(
-      '/forgot-password'
-    );
     expect(
       screen.getByRole('link', { name: 'info@cryptopapertrade.com' }).getAttribute('href')
     ).toBe('mailto:info@cryptopapertrade.com');

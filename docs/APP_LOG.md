@@ -10149,7 +10149,7 @@ top figure, "Hide empty weeks", and the note that wrongly said tour steps can't 
 
 ### 2026-12-25 — feat: the Support page ✅
 
-Replaces the "coming soon" placeholder (owner approved the plan; the design was delegated). Quick fixes, thirteen
+Replaces the "coming soon" placeholder (owner approved the plan; the design was delegated). Thirteen
 questions in three groups (with FAQ structured data), e-mail contact at info@cryptopapertrade.com ("as soon as we
 can"), a never-ask-for-your-password line, the bug button for signed-in users, and legal links. Now indexable, in the
 sitemap and in every footer. No server change and no data collected, so the privacy policy is unchanged. A contact

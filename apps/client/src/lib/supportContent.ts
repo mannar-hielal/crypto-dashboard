@@ -120,11 +120,3 @@ export const SUPPORT_GROUPS: readonly SupportGroup[] = [
     ],
   },
 ];
-
-/** The jobs a learner can do alone. Data and deletion live in Settings, which needs a sign-in */
-export const QUICK_FIXES = [
-  { to: '/forgot-password', title: 'Reset your password', text: 'We e-mail you a new link.' },
-  { to: '/login', title: 'Resend verification', text: 'Sign in, then press Resend.' },
-  { to: '/dashboard', title: 'Download your data', text: 'Avatar menu, then Settings.' },
-  { to: '/dashboard', title: 'Delete your account', text: 'Avatar menu, then Settings.' },
-] as const;

@@ -7,12 +7,7 @@ import { SectionHead } from '@/components/landing/SectionHead';
 import { ReportBugButton } from '@/components/report/ReportBugButton';
 import { Accordion } from '@/components/ui/Accordion';
 import { guide } from '@/lib/guideAnchors';
-import {
-  QUICK_FIXES,
-  SUPPORT_DESCRIPTION,
-  SUPPORT_EMAIL,
-  SUPPORT_GROUPS,
-} from '@/lib/supportContent';
+import { SUPPORT_DESCRIPTION, SUPPORT_EMAIL, SUPPORT_GROUPS } from '@/lib/supportContent';
 import { useAuthStore } from '@/store/authStore';
 import shared from '@/components/landing/landing.module.css';
 import styles from './SupportPage.module.css';
@@ -53,15 +48,6 @@ export function SupportPage() {
               .
             </p>
           </header>
-
-          <nav className={styles.quick} aria-label="Quick fixes">
-            {QUICK_FIXES.map((f) => (
-              <Link key={f.title} to={f.to} className={styles.card}>
-                <span className={styles.cardTitle}>{f.title}</span>
-                <span className={styles.cardText}>{f.text}</span>
-              </Link>
-            ))}
-          </nav>
 
           {SUPPORT_GROUPS.map((group) => (
             <section
