@@ -10111,3 +10111,76 @@ Owner-approved; spec and rules in [`PROFILE_AND_LEAGUES.md`](./PROFILE_AND_LEAGU
 - **Terms §16** promises an e-mail for material changes: whether this is one is the owner's call.
 - **Gates:** type-check, lint, `test:coverage`, `format:check`, `case-coverage --strict`, e2e
   (chromium and mobile-chrome).
+
+### 2026-12-24 — feat: lesson feedback, and its admin page `/admin/feedback`
+
+Owner-approved layout and rules.
+
+- **Problem:** a lesson's closing screen asked for a journal line. The owner wants feedback on the lesson
+  there instead, and one place to read, sort and filter it.
+- **What the learner sends** (signed in only): tags ("Too long", "Confusing", "Mistake"), text (at most
+  500 characters) or both, plus the stars given on the same screen. Lesson closing screens no longer write
+  journal notes. `POST /api/feedback/lesson`.
+- **Admin page** (`/admin/feedback`, UI only; the server answers 403 to anyone but the admin): filters for
+  lesson, status, tag, stars and a search over comment, username and e-mail; sorting by date (newest first
+  by default), lesson and stars; a status (new / done / dismissed) and a delete with an in-page
+  confirmation per row; pages. Filters, sort and page live in the URL. Linked from the admin's user menu
+  ("Feedback"). `noindex`; `robots.txt` now disallows `/admin/`.
+- **Data and privacy:** stored with the account, read by the site owner with the sender's username and
+  e-mail (legitimate interest), deleted after 180 days or with the account, included in Export My Data.
+  Privacy 2.0 (24 December 2026). §13 promises an e-mail for material changes: whether this is one is the
+  owner's call.
+
+### 2026-12-25 — fix: the daily purge job is switched on in production
+
+`fly.toml` sets `RUN_PURGE_JOB = "true"`. Without it `startPurgeJob` never started, so the retention periods
+in the privacy policy (account deletion after 30 days, activity, learning events, lesson feedback) and the
+refresh-token clean-up depend on it. Owner-approved. The first run after the release permanently deletes every
+account whose deletion was requested more than 30 days ago and e-mails them; accounts at 23 to 30 days get
+the warning.
+
+### 2026-12-25 — feat: filters and sorting on the admin metrics page
+
+Page only, no server or SDK change (owner approved the layout in chat). "Lessons and tours": All / Lessons / Tours,
+sort (lowest finish rate by default, most started, lowest rating, path order), a minimum-people setting (default 5:
+rows below it sort last, screens below it are left out of the list), a "Worst screens" top 5 by the share of viewers
+who closed there (today's screens only), and rows that open to show their steps. Also: one plain sentence under each
+top figure, "Hide empty weeks", and the note that wrongly said tour steps can't be seen.
+
+### 2026-12-25 — feat: the Support page ✅
+
+Replaces the "coming soon" placeholder (owner approved the plan; the design was delegated). Thirteen
+questions in three groups (with FAQ structured data), e-mail contact at info@cryptopapertrade.com ("as soon as we
+can"), a never-ask-for-your-password line, the bug button for signed-in users, and legal links. Now indexable, in the
+sitemap and in every footer. No server change and no data collected, so the privacy policy is unchanged. A contact
+form stays a later option. `ComingSoonPage` is deleted.
+
+### feat: static head tags per route, real 404s, PNG share image (2026-12-25) ✅
+
+**Problem:** every address answered with the homepage's head tags, the share image was an SVG
+(social sites don't draw it) and unknown addresses answered 200.
+
+**Changes:** the build writes one HTML file per route (`src/lib/prerender.ts`; page texts in
+`src/lib/seo.ts`, which the pages' `SeoHead` uses too) and `404.html`. With a `404.html`, Cloudflare
+Pages drops its single-page fallback, so every route needs its file (`PAGE_SEO` or `NOINDEX_PATHS`;
+a test reads `App.tsx`); `/dashboard/*` is the one rewrite. The old `/* /index.html 200` line was
+ignored by Pages as a loop and is gone. No new dependency; CSP and `_headers` unchanged.
+
+**Rollback:** the web app alone is safe to roll back (no API change).
+
+### 2026-12-25 — fix: phone walkthrough findings ✅
+
+From a walkthrough of all 100 lessons and the pages at iPhone size. No lesson text, screen order or progress change,
+no server change, no new dependency.
+
+- **Lessons:** "Try again" scrolls above the pinned footer; a board's Check stays stuck above it; chart marker labels
+  move a step apart and get room at the edges (`guide/markerLayout.ts`); four drawn pictures no longer overlap their
+  own words; wrapped sums start under their label; "Send feedback" comes into view once a tag is picked; a repeated
+  step label no longer duplicates a React key; finger-sized hit areas on the small controls.
+- **App and pages:** Settings opens in a portal (the welcome card sat on top of it); the collapsed account panel's
+  sign-in lock is solid; the account panel's title opens and closes it on phones; fees and the empty Assets line fit;
+  wide landing and How it works tables show that they scroll; legal tables fit a phone.
+- **Security page (v1.2):** it claimed `SameSite=Strict` cookies guarding against XSS. It now states what the server
+  sets: one `httpOnly` cookie, `Secure` + `SameSite=None` on the live site, with CSRF held off by the Bearer token.
+- **Left for an owner decision:** capping lesson pictures on short screens (their labels would shrink), the welcome
+  card's size over the chart, the trading screen's two-line footer, and visibly taller sign-in fields and checkbox.

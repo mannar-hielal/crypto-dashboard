@@ -4,6 +4,7 @@ import { logger } from './logger.js';
 import { EmailService } from './services/EmailService.js';
 import { purgeOldActivity } from './services/UserActivity.js';
 import { purgeOldLearningEvents } from './services/LearningEvents.js';
+import { purgeOldLessonFeedback } from './services/LessonFeedback.js';
 import { runRefreshTokenPurge } from './services/RefreshTokens.js';
 import { DIGEST_WINDOW_MS, startErrorDigest } from './lib/errorAlerts.js';
 import { startReminderJob } from './services/Reminders.js';
@@ -72,6 +73,12 @@ async function startPurgeJob(app: AppInstance) {
       if (purgedEvents > 0) app.log.info({ count: purgedEvents }, 'Purged old learning events');
     } catch (err) {
       app.log.error(err, 'Error purging activity days and learning events');
+    }
+    try {
+      const purged = await purgeOldLessonFeedback(app.prisma, now);
+      if (purged > 0) app.log.info({ count: purged }, 'Purged old lesson feedback');
+    } catch (err) {
+      app.log.error(err, 'Error purging lesson feedback');
     }
 
     // 4. Expired refresh tokens (rotated rows are kept until they expire, for the theft signal);

@@ -14,6 +14,8 @@
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
     "noEmit": true,
+    /* Types only: the files vite.config.ts loads import types through the app's alias */
+    "paths": { "@/*": ["./src/*"] },
 
     /* Linting */
     "strict": true,
@@ -23,5 +25,12 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["vite.config.ts", "src/lib/swCachePolicy.ts"]
+  "include": [
+    "vite.config.ts",
+    "src/lib/swCachePolicy.ts",
+    "src/lib/prerender.ts",
+    "src/lib/seo.ts",
+    "src/blog/posts.ts",
+    "src/components/widgets/widgetIds.ts"
+  ]
 }

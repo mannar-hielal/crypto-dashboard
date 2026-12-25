@@ -59,6 +59,7 @@ export const ModelName = {
   XpEvent: 'XpEvent',
   LeagueWeek: 'LeagueWeek',
   LeagueMember: 'LeagueMember',
+  LessonFeedback: 'LessonFeedback',
   RefreshToken: 'RefreshToken',
   PasswordResetToken: 'PasswordResetToken',
   VerificationToken: 'VerificationToken',
@@ -185,6 +186,21 @@ export const LeagueMemberScalarFieldEnum = {
 } as const
 
 export type LeagueMemberScalarFieldEnum = (typeof LeagueMemberScalarFieldEnum)[keyof typeof LeagueMemberScalarFieldEnum]
+
+
+export const LessonFeedbackScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  lessonId: 'lessonId',
+  lessonNumber: 'lessonNumber',
+  text: 'text',
+  tags: 'tags',
+  rating: 'rating',
+  status: 'status',
+  createdAt: 'createdAt'
+} as const
+
+export type LessonFeedbackScalarFieldEnum = (typeof LessonFeedbackScalarFieldEnum)[keyof typeof LessonFeedbackScalarFieldEnum]
 
 
 export const RefreshTokenScalarFieldEnum = {

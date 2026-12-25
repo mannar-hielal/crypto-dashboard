@@ -1,4 +1,5 @@
 # A removed page keeps its address alive: a 301 to where it went (a soft 404 loses the ranking).
-# These go above the SPA fallback, which would otherwise answer every path with 200.
 /features  /how-it-works  301
-/*  /index.html  200
+# Every route has its own .html file (the build writes them), and anything else gets 404.html with
+# status 404. Only the market addresses have no file of their own.
+/dashboard/*  /dashboard  200

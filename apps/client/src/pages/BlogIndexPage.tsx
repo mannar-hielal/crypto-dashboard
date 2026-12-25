@@ -5,6 +5,7 @@
 import { Link } from 'react-router';
 import { AuthLayout } from '@/components/AuthLayout';
 import { SeoHead } from '@/components/SeoHead';
+import { PAGE_SEO } from '@/lib/seo';
 import { TopBar } from '@/components/dashboard/TopBar';
 import { guide } from '@/lib/guideAnchors';
 import { ARTICLES } from '@/blog/posts';
@@ -13,11 +14,7 @@ import styles from './BlogPage.module.css';
 export function BlogIndexPage() {
   return (
     <>
-      <SeoHead
-        title="Blog — How Crypto and Trading Work, in Plain Words"
-        description="Plain-English articles on how Bitcoin works, how an exchange sets the price, why prices swing and how to spot a scam. Free to read, no signup."
-        path="/blog"
-      />
+      <SeoHead {...PAGE_SEO.blog} />
       <TopBar marketing />
       <AuthLayout>
         <div className={styles.wrap}>

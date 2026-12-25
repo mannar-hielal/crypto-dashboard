@@ -18,6 +18,19 @@ describe('SettingsModal delete account button', () => {
     useAuthStore.getState().clearAuth();
   });
 
+  it('should open outside whatever renders it, so no stacking context can hold it under', () => {
+    useAuthStore
+      .getState()
+      .setAuth('token', { id: 'u1', email: 'a@b.co', username: 'trader' } as never);
+    const { container } = render(
+      React.createElement(SettingsModal, { open: true, onClose: () => {} })
+    );
+    expect(container.querySelector('button')).toBeNull();
+    expect(document.body.contains(screen.getByRole('button', { name: 'Close settings' }))).toBe(
+      true
+    );
+  });
+
   it('should show its label in a light colour, not the red of its own fill (owner 2026-11-22)', () => {
     useAuthStore
       .getState()

@@ -2846,3 +2846,33 @@ describe('LessonArt', () => {
     expect(container.querySelectorAll('circle[r="11"]').length).toBe(7);
   });
 });
+
+describe('LessonArt figures on a narrow screen', () => {
+  const texts = (id: LessonArtId) => [
+    ...render(<LessonArt id={id} />).container.querySelectorAll('text'),
+  ];
+  const y = (t: Element) => Number(t.getAttribute('y'));
+
+  it.each(['countBarsWedges', 'countBarsTriangles'] as const)(
+    'should set %s’s two percentages side by side, on one line',
+    (id) => {
+      const percents = texts(id).filter((t) => /^\d+%$/.test(t.textContent ?? ''));
+      for (let i = 0; i < percents.length; i += 2) {
+        expect(y(percents[i])).toBe(y(percents[i + 1]));
+        expect(percents[i].getAttribute('x')).not.toBe(percents[i + 1].getAttribute('x'));
+      }
+    }
+  );
+
+  it('should keep the three-in-four caption under the loss bar and its word', () => {
+    const all = texts('threeInFour');
+    const at = (words: string) => y(all.find((t) => t.textContent === words)!);
+    expect(at('wins most, balance lower')).toBeGreaterThanOrEqual(at('loss') + 14);
+  });
+
+  it('should keep the by-year figures clear of the years', () => {
+    const all = texts('yearBars');
+    const figure = y(all.find((t) => t.textContent === '−0.43')!);
+    expect(y(all.find((t) => t.textContent === '2022')!) - figure).toBeGreaterThanOrEqual(12);
+  });
+});

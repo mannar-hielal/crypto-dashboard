@@ -63,6 +63,7 @@ model User {
   learningTime        LearningTime[] // seconds learned per UTC day
   xpEvents            XpEvent[] // XP paid, once per key
   leagueMembers       LeagueMember[] // one row per week in the ladder
+  lessonFeedback      LessonFeedback[] // what the learner said about lessons
 
   @@index([email])
   @@index([username])
@@ -155,6 +156,26 @@ model LeagueMember {
 
   @@id([userId, weekStart])
   @@index([weekStart, league, groupNo])
+}
+
+// Feedback a learner sent on a lesson: tags, free text and the stars (privacy policy). Rows older
+// than 180 days are purged by the daily job; the rest go with the user (onDelete: Cascade).
+model LessonFeedback {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonId     String   @db.VarChar(40)
+  lessonNumber Int // the number the learner saw when sending
+  text         String   @db.VarChar(500)
+  tags         String[]
+  rating       Int?     @db.SmallInt
+  status       String   @default("new") @db.VarChar(20) // "new" | "done" | "dismissed"
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt]) // the admin list and the purge
+  @@index([status, createdAt])
+  @@index([lessonNumber, createdAt])
+  @@index([userId])
 }
 
 // 🔐 One row per active session. Deleted on logout. Rotated on refresh.

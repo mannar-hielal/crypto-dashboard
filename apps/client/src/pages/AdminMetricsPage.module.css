@@ -198,3 +198,100 @@
   font-size: 18px; /* fontSize.base */
   font-weight: 700;
 }
+
+.cardHint {
+  margin: 8px 0 0;
+  color: var(--color-brand-muted);
+  font-size: 13px; /* fontSize.xs11 */
+  line-height: 1.375; /* lineHeight.snug */
+}
+
+.pillActive,
+.pillActive:hover:not(:disabled) {
+  background: var(--color-brand-purple-dark);
+  color: var(--color-brand-white);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.filters .control {
+  margin: 0;
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--color-brand-muted);
+  font-size: 14px; /* fontSize.xs */
+}
+
+.select {
+  border: 0;
+  border-radius: 9999px;
+  padding: 6px 12px;
+  background: var(--color-bg-surface);
+  color: var(--color-brand-white);
+  font-size: 14px; /* fontSize.xs */
+}
+
+.worst {
+  margin-bottom: 12px;
+  border: 1px solid rgba(105, 91, 236, 0.2); /* color.purpleDark at 20 % */
+  border-radius: 12px;
+  padding: 16px;
+  background: var(--color-bg-panel);
+}
+
+.worstList {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-brand-white);
+  font-size: 14px; /* fontSize.xs */
+}
+
+.worstItem {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 6px 0;
+}
+
+.worstCount {
+  color: var(--color-brand-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rowToggle {
+  display: inline-flex;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rowTitle {
+  padding-left: 20px;
+}
+
+.chevron {
+  width: 12px;
+  color: var(--color-brand-muted);
+}
+
+.table td.stepCell {
+  padding-left: 36px;
+}

@@ -1,3 +1,5 @@
+import { ARTICLES } from './src/blog/posts';
+import { prerenderedFiles } from './src/lib/prerender';
 import { isCacheableAsset } from './src/lib/swCachePolicy';
 import path from 'path';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
@@ -26,11 +28,33 @@ function cspConnectSrcPlugin(mode: string): Plugin {
   };
 }
 
+/**
+ * Writes one HTML file per route from the built index.html, each with its own head tags
+ * (src/lib/prerender.ts). In `generateBundle`, so the service worker's precache sees the result.
+ */
+function prerenderHeadPlugin(mode: string): Plugin {
+  const isLive = loadEnv(mode, process.cwd(), '').VITE_IS_LIVE === 'true';
+  return {
+    name: 'prerender-head',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle(_options, bundle) {
+      const index = bundle['index.html'];
+      if (index?.type !== 'asset') this.error('prerender: no index.html in the bundle');
+      for (const [fileName, source] of prerenderedFiles(String(index.source), ARTICLES, isLive)) {
+        if (fileName === 'index.html') index.source = source;
+        else this.emitFile({ type: 'asset', fileName, source });
+      }
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     tailwindcss(),
     cspConnectSrcPlugin(mode),
+    prerenderHeadPlugin(mode),
     VitePWA({
       // generateSW: vite-plugin-pwa generates the service worker automatically using Workbox.
       // registerType 'autoUpdate': new SW activates on next page load without prompting.
@@ -114,7 +138,10 @@ export default defineConfig(({ mode }) => ({
       workbox: {
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024, // 4 MiB (home-bg.svg is ~2.2 MiB)
         // Cache the app shell (HTML, JS, CSS, fonts, images) — stale-while-revalidate
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        // index.html only: the per-route copies differ in their head tags, which the app replaces
+        globPatterns: ['**/*.{js,css,ico,png,svg,woff2}', 'index.html'],
+        // For link previews, never drawn by the app
+        globIgnores: ['og-image.png'],
         // Never cache API calls — always go to network for live data
         navigateFallback: '/index.html',
         runtimeCaching: [

@@ -5696,9 +5696,8 @@ describe('lessons', () => {
     expect(l.momentAfter).toBe(14);
     expect(l.cards[l.momentAfter!].title).toBe('Order: a top-down read');
     expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
-    // No practice offer: the tour it wants is pending, so the close's note stands in
+    // No practice offer: the tour it wants is pending
     expect(l.cards.some((c) => c.practice)).toBe(false);
-    expect(l.notePrompt).toMatch(/1d chart.*1h chart/);
     // Every count says plainly what it is
     expect(card('We counted: jumps').text).toMatch(
       /184 days.*about 44 times in 100\. After any day, about 48\. Jumps of 5% or 10% did no better.*no better a day to buy.*can be luck.*not a rule/
@@ -5798,9 +5797,8 @@ describe('lessons', () => {
     );
     expect(card('Order: set the stop').quiz!.steps).toHaveLength(5);
     expect(l.cards.filter((c) => c.presenter?.mood === 'worried')).toHaveLength(0);
-    // No practice offer: a tour that places a stop is pending, so the close's note stands in
+    // No practice offer: a tour that places a stop is pending
     expect(l.cards.some((c) => c.practice)).toBe(false);
-    expect(l.notePrompt).toMatch(/1d chart.*14 daily ranges/);
     // Callbacks name the lessons that own them, and say what is not in the app
     expect(card('Where the room comes from').text).toMatch(/has no ATR/);
     expect(built('lesson-atr')).toMatch(/ATR is not in the app/);
@@ -5884,7 +5882,7 @@ describe('lessons', () => {
     expect(built('lesson-stop-orders')).toMatch(/It limits a loss\. It does not remove one/);
     expect(built('lesson-order-plan')).toMatch(/To sell them by hand, first cancel both orders/);
     expect(built('lesson-order-plan')).toMatch(/one cancels the other/);
-    expect(built('lesson-breakouts')).toMatch(/close back under the top within three days/);
+    expect(built('lesson-breakouts')).toMatch(/closes back under the top[^.]*within three days/);
     expect(built('lesson-entry-styles')).toMatch(/one event you wait for before you buy/);
     expect(built('lesson-early-or-proof')).toMatch(/167 pushes above a 20-day high/);
     expect(built('lesson-momentum-rsi')).toMatch(/RSI is not in the Indicators menu/);
@@ -8991,7 +8989,6 @@ describe('lessons', () => {
     expect(ART_LABELS.leaderboard).toMatch(/1,000 small dots.*16 of them lit.*984/);
     expect(ART_LABELS.sunkTag).toMatch(/paid 10\.00.*now 7\.00.*down 30%/);
     expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 93, “Staying steady”/);
-    expect(l.notePrompt).toMatch(/what would prove my idea wrong\?/);
     // Right answers: second (the page of winners), the match, third (Your call); never the longest option
     expect(card('A page of winners').quiz!.correct).toBe(1);
     expect(l.moment!.correct).toBe(2);
@@ -9174,12 +9171,9 @@ describe('lessons', () => {
     for (const c of l.cards.filter((c) => c.text && !c.quiz)) {
       expect(cardWords(c), c.title).toBeLessThanOrEqual(80);
     }
-    // The close: Lesson 92 points here, this lesson points to the checkpoint, the journal line is an if-then line
+    // The close: Lesson 92 points here, this lesson points to the checkpoint
     expect(l.recap?.highlight?.text).toMatch(
       /Next up: the chapter checkpoint, “Checkpoint: your feelings and your trades”/
-    );
-    expect(l.notePrompt).toMatch(
-      /if-then line.*a number or a price you can see, and one thing you will do/
     );
     expect(l.canDo).toHaveLength(3);
     expect(l.stepBase).toBe(60);
@@ -9600,11 +9594,8 @@ describe('lessons', () => {
     for (const c of l.cards.filter((c) => c.text && !c.quiz)) {
       expect(cardWords(c), c.title).toBeLessThanOrEqual(80);
     }
-    // The close: the lesson that follows is not built yet, so it is named in words, not by id; the journal task counts from the right tabs
+    // The close: the lesson that follows is not built yet, so it is named in words, not by id
     expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 96, “Money rules, written first”/);
-    expect(l.notePrompt).toMatch(
-      /how many closed trades you have, and how many you will wait for before you decide\. For Perpetual, Closed P&L lists your closed trades; for Spot, see Order History\./
-    );
     expect(l.next).toBeUndefined();
     expect(l.canDo).toHaveLength(3);
     expect(l.recap?.title).toBe('A fair check of your practice log');
@@ -9748,7 +9739,6 @@ describe('lessons', () => {
     for (const c of l.cards.filter((c) => c.text && !c.quiz)) {
       expect(cardWords(c), c.title).toBeLessThanOrEqual(80);
     }
-    expect(l.notePrompt).toMatch(/Journal tab.*rules, each with its reason.*money-out share/);
     expect(l.next).toBeUndefined();
     expect(l.canDo).toHaveLength(3);
     expect(l.recap?.title).toBe('Money rules, written first');
@@ -9893,7 +9883,6 @@ describe('lessons', () => {
     for (const c of l.cards.filter((c) => c.text && !c.quiz)) {
       expect(cardWords(c), c.title).toBeLessThanOrEqual(80);
     }
-    expect(l.notePrompt).toMatch(/Journal tab.*three checks before any real order/);
     expect(l.next).toBeUndefined();
     expect(l.canDo).toHaveLength(3);
     expect(l.recap?.title).toBe('Check the place before the trade');
@@ -10034,7 +10023,6 @@ describe('lessons', () => {
     for (const point of l.recap!.points) {
       expect(point.text.split(/\s+/).length, point.text).toBeLessThanOrEqual(16);
     }
-    expect(l.notePrompt).toMatch(/Which of the eight lines could I not fill yet/);
     expect(l.canDo).toHaveLength(5);
     expect(l.recap?.title).toBe('One page, eight lines');
     expect(l.recap?.highlight?.text).toMatch(/Next up: Lesson 99, “Rules for a bad day”\.$/);
@@ -10360,9 +10348,6 @@ describe('lessons', () => {
       expect(point.text.split(/\s+/).length, point.text).toBeLessThanOrEqual(16);
     }
     expect(l.canDo).toHaveLength(4);
-    expect(l.notePrompt).toBe(
-      'Write your number of trades and today’s date at the top of your page, or on Zoe’s page if you have none.'
-    );
     expect(l.recap?.title).toBe('Your first run of trades');
     expect(l.recap?.highlight?.text).toMatch(
       /Next up: the final challenge, “Final challenge: your plan”\.$/

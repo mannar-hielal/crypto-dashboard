@@ -3870,3 +3870,22 @@ once on the first visit after a Monday. Per release touching `Reminders.ts` or `
 2. Tap an answer: the card "The first cost of a trade" shows, with "You guessed: …" above its picture. Back and Continue again show the card, not the guess.
 3. On a phone, open a long sum card (Lesson 14, "Walking the book") and a long quiz: Continue and Back stay at the bottom while the content scrolls.
 4. Lesson 34, "Draw the line": the chart marks 16 Apr and 29 Apr.
+
+## Admin: lesson feedback (no Part B rows yet)
+
+**UI reproduction** — the admin account (`ADMIN_EMAIL` / `VITE_ADMIN_EMAIL`) and a second verified account
+that has sent feedback from two lessons' closing screens, on `http://localhost:5173`. Since 2026-12-24.
+
+1. Signed in as the second account, [nav.user-menu] → Expect no **Feedback** item. Open `/admin/feedback` →
+   Expect the dashboard.
+2. Signed in as the admin, [nav.user-menu] → **Feedback** → Expect "Lesson feedback", both entries, newest
+   first, each with date, lesson, stars, tags, comment, username and e-mail, status "New".
+3. Set one entry to **Done**, then pick Status "Done" → Expect only that entry and `?status=done` in the
+   address. Reload → the same view. Pick "All statuses".
+4. Filter by Lesson, Tag and Stars, and type part of a comment or an e-mail into Search → Expect the table
+   to narrow each time; with no match, "No feedback matches these filters."
+5. Click **Date**, **Lesson** and **★** → Expect the rows to reorder, a second click to reverse them.
+6. A comment with `<b>x</b>` and a long unbroken word → Expect the text as typed, wrapped in its cell.
+7. **Delete** → **Cancel** keeps the row; **Delete** → **Confirm delete** removes it, also after a reload.
+8. With more than one page of entries → Expect `‹ 1 2 3 ›` under the table and `page=2` in the address.
+9. Phone (390 px): the table scrolls sideways inside its box; the page does not.

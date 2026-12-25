@@ -9163,6 +9163,52 @@ function CountBarsPause() {
 }
 
 /** Our count of wedges: four measures, each of ours (amber) beside the random-day figure (grey) */
+/**
+ * Our count's bar (amber) over a random day's (grey), with both figures side by side past the longer
+ * one: a figure at each bar's end printed over the other on a narrow screen
+ */
+function PairedBars({
+  x,
+  y,
+  ours,
+  random,
+  scale,
+}: {
+  x: number;
+  y: number;
+  ours: number;
+  random: number;
+  scale: number;
+}) {
+  const end = x + Math.max(ours, random) * scale + 6;
+  return (
+    <>
+      <rect
+        x={x}
+        y={y + 4}
+        width={ours * scale}
+        height="6"
+        rx="2"
+        className={`${styles.body} ${styles.amber}`}
+      />
+      <rect
+        x={x}
+        y={y + 11}
+        width={random * scale}
+        height="6"
+        rx="2"
+        className={`${styles.body} ${styles.muted}`}
+      />
+      <Say x={end} y={y + 14} tone="amber" anchor="start">
+        {`${Math.round(ours)}%`}
+      </Say>
+      <Say x={end + 30} y={y + 14} tone="muted" anchor="start">
+        {`${random}%`}
+      </Say>
+    </>
+  );
+}
+
 function CountBarsWedges() {
   const rows: [string, number, number][] = [
     ['Rising wedge broke down: 17 of 22', 77.3, 65],
@@ -9182,28 +9228,7 @@ function CountBarsWedges() {
             <Say x={left} y={y} tone="white" anchor="start">
               {name}
             </Say>
-            <rect
-              x={left}
-              y={y + 4}
-              width={ours * scale}
-              height="6"
-              rx="2"
-              className={`${styles.body} ${styles.amber}`}
-            />
-            <Say x={left + ours * scale + 5} y={y + 11} tone="white" anchor="start">
-              {`${Math.round(ours)}%`}
-            </Say>
-            <rect
-              x={left}
-              y={y + 12}
-              width={random * scale}
-              height="6"
-              rx="2"
-              className={`${styles.body} ${styles.muted}`}
-            />
-            <Say x={left + random * scale + 5} y={y + 19} tone="muted" anchor="start">
-              {`${random}%`}
-            </Say>
+            <PairedBars x={left} y={y} ours={ours} random={random} scale={scale} />
           </g>
         );
       })}
@@ -9359,28 +9384,7 @@ function CountBarsTriangles() {
             <Say x={left} y={y} tone="white" anchor="start">
               {name}
             </Say>
-            <rect
-              x={left}
-              y={y + 4}
-              width={ours * scale}
-              height="6"
-              rx="2"
-              className={`${styles.body} ${styles.amber}`}
-            />
-            <Say x={left + ours * scale + 5} y={y + 11} tone="white" anchor="start">
-              {`${Math.round(ours)}%`}
-            </Say>
-            <rect
-              x={left}
-              y={y + 12}
-              width={random * scale}
-              height="6"
-              rx="2"
-              className={`${styles.body} ${styles.muted}`}
-            />
-            <Say x={left + random * scale + 5} y={y + 19} tone="muted" anchor="start">
-              {`${random}%`}
-            </Say>
+            <PairedBars x={left} y={y} ours={ours} random={random} scale={scale} />
           </g>
         );
       })}
@@ -16706,11 +16710,11 @@ function ThreeInFour() {
             x={x}
             y={word === 'loss' ? 86 : 72}
             width="22"
-            height={word === 'loss' ? 48 : 14}
+            height={word === 'loss' ? 28 : 14}
             rx="2"
             className={`${styles.body} ${word === 'loss' ? styles.down : styles.up}`}
           />
-          <Say x={x + 11} y={word === 'loss' ? 148 : 101} tone={word === 'loss' ? 'down' : 'up'}>
+          <Say x={x + 11} y={word === 'loss' ? 127 : 101} tone={word === 'loss' ? 'down' : 'up'}>
             {word}
           </Say>
         </g>
@@ -16737,7 +16741,7 @@ function ThreeInFour() {
       <Say x={288} y={101} tone="muted">
         now
       </Say>
-      <Say x={206} y={130} tone="amber">
+      <Say x={206} y={146} tone="amber">
         wins most, balance lower
       </Say>
     </>
@@ -17993,7 +17997,8 @@ function YearBars() {
     ['2026', -0.03, 29],
   ];
   const zero = 70;
-  const unit = 90;
+  // The deepest year's figure stays clear of the years under the bars
+  const unit = 75;
   return (
     <>
       <rect x="96" y="6" width="220" height="150" rx="10" className={styles.panel} />

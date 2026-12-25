@@ -12,7 +12,7 @@ import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import { guide } from '@/lib/guideAnchors';
-import { startLesson, startTour } from '@/guide/afterNote';
+import { startLesson, startTour } from '@/guide/afterFeedback';
 import { missingPrerequisite, opensAnotherChapter } from './path';
 import { getTour, isTourId, runsHere } from '@/guide/tours';
 import { QuestionView } from '@/guide/LessonSheet';
@@ -134,7 +134,7 @@ export function CheckpointSheet() {
 
   const review = (t: TaughtIn) => {
     closeCheckpoint();
-    // As the map's and the articles' links (`afterNote.ts`): one lesson or tour on screen
+    // As the map's and the articles' links (`afterFeedback.ts`): one lesson or tour on screen
     // (t is already reviewTarget's: a locked tour's prerequisite comes first)
     if (t.kind === 'lesson') startLesson(t.id);
     else startTour(t.id, navigate);

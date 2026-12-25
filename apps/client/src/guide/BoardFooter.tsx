@@ -40,15 +40,19 @@ export function BoardFooter({
   return (
     <>
       {!answered && (
-        <button
-          type="button"
-          className={styles.check}
-          disabled={!ready}
-          onClick={onCheck}
-          {...guide('lesson.check')}
-        >
-          Check
-        </button>
+        // Pinned above the sheet's footer: on a tall board Check would sit below the fold, with
+        // nothing to say there is more to do
+        <div className={styles.checkBar}>
+          <button
+            type="button"
+            className={styles.check}
+            disabled={!ready}
+            onClick={onCheck}
+            {...guide('lesson.check')}
+          >
+            Check
+          </button>
+        </div>
       )}
       {revisit && <p className={styles.explain}>{revisitLabel}</p>}
       {right !== undefined && (

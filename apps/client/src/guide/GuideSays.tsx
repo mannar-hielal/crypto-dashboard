@@ -40,7 +40,8 @@ export function MathBreakdownView({ math }: { math: MathBreakdown }) {
       <GuideSays who={math.who}>{MATH_INTRO}</GuideSays>
       <ol className={styles.steps}>
         {math.steps.map((step, i) => (
-          <li key={step.label} className={styles.step}>
+          // Two steps of one sum can share a label ("Add them"): the position tells them apart
+          <li key={`${i}:${step.label}`} className={styles.step}>
             <span className={styles.number} aria-hidden="true">
               {i + 1}.
             </span>

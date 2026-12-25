@@ -11,6 +11,7 @@ const LINKS = [
   { to: '/chart', label: 'Live chart' },
   { to: '/blog', label: 'Blog' },
   { to: TIP.footerTo, label: TIP.footerLabel },
+  { to: '/support', label: 'Support' },
   { to: '/terms', label: 'Terms of Service' },
   { to: '/privacy', label: 'Privacy Policy' },
   { to: '/security', label: 'Security' },

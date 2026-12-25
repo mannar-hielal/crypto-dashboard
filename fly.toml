@@ -12,6 +12,9 @@ NODE_ENV = "production"
 PORT     = "3001"
 CLIENT_URL = "https://cryptopapertrade.com"
 CORS_ORIGIN = "https://cryptopapertrade.com"
+# The daily purge (deletion requests past 30 days, retention periods, expired refresh tokens). One
+# instance only: with more machines, set it on one.
+RUN_PURGE_JOB = "true"
 # All secrets (DATABASE_URL, REDIS_URL, JWT_SECRET, etc.) are set via:
 #   fly secrets set KEY=value
 # Never put secrets in this file.

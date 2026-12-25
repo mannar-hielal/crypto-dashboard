@@ -240,8 +240,37 @@
   font-size: 14px; /* fontSize.xs */
 }
 
-.noteLabel {
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* A tap-to-toggle chip: what was wrong with the lesson (owner 2026-12-24) */
+.tag {
+  min-height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.1); /* border.input */
+  border-radius: 25px; /* radius.button */
+  padding: 6px 14px;
+  background: var(--color-bg-footer); /* bg.modal */
   color: var(--color-brand-muted);
+  font: inherit;
+  font-size: 14px; /* fontSize.xs */
+  cursor: pointer;
+}
+
+.tag[aria-pressed='true'] {
+  border-color: var(--color-brand-purple); /* color.purple */
+  color: var(--color-brand-white);
+}
+
+.tag:disabled {
+  cursor: default;
+}
+
+.tag:focus-visible {
+  outline: 2px solid var(--color-brand-purple-dark); /* focusRing */
+  outline-offset: 3px;
 }
 
 .note {
@@ -435,6 +464,40 @@
   to {
     transform: translateX(120%);
   }
+}
+
+/* Finger-sized hit areas round the small controls, the look unchanged */
+.close,
+.star,
+.link,
+.tag {
+  position: relative;
+}
+
+.close::after,
+.star::after,
+.link::after,
+.tag::after {
+  content: '';
+  position: absolute;
+}
+
+.close::after {
+  inset: -11px;
+}
+
+/* Stars sit 4px apart: mostly taller, barely wider, so one never takes its neighbour's tap */
+.star::after {
+  inset: -7px -2px;
+}
+
+/* 21px of text: up into the gap under the button above, down into the footer's padding */
+.link::after {
+  inset: -8px -12px -15px;
+}
+
+.tag::after {
+  inset: -4px 0;
 }
 
 .sheet button:focus-visible,

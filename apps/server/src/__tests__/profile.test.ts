@@ -32,6 +32,7 @@ vi.mock('../plugins/prisma.js', () => {
       xpEvent: model(),
       leagueWeek: model(),
       leagueMember: model(),
+      lessonFeedback: model(),
       $transaction: vi.fn(),
     };
     client.$transaction.mockImplementation(async (fn: (tx: unknown) => Promise<unknown>) =>

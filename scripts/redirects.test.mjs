@@ -1,7 +1,7 @@
 /**
- * The web app's redirects (`node --test scripts/`, pnpm test:scripts): Cloudflare Pages reads
- * apps/client/public/_redirects top to bottom, so a removed page's 301 must come above the SPA
- * fallback. /features became /how-it-works (2026-11-22).
+ * The web app's redirects (`node --test scripts/`, pnpm test:scripts): a removed page keeps its
+ * 301, and there is no catch-all, so an unknown address reaches 404.html. /features became
+ * /how-it-works (2026-11-22).
  */
 
 import { test } from 'node:test';
@@ -18,14 +18,14 @@ const RULES = readFileSync(FILE, 'utf8')
   .filter((l) => l && !l.startsWith('#'))
   .map((l) => l.split(/\s+/));
 
-test('should 301 the removed /features page to /how-it-works, above the SPA fallback', () => {
-  const moved = RULES.findIndex((r) => r[0] === '/features');
-  const fallback = RULES.findIndex((r) => r[0] === '/*');
-  assert.ok(moved >= 0, '/features has a rule');
-  assert.deepEqual(RULES[moved], ['/features', '/how-it-works', '301']);
-  assert.ok(fallback > moved, 'the fallback comes after the 301');
+test('should 301 the removed /features page to /how-it-works', () => {
+  assert.deepEqual(
+    RULES.find((r) => r[0] === '/features'),
+    ['/features', '/how-it-works', '301']
+  );
 });
 
-test('should keep the SPA fallback as the last rule', () => {
-  assert.deepEqual(RULES.at(-1), ['/*', '/index.html', '200']);
+test('should rewrite the market addresses to the app, and have no catch-all', () => {
+  assert.deepEqual(RULES.at(-1), ['/dashboard/*', '/dashboard', '200']);
+  assert.ok(!RULES.some((r) => r[0] === '/*'), 'a catch-all would turn every 404 into a 200');
 });

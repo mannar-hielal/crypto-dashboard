@@ -21,7 +21,6 @@ vi.mock('@/components/AuthLayout', () => ({
 import { ARTICLES } from '@/blog/posts';
 import { BlogIndexPage } from '@/pages/BlogIndexPage';
 import { BlogPostPage } from '@/pages/BlogPostPage';
-import { ComingSoonPage } from '@/pages/ComingSoonPage';
 
 afterEach(cleanup);
 
@@ -31,7 +30,6 @@ const renderAt = (path: string) =>
       <Routes>
         <Route path="/blog" element={<BlogIndexPage />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
-        <Route path="/support" element={<ComingSoonPage page="support" />} />
       </Routes>
     </MemoryRouter>
   );
@@ -86,19 +84,6 @@ describe('the Blog (owner 2026-11-18)', () => {
           `${article.id}: ${href}`
         ).toBe(true);
       }
-      cleanup();
-    }
-  });
-});
-
-describe('Support (placeholder)', () => {
-  it('should say coming soon, link home, and stay out of search (noindex)', () => {
-    for (const [path, title] of [['/support', 'Support']] as const) {
-      renderAt(path);
-      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(title);
-      expect(screen.getByText('Coming soon.')).toBeTruthy();
-      expect(screen.getByText('Back to home').getAttribute('href')).toBe('/');
-      expect(screen.getByTestId('seo').getAttribute('data-noindex')).toBe('yes');
       cleanup();
     }
   });

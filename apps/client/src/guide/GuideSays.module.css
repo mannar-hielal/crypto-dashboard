@@ -84,6 +84,14 @@
   overflow-wrap: anywhere; /* a seven-term sum wraps inside the card instead of running off a phone */
 }
 
+/* Phones: a sum that wraps starts under its label, not off at the right like a line of its own */
+@media (max-width: 639px) {
+  .sum {
+    margin-left: 0;
+    padding-left: calc(1.2em + 12px);
+  }
+}
+
 /* The answer, set apart as the recap's highlight is */
 .answer {
   margin: 0;

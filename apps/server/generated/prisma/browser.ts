@@ -58,6 +58,11 @@ export type LeagueWeek = Prisma.LeagueWeekModel
  */
 export type LeagueMember = Prisma.LeagueMemberModel
 /**
+ * Model LessonFeedback
+ * 
+ */
+export type LessonFeedback = Prisma.LessonFeedbackModel
+/**
  * Model RefreshToken
  * 
  */

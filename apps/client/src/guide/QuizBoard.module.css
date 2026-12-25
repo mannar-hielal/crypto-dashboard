@@ -115,6 +115,16 @@
   cursor: pointer;
 }
 
+/* Check's strip, stuck above the sheet's footer (its "← Back" line) until the board is checked */
+.checkBar {
+  position: sticky;
+  z-index: 5; /* above a draw card's chart overlay and the footer's fade */
+  bottom: 32px;
+  align-self: stretch;
+  padding: 8px 0;
+  background: var(--color-bg-panel); /* bg.panel */
+}
+
 .check:disabled {
   opacity: 0.45;
   cursor: default;

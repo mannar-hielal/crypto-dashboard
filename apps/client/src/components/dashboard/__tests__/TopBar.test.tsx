@@ -270,3 +270,21 @@ describe('TopBar account menu', () => {
     expect(screen.getByText(`${label.toLowerCase()} page`)).toBeTruthy();
   });
 });
+
+describe('TopBar’s admin items', () => {
+  const openMenuAs = (email: string) => {
+    useAuthStore.getState().setAuth('tok', { id: 'u1', email, username: 'ada' });
+    renderAt('/chart', false);
+    fireEvent.click(document.querySelector(guideSelector('nav.user-menu'))!);
+  };
+
+  it('should offer the admin the lesson feedback page', () => {
+    openMenuAs('admin@example.com');
+    expect(screen.getByRole('button', { name: 'Feedback' })).toBeTruthy();
+  });
+
+  it('should not offer it to anyone else', () => {
+    openMenuAs('ada@example.com');
+    expect(screen.queryByRole('button', { name: 'Feedback' })).toBeNull();
+  });
+});

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { SeoHead } from '@/components/SeoHead';
+import { PAGE_SEO } from '@/lib/seo';
 import { AuthLayout } from '@/components/AuthLayout';
 import { CtaSection } from '@/components/CtaSection';
 import { TopBar } from '@/components/dashboard/TopBar';
@@ -84,9 +85,7 @@ export function HowItWorksPage() {
   return (
     <>
       <SeoHead
-        title="How It Works: Learn Crypto Trading by Doing"
-        description="How cryptopapertrade.com works: short crypto lessons, a live chart with real prices and a $10,000 practice account, and what happens behind the screen. Free, paper money only."
-        path="/how-it-works"
+        {...PAGE_SEO.howItWorks}
         // Before launch the page stays out of the index and publishes no FAQ data; it still describes
         // the product, under a "launching soon" line, so its sign-up and chart words read as what is coming
         {...(isLive ? { jsonLd: FAQ_JSON_LD } : { noIndex: true })}

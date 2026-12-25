@@ -119,7 +119,7 @@ function screenName(lesson: Lesson, sc: LessonScreen): string {
     case 'summary':
       return 'Summary';
     case 'close':
-      return 'Journal line and rating';
+      return 'Rating and feedback';
   }
 }
 
@@ -142,6 +142,81 @@ function stepLabel(itemId: string, stepId: string): string {
   return `${n}. ${text}${only}`;
 }
 
+// ─── Sorting and filtering ──────────────────────────────────────────────────
+
+type TypeFilter = 'all' | 'lessons' | 'tours';
+type SortKey = 'finish' | 'started' | 'rating' | 'path';
+
+const TYPE_FILTERS: { key: TypeFilter; label: string }[] = [
+  { key: 'all', label: 'All' },
+  { key: 'lessons', label: 'Lessons' },
+  { key: 'tours', label: 'Tours' },
+];
+const SORTS: { key: SortKey; label: string }[] = [
+  { key: 'finish', label: 'Lowest finish rate' },
+  { key: 'started', label: 'Most started' },
+  { key: 'rating', label: 'Lowest rating' },
+  { key: 'path', label: 'Path order' },
+];
+const MIN_PEOPLE = [1, 5, 10];
+const WORST_COUNT = 5;
+
+/**
+ * What a sort orders by, lowest first. Null = too few people to rank (below `min`), which goes to
+ * the end rather than disappearing.
+ */
+function sortValue(tour: TourFunnelTour, sort: SortKey, min: number): number | null {
+  switch (sort) {
+    case 'finish':
+      return tour.started >= min ? tour.completed / tour.started : null;
+    case 'rating':
+      return tour.rating && tour.rating.count >= min ? tour.rating.average : null;
+    case 'started':
+      return -tour.started;
+    case 'path':
+      return 0;
+  }
+}
+
+// Array.sort is stable, so ties and unranked rows keep the order the server sent (path order)
+function sortTours(tours: TourFunnelTour[], sort: SortKey, min: number): TourFunnelTour[] {
+  return [...tours].sort((a, b) => {
+    const x = sortValue(a, sort, min);
+    const y = sortValue(b, sort, min);
+    if (x === null || y === null) return Number(x === null) - Number(y === null);
+    return x - y;
+  });
+}
+
+function shortTitle(itemId: string): string {
+  const lesson = LESSONS.find((l) => l.id === itemId);
+  if (lesson) return `Lesson ${lesson.number}`;
+  return TOURS.find((t) => t.id === itemId)?.title ?? itemId;
+}
+
+/** Whether a step still exists today: an old lesson's or tour's step can't be fixed any more */
+function isCurrentStep(itemId: string, stepId: string): boolean {
+  if (isLessonId(itemId)) {
+    const lesson = LESSONS.find((l) => l.id === itemId);
+    const n = Number(stepId.slice(stepId.lastIndexOf('.') + 1));
+    return !!lesson && lessonScreenOfStep(lesson, n) !== null;
+  }
+  return !!TOURS.find((t) => t.id === itemId)?.steps.some((st) => st.id === stepId);
+}
+
+/** The steps where the biggest share of viewers closed, among those enough people saw */
+function worstScreens(tours: TourFunnelTour[], min: number) {
+  return tours
+    .flatMap((t) =>
+      t.steps
+        .filter((st) => st.closedHere > 0 && st.viewers >= min)
+        .filter((st) => isCurrentStep(t.itemId, st.stepId))
+        .map((st) => ({ ...st, itemId: t.itemId, share: st.closedHere / st.viewers }))
+    )
+    .sort((a, b) => b.share - a.share || b.closedHere - a.closedHere)
+    .slice(0, WORST_COUNT);
+}
+
 /**
  * A tour's steps in the order the tour runs them (phone-only steps are numbered from 51, so the
  * server's numeric order would list them last); a lesson's are already in screen order
@@ -155,20 +230,38 @@ function inTourOrder(tour: TourFunnelTour): TourFunnelTour['steps'] {
 }
 
 function FunnelRows({ tour }: { tour: TourFunnelTour }) {
+  const [open, setOpen] = useState(false);
   const lesson = LESSONS.find((l) => l.id === tour.itemId);
   // A lesson's started / finished totals and its rating count every version of it (those events
   // carry no step); its screen rows are today's version only (stepBase)
   const title = lesson
     ? `Lesson ${lesson.number}: ${lesson.title}${lesson.stepBase ? ' (totals and rating: all versions)' : ''}`
     : (TOURS.find((t) => t.id === tour.itemId)?.title ?? tour.itemId);
+  const none = <span className={styles.none}>—</span>;
   return (
     <>
       <tr className={styles.totalRow}>
-        <td>{title}</td>
+        <td>
+          {tour.steps.length === 0 ? (
+            <span className={styles.rowTitle}>{title}</span>
+          ) : (
+            <button
+              type="button"
+              className={styles.rowToggle}
+              aria-expanded={open}
+              onClick={() => setOpen((o) => !o)}
+            >
+              <span aria-hidden="true" className={styles.chevron}>
+                {open ? '▾' : '▸'}
+              </span>
+              {title}
+            </button>
+          )}
+        </td>
         <td>{tour.started}</td>
         <td>
           {tour.started === 0 ? (
-            <span className={styles.none}>—</span>
+            none
           ) : (
             <>
               {tour.completed} / {tour.started}
@@ -177,30 +270,154 @@ function FunnelRows({ tour }: { tour: TourFunnelTour }) {
               </span>
             </>
           )}
-          {tour.rating && (
-            <span className={styles.pct}>
-              rated {tour.rating.average} / 5 by {tour.rating.count}
-            </span>
+        </td>
+        <td>
+          {tour.rating ? (
+            <>
+              {tour.rating.average} / 5<span className={styles.pct}>by {tour.rating.count}</span>
+            </>
+          ) : (
+            none
           )}
         </td>
       </tr>
-      {inTourOrder(tour).map((st) => (
-        <tr key={st.stepId}>
-          <td>{stepLabel(tour.itemId, st.stepId)}</td>
-          <td>{st.viewers}</td>
-          <td>{st.closedHere}</td>
-        </tr>
-      ))}
+      {open &&
+        inTourOrder(tour).map((st) => (
+          <tr key={st.stepId}>
+            <td className={styles.stepCell}>{stepLabel(tour.itemId, st.stepId)}</td>
+            <td>{st.viewers} saw it</td>
+            <td>{st.closedHere} closed here</td>
+            <td />
+          </tr>
+        ))}
     </>
   );
 }
 
-function Card({ label, value, sub }: { label: string; value: string; sub?: string }) {
+function GuidedSection({ tours }: { tours: TourFunnelTour[] }) {
+  const [type, setType] = useState<TypeFilter>('all');
+  const [sort, setSort] = useState<SortKey>('finish');
+  const [min, setMin] = useState(5);
+
+  const shown = tours.filter(
+    (t) => type === 'all' || isLessonId(t.itemId) === (type === 'lessons')
+  );
+  const worst = worstScreens(shown, min);
+
+  return (
+    <>
+      <h2 className={styles.sectionTitle}>Lessons and tours</h2>
+      <div className={styles.filters}>
+        <div className={styles.actions} role="group" aria-label="Show">
+          {TYPE_FILTERS.map((f) => (
+            <button
+              key={f.key}
+              type="button"
+              className={type === f.key ? `${styles.pill} ${styles.pillActive}` : styles.pill}
+              aria-pressed={type === f.key}
+              onClick={() => setType(f.key)}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+        <label className={styles.control}>
+          Sort
+          <select
+            className={styles.select}
+            value={sort}
+            onChange={(e) => setSort(e.target.value as SortKey)}
+          >
+            {SORTS.map((o) => (
+              <option key={o.key} value={o.key}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className={styles.control}>
+          Min people
+          <select
+            className={styles.select}
+            value={min}
+            onChange={(e) => setMin(Number(e.target.value))}
+          >
+            {MIN_PEOPLE.map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <div className={styles.worst}>
+        <h3 className={styles.cardLabel}>
+          Worst screens: where the biggest share of people closed
+        </h3>
+        {worst.length === 0 ? (
+          <p className={styles.cardSub}>
+            No screen seen by at least {min} {min === 1 ? 'person' : 'people'} has been closed on.
+          </p>
+        ) : (
+          <ol className={styles.worstList}>
+            {worst.map((w) => (
+              <li key={w.stepId} className={styles.worstItem}>
+                <span>
+                  {shortTitle(w.itemId)} · {stepLabel(w.itemId, w.stepId)}
+                </span>
+                <span className={styles.worstCount}>
+                  {w.closedHere} of {w.viewers} closed here · {Math.round(w.share * 100)}%
+                </span>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+
+      <div className={styles.tableWrap}>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th>Lesson / tour</th>
+              <th>Started</th>
+              <th>Finished</th>
+              <th>Rating</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sortTours(shown, sort, min).map((t) => (
+              <FunnelRows key={t.itemId} tour={t} />
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className={styles.note}>
+        Counts people, not events, over the last 180 days. &quot;Closed here&quot; = the step a
+        person closed the lesson or tour on. Rows with fewer people than the minimum sort last by
+        finish rate and rating.
+      </p>
+    </>
+  );
+}
+
+function Card({
+  label,
+  value,
+  sub,
+  hint,
+}: {
+  label: string;
+  value: string;
+  sub?: string;
+  hint: string;
+}) {
   return (
     <div className={styles.card}>
       <p className={styles.cardLabel}>{label}</p>
       <p className={styles.cardValue}>{value}</p>
       {sub && <p className={styles.cardSub}>{sub}</p>}
+      <p className={styles.cardHint}>{hint}</p>
     </div>
   );
 }
@@ -217,6 +434,7 @@ export function AdminMetricsPage() {
   const [state, dispatch] = useReducer(reducer, initialState);
   // Bumped by Refresh: the load effect re-runs for it (a reducer dispatch, not setState in an effect)
   const [reloadKey, setReloadKey] = useState(0);
+  const [hideEmpty, setHideEmpty] = useState(false);
   const { data, error, loading } = state;
 
   useEffect(() => {
@@ -290,25 +508,37 @@ export function AdminMetricsPage() {
               <div className={styles.strip}>
                 <Card
                   label="Signups"
+                  hint="Accounts created in this window."
                   value={String(data.totals.signups)}
                   sub={`${data.totals.verified} verified`}
                 />
                 <Card
                   label="Activated"
+                  hint="Placed a first order within 7 days of signing up."
                   value={rateValue(data.totals.activated)}
                   sub={rateSub(data.totals.activated)}
                 />
                 <Card
                   label="Week-1 return"
+                  hint="Came back on days 1–7 after signing up."
                   value={rateValue(data.totals.activeWeek1)}
                   sub={rateSub(data.totals.activeWeek1)}
                 />
                 <Card
                   label="Median to 1st order"
+                  hint="Typical time from signup to first order, for those activated."
                   value={hoursLabel(data.totals.medianHoursToFirstOrder)}
                 />
               </div>
 
+              <label className={styles.control}>
+                <input
+                  type="checkbox"
+                  checked={hideEmpty}
+                  onChange={(e) => setHideEmpty(e.target.checked)}
+                />
+                Hide empty weeks
+              </label>
               <div className={styles.tableWrap}>
                 <table className={styles.table}>
                   <thead>
@@ -327,34 +557,14 @@ export function AdminMetricsPage() {
                   </thead>
                   <tbody>
                     <Row cohort={data.totals} total />
-                    {data.cohorts.map((c) => (
-                      <Row key={c.weekStart} cohort={c} />
-                    ))}
+                    {data.cohorts
+                      .filter((c) => !hideEmpty || c.signups > 0)
+                      .map((c) => (
+                        <Row key={c.weekStart} cohort={c} />
+                      ))}
                   </tbody>
                 </table>
               </div>
-
-              <h2 className={styles.sectionTitle}>Guided tours</h2>
-              <div className={styles.tableWrap}>
-                <table className={styles.table}>
-                  <thead>
-                    <tr>
-                      <th>Tour / step</th>
-                      <th>People who saw it</th>
-                      <th>Finished / left here</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.tourFunnel.map((t) => (
-                      <FunnelRows key={t.itemId} tour={t} />
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className={styles.note}>
-                Counts people, not events, over the last 180 days. &quot;Left here&quot; = the step
-                a person closed the tour on.
-              </p>
 
               <p className={styles.note}>
                 <strong>Activated</strong> = first order placed within 7 days of signup.{' '}
@@ -368,8 +578,10 @@ export function AdminMetricsPage() {
                 {data.activityTrackedSince
                   ? `sign-in days are recorded since ${data.activityTrackedSince}, so cohorts before that under-count return; `
                   : 'sign-in days are not recorded yet, so return counts only orders, notes and resets; '}
-                visitors who never register, and tour steps.
+                and visitors who never register.
               </p>
+
+              <GuidedSection tours={data.tourFunnel} />
             </>
           )}
         </main>
