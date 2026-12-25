@@ -23,6 +23,7 @@ vi.mock('@crypto-dashboard/sdk', async (importOriginal) => ({
 }));
 
 import { clearLessonChartCache } from '@/guide/lessonChartLoader';
+import { LESSON_FEEDBACK_TAGS } from '@crypto-dashboard/sdk';
 import { LessonSheet } from '@/guide/LessonSheet';
 import { useLessonStore } from '@/guide/lessonStore';
 import { getLesson, lessonScreens, type LessonId } from '@/guide/lessons';
@@ -74,6 +75,19 @@ const at = (screen: number, id: LessonId = 'lesson-02') => {
 };
 
 describe('LessonSheet', () => {
+  it('should bring "Send feedback" into view once a tag makes it usable', () => {
+    const spy = vi.fn();
+    HTMLElement.prototype.scrollIntoView = spy;
+    renderSheet();
+    at(lessonScreens(lesson).length - 1);
+    spy.mockClear();
+
+    fireEvent.click(tag(LESSON_FEEDBACK_TAGS[0]));
+
+    expect(spy.mock.contexts).toContain(sendBtn());
+    delete (HTMLElement.prototype as Partial<HTMLElement>).scrollIntoView;
+  });
+
   beforeEach(() => {
     desktop = true;
     navigate.mockReset();

@@ -466,6 +466,40 @@
   }
 }
 
+/* Finger-sized hit areas round the small controls, the look unchanged */
+.close,
+.star,
+.link,
+.tag {
+  position: relative;
+}
+
+.close::after,
+.star::after,
+.link::after,
+.tag::after {
+  content: '';
+  position: absolute;
+}
+
+.close::after {
+  inset: -11px;
+}
+
+/* Stars sit 4px apart: mostly taller, barely wider, so one never takes its neighbour's tap */
+.star::after {
+  inset: -7px -2px;
+}
+
+/* 21px of text: up into the gap under the button above, down into the footer's padding */
+.link::after {
+  inset: -8px -12px -15px;
+}
+
+.tag::after {
+  inset: -4px 0;
+}
+
 .sheet button:focus-visible,
 .note:focus-visible {
   outline: 2px solid var(--color-brand-purple-dark); /* focusRing */

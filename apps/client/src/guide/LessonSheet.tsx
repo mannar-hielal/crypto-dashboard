@@ -319,6 +319,13 @@ function FeedbackView() {
   const sent = status === 'sent';
   // Locked while it's on its way too: what's sent is what the learner sees
   const locked = sent || status === 'sending';
+  // Picking a tag makes "Send feedback" usable, and it sits under the pinned footer on a phone:
+  // bring it into view (not while typing, which would move the field)
+  const sendButton = useRef<HTMLButtonElement>(null);
+  const tagged = tags.length > 0;
+  useEffect(() => {
+    if (tagged) sendButton.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [tagged]);
 
   return (
     <>
@@ -364,6 +371,7 @@ function FeedbackView() {
           // While it sends, the button says so (any press now waits for it); it stays in place and
           // enabled, so the focus never falls out
           <button
+            ref={sendButton}
             type="button"
             className={styles.primary}
             aria-live="polite"

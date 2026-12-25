@@ -27,6 +27,17 @@
   cursor: pointer;
 }
 
+/* A finger-sized hit area round the small icon */
+.sheet {
+  position: relative;
+}
+
+.sheet::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+}
+
 .sheet:hover {
   color: var(--color-brand-white);
 }
