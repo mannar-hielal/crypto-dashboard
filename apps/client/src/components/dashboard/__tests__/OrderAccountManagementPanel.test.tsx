@@ -126,6 +126,20 @@ describe('Section 4.5 — OrderAccountManagementPanel header controls', () => {
     expect(closeLabels).toHaveLength(0);
   });
 
+  it('4.5: should open the panel when its title is tapped while collapsed', () => {
+    const onSizeChange = vi.fn();
+    render(
+      <OrderAccountManagementPanel
+        size="collapsed"
+        onSizeChange={onSizeChange}
+        isMaximized={false}
+        onToggleMaximize={vi.fn()}
+      />
+    );
+    fireEvent.click(getByGuide(document.body, 'account.title'));
+    expect(onSizeChange).toHaveBeenCalledWith('open');
+  });
+
   it('4.5: panel shows Collapse/Expand button in open state', () => {
     renderPanel();
     // size="open" — collapse button should be present

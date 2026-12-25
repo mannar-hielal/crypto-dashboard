@@ -44,6 +44,17 @@
 .link:focus-visible,
 .trigger:focus-visible,
 .item:focus-visible,
+/* A 44 px hit area round the 36 px button */
+.menuButton {
+  position: relative;
+}
+
+.menuButton::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
 .menuButton:focus-visible,
 .row:focus-visible {
   outline: 2px solid var(--color-brand-purple-dark); /* focusRing.color */

@@ -26,7 +26,8 @@ export function Toggle({ checked, onChange, label, anchor }: ToggleProps) {
       aria-label={label}
       {...(anchor ? guide(anchor) : {})}
       onClick={() => onChange(!checked)}
-      className="relative h-4 w-7 shrink-0 rounded-full transition-colors"
+      // The ::after is a 44 px hit area round the small switch
+      className="relative h-4 w-7 shrink-0 rounded-full transition-colors pointer-coarse:after:absolute pointer-coarse:after:-inset-x-2 pointer-coarse:after:-inset-y-3.5"
       style={{ background: checked ? color.green : `${color.muted}40` }}
     >
       <span

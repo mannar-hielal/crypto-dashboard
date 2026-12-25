@@ -204,6 +204,7 @@ export const GUIDE_ANCHORS = [
   'account.summary.mm-rate',
   'account.sound',
   'account.settings',
+  'account.title',
   'account.collapse',
   'account.maximize',
   'account.columns',

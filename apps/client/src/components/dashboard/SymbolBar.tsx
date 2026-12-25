@@ -268,7 +268,7 @@ export function SymbolBar({
         {...guide('toolbar.toggle')}
         onClick={onToggleLeftToolbar}
         title={leftToolbarOpen ? 'Hide toolbar' : 'Show toolbar'}
-        className="shrink-0 transition-colors hover:text-white lg:hidden"
+        className="relative shrink-0 transition-colors hover:text-white lg:hidden pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1.5 pointer-coarse:after:-inset-y-3.5"
         style={{ color: leftToolbarOpen ? color.purple : color.muted }}
       >
         <Menu className="h-4 w-4" />
@@ -277,7 +277,7 @@ export function SymbolBar({
       {/* ── Star ──────────────────────────────────────────────────────────── */}
       <button
         title="Add to favourites"
-        className="shrink-0 transition-colors hover:text-brand-amber"
+        className="relative shrink-0 transition-colors hover:text-brand-amber pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1.5 pointer-coarse:after:-inset-y-3.5"
         style={{ color: color.muted }}
       >
         <Star className="h-3.5 w-3.5" />
