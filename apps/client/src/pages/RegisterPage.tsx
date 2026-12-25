@@ -20,6 +20,7 @@ import {
 } from '@/components/ui/form';
 import { Checkbox } from '@/components/ui/checkbox';
 import { SeoHead } from '@/components/SeoHead';
+import { PAGE_SEO } from '@/lib/seo';
 import { AuthLayout } from '@/components/AuthLayout';
 import { bg, color, gradient, radius } from '@/lib/tokens';
 
@@ -87,11 +88,7 @@ export function RegisterPage() {
 
   return (
     <>
-      <SeoHead
-        title="Create Free Account"
-        description="Sign up for a free crypto paper trading account. Start with $10,000 virtual balance, no credit card required."
-        path="/register"
-      />
+      <SeoHead {...PAGE_SEO.register} />
       <AuthLayout centerContent>
         <motion.div
           initial={{ opacity: 0, y: 20 }}

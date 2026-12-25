@@ -1,16 +1,13 @@
 import { LegalLayout } from '@/components/LegalLayout';
 import { SeoHead } from '@/components/SeoHead';
+import { PAGE_SEO } from '@/lib/seo';
 
 const CONTACT_EMAIL = 'info@cryptopapertrade.com';
 
 export function SecurityPage() {
   return (
     <>
-      <SeoHead
-        title="Security"
-        description="Security practices and vulnerability disclosure for cryptopapertrade.com."
-        path="/security"
-      />
+      <SeoHead {...PAGE_SEO.security} />
       <LegalLayout title="Security" lastUpdated="September 24, 2026" version="1.1">
         <section>
           <h2>Our Commitment to Security</h2>

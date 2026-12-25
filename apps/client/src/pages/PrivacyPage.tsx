@@ -2,17 +2,14 @@ import { Link } from 'react-router';
 
 import { LegalLayout } from '@/components/LegalLayout';
 import { SeoHead } from '@/components/SeoHead';
+import { PAGE_SEO } from '@/lib/seo';
 
 const CONTACT_EMAIL = 'info@cryptopapertrade.com';
 
 export function PrivacyPage() {
   return (
     <>
-      <SeoHead
-        title="Privacy Policy"
-        description="Privacy policy for cryptopapertrade.com. Learn how we collect, use, and protect your data (nDSG and GDPR compliant)."
-        path="/privacy"
-      />
+      <SeoHead {...PAGE_SEO.privacy} />
       <LegalLayout title="Privacy Policy" lastUpdated="December 24, 2026" version="2.0">
         <section>
           <h2>1. Data Controller</h2>

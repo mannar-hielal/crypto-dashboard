@@ -2,12 +2,13 @@ import { Link } from 'react-router';
 
 import { AuthLayout } from '@/components/AuthLayout';
 import { SeoHead } from '@/components/SeoHead';
+import { PAGE_SEO } from '@/lib/seo';
 import { TopBar } from '@/components/dashboard/TopBar';
 import { SectionHead } from '@/components/landing/SectionHead';
 import { ReportBugButton } from '@/components/report/ReportBugButton';
 import { Accordion } from '@/components/ui/Accordion';
 import { guide } from '@/lib/guideAnchors';
-import { SUPPORT_DESCRIPTION, SUPPORT_EMAIL, SUPPORT_GROUPS } from '@/lib/supportContent';
+import { SUPPORT_EMAIL, SUPPORT_GROUPS } from '@/lib/supportContent';
 import { useAuthStore } from '@/store/authStore';
 import shared from '@/components/landing/landing.module.css';
 import styles from './SupportPage.module.css';
@@ -29,12 +30,7 @@ export function SupportPage() {
 
   return (
     <>
-      <SeoHead
-        title="Support"
-        description={SUPPORT_DESCRIPTION}
-        path="/support"
-        jsonLd={FAQ_JSON_LD}
-      />
+      <SeoHead {...PAGE_SEO.support} jsonLd={FAQ_JSON_LD} />
       <TopBar marketing />
       <AuthLayout marketingFooter>
         <div className={styles.page}>

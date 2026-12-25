@@ -6,6 +6,7 @@
 import { Link, Navigate, useParams } from 'react-router';
 import { AuthLayout } from '@/components/AuthLayout';
 import { SeoHead } from '@/components/SeoHead';
+import { articleSeo } from '@/lib/seo';
 import { TopBar } from '@/components/dashboard/TopBar';
 import { guide } from '@/lib/guideAnchors';
 import { ArticleBody } from '@/blog/ArticleBody';
@@ -28,13 +29,7 @@ export function BlogPostPage() {
 
   return (
     <>
-      <SeoHead
-        title={article.title}
-        description={
-          article.summary ?? `${article.title}: a plain-English article on cryptopapertrade.com.`
-        }
-        path={`/blog/${article.id}`}
-      />
+      <SeoHead {...articleSeo(article)} />
       <TopBar marketing />
       <AuthLayout>
         <div className={styles.column}>

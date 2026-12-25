@@ -1,4 +1,5 @@
 import { SeoHead } from '@/components/SeoHead';
+import { PAGE_SEO } from '@/lib/seo';
 import { useTourProgress } from '@/guide/useTourProgress';
 import { TradingSoundProvider } from '@/hooks/TradingSoundContext';
 import { DashboardInner } from './DashboardPage';
@@ -9,11 +10,7 @@ export function ChartPage() {
   useTourProgress();
   return (
     <>
-      <SeoHead
-        title="Live Crypto Chart — Free, No Signup Required"
-        description="Live BTC, ETH, SOL and more crypto charts with indicators and drawing tools — free, no signup. Paper trading with a free account."
-        path="/chart"
-      />
+      <SeoHead {...PAGE_SEO.chart} />
       <TradingSoundProvider>
         <DashboardInner />
       </TradingSoundProvider>

@@ -1,16 +1,13 @@
 import { LegalLayout } from '@/components/LegalLayout';
 import { SeoHead } from '@/components/SeoHead';
+import { PAGE_SEO } from '@/lib/seo';
 
 const CONTACT_EMAIL = 'info@cryptopapertrade.com';
 
 export function AcceptableUsePolicyPage() {
   return (
     <>
-      <SeoHead
-        title="Acceptable Use Policy"
-        description="Acceptable use policy for cryptopapertrade.com paper trading platform."
-        path="/aup"
-      />
+      <SeoHead {...PAGE_SEO.aup} />
       <LegalLayout title="Acceptable Use Policy" lastUpdated="September 24, 2026" version="1.1">
         <section>
           <h2>1. Introduction</h2>

@@ -6,9 +6,6 @@
 import { FEE_RATES } from '@crypto-dashboard/sdk';
 
 export const SUPPORT_EMAIL = 'info@cryptopapertrade.com';
-export const SUPPORT_DESCRIPTION =
-  'Help with cryptopapertrade.com: password and verification e-mails, your data and account, practice orders and fees, lessons, and how to e-mail us.';
-
 export interface SupportQuestion {
   id: string;
   question: string;

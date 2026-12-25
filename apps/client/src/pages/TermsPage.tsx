@@ -1,17 +1,14 @@
 import { Link } from 'react-router';
 import { LegalLayout } from '@/components/LegalLayout';
 import { SeoHead } from '@/components/SeoHead';
+import { PAGE_SEO } from '@/lib/seo';
 
 const CONTACT_EMAIL = 'info@cryptopapertrade.com';
 
 export function TermsPage() {
   return (
     <>
-      <SeoHead
-        title="Terms of Service"
-        description="Terms of service for cryptopapertrade.com — a free crypto paper trading platform."
-        path="/terms"
-      />
+      <SeoHead {...PAGE_SEO.terms} />
       <LegalLayout title="Terms of Service" lastUpdated="December 23, 2026" version="1.3">
         <section>
           <h2>1. Acceptance of Terms</h2>
