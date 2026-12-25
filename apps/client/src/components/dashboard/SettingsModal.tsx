@@ -1,6 +1,7 @@
 import { signOutLocally } from '@/lib/signOutLocally';
 import { guide } from '@/lib/guideAnchors';
 import { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import {
   X,
   Bell,
@@ -343,7 +344,9 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
     URL.revokeObjectURL(url);
   };
 
-  return (
+  // In a portal: the header that renders it is its own stacking context (z-20), which would hold
+  // the dialog under anything else at that level, such as the chart's welcome card
+  return createPortal(
     <AnimatePresence>
       {open && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
@@ -848,6 +851,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

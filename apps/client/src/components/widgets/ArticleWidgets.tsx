@@ -625,29 +625,6 @@ function BlockChain() {
   const [changed, setChanged] = useState(false);
   return (
     <figure className={styles.widget} aria-label="Blocks sealed to each other">
-      <ol className={styles.chain}>
-        {BLOCKS.map((b, i) => {
-          const edited = changed && 'changed' in b ? b.changed : null;
-          const broken = changed && i > CHANGED_BLOCK;
-          return (
-            <li
-              key={b.seal}
-              className={`${styles.block}${broken ? ` ${styles.blockBroken}` : ''}`}
-              data-broken={broken}
-            >
-              <span className={styles.blockName}>Block {i + 1}</span>
-              <span className={edited ? styles.sun : undefined}>{edited?.line ?? b.line}</span>
-              {i > 0 && (
-                <span className={styles.coinDay}>
-                  previous seal {BLOCKS[i - 1].seal}
-                  {broken && i === CHANGED_BLOCK + 1 ? ' ✗' : ''}
-                </span>
-              )}
-              <span className={styles.seal}>seal {edited?.seal ?? b.seal}</span>
-            </li>
-          );
-        })}
-      </ol>
       <p className={changed ? styles.alert : styles.story} role="status">
         {changed
           ? '✗ Block 2’s seal changed, so block 3 no longer matches it: every later page breaks, and every node sees it.'
@@ -672,6 +649,29 @@ function BlockChain() {
           Reset
         </button>
       </div>
+      <ol className={styles.chain}>
+        {BLOCKS.map((b, i) => {
+          const edited = changed && 'changed' in b ? b.changed : null;
+          const broken = changed && i > CHANGED_BLOCK;
+          return (
+            <li
+              key={b.seal}
+              className={`${styles.block}${broken ? ` ${styles.blockBroken}` : ''}`}
+              data-broken={broken}
+            >
+              <span className={styles.blockName}>Block {i + 1}</span>
+              <span className={edited ? styles.sun : undefined}>{edited?.line ?? b.line}</span>
+              {i > 0 && (
+                <span className={styles.coinDay}>
+                  previous seal {BLOCKS[i - 1].seal}
+                  {broken && i === CHANGED_BLOCK + 1 ? ' ✗' : ''}
+                </span>
+              )}
+              <span className={styles.seal}>seal {edited?.seal ?? b.seal}</span>
+            </li>
+          );
+        })}
+      </ol>
     </figure>
   );
 }
@@ -1198,6 +1198,7 @@ function QueueColumn({
                   <span aria-label={`${level.size - taken} left`}>
                     {'▮'.repeat(level.size - taken)}
                   </span>
+                  <span aria-hidden="true"> {level.size - taken}</span>
                 </td>
               </tr>
             );
@@ -1246,7 +1247,7 @@ function EatTheQueue() {
         onChange={(e) => setCoins(Number(e.target.value))}
         {...guide('article.queue.size')}
       />
-      <ul className={`${styles.tiles} ${styles.tilesTwo}`}>
+      <ul className={`${styles.tiles} ${styles.tilesTwo} ${styles.queues}`}>
         <QueueColumn name="Busy" queue={BUSY_BIDS} fills={busy} />
         <QueueColumn name="Thin" queue={THIN_BIDS} fills={thin} />
       </ul>

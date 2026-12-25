@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { noteToSave, useLessonStore } from '@/guide/lessonStore';
+import { feedbackToSend, useLessonStore } from '@/guide/lessonStore';
 import { getLesson, lessonScreens } from '@/guide/lessons';
 
 const s = () => useLessonStore.getState();
@@ -71,34 +71,34 @@ describe('lessonStore', () => {
 
   it('should hide for the tour and carry on with the next screen when the tour ends', () => {
     s().start('lesson-01');
-    useLessonStore.setState({ screen: 19 }); // try it
+    useLessonStore.setState({ screen: 14 }); // try it
     s().enterTour('buy-first-coin');
     expect(s().inTour).toBe(true);
     s().leaveTour();
     expect(s().inTour).toBe(false);
-    expect(s().screen).toBe(20);
+    expect(s().screen).toBe(15);
     s().leaveTour(); // not in a tour: nothing moves
-    expect(s().screen).toBe(20);
+    expect(s().screen).toBe(15);
   });
 
   it('should move on from a card only when its own practice trade ends (owner 2026-11-16)', () => {
-    s().start('lesson-01', 3); // Buy and Sell: practice-buy
+    s().start('lesson-01', 2); // Buy and Sell: practice-buy
     s().enterTour('practice-buy');
     s().leaveTour();
-    expect(s().screen).toBe(4);
+    expect(s().screen).toBe(3);
     // Another tour handed over from the same card (an article's practice link): back on the card
-    s().start('lesson-01', 3);
+    s().start('lesson-01', 2);
     s().enterTour('buy-first-coin');
     s().leaveTour();
-    expect(s()).toMatchObject({ screen: 3, inTour: false, tourFrom: null });
+    expect(s()).toMatchObject({ screen: 2, inTour: false, tourFrom: null });
   });
 
   it('should stay on the screen when the app closed the tour (a rotation), not the learner', () => {
     s().start('lesson-01');
-    useLessonStore.setState({ screen: 19 }); // try it
+    useLessonStore.setState({ screen: 14 }); // try it
     s().enterTour('buy-first-coin');
     s().leaveTour(false);
-    expect(s()).toMatchObject({ screen: 19, inTour: false, tourFrom: null });
+    expect(s()).toMatchObject({ screen: 14, inTour: false, tourFrom: null });
   });
 
   it('should not show a finish the server refused as done again when the lesson is left', () => {
@@ -111,19 +111,19 @@ describe('lessonStore', () => {
 
   it('should clear a wrong answer when the same lesson is opened at another screen', () => {
     s().start('lesson-01');
-    useLessonStore.setState({ screen: 5 });
+    useLessonStore.setState({ screen: 3 });
     s().answer(-1); // wrong
-    s().start('lesson-01', 3); // an article's link to one of its cards
-    expect(s().answers[5]).toBeUndefined();
+    s().start('lesson-01', 2); // an article's link to one of its cards
+    expect(s().answers[3]).toBeUndefined();
   });
 
   it('should clear a wrong answer when a look back returns home at another screen', () => {
     s().start('lesson-01');
-    useLessonStore.setState({ screen: 5 }); // Your call: a question
+    useLessonStore.setState({ screen: 11 }); // Your call: a question
     s().answer(-1); // wrong
     s().visit('lesson-ownership', 0); // a look back
     s().start('lesson-01', 3); // home again, at another card
-    expect(s().answers[5]).toBeUndefined();
+    expect(s().answers[11]).toBeUndefined();
     expect(s().screen).toBe(3);
   });
 
@@ -153,14 +153,16 @@ describe('lessonStore', () => {
     s().start('lesson-ownership', 4);
     s().answer(1);
     s().rate(3);
-    s().setNote('Keys, not coins');
+    s().setFeedback('Keys, not coins');
+    s().toggleFeedbackTag('confusing');
     s().visit('lesson-01', 2);
     expect(s()).toMatchObject({
       activeId: 'lesson-01',
       screen: 2,
       answers: {},
       rating: null,
-      note: '',
+      feedback: '',
+      feedbackTags: [],
     });
     expect(s().returnTo?.lesson).toBe('lesson-ownership');
 
@@ -190,43 +192,67 @@ describe('lessonStore', () => {
     expect(s().completed).toEqual({});
   });
 
-  it('should save the journal line once, and keep a failure from stopping the learner twice', async () => {
+  it('should toggle a feedback tag on and off', () => {
+    s().start('lesson-01');
+    s().toggleFeedbackTag('too_long');
+    s().toggleFeedbackTag('mistake');
+    expect(s().feedbackTags).toEqual(['too_long', 'mistake']);
+    s().toggleFeedbackTag('too_long');
+    expect(s().feedbackTags).toEqual(['mistake']);
+    expect(feedbackToSend(s())).toBe(true);
+    s().toggleFeedbackTag('mistake');
+    expect(feedbackToSend(s())).toBe(false);
+  });
+
+  it('should send the feedback once, and keep a failure from stopping the learner twice', async () => {
     const write = vi.fn().mockResolvedValueOnce('Network error').mockResolvedValue(null);
     s().start('lesson-01');
-    expect(noteToSave(s())).toBe(false);
-    expect(await s().saveNote(write)).toBe(true); // nothing typed: nothing to save
-    s().setNote(' One pen ');
-    expect(noteToSave(s())).toBe(true);
+    expect(feedbackToSend(s())).toBe(false);
+    expect(await s().sendFeedback(write)).toBe(true); // nothing written: nothing to send
+    expect(write).not.toHaveBeenCalled();
+    s().setFeedback(' One pen ');
+    s().rate(2);
+    expect(feedbackToSend(s())).toBe(true);
 
-    expect(await s().saveNote(write)).toBe(false);
+    expect(await s().sendFeedback(write)).toBe(false);
     expect(s()).toMatchObject({
-      noteStatus: 'draft',
-      noteError: expect.stringContaining('carry on'),
+      feedbackStatus: 'draft',
+      feedbackError: expect.stringContaining('carry on'),
     });
-    // The way on, after a failure, goes on without another try; Save to journal tries again
-    expect(noteToSave(s())).toBe(false);
-    expect(await s().saveNote(write)).toBe(true);
+    // The way on, after a failure, goes on without another try; Send feedback tries again
+    expect(feedbackToSend(s())).toBe(false);
+    expect(await s().sendFeedback(write)).toBe(true);
     expect(write).toHaveBeenCalledTimes(1);
-    expect(await s().saveNote(write, true)).toBe(true);
-    expect(write).toHaveBeenLastCalledWith('One pen');
-    expect(s().noteStatus).toBe('saved');
-    expect(await s().saveNote(write)).toBe(true);
+    expect(await s().sendFeedback(write, true)).toBe(true);
+    expect(write).toHaveBeenLastCalledWith({
+      lessonId: 'lesson-01',
+      lessonNumber: getLesson('lesson-01').number,
+      text: 'One pen',
+      tags: [],
+      rating: 2,
+    });
+    expect(s().feedbackStatus).toBe('sent');
+    expect(await s().sendFeedback(write)).toBe(true);
     expect(write).toHaveBeenCalledTimes(2);
   });
 
-  it('should not let a save that lands after the learner left mark the next lesson’s line', async () => {
+  it('should not let a send that lands after the learner left mark the next lesson’s feedback', async () => {
     let land: (v: null) => void = () => undefined;
     const write = () => new Promise<null>((resolve) => (land = resolve));
     s().start('lesson-01');
-    s().setNote('Slow');
-    const saving = s().saveNote(write);
-    expect(s().noteStatus).toBe('saving');
+    s().setFeedback('Slow');
+    const sending = s().sendFeedback(write);
+    expect(s().feedbackStatus).toBe('sending');
 
     s().close();
     s().start('lesson-ownership');
     land(null);
-    expect(await saving).toBe(false);
-    expect(s()).toMatchObject({ activeId: 'lesson-ownership', note: '', noteStatus: 'draft' });
+    expect(await sending).toBe(false);
+    expect(s()).toMatchObject({
+      activeId: 'lesson-ownership',
+      feedback: '',
+      feedbackStatus: 'draft',
+    });
   });
 
   it('should go home from a look back when its lesson is started, carry on in its own, and start any other afresh', () => {

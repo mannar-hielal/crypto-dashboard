@@ -15,7 +15,6 @@ const ARTS: LessonArtId[] = [
   'candleAnatomy',
   'swings',
   'checkCoin',
-  'liquidityParts',
   'practiceFill',
   'partFill',
   'makerTaker',
@@ -27,7 +26,8 @@ const ARTS: LessonArtId[] = [
   'twoStudies',
   'spreadCoins',
   'twoFees',
-  'threePaths',
+  'longHold',
+  'twoStyles',
   'buySell',
   'closeToKeep',
   'shortGame',
@@ -37,7 +37,6 @@ const ARTS: LessonArtId[] = [
   'friends',
   'lena',
   'zoe',
-  'twoRoads',
   'coinRoad',
   'tollBooth',
   'tickerBadges',
@@ -47,7 +46,6 @@ const ARTS: LessonArtId[] = [
   'ballotBox',
   'calmStormy',
   'stopCoin',
-  'wobbleSteady',
   'steadyPeg',
   'cloakroom',
   'vaultDollar',
@@ -58,7 +56,6 @@ const ARTS: LessonArtId[] = [
   'parkProfit',
   'pegDip',
   'tooSweet',
-  'mailboxWall',
   'keyRing',
   'slotAndKey',
   'walletJobs',
@@ -75,10 +72,8 @@ const ARTS: LessonArtId[] = [
   'purseSafe',
   'sendFee',
   'busBlock',
-  'waitingLine',
   'feeBids',
   'feeSpike',
-  'chainsCompare',
   'simpleComplex',
   'feeCheck',
   'cexMiddle',
@@ -100,8 +95,10 @@ const ARTS: LessonArtId[] = [
   'peekCoins',
   'peekStable',
   'peekWallets',
+  'peekHotCold',
   'peekFees',
   'peekDapps',
+  'peekDappSafety',
   'buyRoute',
   'idCheck',
   'payIn',
@@ -120,9 +117,7 @@ const ARTS: LessonArtId[] = [
   'bidAsk',
   'spreadGap',
   'matchMeet',
-  'lastDeal',
   'bookWalk',
-  'twoBooks',
   'peekBook',
   'marketNow',
   'limitLine',
@@ -130,30 +125,20 @@ const ARTS: LessonArtId[] = [
   'roundTrip',
   'chartOrders',
   'peekOrders',
-  'twoJarsAgain',
   'quoteVsGot',
   'twoCauses',
   'bookLink',
-  'quoteThenSwap',
   'toleranceBar',
-  'jarsMoved',
   'peekSlippage',
   'hypeSurge',
   'crowdLast',
   'pumpPlot',
   'fallClimb',
-  'checkTile1',
-  'checkTile2',
-  'checkTile3',
-  'checkTile5',
-  'checkTile6',
   'chartStudy',
-  'planFour',
   'rewardRiskZone',
   'rewardRiskLineUp',
   'stopUnderClimb',
   'macdSignal',
-  'holdersBar',
   'peekHype',
   'watchlist',
   'feesStack',
@@ -161,8 +146,8 @@ const ARTS: LessonArtId[] = [
   'planCardThree',
   'peekFocus',
   'sameDrop',
-  'badRun',
   'exitLine',
+  'exitSize',
   'peekSize',
   'twoCharts',
   'fakeHeadline',
@@ -174,19 +159,19 @@ const ARTS: LessonArtId[] = [
   'twoRanges',
   'peekQuiet',
   'marginBar',
-  'forcedSell',
+  'closeLine',
+  'checksFirst',
+  'checksLast',
+  'twoMargins',
   'cascadeLoop',
   'twoLeverageSizes',
   'peekChain',
   'stopNight',
   'stopTrigger',
-  'stopToMarket',
   'stopLossLine',
   'stopWhere',
   'limitVsStop',
   'stopGap',
-  'gapCandle',
-  'stopLimitFork',
   'peekStops',
   'planThree',
   'takeProfitLine',
@@ -225,7 +210,6 @@ const ARTS: LessonArtId[] = [
   'peekTradePlan',
   'chartRecord',
   'peekChartIdeas',
-  'footprints',
   'knownNews',
   'crowdSame',
   'chartCannot',
@@ -238,7 +222,6 @@ const ARTS: LessonArtId[] = [
   'peekSwingPoints',
   'zigzag',
   'swingLate',
-  'stairs',
   'peekReadChart',
   'trendRamp',
   'stopFromLow',
@@ -492,6 +475,7 @@ const ARTS: LessonArtId[] = [
   'halfJournal',
   'markedChart',
   'peekYourNumbers',
+  'peekBreakEven',
   'threeInFour',
   'twentyTrades',
   'winRateTrap',
@@ -512,9 +496,7 @@ const ARTS: LessonArtId[] = [
   'twoTrades',
   'tradeLog',
   'levelGap',
-  'btTally',
   'coinTally',
-  'windowRange',
   'logCurve',
   'peekHoldUp',
   'bestOfMany',
@@ -581,7 +563,6 @@ const ARTS: LessonArtId[] = [
 
 /** The pictures drawn to tell most of their card (owner 2026-11-17): each says what it shows */
 const TELLING: LessonArtId[] = [
-  'liquidityParts',
   'practiceFill',
   'partFill',
   'makerTaker',
@@ -594,7 +575,8 @@ const TELLING: LessonArtId[] = [
   'twoFees',
   'staircase',
   'deepThin',
-  'threePaths',
+  'longHold',
+  'twoStyles',
   'buySell',
   'closeToKeep',
   'shortGame',
@@ -604,13 +586,11 @@ const TELLING: LessonArtId[] = [
   'friends',
   'lena',
   'zoe',
-  'twoRoads',
   'coinRoad',
   'tollBooth',
   'tickerBadges',
   'shopRoad',
   'calmStormy',
-  'wobbleSteady',
   'steadyPeg',
   'cloakroom',
   'vaultDollar',
@@ -633,10 +613,8 @@ const TELLING: LessonArtId[] = [
   'purseSafe',
   'sendFee',
   'busBlock',
-  'waitingLine',
   'feeBids',
   'feeSpike',
-  'chainsCompare',
   'simpleComplex',
   'feeCheck',
   'cexMiddle',
@@ -658,8 +636,10 @@ const TELLING: LessonArtId[] = [
   'peekCoins',
   'peekStable',
   'peekWallets',
+  'peekHotCold',
   'peekFees',
   'peekDapps',
+  'peekDappSafety',
   'buyRoute',
   'idCheck',
   'payIn',
@@ -678,9 +658,7 @@ const TELLING: LessonArtId[] = [
   'bidAsk',
   'spreadGap',
   'matchMeet',
-  'lastDeal',
   'bookWalk',
-  'twoBooks',
   'peekBook',
   'marketNow',
   'limitLine',
@@ -688,30 +666,20 @@ const TELLING: LessonArtId[] = [
   'roundTrip',
   'chartOrders',
   'peekOrders',
-  'twoJarsAgain',
   'quoteVsGot',
   'twoCauses',
   'bookLink',
-  'quoteThenSwap',
   'toleranceBar',
-  'jarsMoved',
   'peekSlippage',
   'hypeSurge',
   'crowdLast',
   'pumpPlot',
   'fallClimb',
-  'checkTile1',
-  'checkTile2',
-  'checkTile3',
-  'checkTile5',
-  'checkTile6',
   'chartStudy',
-  'planFour',
   'rewardRiskZone',
   'rewardRiskLineUp',
   'stopUnderClimb',
   'macdSignal',
-  'holdersBar',
   'peekHype',
   'watchlist',
   'feesStack',
@@ -719,8 +687,8 @@ const TELLING: LessonArtId[] = [
   'planCardThree',
   'peekFocus',
   'sameDrop',
-  'badRun',
   'exitLine',
+  'exitSize',
   'peekSize',
   'twoCharts',
   'fakeHeadline',
@@ -732,19 +700,19 @@ const TELLING: LessonArtId[] = [
   'twoRanges',
   'peekQuiet',
   'marginBar',
-  'forcedSell',
+  'closeLine',
+  'checksFirst',
+  'checksLast',
+  'twoMargins',
   'cascadeLoop',
   'twoLeverageSizes',
   'peekChain',
   'stopNight',
   'stopTrigger',
-  'stopToMarket',
   'stopLossLine',
   'stopWhere',
   'limitVsStop',
   'stopGap',
-  'gapCandle',
-  'stopLimitFork',
   'peekStops',
   'planThree',
   'takeProfitLine',
@@ -783,7 +751,6 @@ const TELLING: LessonArtId[] = [
   'peekTradePlan',
   'chartRecord',
   'peekChartIdeas',
-  'footprints',
   'knownNews',
   'crowdSame',
   'chartCannot',
@@ -796,7 +763,6 @@ const TELLING: LessonArtId[] = [
   'peekSwingPoints',
   'zigzag',
   'swingLate',
-  'stairs',
   'peekReadChart',
   'trendRamp',
   'stopFromLow',
@@ -1050,6 +1016,7 @@ const TELLING: LessonArtId[] = [
   'halfJournal',
   'markedChart',
   'peekYourNumbers',
+  'peekBreakEven',
   'threeInFour',
   'twentyTrades',
   'winRateTrap',
@@ -1070,9 +1037,7 @@ const TELLING: LessonArtId[] = [
   'twoTrades',
   'tradeLog',
   'levelGap',
-  'btTally',
   'coinTally',
-  'windowRange',
   'logCurve',
   'peekHoldUp',
   'bestOfMany',
@@ -1230,13 +1195,13 @@ describe('LessonArt', () => {
     for (const id of TELLING) expect(ART_LABELS[id]?.length ?? 0, id).toBeGreaterThan(40);
     // The pictures' own words, so the drawing alone carries the card
     const words = (id: LessonArtId) => render(<LessonArt id={id} />).container.textContent ?? '';
-    expect(words('threePaths')).toMatch(/climbs.*up wins.*slides.*down wins.*sideways/);
+    expect(words('longHold')).toMatch(/year 1.*year 3.*bumps on the way.*no gain is certain/);
+    expect(words('twoStyles')).toMatch(/trading.*fast, timing.*investing.*patient, years/);
     expect(words('buySell')).toMatch(/Buy: pay \$, get coin.*Sell: hand coin, get \$/);
     expect(words('closeToKeep')).toMatch(/on paper.*\+\$120\?.*Close.*\+\$120.*yours to keep/);
     expect(words('shortGame')).toMatch(/\$60.*\$40.*keep \$20/);
     expect(words('alwaysOpen')).toMatch(/Shop.*Crypto.*open 24\/7/);
     // Chapter 2, Lesson 5: the road scenes say who has their own road, and LINK is set apart
-    expect(words('twoRoads')).toMatch(/Its own road.*Someone else’s road/);
     expect(words('coinRoad')).toMatch(/Its blockchain/);
     expect(words('tollBooth')).toMatch(/Fee.*paid in the coin/);
     expect(words('shopRoad')).toMatch(/Token.*house.*rules/);
@@ -1263,20 +1228,16 @@ describe('LessonArt', () => {
     // The recovery phrase picture never shows real words: twelve numbers, no letters
     const phrase = render(<LessonArt id="phraseCard" />).container.textContent ?? '';
     expect(phrase.replace('12 words, in order', '')).toMatch(/^123456789101112$/);
-    // Chapter 2, Lesson 8: the fee scenes carry their cards
+    // Chapter 2, Lesson 9: the fee scenes carry their cards
     expect(words('sendFee')).toMatch(/\+ fee.*a small fee rides along/);
     expect(words('busBlock')).toMatch(/a block.*1 seat left.*limited seats/);
-    expect(words('waitingLine')).toMatch(/high.*mid.*low.*low.*higher fees board first/);
     expect(words('feeBids')).toMatch(/quiet.*busy.*the fee people offer/);
     expect(words('feeSpike')).toMatch(
       /20 Apr ≈ \$128.*early April ≈ \$4.*21 Apr ≈ \$35.*drawn from reported averages/
     );
-    expect(words('chainsCompare')).toMatch(
-      /a cheap chain.*often cents.*a pricier chain.*dollars when busy/
-    );
     expect(words('simpleComplex')).toMatch(/a plain send.*lower fee.*a swap.*higher fee/);
     expect(words('feeCheck')).toMatch(/\$40.*\$12.*look at the fee before you confirm/);
-    // Chapter 2, Lesson 9: the DApp scenes carry their cards
+    // Chapter 2, Lesson 10: the DApp scenes carry their cards
     expect(words('cexMiddle')).toMatch(/you buy.*they sell.*a company matches you/);
     expect(words('handOver')).toMatch(/you give.*ID and control.*you get.*easy use, help.*trust/);
     expect(words('vending')).toMatch(/coins in.*result out.*no clerk/);
@@ -1292,7 +1253,7 @@ describe('LessonArt', () => {
     // Made-up addresses on the reserved .example ending, one letter apart, never colour alone
     expect(words('siteCheck')).toMatch(/swapdesk\.example.*✓.*swapdesc\.example.*✕/);
     expect(words('approveAsk')).toMatch(/Approve USDC\?.*no limit.*Reject.*Sign/);
-    // Chapter 3, Lesson 10: the route from cash to coin and back
+    // Chapter 3, Lesson 12: the route from cash to coin and back
     expect(words('buyRoute')).toMatch(/1.*key.*2.*place.*3.*ID.*4.*money.*5.*order/);
     expect(words('idCheck')).toMatch(
       /ID document.*selfie.*birth date.*only in the real app or site/
@@ -1317,9 +1278,7 @@ describe('LessonArt', () => {
       'peekOwnership',
       'peekSwings',
       'peekStable',
-      'peekWallets',
       'peekFees',
-      'peekDapps',
       'peekFirstBuy',
       'peekPairs',
       'peekBook',
@@ -1388,63 +1347,61 @@ describe('LessonArt', () => {
       'peekCoinProfit',
       'peekWhyJournal',
       'peekWhatToWrite',
-      'peekYourNumbers',
       'peekPatternLuck',
     ] as const) {
       expect(words(id), id).toMatch(/in this lesson.*1.*2.*3.*4/);
     }
-    // Lesson 11: the pair, what moves, the quotes, the steady pair, two hops, the tabs
+    // The split lessons' two halves (2026-12-24) have three topics each
+    for (const id of [
+      'peekWallets',
+      'peekDapps',
+      'peekYourNumbers',
+      'peekHotCold',
+      'peekDappSafety',
+      'peekBreakEven',
+    ] as const) {
+      expect(words(id), id).toMatch(/in this lesson.*1.*2.*3/);
+    }
+    // Lesson 13: the pair, what moves, the quotes, the steady pair, two hops, the tabs
     expect(words('pairParts')).toMatch(/BTC.*USDT.*base.*quote.*what you trade.*what pays/);
     expect(words('pairArrows')).toMatch(/Buy.*you give.*you get.*Sell.*you give.*you get/);
     expect(words('quoteCoins')).toMatch(/BTC.*USDT.*BTC.*USDC.*ETH.*BTC.*BTC.*EUR.*the quote/);
     expect(words('steadyPair')).toMatch(/USDC\/USDT.*close to 1.*a goal, not a promise/);
     expect(words('twoHops')).toMatch(/ADA.*USDT.*LINK.*fee.*sell.*fee.*buy.*two trades, two fees/);
     expect(words('quoteTabs')).toMatch(/USDT.*USDC.*BTC.*ETH\/BTC.*SOL\/BTC.*LINK\/BTC/);
-    // Lesson 12: the book, its best prices, the spread, the match, the last deal, the walk
+    // Lesson 14: the book, its best prices, the spread, the match, the last deal, the walk
     expect(words('bookSides')).toMatch(/Bids.*Asks.*14\.98.*15\.00/);
     expect(words('bidAsk')).toMatch(/Bids.*Asks.*best bid.*best ask/);
     expect(words('spreadGap')).toMatch(/14\.98.*15\.00.*0\.02.*best bid.*best ask.*spread/);
     expect(words('matchMeet')).toMatch(/Buy.*ask 15\.00.*a deal at 15\.00/);
-    expect(words('lastDeal')).toMatch(/15\.00.*15\.02.*15\.01.*last deal.*price on the chart/);
     expect(words('bookWalk')).toMatch(/Bids.*Asks.*buy 12.*three prices used/);
-    expect(words('twoBooks')).toMatch(/Exchange A.*Exchange B.*different book/);
-    // Lesson 13: a market order, a waiting limit order, the round trip, the screen
+    // Lesson 15: a market order, a waiting limit order, the round trip, the screen
     expect(words('marketNow')).toMatch(/Buy now.*ask 15\.00.*market order.*best price on offer/);
     expect(words('limitLine')).toMatch(/now 15\.00.*Limit buy.*14\.90.*waits below the price/);
     expect(words('waitingOrder')).toMatch(/Limit buy.*14\.90.*moves away: no trade/);
     expect(words('roundTrip')).toMatch(/buy 15\.00.*sell 14\.98.*0\.27.*0\.40.*0\.67 USDT/);
     expect(words('chartOrders')).toMatch(/Limit 14\.90.*Market.*Limit.*Buy.*line on the chart/);
-    // Lesson 14: the gap, its two causes, the book sum, the quote's moments, the floor, the moved pool
-    expect(words('twoJarsAgain')).toMatch(/every swap moves the coins.*snapshot/);
+    // Lesson 16: the gap, its two causes, the book sum, the quote's moments, the floor, the moved pool
     expect(words('quoteVsGot')).toMatch(/15\.00.*15\.02.*price you saw.*price you got.*slippage/);
     expect(words('twoCauses')).toMatch(/Time.*while you wait.*Size.*big order.*different price/);
     expect(words('bookLink')).toMatch(/Bids.*Asks.*buy 12.*180\.22.*180\.00/);
-    expect(words('quoteThenSwap')).toMatch(/quote.*others.*yours.*one moment/);
     expect(words('toleranceBar')).toMatch(
       /floor.*0\.09802.*quote.*0\.09901.*refused.*goes through/
     );
-    expect(words('jarsMoved')).toMatch(/before.*10.*20,000.*500 USDC.*9\.76.*20,500.*refused/);
-    // Lesson 15: the surge, the crowd, the plot, the fall and the climb, the six checks, the holders
+    // Lesson 17: the surge, the crowd, the plot, the fall and the climb, the six checks, the holders
     expect(words('hypeSurge')).toMatch(/SunCoin.*made-up example.*ten times/);
     expect(words('crowdLast')).toMatch(/early buyers.*the crowd.*arrives last/);
     expect(words('pumpPlot')).toMatch(/quiet buying.*buzz.*group sells.*crash/);
     expect(words('fallClimb')).toMatch(/8\.00.*1\.00.*87\.5%.*700%/);
-    for (const n of [1, 2, 3, 5, 6] as const) {
-      expect(words(`checkTile${n}`)).toMatch(
-        new RegExp(`six checks, one at a time.*now: check ${n}`)
-      );
-    }
     // The pictures that carry their card's own numbers (2026-12-23)
     expect(words('rewardRiskZone')).toMatch(/119,500.*116,000.*114,500.*3,500.*1,500.*2\.33 to 1/);
     expect(words('rewardRiskLineUp')).toMatch(/57\.00.*50\.00.*47\.00.*7\.00.*3\.00.*2\.33 to 1/);
     expect(words('stopUnderClimb')).toMatch(/60\.00.*50\.00.*40\.00.*39\.00/);
-    expect(words('planFour')).toMatch(/Entry.*Stop.*Target.*Size/);
     expect(words('chartStudy')).toMatch(/past prices.*what price did/);
     expect(words('macdSignal')).toMatch(
       /MACD line.*signal line.*a cross.*bars = MACD line minus signal/
     );
-    expect(words('holdersBar')).toMatch(/30%.*30%.*20%.*3 wallets hold 80%.*the rest/);
-    // Lesson 16: the watchlist, the fee that follows the money, the eggs, the plan card
+    // Lesson 18: the watchlist, the fee that follows the money, the eggs, the plan card
     expect(words('watchlist')).toMatch(/ten.*made-up coins.*one pair of eyes/);
     expect(words('feesStack')).toMatch(
       /\$500 in one coin.*0\.50 \+ 0\.50.*five times 0\.20.*\$1\.00.*\$1\.00/
@@ -1453,18 +1410,17 @@ describe('LessonArt', () => {
     expect(words('planCardThree')).toMatch(
       /my plan.*why I buy.*what makes me sell.*how much I put in/
     );
-    // Lesson 17: the same fall on two sizes, the bad run, the stop and the size it gives
+    // Lesson 19: the same fall on two sizes, the stop and the size it gives
     expect(words('sameDrop')).toMatch(
       /same fall.*22\.8%.*Lena.*\$200.*lost \$45\.60.*Zoe.*\$2,000.*lost \$456.*ten times the money/
     );
-    expect(words('badRun')).toMatch(/five losses of 10%.*100.*90.*81.*73.*66.*59.*needs \+69%/);
-    expect(words('exitLine')).toMatch(/buy at 100.*stop at 95.*5%.*\$10 ÷ 0\.05 = \$200/);
-    // Lesson 18: two coins over the same days, and a post that was not true
+    expect(words('exitSize')).toMatch(/buy at 100.*stop at 95.*5%.*\$10 ÷ 0\.05 = \$200/);
+    // Lesson 20: two coins over the same days, and a post that was not true
     expect(words('twoCharts')).toMatch(
       /Bitcoin.*6 Oct to 11 Oct.*Solana.*6 Oct to 11 Oct.*the same days/
     );
     expect(words('fakeHeadline')).toMatch(/official.*Funds approved.*not true.*hacked/);
-    // Lesson 19: the hours, the week, the quiet candle, a day's range, two coins' ranges
+    // Lesson 21: the hours, the week, the quiet candle, a day's range, two coins' ranges
     expect(words('hoursBars')).toMatch(
       /each UTC hour.*0.*6.*12.*18.*busiest 14:00, about 740.*quietest 22:00, about 330/
     );
@@ -1474,20 +1430,16 @@ describe('LessonArt', () => {
     );
     expect(words('rangeBox')).toMatch(/6 Nov 2025.*high 104,205.*range 3,916.*low 100,289/);
     expect(words('twoRanges')).toMatch(/3\.9%.*Bitcoin.*6\.7%.*Dogecoin.*never always/);
-    // Lesson 20: the margin, the forced sell, the loop, two leverages
+    // Lesson 22: the margin, the loop, two leverages
     expect(words('marginBar')).toMatch(/10x.*\$1,000.*\$100.*cushion/);
-    expect(words('forcedSell')).toMatch(/buyers waiting.*one by one.*slips down the queue/);
     expect(words('cascadeLoop')).toMatch(
       /price falls.*liquidations.*forced sells.*price slips.*round again/
     );
     expect(words('twoLeverageSizes')).toMatch(/6% fall.*\$12.*2x.*\$60.*10x.*60% of the margin/);
-    // Lesson 21: the night, the trigger, the market sale, the stop-loss, where, limit and stop, the gap, the real hour, the fork
+    // Lesson 23: the night, the trigger, the market sale, the stop-loss, where, limit and stop, the gap, the real hour, the fork
     expect(words('stopNight')).toMatch(/overnight.*the price slides.*no one is watching/);
     expect(words('stopTrigger')).toMatch(
       /now 80\.00.*stop 76\.00.*nothing happens.*it wakes at a price/
-    );
-    expect(words('stopToMarket')).toMatch(
-      /Stop sell.*waits.*Price hits.*76\.00.*Market.*sale.*at once, at the best bid.*a trigger, not a price/
     );
     expect(words('stopLossLine')).toMatch(
       /SunCoin 80\.00.*stop-loss sell 76\.00.*5%.*limits a loss, it does not remove one/
@@ -1501,13 +1453,7 @@ describe('LessonArt', () => {
     expect(words('stopGap')).toMatch(
       /made-up numbers.*stop 76\.00.*sold at 75\.60.*not a promised price/
     );
-    expect(words('gapCandle')).toMatch(
-      /8 Nov 2022.*19:00 UTC.*open 18,591\.5.*high 18,712\.5.*close 18,250\.5.*a stop at 18,000.*low 16,800.*9\.6% under the open/
-    );
-    expect(words('stopLimitFork')).toMatch(
-      /trigger.*Stop \(market\).*price not fixed.*Stop-limit.*your price or no fill.*not available here/
-    );
-    // Lesson 22: the note, the take-profit, the size, reward against risk, the pair, the stale pair
+    // Lesson 24: the note, the take-profit, the size, reward against risk, the pair, the stale pair
     expect(words('planThree')).toMatch(
       /Zoe’s note.*In.*buy 80\.00.*Out up.*sell 88\.00.*Out down.*sell 76\.00.*not yet a plan/
     );
@@ -1515,7 +1461,7 @@ describe('LessonArt', () => {
       /take-profit sell 88\.00.*bought at 80\.00.*10%.*waits above.*a gain chosen in advance/
     );
     expect(words('sizeFromRisk')).toMatch(
-      /Lesson 17.*the loss.*you accept.*the stop.*distance.*how much to buy.*smaller size.*estimate under each exit/
+      /Lesson 19.*the loss.*you accept.*the stop.*distance.*how much to buy.*smaller size.*estimate under each exit/
     );
     expect(words('rewardRisk')).toMatch(
       /target 88\.00.*entry 80\.00.*stop 76\.00.*8\.00.*4\.00.*2 to 1/
@@ -1526,19 +1472,19 @@ describe('LessonArt', () => {
     expect(words('staleOrder')).toMatch(
       /weeks later.*2 waiting sells.*still locked.*Orders tab now and then/
     );
-    // Lesson 23: three trades on one account, and the stop against the liquidation line
+    // Lesson 25: three trades on one account, and the stop against the liquidation line
     expect(words('threeTrades')).toMatch(
       /Zoe’s account: \$2,000.*Trade 1.*risks \$20.*Trade 2.*Trade 3.*3 × \$20 = \$60 at risk.*3% of the account.*all three at once/
     );
     expect(words('liqBeyondStop')).toMatch(
       /SunCoin 80\.00, 10x long.*stop 76\.00.*liquidation about 72\.00.*a stop at 70\.00 comes too late.*the stop must sit before the liquidation/
     );
-    // Lesson 24: two coins' bands, the stop past the noise, the two sizes, Bitcoin's real ranges
+    // Lesson 26: two coins' bands, the stop past the noise, the two sizes, Bitcoin's real ranges
     expect(words('rangeBand')).toMatch(/CalmCoin.*about 3 a day.*StormCoin.*about 9 a day/);
     expect(words('stopNoise')).toMatch(/stop 95: inside the noise.*stop 88: past the noise/);
     expect(words('twoCoinSizes')).toMatch(/5 coins.*gap 4.*1\.67 coins.*gap 12.*smaller size/);
     expect(words('quietThenWild')).toMatch(/11 to 13 Dec.*about 3\.2%.*14 to 18 Dec.*about 5\.9%/);
-    // Lesson 25: the red week, the two ways to move, the 50 / 30 / 20 mix and the drifted one
+    // Lesson 27: the red week, the two ways to move, the 50 / 30 / 20 mix and the drifted one
     expect(words('sameWeek')).toMatch(/29 July to 5 August 2024.*BTC.*−19\.1%.*LINK.*−29\.9%/);
     expect(words('togetherApart')).toMatch(/together.*two boats, one rope.*apart.*one bet/);
     expect(words('mixBars')).toMatch(
@@ -1547,14 +1493,14 @@ describe('LessonArt', () => {
     expect(words('driftPie')).toMatch(
       /before: \$1,000.*50%.*30%.*20%.*after: \$1,300.*\$500.*\$600.*\$200.*about 46%/
     );
-    // Lesson 26: one coin through four clocks, and the bus fares
+    // Lesson 28: one coin through four clocks, and the bus fares
     expect(words('fourWindows')).toMatch(
       /one coin, four clocks.*Months.*position.*Days.*swing.*Hours.*day.*Minutes.*scalp.*the clock sets the style/
     );
     expect(words('fares')).toMatch(
       /many rides a day: many tickets.*2 rides a week: 2 tickets.*like a ticket/
     );
-    // Lesson 27: two weeks, a pot, the same 2% on two accounts, a desk, four questions
+    // Lesson 29: two weeks, a pot, the same 2% on two accounts, a desk, four questions
     expect(words('weekGrids')).toMatch(
       /Lena.s week.*a few small gaps.*Zoe.s week.*long morning blocks.*dark: busy.*amber: free.*the week decides/
     );
@@ -1570,7 +1516,7 @@ describe('LessonArt', () => {
     expect(words('fourQuestions')).toMatch(
       /Hours.*Nerves.*Money.*Tools.*four answers point to a speed/
     );
-    // Lesson 28: two receipts, the plan card, the checklist, the Journal tab, a pattern
+    // Lesson 30: two receipts, the plan card, the checklist, the Journal tab, a pattern
     expect(words('twoReceipts')).toMatch(
       /Mia.*entry 15.00.*lost about \$10.*Leo.*no stop.*lost about \$10.*only Mia can say/
     );
@@ -1580,11 +1526,8 @@ describe('LessonArt', () => {
     );
     expect(words('journalTab')).toMatch(/Journal.*Time.*Text.*my plan.*newest line first/);
     expect(words('journalPattern')).toMatch(/bought above my price.*read what repeats/);
-    // Lesson 29: a record of candles, footprints, a known date, three people, what a candle cannot show
+    // Lesson 31: a record of candles, footprints, a known date, three people, what a candle cannot show
     expect(words('chartRecord')).toMatch(/\?.*a record, not a crystal ball/);
-    expect(words('footprints')).toMatch(
-      /footprints in sand.*\?.*where it went and which way.*not where it will stop/
-    );
     expect(words('knownNews')).toMatch(
       /the day.*weeks of buying.*a known date is mostly priced in/
     );
@@ -1594,7 +1537,7 @@ describe('LessonArt', () => {
     expect(words('chartCannot')).toMatch(
       /why\?.*what next\?.*how much\?.*a candle shows what happened/
     );
-    // Lesson 30: two real days, a candle's parts, four shapes, hours into a day, a chain of days
+    // Lesson 32: two real days, a candle's parts, four shapes, hours into a day, a chain of days
     expect(words('twoCandles')).toMatch(
       /20 Aug.*23 Jan.*far from the open.*near the open.*same coin/
     );
@@ -1602,13 +1545,10 @@ describe('LessonArt', () => {
     expect(words('candleShapes')).toMatch(/20 Aug.*21 Nov.*23 Jan.*14 Apr.*own range/);
     expect(words('hoursToDay')).toMatch(/24 hourly.*1 daily.*the same four prices, one day/);
     expect(words('candleChain')).toMatch(/17 Nov.*23 Nov.*each opens where the last closed/);
-    // Lesson 31: a zigzag, five real highs, two steps of made-up prices
+    // Lesson 33: a zigzag, five real highs, two steps of made-up prices
     expect(words('zigzag')).toMatch(/tops and bottoms both climb/);
     expect(words('swingLate')).toMatch(/swing high.*stay lower.*Today:.*not yet.*two days later/);
-    expect(words('stairs')).toMatch(
-      /swing highs.*swing lows.*70.00.*74.00.*\+4.00.*62.00.*65.00.*\+3.00.*above zero/
-    );
-    // Lesson 32: a ramp under two lows, a stop under a swing low, the five steps
+    // Lesson 34: a ramp under two lows, a stop under a swing low, the five steps
     expect(words('trendRamp')).toMatch(/16 Apr low.*29 Apr low.*two lows draw the line/);
     expect(words('stopFromLow')).toMatch(
       /bought 80.00.*swing low 76.00.*stop 75.50.*room.*the stop sits just under the low/
@@ -1616,13 +1556,13 @@ describe('LessonArt', () => {
     expect(words('fiveSteps')).toMatch(
       /in this order.*clock.*swings.*direction.*stop.*wait.*skipping is a choice/
     );
-    // Lesson 33: a rope pulled both ways, the three doji shapes, one candle at three moments of a day
+    // Lesson 35: a rope pulled both ways, the three doji shapes, one candle at three moments of a day
     expect(words('tugOfWar')).toMatch(/far this way.*far that way.*a lot of effort, no winner/);
     expect(words('dojiFamily')).toMatch(/plus.*T.*flipped T.*open and close nearly equal/);
     expect(words('forming')).toMatch(
       /06:00.*long body.*14:00.*lower line.*24:00.*a T.*the shape can change all day/
     );
-    // Lesson 34: the hammer and its mirror, three made-up candles, one shape in two places, a wait, a stop, a count
+    // Lesson 36: the hammer and its mirror, three made-up candles, one shape in two places, a wait, a stop, a count
     expect(words('hammerShape')).toMatch(
       /run of falls.*little or no.*wick above.*small body.*lower wick at.*least 2x the body.*long tail below, after falls/
     );
@@ -1640,7 +1580,7 @@ describe('LessonArt', () => {
     expect(words('countBars')).toMatch(
       /next close higher.*next close lower.*42\.1%.*hammers.*49\.3%.*any day.*61\.1%.*stars.*50\.4%.*a clue, not a promise/
     );
-    // Lesson 35: the engulfing pair drawn both ways, a stop under the pair, the count in bars
+    // Lesson 37: the engulfing pair drawn both ways, a stop under the pair, the count in bars
     expect(words('bullEngulf')).toMatch(
       /new close 101.*old open 100.*new open 96.*the new body covers the old one/
     );
@@ -1653,7 +1593,7 @@ describe('LessonArt', () => {
     expect(words('countBarsEngulf')).toMatch(
       /next close higher.*next close lower.*51\.5%.*bullish.*49\.3%.*any day.*41\.5%.*bearish.*50\.4%.*a clue, not a promise/
     );
-    // Lesson 36: volume bars drawn from real numbers, their colour, a coin against its usual, the count, three exchanges, the stat
+    // Lesson 38: volume bars drawn from real numbers, their colour, a coin against its usual, the count, three exchanges, the stat
     expect(words('volumeBars')).toMatch(
       /Bitcoin traded each day.*10 Mar.*real numbers; the app draws no bars/
     );
@@ -1673,16 +1613,16 @@ describe('LessonArt', () => {
       /one coin, three volumes.*Exchange A.*Exchange B.*Exchange C.*made up/
     );
     expect(words('symbolBarStat')).toMatch(/Volume \(base\).*12,345.*a sum for the candles loaded/);
-    // Lesson 37: a price between a floor and a ceiling, the orders that wait at a remembered price
+    // Lesson 39: a price between a floor and a ceiling, the orders that wait at a remembered price
     expect(words('floorCeiling')).toMatch(/ceiling.*floor.*bounces, but a level can break/);
     expect(words('memoryOrders')).toMatch(/orders.*that price.*orders often wait near it/);
-    // Lesson 38: a band, a round number, a flipped floor and the two counts
+    // Lesson 40: a band, a round number, a flipped floor and the two counts
     expect(words('levelBand')).toMatch(/zone.*a band, not a line/);
     expect(words('roundNumber')).toMatch(/round number.*price near a round number/);
     expect(words('flipZone')).toMatch(/old floor.*a floor can turn into a ceiling/);
     expect(words('countBarsRound')).toMatch(/12\.2%.*9\.9%.*what luck gives, 10\.0%/);
     expect(words('countBarsHold')).toMatch(/53%.*52%.*37%.*44%.*a small, overlapping sample/);
-    // Lesson 39: a close over the line, through and back, a retest, stops past a level and our two counts
+    // Lesson 41: a close over the line, through and back, a retest, stops past a level and our two counts
     expect(words('closeAbove')).toMatch(/close.*ceiling.*a close beyond the line/);
     expect(words('breakBack')).toMatch(/through.*back under.*through, then back under/);
     expect(words('breakRetest')).toMatch(/retest.*a return to the old level/);
@@ -1700,14 +1640,14 @@ describe('LessonArt', () => {
       /\?.*out.*in.*stop.*ceiling zone.*floor zone.*in, stop and out from the zones/
     );
     expect(words('slopingFloor')).toMatch(/close under.*a rising floor is still a band/);
-    // Lesson 41: a dip against a turn and a bounce in a fall, behind one fence, and our count
+    // Lesson 43: a dip against a turn and a bounce in a fall, behind one fence, and our count
     expect(words('dipOrTurn')).toMatch(
       /a dip in a climb.*a bounce in a fall.*fence.*a close beyond.*the fence: the last swing point/
     );
     expect(words('countBarsBounce')).toMatch(
       /40 big bounces.*19 of 40.*under again.*9 of 40.*past peak.*12 of 40.*neither.*our recipe: small, overlapping/
     );
-    // Lesson 42: the four-part loop, the seasons, volume per part and the parts' lengths
+    // Lesson 44: the four-part loop, the seasons, volume per part and the parts' lengths
     expect(words('cycleLoop')).toMatch(
       /base.*climb.*stall.*fall.*Bitcoin, 5 July to 18 August 2026:.*61,308.80 to 66,968.50/
     );
@@ -1717,7 +1657,7 @@ describe('LessonArt', () => {
     expect(words('cycleLengths')).toMatch(
       /45.*base.*34.*climb.*37.*stall.*53 so far.*fall.*no calendar, no fixed length/
     );
-    // Lesson 43: the lean's road and flip price, its three leans, the falling line and our count
+    // Lesson 45: the lean's road and flip price, its three leans, the falling line and our count
     expect(words('leanBend')).toMatch(/flip price.*a lean, until the flip price/);
     expect(words('flipSteps')).toMatch(
       /Up.*Neutral.*Down.*up to neutral.*first close under the last low.*neutral to down.*a lower high and a lower low.*down to neutral.*close over the last lower high.*neutral to up.*a higher high and a higher low/
@@ -1726,11 +1666,11 @@ describe('LessonArt', () => {
     expect(words('countBarsLean')).toMatch(
       /14 of 32.*5% up first.*18 of 32.*5% down first.*37.*35.*37, 35 of 73.*last two.*small, overlapping sample/
     );
-    // Lesson 44: the three small charts and the three questions under them
+    // Lesson 46: the three small charts and the three questions under them
     expect(words('addedThree')).toMatch(
       /Which\s*part\?Dip or\s*turn\?My\s*lean\?the same read, three times/
     );
-    // Lesson 45: a made-up double top measured twice, a made-up head and shoulders, and our count
+    // Lesson 47: a made-up double top measured twice, a made-up head and shoulders, and our count
     expect(words('measuredMove')).toMatch(
       /top 60.00.*top 59.00.*neckline 52.00.*target 44.00.*8.00.*8.00.*SunCoin, made up/
     );
@@ -1741,9 +1681,9 @@ describe('LessonArt', () => {
       /left shoulder.*head.*right shoulder.*neckline.*SunCoin, made up/
     );
     expect(words('countBarsNecklines')).toMatch(
-      /85 closes beyond a neckline.*47 of 85.*ours.*56%.*random.*41 of 85.*ours.*50%.*any day.*reached the target.*20 days later.*our recipe: small, overlapping/
+      /85 closes beyond a neckline.*47 of 85.*ours.*56%.*random.*reached the target/
     );
-    // Lesson 46: the box and two wedges, channel and flag, and our two counts
+    // Lesson 48: the box and two wedges, channel and flag, and our two counts
     expect(words('pauseShapes')).toMatch(/box.*rising\s*wedge.*falling\s*wedge.*SunCoin, made up/);
     expect(words('channelFlag')).toMatch(/channel.*flag.*drawn, not a real chart/);
     expect(words('countBarsPause')).toMatch(
@@ -1752,17 +1692,17 @@ describe('LessonArt', () => {
     expect(words('countBarsWedges')).toMatch(
       /Rising wedge broke down: 17 of 22.*77%.*65%.*Falling wedge broke up: 12 of 18.*67%.*60%.*Reached the target: 23 of 40.*58%.*63%.*20 days on, textbook way: 15 of 40.*38%.*50%.*ours amber, a random day grey/
     );
-    // Lesson 47: three made-up triangles, one triangle's two lines and the way out, and our count
+    // Lesson 49: three made-up triangles, one triangle's two lines and the way out, and our count
     expect(words('triangleTrio')).toMatch(
       /Ascending.*Descending.*Symmetrical.*Made up: the lines decide the name/
     );
     expect(words('triangleLines')).toMatch(
-      /floor or ceiling.*Lessons 37 and 38.*trend line.*Lesson 32.*a close beyond.*Lesson 39/
+      /floor or ceiling.*Lessons 39 and 40.*trend line.*Lesson 34.*a close beyond.*Lesson 41/
     );
     expect(words('countBarsTriangles')).toMatch(
       /Ascending went up: 8 of 19.*42%.*46%.*Descending went down: 4 of 10.*40%.*49%.*Target reached: 23 of 36.*64%.*56%.*our rule, three coins:.*small, overlapping samples/
     );
-    // Lesson 48: our count of shape breaks, the 90-day lean, and three clouds
+    // Lesson 50: our count of shape breaks, the 90-day lean, and three clouds
     expect(words('countBarsFailed')).toMatch(
       /back inside within five days.*26 of 43.*under 1% beyond.*39 of 122.*1% or more beyond.*All: 65 of 165 \(39%\).*plain 20-day: 723 of 1,304 back across.*ours: small, overlapping days/
     );
@@ -1770,7 +1710,7 @@ describe('LessonArt', () => {
       /back inside within five days.*31 of 87.*with the 90 days.*33 of 75.*against them.*a small gap: a question, not a rule/
     );
     expect(words('cloudFaces')).toMatch(/a cloud.*a face\?.*a cloud.*the cloud never promised one/);
-    // Lesson 49: a made-up line from candles, a window of closes, a season, the four jobs, and our count
+    // Lesson 51: a made-up line from candles, a window of closes, a season, the four jobs, and our count
     expect(words('fromCandles')).toMatch(
       /candles in, one line out.*same candles, same settings, same line/
     );
@@ -1786,7 +1726,7 @@ describe('LessonArt', () => {
     expect(words('countBarsCross')).toMatch(
       /price higher 10 days later.*50%.*53\.8%.*Cross up.*28 of 52.*57\.7%.*Cross down.*30 of 52.*51\.4%.*Any day.*1,010 of 1,966.*our count, overlapping days/
     );
-    // Lesson 50: a line that runs late, a vane and a windmill, the weight of each close, the price of waiting
+    // Lesson 52: a line that runs late, a vane and a windmill, the weight of each close, the price of waiting
     expect(words('earlyLate')).toMatch(
       /price.*lagging line: late.*leading line: more false alarms/
     );
@@ -1799,7 +1739,7 @@ describe('LessonArt', () => {
     expect(words('lagBars')).toMatch(
       /5-day line.*2 days, 28% of the climb gone.*20-day line.*7 days, 40%.*50-day line.*11 days, 45%.*Bitcoin, about 30 lows, hindsight/
     );
-    // Lesson 51: price and the crowd
+    // Lesson 53: price and the crowd
     expect(words('climbVolume')).toMatch(
       /closes 70,743 to 82,216.*avg 11,440.*avg 7,380.*drawn from real numbers;.*the app draws no volume bars/
     );
@@ -1821,7 +1761,7 @@ describe('LessonArt', () => {
     expect(words('countBarsCrowd')).toMatch(
       /higher 5 days later.*57\.4.*39\.5.*BTC.*67\.1.*59\.4.*SOL.*50\.0.*46\.0.*LINK.*amber: loud day, grey: quiet day.*dashed: every 20-day high close.*12 comparisons, 10 lean this way/
     );
-    // Lesson 52: the ladder, the Fibonacci row, the split of climbs and the count of dip depths
+    // Lesson 54: the ladder, the Fibonacci row, the split of climbs and the count of dip depths
     expect(words('ladderDip')).toMatch(
       /23\.6%.*38\.2%.*50%.*61\.8%.*78\.6%.*high.*low.*dip.*lines at shares of the climb/
     );
@@ -1834,12 +1774,12 @@ describe('LessonArt', () => {
     expect(words('dipDepths')).toMatch(
       /282 dips that held the low.*1.*2.*12.*32.*41.*35.*43.*54.*31.*31.*none.*all.*how much was given back.*five marks.*moved 4 points/
     );
-    // Lesson 53: a line beside an old floor, and our line-up count
+    // Lesson 55: a line beside an old floor, and our line-up count
     expect(words('lineUp')).toMatch(/far from it.*lines up.*old floor, a band/);
     expect(words('lineBars')).toMatch(
       /dip low within 1% of the level.*Lined up: 59 of 289.*20\.4%.*Not lined up: 53 of 360.*14\.7%.*most dips ended elsewhere:.*80% and 85%/
     );
-    // Lesson 54: the first move copied up, our count of targets reached, coins sold in two pieces
+    // Lesson 56: the first move copied up, our count of targets reached, coins sold in two pieces
     expect(words('extProject')).toMatch(
       /1\.0.*1\.272.*1\.618.*copy.*high.*low.*dip low.*first move, copied up/
     );
@@ -1849,7 +1789,7 @@ describe('LessonArt', () => {
     expect(words('scaleOut')).toMatch(
       /sell at 70\.00.*sell at 75\.44.*one stop at 47\.00 under both.*two pieces, two targets/
     );
-    // Lesson 55: a gap over ten candles, a speedometer, the 0 to 100 dial with and without its marks, 14 real changes, our count
+    // Lesson 57: a gap over ten candles, a speedometer, the 0 to 100 dial with and without its marks, 14 real changes, our count
     expect(words('pushGauge')).toMatch(/gap.*10 ago.*now.*now minus 10 ago/);
     expect(words('speedometer')).toMatch(/now.*the road ahead.*is not on the dial.*how fast now/);
     expect(words('rsiGauge')).toMatch(
@@ -1884,7 +1824,7 @@ describe('LessonArt', () => {
     expect(words('countBarsRsi')).toMatch(
       /higher 10 days later.*67\.9.*50\.6.*BTC.*57\.9.*47\.7.*SOL.*56\.8.*47\.2.*LINK.*amber: after RSI over 70, grey: any day.*days overlap: a tendency, not a rule/
     );
-    // Lesson 56: two lines and the gap between them, two runners, our count of signal crosses
+    // Lesson 58: two lines and the gap between them, two runners, our count of signal crosses
     expect(words('macdParts')).toMatch(
       /fast.*slow.*fast minus slow.*0.*the gap, drawn as one line/
     );
@@ -1892,7 +1832,7 @@ describe('LessonArt', () => {
     expect(words('countBarsMacd')).toMatch(
       /higher 10 days later.*52\.2.*Cross up.*55\.1.*Cross down.*50\.9.*Any day.*Bitcoin, daily closes.*days overlap: a tendency, not a rule/
     );
-    // Lesson 57: two thermometers, the two panes' fallback, our count after both lines lean the same way
+    // Lesson 59: two thermometers, the two panes' fallback, our count after both lines lean the same way
     expect(words('twoThermometers')).toMatch(/22.*24.*one room.*same air|same air.*22.*24/);
     expect(words('clashPanes')).toMatch(
       /RSI 80\.1.*MACD gap.*still wider.*two lines, two readings/
@@ -1900,7 +1840,7 @@ describe('LessonArt', () => {
     expect(words('countBarsAgree')).toMatch(
       /higher 10 days later.*55.*48.*52.*BTC.*50.*48.*48.*SOL.*44.*48.*47.*LINK.*amber: both up, white: both down.*grey: any day.*days overlap: a tendency, not a rule/
     );
-    // Lesson 58: four closes round their average, three lines round made-up candles, 100 squares, our count after a first close beyond a line
+    // Lesson 60: four closes round their average, three lines round made-up candles, 100 squares, our count after a first close beyond a line
     expect(words('distanceBars')).toMatch(
       /SunCoin, made up.*96.*104.*96.*104.*average 100: every close is 4 away/
     );
@@ -1914,7 +1854,7 @@ describe('LessonArt', () => {
     expect(words('countBarsBands')).toMatch(
       /after a first close beyond a line.*44\.7.*33\.9.*back to middle.*in 10 days.*62\.1.*53\.7.*next close.*also beyond.*over the top line.*white: under the bottom line.*132 and 121 events/
     );
-    // Lesson 59: our counts after a squeeze, and after a first close beyond a band; a made-up squeeze with two ways out
+    // Lesson 61: our counts after a squeeze, and after a first close beyond a band; a made-up squeeze with two ways out
     expect(words('countBarsSqueeze')).toMatch(
       /wider swings in the next 10 days.*74\.5.*after a.*squeeze.*80\.4.*any very.*calm stretch.*48\.5.*any.*day.*47 squeezes, 3 coins.*a squeeze spots a calm, not a special one/
     );
@@ -1928,7 +1868,7 @@ describe('LessonArt', () => {
     // Five calm candles (three up, two down), four candles climbing and four falling
     expect(exits.querySelectorAll('g[class*="up"]').length).toBe(3 + 4);
     expect(exits.querySelectorAll('g[class*="down"]').length).toBe(2 + 4);
-    // Lesson 60: our count of a flat 3% stop, three distances, fourteen days smoothed, our counts of stops and targets, a stop sum, Bitcoin's real days
+    // Lesson 62: our count of a flat 3% stop, three distances, fourteen days smoothed, our counts of stops and targets, a stop sum, Bitcoin's real days
     expect(words('fixedStops')).toMatch(
       /a stop 3% under the close.*54.*Bitcoin.*75.*Solana.*75.*LINK.*reached within 5 days.*the same 3%, three very different coins/
     );
@@ -1956,7 +1896,7 @@ describe('LessonArt', () => {
     expect(
       render(<LessonArt id="atrSmooth" />).container.querySelectorAll('rect[class*="body"]')
     ).toHaveLength(15);
-    // Lesson 61: a zone top with a close over it and a wick over it, our count of buying the return
+    // Lesson 63: a zone top with a close over it and a wick over it, our count of buying the return
     expect(words('entryTrigger')).toMatch(
       /zone top.*close above:.*trigger met.*wick only:.*not yet.*one event, written before/
     );
@@ -1966,7 +1906,7 @@ describe('LessonArt', () => {
     const trigger = render(<LessonArt id="entryTrigger" />).container;
     // Two candles, both up: one closes over the line, one only pokes a wick over it
     expect(trigger.querySelectorAll('g[class*="up"]')).toHaveLength(2);
-    // Lesson 62: a candle before and after its close, our count of early against waiting, two rows of coins
+    // Lesson 64: a candle before and after its close, our count of early against waiting, two rows of coins
     expect(words('earlyOrProof')).toMatch(
       /level.*early:.*before the close.*proof:.*after the close/
     );
@@ -1983,7 +1923,7 @@ describe('LessonArt', () => {
     expect(
       render(<LessonArt id="earlyOrProof" />).container.querySelectorAll('g[class*="up"]')
     ).toHaveLength(1);
-    // Lesson 63: four ways joined to their orders, a limit that misses by a hair, a cancel rule
+    // Lesson 65: four ways joined to their orders, a limit that misses by a hair, a cancel rule
     expect(words('orderMap')).toMatch(
       /break, turn.*market buy.*after the close.*return, floor.*limit buy.*waits below the price.*early break.*stop buy.*Perpetual only/
     );
@@ -2000,7 +1940,7 @@ describe('LessonArt', () => {
     expect(
       render(<LessonArt id="limitMiss" />).container.querySelectorAll('g[class*="down"]')
     ).toHaveLength(1);
-    // Lesson 64: what the lesson covers, our count of big jumps, three clocks, a map before a street view, our count of the bigger clock
+    // Lesson 66: what the lesson covers, our count of big jumps, three clocks, a map before a street view, our count of the bigger clock
     expect(words('countBarsJumps')).toMatch(
       /higher 10 days later, in %.*5% jump.*47\.4.*8% jump.*44\.0.*10% jump.*44\.9.*any day: 48\.4.*our recipe; overlapping days.*three coins, Bybit spot/
     );
@@ -2025,7 +1965,7 @@ describe('LessonArt', () => {
     expect(
       render(<LessonArt id="countBarsMap" />).container.querySelectorAll('rect[class*="body"]')
     ).toHaveLength(2);
-    // Lesson 65: what the lesson covers, a level with room and a stop under it, our count of stop room
+    // Lesson 67: what the lesson covers, a level with room and a stop under it, our count of stop room
     expect(words('stopRoom')).toMatch(
       /level.*stop.*room.*an ordinary wick reaches the level.*and stops short of the stop/
     );
@@ -2041,7 +1981,7 @@ describe('LessonArt', () => {
         'g[class*="up"], g[class*="down"]'
       )
     ).toHaveLength(2);
-    // Lesson 66: what the lesson covers, one buy and four ways out, a stop and a target, our count of four exits
+    // Lesson 68: what the lesson covers, one buy and four ways out, a stop and a target, our count of four exits
     expect(words('exitFour')).toMatch(
       /Buy.*Target: price rises.*the exchange sells.*Stop: price falls.*the exchange sells.*Sign: a close under.*you sell by hand.*Clock: day 10.*you sell by hand/
     );
@@ -2058,7 +1998,7 @@ describe('LessonArt', () => {
     expect(
       render(<LessonArt id="exitFour" />).container.querySelectorAll('rect[class*="panel"]')
     ).toHaveLength(4);
-    // Lesson 67: a ratchet, our counts of five ways to exit, a stop at the entry price, how you move a stop here
+    // Lesson 69: a ratchet, our counts of five ways to exit, a stop at the entry price, how you move a stop here
     expect(words('ratchetStop')).toMatch(/stop.*up only.*never down.*one click at a time/);
     expect(words('countBarsTrail')).toMatch(
       /average a buy, %.*\+3\.4.*23%.*\+2\.2.*28%.*\+2\.7.*27%.*\+3\.3.*19%.*\+0\.7.*39%.*125 buys, three coins, 30 days.*ended above the buy/
@@ -2079,7 +2019,7 @@ describe('LessonArt', () => {
     expect(
       render(<LessonArt id="countBarsRuns" />).container.querySelectorAll('rect[class*="body"]')
     ).toHaveLength(10);
-    // Lesson 68: what the lesson covers, one pair drawn big, the four kinds, our count of the RSI kinds
+    // Lesson 70: what the lesson covers, one pair drawn big, the four kinds, our count of the RSI kinds
     expect(words('divergenceOne')).toMatch(/price.*the line.*higher high, lower line/);
     expect(words('divergenceKinds')).toMatch(/price on top, the line under it/);
     expect(words('countBarsDivergence')).toMatch(
@@ -2097,7 +2037,7 @@ describe('LessonArt', () => {
     expect(
       render(<LessonArt id="divergenceOne" />).container.querySelectorAll('circle[r="3.5"]')
     ).toHaveLength(4);
-    // Lesson 69: what the lesson covers, a zone with its wrong price and equal odds, our count near an old high
+    // Lesson 71: what the lesson covers, a zone with its wrong price and equal odds, our count near an old high
     expect(words('placeNotOdds')).toMatch(
       /proves it wrong.*zone.*line.*odds: same.*at a zone.*anywhere.*SunCoin, made up/
     );
@@ -2110,7 +2050,7 @@ describe('LessonArt', () => {
     expect(
       render(<LessonArt id="placeNotOdds" />).container.querySelectorAll('rect[class*="body"]')
     ).toHaveLength(2);
-    // Lesson 70: what the lesson covers, five kinds of clue, the five we count, our count of stacked clues
+    // Lesson 72: what the lesson covers, five kinds of clue, the five we count, our count of stacked clues
     expect(words('clueSources')).toMatch(
       /a place.*a shape.*a candle.*a line’s reading.*a bigger clock.*plan.*five kinds of clue/
     );
@@ -2123,14 +2063,14 @@ describe('LessonArt', () => {
     expect(
       render(<LessonArt id="countBarsStack" />).container.querySelectorAll('rect[class*="body"]')
     ).toHaveLength(4);
-    // Lesson 71: what the lesson covers, the eight steps of the reading order
+    // Lesson 73: what the lesson covers, the eight steps of the reading order
     expect(words('readOrder')).toMatch(
       /1\. weekly chart.*2\. the place.*3\. a shape.*4\. line’s two points.*5\. a candle.*6\. trigger, order.*7\. stop and room.*8\. target and size.*one fixed.*order/
     );
     expect(
       render(<LessonArt id="readOrder" />).container.querySelectorAll('rect[class*="panel"]')
     ).toHaveLength(9);
-    // Lesson 72: what the lesson covers, two coins with one chart, a chart beside a fact sheet, four questions, a ladder of sources, can and cannot, the note
+    // Lesson 74: what the lesson covers, two coins with one chart, a chart beside a fact sheet, four questions, a ladder of sources, can and cannot, the note
     expect(words('priceAndThing')).toMatch(
       /BrightCoin.*PlumCoin.*team.*app.*plan.*a logo only.*both made up/
     );
@@ -2158,7 +2098,7 @@ describe('LessonArt', () => {
         'circle[class*="badge"]'
       )
     ).toHaveLength(4);
-    // Lesson 73: what the lesson covers, two price tags, three counts, five coins' rules, the ledger's pay, the schedule, a burn, old numbers, two sizes, a bar half out
+    // Lesson 75: what the lesson covers, two price tags, three counts, five coins' rules, the ledger's pay, the schedule, a burn, old numbers, two sizes, a bar half out
     expect(words('priceTags')).toMatch(
       /bigger\?.*MintCoin.*1\.00 USDT.*bigger\?.*OakCoin.*100\.00 USDT.*\?.*both made up/
     );
@@ -2182,7 +2122,7 @@ describe('LessonArt', () => {
     expect(words('halfOut')).toMatch(
       /SunCoin: 2\.00 USDT.*1,000 million will ever exist.*500 million.*out.*500 million.*not out yet/
     );
-    // Lesson 74: what the lesson covers, a calendar, 36 months, a split, Arbitrum's split, a piece's size, two views of the closes
+    // Lesson 76: what the lesson covers, a calendar, 36 months, a split, Arbitrum's split, a piece's size, two views of the closes
     expect(words('unlockCalendar')).toMatch(
       /100 million.*SunCoin unlock.*on Friday!.*no source.*SunCoin is made up/
     );
@@ -2204,7 +2144,7 @@ describe('LessonArt', () => {
     expect(words('unlockAfter')).toMatch(
       /16 Mar: first unlock starts.*−10\.7%.*−7\.6%.*−1\.9%.*15 Mar: against the 13 Mar close.*18 and 25 Mar: against the 16 Mar close.*not a coin you can trade here/
     );
-    // Lesson 75: what the lesson covers, a banner, three bars, six real blocks, addresses and people, a story beside a count, the fact sheet
+    // Lesson 77: what the lesson covers, a banner, three bars, six real blocks, addresses and people, a story beside a count, the fact sheet
     expect(words('usersBanner')).toMatch(
       /1,000,000 users!.*no date, link or source.*people\? phones\? payments\? clicks\?.*what was counted\?.*AppCoin is made up/
     );
@@ -2223,7 +2163,7 @@ describe('LessonArt', () => {
     expect(words('factSheet')).toMatch(
       /each line: a date and a source.*what it does.*coins out, and the most.*when locked coins open.*how it is used: one count.*what would change my mind/
     );
-    // Lesson 76: what the lesson covers, a made-up post, a made-up explorer page, ten made-up days, a share, a count
+    // Lesson 78: what the lesson covers, a made-up post, a made-up explorer page, ten made-up days, a share, a count
     expect(words('flowPost')).toMatch(
       /made-up post.*7,500 coins just landed.*on an exchange\. Dump coming\?.*Sell now.*Short it.*Ignore it.*three friends answer at once/
     );
@@ -2239,7 +2179,7 @@ describe('LessonArt', () => {
     expect(words('countBarsFlow')).toMatch(
       /higher 30 days later.*60%.*50%.*first 20.*40%.*60%.*next 20.*50%.*55%.*all 40.*amber: after exchanges held fewer.*white: after they held more.*RiverCoin, made up · 40 stretches/
     );
-    // Lesson 77: three made-up books, two bars, a line over a mark, two scales, two rows of coins, five stretches
+    // Lesson 79: three made-up books, two bars, a line over a mark, two scales, two rows of coins, five stretches
     expect(words('stickerBooks')).toMatch(
       /PineCoin, made up: sticker on each book.*8\.00.*ahead.*12\.00.*ahead.*20\.00.*under water.*tag today: 15\.00.*sticker 20\.00 is above today’s price/
     );
@@ -2258,7 +2198,7 @@ describe('LessonArt', () => {
     expect(words('stretchBars')).toMatch(
       /higher 90 days later.*100%.*40.*60%.*150.*90%.*100.*100%.*10.*50%.*200.*days.*dashed: all days 60%.*PineCoin, made up · 500 days under 1/
     );
-    // Lesson 78: three coins, a till, a line over 1.0, an own ratio, a busy and a quiet day, four readings, two pairs of bars
+    // Lesson 80: three coins, a till, a line over 1.0, an own ratio, a busy and a quiet day, four readings, two pairs of bars
     expect(words('threeCoins')).toMatch(
       /SunCoin, made up.*coin A.*sticker.*6\.00.*today.*9\.00.*up.*coin B.*14\.00.*11\.00.*down.*coin C.*5\.00.*5\.00.*level/
     );
@@ -2278,7 +2218,7 @@ describe('LessonArt', () => {
     expect(words('tvlBars')).toMatch(
       /DefiLlama.*all chains, real.*SunCoin, made up.*1,000 coins.*3 Dec.*66\.10 bn.*5 Dec.*57\.25 bn.*at 10\.00.*10,000\.00.*at 8\.00.*8,000\.00.*down 13\.4%.*down 20%/
     );
-    // Lesson 80: two lines, the app against you, five answers, one tagged line, half a journal, two marks on a chart
+    // Lesson 82: two lines, the app against you, five answers, one tagged line, half a journal, two marks on a chart
     expect(words('entryCard')).toMatch(
       /A · Bought SunCoin, lost 15\.61\..*B · SunCoin, 14:00 UTC, made up.*Why in: a break over 8\.15.*In 8\.20, stop 8\.00, target 8\.60.*100 coins, I accept 20\.00.*Why out: worry, sold at 8\.06.*Result: −15\.61 after fees.*Felt: rushed.*Plan kept: 4 yes, exit no/
     );
@@ -2299,7 +2239,7 @@ describe('LessonArt', () => {
     expect(
       render(<LessonArt id="halfJournal" />).container.querySelectorAll('rect[class*="dashed"]')
     ).toHaveLength(3);
-    // Lesson 81: Lena's four, twenty results, two accounts, a ruler in R, win side against loss side
+    // Lesson 84: Lena's four, twenty results, two accounts, a ruler in R, win side against loss side
     expect(words('threeInFour')).toMatch(
       /Lena, made up.*win.*win.*loss.*win.*start.*now.*wins most, balance lower/
     );
@@ -2321,7 +2261,7 @@ describe('LessonArt', () => {
     );
     expect(tradeBars.filter((r) => /up/.test(r.getAttribute('class') ?? ''))).toHaveLength(8);
     expect(tradeBars.filter((r) => /down/.test(r.getAttribute('class') ?? ''))).toHaveLength(12);
-    // Lesson 82: the luck ranges, the true rates, the streak odds, the account line, the two tag tables
+    // Lesson 85: the luck ranges, the true rates, the streak odds, the account line, the two tag tables
     expect(words('luckBars')).toMatch(
       /a fair flip, made up.*10 trades · 2 to 8 wins.*20 trades · 6 to 14 wins.*50 trades · 18 to 32 wins.*100 trades · 40 to 60 wins.*400 trades · 180 to 220 wins.*half.*dot: 12 wins in 20/
     );
@@ -2337,7 +2277,7 @@ describe('LessonArt', () => {
     expect(words('tagTable')).toMatch(
       /24 trades.*chased 5 of 6.*83% lost.*others 7 of 18.*39% lost.*luck alone.*15\.5 in 100.*120 trades.*chased 25 of 30.*83% lost.*others 35 of 90.*39% lost.*luck alone.*4 in 100,000/
     );
-    // The account line of Lesson 81's 20 results from 1,000.00: the peak after trade 4, the low after 9, 1,115.00 after 19, the end 1,094.00
+    // The account line of Lesson 84's 20 results from 1,000.00: the peak after trade 4, the low after 9, 1,115.00 after 19, the end 1,094.00
     const results = [
       38, -25, -22.5, 51, -25, -18, 27.5, -25, -24, 70, -25, 62.5, -20, -25, 33, -23, 41, -19.5, 44,
       -21,
@@ -2360,12 +2300,12 @@ describe('LessonArt', () => {
     expect(
       render(<LessonArt id="tagTable" />).container.querySelectorAll('rect[class*="down"]')
     ).toHaveLength(4);
-    // Lesson 83: two plans, a sheet of five lines, ten trades in R, one real trade as three lines
+    // Lesson 86: two plans, a sheet of five lines, ten trades in R, one real trade as three lines
     expect(words('ruleOrFeel')).toMatch(
       /Zoe’s plan.*buy when it.*looks strong.*Mia’s plan.*a close above the.*highest price of.*the 20 days before.*then buy at.*the next open.*same chart, two plans/
     );
     expect(words('ruleSheet')).toMatch(
-      /1 Trigger \(Lesson 61\).*2 Stop \(Lesson 65\).*3 Exit \(Lesson 66\).*4 Size \(Lesson 17\).*5 What I skip.*same.*trades.*one sheet, two readers/
+      /1 Trigger \(Lesson 63\).*2 Stop \(Lesson 67\).*3 Exit \(Lesson 68\).*4 Size \(Lesson 19\).*5 What I skip.*same.*trades.*one sheet, two readers/
     );
     expect(words('tradeTally')).toMatch(
       /SunCoin, made up, in R.*−1.*\+2.*−1.*−1.*\+2.*−1.*\+1\.5.*−1.*−1.*\+2.*wins \+7\.5R · losses −6\.0R.*total \+1\.5R.*line: the running total/
@@ -2393,7 +2333,7 @@ describe('LessonArt', () => {
         100 /
         (Math.round((111_256.3 - 106_806.05) * 100) / 100),
     ]).toEqual([106_806.05, 120_156.8, 2]);
-    // Lesson 84: two real days, four log rows, the gap to the level, 63 trades, three coins, ranges, the fall
+    // Lesson 87: two real days, four log rows, the gap to the level, 63 trades, three coins, ranges, the fall
     expect(words('twoTrades')).toMatch(
       /10 Jul 2025.*Target 120,156\.80.*Buy 111,256\.30.*Stop 106,806\.05.*target hit: \+2\.00R.*17 Sep 2025.*Target 126,135\.90.*Buy 116,792\.50.*Stop 112,120\.80.*stop hit: −1\.00R.*the same rule, two real days/
     );
@@ -2406,31 +2346,9 @@ describe('LessonArt', () => {
     expect(words('coinTally')).toMatch(
       /Bitcoin.*Solana.*Chainlink.*all 195.*solid: before fees · faded: after fees/
     );
-    expect(words('windowRange')).toMatch(
-      /63 trades: win rate 30% to 56%.*windows of 25: win rate 36% to 52%.*windows of 25: R −0\.05 to \+0\.44.*39 overlapping windows/
-    );
     expect(words('logCurve')).toMatch(
       /High \+3\.00R, trade 3.*9 Aug 2021.*Low −3\.36R, trade 17.*16 Dec 2022.*End \+7\.80R.*fall 6\.36R/
     );
-    expect(words('btTally')).toMatch(
-      /5 Jul 2021 to 20 Dec 2026.*\+7\.80R.*63 trades: 27 up, 36 down/
-    );
-    // The 63 bars: 27 green, 36 red; the running total ends at 7.80 R (104 − 7.8 × 6 = 57.2) and the 63 results add to it
-    const bt = Array.from(
-      render(<LessonArt id="btTally" />).container.querySelectorAll('rect[class*="body"]')
-    );
-    expect(bt.filter((r) => /up/.test(r.getAttribute('class') ?? ''))).toHaveLength(27);
-    expect(bt.filter((r) => /down/.test(r.getAttribute('class') ?? ''))).toHaveLength(36);
-    expect(
-      Number(
-        render(<LessonArt id="btTally" />)
-          .container.querySelector('path')!
-          .getAttribute('d')!
-          .split(' L ')
-          .pop()!
-          .split(' ')[1]
-      )
-    ).toBeCloseTo(57.2, 6);
     // The log curve's last point is the same +7.80R, at 100 − 7.8 × 6.2
     expect(
       Number(
@@ -2446,7 +2364,7 @@ describe('LessonArt', () => {
     expect(
       render(<LessonArt id="coinTally" />).container.querySelectorAll('rect[class*="body"]')
     ).toHaveLength(8);
-    // Lesson 85: the best of many, six stops, the split, six years, nine falls, four sizes
+    // Lesson 88: the best of many, six stops, the split, six years, nine falls, four sizes
     const cls = (id: LessonArtId, sel: string) =>
       Array.from(render(<LessonArt id={id} />).container.querySelectorAll(sel)).map(
         (r) => r.getAttribute('class') ?? ''
@@ -2482,7 +2400,7 @@ describe('LessonArt', () => {
     expect(words('ruinBars')).toMatch(
       /chance of falling to half.*about 0%.*1%.*about 0\.2%.*2%.*about 14%.*5%.*about 50%.*10%.*share risked a trade.*made up, worked out exactly/
     );
-    // Lesson 86 (2026-12-22): one win in eight, and a batch of 25, made up; wins above the line, losses below
+    // Lesson 89 (2026-12-22): one win in eight, and a batch of 25, made up; wins above the line, losses below
     expect(words('oneInEight')).toMatch(
       /Zoe’s first eight trades.*\+2R.*seven stops, −1R each.*−5R in all.*made up/
     );
@@ -2497,7 +2415,7 @@ describe('LessonArt', () => {
     expect(batch.filter((c) => /up/.test(c))).toHaveLength(9);
     expect(batch.filter((c) => /down/.test(c))).toHaveLength(16);
     expect(6 * 2 + 3 * 1.5 - 16).toBe(0.5);
-    // Lesson 87 (2026-12-22): the plan and the urge, a scale, the risk doubled; green and red only for gain and loss
+    // Lesson 90 (2026-12-22): the plan and the urge, a scale, the risk doubled; green and red only for gain and loss
     expect(words('lossTwoRooms')).toMatch(
       /Plan.*Urge.*stop hit,.*plan kept.*−12\.00.*Buy.*made up/
     );
@@ -2527,7 +2445,7 @@ describe('LessonArt', () => {
     expect(1500 / 10000).toBe(0.15);
     expect(4 * 100).toBe(400);
     expect(words('peekAfterLoss')).toMatch(/Loss.*pain.*Win it.*back.*Chase.*a loss.*First.*step/);
-    // Lesson 88 (2026-12-22): twenty trades, wins up in green and losses down in red, one run of three ringed; a door with no words
+    // Lesson 91 (2026-12-22): twenty trades, wins up in green and losses down in red, one run of three ringed; a door with no words
     expect(words('peekTooSure')).toMatch(/Win.*streak.*Busy.*week.*Hurry.*to join.*Steady.*size/);
     expect(words('streakBars')).toMatch(
       /20 trades, in order.*three wins in a row.*9 wins up, 11 losses down.*made up/
@@ -2544,7 +2462,7 @@ describe('LessonArt', () => {
     expect(streakKinds.join('').match(/1{3,}/g)).toEqual(['111']);
     expect(streakKinds.join('').indexOf('111')).toBe(4);
     expect(words('fomoDoor')).toBe('');
-    // Lesson 89 (2026-12-22): 1,000 dots with 16 lit in amber; a tag on a sinking coin, down 30% in red only
+    // Lesson 92 (2026-12-22): 1,000 dots with 16 lit in amber; a tag on a sinking coin, down 30% in red only
     expect(words('peekStories')).toMatch(/Agree.*only.*Winners.*only.*Price.*paid.*Own.*records/);
     expect(words('leaderboard')).toMatch(
       /1,000 traders.*16 green six months running.*984 are not on the list.*made up: luck alone/
@@ -2567,7 +2485,7 @@ describe('LessonArt', () => {
     expect(cls('sunkTag', 'text[class*="down"]')).toHaveLength(1);
     expect(cls('sunkTag', '[class*="up"]')).toHaveLength(0);
     expect((100 * 10 - 100 * 7) / (100 * 10)).toBe(0.3);
-    // Lesson 90 (2026-12-22): a red candle over a Close button, an if-then card with a belt; red only for the falling candle
+    // Lesson 93 (2026-12-22): a red candle over a Close button, an if-then card with a belt; red only for the falling candle
     expect(words('peekSteady')).toMatch(
       /Notice.*the urge.*Pause.*ten min.*If-then.*rule.*Rest.*a result/
     );
@@ -2580,7 +2498,7 @@ describe('LessonArt', () => {
     expect(cls('ifThenCard', '[class*="up"]')).toHaveLength(0);
     expect(cls('ifThenCard', '[class*="down"]')).toHaveLength(0);
     expect(10000 * 0.02).toBe(200);
-    // Lesson 91 (2026-12-22): two rooms with the same coin; the real closes of 2 to 5 December 2026 as four bars, three of them red
+    // Lesson 94 (2026-12-22): two rooms with the same coin; the real closes of 2 to 5 December 2026 as four bars, three of them red
     expect(words('peekPracticeLive')).toMatch(
       /Paper.*money.*What it.*leaves out.*Heavier.*loss.*What it.*tells you/
     );
@@ -2598,7 +2516,7 @@ describe('LessonArt', () => {
       +(500 * 0.269).toFixed(2),
       +((4.2 / 100) * 10000).toFixed(2),
     ]).toEqual([15852.9, 134.5, 420]);
-    // Lesson 92 (2026-12-22): two accounts of six months, one total; a short list and a longer one; one account's 24 trades;
+    // Lesson 95 (2026-12-22): two accounts of six months, one total; a short list and a longer one; one account's 24 trades;
     // Bitcoin's two stretches and its half fall (the fallbacks of the two chart scenes)
     expect(words('peekReadyCheck')).toMatch(
       /What the.*weeks held.*Enough.*trades.*Rate, size.*worst run.*Write it.*down/
@@ -2651,7 +2569,7 @@ describe('LessonArt', () => {
       +(43081.3 * 2).toFixed(2),
       Math.round((1 - 46444.3 / 86616.3) * 1000) / 10,
     ]).toEqual([43535, 0.5026, 50.3, 86162.6, 46.4]);
-    // Lesson 93 (2026-12-22): two bars in proportion for 1% of two accounts and for one flat fee; an envelope; a month with one
+    // Lesson 96 (2026-12-22): two bars in proportion for 1% of two accounts and for one flat fee; an envelope; a month with one
     // circled day; a ladder of three steps; a jar with a coin sliding out. No green or red: nothing here is a gain or a loss
     expect(words('peekMoneyRules')).toMatch(
       /Risk.*capital.*Small.*account.*Review and.*growth.*Rule and.*reason/
@@ -2694,7 +2612,7 @@ describe('LessonArt', () => {
       expect(cls(id, '[class*="up"]'), id).toHaveLength(0);
       expect(cls(id, '[class*="down"]'), id).toHaveLength(0);
     }
-    // Lesson 94 (2026-12-22): a phone and a crossed-out message beside a locked door; three checks; a password and a code
+    // Lesson 97 (2026-12-22): a phone and a crossed-out message beside a locked door; three checks; a password and a code
     // opening a lock; a coin, a fee slip and a stop line; the sums of 10.00 at 0.1% each way, in words; four second ways in;
     // a sheet with five column heads; two signposts. No green or red: nothing here is a gain or a loss
     expect(words('peekPlatformCheck')).toMatch(
@@ -2738,7 +2656,7 @@ describe('LessonArt', () => {
       expect(cls(id, '[class*="up"]'), id).toHaveLength(0);
       expect(cls(id, '[class*="down"]'), id).toHaveLength(0);
     }
-    // Lesson 95 (2026-12-23): eight loose notes, a card of eight numbered lines, Zoe's eight lines, three boxes, a short clue list.
+    // Lesson 98 (2026-12-23): eight loose notes, a card of eight numbered lines, Zoe's eight lines, three boxes, a short clue list.
     // Amber and white only: nothing here is a gain or a loss
     expect(words('peekPlanPage')).toMatch(
       /One page.*for all.*Eight.*lines.*Size and.*limits.*Keep.*a copy/
@@ -2765,7 +2683,7 @@ describe('LessonArt', () => {
       expect(cls(id, '[class*="up"]'), id).toHaveLength(0);
       expect(cls(id, '[class*="down"]'), id).toHaveLength(0);
     }
-    // Lesson 96 (2026-12-23): the peek, and four tiles, amber and white only
+    // Lesson 99 (2026-12-23): the peek, and four tiles, amber and white only
     expect(words('peekBadDay')).toMatch(
       /Hard.*days.*Read the.*page.*Silent.*lines.*Change.*at review/
     );
@@ -2773,7 +2691,7 @@ describe('LessonArt', () => {
     expect(cls('fourHardDays', 'rect[class*="stroke"]')).toHaveLength(4);
     expect(cls('fourHardDays', '[class*="up"]')).toHaveLength(0);
     expect(cls('fourHardDays', '[class*="down"]')).toHaveLength(0);
-    // Lesson 97 (2026-12-23): the peek, 25 trades with five stops in a row, 25 rows of five boxes, four batches, three strips
+    // Lesson 100 (2026-12-23): the peek, 25 trades with five stops in a row, 25 rows of five boxes, four batches, three strips
     expect(words('peekFirstRun')).toMatch(
       /A batch.*of 25.*Score the.*following.*What 25.*can show.*Paper is.*not real/
     );
@@ -2805,7 +2723,7 @@ describe('LessonArt', () => {
       true,
       '0.488',
     ]);
-    // Lesson 79: twelve results, a balance, a note at the time, where it lives in the app, a loop of four
+    // Lesson 81: twelve results, a balance, a note at the time, where it lives in the app, a loop of four
     expect(words('twelveTrades')).toMatch(
       /SunCoin, made up, after fees.*\+96\.00.*3 wins.*9 losses/
     );
@@ -2926,5 +2844,35 @@ describe('LessonArt', () => {
     // the dots, then 7 ledger copies, each with a halo
     expect(container.querySelectorAll('circle[r="1.25"]').length).toBe(WORLD_DOTS.length);
     expect(container.querySelectorAll('circle[r="11"]').length).toBe(7);
+  });
+});
+
+describe('LessonArt figures on a narrow screen', () => {
+  const texts = (id: LessonArtId) => [
+    ...render(<LessonArt id={id} />).container.querySelectorAll('text'),
+  ];
+  const y = (t: Element) => Number(t.getAttribute('y'));
+
+  it.each(['countBarsWedges', 'countBarsTriangles'] as const)(
+    'should set %s’s two percentages side by side, on one line',
+    (id) => {
+      const percents = texts(id).filter((t) => /^\d+%$/.test(t.textContent ?? ''));
+      for (let i = 0; i < percents.length; i += 2) {
+        expect(y(percents[i])).toBe(y(percents[i + 1]));
+        expect(percents[i].getAttribute('x')).not.toBe(percents[i + 1].getAttribute('x'));
+      }
+    }
+  );
+
+  it('should keep the three-in-four caption under the loss bar and its word', () => {
+    const all = texts('threeInFour');
+    const at = (words: string) => y(all.find((t) => t.textContent === words)!);
+    expect(at('wins most, balance lower')).toBeGreaterThanOrEqual(at('loss') + 14);
+  });
+
+  it('should keep the by-year figures clear of the years', () => {
+    const all = texts('yearBars');
+    const figure = y(all.find((t) => t.textContent === '−0.43')!);
+    expect(y(all.find((t) => t.textContent === '2022')!) - figure).toBeGreaterThanOrEqual(12);
   });
 });

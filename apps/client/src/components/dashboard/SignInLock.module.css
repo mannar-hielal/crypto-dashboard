@@ -160,6 +160,11 @@
     flex-direction: row;
     gap: 10px;
     padding: 4px 12px;
+    /* Solid: the prompt sits on the panel's header, and see-through the two titles print over each
+       other */
+    background: var(--color-bg-panel);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   .message {

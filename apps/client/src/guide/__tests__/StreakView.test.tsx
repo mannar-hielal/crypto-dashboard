@@ -42,7 +42,7 @@ describe('StreakView', () => {
     render(<StreakView accessToken="t" itemId="lesson-01" onContinue={() => {}} />);
     expect(document.querySelector(guideSelector('lesson.xp'))).toBeNull();
     act(() => useRewardStore.getState().paid('lesson-01', 15));
-    expect(screen.getByText('+15 XP')).toBeTruthy();
+    expect(screen.getByText('+15 XP for your weekly league')).toBeTruthy();
   });
 
   it('should read the habits with the token and show the streak and the line', async () => {

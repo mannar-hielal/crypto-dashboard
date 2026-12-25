@@ -3,6 +3,7 @@ User-agent: *
 Allow: /
 Allow: /how-it-works
 Allow: /chart
+Allow: /support
 Allow: /login
 Allow: /register
 Allow: /forgot-password
@@ -16,6 +17,7 @@ Disallow: /dashboard
 Disallow: /path
 Disallow: /profile
 Disallow: /leaderboard
+Disallow: /admin/
 Disallow: /unverified
 Disallow: /verify-email
 Disallow: /verify-email-change

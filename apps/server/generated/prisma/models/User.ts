@@ -348,6 +348,7 @@ export type UserWhereInput = {
   learningTime?: Prisma.LearningTimeListRelationFilter
   xpEvents?: Prisma.XpEventListRelationFilter
   leagueMembers?: Prisma.LeagueMemberListRelationFilter
+  lessonFeedback?: Prisma.LessonFeedbackListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -386,6 +387,7 @@ export type UserOrderByWithRelationInput = {
   learningTime?: Prisma.LearningTimeOrderByRelationAggregateInput
   xpEvents?: Prisma.XpEventOrderByRelationAggregateInput
   leagueMembers?: Prisma.LeagueMemberOrderByRelationAggregateInput
+  lessonFeedback?: Prisma.LessonFeedbackOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -427,6 +429,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   learningTime?: Prisma.LearningTimeListRelationFilter
   xpEvents?: Prisma.XpEventListRelationFilter
   leagueMembers?: Prisma.LeagueMemberListRelationFilter
+  lessonFeedback?: Prisma.LessonFeedbackListRelationFilter
 }, "id" | "email" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -517,6 +520,7 @@ export type UserCreateInput = {
   learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -555,6 +559,7 @@ export type UserUncheckedCreateInput = {
   learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -593,6 +598,7 @@ export type UserUpdateInput = {
   learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -631,6 +637,7 @@ export type UserUncheckedUpdateInput = {
   learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -900,6 +907,20 @@ export type UserUpdateOneRequiredWithoutLeagueMembersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLeagueMembersInput, Prisma.UserUpdateWithoutLeagueMembersInput>, Prisma.UserUncheckedUpdateWithoutLeagueMembersInput>
 }
 
+export type UserCreateNestedOneWithoutLessonFeedbackInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLessonFeedbackInput, Prisma.UserUncheckedCreateWithoutLessonFeedbackInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLessonFeedbackInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutLessonFeedbackNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLessonFeedbackInput, Prisma.UserUncheckedCreateWithoutLessonFeedbackInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLessonFeedbackInput
+  upsert?: Prisma.UserUpsertWithoutLessonFeedbackInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLessonFeedbackInput, Prisma.UserUpdateWithoutLessonFeedbackInput>, Prisma.UserUncheckedUpdateWithoutLessonFeedbackInput>
+}
+
 export type UserCreateNestedOneWithoutRefreshTokensInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutRefreshTokensInput, Prisma.UserUncheckedCreateWithoutRefreshTokensInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutRefreshTokensInput
@@ -1075,6 +1096,7 @@ export type UserCreateWithoutActivityDaysInput = {
   learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutActivityDaysInput = {
@@ -1112,6 +1134,7 @@ export type UserUncheckedCreateWithoutActivityDaysInput = {
   learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutActivityDaysInput = {
@@ -1165,6 +1188,7 @@ export type UserUpdateWithoutActivityDaysInput = {
   learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutActivityDaysInput = {
@@ -1202,6 +1226,7 @@ export type UserUncheckedUpdateWithoutActivityDaysInput = {
   learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutLearningProgressInput = {
@@ -1239,6 +1264,7 @@ export type UserCreateWithoutLearningProgressInput = {
   learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutLearningProgressInput = {
@@ -1276,6 +1302,7 @@ export type UserUncheckedCreateWithoutLearningProgressInput = {
   learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLearningProgressInput = {
@@ -1329,6 +1356,7 @@ export type UserUpdateWithoutLearningProgressInput = {
   learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLearningProgressInput = {
@@ -1366,6 +1394,7 @@ export type UserUncheckedUpdateWithoutLearningProgressInput = {
   learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutLearningEventsInput = {
@@ -1403,6 +1432,7 @@ export type UserCreateWithoutLearningEventsInput = {
   learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutLearningEventsInput = {
@@ -1440,6 +1470,7 @@ export type UserUncheckedCreateWithoutLearningEventsInput = {
   learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLearningEventsInput = {
@@ -1493,6 +1524,7 @@ export type UserUpdateWithoutLearningEventsInput = {
   learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLearningEventsInput = {
@@ -1530,6 +1562,7 @@ export type UserUncheckedUpdateWithoutLearningEventsInput = {
   learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutLearningTimeInput = {
@@ -1567,6 +1600,7 @@ export type UserCreateWithoutLearningTimeInput = {
   learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutLearningTimeInput = {
@@ -1604,6 +1638,7 @@ export type UserUncheckedCreateWithoutLearningTimeInput = {
   learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLearningTimeInput = {
@@ -1657,6 +1692,7 @@ export type UserUpdateWithoutLearningTimeInput = {
   learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLearningTimeInput = {
@@ -1694,6 +1730,7 @@ export type UserUncheckedUpdateWithoutLearningTimeInput = {
   learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutXpEventsInput = {
@@ -1731,6 +1768,7 @@ export type UserCreateWithoutXpEventsInput = {
   learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
   learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutXpEventsInput = {
@@ -1768,6 +1806,7 @@ export type UserUncheckedCreateWithoutXpEventsInput = {
   learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
   learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutXpEventsInput = {
@@ -1821,6 +1860,7 @@ export type UserUpdateWithoutXpEventsInput = {
   learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
   learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutXpEventsInput = {
@@ -1858,6 +1898,7 @@ export type UserUncheckedUpdateWithoutXpEventsInput = {
   learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
   learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutLeagueMembersInput = {
@@ -1895,6 +1936,7 @@ export type UserCreateWithoutLeagueMembersInput = {
   learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
   learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutLeagueMembersInput = {
@@ -1932,6 +1974,7 @@ export type UserUncheckedCreateWithoutLeagueMembersInput = {
   learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
   learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLeagueMembersInput = {
@@ -1985,6 +2028,7 @@ export type UserUpdateWithoutLeagueMembersInput = {
   learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
   learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeagueMembersInput = {
@@ -2022,6 +2066,175 @@ export type UserUncheckedUpdateWithoutLeagueMembersInput = {
   learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
   learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutLessonFeedbackInput = {
+  id?: string
+  email: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  termsAcceptedIp?: string | null
+  fillEmailOptIn?: boolean
+  fillEmailOptInAt?: Date | string | null
+  deletionRequestedAt?: Date | string | null
+  deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
+  account?: Prisma.AccountCreateNestedOneWithoutUserInput
+  trades?: Prisma.TradeCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  positions?: Prisma.PositionCreateNestedManyWithoutUserInput
+  journalEntries?: Prisma.JournalEntryCreateNestedManyWithoutUserInput
+  balanceEvents?: Prisma.BalanceEventCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  verificationTokens?: Prisma.VerificationTokenCreateNestedManyWithoutUserInput
+  emailChangeTokens?: Prisma.EmailChangeTokenCreateNestedManyWithoutUserInput
+  activityDays?: Prisma.UserActivityCreateNestedManyWithoutUserInput
+  learningProgress?: Prisma.LearningProgressCreateNestedManyWithoutUserInput
+  learningEvents?: Prisma.LearningEventCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutLessonFeedbackInput = {
+  id?: string
+  email: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  emailVerifiedAt?: Date | string | null
+  termsAcceptedAt?: Date | string | null
+  termsAcceptedIp?: string | null
+  fillEmailOptIn?: boolean
+  fillEmailOptInAt?: Date | string | null
+  deletionRequestedAt?: Date | string | null
+  deletionWarningSentAt?: Date | string | null
+  avatarId?: string | null
+  dailyGoalMinutes?: number
+  ladderHidden?: boolean
+  reminderHour?: number | null
+  timeZone?: string | null
+  lastReminderOn?: string | null
+  account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
+  trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  positions?: Prisma.PositionUncheckedCreateNestedManyWithoutUserInput
+  journalEntries?: Prisma.JournalEntryUncheckedCreateNestedManyWithoutUserInput
+  balanceEvents?: Prisma.BalanceEventUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  verificationTokens?: Prisma.VerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  emailChangeTokens?: Prisma.EmailChangeTokenUncheckedCreateNestedManyWithoutUserInput
+  activityDays?: Prisma.UserActivityUncheckedCreateNestedManyWithoutUserInput
+  learningProgress?: Prisma.LearningProgressUncheckedCreateNestedManyWithoutUserInput
+  learningEvents?: Prisma.LearningEventUncheckedCreateNestedManyWithoutUserInput
+  learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
+  xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutLessonFeedbackInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLessonFeedbackInput, Prisma.UserUncheckedCreateWithoutLessonFeedbackInput>
+}
+
+export type UserUpsertWithoutLessonFeedbackInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLessonFeedbackInput, Prisma.UserUncheckedUpdateWithoutLessonFeedbackInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLessonFeedbackInput, Prisma.UserUncheckedCreateWithoutLessonFeedbackInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLessonFeedbackInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLessonFeedbackInput, Prisma.UserUncheckedUpdateWithoutLessonFeedbackInput>
+}
+
+export type UserUpdateWithoutLessonFeedbackInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fillEmailOptIn?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  account?: Prisma.AccountUpdateOneWithoutUserNestedInput
+  trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  positions?: Prisma.PositionUpdateManyWithoutUserNestedInput
+  journalEntries?: Prisma.JournalEntryUpdateManyWithoutUserNestedInput
+  balanceEvents?: Prisma.BalanceEventUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  verificationTokens?: Prisma.VerificationTokenUpdateManyWithoutUserNestedInput
+  emailChangeTokens?: Prisma.EmailChangeTokenUpdateManyWithoutUserNestedInput
+  activityDays?: Prisma.UserActivityUpdateManyWithoutUserNestedInput
+  learningProgress?: Prisma.LearningProgressUpdateManyWithoutUserNestedInput
+  learningEvents?: Prisma.LearningEventUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLessonFeedbackInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  termsAcceptedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fillEmailOptIn?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fillEmailOptInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionWarningSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  avatarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dailyGoalMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  ladderHidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  reminderHour?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timeZone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastReminderOn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
+  trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  positions?: Prisma.PositionUncheckedUpdateManyWithoutUserNestedInput
+  journalEntries?: Prisma.JournalEntryUncheckedUpdateManyWithoutUserNestedInput
+  balanceEvents?: Prisma.BalanceEventUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  verificationTokens?: Prisma.VerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  emailChangeTokens?: Prisma.EmailChangeTokenUncheckedUpdateManyWithoutUserNestedInput
+  activityDays?: Prisma.UserActivityUncheckedUpdateManyWithoutUserNestedInput
+  learningProgress?: Prisma.LearningProgressUncheckedUpdateManyWithoutUserNestedInput
+  learningEvents?: Prisma.LearningEventUncheckedUpdateManyWithoutUserNestedInput
+  learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
+  xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
+  leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRefreshTokensInput = {
@@ -2059,6 +2272,7 @@ export type UserCreateWithoutRefreshTokensInput = {
   learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRefreshTokensInput = {
@@ -2096,6 +2310,7 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRefreshTokensInput = {
@@ -2149,6 +2364,7 @@ export type UserUpdateWithoutRefreshTokensInput = {
   learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRefreshTokensInput = {
@@ -2186,6 +2402,7 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -2223,6 +2440,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -2260,6 +2478,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -2313,6 +2532,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -2350,6 +2570,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutVerificationTokensInput = {
@@ -2387,6 +2608,7 @@ export type UserCreateWithoutVerificationTokensInput = {
   learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutVerificationTokensInput = {
@@ -2424,6 +2646,7 @@ export type UserUncheckedCreateWithoutVerificationTokensInput = {
   learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutVerificationTokensInput = {
@@ -2477,6 +2700,7 @@ export type UserUpdateWithoutVerificationTokensInput = {
   learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerificationTokensInput = {
@@ -2514,6 +2738,7 @@ export type UserUncheckedUpdateWithoutVerificationTokensInput = {
   learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEmailChangeTokensInput = {
@@ -2551,6 +2776,7 @@ export type UserCreateWithoutEmailChangeTokensInput = {
   learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmailChangeTokensInput = {
@@ -2588,6 +2814,7 @@ export type UserUncheckedCreateWithoutEmailChangeTokensInput = {
   learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmailChangeTokensInput = {
@@ -2641,6 +2868,7 @@ export type UserUpdateWithoutEmailChangeTokensInput = {
   learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmailChangeTokensInput = {
@@ -2678,6 +2906,7 @@ export type UserUncheckedUpdateWithoutEmailChangeTokensInput = {
   learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAccountInput = {
@@ -2715,6 +2944,7 @@ export type UserCreateWithoutAccountInput = {
   learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAccountInput = {
@@ -2752,6 +2982,7 @@ export type UserUncheckedCreateWithoutAccountInput = {
   learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAccountInput = {
@@ -2805,6 +3036,7 @@ export type UserUpdateWithoutAccountInput = {
   learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountInput = {
@@ -2842,6 +3074,7 @@ export type UserUncheckedUpdateWithoutAccountInput = {
   learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPositionsInput = {
@@ -2879,6 +3112,7 @@ export type UserCreateWithoutPositionsInput = {
   learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPositionsInput = {
@@ -2916,6 +3150,7 @@ export type UserUncheckedCreateWithoutPositionsInput = {
   learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPositionsInput = {
@@ -2969,6 +3204,7 @@ export type UserUpdateWithoutPositionsInput = {
   learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPositionsInput = {
@@ -3006,6 +3242,7 @@ export type UserUncheckedUpdateWithoutPositionsInput = {
   learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutOrdersInput = {
@@ -3043,6 +3280,7 @@ export type UserCreateWithoutOrdersInput = {
   learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOrdersInput = {
@@ -3080,6 +3318,7 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOrdersInput = {
@@ -3133,6 +3372,7 @@ export type UserUpdateWithoutOrdersInput = {
   learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrdersInput = {
@@ -3170,6 +3410,7 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTradesInput = {
@@ -3207,6 +3448,7 @@ export type UserCreateWithoutTradesInput = {
   learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTradesInput = {
@@ -3244,6 +3486,7 @@ export type UserUncheckedCreateWithoutTradesInput = {
   learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTradesInput = {
@@ -3297,6 +3540,7 @@ export type UserUpdateWithoutTradesInput = {
   learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTradesInput = {
@@ -3334,6 +3578,7 @@ export type UserUncheckedUpdateWithoutTradesInput = {
   learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutJournalEntriesInput = {
@@ -3371,6 +3616,7 @@ export type UserCreateWithoutJournalEntriesInput = {
   learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutJournalEntriesInput = {
@@ -3408,6 +3654,7 @@ export type UserUncheckedCreateWithoutJournalEntriesInput = {
   learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutJournalEntriesInput = {
@@ -3461,6 +3708,7 @@ export type UserUpdateWithoutJournalEntriesInput = {
   learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutJournalEntriesInput = {
@@ -3498,6 +3746,7 @@ export type UserUncheckedUpdateWithoutJournalEntriesInput = {
   learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutBalanceEventsInput = {
@@ -3535,6 +3784,7 @@ export type UserCreateWithoutBalanceEventsInput = {
   learningTime?: Prisma.LearningTimeCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutBalanceEventsInput = {
@@ -3572,6 +3822,7 @@ export type UserUncheckedCreateWithoutBalanceEventsInput = {
   learningTime?: Prisma.LearningTimeUncheckedCreateNestedManyWithoutUserInput
   xpEvents?: Prisma.XpEventUncheckedCreateNestedManyWithoutUserInput
   leagueMembers?: Prisma.LeagueMemberUncheckedCreateNestedManyWithoutUserInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutBalanceEventsInput = {
@@ -3625,6 +3876,7 @@ export type UserUpdateWithoutBalanceEventsInput = {
   learningTime?: Prisma.LearningTimeUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBalanceEventsInput = {
@@ -3662,6 +3914,7 @@ export type UserUncheckedUpdateWithoutBalanceEventsInput = {
   learningTime?: Prisma.LearningTimeUncheckedUpdateManyWithoutUserNestedInput
   xpEvents?: Prisma.XpEventUncheckedUpdateManyWithoutUserNestedInput
   leagueMembers?: Prisma.LeagueMemberUncheckedUpdateManyWithoutUserNestedInput
+  lessonFeedback?: Prisma.LessonFeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -3685,6 +3938,7 @@ export type UserCountOutputType = {
   learningTime: number
   xpEvents: number
   leagueMembers: number
+  lessonFeedback: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3703,6 +3957,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   learningTime?: boolean | UserCountOutputTypeCountLearningTimeArgs
   xpEvents?: boolean | UserCountOutputTypeCountXpEventsArgs
   leagueMembers?: boolean | UserCountOutputTypeCountLeagueMembersArgs
+  lessonFeedback?: boolean | UserCountOutputTypeCountLessonFeedbackArgs
 }
 
 /**
@@ -3820,6 +4075,13 @@ export type UserCountOutputTypeCountLeagueMembersArgs<ExtArgs extends runtime.Ty
   where?: Prisma.LeagueMemberWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLessonFeedbackArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LessonFeedbackWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3857,6 +4119,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   learningTime?: boolean | Prisma.User$learningTimeArgs<ExtArgs>
   xpEvents?: boolean | Prisma.User$xpEventsArgs<ExtArgs>
   leagueMembers?: boolean | Prisma.User$leagueMembersArgs<ExtArgs>
+  lessonFeedback?: boolean | Prisma.User$lessonFeedbackArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -3944,6 +4207,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   learningTime?: boolean | Prisma.User$learningTimeArgs<ExtArgs>
   xpEvents?: boolean | Prisma.User$xpEventsArgs<ExtArgs>
   leagueMembers?: boolean | Prisma.User$leagueMembersArgs<ExtArgs>
+  lessonFeedback?: boolean | Prisma.User$lessonFeedbackArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -3968,6 +4232,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     learningTime: Prisma.$LearningTimePayload<ExtArgs>[]
     xpEvents: Prisma.$XpEventPayload<ExtArgs>[]
     leagueMembers: Prisma.$LeagueMemberPayload<ExtArgs>[]
+    lessonFeedback: Prisma.$LessonFeedbackPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -4399,6 +4664,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   learningTime<T extends Prisma.User$learningTimeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$learningTimeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LearningTimePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   xpEvents<T extends Prisma.User$xpEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$xpEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$XpEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leagueMembers<T extends Prisma.User$leagueMembersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$leagueMembersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeagueMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  lessonFeedback<T extends Prisma.User$lessonFeedbackArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$lessonFeedbackArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonFeedbackPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5216,6 +5482,30 @@ export type User$leagueMembersArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.LeagueMemberScalarFieldEnum | Prisma.LeagueMemberScalarFieldEnum[]
+}
+
+/**
+ * User.lessonFeedback
+ */
+export type User$lessonFeedbackArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LessonFeedback
+   */
+  select?: Prisma.LessonFeedbackSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LessonFeedback
+   */
+  omit?: Prisma.LessonFeedbackOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LessonFeedbackInclude<ExtArgs> | null
+  where?: Prisma.LessonFeedbackWhereInput
+  orderBy?: Prisma.LessonFeedbackOrderByWithRelationInput | Prisma.LessonFeedbackOrderByWithRelationInput[]
+  cursor?: Prisma.LessonFeedbackWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LessonFeedbackScalarFieldEnum | Prisma.LessonFeedbackScalarFieldEnum[]
 }
 
 /**

@@ -176,7 +176,7 @@ describe('LessonChart', () => {
     expect(h.range).toHaveBeenLastCalledWith({ from: -4, to: 119 + 12 });
   });
 
-  it('should draw two charts side by side, each with its coin’s name, when a scene has one beside it (Lesson 18)', async () => {
+  it('should draw two charts side by side, each with its coin’s name, when a scene has one beside it (Lesson 20)', async () => {
     const pair: ChartScene = {
       ...scene,
       symbol: 'SOLUSDT',
@@ -288,7 +288,7 @@ describe('LessonChart', () => {
     expect(h.createPriceLine).not.toHaveBeenCalledWith(expect.objectContaining({ price: 106 }));
   });
 
-  it('should widen the price range to hold a level beyond the candles, and only widen it (Lesson 54, 2026-12-22)', async () => {
+  it('should widen the price range to hold a level beyond the candles, and only widen it (Lesson 56, 2026-12-22)', async () => {
     h.applyOptions.mockClear();
     const levels = [{ price: 500, label: 'Far' }];
     render(<LessonChart scene={{ ...scene, levels }} revealed={false} fallback={<p>picture</p>} />);
@@ -312,7 +312,7 @@ describe('LessonChart', () => {
     expect(provider(() => null)).toBeNull();
   });
 
-  it('should switch the widening off with a pass-through when the levels go, as the library ignores undefined (Lesson 54, 2026-12-22)', async () => {
+  it('should switch the widening off with a pass-through when the levels go, as the library ignores undefined (Lesson 56, 2026-12-22)', async () => {
     h.applyOptions.mockClear();
     const view = render(
       <LessonChart
@@ -469,7 +469,7 @@ describe('LessonChart', () => {
     expect(h.removeSeries).toHaveBeenCalledTimes(3);
   });
 
-  it('should draw Momentum and RSI in panes under the candles, with their own dashed lines, and take them off on a change (Lesson 55, 2026-12-22)', async () => {
+  it('should draw Momentum and RSI in panes under the candles, with their own dashed lines, and take them off on a change (Lesson 57, 2026-12-22)', async () => {
     // 440 closes of 1, 2, 3 … 440 ending 23 Jan 2024 (40 bars and a 400-candle warm-up)
     const ramp = (limit: number) => {
       const end = Date.UTC(2024, 0, 23);
@@ -533,7 +533,7 @@ describe('LessonChart', () => {
     expect(h.removeSeries).toHaveBeenCalledTimes(2);
   });
 
-  it('should show a pane only up to the last candle shown, so a frozen scene hides its outcome (Lesson 55)', async () => {
+  it('should show a pane only up to the last candle shown, so a frozen scene hides its outcome (Lesson 57)', async () => {
     h.getCandles.mockImplementation((_s: string, _i: string, limit: number) =>
       Promise.resolve({
         candles: Array.from({ length: limit }, (_, i) => ({
@@ -561,7 +561,7 @@ describe('LessonChart', () => {
     expect(h.setData.mock.calls.every((c) => (c[0] as unknown[]).length <= 27)).toBe(true);
   });
 
-  it('should draw MACD as bars and two lines in one pane with a dashed zero, and take all three off on a change (Lesson 56, 2026-12-22)', async () => {
+  it('should draw MACD as bars and two lines in one pane with a dashed zero, and take all three off on a change (Lesson 58, 2026-12-22)', async () => {
     // A wave so the MACD and its signal both have values on every shown day
     const wave = (limit: number) => {
       const end = Date.UTC(2024, 0, 23);
@@ -606,7 +606,7 @@ describe('LessonChart', () => {
     expect(h.removeSeries).toHaveBeenCalledTimes(3);
   });
 
-  it('should draw RSI and MACD together, the MACD pane under the RSI one, and take every series off on unmount (Lesson 57, 2026-12-22)', async () => {
+  it('should draw RSI and MACD together, the MACD pane under the RSI one, and take every series off on unmount (Lesson 59, 2026-12-22)', async () => {
     const wave = (limit: number) => {
       const end = Date.UTC(2024, 0, 23);
       return Array.from({ length: limit }, (_, i) => ({
@@ -646,7 +646,7 @@ describe('LessonChart', () => {
     view.unmount();
   });
 
-  it('should keep the card’s drawn picture when a scene’s panes cannot be loaded (Lesson 55)', async () => {
+  it('should keep the card’s drawn picture when a scene’s panes cannot be loaded (Lesson 57)', async () => {
     h.getCandles.mockImplementation((_s: string, _i: string, limit: number) =>
       limit === 40 ? Promise.resolve({ candles: candles() }) : Promise.reject(new Error('down'))
     );
@@ -661,7 +661,7 @@ describe('LessonChart', () => {
     expect(h.seriesOptions).not.toHaveBeenCalled();
   });
 
-  it('should draw ATR as one line in a pane under the candles in whole coins, and keep the candles when only that pane cannot load (Lesson 60, 2026-12-22)', async () => {
+  it('should draw ATR as one line in a pane under the candles in whole coins, and keep the candles when only that pane cannot load (Lesson 62, 2026-12-22)', async () => {
     h.getCandles.mockImplementation((_s: string, _i: string, limit: number) =>
       Promise.resolve({
         candles: Array.from({ length: limit }, (_, i) => ({
@@ -715,7 +715,7 @@ describe('LessonChart', () => {
     expect(h.seriesOptions).not.toHaveBeenCalled();
   });
 
-  it('should draw Bollinger Bands as three lines from one request, each to the nearest coin, and take them off on a change (Lesson 58, 2026-12-22)', async () => {
+  it('should draw Bollinger Bands as three lines from one request, each to the nearest coin, and take them off on a change (Lesson 60, 2026-12-22)', async () => {
     // Closes alternate 90 and 110, so any 20 in a row average 100 with a population standard deviation of 10
     const swing = (limit: number) => {
       const end = Date.UTC(2024, 0, 23);
@@ -768,7 +768,7 @@ describe('LessonChart', () => {
     expect(h.remove).toHaveBeenCalled();
   });
 
-  it('should keep the drawn picture, and draw nothing, when a scene’s bands cannot be loaded (Lesson 58)', async () => {
+  it('should keep the drawn picture, and draw nothing, when a scene’s bands cannot be loaded (Lesson 60)', async () => {
     h.getCandles.mockRejectedValue(new Error('down'));
     render(
       <LessonChart
@@ -783,7 +783,7 @@ describe('LessonChart', () => {
     expect(h.getCandles).toHaveBeenCalledTimes(1);
   });
 
-  it('should show half a chart’s bands without price tags, and tell two charts of one coin apart by their last day (Lesson 58)', async () => {
+  it('should show half a chart’s bands without price tags, and tell two charts of one coin apart by their last day (Lesson 60)', async () => {
     const quiet: ChartScene = {
       ...scene,
       freezeAt: undefined,

@@ -677,6 +677,29 @@
   background: var(--exgen-surface);
 }
 
+/* Phones: tighter cells, and only long link addresses may break, so no column is cut off (four
+   columns of processors) */
+@media (max-width: 639px) {
+  .legal-content table {
+    font-size: 0.75rem;
+  }
+
+  .legal-content th,
+  .legal-content td {
+    padding: 0.5rem 0.375rem;
+    letter-spacing: normal;
+  }
+
+  .legal-content td a {
+    overflow-wrap: anywhere;
+  }
+
+  /* The column of links keeps a readable width */
+  .legal-content td > div {
+    min-width: 5.5rem;
+  }
+}
+
 .legal-content td a {
   word-break: break-all;
 }

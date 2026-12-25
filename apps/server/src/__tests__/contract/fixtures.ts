@@ -38,6 +38,10 @@ import type {
   UpdateUserResponse,
   User,
   ProfileResponse,
+  AdminLessonFeedbackPage,
+  AdminLessonFeedbackQuery,
+  LessonFeedbackRequest,
+  LessonFeedbackResponse,
   UpdateProfileRequest,
   ProfileExport,
   LeaderboardResponse,
@@ -228,6 +232,16 @@ export const profileExport: ProfileExport = {
   leagueWeeks: [
     { weekStart: '2026-12-21', league: 0, groupNo: 0, xp: 10, xpAt: '2026-12-23T10:00:00.000Z' },
   ],
+  lessonFeedback: [
+    {
+      lessonId: 'lesson-02',
+      lessonNumber: 3,
+      text: 'Card 4 is unclear',
+      tags: ['confusing'],
+      rating: 4,
+      createdAt: '2026-12-23T10:00:00.000Z',
+    },
+  ],
 };
 export const leaderboardResponse: LeaderboardResponse = {
   league: 1,
@@ -387,4 +401,47 @@ export const healthResponse: HealthResponse = {
   status: 'ok',
   timestamp: '2026-11-13T00:00:00.000Z',
   environment: 'test',
+};
+
+export const minLessonFeedback: LessonFeedbackRequest = {
+  lessonId: 'lesson-02',
+  lessonNumber: 3,
+  text: '',
+  tags: ['too_long'],
+};
+export const fullLessonFeedback: LessonFeedbackRequest = {
+  ...minLessonFeedback,
+  text: 'Card 4 is unclear',
+  rating: 4,
+};
+export const lessonFeedbackResponse: LessonFeedbackResponse = { id: 'f1' };
+export const fullFeedbackQuery: Required<AdminLessonFeedbackQuery> = {
+  lessonNumber: 3,
+  status: 'new',
+  tag: 'mistake',
+  rating: 4,
+  q: 'card',
+  sort: 'rating',
+  order: 'asc',
+  page: 2,
+  pageSize: 50,
+};
+export const adminFeedbackPage: AdminLessonFeedbackPage = {
+  items: [
+    {
+      id: 'f1',
+      lessonId: 'lesson-02',
+      lessonNumber: 3,
+      text: 'Card 4 is unclear',
+      tags: ['confusing'],
+      rating: null,
+      status: 'new',
+      createdAt: '2026-12-23T10:00:00.000Z',
+      username: 'learner',
+      email: 'a@example.test',
+    },
+  ],
+  total: 1,
+  page: 1,
+  pageSize: 25,
 };

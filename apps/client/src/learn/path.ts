@@ -82,10 +82,12 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'lesson', id: 'lesson-coins', access: FREE },
       { kind: 'lesson', id: 'lesson-stablecoins', access: FREE },
       { kind: 'lesson', id: 'lesson-wallets', access: FREE },
+      { kind: 'lesson', id: 'lesson-hot-cold', access: FREE },
       { kind: 'lesson', id: 'lesson-fees', access: FREE },
       // The practical stop after the fees lesson (owner 2026-11-28): a practice buy, then its fee
       { kind: 'tour', id: 'find-the-fee', access: FREE },
       { kind: 'lesson', id: 'lesson-dapps', access: FREE },
+      { kind: 'lesson', id: 'lesson-dapp-safety', access: FREE },
       // The practical stop after DApps (owner 2026-11-28): a swap with a practice wallet, simulated
       { kind: 'tour', id: 'try-a-swap', access: FREE },
       { kind: 'checkpoint', id: 'checkpoint-ch2', access: FREE },
@@ -106,7 +108,7 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'lesson', id: 'lesson-order-book', access: FREE },
       { kind: 'lesson', id: 'lesson-orders', access: FREE },
       // The practical stop after market and limit orders (owner 2026-11-30, UX spec 2026-12-19): place a
-      // limit order, see it wait, move it, cancel it. Open once Lesson 13 is done by the path's own order
+      // limit order, see it wait, move it, cancel it. Open once Lesson 15 is done by the path's own order
       { kind: 'tour', id: 'name-your-price', access: FREE },
       { kind: 'lesson', id: 'lesson-slippage', access: FREE },
       { kind: 'checkpoint', id: 'checkpoint-ch3', access: FREE },
@@ -365,7 +367,7 @@ export const CHAPTERS: readonly Chapter[] = [
   },
   {
     // Chapter 19 (outline notes 236, 2026-12-22): our own title, purple (the tones cycle green, amber, purple). Built
-    // lesson by lesson, one PR each; Lessons 65 to 67 and the checkpoint close it
+    // lesson by lesson, one PR each; Lessons 67 to 69 and the checkpoint close it
     id: 'ch19',
     number: 19,
     title: 'Choosing your exit',
@@ -382,7 +384,7 @@ export const CHAPTERS: readonly Chapter[] = [
   },
   {
     // Chapter 20 (outline notes 237, 2026-12-22): our own title, green (the tones cycle green, amber, purple).
-    // Built lesson by lesson, one PR each; Lessons 68 to 71 and the checkpoint close it
+    // Built lesson by lesson, one PR each; Lessons 70 to 73 and the checkpoint close it
     id: 'ch20',
     number: 20,
     title: 'When clues agree',
@@ -400,7 +402,7 @@ export const CHAPTERS: readonly Chapter[] = [
   },
   {
     // Chapter 21 (outline notes 256, 2026-12-22): our own title, amber (the tones cycle green, amber, purple). Built
-    // lesson by lesson, one PR each; Lessons 72 to 75 and the checkpoint close it
+    // lesson by lesson, one PR each; Lessons 74 to 77 and the checkpoint close it
     id: 'ch21',
     number: 21,
     title: 'What sits behind the price',
@@ -418,7 +420,7 @@ export const CHAPTERS: readonly Chapter[] = [
   },
   {
     // Chapter 22 (outline notes 257, 2026-12-22): our own title, purple (the tones cycle green, amber, purple). Built lesson
-    // by lesson, one PR each; Lessons 76 to 78 and the checkpoint close it
+    // by lesson, one PR each; Lessons 78 to 80 and the checkpoint close it
     id: 'ch22',
     number: 22,
     title: 'What the chain shows',
@@ -435,7 +437,7 @@ export const CHAPTERS: readonly Chapter[] = [
   },
   {
     // Chapter 23 (outline notes 281, 2026-12-22): our own title, green (the tones cycle green, amber, purple). Built lesson by
-    // lesson, one PR each; Lessons 79 to 82 and the checkpoint close it
+    // lesson, one PR each; Lessons 81 to 85 and the checkpoint close it
     id: 'ch23',
     number: 23,
     title: 'Learn from your own trades',
@@ -446,6 +448,7 @@ export const CHAPTERS: readonly Chapter[] = [
       { kind: 'lesson', id: 'lesson-why-journal', access: FREE },
       { kind: 'lesson', id: 'lesson-what-to-write', access: FREE },
       { kind: 'lesson', id: 'lesson-your-numbers', access: FREE },
+      { kind: 'lesson', id: 'lesson-break-even', access: FREE },
       { kind: 'lesson', id: 'lesson-pattern-or-luck', access: FREE },
       { kind: 'checkpoint', id: 'checkpoint-ch23', access: FREE },
     ],
@@ -489,7 +492,7 @@ export const CHAPTERS: readonly Chapter[] = [
   },
   {
     // Chapter 26 (outline notes 284, 2026-12-22): our own title, green (the tones cycle green, amber, purple). Written in
-    // full on 2026-12-22: Lessons 91 to 94 and the checkpoint
+    // full on 2026-12-22: Lessons 94 to 97 and the checkpoint
     id: 'ch26',
     number: 26,
     title: 'Before real money',
@@ -506,7 +509,7 @@ export const CHAPTERS: readonly Chapter[] = [
     soon: [],
   },
   {
-    // Chapter 27 (outline notes 285, 2026-12-23): our own title, amber (the tones cycle green, amber, purple). The last chapter: Lessons 95 to 97
+    // Chapter 27 (outline notes 285, 2026-12-23): our own title, amber (the tones cycle green, amber, purple). The last chapter: Lessons 98 to 100
     // and the final challenge, written in full on 2026-12-23
     id: 'ch27',
     number: 27,

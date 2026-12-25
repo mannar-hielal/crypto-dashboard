@@ -438,7 +438,10 @@ export function PendingOrderEditPanel({ orderId, onClose }: PendingOrderEditPane
           </FieldLabel>
           {(
             [
-              { label: 'Leverage', value: `1:${leverage}` },
+              // Spot has no leverage: no word a beginner hasn't met
+              ...(activeOrder.category === 'spot'
+                ? []
+                : [{ label: 'Leverage', value: `1:${leverage}` }]),
               {
                 label: 'Trade value',
                 value: `${usdEquivalent.toLocaleString(undefined, { maximumFractionDigits: 2 })} USD`,

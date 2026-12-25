@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 
 import { SeoHead } from '@/components/SeoHead';
+import { PAGE_SEO } from '@/lib/seo';
 import { AuthLayout } from '@/components/AuthLayout';
 import { CtaSection } from '@/components/CtaSection';
 import { TopBar } from '@/components/dashboard/TopBar';
@@ -37,12 +38,7 @@ const isLive = import.meta.env.VITE_IS_LIVE === 'true';
 export function LandingPage() {
   return (
     <>
-      <SeoHead
-        title="Learn Crypto Trading Free"
-        description="Learn crypto trading from zero with short lessons, then practise on a live chart with $10,000 of pretend money. Free, no real money, and the chart needs no sign up."
-        path="/"
-        {...(!isLive && { noIndex: true })}
-      />
+      <SeoHead {...PAGE_SEO.home} {...(!isLive && { noIndex: true })} />
       <TopBar marketing />
       <AuthLayout marketingFooter>
         {/* ─── Hero ─────────────────────────────────────────────────────── */}

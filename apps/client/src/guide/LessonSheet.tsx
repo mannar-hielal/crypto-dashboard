@@ -1,8 +1,8 @@
 /**
  * The lesson sheet (owner's visual Q&A 2026-10-22): a centred card over the dimmed dashboard, full
  * screen on phones. One screen at a time — illustrated cards, the mid-lesson question, "try it on
- * the real screen" (the sheet steps aside while the lesson's tour runs), the questions, one
- * journal line, and the close with the lesson's rule and an optional rating. Questions praise the
+ * the real screen" (the sheet steps aside while the lesson's tour runs), the questions, and the
+ * close with the lesson's rule, an optional rating and optional feedback. Questions praise the
  * honest answer and explain every answer. The server pays XP for a first finish, shown with the streak
  * (docs/PROFILE_AND_LEAGUES.md).
  *
@@ -13,7 +13,14 @@
 
 import { AnswerResult } from './AnswerResult';
 import { useTourWide } from './useTourWide';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  LESSON_FEEDBACK_TAGS,
+  LESSON_FEEDBACK_TEXT_MAX,
+  sendLessonFeedback,
+  type LessonFeedbackRequest,
+  type LessonFeedbackTag,
+} from '@crypto-dashboard/sdk';
 import { createPortal } from 'react-dom';
 import { Star, X } from 'lucide-react';
 import { useNavigate } from 'react-router';
@@ -24,10 +31,10 @@ import { ArticleWidget } from '@/components/widgets/ArticleWidgets';
 import type { Concept } from '@/learn/concepts';
 import { conceptFor, lessonPlaceLabel, lessonPlacesOf } from '@/learn/graph';
 import { RichText } from '@/learn/RichText';
-import { usePaperStore } from '@/store/paperStore';
 import { GuideFigure } from './art/Guide';
 import { CardBeats } from './CardBeats';
 import { FinishLine } from './FinishLine';
+import { usePathView } from '@/learn/usePathView';
 import { GuidesMeet } from './GuidesMeet';
 import { GuideSays, MathBreakdownView } from './GuideSays';
 import { GuideAvatar, LessonArt } from './LessonArt';
@@ -39,11 +46,11 @@ import { MatchQuiz } from './MatchQuiz';
 import { PickQuiz } from './PickQuiz';
 import { OrderQuiz } from './OrderQuiz';
 import {
-  afterNote,
-  saveJournalLine,
-  setJournalWrite,
+  afterFeedback,
+  sendFeedbackNow,
+  setFeedbackWrite,
   startTour as startTourShared,
-} from './afterNote';
+} from './afterFeedback';
 import { isStartDone, useLessonStore } from './lessonStore';
 import {
   getLesson,
@@ -61,7 +68,11 @@ import { useTourStore } from './tourStore';
 import { getTour, runsHere } from './tours';
 import { ReportBugButton } from '@/components/report/ReportBugButton';
 
-const NOTE_MAX = 500;
+const TAG_LABELS: Record<LessonFeedbackTag, string> = {
+  too_long: 'Too long',
+  confusing: 'Confusing',
+  mistake: 'Mistake',
+};
 
 // ─── Terms and their peek ────────────────────────────────────────────────────
 
@@ -164,7 +175,7 @@ function TermPeek({
 /**
  * ✕ or Esc on the streak screen: back to the close, then the finish the learner asked for (never the
  * next lesson or tour the main button would have opened: owner's visual Q&A, 2026-11-16, APP_LOG
- * "✕ or Esc on it only finish"; Continue does what was pressed). A failed journal save shows on the close.
+ * "✕ or Esc on it only finish"; Continue does what was pressed). A failed feedback send shows on the close.
  */
 function leaveStreakFinishing(clear: (v: null) => void) {
   clear(null);
@@ -172,12 +183,12 @@ function leaveStreakFinishing(clear: (v: null) => void) {
 }
 
 /**
- * The lesson's finish, after the journal line (if one is typed) is saved: the one sequence. Then the
+ * The lesson's finish, after the feedback (if one is typed) is saved: the one sequence. Then the
  * learning path opens again, so the next stop is in front of the learner (owner 2026-12-23); the end
  * of a look back returns to its lesson instead
  */
 function finishLesson() {
-  afterNote(
+  afterFeedback(
     () => {
       const lookingBack = useLessonStore.getState().returnTo !== null;
       useLessonStore.getState().finish();
@@ -297,54 +308,78 @@ export function QuestionView({
 }
 
 /**
- * One line for the journal, on the lesson's last screen; optional. The draft lives in the lesson
- * store, so the sheet's buttons that leave the screen can save it first (and wait for it) when
- * "Save to journal" wasn't pressed
+ * Feedback on the lesson, on its last screen; optional. The draft lives in the lesson store, so
+ * Finish can send it first (and wait for it) when "Send feedback" wasn't pressed
  */
-function NoteView({ prompt }: { prompt: string }) {
-  const text = useLessonStore((s) => s.note);
-  const status = useLessonStore((s) => s.noteStatus);
-  const error = useLessonStore((s) => s.noteError);
-  const saved = status === 'saved';
+function FeedbackView() {
+  const text = useLessonStore((s) => s.feedback);
+  const tags = useLessonStore((s) => s.feedbackTags);
+  const status = useLessonStore((s) => s.feedbackStatus);
+  const error = useLessonStore((s) => s.feedbackError);
+  const sent = status === 'sent';
+  // Locked while it's on its way too: what's sent is what the learner sees
+  const locked = sent || status === 'sending';
+  // Picking a tag makes "Send feedback" usable, and it sits under the pinned footer on a phone:
+  // bring it into view (not while typing, which would move the field)
+  const sendButton = useRef<HTMLButtonElement>(null);
+  const tagged = tags.length > 0;
+  useEffect(() => {
+    if (tagged) sendButton.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [tagged]);
 
   return (
     <>
-      <p className={styles.question}>One line for your journal</p>
-      <label className={styles.noteLabel} htmlFor="lesson-note">
-        {prompt}
-      </label>
+      <p className={styles.question} id="lesson-feedback">
+        Help us improve this lesson
+      </p>
+      <div role="group" aria-labelledby="lesson-feedback" className={styles.tags}>
+        {LESSON_FEEDBACK_TAGS.map((tag) => (
+          <button
+            key={tag}
+            type="button"
+            className={styles.tag}
+            aria-pressed={tags.includes(tag)}
+            disabled={locked}
+            onClick={() => useLessonStore.getState().toggleFeedbackTag(tag)}
+            {...guide('lesson.feedback.tag', tag)}
+          >
+            {TAG_LABELS[tag]}
+          </button>
+        ))}
+      </div>
       <textarea
-        id="lesson-note"
         className={styles.note}
         rows={3}
-        maxLength={NOTE_MAX}
+        maxLength={LESSON_FEEDBACK_TEXT_MAX}
+        aria-label="Your comment on this lesson"
+        placeholder="What was unclear or could be better?"
         value={text}
-        // Locked while it's on its way too: what's saved is what the learner sees
-        readOnly={saved || status === 'saving'}
-        onChange={(e) => useLessonStore.getState().setNote(e.target.value)}
-        {...guide('lesson.note')}
+        readOnly={locked}
+        onChange={(e) => useLessonStore.getState().setFeedback(e.target.value)}
+        {...guide('lesson.feedback')}
       />
       <p className={styles.hint}>
-        It goes to your journal (in the account panel), where only you can read it.
+        We read this to improve the lesson. It is saved with your account.
       </p>
       {error && <p className={styles.error}>{error}</p>}
       <div className={styles.inlineActions}>
-        {saved ? (
+        {sent ? (
           <p className={styles.saved} role="status">
-            ✓ Saved to your journal
+            ✓ Thank you, feedback sent
           </p>
         ) : (
-          // While it saves, the button says so (any press now waits for it, so a button that waits
-          // isn't a mystery); it stays in place and enabled, so the focus never falls out
+          // While it sends, the button says so (any press now waits for it); it stays in place and
+          // enabled, so the focus never falls out
           <button
+            ref={sendButton}
             type="button"
             className={styles.primary}
             aria-live="polite"
-            disabled={text.trim() === ''}
-            onClick={() => void saveJournalLine(true)}
-            {...guide('lesson.note.save')}
+            disabled={text.trim() === '' && tags.length === 0}
+            onClick={() => void sendFeedbackNow(true)}
+            {...guide('lesson.feedback.send')}
           >
-            {status === 'saving' ? 'Saving your line…' : 'Save to journal'}
+            {status === 'sending' ? 'Sending…' : 'Send feedback'}
           </button>
         )}
       </div>
@@ -364,6 +399,12 @@ function LessonPhotoView({ photo }: { photo: LessonPhoto }) {
 
 /** The summary before the end: the lesson's recap, or what the learner can now do */
 function SummaryView({ lesson }: { lesson: Lesson }) {
+  // Its checkpoint already passed: the summary doesn't send the learner to it as what comes next
+  const checkpointPassed = usePathView().chapters.some(
+    (c) =>
+      c.nodes.some((n) => n.node.id === lesson.id) &&
+      c.nodes.some((n) => n.node.kind === 'checkpoint' && n.state === 'done')
+  );
   const recap = lesson.recap;
   if (!recap) {
     return (
@@ -379,7 +420,13 @@ function SummaryView({ lesson }: { lesson: Lesson }) {
   }
   const highlight = recap.highlight && (
     <p className={styles.highlight} {...guide('lesson.highlight')}>
-      <RichText text={recap.highlight.text} />
+      <RichText
+        text={
+          checkpointPassed
+            ? recap.highlight.text.replace(/\s*Next up: [^]*checkpoint[^]*$/, '')
+            : recap.highlight.text
+        }
+      />
     </p>
   );
   return (
@@ -396,7 +443,7 @@ function SummaryView({ lesson }: { lesson: Lesson }) {
   );
 }
 
-/** The end (owner 2026-11-08): the finish ribbon, a line for the journal, the rating; the way on is below */
+/** The end (owner 2026-11-08): the finish ribbon, the rating, feedback; the way on is below */
 function CloseView({ lesson }: { lesson: Lesson }) {
   const rating = useLessonStore((s) => s.rating);
   // A look back is no run of the lesson to rate: the learner rated it when they took it
@@ -404,7 +451,6 @@ function CloseView({ lesson }: { lesson: Lesson }) {
   return (
     <>
       <FinishLine />
-      <NoteView prompt={lesson.notePrompt} />
       {!visiting && (
         <div className={styles.rating}>
           <p className={styles.hint} id="lesson-rating">
@@ -427,6 +473,7 @@ function CloseView({ lesson }: { lesson: Lesson }) {
           </div>
         </div>
       )}
+      <FeedbackView />
       {/* What the next lesson brings, just above the way on; not on a look back, whose way on leads home */}
       {lesson.teaser && !visiting && (
         <p className={styles.teaser} {...guide('lesson.teaser')}>
@@ -447,7 +494,16 @@ export function LessonSheet() {
   const answers = useLessonStore((s) => s.answers);
   const inTour = useLessonStore((s) => s.inTour);
   const returnTo = useLessonStore((s) => s.returnTo);
-  const writeNote = usePaperStore((s) => s.addJournalNote);
+  const writeFeedback = useCallback(async (feedback: LessonFeedbackRequest) => {
+    const token = useAuthStore.getState().accessToken;
+    if (!token) return 'signed out';
+    try {
+      await sendLessonFeedback(feedback, token);
+      return null;
+    } catch (err) {
+      return err instanceof Error ? err.message : 'failed';
+    }
+  }, []);
   const mapOpen = useTourStore((s) => s.panelOpen);
   const dialogRef = useRef<HTMLDivElement>(null);
   /**
@@ -506,31 +562,31 @@ export function LessonSheet() {
     });
   }, [inTour]);
 
-  // The journal line is typed here, so here is where `afterNote` gets its writer
+  // Feedback is written here, so here is where `afterFeedback` gets its sender
   useEffect(() => {
-    setJournalWrite(writeNote);
-    return () => setJournalWrite(null);
-  }, [writeNote]);
+    setFeedbackWrite(writeFeedback);
+    return () => setFeedbackWrite(null);
+  }, [writeFeedback]);
 
   // Esc closes the sheet (not while the tour or an article is open: each has its own Esc)
   // (an open term peek closes first: Esc then dismisses just the peek; the map, if open over the
   // sheet, has its own Esc)
   // ✕ or Esc only close, on every screen the close screen included: the lesson finishes through
-  // the close's own buttons (the streak, the journal line, the way on). Weighed, review after
+  // the close's own buttons (the streak, the feedback, the way on). Weighed, review after
   // #308: making ✕ finish on the close screen skipped the streak, overrode a chosen way on and
-  // finished on an Esc meant for the journal field, so the summary's "Finish lesson" leads to the
+  // finished on an Esc meant for the feedback field, so the summary's "Finish lesson" leads to the
   // close screen, where the finish is the learner's next press
-  const leaveSheet = () => afterNote(() => useLessonStore.getState().close());
+  const leaveSheet = () => afterFeedback(() => useLessonStore.getState().close());
   const peekOpen = peek !== null;
   useEffect(() => {
     if (!activeId || inTour || mapOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      // Esc inside the journal field (or closing an IME's candidates) belongs to the field, never
+      // Esc inside the feedback field (or closing an IME's candidates) belongs to the field, never
       // to the sheet only while a line is being typed: the first Esc leaves the field (the line
       // stays), the next one closes. An empty or saved (read-only) field lets Esc close at once
       if (e.isComposing) return;
-      // (Any field being typed in is left first, not only the journal's: in a modal sheet Esc
+      // (Any field being typed in is left first, not only the feedback's: in a modal sheet Esc
       // shouldn't close the lesson out from under typing. Weighed, review after #308)
       // An open term peek closes first, whatever has the focus
       if (peekOpen) {
@@ -587,7 +643,7 @@ export function LessonSheet() {
   const guessing = !!guess && guessed === undefined;
   const reveal = () => setRevealed((r) => (r.has(beatsKey) ? r : new Set(r).add(beatsKey)));
 
-  // Enter or → moves on (not from a button, an option or the note: they handle their own keys);
+  // Enter or → moves on (not from a button, an option or the feedback box: they handle their own keys);
   // during a cold open, it shows the lines first
   useEffect(() => {
     if (!activeId || inTour || mapOpen) return;
@@ -608,6 +664,28 @@ export function LessonSheet() {
     return () => window.removeEventListener('keydown', onKey);
   }, [activeId, inTour, mapOpen, ready, beatsKey]);
 
+  // The fade above the pinned footer shows only while something is hidden under it: at the end of
+  // the scroll, or on a screen that fits, it would wash out the last buttons. No dependencies: a new
+  // screen brings new children to watch.
+  useEffect(() => {
+    const sheet = dialogRef.current;
+    if (!sheet) return;
+    const update = () =>
+      sheet.toggleAttribute(
+        'data-more',
+        sheet.scrollHeight - sheet.clientHeight - sheet.scrollTop > 1
+      );
+    update();
+    sheet.addEventListener('scroll', update, { passive: true });
+    // Content that grows after the render: a Why, a chart that just loaded
+    const sizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
+    for (const el of [sheet, ...sheet.children]) sizes?.observe(el);
+    return () => {
+      sheet.removeEventListener('scroll', update);
+      sizes?.disconnect();
+    };
+  });
+
   // The lesson waits, hidden, while its tour runs
   if (!lesson || inTour) return null;
 
@@ -618,7 +696,7 @@ export function LessonSheet() {
     setPeek(null);
     back();
   };
-  // The last screen's buttons save a journal line typed but not saved first, and wait for it: on a
+  // The last screen's buttons save a feedback typed but not saved first, and wait for it: on a
   // failure the learner stays, reads why, and the next press goes on without it
   const finish = finishLesson;
   // A card can be a quick check between cards (owner 2026-11-16)
@@ -633,7 +711,7 @@ export function LessonSheet() {
     dialogRef.current?.focus();
   };
 
-  // The lesson's own tour: handed over, the lesson waiting on this Try screen (`afterNote.ts`)
+  // The lesson's own tour: handed over, the lesson waiting on this Try screen (`afterFeedback.ts`)
   const startTour = () => {
     if (lesson.tour) startTourShared(lesson.tour, navigate);
   };
@@ -647,13 +725,13 @@ export function LessonSheet() {
     : `${returnTo ? 'Back to ' : ''}Lesson ${getLesson(wayOn).number}: ${getLesson(wayOn).title}`;
   // The close's buttons show the streak first: a signed-in finish only, not from a look back, and
   // once per run
-  // The finish and the journal line are saved at the press, before the streak shows: leaving from
+  // The finish and the feedback are saved at the press, before the streak shows: leaving from
   // the streak screen (a closed tab) loses neither. Continue, ✕ or Esc then only leave
   const viaStreak = (go: () => void) => () => {
     if (accessToken && !returnTo && !startFinished) {
-      // Seen once the finish goes through (a journal line that fails to save keeps the learner on
+      // Seen once the finish goes through (a feedback that fails to save keeps the learner on
       // the close: the next press still shows the streak)
-      afterNote(
+      afterFeedback(
         () => {
           useLessonStore.getState().markFinished();
           setStreakThen({ go });
@@ -663,7 +741,7 @@ export function LessonSheet() {
     } else go();
   };
   const startNext = () =>
-    afterNote(
+    afterFeedback(
       () => {
         // From a look back, Finish leads back to the lesson the learner came from, as they left it
         if (returnTo) {
@@ -743,7 +821,7 @@ export function LessonSheet() {
           {guess && (
             <p className={styles.hint} role="status">
               You guessed: {guess.options[guessed]}
-              {guessed === guess.correct ? ' ✓' : '. Let’s see.'}
+              {guessed === guess.correct ? ' ✓' : `. Answer: ${guess.options[guess.correct]}`}
             </p>
           )}
           {card.photo ? (
@@ -863,8 +941,8 @@ export function LessonSheet() {
           ) : (
             // No instructions for what this screen can't do
             <p className={styles.text}>
-              This part needs a larger screen (a laptop or tablet). You can skip it for now and come
-              back to it from the learning path.
+              The hands-on tour needs a larger screen (a laptop or tablet), so nothing is missing
+              here: carry on, and find it on the learning path later.
             </p>
           )}
         </>
@@ -954,8 +1032,8 @@ export function LessonSheet() {
             className={`${styles.link} ${styles.returnLink}`}
             onClick={() => {
               setPeek(null);
-              // From a look back's last screen too: a journal line typed there is saved first
-              afterNote(() => useLessonStore.getState().returnBack());
+              // From a look back's last screen too: a feedback typed there is saved first
+              afterFeedback(() => useLessonStore.getState().returnBack());
             }}
             {...guide('lesson.return')}
           >
@@ -1041,8 +1119,8 @@ export function LessonSheet() {
               onClick={viaStreak(offerNext ? startNext : finish)}
               {...guide(offerNext ? 'lesson.next-lesson' : 'lesson.finish')}
             >
-              {/* No way on: the one button says Finish lesson (owner 2026-11-17) */}
-              {offerNext ? nextLabel : LESSON_LABELS.finish}
+              {/* No way on: the summary's button just said Finish lesson, so this one says Done */}
+              {offerNext ? nextLabel : LESSON_LABELS.done}
             </button>
             {offerNext && !returnTo && (
               <button

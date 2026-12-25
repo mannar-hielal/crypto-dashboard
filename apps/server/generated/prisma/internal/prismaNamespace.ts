@@ -405,6 +405,7 @@ export const ModelName = {
   XpEvent: 'XpEvent',
   LeagueWeek: 'LeagueWeek',
   LeagueMember: 'LeagueMember',
+  LessonFeedback: 'LessonFeedback',
   RefreshToken: 'RefreshToken',
   PasswordResetToken: 'PasswordResetToken',
   VerificationToken: 'VerificationToken',
@@ -434,7 +435,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userActivity" | "learningProgress" | "learningEvent" | "learningTime" | "xpEvent" | "leagueWeek" | "leagueMember" | "refreshToken" | "passwordResetToken" | "verificationToken" | "emailChangeToken" | "subscriber" | "account" | "spotBalance" | "symbolSetting" | "position" | "order" | "trade" | "journalEntry" | "balanceEvent" | "engineLease"
+    modelProps: "user" | "userActivity" | "learningProgress" | "learningEvent" | "learningTime" | "xpEvent" | "leagueWeek" | "leagueMember" | "lessonFeedback" | "refreshToken" | "passwordResetToken" | "verificationToken" | "emailChangeToken" | "subscriber" | "account" | "spotBalance" | "symbolSetting" | "position" | "order" | "trade" | "journalEntry" | "balanceEvent" | "engineLease"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1027,6 +1028,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.LeagueMemberCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.LeagueMemberCountAggregateOutputType> | number
+        }
+      }
+    }
+    LessonFeedback: {
+      payload: Prisma.$LessonFeedbackPayload<ExtArgs>
+      fields: Prisma.LessonFeedbackFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LessonFeedbackFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonFeedbackPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LessonFeedbackFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonFeedbackPayload>
+        }
+        findFirst: {
+          args: Prisma.LessonFeedbackFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonFeedbackPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LessonFeedbackFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonFeedbackPayload>
+        }
+        findMany: {
+          args: Prisma.LessonFeedbackFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonFeedbackPayload>[]
+        }
+        create: {
+          args: Prisma.LessonFeedbackCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonFeedbackPayload>
+        }
+        createMany: {
+          args: Prisma.LessonFeedbackCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LessonFeedbackCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonFeedbackPayload>[]
+        }
+        delete: {
+          args: Prisma.LessonFeedbackDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonFeedbackPayload>
+        }
+        update: {
+          args: Prisma.LessonFeedbackUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonFeedbackPayload>
+        }
+        deleteMany: {
+          args: Prisma.LessonFeedbackDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LessonFeedbackUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LessonFeedbackUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonFeedbackPayload>[]
+        }
+        upsert: {
+          args: Prisma.LessonFeedbackUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LessonFeedbackPayload>
+        }
+        aggregate: {
+          args: Prisma.LessonFeedbackAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLessonFeedback>
+        }
+        groupBy: {
+          args: Prisma.LessonFeedbackGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LessonFeedbackGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LessonFeedbackCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LessonFeedbackCountAggregateOutputType> | number
         }
       }
     }
@@ -2201,6 +2276,21 @@ export const LeagueMemberScalarFieldEnum = {
 export type LeagueMemberScalarFieldEnum = (typeof LeagueMemberScalarFieldEnum)[keyof typeof LeagueMemberScalarFieldEnum]
 
 
+export const LessonFeedbackScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  lessonId: 'lessonId',
+  lessonNumber: 'lessonNumber',
+  text: 'text',
+  tags: 'tags',
+  rating: 'rating',
+  status: 'status',
+  createdAt: 'createdAt'
+} as const
+
+export type LessonFeedbackScalarFieldEnum = (typeof LessonFeedbackScalarFieldEnum)[keyof typeof LessonFeedbackScalarFieldEnum]
+
+
 export const RefreshTokenScalarFieldEnum = {
   id: 'id',
   tokenHash: 'tokenHash',
@@ -2730,6 +2820,7 @@ export type GlobalOmitConfig = {
   xpEvent?: Prisma.XpEventOmit
   leagueWeek?: Prisma.LeagueWeekOmit
   leagueMember?: Prisma.LeagueMemberOmit
+  lessonFeedback?: Prisma.LessonFeedbackOmit
   refreshToken?: Prisma.RefreshTokenOmit
   passwordResetToken?: Prisma.PasswordResetTokenOmit
   verificationToken?: Prisma.VerificationTokenOmit

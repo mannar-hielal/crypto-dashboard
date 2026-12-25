@@ -123,8 +123,10 @@ export const LEARN_ITEM_IDS = [
   'lesson-coins',
   'lesson-stablecoins',
   'lesson-wallets',
+  'lesson-hot-cold',
   'lesson-fees',
   'lesson-dapps',
+  'lesson-dapp-safety',
   'lesson-first-buy',
   'lesson-pairs',
   'lesson-order-book',
@@ -197,6 +199,7 @@ export const LEARN_ITEM_IDS = [
   'lesson-why-journal',
   'lesson-what-to-write',
   'lesson-your-numbers',
+  'lesson-break-even',
   'lesson-pattern-or-luck',
   'lesson-rule-sheet',
   'lesson-backtest',
@@ -296,37 +299,39 @@ export const LESSON_VERSION_SPAN = 40;
  * raise all three together with a lesson's `stepBase`
  */
 export const LESSON_FIRST_STEPS = {
-  'lesson-01': 101,
-  'lesson-ownership': 181,
-  'lesson-02': 141,
-  'lesson-04': 141,
+  'lesson-01': 141,
+  'lesson-ownership': 221,
+  'lesson-02': 181,
+  'lesson-04': 181,
   'lesson-coins': 61,
   'lesson-stablecoins': 61,
-  'lesson-wallets': 101,
-  'lesson-fees': 61,
-  'lesson-dapps': 101,
+  'lesson-wallets': 141,
+  'lesson-hot-cold': 101,
+  'lesson-fees': 101,
+  'lesson-dapps': 141,
+  'lesson-dapp-safety': 101,
   'lesson-first-buy': 101,
   'lesson-pairs': 101,
-  'lesson-order-book': 61,
+  'lesson-order-book': 101,
   'lesson-orders': 61,
-  'lesson-slippage': 101,
-  'lesson-hype-trap': 61,
+  'lesson-slippage': 141,
+  'lesson-hype-trap': 101,
   'lesson-too-many-coins': 61,
-  'lesson-position-size': 61,
+  'lesson-position-size': 101,
   'lesson-bigger-picture': 61,
   'lesson-quiet-hours': 101,
-  'lesson-chain-reaction': 101,
-  'lesson-stop-orders': 61,
-  'lesson-order-plan': 141,
+  'lesson-chain-reaction': 141,
+  'lesson-stop-orders': 101,
+  'lesson-order-plan': 181,
   'lesson-total-exposure': 101,
   'lesson-volatility-sizing': 61,
   'lesson-spread-risk': 101,
   'lesson-trading-speeds': 101,
   'lesson-style-fit': 101,
   'lesson-trade-plan': 61,
-  'lesson-chart-ideas': 101,
+  'lesson-chart-ideas': 141,
   'lesson-read-candle': 101,
-  'lesson-swings-trends': 101,
+  'lesson-swings-trends': 141,
   'lesson-read-chart': 101,
   'lesson-doji-pause': 101,
   'lesson-hammer-star': 101,
@@ -340,7 +345,7 @@ export const LESSON_FIRST_STEPS = {
   'lesson-market-cycle': 101,
   'lesson-lean': 61,
   'lesson-three-charts': 101,
-  'lesson-turn-shapes': 101,
+  'lesson-turn-shapes': 141,
   'lesson-pause-shapes': 101,
   'lesson-triangles': 61,
   'lesson-pattern-fails': 101,
@@ -350,7 +355,7 @@ export const LESSON_FIRST_STEPS = {
   'lesson-fib-retracement': 61,
   'lesson-fib-lineup': 101,
   'lesson-fib-targets': 101,
-  'lesson-momentum-rsi': 61,
+  'lesson-momentum-rsi': 101,
   'lesson-macd': 101,
   'lesson-speed-together': 61,
   'lesson-bollinger-bands': 101,
@@ -363,7 +368,7 @@ export const LESSON_FIRST_STEPS = {
   'lesson-stop-room': 61,
   'lesson-exit-plan': 61,
   'lesson-trailing-stop': 61,
-  'lesson-divergence': 101,
+  'lesson-divergence': 141,
   'lesson-divergence-places': 101,
   'lesson-confluence': 101,
   'lesson-read-setup': 61,
@@ -376,10 +381,11 @@ export const LESSON_FIRST_STEPS = {
   'lesson-coin-profit': 61,
   'lesson-why-journal': 61,
   'lesson-what-to-write': 101,
-  'lesson-your-numbers': 101,
+  'lesson-your-numbers': 141,
+  'lesson-break-even': 101,
   'lesson-pattern-or-luck': 101,
   'lesson-rule-sheet': 101,
-  'lesson-backtest': 101,
+  'lesson-backtest': 141,
   'lesson-hold-up': 101,
   'lesson-forward-test': 61,
   'lesson-after-a-loss': 61,
@@ -1167,8 +1173,72 @@ export interface LeaderboardResponse {
   } | null;
 }
 
+// ─── Lesson feedback ───────────────────────────────────────────────────────
+
+export const LESSON_FEEDBACK_TAGS = ['too_long', 'confusing', 'mistake'] as const;
+export type LessonFeedbackTag = (typeof LESSON_FEEDBACK_TAGS)[number];
+export const LESSON_FEEDBACK_STATUSES = ['new', 'done', 'dismissed'] as const;
+export type LessonFeedbackStatus = (typeof LESSON_FEEDBACK_STATUSES)[number];
+export const LESSON_FEEDBACK_TEXT_MAX = 500;
+
+/** At least one tag or some text */
+export interface LessonFeedbackRequest {
+  lessonId: string;
+  /** The number the learner saw when sending */
+  lessonNumber: number;
+  text: string;
+  tags: LessonFeedbackTag[];
+  /** The stars given on the same screen, 1 to 5 */
+  rating?: number;
+}
+
+export interface LessonFeedbackResponse {
+  id: string;
+}
+
+export interface AdminLessonFeedback {
+  id: string;
+  lessonId: string;
+  lessonNumber: number;
+  text: string;
+  tags: LessonFeedbackTag[];
+  rating: number | null;
+  status: LessonFeedbackStatus;
+  createdAt: string;
+  username: string;
+  email: string;
+}
+
+export interface AdminLessonFeedbackQuery {
+  lessonNumber?: number;
+  status?: LessonFeedbackStatus;
+  tag?: LessonFeedbackTag;
+  rating?: number;
+  /** Searches the comment, username and email */
+  q?: string;
+  sort?: 'createdAt' | 'lesson' | 'rating';
+  order?: 'asc' | 'desc';
+  page?: number;
+  pageSize?: number;
+}
+
+export interface AdminLessonFeedbackPage {
+  items: AdminLessonFeedback[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
 /** What the profile feature stores about the account (for Export My Data) */
 export interface ProfileExport {
+  lessonFeedback: {
+    lessonId: string;
+    lessonNumber: number;
+    text: string;
+    tags: string[];
+    rating: number | null;
+    createdAt: string;
+  }[];
   settings: {
     avatarId: string | null;
     dailyGoalMinutes: number;

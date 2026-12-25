@@ -70,6 +70,7 @@ export const GUIDE_ANCHORS = [
   'nav.about',
   'nav.support',
   'nav.menu',
+  'nav.login',
   'nav.menu.sheet',
   // The Blog (owner 2026-11-18): the card list, a card (key: the article), the back link, a "More
   // articles" card, and the About / Support placeholder (key: which)
@@ -77,7 +78,8 @@ export const GUIDE_ANCHORS = [
   'blog.card',
   'blog.back',
   'blog.more',
-  'page.coming-soon',
+  'support.email',
+  'support.report-bug',
   // settings
   'settings.username.input',
   'settings.username.save',
@@ -202,6 +204,7 @@ export const GUIDE_ANCHORS = [
   'account.summary.mm-rate',
   'account.sound',
   'account.settings',
+  'account.title',
   'account.collapse',
   'account.maximize',
   'account.columns',
@@ -417,8 +420,10 @@ export const GUIDE_ANCHORS = [
   // A card's practice trade button (variant: its practice tour id)
   'lesson.practice',
   'lesson.try',
-  'lesson.note',
-  'lesson.note.save',
+  // The close's feedback: the comment, its tags (variant: the tag) and Send
+  'lesson.feedback',
+  'lesson.feedback.tag',
+  'lesson.feedback.send',
   'lesson.recap',
   'lesson.preview',
   /** The close's line on what the next lesson brings */

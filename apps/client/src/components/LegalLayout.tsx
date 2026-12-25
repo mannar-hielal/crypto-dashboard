@@ -36,7 +36,7 @@ export function LegalLayout({ title, lastUpdated, version, children }: LegalLayo
         {/* Back navigation */}
         <button
           onClick={() => navigate(-1)}
-          className="mb-8 inline-flex cursor-pointer items-center gap-1.5 text-sm transition-colors hover:text-white"
+          className="relative mb-8 inline-flex pointer-coarse:after:absolute pointer-coarse:after:-inset-x-2 pointer-coarse:after:-inset-y-3 cursor-pointer items-center gap-1.5 text-sm transition-colors hover:text-white"
           style={{ color: color.muted }}
         >
           ← Back

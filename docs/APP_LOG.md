@@ -2061,12 +2061,47 @@ right answers at positions 2 0 3 1 2 0 3 1 0 2 (0 x3, 1 x2, 2 x3, 3 x2). Text fr
 - **Practice tour pending** (unchanged): `read-the-fill`, `count-your-trades`, `live-size-practice` and `first-check-practice` do not exist in `tours.ts`; the checkpoint has no practice stop.
 - **Ids:** `checkpoint-ch26` in the client's `CHECKPOINT_IDS`, the map, the landing walk, the server's `LEARN_ITEM_IDS`, `LEARN_CHECKPOINT_IDS` and `CHECKPOINT_VERSION`, and the SDK's `LEARN_ITEM_IDS` and `CHECKPOINT_VERSIONS`. No migration.
 
+### 2026-12-24 — Every number in a lesson's sum is on the screen
+
+- Swept the 136 "Let's do the math" cards after the owner could not tell where Lesson 1's 2.657 came from. Sums that used a number worked out off screen now show the step, percents stay percents (`× 3%`, not `× 0.03`), figures from an earlier card are repeated on the card that uses them, and rounded results use `≈`. A new test in `lessons.test.ts` holds it. No screen added or removed, so no progress reset.
+
+### 2026-12-24 — The lesson footer fades only while there is more to scroll
+
+- The 20 px fade above the pinned Continue was always drawn and washed out the last buttons of a screen that fitted. It now shows only while content is hidden below (`data-more` on the sheet).
+
+### 2026-12-24 — Lesson review: beginner friction points fixed
+
+- A review of the 24 trimmed and split lessons listed 60 places where a beginner would stumble. Fixed with wording, card order, one-tap guesses and pictures; the few declined points are not changed. Lesson 84 has one new opening card (14 screens).
+- Phones: the two order-book queues stay side by side, and the blockchain button sits above the blocks. The text shown where a tour needs a larger screen is reworded.
+- Pictures: new "long hold", "two styles" and "exit with the sum"; the three-paths drawing and three unused chart scenes are gone.
+- No new facts, and no progress reset (these versions are not released yet).
+
+### 2026-12-24 — Three long lessons split in two (100 lessons)
+
+- **Split** (owner): no card cut. Lesson 7 → "Your wallet, your keys" and `lesson-hot-cold` (Lesson 8); Lesson 9 → DApps and pools (now 10) and `lesson-dapp-safety` (11); Lesson 81 → "Your numbers: win rate and R" (now 83) and `lesson-break-even` (84). Each half has 13 to 15 screens. Later lessons moved up by one, two or three; "Lesson N" references follow. Older entries in this log keep the numbers of their day.
+- **New writing:** two Your calls (Emi's large swap, Zoe's −1.50R stop), two quizzes (the whole cost of a swap, what 40% says), new peek lines and graphics, recaps and journal prompts. No new facts.
+- **Progress:** the three old ids are reset (`stepBase` +40, migration `20261224150000_reset_split_lessons`). Checkpoint passes stay.
+- **Unlocking:** finished later stops stay done. In a chapter without a passed checkpoint, the first unfinished half is next and stops not yet done after it stay locked until both halves are done; a passed checkpoint keeps the chapter open.
+
+### 2026-12-24 — Sixteen more lessons trimmed, and the beginner-test fixes
+
+- **Trim** (owner): Lessons 1, 2, 3, 4, 8, 15, 17, 20, 21, 22, 29, 31, 45, 55, 68 and 84 are down to about 17 screens. Repeated cards are merged, a second worked example and side topics are gone (NFTs, programs that run on a chain, insurance funds, a second chart outcome), and unused pictures are deleted. Ideas a later lesson or checkpoint relies on were kept.
+- **Progress** on all sixteen is reset (`stepBase` +40, migration `20261224120000_reset_more_trimmed_lessons`); checkpoint passes stay.
+- **Beginner tests:** words, amounts and pictures that readers tripped on are fixed in Lessons 10–15, 20–22 and checkpoint 3; an emptied price field stays empty; Buy stays on screen at 1366×650; the last step of a chained tour says "Next"; the close of the last lesson says "Done"; phone visitors get "Log in" in the menu.
+- **Path guide:** shown close up, waving, pointing at the path and fixing its glasses.
+
+### 2026-12-24 — Lessons 12 and 14 trimmed to 16 screens
+
+- **Trim** (owner): cards that said the same thing twice are merged or gone (Lesson 12 from 21 screens, Lesson 14 from 20). Lesson 12 lost its ordering quiz (the walked sum shows the same thing) and the "each exchange has its own book" card; Lesson 14 lost the limit quiz (Lesson 13 checks partial fills) and "Someone swaps first" (its refused case is now in the quiz's answer). Six unused pictures were deleted.
+- **Progress** on both is reset (`stepBase` +40, migration `20261224090000_reset_trimmed_lessons`); checkpoint passes stay.
+- Fact checked by a technical-writer agent; its wording fixes are in (words used before they were taught, an unclear limit-order claim).
+
 ### 2026-12-23 — Guess first in chapter 3, a pinned Continue, and repaired pictures
 
 - **Guess first** (owner): a `guess` on a lesson card asks a two-way question before the card shows. It is not scored and adds no screen, so step ids and saved progress don't move. Lessons 10–14 have 14 of them, built from each card's own text, and no run of three reading cards is left there (a lesson rules test holds it). Nine text-only cards of those lessons got a picture.
 - **Pinned footer:** Continue and Back stay at the bottom of the lesson sheet; longer content scrolls under a fade, and a quiz answer scrolls into view. An order, match, pick or draw card shows no greyed Continue beside its own Check.
 - **Broken pictures** (from the UX sweep, `lesson-review` check 6): overlapping and clipped labels, pale boxes under white text, three cards with a picture about something else, and draw cards that didn't mark their two dates. A phone no longer shows the steps of a "Try it" that needs a larger screen.
-- Still open from the sweep: trimming the long lessons (screens move, so progress on them resets).
+- Still open from the sweep: trimming the other long lessons (screens move, so progress on them resets).
 
 ### 2026-12-23 — Chapter 26 second fact check and review applied (notes 356 and 357; Lessons 91 to 94 and `checkpoint-ch26`)
 
@@ -10076,3 +10111,76 @@ Owner-approved; spec and rules in [`PROFILE_AND_LEAGUES.md`](./PROFILE_AND_LEAGU
 - **Terms §16** promises an e-mail for material changes: whether this is one is the owner's call.
 - **Gates:** type-check, lint, `test:coverage`, `format:check`, `case-coverage --strict`, e2e
   (chromium and mobile-chrome).
+
+### 2026-12-24 — feat: lesson feedback, and its admin page `/admin/feedback`
+
+Owner-approved layout and rules.
+
+- **Problem:** a lesson's closing screen asked for a journal line. The owner wants feedback on the lesson
+  there instead, and one place to read, sort and filter it.
+- **What the learner sends** (signed in only): tags ("Too long", "Confusing", "Mistake"), text (at most
+  500 characters) or both, plus the stars given on the same screen. Lesson closing screens no longer write
+  journal notes. `POST /api/feedback/lesson`.
+- **Admin page** (`/admin/feedback`, UI only; the server answers 403 to anyone but the admin): filters for
+  lesson, status, tag, stars and a search over comment, username and e-mail; sorting by date (newest first
+  by default), lesson and stars; a status (new / done / dismissed) and a delete with an in-page
+  confirmation per row; pages. Filters, sort and page live in the URL. Linked from the admin's user menu
+  ("Feedback"). `noindex`; `robots.txt` now disallows `/admin/`.
+- **Data and privacy:** stored with the account, read by the site owner with the sender's username and
+  e-mail (legitimate interest), deleted after 180 days or with the account, included in Export My Data.
+  Privacy 2.0 (24 December 2026). §13 promises an e-mail for material changes: whether this is one is the
+  owner's call.
+
+### 2026-12-25 — fix: the daily purge job is switched on in production
+
+`fly.toml` sets `RUN_PURGE_JOB = "true"`. Without it `startPurgeJob` never started, so the retention periods
+in the privacy policy (account deletion after 30 days, activity, learning events, lesson feedback) and the
+refresh-token clean-up depend on it. Owner-approved. The first run after the release permanently deletes every
+account whose deletion was requested more than 30 days ago and e-mails them; accounts at 23 to 30 days get
+the warning.
+
+### 2026-12-25 — feat: filters and sorting on the admin metrics page
+
+Page only, no server or SDK change (owner approved the layout in chat). "Lessons and tours": All / Lessons / Tours,
+sort (lowest finish rate by default, most started, lowest rating, path order), a minimum-people setting (default 5:
+rows below it sort last, screens below it are left out of the list), a "Worst screens" top 5 by the share of viewers
+who closed there (today's screens only), and rows that open to show their steps. Also: one plain sentence under each
+top figure, "Hide empty weeks", and the note that wrongly said tour steps can't be seen.
+
+### 2026-12-25 — feat: the Support page ✅
+
+Replaces the "coming soon" placeholder (owner approved the plan; the design was delegated). Thirteen
+questions in three groups (with FAQ structured data), e-mail contact at info@cryptopapertrade.com ("as soon as we
+can"), a never-ask-for-your-password line, the bug button for signed-in users, and legal links. Now indexable, in the
+sitemap and in every footer. No server change and no data collected, so the privacy policy is unchanged. A contact
+form stays a later option. `ComingSoonPage` is deleted.
+
+### feat: static head tags per route, real 404s, PNG share image (2026-12-25) ✅
+
+**Problem:** every address answered with the homepage's head tags, the share image was an SVG
+(social sites don't draw it) and unknown addresses answered 200.
+
+**Changes:** the build writes one HTML file per route (`src/lib/prerender.ts`; page texts in
+`src/lib/seo.ts`, which the pages' `SeoHead` uses too) and `404.html`. With a `404.html`, Cloudflare
+Pages drops its single-page fallback, so every route needs its file (`PAGE_SEO` or `NOINDEX_PATHS`;
+a test reads `App.tsx`); `/dashboard/*` is the one rewrite. The old `/* /index.html 200` line was
+ignored by Pages as a loop and is gone. No new dependency; CSP and `_headers` unchanged.
+
+**Rollback:** the web app alone is safe to roll back (no API change).
+
+### 2026-12-25 — fix: phone walkthrough findings ✅
+
+From a walkthrough of all 100 lessons and the pages at iPhone size. No lesson text, screen order or progress change,
+no server change, no new dependency.
+
+- **Lessons:** "Try again" scrolls above the pinned footer; a board's Check stays stuck above it; chart marker labels
+  move a step apart and get room at the edges (`guide/markerLayout.ts`); four drawn pictures no longer overlap their
+  own words; wrapped sums start under their label; "Send feedback" comes into view once a tag is picked; a repeated
+  step label no longer duplicates a React key; finger-sized hit areas on the small controls.
+- **App and pages:** Settings opens in a portal (the welcome card sat on top of it); the collapsed account panel's
+  sign-in lock is solid; the account panel's title opens and closes it on phones; fees and the empty Assets line fit;
+  wide landing and How it works tables show that they scroll; legal tables fit a phone.
+- **Security page (v1.2):** it claimed `SameSite=Strict` cookies guarding against XSS. It now states what the server
+  sets: one `httpOnly` cookie, `Secure` + `SameSite=None` on the live site, with CSRF held off by the Bearer token.
+- **Left for an owner decision:** capping lesson pictures on short screens (their labels would shrink), the welcome
+  card's size over the chart, the trading screen's two-line footer, and visibly taller sign-in fields and checkbox.

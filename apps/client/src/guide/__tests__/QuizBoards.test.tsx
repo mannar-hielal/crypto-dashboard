@@ -218,7 +218,7 @@ function Retrying({ board, q }: { board: 'order' | 'match'; q: LessonQuestion })
 const retryButton = () => document.querySelector<HTMLButtonElement>(guideSelector('lesson.retry'));
 
 describe('Try again on the boards', () => {
-  it('should empty the Drag and drop slots for another go after a wrong check', () => {
+  it('should keep the right Drag and drop steps and empty the rest after a wrong check', () => {
     render(<Retrying board="order" q={order} />);
     for (const [step, slot] of [
       [1, 0],
@@ -233,11 +233,12 @@ describe('Try again on the boards', () => {
     fireEvent.click(retryButton()!);
     expect(status()).toBeUndefined();
     expect(retryButton()).toBeNull();
-    for (const i of [0, 1, 2])
+    for (const i of [0, 1])
       expect(el('lesson.slot', i).getAttribute('aria-label')).toMatch(/empty$/);
+    expect(el('lesson.slot', 2).getAttribute('aria-label')).not.toMatch(/empty$/);
     expect(checkButton().disabled).toBe(true);
     // Right this time: no Try again
-    for (const i of [0, 1, 2]) {
+    for (const i of [0, 1]) {
       fireEvent.click(el('lesson.step', i));
       fireEvent.click(el('lesson.slot', i));
     }

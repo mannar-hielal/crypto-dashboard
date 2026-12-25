@@ -2,18 +2,15 @@ import { Link } from 'react-router';
 
 import { LegalLayout } from '@/components/LegalLayout';
 import { SeoHead } from '@/components/SeoHead';
+import { PAGE_SEO } from '@/lib/seo';
 
 const CONTACT_EMAIL = 'info@cryptopapertrade.com';
 
 export function PrivacyPage() {
   return (
     <>
-      <SeoHead
-        title="Privacy Policy"
-        description="Privacy policy for cryptopapertrade.com. Learn how we collect, use, and protect your data (nDSG and GDPR compliant)."
-        path="/privacy"
-      />
-      <LegalLayout title="Privacy Policy" lastUpdated="December 23, 2026" version="1.9">
+      <SeoHead {...PAGE_SEO.privacy} />
+      <LegalLayout title="Privacy Policy" lastUpdated="December 24, 2026" version="2.0">
         <section>
           <h2>1. Data Controller</h2>
           <p>
@@ -83,6 +80,16 @@ export function PrivacyPage() {
                   The tour or lesson and step you reached and when, and a lesson&apos;s 1–5 rating
                   if you give one — no text you typed. At most 500 per account, deleted after 180
                   days or with your account.
+                </td>
+              </tr>
+              <tr>
+                <td>Lesson feedback (only if you send it)</td>
+                <td>Reading what you say about a lesson, so we can improve it</td>
+                <td>
+                  The lesson and its number, the tags you pick, the text you type, the stars you
+                  gave and the date, stored with your account. The site owner reads it together with
+                  your username and e-mail address. Deleted after 180 days or with your account, and
+                  included in Export My Data.
                 </td>
               </tr>
               <tr>
@@ -249,6 +256,11 @@ export function PrivacyPage() {
               object to this (Section 11).
             </li>
             <li>
+              <strong>Legitimate interest (Art. 6(1)(f) GDPR)</strong>: reading the lesson feedback
+              you choose to send, so we can improve the lessons. You may object to this (Section
+              11).
+            </li>
+            <li>
               <strong>Legitimate interest (Art. 6(1)(f) GDPR)</strong>: learning time, XP, streaks,
               badges and the weekly leaderboard, to help you keep learning. You may leave the
               leaderboard in your profile and object to this (Section 11).
@@ -332,6 +344,10 @@ export function PrivacyPage() {
             </li>
             <li>
               <strong>Activity days and learning events</strong>: deleted automatically after{' '}
+              <strong>180 days</strong>, and with your account.
+            </li>
+            <li>
+              <strong>Lesson feedback</strong>: deleted automatically after{' '}
               <strong>180 days</strong>, and with your account.
             </li>
             <li>

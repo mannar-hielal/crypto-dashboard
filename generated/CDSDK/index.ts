@@ -9,4 +9,5 @@ export * from './api/learn.js';
 export * from './api/profile.js';
 export * from './api/notifications.js';
 export * from './api/reports.js';
+export * from './api/feedback.js';
 export * from './spec/bybit.js';

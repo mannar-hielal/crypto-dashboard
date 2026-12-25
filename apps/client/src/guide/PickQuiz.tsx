@@ -56,7 +56,7 @@ const ICONS = {
   safe: Vault,
   mail: EnvelopeSimple,
   pin: MapPin,
-  // Lesson 8's fee makers (2026-11-22)
+  // Lesson 9's fee makers (2026-11-22)
   gear: Gear,
   moon: Moon,
   cloud: Cloud,

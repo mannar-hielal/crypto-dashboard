@@ -344,6 +344,10 @@ function JournalRow({
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
+/** The header's icon buttons: 24 px to look at, 44 px tall to a finger */
+const ICON_BUTTON =
+  'relative flex h-6 w-6 items-center justify-center rounded hover:text-white pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-2.5';
+
 export function OrderAccountManagementPanel({
   size,
   onSizeChange,
@@ -800,11 +804,20 @@ export function OrderAccountManagementPanel({
         className="flex h-9 shrink-0 items-center justify-between border-b border-white/5 px-3"
         style={{ background: bg.panel }}
       >
-        {/* Left: panel label */}
-        <span className="truncate text-xs font-bold text-white/80 tracking-wide">
+        {/* Left: panel label. On a phone tapping it opens and closes the panel too: a bigger
+            target than the arrow, which stays the keyboard's and screen reader's way */}
+        <span
+          {...guide('account.title')}
+          className="flex h-full min-w-0 flex-1 items-center text-xs font-bold text-white/80 tracking-wide sm:pointer-events-none"
+          onClick={() => {
+            if (!isMaximized && size !== 'hidden') {
+              onSizeChange(size === 'open' ? 'collapsed' : 'open');
+            }
+          }}
+        >
           {/* One line on phones */}
-          <span className="sm:hidden">Orders &amp; Account</span>
-          <span className="hidden sm:inline">Order &amp; Account Management</span>
+          <span className="truncate sm:hidden">Orders &amp; Account</span>
+          <span className="hidden truncate sm:inline">Order &amp; Account Management</span>
         </span>
 
         {/* Right: sound + settings + collapse/expand + maximize/restore */}
@@ -819,7 +832,7 @@ export function OrderAccountManagementPanel({
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             title="Account settings"
-            className="flex h-6 w-6 items-center justify-center rounded hover:text-white"
+            className={ICON_BUTTON}
             style={{ color: color.muted }}
           >
             <Settings className="h-3.5 w-3.5" />
@@ -834,7 +847,7 @@ export function OrderAccountManagementPanel({
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 title="Collapse"
-                className="flex h-6 w-6 items-center justify-center rounded hover:text-white"
+                className={ICON_BUTTON}
                 style={{ color: color.muted }}
               >
                 <ChevronDown className="h-3.5 w-3.5" />
@@ -845,7 +858,7 @@ export function OrderAccountManagementPanel({
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 title="Expand"
-                className="flex h-6 w-6 items-center justify-center rounded hover:text-white"
+                className={ICON_BUTTON}
                 style={{ color: color.muted }}
               >
                 <ChevronUp className="h-3.5 w-3.5" />
@@ -859,7 +872,7 @@ export function OrderAccountManagementPanel({
             whileTap={{ scale: 0.9 }}
             title={isMaximized ? 'Restore panel' : 'Maximize panel'}
             {...guide('account.maximize')}
-            className="flex h-6 w-6 items-center justify-center rounded hover:text-white"
+            className={ICON_BUTTON}
             style={{ color: color.muted }}
           >
             {isMaximized ? (
@@ -2773,7 +2786,7 @@ export function OrderAccountManagementPanel({
                     </label>
                     <div
                       {...guide('acct-settings.fees')}
-                      className="flex h-8 items-center justify-between rounded px-3"
+                      className="flex min-h-8 flex-col justify-center rounded px-3 py-1"
                       style={{
                         background: `color-mix(in srgb, ${color.white} 4%, transparent)`,
                         border: `1px solid color-mix(in srgb, ${color.white} 7%, transparent)`,

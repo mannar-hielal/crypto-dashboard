@@ -104,7 +104,7 @@ export async function loadProfile(
 
 /** Everything this feature stores about one account, for Export My Data */
 export async function exportProfileData(prisma: Prisma, userId: string) {
-  const [user, time, xp, members] = await Promise.all([
+  const [user, time, xp, members, feedback] = await Promise.all([
     prisma.user.findUnique({
       where: { id: userId },
       select: {
@@ -119,6 +119,7 @@ export async function exportProfileData(prisma: Prisma, userId: string) {
     prisma.learningTime.findMany({ where: { userId }, orderBy: { day: 'asc' } }),
     prisma.xpEvent.findMany({ where: { userId }, orderBy: { createdAt: 'asc' } }),
     prisma.leagueMember.findMany({ where: { userId }, orderBy: { weekStart: 'asc' } }),
+    prisma.lessonFeedback.findMany({ where: { userId }, orderBy: { createdAt: 'asc' } }),
   ]);
   if (!user) return null;
   const date = (d: Date) => d.toISOString().slice(0, 10);
@@ -143,6 +144,14 @@ export async function exportProfileData(prisma: Prisma, userId: string) {
       groupNo: m.groupNo,
       xp: m.xp,
       xpAt: m.xpAt?.toISOString() ?? null,
+    })),
+    lessonFeedback: feedback.map((f) => ({
+      lessonId: f.lessonId,
+      lessonNumber: f.lessonNumber,
+      text: f.text,
+      tags: f.tags,
+      rating: f.rating,
+      createdAt: f.createdAt.toISOString(),
     })),
   };
 }

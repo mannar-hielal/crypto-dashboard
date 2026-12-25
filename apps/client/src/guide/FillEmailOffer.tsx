@@ -18,6 +18,10 @@ export function FillEmailOffer() {
   const accessToken = useAuthStore((s) => s.accessToken);
   const verified = useAuthStore((s) => !!s.user?.emailVerifiedAt);
   const hasResting = usePaperStore((s) => s.pendingOrders.length > 0);
+  // A stop-loss or take-profit beside a filled buy is waiting too: say which, not "your order"
+  const onlyExits = usePaperStore((s) =>
+    s.pendingOrders.every((o) => o.type === 'stop-loss' || o.type === 'take-profit')
+  );
   const loaded = useTourStore((s) => s.loaded);
   const cardDone = useTourStore((s) => s.cardDismissed);
   const answered = useTourStore((s) => s.fillOfferDismissed);
@@ -74,8 +78,9 @@ export function FillEmailOffer() {
         </button>
       </div>
       <p className={styles.text}>
-        Your order is waiting for its price. We can e-mail you once if it fills while you are away —
-        nothing else, and you can switch it off in Settings or from the e-mail.
+        {onlyExits ? 'Your stop-loss or take-profit' : 'Your order'} is waiting for its price. We
+        can e-mail you once if it fills while you are away — nothing else, and you can switch it off
+        in Settings or from the e-mail.
       </p>
       {error && <p className={styles.text}>{error}</p>}
       <div className={styles.foot}>

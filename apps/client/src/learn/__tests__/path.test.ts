@@ -48,7 +48,7 @@ describe('pathState', () => {
       'open',
     ]);
     expect(view.chapters[0].done).toBe(1);
-    expect(view.percent).toBe(1); // 1 of the built stops (Lesson 49 added one, 2026-12-22)
+    expect(view.percent).toBe(1); // 1 of the built stops (Lesson 51 added one, 2026-12-22)
   });
 
   it('should let a tour skipped on a phone stop blocking the path, without counting it as done', () => {
@@ -67,7 +67,7 @@ describe('pathState', () => {
       'current',
       'open',
     ]);
-    expect(view.percent).toBe(2); // 3 finished of the built stops (Lesson 91 added one, 2026-12-22)
+    expect(view.percent).toBe(2); // 3 finished of the built stops (Lesson 94 added one, 2026-12-22)
   });
 
   it('should keep Sell locked until Buy is done, then make it the next step (owner 2026-11-17)', () => {
@@ -153,9 +153,11 @@ describe('pathState', () => {
       'lesson:lesson-coins=locked',
       'lesson:lesson-stablecoins=locked',
       'lesson:lesson-wallets=locked',
+      'lesson:lesson-hot-cold=locked',
       'lesson:lesson-fees=locked',
       'tour:find-the-fee=locked',
       'lesson:lesson-dapps=locked',
+      'lesson:lesson-dapp-safety=locked',
       'tour:try-a-swap=locked',
       'checkpoint:checkpoint-ch2=locked',
     ]);
@@ -167,7 +169,7 @@ describe('pathState', () => {
     expect(opened.nodes.at(-1)).toMatchObject({ key: 'checkpoint:checkpoint-ch2', state: 'open' });
   });
 
-  it('should open chapter 3 on chapter 2’s checkpoint, with “Name your price” after Lesson 13 (2026-12-19)', () => {
+  it('should open chapter 3 on chapter 2’s checkpoint, with “Name your price” after Lesson 15 (2026-12-19)', () => {
     const locked = pathState({ ...empty(), checkpoints: { 'checkpoint-ch1': true } }).chapters[2];
     expect(locked.locked).toBe(true);
     const view = pathState({
@@ -193,7 +195,7 @@ describe('pathState', () => {
     expect((three.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
   });
 
-  it('should open chapter 4 on chapter 3’s checkpoint, with Lessons 15 to 18 and its checkpoint built (2026-12-19)', () => {
+  it('should open chapter 4 on chapter 3’s checkpoint, with Lessons 17 to 20 and its checkpoint built (2026-12-19)', () => {
     const locked = pathState({
       ...empty(),
       checkpoints: { 'checkpoint-ch1': true, 'checkpoint-ch2': true },
@@ -216,7 +218,7 @@ describe('pathState', () => {
     expect((four.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
   });
 
-  it('should open chapter 5 on chapter 4’s checkpoint, with Lessons 19 and 20 and its checkpoint built (2026-12-19)', () => {
+  it('should open chapter 5 on chapter 4’s checkpoint, with Lessons 21 and 22 and its checkpoint built (2026-12-19)', () => {
     const locked = pathState({
       ...empty(),
       checkpoints: { 'checkpoint-ch1': true, 'checkpoint-ch2': true, 'checkpoint-ch3': true },
@@ -257,7 +259,7 @@ describe('pathState', () => {
     expect((six.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
   });
 
-  it('should open chapter 7 on chapter 6’s checkpoint, with Lessons 23 to 25 and the checkpoint closing it (2026-12-19)', () => {
+  it('should open chapter 7 on chapter 6’s checkpoint, with Lessons 25 to 27 and the checkpoint closing it (2026-12-19)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(5) }).chapters[6].locked).toBe(true);
@@ -273,7 +275,7 @@ describe('pathState', () => {
     expect((seven.chapter as Chapter & { status: 'open' }).soon).toBeUndefined();
   });
 
-  it('should open chapter 8 on chapter 7’s checkpoint, with Lessons 26 to 28 and the checkpoint closing it (2026-12-19)', () => {
+  it('should open chapter 8 on chapter 7’s checkpoint, with Lessons 28 to 30 and the checkpoint closing it (2026-12-19)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(6) }).chapters[7].locked).toBe(true);
@@ -289,7 +291,7 @@ describe('pathState', () => {
     expect(eight.locked).toBe(false);
   });
 
-  it('should open chapter 9 on chapter 8’s checkpoint, with Lessons 29 to 32 and the checkpoint closing it (2026-12-21)', () => {
+  it('should open chapter 9 on chapter 8’s checkpoint, with Lessons 31 to 34 and the checkpoint closing it (2026-12-21)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(7) }).chapters[8].locked).toBe(true);
@@ -306,7 +308,7 @@ describe('pathState', () => {
     expect(nine.locked).toBe(false);
   });
 
-  it('should open chapter 10 on chapter 9’s checkpoint, with Lessons 33 to 36 and the checkpoint closing it (2026-12-21)', () => {
+  it('should open chapter 10 on chapter 9’s checkpoint, with Lessons 35 to 38 and the checkpoint closing it (2026-12-21)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(8) }).chapters[9].locked).toBe(true);
@@ -323,7 +325,7 @@ describe('pathState', () => {
     expect(ten.locked).toBe(false);
   });
 
-  it('should open chapter 11 on chapter 10’s checkpoint, with Lessons 37 to 40 and the checkpoint closing it (2026-12-21)', () => {
+  it('should open chapter 11 on chapter 10’s checkpoint, with Lessons 39 to 42 and the checkpoint closing it (2026-12-21)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(9) }).chapters[10].locked).toBe(true);
@@ -340,7 +342,7 @@ describe('pathState', () => {
     expect(eleven.locked).toBe(false);
   });
 
-  it('should open chapter 12 on chapter 11’s checkpoint, with Lessons 41 to 44 and the checkpoint closing it (2026-12-21)', () => {
+  it('should open chapter 12 on chapter 11’s checkpoint, with Lessons 43 to 46 and the checkpoint closing it (2026-12-21)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(10) }).chapters[11].locked).toBe(true);
@@ -357,7 +359,7 @@ describe('pathState', () => {
     expect(twelve.locked).toBe(false);
   });
 
-  it('should open chapter 13 on chapter 12’s checkpoint, with Lessons 45 to 48 and the checkpoint closing it (2026-12-21)', () => {
+  it('should open chapter 13 on chapter 12’s checkpoint, with Lessons 47 to 50 and the checkpoint closing it (2026-12-21)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(11) }).chapters[12].locked).toBe(true);
@@ -374,7 +376,7 @@ describe('pathState', () => {
     expect(thirteen.locked).toBe(false);
   });
 
-  it('should open chapter 14 on chapter 13’s checkpoint, with Lessons 49 to 51 and the checkpoint closing it (2026-12-22)', () => {
+  it('should open chapter 14 on chapter 13’s checkpoint, with Lessons 51 to 53 and the checkpoint closing it (2026-12-22)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(12) }).chapters[13].locked).toBe(true);
@@ -395,7 +397,7 @@ describe('pathState', () => {
     expect(fourteen.locked).toBe(false);
   });
 
-  it('should open chapter 15 on chapter 14’s checkpoint, with Lessons 52 to 54 and the checkpoint closing it (2026-12-22)', () => {
+  it('should open chapter 15 on chapter 14’s checkpoint, with Lessons 54 to 56 and the checkpoint closing it (2026-12-22)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(13) }).chapters[14].locked).toBe(true);
@@ -416,7 +418,7 @@ describe('pathState', () => {
     expect(fifteen.locked).toBe(false);
   });
 
-  it('should open chapter 16 on chapter 15’s checkpoint, with Lessons 55 to 57 and the checkpoint closing it (2026-12-22)', () => {
+  it('should open chapter 16 on chapter 15’s checkpoint, with Lessons 57 to 59 and the checkpoint closing it (2026-12-22)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(14) }).chapters[15].locked).toBe(true);
@@ -437,7 +439,7 @@ describe('pathState', () => {
     expect(sixteen.locked).toBe(false);
   });
 
-  it('should open chapter 17 on chapter 16’s checkpoint, with Lessons 58 to 60 and the checkpoint closing it (2026-12-22)', () => {
+  it('should open chapter 17 on chapter 16’s checkpoint, with Lessons 60 to 62 and the checkpoint closing it (2026-12-22)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(15) }).chapters[16].locked).toBe(true);
@@ -458,7 +460,7 @@ describe('pathState', () => {
     expect(seventeen.locked).toBe(false);
   });
 
-  it('should open chapter 18 on chapter 17’s checkpoint, with Lessons 61 to 64 and its checkpoint (2026-12-22)', () => {
+  it('should open chapter 18 on chapter 17’s checkpoint, with Lessons 63 to 66 and its checkpoint (2026-12-22)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(16) }).chapters[17].locked).toBe(true);
@@ -480,7 +482,7 @@ describe('pathState', () => {
     expect(eighteen.locked).toBe(false);
   });
 
-  it('should open chapter 19 on chapter 18’s checkpoint, with Lessons 65 to 67 and its checkpoint (2026-12-22)', () => {
+  it('should open chapter 19 on chapter 18’s checkpoint, with Lessons 67 to 69 and its checkpoint (2026-12-22)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(17) }).chapters[18].locked).toBe(true);
@@ -501,7 +503,7 @@ describe('pathState', () => {
     expect(nineteen.locked).toBe(false);
   });
 
-  it('should open chapter 20 on chapter 19’s checkpoint, with Lessons 68 to 71 and its checkpoint (2026-12-22)', () => {
+  it('should open chapter 20 on chapter 19’s checkpoint, with Lessons 70 to 73 and its checkpoint (2026-12-22)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(18) }).chapters[19].locked).toBe(true);
@@ -523,7 +525,7 @@ describe('pathState', () => {
     expect(twenty.locked).toBe(false);
   });
 
-  it('should open chapter 21 on chapter 20’s checkpoint, with Lessons 72 to 75 and its checkpoint (2026-12-22)', () => {
+  it('should open chapter 21 on chapter 20’s checkpoint, with Lessons 74 to 77 and its checkpoint (2026-12-22)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(19) }).chapters[20].locked).toBe(true);
@@ -545,7 +547,7 @@ describe('pathState', () => {
     expect(twentyOne.locked).toBe(false);
   });
 
-  it('should open chapter 22 on chapter 21’s checkpoint, with Lessons 76 to 78 and its checkpoint (2026-12-22)', () => {
+  it('should open chapter 22 on chapter 21’s checkpoint, with Lessons 78 to 80 and its checkpoint (2026-12-22)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(20) }).chapters[21].locked).toBe(true);
@@ -566,7 +568,7 @@ describe('pathState', () => {
     expect(twentyTwo.locked).toBe(false);
   });
 
-  it('should open chapter 23 on chapter 22’s checkpoint, with Lessons 79 to 82 and its checkpoint (2026-12-22)', () => {
+  it('should open chapter 23 on chapter 22’s checkpoint, with Lessons 81 to 85 and its checkpoint (2026-12-22)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(21) }).chapters[22].locked).toBe(true);
@@ -581,6 +583,7 @@ describe('pathState', () => {
       'lesson:lesson-why-journal',
       'lesson:lesson-what-to-write',
       'lesson:lesson-your-numbers',
+      'lesson:lesson-break-even',
       'lesson:lesson-pattern-or-luck',
       'checkpoint:checkpoint-ch23',
     ]);
@@ -588,7 +591,7 @@ describe('pathState', () => {
     expect(twentyThree.locked).toBe(false);
   });
 
-  it('should open chapter 24 on chapter 23’s checkpoint, with Lessons 83 to 86 and its checkpoint (2026-12-22)', () => {
+  it('should open chapter 24 on chapter 23’s checkpoint, with Lessons 86 to 89 and its checkpoint (2026-12-22)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(22) }).chapters[23].locked).toBe(true);
@@ -610,7 +613,7 @@ describe('pathState', () => {
     expect(twentyFour.locked).toBe(false);
   });
 
-  it('should open chapter 25 on chapter 24’s checkpoint, with Lessons 87 to 90 and its checkpoint (2026-12-22)', () => {
+  it('should open chapter 25 on chapter 24’s checkpoint, with Lessons 90 to 93 and its checkpoint (2026-12-22)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(23) }).chapters[24].locked).toBe(true);
@@ -632,7 +635,7 @@ describe('pathState', () => {
     expect(twentyFive.locked).toBe(false);
   });
 
-  it('should open chapter 26 on chapter 25’s checkpoint, with Lessons 91 to 94 and its checkpoint (2026-12-22)', () => {
+  it('should open chapter 26 on chapter 25’s checkpoint, with Lessons 94 to 97 and its checkpoint (2026-12-22)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(24) }).chapters[25].locked).toBe(true);
@@ -654,7 +657,7 @@ describe('pathState', () => {
     expect(twentySix.locked).toBe(false);
   });
 
-  it('should open chapter 27 on chapter 26’s checkpoint, with Lessons 95 to 97 and the final challenge, nothing still to write (2026-12-23)', () => {
+  it('should open chapter 27 on chapter 26’s checkpoint, with Lessons 98 to 100 and the final challenge, nothing still to write (2026-12-23)', () => {
     const upTo = (n: number) =>
       Object.fromEntries(Array.from({ length: n }, (_, i) => [`checkpoint-ch${i + 1}`, true]));
     expect(pathState({ ...empty(), checkpoints: upTo(25) }).chapters[26].locked).toBe(true);

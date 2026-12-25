@@ -32,6 +32,7 @@ vi.mock('../plugins/prisma.js', () => {
       xpEvent: model(),
       leagueWeek: model(),
       leagueMember: model(),
+      lessonFeedback: model(),
       $transaction: vi.fn(),
     };
     client.$transaction.mockImplementation(async (fn: (tx: unknown) => Promise<unknown>) =>
@@ -141,9 +142,9 @@ describe('XP with PUT /api/learn/progress', () => {
   });
 
   it('should pay a first lesson finish covered by the tracked time', async () => {
-    db().learningProgress.upsert.mockResolvedValue(saved('lesson-02', 141));
+    db().learningProgress.upsert.mockResolvedValue(saved('lesson-02', 181));
     db().learningTime.aggregate.mockResolvedValue({ _sum: { seconds: 60 } });
-    const res = await finish('lesson-02', 141);
+    const res = await finish('lesson-02', 181);
     expect(res.json().xpAwarded).toBe(15);
     expect(db().xpEvent.createMany.mock.calls[0][0].data[0]).toMatchObject({
       key: 'lesson:lesson-02',
@@ -152,10 +153,10 @@ describe('XP with PUT /api/learn/progress', () => {
   });
 
   it('should pay nothing without enough tracked time', async () => {
-    db().learningProgress.upsert.mockResolvedValue(saved('lesson-02', 141));
+    db().learningProgress.upsert.mockResolvedValue(saved('lesson-02', 181));
     db().learningTime.aggregate.mockResolvedValue({ _sum: { seconds: 119 } });
     db().xpEvent.count.mockResolvedValue(1);
-    const res = await finish('lesson-02', 141);
+    const res = await finish('lesson-02', 181);
     expect(res.statusCode).toBe(200);
     expect(res.json()).not.toHaveProperty('xpAwarded');
     // Noted as owed, so a later replay can pay it

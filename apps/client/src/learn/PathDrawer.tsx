@@ -20,7 +20,7 @@ import { useNavigate } from 'react-router';
 import { guide, guideSelector } from '@/lib/guideAnchors';
 import { bg, color } from '@/lib/tokens';
 import { getLesson } from '@/guide/lessons';
-import { startLesson, startTour } from '@/guide/afterNote';
+import { startLesson, startTour } from '@/guide/afterFeedback';
 import { useTourStore } from '@/guide/tourStore';
 import { trapFocus } from '@/lib/trapFocus';
 import { useAuthStore } from '@/store/authStore';
@@ -363,7 +363,7 @@ export function PathDrawer() {
     if (!signedIn) return;
     close();
     switch (node.kind) {
-      // As an article's links (`afterNote.ts`): the journal line first, one lesson or tour on screen
+      // As an article's links (`afterFeedback.ts`): one lesson or tour on screen
       case 'lesson':
         startLesson(node.id);
         return;

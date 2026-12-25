@@ -114,10 +114,13 @@ export function AssetsTable({ usdtBalance, usdtReserved, rows, onSell }: AssetsT
             <tr>
               <td
                 colSpan={COLS.length}
-                className="px-3 py-4 text-center"
+                className="px-3 py-4 text-center max-sm:text-left"
                 style={{ color: color.muted }}
               >
-                No coins yet — buy on Spot to hold them here
+                {/* The table is wider than a phone: the words stay put at its left edge */}
+                <span className="inline-block max-sm:sticky max-sm:left-3">
+                  No coins yet — buy on Spot to hold them here
+                </span>
               </td>
             </tr>
           )}

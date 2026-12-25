@@ -20,6 +20,7 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { SeoHead } from '@/components/SeoHead';
+import { PAGE_SEO } from '@/lib/seo';
 import { safeReturnPath } from '@/lib/marketRoutes';
 import { bg, color, fontSize, gradient, radius } from '@/lib/tokens';
 
@@ -81,11 +82,7 @@ export function LoginPage() {
 
   return (
     <>
-      <SeoHead
-        title="Log In"
-        description="Log in to your cryptopapertrade.com account to access your paper trading dashboard."
-        path="/login"
-      />
+      <SeoHead {...PAGE_SEO.login} />
       <AuthLayout centerContent>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
