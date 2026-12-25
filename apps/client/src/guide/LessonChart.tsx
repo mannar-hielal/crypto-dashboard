@@ -7,6 +7,7 @@
  */
 
 import { pricePrecision } from './lessonChartData';
+import { BASE_MARGIN, layoutMarkers } from './markerLayout';
 import { useEffect, useRef, useState, type ReactNode, useMemo } from 'react';
 import {
   CandlestickSeries,
@@ -42,6 +43,9 @@ import styles from './LessonChart.module.css';
 
 /** One candle every so often while the chart plays on after an answer */
 const REVEAL_STEP_MS = 150;
+/** The price scale's width before the chart has measured it, and the time axis under the plot */
+const AXIS_WIDTH = 68;
+const TIME_AXIS_HEIGHT = 26;
 /** Empty candle slots either side, so a marker's label on the first or last days isn't cut off */
 const EDGE_ROOM = 4;
 /** More room on the right: a marker's label on the last candle is centred on it and needs the width */
@@ -613,15 +617,6 @@ function SingleChart({
         }))
       );
     });
-    markersRef.current?.setMarkers(
-      markersUpTo(scene.markers, visible[visible.length - 1]?.time).map((m) => ({
-        time: daySeconds(m.date) as UTCTimestamp,
-        position: m.position === 'above' ? ('aboveBar' as const) : ('belowBar' as const),
-        shape: m.position === 'above' ? ('arrowDown' as const) : ('arrowUp' as const),
-        color: chartColors.lessonMarker,
-        text: m.text,
-      }))
-    );
     // A frozen scene keeps its full width, so the candles still to come have room
     const first = bars[0]?.time ?? 0;
     const last = bars[bars.length - 1]?.time ?? 0;
@@ -634,9 +629,55 @@ function SingleChart({
       ? HALF_ROOM
       : Math.max(RIGHT_ROOM, nearLast ? Math.ceil(bars.length * LAST_LABEL_SHARE) : 0) +
         ((scene.levels?.length ?? 0) > 2 ? LEVELS_ROOM : 0);
+    // Labels that would be cut off or print over each other move apart (narrow charts)
+    const shown = markersUpTo(scene.markers, visible[visible.length - 1]?.time);
+    const width = containerRef.current?.clientWidth ?? 0;
+    const axis = chartRef.current?.priceScale?.('right').width() || AXIS_WIDTH;
+    const levels = scene.levels?.map((l) => l.price) ?? [];
+    const plan = scene.planLine ? [scene.planLine.price] : [];
+    // Laid out over every marker and candle, so nothing jumps while a frozen scene plays on
+    const layout = layoutMarkers({
+      markers: scene.markers.flatMap((m) => {
+        const index = bars.findIndex((c) => c.time === daySeconds(m.date));
+        if (index < 0) return [];
+        const price = m.position === 'above' ? bars[index].high : bars[index].low;
+        return [{ index, side: m.position, text: m.text, price }];
+      }),
+      bars: bars.length,
+      plotWidth: width > 0 ? width - axis : 0,
+      plotHeight: (containerRef.current?.clientHeight ?? 0) - TIME_AXIS_HEIGHT,
+      leftRoom,
+      rightRoom,
+      minPrice: Math.min(...bars.map((c) => c.low), ...levels, ...plan),
+      maxPrice: Math.max(...bars.map((c) => c.high), ...levels, ...plan),
+    });
+    const stepsFor = new Map(
+      scene.markers
+        .filter((m) => bars.some((c) => c.time === daySeconds(m.date)))
+        .map((m, i) => [m, layout.steps[i]])
+    );
+    markersRef.current?.setMarkers(
+      shown.flatMap((m) => {
+        const marker = {
+          time: daySeconds(m.date) as UTCTimestamp,
+          position: m.position === 'above' ? ('aboveBar' as const) : ('belowBar' as const),
+          shape: m.position === 'above' ? ('arrowDown' as const) : ('arrowUp' as const),
+          color: chartColors.lessonMarker,
+          text: m.text,
+        };
+        // An unseen marker under it on the same day lifts the label one step
+        const spacer = { ...marker, color: 'transparent', text: ' ' };
+        return [...Array.from({ length: stepsFor.get(m) ?? 0 }, () => spacer), marker];
+      })
+    );
+    if (layout.top !== BASE_MARGIN || layout.bottom !== BASE_MARGIN) {
+      chartRef.current?.priceScale?.('right').applyOptions({
+        scaleMargins: { top: layout.top, bottom: layout.bottom },
+      });
+    }
     chartRef.current?.timeScale().setVisibleLogicalRange({
-      from: -leftRoom,
-      to: bars.length - 1 + rightRoom,
+      from: -layout.leftRoom,
+      to: bars.length - 1 + layout.rightRoom,
     });
     if (chartRef.current) onReady?.({ chart: chartRef.current, series, bars });
   }, [bars, count, scene, onReady, half, lineData, paneData, bandData]);
