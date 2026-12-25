@@ -8,7 +8,7 @@ export function SecurityPage() {
   return (
     <>
       <SeoHead {...PAGE_SEO.security} />
-      <LegalLayout title="Security" lastUpdated="September 24, 2026" version="1.1">
+      <LegalLayout title="Security" lastUpdated="December 25, 2026" version="1.2">
         <section>
           <h2>Our Commitment to Security</h2>
           <p>
@@ -31,9 +31,13 @@ export function SecurityPage() {
               passwords before they reach our database.
             </li>
             <li>
-              <strong>Session Integrity:</strong> We use secure, <code>httpOnly</code>, and
-              <code>SameSite=Strict</code> cookies for session management to protect against
-              Cross-Site Scripting (XSS) and Cross-Site Request Forgery (CSRF) attacks.
+              <strong>Session Integrity:</strong> You stay signed in with one cookie. It is{' '}
+              <code>httpOnly</code>, so scripts on the page cannot read it, and on the live site it
+              is also <code>Secure</code> (sent over HTTPS only) and <code>SameSite=None</code>,
+              because our website and our API are at separate addresses. Because of that,{' '}
+              <code>SameSite</code> is not what protects you against Cross-Site Request Forgery
+              (CSRF): actions on your signed-in account need a short-lived access token, kept in
+              memory and sent in a request header, which another website cannot add.
             </li>
             <li>
               <strong>Database Security:</strong> Paper trading and account data are stored in a
