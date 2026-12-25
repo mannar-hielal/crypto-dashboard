@@ -24,7 +24,7 @@
 
 ## Tier 4 — Content & growth
 
-- [ ] **Blog / educational content** — the Blog exists since 2026-11-18 (`/blog`, nine articles moved out of the lessons, client-rendered with `SeoHead`). In `sitemap.xml` since 2026-11-26. Per-article structured data and static head tags since 2026-12-25. **Still to do:** 3–5 new articles ("What is paper trading?", "How to read candlestick charts"). `/about` and `/support` are `noindex` placeholders.
+- [ ] **Blog / educational content** — the Blog exists since 2026-11-18 (`/blog`, nine articles moved out of the lessons, client-rendered with `SeoHead`). In `sitemap.xml` since 2026-11-26. Per-article structured data and static head tags since 2026-12-25. **Still to do:** 3–5 new articles ("What is paper trading?", "How to read candlestick charts"). `/about` is a `noindex` placeholder (`/support` is a real, indexed page since 2026-12-25).
 - [ ] **Backlink strategy** — Product Hunt, relevant subreddits, paper trading comparison sites, GitHub.
 - [x] **Competitive differentiation** — Visible USP on landing page (real-time Bybit data, free, no sign-up wall). Done 2026-10-03: hero "Live crypto charts. No signup." → `/chart`; landing retitled "Free Live Crypto Charts & Paper Trading" (Bybit only as the data source); **2026-11-22 rewrite:** landing "Learn Crypto Trading Free", features "Features: Learn Crypto by Doing", both about 35 characters before the site suffix; `/chart` description no longer promises trading without an account.
 

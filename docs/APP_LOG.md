@@ -10167,3 +10167,20 @@ a test reads `App.tsx`); `/dashboard/*` is the one rewrite. The old `/* /index.h
 ignored by Pages as a loop and is gone. No new dependency; CSP and `_headers` unchanged.
 
 **Rollback:** the web app alone is safe to roll back (no API change).
+
+### 2026-12-25 — fix: phone walkthrough findings ✅
+
+From a walkthrough of all 100 lessons and the pages at iPhone size. No lesson text, screen order or progress change,
+no server change, no new dependency.
+
+- **Lessons:** "Try again" scrolls above the pinned footer; a board's Check stays stuck above it; chart marker labels
+  move a step apart and get room at the edges (`guide/markerLayout.ts`); four drawn pictures no longer overlap their
+  own words; wrapped sums start under their label; "Send feedback" comes into view once a tag is picked; a repeated
+  step label no longer duplicates a React key; finger-sized hit areas on the small controls.
+- **App and pages:** Settings opens in a portal (the welcome card sat on top of it); the collapsed account panel's
+  sign-in lock is solid; the account panel's title opens and closes it on phones; fees and the empty Assets line fit;
+  wide landing and How it works tables show that they scroll; legal tables fit a phone.
+- **Security page (v1.2):** it claimed `SameSite=Strict` cookies guarding against XSS. It now states what the server
+  sets: one `httpOnly` cookie, `Secure` + `SameSite=None` on the live site, with CSRF held off by the Bearer token.
+- **Left for an owner decision:** capping lesson pictures on short screens (their labels would shrink), the welcome
+  card's size over the chart, the trading screen's two-line footer, and visibly taller sign-in fields and checkbox.
